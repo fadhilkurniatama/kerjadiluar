@@ -12,7 +12,7 @@ export type TChoiceArticleCardProps = {
 };
 
 export type TArticleItem = {
-  data: {
+  
         id: string;
         title: string;
         content: string;
@@ -23,7 +23,7 @@ export type TArticleItem = {
         author_id: string;
         created_at: string;
         tags: [];
-      }
+    
 };
 
 export type TArticleResponse = TMetaResponse<TArticleItem>;

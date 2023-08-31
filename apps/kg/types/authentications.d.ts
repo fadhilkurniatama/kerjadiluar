@@ -1,4 +1,4 @@
-import { TMetaResponseSingle } from '@kampus-gratis/utils';
+import { TMetaItem, TMetaResponseSingle } from '@kampus-gratis/utils';
 import { User } from 'next-auth';
 
 export type TRegisterPayload = {
@@ -24,6 +24,11 @@ export type TOTPProps = {
 export type TOtpPopup = {
   setPopupOtp: (val: boolean) => void;
   getPopupOtp: boolean;
+};
+
+export type TForgotPasswordPopup = {
+  setPopupForgotPassword: (val: string) => void;
+  getPopupForgotPassword: string;
 };
 
 export type TLoginPayload = {
@@ -58,4 +63,28 @@ export type TForgotPasswordPayload = {
 export type TusePopupForgotPass = {
   setPopupStatus: (val: boolean) => void;
   getPopupStatus: boolean;
+};
+
+export type TRefreshTokenPayload = {
+  refresh_token: string;
+};
+
+export type TRefreshTokenResponse = {
+  data: {
+    token: {
+      access_token: string;
+    };
+  };
+};
+
+export type TResetPasswordVerifyResponse = {
+  data: {
+    email: string;
+    token: string;
+  } & TMetaItem;
+};
+
+export type TResetPasswordPayload = {
+  password: string;
+  token: string;
 };

@@ -6,13 +6,18 @@ import {
   TLoginResponse,
   TOTPPayload,
   TOTPRequestPayload,
+  TRefreshTokenPayload,
+  TRefreshTokenResponse,
   TRegisterPayload,
+  TResetPasswordPayload,
+  TResetPasswordVerifyResponse,
 } from '../../types/authentications';
 import {
   EMAIL_VERIFICATION_REQUEST,
   EMAIL_VERIFICATION_VERIFY,
   LOGIN,
   REGISTER,
+  RESET_PASSWORD_VERIFY,
   TMetaItem,
 } from '@kampus-gratis/utils';
 import { api } from '../../config/api/apiConfig';
@@ -64,6 +69,14 @@ export const forgotPasswordRequest = async (
   return data;
 };
 
+export const forgotPasswordVerifyRequest = async (
+  payload: TOTPPayload
+): Promise<TResetPasswordVerifyResponse> => {
+  const { data } = await api.post(RESET_PASSWORD_VERIFY, payload);
+
+  return data;
+};
+
 export const logoutRequest = async ({
   refresh_token,
 }: {
@@ -71,4 +84,21 @@ export const logoutRequest = async ({
 }) => {
   await api.post('/auth/logout', { refresh_token });
   signOut();
+};
+
+export const refreshTokenRequest = async (
+  payload?: TRefreshTokenPayload
+): Promise<TRefreshTokenResponse> => {
+  const { data } = await api.post<TRefreshTokenResponse>(
+    '/auth/refresh',
+    payload
+  );
+  return data;
+};
+
+export const resetPasswordRequest = async (
+  payload: TResetPasswordPayload
+): Promise<TMetaItem> => {
+  const { data } = await api.post('/auth/reset-password', payload);
+  return data;
 };

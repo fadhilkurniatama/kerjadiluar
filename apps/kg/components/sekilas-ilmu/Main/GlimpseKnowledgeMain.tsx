@@ -7,10 +7,11 @@ import Link from "next/link";
 import { useGetArticle } from "../../../hooks/article/hook";
 import { all } from "axios";
 import { TArticleItem } from "apps/kg/types/articles";
+import { Button } from "@kampus-gratis/components/atoms";
 
 export const GlimpseKnowledgeMain: FC = (): ReactElement => {
-  const { data } = useGetArticle();
- 
+  const { data } = useGetArticle(2);
+   
   const allArticleData = data?.data
   console.log(data);
 
@@ -40,6 +41,7 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
         ))}
         {/* <GlimpseKnowledgeCard/> */}
         {/* </SuspenseError> */}
+        <Button type="button">2</Button>
       </section>
     </main>
   );

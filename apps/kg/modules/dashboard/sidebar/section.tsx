@@ -1,6 +1,8 @@
 import { FC } from 'react';
 import { ResumeSection } from './resume/section';
 import { LeaderboardSection } from './leaderboard';
+import { ArticleSection } from './article';
+// import ArticleSection from '../../landing/article/section';
 
 export const SideBarSection: FC = () => {
   return (
@@ -9,6 +11,7 @@ export const SideBarSection: FC = () => {
         <ResumeSection />
         <LeaderboardSection />
       </div>
+      <ArticleSection />
     </div>
   );
 };

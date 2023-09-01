@@ -7,7 +7,7 @@ import { TDashboardItem } from '../../types/dashboard';
 
 export const DashboardModule: FC = () => {
   const { data } = useGetDashboard();
-  const { setDashboardData, getDashboardData } = useDashboardData();
+  const { setDashboardData } = useDashboardData();
 
   useEffect(() => {
     if (data) {

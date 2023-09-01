@@ -11,8 +11,16 @@ export type TChoiceArticleCardProps = {
   src: string | StaticImageData;
 };
 
+export type TMetaResponse<T> = {
+  meta: {
+      // Define your metadata properties here
+      // For example: totalItems, currentPage, totalPages, etc.
+  };
+  data: T[]; // This is where your array of TArticleItem objects will go
+};
+
 export type TArticleItem = {
-  
+     
         id: string;
         title: string;
         content: string;
@@ -23,7 +31,31 @@ export type TArticleItem = {
         author_id: string;
         created_at: string;
         tags: [];
-    
+      
+
 };
 
-export type TArticleResponse = TMetaResponse<TArticleItem>;
+export type TArticleResponse = {
+  code: number;
+  status: string;
+  message: string;
+  data: {
+      data: TArticleItem[];
+      page_size: number;
+      total_data: number;
+      current_page: number;
+      max_page: number;
+  };
+};
+
+export type TuseArticleData = {
+  getArticleData: TArticleResponse;
+  setArticleData: (val: TArticleResponse) => void;
+}
+
+
+
+
+
+
+

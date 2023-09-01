@@ -1,19 +1,68 @@
 "use client"
 
-import { FC, ReactElement } from "react";
+import { FC, ReactElement, useEffect, useState } from "react";
 import { GlimpseKnowledgeCard } from "./Card/GlimpseKnowledgeCard";
 import { GlimpseKnowledgeSearch } from "./Search/GlimpseKnowledgeMain";
 import Link from "next/link";
-import { useGetArticle } from "../../../hooks/article/hook";
+import { useArticleData, useGetArticle } from "../../../hooks/article/hook";
 import { all } from "axios";
-import { TArticleItem } from "apps/kg/types/articles";
-import { Button } from "@kampus-gratis/components/atoms";
+import { TArticleItem, TArticleResponse } from "apps/kg/types/articles";
+import Pagination from "../../general/pagination";
+import { useSearchParams, useRouter } from "next/navigation";
 
 export const GlimpseKnowledgeMain: FC = (): ReactElement => {
-  const { data } = useGetArticle(2);
-   
-  const allArticleData = data?.data
-  console.log(data);
+  const router = useRouter()
+  const {setArticleData, getArticleData} = useArticleData();
+
+  // console.log(getArticleData);
+  
+
+  const searchParams = useSearchParams()
+  const page = searchParams.get('page') || 1;
+  // const [page, setPage] = useState(Number(_page))
+
+  // const [articles, setArticles] = useState<TArticleResponse>();
+
+  const { data, refetch } = useGetArticle(Number(page), 5);
+
+  useEffect(() => {
+    setArticleData(data as any)
+  }, [data, setArticleData])
+  
+
+//   useEffect(() => {
+//     if(data) {
+//       console.log('articles', data);
+      
+//       setArticles(data as any);
+//     }
+//   }, [data])
+// console.log(data);
+
+// useEffect(() => {
+//   if (data) {
+//     setArticleData(data);
+//   }
+// }, [data, setArticleData]);
+
+  
+  // const handlePageChange =  (pageparams: number) => {
+  //   window.scrollTo(0, 0)
+  //   setPage(Number(pageparams))
+  //   console.log('page', pageparams);
+  //   refetch()
+  //   console.log( 'data', data);
+    
+  //   router.push(`/sekilas-ilmu?page=${pageparams}`)
+  // }
+
+  const handlePageChange = async (page: number) => {
+    window.scrollTo(0, 0)
+    const {data} = await refetch()
+    
+    router.push(`/sekilas-ilmu?page=${page}`)
+  }
+
 
   return (
     <main className="px-8 pb-20 md:px-14 lg:px-16">
@@ -34,15 +83,21 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
             </div>
         </section>
       </section>
-      <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
+      <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* <SuspenseError loadingFallback={<CardLoading />}> */}
-        {allArticleData?.data?.map((item: any) => (
+        {getArticleData?.data?.data?.map((item: any) => (
           <GlimpseKnowledgeCard key={item.id} data={item} />
         ))}
         {/* <GlimpseKnowledgeCard/> */}
         {/* </SuspenseError> */}
-        <Button type="button">2</Button>
+       
       </section>
+      <section>
+        <Pagination
+        onPageChange={handlePageChange}
+        totalPages={Number(data?.data?.max_page)}
+        currentPage={Number(page)}/>
+        </section>
     </main>
   );
 };

@@ -3,9 +3,10 @@
 import { TMetaErrorResponse } from "@kampus-gratis/utils";
 import { useQuery, UseQueryResult } from "@tanstack/react-query";
 import { TArticleResponse, TuseArticleData } from "../../types/articles";
-import { articleGetRequest } from "./request";
+import { articleDetailGetRequest, articleGetRequest, articleRelatedGetRequest } from "./request";
 import { useRecoilState } from "recoil";
 import { articleDataState } from "apps/kg/recoil/atoms/article";
+import { TDetailArticleResponse } from "apps/kg/types/articlesDetail";
 
 
 export const useGetArticle = (page: number, limit: number): UseQueryResult<TArticleResponse, TMetaErrorResponse> => useQuery({
@@ -21,3 +22,16 @@ export const useArticleData = (): TuseArticleData => {
         setArticleData: (val) => set(val),
     }
 }
+
+export const useGetArticleDetail = (slug: string): UseQueryResult<TDetailArticleResponse, TMetaErrorResponse> => useQuery({
+    queryKey: ["article-detail"],
+    queryFn: async () => await articleDetailGetRequest(slug),
+   
+})
+
+export const useGetArticleRelated = (id: string, limit: number): UseQueryResult<TDetailArticleResponse, TMetaErrorResponse> => {
+    return useQuery(["article-related", id, limit], async () => {
+      const response = await articleRelatedGetRequest(id, limit);
+      return response.data;
+    });
+  };

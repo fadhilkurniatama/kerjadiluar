@@ -16,6 +16,7 @@ interface GlimpseKnowledgeCardProps {
 export const GlimpseKnowledgeCard:FC<GlimpseKnowledgeCardProps> = ({ data }): ReactElement => {
 
   const date = new Date(data.created_at);
+  
 
   // Options for formatting
 
@@ -24,7 +25,7 @@ export const GlimpseKnowledgeCard:FC<GlimpseKnowledgeCardProps> = ({ data }): Re
   console.log(formattedDate);
 
   return (
-    <Link href={"/sekilas-ilmu/detail"}>
+    <Link href={`/sekilas-ilmu/${data.slug}`}>
     <section className="flex flex-col border border-neutral-300 w-auto rounded-lg h-auto bg-white justify-between">
     <Image
       src={data.thumbnail}

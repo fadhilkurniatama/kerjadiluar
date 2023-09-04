@@ -19,6 +19,8 @@ export type TMetaResponse<T> = {
   data: T[]; // This is where your array of TArticleItem objects will go
 };
 
+
+
 export type TArticleItem = {
      
         id: string;

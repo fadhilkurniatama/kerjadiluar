@@ -9,9 +9,9 @@ import { articleDataState } from "apps/kg/recoil/atoms/article";
 import { TDetailArticleResponse } from "apps/kg/types/articlesDetail";
 
 
-export const useGetArticle = (page: number, limit: number): UseQueryResult<TArticleResponse, TMetaErrorResponse> => useQuery({
+export const useGetArticle = (page: number, limit: number, search: string): UseQueryResult<TArticleResponse, TMetaErrorResponse> => useQuery({
     queryKey: ["article-get"],
-    queryFn: async () => await articleGetRequest(page, limit),
+    queryFn: async () => await articleGetRequest(page, limit, search),
    
 })
 

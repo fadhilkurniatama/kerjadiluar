@@ -3,8 +3,8 @@ import { api } from '../../config/api/apiConfig';
 import { TArticleResponse } from '../../types/articles';
 import { TDetailArticleResponse } from 'apps/kg/types/articlesDetail';
 
-export const articleGetRequest = async (page : number, limit: number ): Promise<TArticleResponse> => {
-    const { data } = await api.get(`${ARTICLE_FILTER}?page=${page}&limit=${limit}&sort_by=TITLE`);
+export const articleGetRequest = async (page : number, limit: number, search: string ): Promise<TArticleResponse> => {
+    const { data } = await api.get(`${ARTICLE_FILTER}?page=${page}&limit=${limit}&search=${search}&sort_by=TITLE`);
    console.log(data);
    
     

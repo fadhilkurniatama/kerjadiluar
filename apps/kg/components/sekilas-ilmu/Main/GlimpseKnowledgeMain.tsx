@@ -1,20 +1,29 @@
 'use client';
 
-<<<<<<< HEAD
 import { FC, ReactElement, useEffect, useState } from "react";
 import { GlimpseKnowledgeCard } from "./Card/GlimpseKnowledgeCard";
-import { GlimpseKnowledgeSearch } from "./Search/GlimpseKnowledgeMain";
+// import { GlimpseKnowledgeSearch } from "./Search/GlimpseKnowledgeMain";
 import Link from "next/link";
 import { useArticleData, useGetArticle } from "../../../hooks/article/hook";
 import { all } from "axios";
 import { TArticleItem, TArticleResponse } from "apps/kg/types/articles";
 import Pagination from "../../general/pagination";
-import { useSearchParams, useRouter } from "next/navigation";
+import { useSearchParams, useRouter, usePathname } from "next/navigation";
+import { AiOutlineSearch } from "react-icons/ai";
 
 export const GlimpseKnowledgeMain: FC = (): ReactElement => {
   const router = useRouter()
   const {setArticleData, getArticleData} = useArticleData();
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const pathname = usePathname();
 
+  console.log(pathname);
+  
+
+  console.log(searchQuery);
+  
+  
+  
   // console.log(getArticleData);
   
 
@@ -22,9 +31,9 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
   const page = searchParams.get('page') || 1;
   // const [page, setPage] = useState(Number(_page))
 
-  // const [articles, setArticles] = useState<TArticleResponse>();
+  // const [articles, setArticles] = useState<TArticleResponse>("");
 
-  const { data, refetch } = useGetArticle(Number(page), 5);
+  const { data, refetch } = useGetArticle(Number(page), 5, searchQuery );
 
   useEffect(() => {
     setArticleData(data as any)
@@ -63,37 +72,40 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
     
     router.push(`/sekilas-ilmu?page=${page}`)
   }
+  
+  const handleChange = (e: any) => {
+    setSearchQuery(e.target.value)
+    refetch()
+    router.push(`/sekilas-ilmu?page=1`)
+    
+  }
 
-=======
-import { FC, ReactElement } from 'react';
-import { GlimpseKnowledgeCard } from './Card/GlimpseKnowledgeCard';
-import { GlimpseKnowledgeSearch } from './Search/GlimpseKnowledgeMain';
-import Link from 'next/link';
-import { useGetArticle } from '../../../hooks/article/hook';
 
-export const GlimpseKnowledgeMain: FC = (): ReactElement => {
-  const { data } = useGetArticle();
 
-  const allArticleData = data?.data;
-
-  // console.log(allArticleData);
->>>>>>> f9e3cff5381d56b952750974f13d94b7dc152a42
 
   return (
     <main className="px-8 pb-20 md:px-14 lg:px-16">
       <section className="bg-neutral-100 h-[56px] mb-10 mt-10 w-full rounded-md shadow-sm">
-        <GlimpseKnowledgeSearch />
+      <div className="flex items-center gap-4 px-4 py-4 md:px-6">
+      <AiOutlineSearch className="text-xl text-neutral-400" />
+      <input
+        type={"text"}
+        className="w-full text-sm bg-neutral-100 text-neutral-700 focus:outline-none"
+        placeholder="Cari Mata Kuliah" 
+        value={searchQuery}
+        onChange={handleChange}/>
+    </div>
       </section>
       <section>
         <section>
           <div className="flex gap-x-4 text-center">
             <div>
               <Link href={'/sekilas-ilmu'}>Sekilas Ilmu</Link>
-              <span className="h-[4px] w-28 bg-[#0B568D] block rounded-md mt-2 mb-10"></span>
+              {pathname === '/sekilas-ilmu' && <span className="h-[4px] w-28 bg-[#0B568D] block rounded-md mt-2 mb-10"></span>}
             </div>
             <div>
               <Link href={'/sekilas-ilmu/favorite'}>Disimpan</Link>
-              <span className="h-[4px] w-24 bg-[#0B568D] block rounded-md mt-2 mb-10"></span>
+              {pathname === '/sekilas-ilmu/favorite' && <span className="h-[4px] w-28 bg-[#0B568D] block rounded-md mt-2 mb-10"></span>}
             </div>
           </div>
         </section>

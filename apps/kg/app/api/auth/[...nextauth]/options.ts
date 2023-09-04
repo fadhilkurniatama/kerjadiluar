@@ -39,6 +39,8 @@ export const authOptions: NextAuthOptions = {
             email: credentials?.email,
             password: credentials?.password,
           });
+          console.log('data login', data);
+
           return data;
         } catch (error: any) {
           if (error.response.status === 422) {
@@ -56,12 +58,12 @@ export const authOptions: NextAuthOptions = {
   ],
   callbacks: {
     async signIn({ user, account }) {
-      console.log(account);
       if (account?.provider === 'google' && account) {
         try {
           const { data } = await loginByGoogleRequest({
             credential: account.id_token as string,
           });
+          // console.log(data);
 
           account.access_token = data?.token?.access_token;
           account.refresh_token = data?.token?.refresh_token;
@@ -80,6 +82,9 @@ export const authOptions: NextAuthOptions = {
         token.access_token = account.access_token;
         token.refresh_token = account.refresh_token;
       } else if (account?.provider === 'login' && currentUser) {
+        // console.log(currentUser);
+        console.log(user, account);
+
         token.access_token = currentUser.access_token;
         token.refresh_token = currentUser.refresh_token;
         currentUser.name = user.name;

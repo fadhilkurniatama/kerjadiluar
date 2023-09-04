@@ -1,5 +1,6 @@
-"use client"
+'use client';
 
+<<<<<<< HEAD
 import { FC, ReactElement, useEffect, useState } from "react";
 import { GlimpseKnowledgeCard } from "./Card/GlimpseKnowledgeCard";
 import { GlimpseKnowledgeSearch } from "./Search/GlimpseKnowledgeMain";
@@ -63,6 +64,20 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
     router.push(`/sekilas-ilmu?page=${page}`)
   }
 
+=======
+import { FC, ReactElement } from 'react';
+import { GlimpseKnowledgeCard } from './Card/GlimpseKnowledgeCard';
+import { GlimpseKnowledgeSearch } from './Search/GlimpseKnowledgeMain';
+import Link from 'next/link';
+import { useGetArticle } from '../../../hooks/article/hook';
+
+export const GlimpseKnowledgeMain: FC = (): ReactElement => {
+  const { data } = useGetArticle();
+
+  const allArticleData = data?.data;
+
+  // console.log(allArticleData);
+>>>>>>> f9e3cff5381d56b952750974f13d94b7dc152a42
 
   return (
     <main className="px-8 pb-20 md:px-14 lg:px-16">
@@ -73,14 +88,14 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
         <section>
           <div className="flex gap-x-4 text-center">
             <div>
-            <Link href={"/sekilas-ilmu"}>Sekilas Ilmu</Link>
-            <span className="h-[4px] w-28 bg-[#0B568D] block rounded-md mt-2 mb-10"></span>
+              <Link href={'/sekilas-ilmu'}>Sekilas Ilmu</Link>
+              <span className="h-[4px] w-28 bg-[#0B568D] block rounded-md mt-2 mb-10"></span>
             </div>
             <div>
-            <Link href={"/sekilas-ilmu/favorite"}>Disimpan</Link>  
-            <span className="h-[4px] w-24 bg-[#0B568D] block rounded-md mt-2 mb-10"></span>
+              <Link href={'/sekilas-ilmu/favorite'}>Disimpan</Link>
+              <span className="h-[4px] w-24 bg-[#0B568D] block rounded-md mt-2 mb-10"></span>
             </div>
-            </div>
+          </div>
         </section>
       </section>
       <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -88,7 +103,7 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
         {getArticleData?.data?.data?.map((item: any) => (
           <GlimpseKnowledgeCard key={item.id} data={item} />
         ))}
-        {/* <GlimpseKnowledgeCard/> */}
+        {/* <GlimpseKnowledgeCard /> */}
         {/* </SuspenseError> */}
        
       </section>

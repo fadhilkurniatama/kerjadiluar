@@ -46,7 +46,7 @@ export const loginRequest = async (
   payload?: TLoginPayload
 ): Promise<TLoginResponse> => {
   const { data } = await api.post<TLoginResponse>(LOGIN, payload);
-  return data;
+  return data?.data;
 };
 
 export const loginByGoogleRequest = async (

@@ -1,4 +1,4 @@
-import { api } from "apps/kg/config";
+import { api } from '../../config/api/apiConfig';
 import {
   TBiodataAdm,
   TBiodataResponse,
@@ -7,23 +7,25 @@ import {
   TFileAdm,
   TFileResponse,
   TConstantsResponse,
-} from "apps/kg/types";
-import { serialize } from "object-to-formdata";
+} from '../../types/administration';
+import { serialize } from 'object-to-formdata';
 
 export const getAdmRequest = async (): Promise<TBiodataResponse> => {
-  const { data } = await api.get("/administration");
+  const { data } = await api.get('/administration');
   return data;
 };
 
 export const privateInformationRequest = async (
-  payload: TBiodataAdm,
+  payload: TBiodataAdm
 ): Promise<TBiodataResponse> => {
-  const { data } = await api.post("/administration/biodata", payload);
+  const { data } = await api.post('/administration/biodata', payload);
   return data;
 };
 
-export const familyInformationRequest = async (payload: TFamilyAdm): Promise<TFamilyResponse> => {
-  const { data } = await api.post("/administration/familial", payload);
+export const familyInformationRequest = async (
+  payload: TFamilyAdm
+): Promise<TFamilyResponse> => {
+  const { data } = await api.post('/administration/familial', payload);
   return data;
 };
 
@@ -31,12 +33,14 @@ export const familyInformationRequest = async (payload: TFamilyAdm): Promise<TFa
 //   const { data } = await api.post("/administration/file", serialize(payload));
 //   return data;
 // };
-export const fileInformationRequest = async (payload: TFileAdm): Promise<TFileResponse> => {
+export const fileInformationRequest = async (
+  payload: TFileAdm
+): Promise<TFileResponse> => {
   const { data } = await api({
-    method: "post",
-    url: "/administration/file",
+    method: 'post',
+    url: '/administration/file',
     headers: {
-      "Content-Type": "multipart/form-data",
+      'Content-Type': 'multipart/form-data',
     },
     data: serialize(payload),
   });
@@ -44,6 +48,6 @@ export const fileInformationRequest = async (payload: TFileAdm): Promise<TFileRe
 };
 
 export const constantsRequest = async (): Promise<TConstantsResponse> => {
-  const { data } = await api.get("/administration/constants");
+  const { data } = await api.get('/administration/constants');
   return data;
 };

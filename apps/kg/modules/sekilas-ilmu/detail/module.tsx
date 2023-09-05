@@ -15,9 +15,7 @@ import {
 } from '../../../types/articlesDetail';
 // import { useSession } from "next-auth/react";
 
-export const DetailSekilasIlmuModule: FC<TDetailArticleData> = ({
-  slug,
-}): ReactElement => {
+export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
   // const { data: session, status } = useSession();
 
   // console.log(session, status);

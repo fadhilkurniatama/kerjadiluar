@@ -8,14 +8,14 @@ import {
   usePrivateInformation,
   useGetAllAdministration,
   usePrivateInformationStatus,
-} from 'apps/kg/hooks/administration/hook';
+} from '../../../hooks/administration/hook';
 import { Accordion } from '@kampus-gratis/components/molecules';
 import {
   SelectField,
   TextField,
   Button,
 } from '@kampus-gratis/components/atoms';
-import { useProfile } from 'apps/kg/hooks/profile/hook';
+import { useProfile } from '../../../hooks/profile/hook';
 
 export const PrivateInformation: FC = (): ReactElement => {
   const validationSchema = z.object({

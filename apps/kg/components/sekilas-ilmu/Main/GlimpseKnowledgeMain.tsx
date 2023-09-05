@@ -1,111 +1,106 @@
 'use client';
 
-import { FC, ReactElement, useEffect, useState } from "react";
-import { GlimpseKnowledgeCard } from "./Card/GlimpseKnowledgeCard";
+import { FC, ReactElement, useEffect, useState } from 'react';
+import { GlimpseKnowledgeCard } from './Card/GlimpseKnowledgeCard';
 // import { GlimpseKnowledgeSearch } from "./Search/GlimpseKnowledgeMain";
-import Link from "next/link";
-import { useArticleData, useGetArticle } from "../../../hooks/article/hook";
-import { all } from "axios";
-import { TArticleItem, TArticleResponse } from "apps/kg/types/articles";
-import Pagination from "../../general/pagination";
-import { useSearchParams, useRouter, usePathname } from "next/navigation";
-import { AiOutlineSearch } from "react-icons/ai";
+import Link from 'next/link';
+import { useArticleData, useGetArticle } from '../../../hooks/article/hook';
+import { all } from 'axios';
+
+import Pagination from '../../general/pagination';
+import { useSearchParams, useRouter, usePathname } from 'next/navigation';
+import { AiOutlineSearch } from 'react-icons/ai';
 
 export const GlimpseKnowledgeMain: FC = (): ReactElement => {
-  const router = useRouter()
-  const {setArticleData, getArticleData} = useArticleData();
+  const router = useRouter();
+  const { setArticleData, getArticleData } = useArticleData();
   const [searchQuery, setSearchQuery] = useState<string>('');
   const pathname = usePathname();
 
   console.log(pathname);
-  
 
   console.log(searchQuery);
-  
-  
-  
-  // console.log(getArticleData);
-  
 
-  const searchParams = useSearchParams()
+  // console.log(getArticleData);
+
+  const searchParams = useSearchParams();
   const page = searchParams.get('page') || 1;
   // const [page, setPage] = useState(Number(_page))
 
   // const [articles, setArticles] = useState<TArticleResponse>("");
 
-  const { data, refetch } = useGetArticle(Number(page), 5, searchQuery );
+  const { data, refetch } = useGetArticle(Number(page), 5, searchQuery);
 
   useEffect(() => {
-    setArticleData(data as any)
-  }, [data, setArticleData])
-  
+    setArticleData(data as any);
+  }, [data, setArticleData]);
 
-//   useEffect(() => {
-//     if(data) {
-//       console.log('articles', data);
-      
-//       setArticles(data as any);
-//     }
-//   }, [data])
-// console.log(data);
+  //   useEffect(() => {
+  //     if(data) {
+  //       console.log('articles', data);
 
-// useEffect(() => {
-//   if (data) {
-//     setArticleData(data);
-//   }
-// }, [data, setArticleData]);
+  //       setArticles(data as any);
+  //     }
+  //   }, [data])
+  // console.log(data);
 
-  
+  // useEffect(() => {
+  //   if (data) {
+  //     setArticleData(data);
+  //   }
+  // }, [data, setArticleData]);
+
   // const handlePageChange =  (pageparams: number) => {
   //   window.scrollTo(0, 0)
   //   setPage(Number(pageparams))
   //   console.log('page', pageparams);
   //   refetch()
   //   console.log( 'data', data);
-    
+
   //   router.push(`/sekilas-ilmu?page=${pageparams}`)
   // }
 
   const handlePageChange = async (page: number) => {
-    window.scrollTo(0, 0)
-    const {data} = await refetch()
-    
-    router.push(`/sekilas-ilmu?page=${page}`)
-  }
-  
+    window.scrollTo(0, 0);
+    const { data } = await refetch();
+
+    router.push(`/sekilas-ilmu?page=${page}`);
+  };
+
   const handleChange = (e: any) => {
-    setSearchQuery(e.target.value)
-    refetch()
-    router.push(`/sekilas-ilmu?page=1`)
-    
-  }
-
-
-
+    setSearchQuery(e.target.value);
+    refetch();
+    router.push(`/sekilas-ilmu?page=1`);
+  };
 
   return (
     <main className="px-8 pb-20 md:px-14 lg:px-16">
       <section className="bg-neutral-100 h-[56px] mb-10 mt-10 w-full rounded-md shadow-sm">
-      <div className="flex items-center gap-4 px-4 py-4 md:px-6">
-      <AiOutlineSearch className="text-xl text-neutral-400" />
-      <input
-        type={"text"}
-        className="w-full text-sm bg-neutral-100 text-neutral-700 focus:outline-none"
-        placeholder="Cari Mata Kuliah" 
-        value={searchQuery}
-        onChange={handleChange}/>
-    </div>
+        <div className="flex items-center gap-4 px-4 py-4 md:px-6">
+          <AiOutlineSearch className="text-xl text-neutral-400" />
+          <input
+            type={'text'}
+            className="w-full text-sm bg-neutral-100 text-neutral-700 focus:outline-none"
+            placeholder="Cari Mata Kuliah"
+            value={searchQuery}
+            onChange={handleChange}
+          />
+        </div>
       </section>
       <section>
         <section>
           <div className="flex gap-x-4 text-center">
             <div>
               <Link href={'/sekilas-ilmu'}>Sekilas Ilmu</Link>
-              {pathname === '/sekilas-ilmu' && <span className="h-[4px] w-28 bg-[#0B568D] block rounded-md mt-2 mb-10"></span>}
+              {pathname === '/sekilas-ilmu' && (
+                <span className="h-[4px] w-28 bg-[#0B568D] block rounded-md mt-2 mb-10"></span>
+              )}
             </div>
             <div>
               <Link href={'/sekilas-ilmu/favorite'}>Disimpan</Link>
-              {pathname === '/sekilas-ilmu/favorite' && <span className="h-[4px] w-28 bg-[#0B568D] block rounded-md mt-2 mb-10"></span>}
+              {pathname === '/sekilas-ilmu/favorite' && (
+                <span className="h-[4px] w-28 bg-[#0B568D] block rounded-md mt-2 mb-10"></span>
+              )}
             </div>
           </div>
         </section>
@@ -117,14 +112,14 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
         ))}
         {/* <GlimpseKnowledgeCard /> */}
         {/* </SuspenseError> */}
-       
       </section>
       <section>
         <Pagination
-        onPageChange={handlePageChange}
-        totalPages={Number(data?.data?.max_page)}
-        currentPage={Number(page)}/>
-        </section>
+          onPageChange={handlePageChange}
+          totalPages={Number(data?.data?.max_page)}
+          currentPage={Number(page)}
+        />
+      </section>
     </main>
   );
 };

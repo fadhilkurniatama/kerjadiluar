@@ -29,9 +29,9 @@ export const useProfile = (): UseQueryResult<
   TUserDetailResponse,
   TMetaErrorResponse
 > => {
-  const { data: session } = useSession();
+  // const { data: session } = useSession();
   return useQuery({
-    enabled: !!session,
+    // enabled: !!session,
     queryKey: ['get-user-me'],
     queryFn: async () => await profileRequest(),
   });
@@ -41,9 +41,9 @@ export const useProfileComplete = (): UseQueryResult<
   TUserCompletePayload,
   TMetaErrorResponse
 > => {
-  const { data: session } = useSession();
+  // const { data: session } = useSession();
   return useQuery({
-    enabled: !!session,
+    // enabled: !!session,
     queryKey: ['get-user-complete'],
     queryFn: async () => await profileCompleteRequest(),
   });

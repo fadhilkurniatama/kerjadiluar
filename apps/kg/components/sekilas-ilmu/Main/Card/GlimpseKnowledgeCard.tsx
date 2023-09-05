@@ -6,14 +6,26 @@ import Link from "next/link";
 import { FC, ReactElement } from "react";
 import { TArticleItem } from "../../../../types/articles";
 
+
+
 interface GlimpseKnowledgeCardProps {
   data: TArticleItem;
   
 }
 
 export const GlimpseKnowledgeCard:FC<GlimpseKnowledgeCardProps> = ({ data }): ReactElement => {
+
+  const date = new Date(data.created_at);
+  
+
+  // Options for formatting
+
+  
+  const formattedDate = date.toLocaleString('en-ID');
+  console.log(formattedDate);
+
   return (
-    <Link href={"/sekilas-ilmu/detail"}>
+    <Link href={`/sekilas-ilmu/${data.slug}`}>
     <section className="flex flex-col border border-neutral-300 w-auto rounded-lg h-auto bg-white justify-between">
     <Image
       src={data.thumbnail}
@@ -33,7 +45,7 @@ export const GlimpseKnowledgeCard:FC<GlimpseKnowledgeCardProps> = ({ data }): Re
             })
           }</p>
           <p className="flex text-[12px] text-neutral-500 justify-center items-center">
-          {data.created_at}
+          {formattedDate}
           </p>
         </div>
         <div>

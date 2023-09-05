@@ -1,11 +1,14 @@
-import { ChoiceArticleCard } from '../../../components/landing-page/card-article';
 import React from 'react';
-import { ContentCardArticle } from './constant';
 import { Button } from '@kampus-gratis/components/atoms';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
+import { useGetArticle } from 'apps/kg/hooks/article/hook';
+import { GlimpseKnowledgeCard } from 'apps/kg/components/sekilas-ilmu/Main/Card/GlimpseKnowledgeCard';
 
 const ArticleSection = () => {
+  const { data } = useGetArticle(2,4);
+  const allArticleData = data?.data
+
   const router = useRouter();
 
   const handleClick = () => {
@@ -33,8 +36,8 @@ const ArticleSection = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-[15px]">
-        {ContentCardArticle.map((card, key) => (
-          <ChoiceArticleCard key={key} {...card} />
+       {allArticleData?.data?.map((item: any) => (
+          <GlimpseKnowledgeCard key={item.id} data={item} />
         ))}
       </div>
       <div className="flex w-full justify-center items-center pt-8">

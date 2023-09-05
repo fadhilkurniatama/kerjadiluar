@@ -3,9 +3,9 @@ import {
   usePrivateInformationStatus,
   useJobInformationStatus,
   useFileInformationStatus,
-} from 'apps/kg/hooks/administration/hook';
+} from '../../../hooks/administration/hook';
 import { BiCheck } from 'react-icons/bi';
-import { useGetAllAdministration } from 'apps/kg/hooks/administration/hook';
+import { useGetAllAdministration } from '../../../hooks/administration/hook';
 
 export const Stepper: FC = (): ReactElement => {
   const { getPrivateStatus, setPrivateStatus } = usePrivateInformationStatus();
@@ -13,7 +13,7 @@ export const Stepper: FC = (): ReactElement => {
   const { getFileStatus, setFileStatus } = useFileInformationStatus();
   const { data } = useGetAllAdministration();
   const getAll = data?.data;
-  console.log('cek all adm: ', getAll);
+  // console.log('cek all adm: ', getAll);
   useEffect(() => {
     if (getAll?.status === 'PENDING') {
       setPrivateStatus(true);

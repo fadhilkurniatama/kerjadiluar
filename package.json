@@ -5,6 +5,7 @@
   "scripts": {
     "kg:serve": "yarn nx serve kg",
     "kg:build": "yarn nx build kg",
+    "kg:build-prod": "yarn nx build kg --prod",
     "kg:lint": "yarn nx lint kg",
     "kg-admin:serve": "yarn nx serve kg-admin --port 3000",
     "kg-admin:build": "yarn nx build kg-admin",

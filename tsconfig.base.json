@@ -32,7 +32,7 @@
       "@kampus-gratis/molecules/server": ["libs/molecules/src/server.ts"],
       "@kampus-gratis/organisms/server": ["libs/organisms/src/server.ts"],
       "@kampus-gratis/utils": ["libs/utils/src/index.ts"],
-      "@kampus-gratis/utils/server": ["libs/utils/src/server.ts"]
+      "@kampus-gratis/utils/server": ["libs/utils/src/server.ts"],
     }
   },
   "exclude": ["node_modules", "tmp"]

@@ -39,7 +39,7 @@ export const authOptions: NextAuthOptions = {
             email: credentials?.email,
             password: credentials?.password,
           });
-          console.log('data login', data);
+          // console.log('data login', data);
 
           return data;
         } catch (error: any) {
@@ -83,7 +83,7 @@ export const authOptions: NextAuthOptions = {
         token.refresh_token = account.refresh_token;
       } else if (account?.provider === 'login' && currentUser) {
         // console.log(currentUser);
-        console.log(user, account);
+        // console.log(user, account);
 
         token.access_token = currentUser.access_token;
         token.refresh_token = currentUser.refresh_token;

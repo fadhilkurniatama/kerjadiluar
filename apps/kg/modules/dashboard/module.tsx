@@ -4,6 +4,7 @@ import { FC, useEffect } from 'react';
 import { SideBarSection } from './sidebar';
 import { useDashboardData, useGetDashboard } from '../../hooks/dashboard/hook';
 import { TDashboardItem } from '../../types/dashboard';
+import { ContentSection } from './content';
 
 export const DashboardModule: FC = () => {
   const { data } = useGetDashboard();
@@ -21,6 +22,7 @@ export const DashboardModule: FC = () => {
         <div className="max-w-[1440px] mx-auto">
           <div className="grid grid-cols-3 gap-x-10 px-6 md:px-8 lg:px-10">
             <SideBarSection />
+            <ContentSection />
           </div>
         </div>
       </main>

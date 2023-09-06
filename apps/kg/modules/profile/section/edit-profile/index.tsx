@@ -1,24 +1,46 @@
+'use client';
+
 import { useRecoilState } from 'recoil';
 import {
   useProfile,
+  useUpdateAvatar,
   useUpdateUserProfile,
 } from '../../../../hooks/profile/hook';
 import { editPhotoState } from '../../../../recoil/atoms/profile';
-import { validationSchemaEditProfile } from '../../../../config/validation/profile';
+import {
+  validationSchemaEditProfile,
+  validationSchemaUpdatePhoto,
+} from '../../../../config/validation/profile';
 import { z } from 'zod';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Button, TextField } from '@kampus-gratis/components/atoms';
+import {
+  Button,
+  TextField,
+  UploadField,
+} from '@kampus-gratis/components/atoms';
 import { AiFillCamera } from 'react-icons/ai';
 import Image from 'next/image';
 import Avatar from 'react-avatar';
+import { useState } from 'react';
+import AvatarUploadTrigger from './AvatarUploadTrigger';
+import { Dialog } from './Dialog';
 
 type ValidationSchema = z.infer<typeof validationSchemaEditProfile>;
-
+type validationSchemaUpdatePhoto = z.infer<typeof validationSchemaUpdatePhoto>;
 export const EditProfileSection = () => {
   const { data, refetch } = useProfile();
+  const [file, setFile] = useState('');
+  const [fileAvatar, setFileAvatar] = useState();
+  const [open, setOpen] = useState(false);
+
+  const onFinishUpload = () => {
+    setOpen(false);
+  };
 
   const { mutate, isLoading } = useUpdateUserProfile();
+  const { mutate: mutatePhoto } = useUpdateAvatar();
+
   const [isEditPhoto, setEditPhoto] = useRecoilState(editPhotoState);
 
   const userData = data?.data?.user;
@@ -59,7 +81,7 @@ export const EditProfileSection = () => {
       <header className="mb-4">
         <h1 className="text-xl font-bold text-neutral-800">Edit Profile</h1>
       </header>
-      <main className="w-full">
+      <div className="w-full">
         <section className="grid w-full py-16 place-items-center">
           <figure className="bg-neutral-200 h-[140px] w-[140px] rounded-full relative">
             {userData?.avatar !== null ? (
@@ -99,21 +121,15 @@ export const EditProfileSection = () => {
                 >
                   Ambil Foto
                 </p>
-                <label
-                  htmlFor="avatar"
-                  className="px-4 py-2 cursor-pointer text-neutral-700 bg-neutral-50 hover:bg-neutral-100"
-                  onClick={() => {
-                    setEditPhoto(false);
+
+                <AvatarUploadTrigger
+                  onNewSelectedFile={(file) => {
+                    setFile(file);
+                    setOpen(true);
                   }}
-                >
-                  Unggah Foto
-                  {/* <UploadField
-                    variant="sm"
-                    name={'avatar'}
-                    control={control}
-                    className="hidden"
-                  /> */}
-                </label>
+                  setEditPhoto={setEditPhoto}
+                  setFileAvatar={setFileAvatar}
+                />
               </form>
             </section>
           </figure>
@@ -131,10 +147,9 @@ export const EditProfileSection = () => {
 
           <TextField
             control={control}
-            placeholder="Masukkan Username"
+            placeholder={userData?.user_name}
             label="Username"
             type={'text'}
-            value={userData?.user_name}
             name="user_name"
             variant={'md'}
             disabled
@@ -180,7 +195,13 @@ export const EditProfileSection = () => {
             </Button>
           </section>
         </form>
-      </main>
+      </div>
+      <Dialog
+        open={open}
+        setOpen={setOpen}
+        sourceImg={file}
+        avatar={fileAvatar}
+      />
     </main>
   );
 };

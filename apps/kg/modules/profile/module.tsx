@@ -26,7 +26,7 @@ export const ProfileModule: FC = (): ReactElement => {
   }
 
   return (
-    <div className="w-full px-8 md:px-14 lg:px-16 bg-neutral-100  pb-20">
+    <div className="w-full px-6 md:px-14 lg:px-16 bg-neutral-100  pb-20">
       <section className="min-h-[120vh] w-full mx-auto max-w-[1440px]">
         <BreadCrumb
           items={ViewProfileBreadCumbs}

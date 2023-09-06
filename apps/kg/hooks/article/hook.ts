@@ -1,28 +1,31 @@
-'use client'
+'use client';
 
 import { TMetaErrorResponse } from "@kampus-gratis/utils";
 import { useQuery, UseQueryResult } from "@tanstack/react-query";
 import { TArticleFavoritePayload, TArticleResponse, TuseArticleData } from "../../types/articles";
 import { articleDetailGetRequest, articleFavoriteGetRequest, articleFavoriteRequest, articleGetRequest, articleRelatedGetRequest } from "./request";
 import { useRecoilState } from "recoil";
-import { articleDataState } from "apps/kg/recoil/atoms/article";
-import { TDetailArticleResponse } from "apps/kg/types/articlesDetail";
+import { articleDataState } from "../../recoil/atoms/article";
+import { TDetailArticleResponse } from "../../types/articlesDetail";
 import { useRouter } from "next/navigation";
 
-
-export const useGetArticle = (page: number, limit: number, search: string): UseQueryResult<TArticleResponse, TMetaErrorResponse> => useQuery({
-    queryKey: ["article-get"],
+export const useGetArticle = (
+  page: number,
+  limit: number,
+  search: string
+): UseQueryResult<TArticleResponse, TMetaErrorResponse> =>
+  useQuery({
+    queryKey: ['article-get'],
     queryFn: async () => await articleGetRequest(page, limit, search),
-   
-})
+  });
 
 export const useArticleData = (): TuseArticleData => {
-    const [get, set] = useRecoilState(articleDataState)
-    return {
-        getArticleData: get,
-        setArticleData: (val) => set(val),
-    }
-}
+  const [get, set] = useRecoilState(articleDataState);
+  return {
+    getArticleData: get,
+    setArticleData: (val) => set(val),
+  };
+};
 
 export const useGetArticleDetail = (slug: string) => {
     const router = useRouter();

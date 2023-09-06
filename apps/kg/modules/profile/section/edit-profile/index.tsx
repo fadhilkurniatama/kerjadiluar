@@ -8,12 +8,7 @@ import { validationSchemaEditProfile } from '../../../../config/validation/profi
 import { z } from 'zod';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import {
-  Button,
-  SelectField,
-  TextField,
-  UploadField,
-} from '@kampus-gratis/components/atoms';
+import { Button, TextField } from '@kampus-gratis/components/atoms';
 import { AiFillCamera } from 'react-icons/ai';
 import Image from 'next/image';
 import Avatar from 'react-avatar';
@@ -27,11 +22,6 @@ export const EditProfileSection = () => {
   const [isEditPhoto, setEditPhoto] = useRecoilState(editPhotoState);
 
   const userData = data?.data?.user;
-
-  const genders = [
-    { id: 1, value: 'LAKI-LAKI', label: 'Laki-Laki' },
-    { id: 2, value: 'PEREMPUAN', label: 'Perempuan' },
-  ];
 
   const {
     control,
@@ -128,7 +118,7 @@ export const EditProfileSection = () => {
             </section>
           </figure>
         </section>
-        <form className="grid grid-cols-2 gap-4" onSubmit={onSubmit}>
+        <form className="sm:grid sm:grid-cols-2 gap-4" onSubmit={onSubmit}>
           <TextField
             control={control}
             placeholder={userData?.email}
@@ -147,8 +137,7 @@ export const EditProfileSection = () => {
             value={userData?.user_name}
             name="user_name"
             variant={'md'}
-            status={errors.user_name ? 'error' : undefined}
-            message={errors.user_name?.message}
+            disabled
           />
           <TextField
             control={control}

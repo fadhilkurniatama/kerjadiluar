@@ -15,7 +15,7 @@ import {
   TUserCompletePayload,
   TUserDetailResponse,
 } from '../../types/profile';
-import { useSession } from 'next-auth/react';
+import { getSession, useSession } from 'next-auth/react';
 import { TMetaErrorResponse } from '@kampus-gratis/utils';
 import {
   UpdateAvatarProfile,
@@ -29,9 +29,15 @@ export const useProfile = (): UseQueryResult<
   TUserDetailResponse,
   TMetaErrorResponse
 > => {
-  // const { data: session } = useSession();
+  const { data: session } = useSession();
+  // const session = async () => {
+  //   const sessionTemp = await getSession();
+  //   return sessionTemp;
+  // };
+  // console.log(session);
+
   return useQuery({
-    // enabled: !!session,
+    enabled: !!session,
     queryKey: ['get-user-me'],
     queryFn: async () => await profileRequest(),
   });
@@ -41,9 +47,13 @@ export const useProfileComplete = (): UseQueryResult<
   TUserCompletePayload,
   TMetaErrorResponse
 > => {
-  // const { data: session } = useSession();
+  const { data: session } = useSession();
+  // const session = async () => {
+  //   const sessionTemp = await getSession();
+  //   return sessionTemp;
+  // };
   return useQuery({
-    // enabled: !!session,
+    enabled: !!session,
     queryKey: ['get-user-complete'],
     queryFn: async () => await profileCompleteRequest(),
   });

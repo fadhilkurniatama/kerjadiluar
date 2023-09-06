@@ -7,7 +7,7 @@ import {
   useGetAllAdministration,
   useJobInformationStatus,
   usePrivateInformationStatus,
-} from 'apps/kg/hooks/administration/hook';
+} from '../../../hooks/administration/hook';
 import {
   optionOccupation,
   optionSalary,

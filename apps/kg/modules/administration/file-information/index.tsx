@@ -9,7 +9,7 @@ import {
   useJobInformationStatus,
   useFileInformation,
   useGetAllAdministration,
-} from 'apps/kg/hooks/administration/hook';
+} from '../../../hooks/administration/hook';
 import { Button, UploadField } from '@kampus-gratis/components/atoms';
 import { Accordion } from '@kampus-gratis/components/molecules';
 
@@ -172,7 +172,7 @@ export const FileInformation: FC = (): ReactElement => {
     reset(administrationData);
   }, [reset, administrationData]);
 
-  console.log(watch());
+  // console.log(watch());
 
   return (
     <>

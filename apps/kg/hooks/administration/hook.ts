@@ -1,4 +1,4 @@
-import { useRecoilState } from "recoil";
+import { useRecoilState } from 'recoil';
 import {
   TBiodataAdm,
   TBiodataResponse,
@@ -9,20 +9,33 @@ import {
   TFileResponse,
   TGetAdmResponse,
   TStatusReturnAdministration,
-} from "apps/kg/types";
-import { AdministrationStatusState } from "apps/kg/recoil";
-import { UseMutationResult, UseQueryResult, useMutation, useQuery } from "@tanstack/react-query";
-import { TMetaErrorResponse } from "@kampus-gratis/utils";
+} from '../../types/administration';
+import { AdministrationStatusState } from '../../recoil/atoms/administration';
+import {
+  UseMutationResult,
+  UseQueryResult,
+  useMutation,
+  useQuery,
+} from '@tanstack/react-query';
+import { TMetaErrorResponse } from '@kampus-gratis/utils';
 import {
   constantsRequest,
   familyInformationRequest,
   fileInformationRequest,
   getAdmRequest,
   privateInformationRequest,
-} from "./request";
+} from './request';
 
-import { TReturnFileInformation, TReturnJobInformation, TReturnPrivateInformation } from "apps/kg/types";
-import { FileInformationState, JobInformationState, PrivateInformationState } from "apps/kg/recoil";
+import {
+  TReturnFileInformation,
+  TReturnJobInformation,
+  TReturnPrivateInformation,
+} from '../../types/administration';
+import {
+  FileInformationState,
+  JobInformationState,
+  PrivateInformationState,
+} from '../../recoil/atoms/administration';
 
 export const useAdministrationStatus = (): TStatusReturnAdministration => {
   const [getStatus, setStatus] = useRecoilState(AdministrationStatusState);
@@ -34,7 +47,7 @@ export const useAdministrationStatus = (): TStatusReturnAdministration => {
 
 export const useGetAllAdministration = (): UseQueryResult<TGetAdmResponse> =>
   useQuery({
-    queryKey: ["get-all-adminitration"],
+    queryKey: ['get-all-adminitration'],
     queryFn: async () => await getAdmRequest(),
   });
 
@@ -45,7 +58,7 @@ export const usePrivateInformation = (): UseMutationResult<
   unknown
 > => {
   return useMutation({
-    mutationKey: ["private-information-post"],
+    mutationKey: ['private-information-post'],
     mutationFn: async (payload) => await privateInformationRequest(payload),
   });
 };
@@ -57,7 +70,7 @@ export const useFamilyInformation = (): UseMutationResult<
   unknown
 > => {
   return useMutation({
-    mutationKey: ["family-information-post"],
+    mutationKey: ['family-information-post'],
     mutationFn: async (payload) => await familyInformationRequest(payload),
   });
 };
@@ -69,40 +82,37 @@ export const useFileInformation = (): UseMutationResult<
   unknown
 > => {
   return useMutation({
-    mutationKey: ["file-information-post"],
+    mutationKey: ['file-information-post'],
     mutationFn: async (payload) => await fileInformationRequest(payload),
   });
 };
 
 export const useConstants = (): UseQueryResult<TConstantsResponse> =>
   useQuery({
-    queryKey: ["get-constants-adm"],
+    queryKey: ['get-constants-adm'],
     queryFn: async () => await constantsRequest(),
   });
 
+export const usePrivateInformationStatus = (): TReturnPrivateInformation => {
+  const [get, set] = useRecoilState(PrivateInformationState);
+  return {
+    setPrivateStatus: (val: boolean) => set(val),
+    getPrivateStatus: get,
+  };
+};
 
-  export const usePrivateInformationStatus = (): TReturnPrivateInformation => {
-    const [get, set] = useRecoilState(PrivateInformationState);
-    return {
-      setPrivateStatus: (val: boolean) => set(val),
-      getPrivateStatus: get,
-    };
+export const useJobInformationStatus = (): TReturnJobInformation => {
+  const [get, set] = useRecoilState(JobInformationState);
+  return {
+    setJobStatus: (val: boolean) => set(val),
+    getJobStatus: get,
   };
-  
-  export const useJobInformationStatus = (): TReturnJobInformation => {
-    const [get, set] = useRecoilState(JobInformationState);
-    return {
-      setJobStatus: (val: boolean) => set(val),
-      getJobStatus: get,
-    };
-  };
-  
-  export const useFileInformationStatus = (): TReturnFileInformation => {
-    const [getStatus, setStatus] = useRecoilState(FileInformationState);
-    return {
-      setFileStatus: (val: boolean) => setStatus(val),
-      getFileStatus: getStatus,
-    };
-  };
-  
+};
 
+export const useFileInformationStatus = (): TReturnFileInformation => {
+  const [getStatus, setStatus] = useRecoilState(FileInformationState);
+  return {
+    setFileStatus: (val: boolean) => setStatus(val),
+    getFileStatus: getStatus,
+  };
+};

@@ -1,7 +1,7 @@
 import { FC, ReactElement } from 'react';
 import { administrationBreadCumbs } from './constant';
-import { BreadCrumb } from 'apps/kg/components';
-import { BaseLayout } from 'apps/kg/components';
+import { BreadCrumb } from '../../components/bread-crumb';
+import { BaseLayout } from '../../components/layouts/base/section';
 import { TitleAdministration } from './title-administration';
 import { ContentAdministration } from './content-administration';
 

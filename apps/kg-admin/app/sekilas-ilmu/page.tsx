@@ -20,7 +20,7 @@ export default function SekilasIlmuPage() {
 
   const page = searchParams.get('page') || '1';
 
-  console.log(page);
+  // console.log(page);
 
   const { data, refetch } = useArticle(page);
 
@@ -31,7 +31,7 @@ export default function SekilasIlmuPage() {
   const handlePageChange = async (page: string) => {
     window.scrollTo(0, 0);
     const { data } = await refetch();
-    console.log(data);
+    // console.log(data);
 
     router.push(`/sekilas-ilmu?page=${page}`);
   };

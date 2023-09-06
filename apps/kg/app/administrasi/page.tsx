@@ -1,6 +1,6 @@
 'use client';
 
-import { AdministrationModule } from 'apps/kg/modules';
+import { AdministrationModule } from '../../modules/administration/module';
 import { NextPage } from 'next';
 import { ReactElement } from 'react';
 

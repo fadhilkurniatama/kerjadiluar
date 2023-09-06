@@ -90,6 +90,7 @@ export const EditProfileSection = () => {
                 width={140}
                 height={140}
                 alt="Profile"
+                className="w-[140px] h-[140px] rounded-full object-cover bg-center"
               />
             ) : (
               <Avatar

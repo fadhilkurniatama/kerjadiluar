@@ -31,6 +31,7 @@ export const ViewProfileModule: FC = (): ReactElement => {
               width={120}
               height={120}
               alt="Profile"
+              className="w-[120px] h-[120px] rounded-full object-cover bg-center"
             />
           ) : (
             <Avatar

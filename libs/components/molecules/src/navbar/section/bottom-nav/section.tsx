@@ -10,7 +10,7 @@ export const BottomNav: FC<TBottomNavProps> = ({
   // const router = useRouter();
   const pathname = usePathname();
   return (
-    <nav className="bg-neutral-50 hidden sm:flex w-full px-8 md:-px-14 lg:px-16 ">
+    <nav className="bg-neutral-50 hidden sm:flex w-full  ">
       <div className="w-full max-w-[1440px] border-b-[1px] border-t-[1px] border-neutral-100 py-3 mx-auto  sm:flex gap-4">
         {bottomNavItems.map((item, index) => {
           return (

@@ -1,6 +1,6 @@
-import { ARTICLE, ARTICLE_FILTER, ARTICLE_RELATED } from '@kampus-gratis/utils';
+import { ARTICLE, ARTICLE_FAVORITE, ARTICLE_FILTER, ARTICLE_RELATED } from '@kampus-gratis/utils';
 import { api } from '../../config/api/apiConfig';
-import { TArticleResponse } from '../../types/articles';
+import { TArticleFavoritePayload, TArticleFavoriteResponse, TArticleResponse } from '../../types/articles';
 import { TDetailArticleResponse } from 'apps/kg/types/articlesDetail';
 
 export const articleGetRequest = async (page : number, limit: number, search: string ): Promise<TArticleResponse> => {
@@ -21,6 +21,24 @@ export const articleDetailGetRequest = async (slug : string): Promise<TDetailArt
 
 export const articleRelatedGetRequest = async (id : string, limit: number): Promise<TDetailArticleResponse> => {
     const { data } = await api.get(`${ARTICLE_RELATED}/${id}?limit=${limit}`);
+    
+    return data;
+
+}
+
+export const articleFavoriteRequest = async (
+    payload: TArticleFavoritePayload
+  ): Promise<TArticleFavoriteResponse> => {
+    const { data } = await api.post(ARTICLE_FAVORITE, payload);
+    console.log(payload);
+    
+    return data;
+  };
+
+  export const articleFavoriteGetRequest = async (): Promise<TArticleResponse> => {
+    const { data } = await api.get(`${ARTICLE_FAVORITE}`);
+   console.log(data);
+   
     
     return data;
 

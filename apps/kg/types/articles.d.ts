@@ -29,6 +29,7 @@ export type TArticleItem = {
         thumbnail: string;
         slug: string;
         views: number;
+        is_favorite: boolean;
         category_id: string;
         author_id: string;
         created_at: string;
@@ -53,6 +54,16 @@ export type TArticleResponse = {
 export type TuseArticleData = {
   getArticleData: TArticleResponse;
   setArticleData: (val: TArticleResponse) => void;
+}
+
+export type TArticleFavoritePayload = {
+  article_id: string;
+}
+
+export type TArticleFavoriteResponse = {
+  code: number
+  status: string
+  message: string
 }
 
 

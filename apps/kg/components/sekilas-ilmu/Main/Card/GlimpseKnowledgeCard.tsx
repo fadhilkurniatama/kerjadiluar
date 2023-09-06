@@ -1,10 +1,12 @@
-
+"use client"
 
 import { Button } from "@kampus-gratis/components/atoms";
 import Image from "next/image";
 import Link from "next/link";
-import { FC, ReactElement } from "react";
+import { FC, ReactElement, use, useEffect, useState } from "react";
 import { TArticleItem } from "../../../../types/articles";
+import { useFavoriteArticle } from "apps/kg/hooks/article/hook";
+import { usePathname } from "next/navigation";
 
 
 
@@ -14,8 +16,9 @@ interface GlimpseKnowledgeCardProps {
 }
 
 export const GlimpseKnowledgeCard:FC<GlimpseKnowledgeCardProps> = ({ data }): ReactElement => {
-
+  // const [favoriteId, setFavoriteId] = useState<string>('');
   const date = new Date(data.created_at);
+  const pathname = usePathname();
   
 
   // Options for formatting
@@ -23,6 +26,16 @@ export const GlimpseKnowledgeCard:FC<GlimpseKnowledgeCardProps> = ({ data }): Re
   
   const formattedDate = date.toLocaleString('en-ID');
   console.log(formattedDate);
+
+
+
+  // const favoriteArticle = useFavoriteArticle(favoriteId);
+
+  const handleSave = () => {
+    console.log(data.id);
+    // setFavoriteId(data.id);
+    // favoriteArticle.refetch(); 
+  }
 
   return (
     <Link href={`/sekilas-ilmu/${data.slug}`}>
@@ -55,15 +68,41 @@ export const GlimpseKnowledgeCard:FC<GlimpseKnowledgeCardProps> = ({ data }): Re
     </div>
     <div className="flex justify-between px-4 pt-4 pb-6">
       <p className="flex text-[12px] text-neutral-500 justify-end items-end">{data.views} views</p>
-      <Button type="button" className="bg-gray-100 p-2 rounded-md"> <Image
-       src="/icons/article-save.svg"
-       alt={"card-landing"}
-       width={30}
-       height={30}
-       loading={"lazy"}
-       priority={false}
-       className="w-auto h-auto"
-      /></Button>
+      {pathname === '/sekilas-ilmu/favorite' && 
+      <Button type="button" className="bg-blue-base p-2 rounded-md" onClick={handleSave}> <Image
+      src="/icons/article-save.svg"
+      alt={"card-landing"}
+      width={30}
+      height={30}
+      loading={"lazy"}
+      priority={false}
+      className="w-auto h-auto"
+     /></Button>
+      }
+      {data.is_favorite === true &&
+      <Button type="button" className="bg-blue-base p-2 rounded-md" onClick={handleSave}> <Image
+      src="/icons/article-save.svg"
+      alt={"card-landing"}
+      width={30}
+      height={30}
+      loading={"lazy"}
+      priority={false}
+      className="w-auto h-auto"
+     /></Button>
+    }
+    {
+      data.is_favorite === false &&
+      <Button type="button" className="bg-gray-100 p-2 rounded-md" onClick={handleSave}> <Image
+      src="/icons/article-save.svg"
+      alt={"card-landing"}
+      width={30}
+      height={30}
+      loading={"lazy"}
+      priority={false}
+      className="w-auto h-auto"
+     /></Button>
+    }
+      
     </div>
   </section>
   </Link>

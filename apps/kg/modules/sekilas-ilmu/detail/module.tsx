@@ -7,18 +7,21 @@ import Image from "next/image";
 import { useGetArticleDetail, useGetArticleRelated } from "apps/kg/hooks/article/hook";
 import { title } from "process";
 import { TDetailArticleData, TDetailArticleResponse } from "apps/kg/types/articlesDetail";
+import { useRouter } from "next/navigation";
 // import { useSession } from "next-auth/react";
 
 
 
 export const DetailSekilasIlmuModule: FC<TDetailArticleData> = ({slug}): ReactElement => {
-
+ 
   // const { data: session, status } = useSession();
 
   // console.log(session, status);
   
   
   const _slug = slug
+
+
 
   
   const { data } = useGetArticleDetail(slug);

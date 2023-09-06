@@ -6,13 +6,8 @@ import { useGetArticle } from '../../../hooks/article/hook';
 import { GlimpseKnowledgeCard } from '../../../components/sekilas-ilmu/Main/Card/GlimpseKnowledgeCard';
 
 const ArticleSection = () => {
-<<<<<<< HEAD
   const { data } = useGetArticle(2,4,'');
   const allArticleData = data?.data
-=======
-  const { data } = useGetArticle(2, 4, '');
-  const allArticleData = data?.data;
->>>>>>> 5da76f12a3fc90b09c4d1d24b1fad5a93d3f444b
 
   const router = useRouter();
 

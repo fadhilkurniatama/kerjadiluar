@@ -31,7 +31,7 @@ const UserMahasiswaPage = () => {
             <Breadcrumb items={mahasiswaPageBC} />
             <div className="flex">
               <Button
-                plus="&#43;"
+                plus={true}
                 title="Pengguna"
                 buttonStyle="flex items-center justify-center bg-primary-base w-full px-3 rounded text-white"
                 onClick={() => router.push('/user/tambah-user')}

@@ -19,10 +19,22 @@ type MyFormik = {
 };
 
 export default function TambahArtikelPage() {
-  // const formik = useFormik<MyFormik>({
-  //   initialValues: {title:'',content:'',category:'',tags:'',
-  //   },
-  // });
+  const formik = useFormik<MyFormik>({
+    initialValues: {
+      id: '',
+      title: '',
+      content: '',
+      thumbnail: '',
+      slug: '',
+      author_id: '',
+      category_id: '',
+      updated_at: '',
+      created_at: '',
+    },
+    onSubmit: () => {
+      console.log('submit form');
+    },
+  });
 
   return (
     <BaseLayout>

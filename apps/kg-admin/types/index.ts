@@ -1,5 +1,6 @@
 import { ReactNode } from 'react';
 import { User } from 'next-auth';
+import { TMetaResponse} from './Meta';
 
 type dataSidebar = {
   title: string;
@@ -53,7 +54,7 @@ export type TArticleResponse = {
 export interface TButton {
   title: string;
   buttonStyle: string;
-  plus: string;
+  plus: boolean;
   onClick?: () => void;
 }
 
@@ -165,3 +166,5 @@ type UserRoleAdmin = {
   user_id: string
   role_id: string
 }
+
+export type TUserAdminDataResponse = TMetaResponse<TUserAdminData>;

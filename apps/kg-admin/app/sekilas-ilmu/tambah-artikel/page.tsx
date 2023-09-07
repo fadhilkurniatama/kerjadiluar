@@ -43,14 +43,9 @@ export default function TambahArtikelPage() {
                 <div className="rounded-lg">
                   <InputJPG id="img" title="Blog Image" htmlfor="tags" />
                 </div>
-                <div className="flex justify-end pt-3 space-x-5">
-                  <button className="border px-4 rounded py-2">Batal</button>
-                  <button
-                    className="bg-primary-base rounded px-4 py-2"
-                    style={{ color: 'white' }}
-                  >
-                    Unggah
-                  </button>
+                <div className="flex justify-end pt-3 gap-2">
+                  <Button plus={false} title='Batal' buttonStyle='bg-transparent border border-primary-base rounded-lg px-3 py-2 text-primary-base' />
+                  <Button plus={false} title='Unggah' buttonStyle='bg-primary-base rounded-lg px-3 py-2 text-white' />
                 </div>
               </div>
             </div>

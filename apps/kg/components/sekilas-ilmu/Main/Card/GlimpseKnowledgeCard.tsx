@@ -5,17 +5,20 @@ import Image from "next/image";
 import Link from "next/link";
 import { FC, ReactElement, use, useEffect, useState } from "react";
 import { TArticleItem } from "../../../../types/articles";
-import { useFavoriteArticle } from "apps/kg/hooks/article/hook";
+import { useFavoriteArticle, useFavoriteArticleDelete } from "../../../../hooks/article/hook";
 import { usePathname } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
 
 
 
 interface GlimpseKnowledgeCardProps {
   data: TArticleItem;
+  refetch: () => void
 }
 
-export const GlimpseKnowledgeCard:FC<GlimpseKnowledgeCardProps> = ({ data }): ReactElement => {
-  // const [favoriteId, setFavoriteId] = useState<string>('');
+export const GlimpseKnowledgeCard:FC<GlimpseKnowledgeCardProps> = ({ data, refetch }): ReactElement => {
+  const queryClient = useQueryClient();
+  const [favoriteId, setFavoriteId] = useState<string>('');
   const date = new Date(data.created_at);
   const pathname = usePathname();
   
@@ -24,20 +27,43 @@ export const GlimpseKnowledgeCard:FC<GlimpseKnowledgeCardProps> = ({ data }): Re
 
   const formattedDate = date.toLocaleString('en-ID');
   // console.log(formattedDate);
+  console.log(data);
+  
 
 
+  
+  const { mutate: mutateFavoritePost} = useFavoriteArticle();
+  const { mutate: mutateFavoriteDelete} = useFavoriteArticleDelete();
 
-  // const favoriteArticle = useFavoriteArticle(favoriteId);
+  const handleSave = async () => {
+    mutateFavoritePost({
+      article_id: data.id
+    }, {
+      onSuccess: () => {
+        
+        queryClient.invalidateQueries(['article-get']);
+      }
+    })
+    
+  };
 
-  const handleSave = () => {
-    console.log(data.id);
-    // setFavoriteId(data.id);
-    // favoriteArticle.refetch(); 
+  const handleDelete = async () => {
+    mutateFavoriteDelete({
+      article_id: data.id
+    }, {
+      onSuccess: () => {
+        queryClient.invalidateQueries(['article-get-favorite']);
+        queryClient.invalidateQueries(['article-get']);
+      }
+    })
   }
 
   return (
-    <Link href={`/sekilas-ilmu/${data.slug}`}>
-      <section className="flex flex-col border border-neutral-300 w-auto rounded-lg h-auto bg-white justify-between">
+    <section className="flex flex-col border border-neutral-300 w-auto rounded-lg h-auto bg-white justify-between">
+        <Link href={`/sekilas-ilmu/${data.slug}`}>
+          <div className="flex flex-col border-neutral-300 w-auto rounded-lg h-auto bg-white justify-between">
+
+          
         <Image
           src={data.thumbnail}
           alt={'card-landing'}
@@ -67,13 +93,15 @@ export const GlimpseKnowledgeCard:FC<GlimpseKnowledgeCardProps> = ({ data }): Re
             </div>
           </div>
         </div>
+        </div>
+        </Link>
         <div className="flex justify-between px-4 pt-4 pb-6">
           <p className="flex text-[12px] text-neutral-500 justify-end items-end">
             {data.views} views
           </p>
           {pathname === '/sekilas-ilmu/favorite' && 
-      <Button type="button" className="bg-blue-base p-2 rounded-md" onClick={handleSave}> <Image
-      src="/icons/article-save.svg"
+      <Button type="button" className="bg-[#D3E8F4] p-2 rounded-md" onClick={handleDelete}> <Image
+      src="/icons/article-saved.svg"
       alt={"card-landing"}
       width={30}
       height={30}
@@ -83,8 +111,8 @@ export const GlimpseKnowledgeCard:FC<GlimpseKnowledgeCardProps> = ({ data }): Re
      /></Button>
       }
       {data.is_favorite === true &&
-      <Button type="button" className="bg-blue-base p-2 rounded-md" onClick={handleSave}> <Image
-      src="/icons/article-save.svg"
+      <Button type="button" className="bg-[#D3E8F4] p-2 rounded-md" onClick={handleDelete}> <Image
+      src="/icons/article-saved.svg"
       alt={"card-landing"}
       width={30}
       height={30}
@@ -96,7 +124,7 @@ export const GlimpseKnowledgeCard:FC<GlimpseKnowledgeCardProps> = ({ data }): Re
     {
       data.is_favorite === false &&
       <Button type="button" className="bg-gray-100 p-2 rounded-md" onClick={handleSave}> <Image
-      src="/icons/article-save.svg"
+      src="/icons/article-unsave.svg"
       alt={"card-landing"}
       width={30}
       height={30}
@@ -107,6 +135,6 @@ export const GlimpseKnowledgeCard:FC<GlimpseKnowledgeCardProps> = ({ data }): Re
     }
         </div>
       </section>
-    </Link>
+    
   );
 };

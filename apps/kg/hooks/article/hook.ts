@@ -1,9 +1,9 @@
 'use client';
 
 import { TMetaErrorResponse } from "@kampus-gratis/utils";
-import { useQuery, UseQueryResult } from "@tanstack/react-query";
+import { useMutation, UseMutationResult, useQuery, UseQueryResult } from "@tanstack/react-query";
 import { TArticleFavoritePayload, TArticleResponse, TuseArticleData } from "../../types/articles";
-import { articleDetailGetRequest, articleFavoriteGetRequest, articleFavoriteRequest, articleGetRequest, articleRelatedGetRequest } from "./request";
+import { articleDetailGetRequest, articleFavoriteDeleteRequest, articleFavoriteGetRequest, articleFavoriteRequest, articleGetRequest, articleRelatedGetRequest } from "./request";
 import { useRecoilState } from "recoil";
 import { articleDataState } from "../../recoil/atoms/article";
 import { TDetailArticleResponse } from "../../types/articlesDetail";
@@ -49,11 +49,38 @@ export const useGetArticleRelated = (id: string, limit: number): UseQueryResult<
     });
   };
 
-  export const useFavoriteArticle = (id: string): UseQueryResult<TArticleFavoritePayload, TMetaErrorResponse> => useQuery({
-    queryKey: ["article-favorite"],
-    queryFn: async () => await articleFavoriteRequest({article_id: id}),
-   
-})
+  // export const useFavoriteArticle = (id: string): UseQueryResult<TArticleFavoritePayload, TMetaErrorResponse> => {
+  //   return useQuery(["article-favorite", id], async () => {
+  //     if (!id) {
+  //       return null;
+  //     }
+  //     const response = await articleFavoriteRequest({ article_id: id });
+  //     articleFavoriteGetRequest()
+  //     return response.data; // Sesuaikan dengan struktur respons API Anda
+  //   });
+  // };
+
+  export const useFavoriteArticle = (): UseMutationResult<
+  TArticleResponse,
+  TMetaErrorResponse,
+  TArticleFavoritePayload
+> => {
+  return useMutation({
+    mutationKey: ['article-favorite-post'],
+    mutationFn: async (payload) => await articleFavoriteRequest(payload),
+  });
+};
+
+export const useFavoriteArticleDelete = (): UseMutationResult<
+  TArticleResponse,
+  TMetaErrorResponse,
+  { article_id: string } // Ubah parameter menjadi objek { article_id: string }
+> => {
+  return useMutation({
+    mutationKey: ['article-favorite-delete'],
+    mutationFn: async ({ article_id }) => await articleFavoriteDeleteRequest(String(article_id)),
+  });
+};
 
 export const useGetArticleFavorite = (): UseQueryResult<TArticleResponse, TMetaErrorResponse> => useQuery({
   queryKey: ["article-get-favorite"],

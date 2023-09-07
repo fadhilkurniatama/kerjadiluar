@@ -42,6 +42,7 @@ export type TArticleResponse = {
   code: number;
   status: string;
   message: string;
+  data,
   data: {
       data: TArticleItem[];
       page_size: number;
@@ -57,6 +58,7 @@ export type TuseArticleData = {
 }
 
 export type TArticleFavoritePayload = {
+
   article_id: string;
 }
 
@@ -64,6 +66,7 @@ export type TArticleFavoriteResponse = {
   code: number
   status: string
   message: string
+  data:any
 }
 
 

@@ -131,7 +131,7 @@ export const EventSection: FC = (): ReactElement => {
               />
             </div>
             <h1 className="text-sm text-neutral-800 dark:text-white/80 font-medium -mt-5">
-              Belum ada penugasan
+              Belum ada acara
             </h1>
           </section>
         </div>

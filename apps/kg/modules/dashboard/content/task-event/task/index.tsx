@@ -3,7 +3,7 @@ import { useDashboardData } from '../../../../../hooks/dashboard/hook';
 import { FC, ReactElement } from 'react';
 // Import Swiper React components
 import { Swiper, SwiperSlide } from 'swiper/react';
-
+import '../index.css';
 // Import Swiper styles
 import 'swiper/css';
 import 'swiper/css/pagination';
@@ -25,11 +25,23 @@ export const TaskSection: FC = (): ReactElement => {
     return date.toLocaleDateString('id-ID', options);
   }
 
+  function limitString(text: string, maxLength: number) {
+    if (text.length <= maxLength) {
+      return text;
+    } else {
+      return text.slice(0, maxLength - 3) + '...';
+    }
+  }
+
   return (
     <>
       {assignments !== null ? (
-        <section className="bg-white p-7 rounded-md shadow-sm w-full overflow-hidden">
-          <Swiper pagination={true} modules={[Pagination]} className="mySwiper">
+        <section className="bg-white p-7 rounded-md shadow-sm w-full overflow-hidden col-span-2">
+          <Swiper
+            pagination={true}
+            modules={[Pagination]}
+            className="mySwiper relative"
+          >
             {assignments?.map((assignment, index) => (
               <SwiperSlide key={index}>
                 <div key={index} className="">
@@ -40,9 +52,9 @@ export const TaskSection: FC = (): ReactElement => {
                     </p>
                   </section>
                   <section className="flex gap-4 mb-4 h-fit">
-                    <div className="w-[90px] h-[110px]">
+                    <div className="min-w-[90px] h-[110px]">
                       <Image
-                        src=""
+                        src="/images/dashboard/dummytask.png"
                         width={90}
                         height={110}
                         className="h-full w-full object-cover rounded-lg"
@@ -50,15 +62,15 @@ export const TaskSection: FC = (): ReactElement => {
                       />
                     </div>
                     <div className="flex flex-col justify-center">
-                      <h1 className="mb-2 text-start">
+                      <h1 className="mb-2 text-start ">
                         {assignment?.assignment_title}
                       </h1>
                       <section className="flex gap-2 items-start lg:items-center mb-2">
                         <div className="w-5 h-5 rounded-full bg-primary-100 flex items-center justify-center">
                           <MdNavigateNext className="text-primary-500" />
                         </div>
-                        <p className="text-xs lg:text-sm text-neutral-400">
-                          {assignment?.assignment_desc}
+                        <p className="text-xs lg:text-sm text-neutral-400 ">
+                          {limitString(assignment?.assignment_desc, 40)}
                         </p>
                       </section>
                       <section className="flex gap-2 items-start lg:items-centers">

@@ -16,22 +16,22 @@ export const LeaderboardEverDone: FC = (): ReactElement => {
           >
             {index === 0 ? (
               <Image
-                height={9}
-                width={9}
+                height={36}
+                width={36}
                 src={'/icons/medal1Icon.svg'}
                 alt="firstplace"
               />
             ) : index === 1 ? (
               <Image
-                height={9}
-                width={9}
+                height={36}
+                width={36}
                 src={'/icons/medal2Icon.svg'}
                 alt="secondPlace"
               />
             ) : index === 2 ? (
               <Image
-                height={9}
-                width={9}
+                height={36}
+                width={36}
                 src={'/icons/medal3Icon.svg'}
                 alt="thirdPlace"
               />

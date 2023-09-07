@@ -31,6 +31,8 @@ export const ProgressSection: FC = (): ReactElement => {
             {subjectProgress?.dataSubjects
               ?.slice(0, lengthData)
               ?.map((subject, i) => {
+                console.log(subject);
+
                 return (
                   <div
                     key={i}
@@ -38,7 +40,10 @@ export const ProgressSection: FC = (): ReactElement => {
                   >
                     <Image
                       className="rounded-lg w-[100px] h-[100px] object-cover"
-                      src={subject?.thumbnail}
+                      src={
+                        subject?.thumbnail ||
+                        '/images/dashboard/dummyCourse.png'
+                      }
                       width={100}
                       height={100}
                       alt="tes"

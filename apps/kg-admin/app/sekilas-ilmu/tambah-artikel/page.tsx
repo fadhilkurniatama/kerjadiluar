@@ -2,9 +2,28 @@
 import Button from '@/components/button/Button';
 import InputJPG from '@/components/input/jpg/InputJPG';
 import InputText from '@/components/input/text/InputText';
+import TextEditor from '@/components/texteditor/TextEditor';
 import BaseLayout from '@/modules/base/BaseLayout';
+import { useFormik } from 'formik';
+
+type MyFormik = {
+  id: string;
+  title: string;
+  content: string;
+  thumbnail: string;
+  slug: string;
+  author_id: string;
+  category_id: string;
+  updated_at: string;
+  created_at: string;
+};
 
 export default function TambahArtikelPage() {
+  // const formik = useFormik<MyFormik>({
+  //   initialValues: {title:'',content:'',category:'',tags:'',
+  //   },
+  // });
+
   return (
     <BaseLayout>
       <div className="absolute right-0 w-[calc(100%-300px)] top-[15%] ml-10">
@@ -42,6 +61,9 @@ export default function TambahArtikelPage() {
                 </div>
                 <div className="rounded-lg">
                   <InputJPG id="img" title="Blog Image" htmlfor="tags" />
+                </div>
+                <div>
+                  <TextEditor />
                 </div>
                 <div className="flex justify-end pt-3 space-x-5">
                   <button className="border px-4 rounded py-2">Batal</button>

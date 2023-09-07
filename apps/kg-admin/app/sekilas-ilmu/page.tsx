@@ -3,11 +3,10 @@ import BaseLayout from '@/modules/base/BaseLayout';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Pagination from '@/components/pagination/Pagination';
 import Table from '@/components/table/Table';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { IconEdit } from '@/components/icons/ic-edit';
 import { IconDelete } from '@/components/icons/ic-delete';
 import Button from '@/components/button/Button';
-import Link from 'next/link';
 import Searchbar from '@/components/searchbar/Searchbar';
 import { useArticle, useArticleData } from 'hooks/article/hook';
 
@@ -44,7 +43,7 @@ export default function SekilasIlmuPage() {
     <BaseLayout>
       <div className="absolute right-0 w-[calc(100%-300px)] top-[15%] ml-10">
         <div className="flex justify-between pr-[50px]">
-          <p className='font-bold'>Sekilas Ilmu</p>
+          <p className="font-bold">Sekilas Ilmu</p>
           <div className="flex">
             <Button
               plus="&#43;"

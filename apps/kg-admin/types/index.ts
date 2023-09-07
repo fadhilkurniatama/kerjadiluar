@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import { User } from 'next-auth';
-import { TMetaResponse} from './Meta';
+import { TMetaResponse } from './Meta';
 
 type dataSidebar = {
   title: string;
@@ -31,24 +31,12 @@ export type TJadwalMk = {
   position: 'vert' | 'hor';
 };
 
-export interface author {
-  full_name: string;
-}
-
 export type TArticleResponse = {
-  data: {
-    id: string;
-    title: string;
-    content: string;
-    thumbnail: string;
-    slug: string;
-    views: number;
-    created_at: string;
-    author: author;
-    category: string;
-    tags: string[];
-    is_favorite: boolean;
-  };
+  title: string;
+  content: string;
+  thumbnail: string;
+  category_id: string;
+  tags: string[];
 };
 
 export interface TButton {
@@ -107,6 +95,7 @@ export type TextInput = {
   placeholder: string;
   id: string;
   title: string;
+  name: string;
 };
 
 export type JPGInput = {
@@ -149,22 +138,30 @@ export type TRefreshTokenResponse = {
 
 export type TUserAdminData = {
   id: string;
-  full_name: string
-  user_name:string
-  avatar?: string
-  Roles: RoleAdmin[]
+  full_name: string;
+  user_name: string;
+  avatar?: string;
+  Roles: RoleAdmin[];
 };
 
 type RoleAdmin = {
-  id: string
-  name: string
-  UserRole: UserRoleAdmin[]
-}
+  id: string;
+  name: string;
+  UserRole: UserRoleAdmin[];
+};
 
 type UserRoleAdmin = {
-  id: string
-  user_id: string
-  role_id: string
-}
+  id: string;
+  user_id: string;
+  role_id: string;
+};
 
 export type TUserAdminDataResponse = TMetaResponse<TUserAdminData>;
+
+export type TFormAddArticle = {
+  title: string;
+  content: string;
+  thumbnail: string;
+  category_id: string;
+  tags: string;
+};

@@ -4,32 +4,17 @@ import InputJPG from '@/components/input/jpg/InputJPG';
 import InputText from '@/components/input/text/InputText';
 import TextEditor from '@/components/texteditor/TextEditor';
 import BaseLayout from '@/modules/base/BaseLayout';
+import { TFormAddArticle } from '@/types';
 import { useFormik } from 'formik';
 
-type MyFormik = {
-  id: string;
-  title: string;
-  content: string;
-  thumbnail: string;
-  slug: string;
-  author_id: string;
-  category_id: string;
-  updated_at: string;
-  created_at: string;
-};
-
 export default function TambahArtikelPage() {
-  const formik = useFormik<MyFormik>({
+  const formik = useFormik<TFormAddArticle>({
     initialValues: {
-      id: '',
       title: '',
       content: '',
       thumbnail: '',
-      slug: '',
-      author_id: '',
       category_id: '',
-      updated_at: '',
-      created_at: '',
+      tags: '',
     },
     onSubmit: () => {
       console.log('submit form');
@@ -48,26 +33,29 @@ export default function TambahArtikelPage() {
           <form>
             <div className="bg-white rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.12)] p-3">
               <div className="inline-block w-full">
-                <label htmlFor="judul-artikel">Judul Artikel</label>
-                <input
-                  type="text"
-                  id="judul-artikel"
-                  className="w-full pl-2 border-2 border-[#e5e5e5] py-2 rounded-md"
-                  placeholder="Masukkan Judul Artikel"
-                />
+                <div className="w-full border-[#e5e5e5] py-2 rounded-md">
+                  <InputText
+                    placeholder="Masukkan Judul Artikel"
+                    id="title"
+                    title="Judul Artikel"
+                    name="title"
+                  />
+                </div>
                 <div className="flex justify-evenly w-full pt-4 space-x-4">
                   <div className="inline-block w-full">
                     <InputText
-                      placeholder="ex : #tags1"
+                      placeholder="ex : #tags"
                       id="tags"
-                      title="Tags"
+                      title="tags"
+                      name="tags"
                     />
                   </div>
                   <div className="inline-block w-full">
                     <InputText
                       placeholder="Masukkan judul artikel"
                       title="Penulis"
-                      id="tags"
+                      id="penulis"
+                      name="penulis"
                     />
                   </div>
                 </div>

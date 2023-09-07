@@ -46,24 +46,24 @@ const Sidebar = ({ children, dataSidebar }: TSidebarProp) => {
               const handleClick = () => {
                 if (x.path === '/user') {
                   setOpenUser(!openUser);
-                  setOpenRencanaStudi(false)
-                  setOpenNilaiSertif(false)
-                  setOpenKonsulLayanan(false)
+                  setOpenRencanaStudi(false);
+                  setOpenNilaiSertif(false);
+                  setOpenKonsulLayanan(false);
                 } else if (x.path === '/rencana-studi') {
                   setOpenRencanaStudi(!openRencanaStudi);
-                  setOpenUser(false)
-                  setOpenNilaiSertif(false)
-                  setOpenKonsulLayanan(false)
+                  setOpenUser(false);
+                  setOpenNilaiSertif(false);
+                  setOpenKonsulLayanan(false);
                 } else if (x.path === '/nilai-sertifikat') {
                   setOpenNilaiSertif(!openNilaiSertif);
-                  setOpenRencanaStudi(false)
-                  setOpenUser(false)
-                  setOpenKonsulLayanan(false)
+                  setOpenRencanaStudi(false);
+                  setOpenUser(false);
+                  setOpenKonsulLayanan(false);
                 } else if (x.path === '/konsultasi-layanan') {
                   setOpenKonsulLayanan(!openKonsulLayanan);
-                  setOpenRencanaStudi(false)
-                  setOpenNilaiSertif(false)
-                  setOpenUser(false)
+                  setOpenRencanaStudi(false);
+                  setOpenNilaiSertif(false);
+                  setOpenUser(false);
                 }
               };
               return (

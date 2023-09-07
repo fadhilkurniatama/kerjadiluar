@@ -11,15 +11,11 @@ export const articleRequest = async (
 
 export const addArticle = async (): Promise<TArticleResponse> => {
   const { data } = await api.post(`/article/create`, {
-    id: '',
     title: '',
     content: '',
+    tags: '',
     thumbnail: '',
-    slug: '',
-    author_id: '',
     category_id: '',
-    updated_at: '',
-    created_at: '',
   });
   return data;
 };

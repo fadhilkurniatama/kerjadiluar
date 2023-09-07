@@ -6,7 +6,7 @@ const Popover = ({ title, menus }: TPopover) => {
   return (
     <div className="w-max flex flex-col absolute bg-white left-64 shadow-[0_8px_30px_rgb(0,0,0,0.12)] p-3 rounded-md z-50">
       <svg
-        className="absolute left-0 -ml-2 bottom-0 top-0 h-full -translate-y-9 -translate-x-1"
+        className="absolute left-0 -ml-3 top-3"
         width="15px"
         height="16px"
         viewBox="0 0 9 16"

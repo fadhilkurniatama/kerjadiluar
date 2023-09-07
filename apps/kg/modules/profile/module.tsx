@@ -26,16 +26,16 @@ export const ProfileModule: FC = (): ReactElement => {
   }
 
   return (
-    <div className="w-full bg-neutral-100  pb-20">
+    <div className="w-full px-6 md:px-14 lg:px-16 bg-neutral-100  pb-20">
       <section className="min-h-[120vh] w-full mx-auto max-w-[1440px]">
         <BreadCrumb
           items={ViewProfileBreadCumbs}
           textColor="text-version2-400"
         />
-        <header className="px-8 pb-6 md:px-14 lg:px-16">
+        <header className="pb-6">
           <h1 className="text-xl font-bold text-neutral-800">Profile</h1>
         </header>
-        <section className="grid grid-cols-1 gap-20 px-8 lg:grid-cols-3 md:px-14 lg:px-16">
+        <section className="grid grid-cols-1 gap-20 lg:grid-cols-3">
           <ProfileSidebar />
           <section className="col-span-2">
             {pathname === '/profile' && <ViewProfileModule />}

@@ -1,12 +1,12 @@
-import { FC, ReactElement, Fragment } from "react";
-import Link from "next/link";
-import { TBreadCrumbProps } from "./types";
-import { MdChevronRight } from "react-icons/md";
+import { FC, ReactElement, Fragment } from 'react';
+import Link from 'next/link';
+import { TBreadCrumbProps } from './types';
+import { MdChevronRight } from 'react-icons/md';
 
 export const BreadCrumb: FC<TBreadCrumbProps> = ({
   items,
-  textColor = "text-[#106FA4]",
-  bgColor = "bg-light",
+  textColor = 'text-[#106FA4]',
+  bgColor = 'bg-light',
 }): ReactElement => {
   return (
     <div
@@ -32,7 +32,9 @@ export const BreadCrumb: FC<TBreadCrumbProps> = ({
           } else {
             return (
               <Link key={index} href={crumb.link}>
-                <span className="text-neutral-500 font-[600] cursor-pointer">{crumb.name}</span>
+                <span className="text-neutral-500 font-[600] cursor-pointer">
+                  {crumb.name}
+                </span>
               </Link>
             );
           }

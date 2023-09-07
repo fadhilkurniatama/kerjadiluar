@@ -6,7 +6,7 @@ import { FC, ReactElement } from 'react';
 export const RelatedGlimpseKnowledgeCard: FC<any> = ({
   data,
 }): ReactElement => {
-  // console.log(data);
+  console.log(data);
 
   return (
     <Link href={`/sekilas-ilmu/${data.slug}`}>

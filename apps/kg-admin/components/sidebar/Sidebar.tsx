@@ -87,9 +87,9 @@ const Sidebar = ({ children, dataSidebar }: TSidebarProp) => {
                       )}
                     </>
                   )}
-                  {x.title?.includes('User') && (
+                  {x.title?.includes('Pengajuan') && (
                     <>
-                      {openUser && (
+                      {openPengajuan && (
                         <Popover title="Pengajuan" menus={menuPengajuanPopover} />
                       )}
                     </>
@@ -130,7 +130,8 @@ const Sidebar = ({ children, dataSidebar }: TSidebarProp) => {
                       x.path === '/user' ||
                       x.path === '/rencana-studi' ||
                       x.path === '/nilai-sertifikat' ||
-                      x.path === '/konsultasi-layanan'
+                      x.path === '/konsultasi-layanan' ||
+                      x.path === '/pengajuan'
                         ? pathname
                         : x.path
                     }

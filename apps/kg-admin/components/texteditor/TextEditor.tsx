@@ -1,9 +1,13 @@
 import 'draft-js/dist/Draft.css';
-
+import { Editor, EditorState } from 'draft-js';
+import { useState } from 'react';
 const TextEditor = () => {
+  const [editorState, setEditorState] = useState(() =>
+    EditorState.createEmpty()
+  );
   return (
-    <div>
-      <h1>Text Editor</h1>
+    <div className="border">
+      <Editor editorState={editorState} onChange={setEditorState} />
     </div>
   );
 };

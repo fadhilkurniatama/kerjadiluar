@@ -66,28 +66,26 @@ function MatakuliahPage() {
     },
   ];
   return (
-    <BaseLayout>
-      <div className="absolute right-0 w-[calc(100%-300px)] top-[15%] ml-10">
-        <div className="w-max-full mt-5 mb-16 pr-10">
-          <Breadcrumb items={mkPageBC} />
-          <div className="grid grid-cols-3 gap-10 mt-12">
-            {mkData.map((mk, i) => (
-              <div
-                key={i}
-                className="bg-white p-4 rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.12)]"
-              >
-                <Matakuliah
-                  image={mk.image}
-                  total_student={mk.total_student}
-                  title={mk.title}
-                  desc={mk.desc}
-                />
-              </div>
-            ))}
-          </div>
+    <div className="absolute right-0 w-[calc(100%-300px)] top-[15%] ml-10">
+      <div className="w-max-full mt-5 mb-16 pr-10">
+        <Breadcrumb items={mkPageBC} />
+        <div className="grid grid-cols-3 gap-10 mt-12">
+          {mkData.map((mk, i) => (
+            <div
+              key={i}
+              className="bg-white p-4 rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.12)]"
+            >
+              <Matakuliah
+                image={mk.image}
+                total_student={mk.total_student}
+                title={mk.title}
+                desc={mk.desc}
+              />
+            </div>
+          ))}
         </div>
       </div>
-    </BaseLayout>
+    </div>
   );
 }
 

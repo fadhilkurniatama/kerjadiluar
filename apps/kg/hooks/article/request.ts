@@ -4,14 +4,16 @@ import { TArticleFavoritePayload, TArticleFavoriteResponse, TArticleResponse } f
 import { TDetailArticleResponse } from '../../types/articlesDetail';
 
 export const articleGetRequest = async (
-  page: number,
+  page: string,
   limit: number,
   search: string
 ): Promise<TArticleResponse> => {
   const { data } = await api.get(
     `${ARTICLE_FILTER}?page=${page}&limit=${limit}&search=${search}&sort_by=TITLE`
   );
-  //    console.log(data);
+    console.log(page);
+    
+     console.log(data);
 
   return data;
 };

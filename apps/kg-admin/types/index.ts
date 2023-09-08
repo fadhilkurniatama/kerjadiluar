@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import { User } from 'next-auth';
-import { TMetaResponse} from './Meta';
+import { TMetaResponse, TMetaResponseSingle } from './Meta';
 
 type dataSidebar = {
   title: string;
@@ -149,22 +149,42 @@ export type TRefreshTokenResponse = {
 
 export type TUserAdminData = {
   id: string;
-  full_name: string
-  user_name:string
-  avatar?: string
-  Roles: RoleAdmin[]
+  full_name: string;
+  user_name: string;
+  avatar?: string;
+  Roles: RoleAdmin[];
 };
 
 type RoleAdmin = {
-  id: string
-  name: string
-  UserRole: UserRoleAdmin[]
-}
+  id: string;
+  name: string;
+  UserRole: UserRoleAdmin[];
+};
 
 type UserRoleAdmin = {
-  id: string
-  user_id: string
-  role_id: string
-}
+  id: string;
+  user_id: string;
+  role_id: string;
+};
 
 export type TUserAdminDataResponse = TMetaResponse<TUserAdminData>;
+
+type Users = {
+  id: string;
+  email: string;
+  full_name: string;
+  user_name: string;
+  avatar: string;
+  gender: string;
+  phone_number: string;
+  email_verified_at: string;
+  role: string;
+  created_at: string;
+  updated_at: string;
+};
+
+export type TUserData = {
+  users: Users[]
+}
+
+export type TUserDataResponse = TMetaResponseSingle<TUserData>;

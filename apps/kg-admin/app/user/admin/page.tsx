@@ -7,12 +7,12 @@ import { IconEdit } from '@/components/icons/ic-edit';
 import Searchbar from '@/components/searchbar/Searchbar';
 import Table from '@/components/table/Table';
 import BaseLayout from '@/modules/base/BaseLayout';
-import { useUserAdmin } from 'hooks/userAdmin/hook';
+import { useUser } from 'hooks/user/hook';
 import { useSession } from 'next-auth/react';
 import React from 'react';
 
 const UserAdminPage = () => {
-  const { data } = useUserAdmin();
+  const { data } = useUser();
   console.log(data);
   const { data: session, status } = useSession();
   console.log('session', session, status);
@@ -34,12 +34,12 @@ const UserAdminPage = () => {
             <Breadcrumb items={userAdminPageBC} />
             <div className="flex">
               <Button
-                plus="&#43;"
+                plus={true}
                 title="Pengguna"
                 buttonStyle="flex items-center justify-center bg-primary-base w-full px-3 rounded text-white"
                 onClick={undefined}
               />
-              <Searchbar placeholder="Cari Mahasiswa" />
+              <Searchbar placeholder="Cari Pengguna" />
             </div>
           </div>
           <div className="bg-white rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.12)] p-3">
@@ -51,20 +51,22 @@ const UserAdminPage = () => {
                 <th>Email</th>
                 <th>Action</th>
               </tr>
-              {data?.data?.map((user: any, i) => (
-                <tr key={user.id}>
-                  <td>{i+1}</td>
-                  <td>{user.full_name}</td>
-                  <td>{user.Roles.map((role : any) => role.name.toLowerCase())}</td>
-                  <td>admin1@gmail.com</td>
-                  <td>
-                    <div className="flex gap-3 justify-center items-center">
-                    <IconEdit />
-                    <IconDelete />
-                    </div>
-                  </td>
-                </tr>
-              ))}
+              {data?.data?.users
+                .filter((user: any) => user.role.includes('ADMIN'))
+                .map((user: any, i) => (
+                  <tr key={user.id}>
+                    <td>{i + 1}</td>
+                    <td>{user.full_name}</td>
+                    <td>{user.role.toLowerCase()}</td>
+                    <td>{user.email}</td>
+                    <td>
+                      <div className="flex justify-center gap-3 mx-6">
+                        <IconEdit />
+                        <IconDelete />
+                      </div>
+                    </td>
+                  </tr>
+                ))}
             </Table>
           </div>
         </div>

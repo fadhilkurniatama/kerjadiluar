@@ -12,115 +12,15 @@ import {
 } from '../../../hooks/administration/hook';
 import { Button, UploadField } from '@kampus-gratis/components/atoms';
 import { Accordion } from '@kampus-gratis/components/molecules';
+import { validationSchemaFileInformation } from '../../../config/validation/administration';
 
 export const FileInformation: FC = (): ReactElement => {
   const { setAdministrationStatus } = useAdministrationStatus();
   const { setFileStatus, getFileStatus } = useFileInformationStatus();
   const { getJobStatus } = useJobInformationStatus();
   const { getPrivateStatus } = usePrivateInformationStatus();
-  const MAX_FILE_SIZE = 3000000;
-  const ACCEPTED_IMAGE_TYPES = [
-    'image/jpeg',
-    'image/jpg',
-    'image/webp',
-    'application/pdf',
-  ];
-  const ACCEPTED_PDF_TYPES = ['application/pdf'];
 
-  const validationSchema = z.object({
-    id_card: z
-      .any()
-      .refine(
-        (files: File[]) => files !== undefined && files?.length >= 1,
-        'Harus ada file yang di upload.'
-      )
-      .refine(
-        (files: File[]) =>
-          files !== undefined && files?.[0]?.size <= MAX_FILE_SIZE,
-        'Ukuran maksimun adalah 3mb.'
-      )
-      .refine(
-        (files: File[]) => ACCEPTED_IMAGE_TYPES.includes(files?.[0].type),
-        'hanya menerima .jpg, .jpeg, dan .webp.'
-      ),
-    diploma_certificate: z
-      .any()
-      .refine(
-        (files: File[]) => files !== undefined && files?.length >= 1,
-        'Harus ada file yang di upload.'
-      )
-      .refine(
-        (files: File[]) =>
-          files !== undefined && files?.[0]?.size <= MAX_FILE_SIZE,
-        'Ukuran maksimun adalah 3mb.'
-      )
-      .refine(
-        (files: File[]) => ACCEPTED_PDF_TYPES.includes(files?.[0].type),
-        'hanya menerima .pdf'
-      ),
-    family_card: z
-      .any()
-      .refine(
-        (files: File[]) => files !== undefined && files?.length >= 1,
-        'Harus ada file yang di upload.'
-      )
-      .refine(
-        (files: File[]) =>
-          files !== undefined && files?.[0]?.size <= MAX_FILE_SIZE,
-        'Ukuran maksimun adalah 3mb.'
-      )
-      .refine(
-        (files: File[]) => ACCEPTED_IMAGE_TYPES.includes(files?.[0].type),
-        'hanya menerima .jpg, .jpeg, dan .webp.'
-      ),
-    photo: z
-      .any()
-      .refine(
-        (files: File[]) => files !== undefined && files?.length >= 1,
-        'Harus ada file yang di upload.'
-      )
-      .refine(
-        (files: File[]) =>
-          files !== undefined && files?.[0]?.size <= MAX_FILE_SIZE,
-        'Ukuran maksimun adalah 3mb.'
-      )
-      .refine(
-        (files: File[]) => ACCEPTED_IMAGE_TYPES.includes(files?.[0].type),
-        'hanya menerima .jpg, .jpeg, dan .webp.'
-      ),
-    transcript: z
-      .any()
-      .refine(
-        (files: File[]) => files !== undefined && files?.length >= 1,
-        'Harus ada file yang di upload.'
-      )
-      .refine(
-        (files: File[]) =>
-          files !== undefined && files?.[0]?.size <= MAX_FILE_SIZE,
-        'Ukuran maksimun adalah 3mb.'
-      )
-      .refine(
-        (files: File[]) => ACCEPTED_PDF_TYPES.includes(files?.[0].type),
-        'hanya menerima .pdf'
-      ),
-    letter_of_recommendation: z
-      .any()
-      .refine(
-        (files: File[]) => files !== undefined && files?.length >= 1,
-        'Harus ada file yang di upload.'
-      )
-      .refine(
-        (files: File[]) =>
-          files !== undefined && files?.[0]?.size <= MAX_FILE_SIZE,
-        'Ukuran maksimun adalah 3mb.'
-      )
-      .refine(
-        (files: File[]) => ACCEPTED_PDF_TYPES.includes(files?.[0].type),
-        'hanya menerima .pdf'
-      ),
-  });
-
-  type ValidationSchema = z.infer<typeof validationSchema>;
+  type ValidationSchema = z.infer<typeof validationSchemaFileInformation>;
   const { mutate } = useFileInformation();
   const { data } = useGetAllAdministration();
   const administrationData = data?.data?.file;
@@ -133,7 +33,7 @@ export const FileInformation: FC = (): ReactElement => {
     reset,
   } = useForm<ValidationSchema>({
     mode: 'all',
-    resolver: zodResolver(validationSchema),
+    resolver: zodResolver(validationSchemaFileInformation),
     defaultValues: {
       id_card: undefined,
       diploma_certificate: undefined,

@@ -11,16 +11,25 @@ import {
 } from '../../../../hooks/article/hook';
 import { usePathname } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
+import { useSession } from 'next-auth/react';
+import { useRouter } from 'next/navigation';
 
 interface GlimpseKnowledgeCardProps {
   data: TArticleItem;
   refetch?: () => void;
+  session?: any;
+  router?: any;
 }
 
 export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
   data,
   refetch,
 }): ReactElement => {
+  const { data: session, status } = useSession();
+  console.log('session', session, status);
+
+  const router = useRouter();
+
   const queryClient = useQueryClient();
   const [favoriteId, setFavoriteId] = useState<string>('');
   const date = new Date(data.created_at);
@@ -34,8 +43,12 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
 
   const { mutate: mutateFavoritePost } = useFavoriteArticle();
   const { mutate: mutateFavoriteDelete } = useFavoriteArticleDelete();
+  
 
   const handleSave = async () => {
+    if (!session) {
+      return router.push('/auth/login');
+    }
     mutateFavoritePost(
       {
         article_id: data.id,
@@ -63,7 +76,7 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
   };
 
   return (
-    <section className="flex flex-col border border-neutral-300 w-auto rounded-lg h-auto bg-white justify-between">
+    <section className="flex flex-col border border-neutral-300 w-auto rounded-lg h-[450px] bg-white justify-between">
       <Link href={`/sekilas-ilmu/${data.slug}`}>
         <div className="flex flex-col border-neutral-300 w-auto rounded-lg h-auto bg-white justify-between">
           <Image
@@ -71,8 +84,8 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
             alt={'card-landing'}
             width={282}
             height={208}
-            loading={'lazy'}
-            priority={false}
+            loading={'eager'}
+            priority={true}
             className="w-auto h-auto p-4"
           />
           <div className="flex flex-col p-[10px] px-4">
@@ -91,7 +104,7 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
                 </p>
               </div>
               <div>
-                <h1 className="text-black font-bold text-[18px]">
+                <h1 className="text-black font-bold text-[18px] overflow-hidden">
                   {data.title}
                 </h1>
               </div>

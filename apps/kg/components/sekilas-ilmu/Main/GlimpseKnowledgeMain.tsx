@@ -112,7 +112,7 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
         <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* <SuspenseError loadingFallback={<CardLoading />}> */}
           {getArticleData?.data?.data?.map((item: any) => (
-            <GlimpseKnowledgeCard key={item.id} data={item} refetch={refetchArticle} />
+            <GlimpseKnowledgeCard key={item.id} data={item} refetch={refetchArticle} session={session} router={router} />
           ))}
           {/* <GlimpseKnowledgeCard /> */}
           {/* </SuspenseError> */}
@@ -186,9 +186,6 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
       </main>
     );
   } else {
-    router.push('/auth/login');
-    return <>
-    <h1>Login Terlebih Dahulu...</h1>
-    </> 
+    return router.push('/auth/login') as any; 
   }
 };

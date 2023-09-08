@@ -9,7 +9,6 @@ export const ChoiceFaculty: FC = () => {
   const { getOptionFaculty } = useOptionFaculty();
   const { data } = useFaculty();
   const facultyData = data?.data;
-  //   console.log(facultyData);
 
   return (
     <main className="py-2 px-6 md:px-14 lg:px-16 bg-neutral-50 min-h-[220vh] w-full overflow-hidden">
@@ -45,7 +44,7 @@ export const ChoiceFaculty: FC = () => {
                     icon={
                       <div className="flex flex-row ">
                         <div className=" py-1 text-[#3EB449] px-2  text-[12px] rounded-[5px] justify-center bg-[#E3FBDA]">
-                          {x.majors_count} Program Study
+                          {x.major_count} Program Studi
                         </div>
                       </div>
                     }

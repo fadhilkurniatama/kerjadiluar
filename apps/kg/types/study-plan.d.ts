@@ -3,7 +3,7 @@ import { TMetaResponse } from '@kampus-gratis/utils';
 export type TFaculty = {
   id: string;
   name: string;
-  majors_count: number;
+  major_count: number;
   thumbnail: string;
   slug: string;
 };

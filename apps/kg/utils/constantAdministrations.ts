@@ -116,6 +116,21 @@ export const studyPlanBreadCumbs = [
   },
 ];
 
+export const studyProgramBreadcumbs = [
+  {
+    name: 'Home',
+    link: '/',
+  },
+  {
+    name: 'Fakultas',
+    link: '/rencana-studi',
+  },
+  {
+    name: 'Program Studi',
+    link: '/rencana-studi/fakultas/{id}',
+  },
+];
+
 export const studyContractBreadCumbs = [
   {
     name: 'Home',

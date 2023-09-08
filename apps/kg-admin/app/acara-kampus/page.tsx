@@ -1,3 +1,10 @@
+import BaseLayout from '@/modules/base/BaseLayout';
+import React from 'react';
+
 export default function AcaraKampusPage() {
-  return <div className="absolute top-[20%]">Ini Isi Acara Kampus</div>;
+  return (
+    <BaseLayout>
+      <div className="absolute top-[20%]">Ini Isi Acara Kampus</div>
+    </BaseLayout>
+  );
 }

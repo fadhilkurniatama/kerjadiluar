@@ -96,6 +96,7 @@ export type TextInput = {
   id: string;
   title: string;
   name: string;
+  onChange: (event: string) => void;
 };
 
 export type JPGInput = {

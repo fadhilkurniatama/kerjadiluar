@@ -1,5 +1,4 @@
 'use client';
-import Button from '@/components/button/Button';
 import InputJPG from '@/components/input/jpg/InputJPG';
 import InputText from '@/components/input/text/InputText';
 import TextEditor from '@/components/texteditor/TextEditor';
@@ -21,6 +20,11 @@ export default function TambahArtikelPage() {
     },
   });
 
+  const handleFormAddArticle = (event: any) => {
+    formik.setFieldValue(event?.target.title, event.target.values);
+    console.log(formik.values.title);
+  };
+
   return (
     <BaseLayout>
       <div className="absolute right-0 w-[calc(100%-300px)] top-[15%] ml-10">
@@ -39,6 +43,7 @@ export default function TambahArtikelPage() {
                     id="title"
                     title="Judul Artikel"
                     name="title"
+                    onChange={handleFormAddArticle}
                   />
                 </div>
                 <div className="flex justify-evenly w-full pt-4 space-x-4">
@@ -48,6 +53,7 @@ export default function TambahArtikelPage() {
                       id="tags"
                       title="tags"
                       name="tags"
+                      onChange={handleFormAddArticle}
                     />
                   </div>
                   <div className="inline-block w-full">
@@ -56,6 +62,7 @@ export default function TambahArtikelPage() {
                       title="Penulis"
                       id="penulis"
                       name="penulis"
+                      onChange={handleFormAddArticle}
                     />
                   </div>
                 </div>

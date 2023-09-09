@@ -6,7 +6,7 @@ const TextEditor = () => {
     EditorState.createEmpty()
   );
   return (
-    <div className="border">
+    <div className="border p-2">
       <Editor editorState={editorState} onChange={setEditorState} />
     </div>
   );

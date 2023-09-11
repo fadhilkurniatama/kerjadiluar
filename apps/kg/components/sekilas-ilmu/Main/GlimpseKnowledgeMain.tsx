@@ -13,59 +13,36 @@ import { useSession } from 'next-auth/react';
 export const GlimpseKnowledgeMain: FC = (): ReactElement => {
 
   const { data: session, status } = useSession();
-  console.log('session', session, status);
+  // console.log('session', session, status);
 
   const router = useRouter();
   const { setArticleData, getArticleData } = useArticleData();
+
   const [searchQuery, setSearchQuery] = useState<string>('');
   const pathname = usePathname();
 
-  console.log(searchQuery);
+  // console.log(searchQuery);
 
   // console.log(getArticleData);
 
-  const searchParams = useSearchParams();
-  const page = searchParams.get('page') || 1;
-  // const [page, setPage] = useState(Number(_page))
+  useEffect(() => {
+    
+  })
 
-  // const [articles, setArticles] = useState<TArticleResponse>("");
+  const searchParams = useSearchParams();
+  const page = searchParams.get('page') || '1';
+
+  console.log("page di params", page);
 
   const { data: articleData, refetch: refetchArticle } = useGetArticle(Number(page), 5, searchQuery);
-
-
 
   useEffect(() => {
     setArticleData(articleData as any);
   }, [articleData, setArticleData]);
 
-  //   useEffect(() => {
-  //     if(data) {
-  //       console.log('articles', data);
-
-  //       setArticles(data as any);
-  //     }
-  //   }, [data])
-  // console.log(data);
-
-  // useEffect(() => {
-  //   if (data) {
-  //     setArticleData(data);
-  //   }
-  // }, [data, setArticleData]);
-
-  // const handlePageChange =  (pageparams: number) => {
-  //   window.scrollTo(0, 0)
-  //   setPage(Number(pageparams))
-  //   console.log('page', pageparams);
-  //   refetch()
-  //   console.log( 'data', data);
-
-  //   router.push(`/sekilas-ilmu?page=${pageparams}`)
-  // }
-
   const handlePageChange = async (page: number) => {
     window.scrollTo(0, 0);
-    const { data } = await refetchArticle();
+    const {data} = await refetchArticle();
 
     router.push(`/sekilas-ilmu?page=${page}`);
   };
@@ -112,7 +89,7 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
         <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* <SuspenseError loadingFallback={<CardLoading />}> */}
           {getArticleData?.data?.data?.map((item: any) => (
-            <GlimpseKnowledgeCard key={item.id} data={item} refetch={refetchArticle} />
+            <GlimpseKnowledgeCard key={item.id} data={item} refetch={refetchArticle} session={session} router={router} />
           ))}
           {/* <GlimpseKnowledgeCard /> */}
           {/* </SuspenseError> */}
@@ -186,9 +163,7 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
       </main>
     );
   } else {
-    router.push('/auth/login');
-    return <>
-    <h1>Login Terlebih Dahulu...</h1>
-    </> 
+    const router = useRouter();
+    return router.push('/auth/login') as any; 
   }
 };

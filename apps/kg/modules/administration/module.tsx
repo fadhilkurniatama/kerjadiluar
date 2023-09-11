@@ -8,7 +8,7 @@ import { ContentAdministration } from './content-administration';
 export const AdministrationModule: FC = (): ReactElement => {
   return (
     <BaseLayout title="Administrasi">
-      <div className=" bg-[#F5F5F5] w-full pb-[249px]">
+      <div className=" bg-[#F5F5F5] w-full pb-[249px] ">
         <BreadCrumb items={administrationBreadCumbs} />
         <TitleAdministration />
         <ContentAdministration />

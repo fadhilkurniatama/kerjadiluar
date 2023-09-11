@@ -20,40 +20,16 @@ import {
   TextField,
 } from '@kampus-gratis/components/atoms';
 import { Accordion } from '@kampus-gratis/components/molecules';
+import { validationSchemaJobsInformation } from '../../../config/validation/administration';
 
 export const JobsInformation: FC = (): ReactElement => {
-  const schema = z.object({
-    father_name: z.string().min(1, { message: 'Nama ayah harus diisi' }),
-    father_occupation: z
-      .string()
-      .min(1, { message: 'Pekerjaan ayah harus diisi' }),
-    father_salary: z
-      .string()
-      .min(1, { message: 'Penghasilan ayah harus diisi' }),
-    mother_name: z.string().min(1, { message: 'Nama ibu harus diisi' }),
-    mother_occupation: z
-      .string()
-      .min(1, { message: 'Pekerjaan ibu harus diisi' }),
-    mother_salary: z
-      .string()
-      .min(1, { message: 'Penghasilan ibu harus diisi' }),
-    self_salary: z
-      .string()
-      .min(1, { message: 'Penghasilan sendiri harus diisi' }),
-    live_with: z.string().min(1, { message: 'Tinggal dengan harus diisi' }),
-    tuition_payer: z.string().min(1, { message: 'Biaya kuliah harus diisi' }),
-    self_occupation: z
-      .string()
-      .min(1, { message: 'Pekerjaan sendiri harus diisi' }),
-  });
-
   const { setJobStatus, getJobStatus } = useJobInformationStatus();
   const { getPrivateStatus } = usePrivateInformationStatus();
   const { mutate } = useFamilyInformation();
   const { data } = useGetAllAdministration();
   const administrationData = data?.data?.familial;
 
-  type ValidationSchema = z.infer<typeof schema>;
+  type ValidationSchema = z.infer<typeof validationSchemaJobsInformation>;
 
   const {
     control,
@@ -61,7 +37,7 @@ export const JobsInformation: FC = (): ReactElement => {
     formState: { isValid },
     reset,
   } = useForm<ValidationSchema>({
-    resolver: zodResolver(schema),
+    resolver: zodResolver(validationSchemaJobsInformation),
     mode: 'all',
     defaultValues: {
       father_name: '',

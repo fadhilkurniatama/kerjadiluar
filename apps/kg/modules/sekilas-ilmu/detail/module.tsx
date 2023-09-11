@@ -49,13 +49,18 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
     },
   ];
   return (
-    <section className="min-h-[100vh] bg-neutral-50/60 mt-3">
-      <BreadCrumb items={GlimpseKnowledgeBreadcumbs} />
-      <main className="grid grid-cols-3 px-8 md:px-14 lg:px-16 lg:gap-x-24">
+    <section className="min-h-[100vh] bg-neutral-50/60 mt-3 ">
+      <div className=''>
+      <BreadCrumb items={GlimpseKnowledgeBreadcumbs}/>
+      </div>
+      <div className='px-4 md:px-12 lg:px-14 lg:gap-x-24'>
+
+      <div className='max-w-[1440px] mx-auto'>
+      <main className="grid grid-cols-3 gap-x-8">
         <section className="col-span-3 lg:col-span-2">
           <h1 className="font-bold text-xl md:text-3xl">{detail?.title}</h1>
           <p
-            className={`text[12px] text-center bg-[#E5E5E5] font-semibold px-3 my-4 md:my-0 md:mt-4  w-[100px] rounded-md`}
+            className={`text[12px] text-center bg-[#E5E5E5] font-semibold px-3 my-4 md:my-0 md:mt-4 w-[100px] rounded-md`}
           >
             #
             {detail?.tags.map((tag) => {
@@ -68,7 +73,7 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
                 {detail?.author.full_name} - {detail?.created_at}
               </p>
               <div className="flex justify-end item-center py-4 md:py-0">
-                <div className="flex gap-1 pr-2">
+                <div className="flex gap-1 pr-4 md:pr-6">
                   <Image
                     src={'/icons/share.svg'}
                     width={20}
@@ -97,7 +102,7 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
                 className="object-fill"
               />
             </div>
-            <p className="py-4">{detail?.content}</p>
+            <p className="py-4 md:text-lg">{detail?.content}</p>
           </div>
         </section>
         <section className="col-span-3 lg:col-span-1 mt-6">
@@ -114,6 +119,9 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
           </div>
         </section>
       </main>
+      </div>
+      </div>
+      
     </section>
   );
 };

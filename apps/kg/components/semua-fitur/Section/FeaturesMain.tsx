@@ -20,15 +20,15 @@ const Features: FC = (): ReactElement => {
   return (
 
     
-    <section className="dark:bg-[#222529] w-full max-w-[1440px] mx-auto pb-10">
+    <section className="dark:bg-[#222529] w-full max-w-[1440px] mx-auto pb-10 relative">
       <div className="bg-[#106FA4] w-full max-w-[1440px] h-[300px] absolute">
 
       </div>
             
-      <div className="flex absolute z-0 top-24 left-0 lg:top-30">
+      <div className="flex absolute z-0 top-0 left-0 lg:top-30">
         <Image src={random} alt={"tes"} />
       </div>
-      <div className="flex absolute z-0 top-72 lg:top-56 md:top-48 right-0 md:right-0 lg:right-24 ">
+      <div className="flex absolute z-0 top-28 lg:top-20 md:top-14 right-0 md:right-0 lg:right-24 ">
         <Image src={random2} alt={"tes"} />
       </div>
       <div className="flex relative flex-col items-center mt-8">

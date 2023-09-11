@@ -49,11 +49,14 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
     },
   ];
   return (
-    <section className="min-h-[100vh] bg-neutral-50/60 mt-3 max-w-[1440px] mx-auto">
-      <div className='px-6 md:px-12 lg:px-14'>
+    <section className="min-h-[100vh] bg-neutral-50/60 mt-3 ">
+      <div className=''>
       <BreadCrumb items={GlimpseKnowledgeBreadcumbs}/>
       </div>
-      <main className="grid grid-cols-3 px-6 md:px-12 lg:px-14 lg:gap-x-24">
+      <div className='px-4 md:px-12 lg:px-14 lg:gap-x-24'>
+
+      <div className='max-w-[1440px] mx-auto'>
+      <main className="grid grid-cols-3 gap-x-8">
         <section className="col-span-3 lg:col-span-2">
           <h1 className="font-bold text-xl md:text-3xl">{detail?.title}</h1>
           <p
@@ -116,6 +119,9 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
           </div>
         </section>
       </main>
+      </div>
+      </div>
+      
     </section>
   );
 };

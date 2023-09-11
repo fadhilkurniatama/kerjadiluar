@@ -1,4 +1,7 @@
-import { USER_PROFILE_COMPLETE } from '@kampus-gratis/utils';
+import {
+  USER_PROFILE_COMPLETE,
+  USER_PROFILE_ME_AVATAR,
+} from '@kampus-gratis/utils';
 import { api } from '../../config/api/apiConfig';
 import {
   TAvatarPayload,
@@ -9,6 +12,7 @@ import {
   TPasswordResponse,
   TPasswordPayload,
 } from '../../types/profile';
+import { serialize } from 'object-to-formdata';
 
 export const profileRequest = async (): Promise<TUserDetailResponse> => {
   const { data } = await api.get('/user/profile/me');
@@ -31,7 +35,14 @@ export const UpdateUserProfile = async (
 export const UpdateAvatarProfile = async (
   payload: TAvatarPayload
 ): Promise<TAvatarResponse> => {
-  const { data } = await api.post('/user/profile/avatar', payload);
+  const { data } = await api({
+    method: 'put',
+    url: USER_PROFILE_ME_AVATAR,
+    headers: {
+      'Content-Type': 'multipart/form-data',
+    },
+    data: serialize(payload),
+  });
   return data;
 };
 

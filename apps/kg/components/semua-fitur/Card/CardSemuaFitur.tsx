@@ -24,14 +24,15 @@ const CardSemuaFitur: FC<TCardPropsSemuaFitur> = ({
     <>
       {href ? (
         <Link href={`${href}`}>
-          <div className={`${className} flex auto p-2 flex-col`} onClick={onClick}>
+          <div className={`${className} flex auto p-2 flex-col`} onClick={onClick} >
             {hasImage && (
               <Image
                 className={`object-cover ${imgStyle}`}
                 src={src}
                 alt="Picture of the author"
-                width={10}
-                height={10}
+                width={60}
+                height={60}
+              
               />
             )}
             {icon}

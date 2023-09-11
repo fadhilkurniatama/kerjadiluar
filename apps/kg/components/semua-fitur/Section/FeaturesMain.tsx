@@ -19,25 +19,25 @@ const Features: FC = (): ReactElement => {
 
   return (
 
-
+    
     <section className="dark:bg-[#222529] w-full max-w-[1440px] mx-auto pb-10">
-      <div className="bg-[#106FA4] w-full max-w-[1440px] h-[400px] absolute">
+      <div className="bg-[#106FA4] w-full max-w-[1440px] h-[300px] absolute">
 
       </div>
             
-      <div className="flex absolute z-0 top-30">
+      <div className="flex absolute z-0 top-24 left-0 lg:top-30">
         <Image src={random} alt={"tes"} />
       </div>
-      <div className="flex absolute z-0 top-56 right-24">
+      <div className="flex absolute z-0 top-72 lg:top-56 md:top-48 right-0 md:right-0 lg:right-24 ">
         <Image src={random2} alt={"tes"} />
       </div>
       <div className="flex relative flex-col items-center mt-8">
         <h1 className="font-bold text-[28px] text-center text-white">Fitur Kampus Gratis</h1>
-        <p className="text-white font-semibold text-[16px] max-w-1/2 text-center">
+        <p className="text-white font-semibold text-[16px] max-w-1/2 text-center px-4">
           Kembangkan keterampilan Kamu dengan kursus dan sertifikasi online di Kampus Gratis.
           Berbagai macam jenis materi tersedia.
         </p>
-        <div className="flex bg-white my-[36px] z-10 rounded-lg py-[16px] px-[26px] w-2/3 items-center">
+        <div className="flex bg-white my-[36px] z-10 rounded-lg py-[16px] px-[26px] w-4/5  items-center">
           <Image src={search} alt={"tes"} />
           <input
             type="text"
@@ -53,18 +53,19 @@ const Features: FC = (): ReactElement => {
           return (
             <div
               key={fitur.id}
-              className="lg:col-span-3 md:col-span-4 col-span-6 lg:py-[8px] md:py-[25px] py-[15px] rounded-lg bg-white z-10 "
+              className="lg:col-span-3 md:col-span-6 col-span-12 lg:py-[8px] md:py-[25px] py-[15px] rounded-lg bg-white z-10 "
             >
               <CardSemuaFitur
                 className="items-start justify-start flex "
                 href={fitur.slug}
                 hasImage={true}
                 src={fitur.icon}
-                imgStyle="lg:w-[80px] md:w-[80px] w-[40px]"
-                imgwidth={80}
+                imgStyle="ml-3 mb-2"
+                // imgwidth={80}
+                // imgheight={80}
               >
                 <div className="flex flex-col px-4">
-                  <h1 className="font-bold text-left dark:text-black lg:text-[16px] md:text-[16px] text-[10px]">
+                  <h1 className="font-bold text-left dark:text-black lg:text-[16px] md:text-[16px] text-[16px]">
                     {fitur.namaFitur}
                   </h1>
                   <p className="text-neutral-base text-sm w-full py-2">{fitur.desc}</p>

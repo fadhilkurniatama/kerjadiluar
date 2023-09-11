@@ -13,7 +13,7 @@ import {
 export type TSemuaFitur = {
     id: number;
     namaFitur: string;
-    icon: StaticImageData;
+    icon: string | StaticImageData;
     warna: string;
     slug: string;
     desc?: string;

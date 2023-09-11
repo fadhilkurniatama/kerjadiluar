@@ -21,7 +21,7 @@ export const SemuaFiturModule: FC = (): ReactElement => {
 
   return (
     <BaseLayout title="Semua Fitur">
-           <div className="w-full max-w-[1440px] mx-auto lg:px-14">
+           <div className="w-full max-w-[1440px] mx-auto px-6 lg:px-14">
     <BreadCrumb items={allFeatures} />
         </div>
    

@@ -36,8 +36,6 @@ export const useGetArticleDetail = (slug: string) => {
         return response;
       } catch (error) {
         router.push('/sekilas-ilmu');
-  
-        throw error;
       }
     });
   };

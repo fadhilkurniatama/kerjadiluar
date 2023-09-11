@@ -163,6 +163,7 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
       </main>
     );
   } else {
+    const router = useRouter();
     return router.push('/auth/login') as any; 
   }
 };

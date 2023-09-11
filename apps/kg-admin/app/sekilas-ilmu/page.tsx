@@ -18,9 +18,6 @@ export default function SekilasIlmuPage() {
   const router = useRouter();
 
   const page = searchParams.get('page') || '1';
-
-  console.log(page);
-
   const { data, refetch } = useArticle(page);
 
   useEffect(() => {
@@ -30,7 +27,7 @@ export default function SekilasIlmuPage() {
   const handlePageChange = async (page: number) => {
     window.scrollTo(0, 0);
     const { data } = await refetch();
-    console.log(data);
+    // console.log(data);
 
     router.push(`/sekilas-ilmu?page=${page}`);
   };

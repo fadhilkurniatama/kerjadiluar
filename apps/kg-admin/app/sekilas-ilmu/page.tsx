@@ -18,6 +18,12 @@ export default function SekilasIlmuPage() {
   const router = useRouter();
 
   const page = searchParams.get('page') || '1';
+<<<<<<< HEAD
+=======
+
+  // console.log(page);
+
+>>>>>>> 4ca08ce3b2051076105c4d12761cc43fcb59a41f
   const { data, refetch } = useArticle(page);
 
   useEffect(() => {

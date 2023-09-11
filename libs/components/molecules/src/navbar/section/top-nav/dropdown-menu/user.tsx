@@ -18,7 +18,7 @@ export const NavbarUserMenu: FC<TNavbarUserProps> = ({
               alt={'user avatar'}
               width={36}
               height={36}
-              className="bg-white h-9 w-9  flex text-neutral-600 items-center justify-center font-[700]"
+              className="bg-white h-9 w-9  flex text-neutral-600 items-center justify-center font-[700] object-cover bg-center"
             />
           ) : (
             <Avatar

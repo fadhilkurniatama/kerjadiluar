@@ -8,37 +8,40 @@ export const TitleAdministration: FC = (): ReactElement => {
   const getAdministrationStatus = data?.data;
 
   return (
-    <div className="title lg:px-20 px-5 w-full">
-      <h1 className="text-[20px] font-[600]  text-black md:text-left mb-7">
-        Administrasi
-      </h1>
-      <div
-        className={`${
-          getAdministrationStatus?.status === AdministrationStatus.NotSubmitted
-            ? 'bg-yellow-100'
-            : 'bg-primary-100'
-        } w-full flex items-center gap-x-4 px-4 py-2.5 rounded-lg`}
-      >
-        <RiErrorWarningFill
+    <div className="title px-8 md:px-14 lg:px-16 w-full">
+      <div className=" max-w-[1440px]  mx-auto">
+        <h1 className="text-[20px] font-[600]  text-black md:text-left mb-7">
+          Administrasi
+        </h1>
+        <div
           className={`${
             getAdministrationStatus?.status ===
             AdministrationStatus.NotSubmitted
-              ? 'text-yellow-500'
-              : 'text-primary-500'
-          } `}
-        />
-        <p
-          className={`${
-            getAdministrationStatus?.status ===
-            AdministrationStatus.NotSubmitted
-              ? 'text-yellow-500'
-              : 'text-primary-500'
-          } `}
+              ? 'bg-yellow-100'
+              : 'bg-primary-100'
+          } w-full flex items-center gap-x-4 px-4 py-2.5 rounded-lg`}
         >
-          {getAdministrationStatus?.status === AdministrationStatus.Pending
-            ? 'Menunggu Persetujuan Approve'
-            : 'Kamu harus mengisi administrasi untuk bisa mengambil rencana studi.'}
-        </p>
+          <RiErrorWarningFill
+            className={`${
+              getAdministrationStatus?.status ===
+              AdministrationStatus.NotSubmitted
+                ? 'text-yellow-500'
+                : 'text-primary-500'
+            } `}
+          />
+          <p
+            className={`${
+              getAdministrationStatus?.status ===
+              AdministrationStatus.NotSubmitted
+                ? 'text-yellow-500'
+                : 'text-primary-500'
+            } `}
+          >
+            {getAdministrationStatus?.status === AdministrationStatus.Pending
+              ? 'Menunggu Persetujuan Approve'
+              : 'Kamu harus mengisi administrasi untuk bisa mengambil rencana studi.'}
+          </p>
+        </div>
       </div>
     </div>
   );

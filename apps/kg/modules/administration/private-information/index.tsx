@@ -16,27 +16,10 @@ import {
   Button,
 } from '@kampus-gratis/components/atoms';
 import { useProfile } from '../../../hooks/profile/hook';
+import { validationSchemaPrivateInformation } from '../../../config/validation/administration';
 
 export const PrivateInformation: FC = (): ReactElement => {
-  const validationSchema = z.object({
-    full_name: z.string().min(1, { message: 'Nama lengkap harus diisi' }),
-    gender: z.string().min(1, { message: 'Jenis kelamin harus diisi' }),
-    phone_number: z.string().max(13).min(11, {
-      message: 'Nomor handphone harus diisi',
-    }),
-    birthdate: z.string().min(1, { message: 'Tanggal lahir harus diisi' }),
-    birthplace: z.string().min(1, { message: 'Tempat lahir harus diisi' }),
-    address: z.string().min(1, { message: ' Alamat harus diisi' }),
-    last_education: z
-      .string()
-      .min(1, { message: ' Pendidikan terakhir harus diisi' }),
-    nim: z.string().optional(),
-    university: z.string().optional(),
-    major: z.string().optional(),
-    semester: z.number().optional(),
-  });
-
-  type ValidationSchema = z.infer<typeof validationSchema>;
+  type ValidationSchema = z.infer<typeof validationSchemaPrivateInformation>;
 
   const { setPrivateStatus, getPrivateStatus } = usePrivateInformationStatus();
   const { setAdministrationStatus } = useAdministrationStatus();
@@ -52,7 +35,7 @@ export const PrivateInformation: FC = (): ReactElement => {
     formState: { isValid, errors },
     reset,
   } = useForm<ValidationSchema>({
-    resolver: zodResolver(validationSchema),
+    resolver: zodResolver(validationSchemaPrivateInformation),
     mode: 'all',
     defaultValues: {
       full_name: '',
@@ -110,7 +93,7 @@ export const PrivateInformation: FC = (): ReactElement => {
                 label={'Nama Lengkap'}
                 name="full_name"
                 placeholder={'Masukkan nama lengkap'}
-                defaultValue={getUserMe?.full_name}
+                // defaultValue={getUserMe?.full_name}
                 required
                 status={errors.full_name ? 'error' : 'none'}
                 message={errors.full_name?.message}

@@ -3,6 +3,7 @@ import {
   DataTable,
   OptionFaculty,
   OptionSubject,
+  TMajorResponse,
 } from '../../types/study-plan';
 import { atom, selectorFamily } from 'recoil';
 

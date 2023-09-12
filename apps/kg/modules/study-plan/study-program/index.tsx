@@ -2,34 +2,47 @@
 
 import Image from 'next/image';
 import { useMajorById } from '../../../hooks/study-plan/hook';
-import { useRouter } from 'next/navigation';
-import { FC, ReactElement, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import { Card } from '@kampus-gratis/components/molecules';
 import { MdClose } from 'react-icons/md';
 import { BsExclamationCircleFill } from 'react-icons/bs';
+import { formatString } from '../../../utils/constantStudyPlan';
+import { TMajor } from '../../../types/study-plan';
 
 type StudyProgramProps = {
   id: string;
   fakultas: string;
 };
 
-function formatString(inputString: string) {
-  const words = inputString.split('-');
-  const formattedWords = words.map((word) => {
-    return word.charAt(0).toUpperCase() + word.slice(1);
-  });
-  return formattedWords.join(' ');
-}
-
 export const StudyProgram: FC<StudyProgramProps> = ({
   id: id_fakultas,
   fakultas,
 }) => {
-  const router = useRouter();
-  // const { id_fakultas } = router.query;
   const { data } = useMajorById(id_fakultas as string);
-  const majorData = data?.data;
-  console.log(majorData);
+
+  const [studyProgram, setStudyProgram] = useState<TMajor[] | undefined>(
+    data?.data
+  );
+
+  const [query, setQuery] = useState<string>('');
+
+  useEffect(() => {
+    if (data) {
+      setStudyProgram(data.data);
+    }
+  }, [data]);
+
+  const filterStudyProgram = (input: string) => {
+    if (studyProgram && input.trim() !== '') {
+      const filteredPrograms = studyProgram.filter((program) =>
+        program.name.toLowerCase().includes(input.toLowerCase())
+      );
+      setStudyProgram(filteredPrograms);
+    } else {
+      // If query is empty, show all studyProgram
+      setStudyProgram(data?.data);
+    }
+  };
 
   const [isClose, setClose] = useState(false);
   return (
@@ -52,10 +65,13 @@ export const StudyProgram: FC<StudyProgramProps> = ({
               />
               <input
                 type={'text'}
-                // value={query}
+                value={query}
                 className="w-full bg-transparent focus:outline-none"
                 placeholder="Cari Program Studi"
-                // onChange={(event) => setQuery(event.target.value)}
+                onChange={(event) => {
+                  setQuery(event.target.value);
+                  filterStudyProgram(event.target.value);
+                }}
               />
             </div>
           </div>
@@ -72,28 +88,31 @@ export const StudyProgram: FC<StudyProgramProps> = ({
             Kamu hanya bisa mengambil satu(1) program studi
           </span>
           <span className="absolute top-0 bottom-0 right-0 px-4 py-3">
-            <MdClose className="text-gray-500 w-7 h-7" />
+            <MdClose
+              className="text-gray-500 w-7 h-7"
+              onClick={() => setClose(true)}
+            />
           </span>
         </div>
-        <div className="grid grid-cols-1 gap-4 pb-40 lg:grid-cols-4">
-          <>
-            {majorData?.length === 0 ? (
-              <div className="flex flex-col justify-center w-screen h-screen ga lg:items-center ">
-                <div className="hidden w-auto h-auto p-1 bg-gray-100 rounded-full lg:flex dark:bg-gray-600 lg:p-4">
-                  <Image
-                    src={'/icons/study-plan/data-kosong.png'}
-                    width={200}
-                    height={200}
-                    alt="simulasi-null"
-                  />
-                </div>
-                <h1 className="text-xl font-bold">
-                  Tidak Ada Data Program Studi
-                </h1>
+        <>
+          {studyProgram?.length === 0 ? (
+            <div className="flex flex-col justify-center h-[60vh]  items-center ">
+              <div className="hidden w-auto h-auto p-1 bg-gray-100 rounded-full lg:flex dark:bg-gray-600 lg:p-4">
+                <Image
+                  src={'/icons/rencana-studi/data-kosong.png'}
+                  width={200}
+                  height={200}
+                  alt="simulasi-null"
+                />
               </div>
-            ) : (
-              <>
-                {majorData?.map((x, i) => (
+              <h1 className="text-xl font-bold">
+                Tidak Ada Data Program Studi
+              </h1>
+            </div>
+          ) : (
+            <>
+              <div className="grid grid-cols-1 gap-4 pb-40 lg:grid-cols-4">
+                {studyProgram?.map((x, i) => (
                   <Card
                     href={'/kontrak-krs/' + x.id}
                     key={i}
@@ -120,10 +139,10 @@ export const StudyProgram: FC<StudyProgramProps> = ({
                     </div>
                   </Card>
                 ))}
-              </>
-            )}
-          </>
-        </div>
+              </div>
+            </>
+          )}
+        </>
       </div>
     </div>
   );

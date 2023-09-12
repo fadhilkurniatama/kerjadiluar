@@ -13,7 +13,7 @@ const FacultyPage = ({
   const { id, fakultas } = params;
   return (
     <BaseLayout title="Pilih Program Studi">
-      <BreadCrumb bgColor="bg-white" items={studyProgramBreadCumbs} />
+      <BreadCrumb bgColor="bg-neutral-50" items={studyProgramBreadCumbs} />
       <StudyProgram id={id} fakultas={fakultas} />
     </BaseLayout>
   );

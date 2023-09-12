@@ -4,7 +4,7 @@ import { TArticleFavoritePayload, TArticleFavoriteResponse, TArticleResponse } f
 import { TDetailArticleResponse } from '../../types/articlesDetail';
 
 export const articleGetRequest = async (
-  page: string,
+  page: number,
   limit: number,
   search: string
 ): Promise<TArticleResponse> => {
@@ -62,11 +62,28 @@ export const articleFavoriteDeleteRequest = async (
 }
 
 
-  export const articleFavoriteGetRequest = async (): Promise<TArticleResponse> => {
-    const { data } = await api.get(`${ARTICLE_FAVORITE}`);
-   console.log(data);
-   
-    
-    return data;
+// export const articleFavoriteGetRequest = async (): Promise<TArticleResponse> => {
+//   try {
+//     const { data } = await api.get(`${ARTICLE_FAVORITE}`);
+//     console.log(data);
+//     return data;
+//   } catch (error) {
+//     // Handle errors appropriately
+//     throw error;
+//   }
+// }
 
-}
+export const articleFavoriteGetRequest = async (
+  page: number,
+  limit: number,
+  search: string
+): Promise<TArticleResponse> => {
+  const { data } = await api.get(
+    `${ARTICLE_FAVORITE}?page=${page}&limit=${limit}&search=${search}&sort_by=TITLE`
+  );
+    console.log(limit);
+    
+     console.log(data);
+
+  return data;
+};

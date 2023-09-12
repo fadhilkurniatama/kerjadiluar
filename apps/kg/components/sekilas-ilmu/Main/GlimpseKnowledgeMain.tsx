@@ -4,7 +4,7 @@ import { FC, ReactElement, useEffect, useState } from 'react';
 import { GlimpseKnowledgeCard } from './Card/GlimpseKnowledgeCard';
 // import { GlimpseKnowledgeSearch } from "./Search/GlimpseKnowledgeMain";
 import Link from 'next/link';
-import { useArticleData, useGetArticle, useGetArticleFavorite } from '../../../hooks/article/hook';
+import { useArticleData, useArticleFavoriteData, useGetArticle, useGetArticleFavorite } from '../../../hooks/article/hook';
 
 import Pagination from '../../general/pagination';
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
@@ -24,10 +24,6 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
   // console.log(searchQuery);
 
   // console.log(getArticleData);
-
-  useEffect(() => {
-    
-  })
 
   const searchParams = useSearchParams();
   const page = searchParams.get('page') || '1';
@@ -54,7 +50,37 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
   };
 
   
+  const { setArticleFavoriteData, getArticleFavoriteData } = useArticleFavoriteData();
 
+  const { data: favoriteData, refetch: refetchFavorite, error: favoriteDataError } = useGetArticleFavorite(Number(page), 5, searchQuery);
+
+  useEffect(() => {
+    setArticleFavoriteData(favoriteData as any);
+  }, [favoriteData, setArticleFavoriteData]);
+
+  const handlePageFavoriteChange = async (page: number) => {
+    window.scrollTo(0, 0);
+    const {data} = await refetchFavorite();
+
+    router.push(`/sekilas-ilmu/favorite?page=${page}`);
+  };
+
+  const handleChangeFavorite = (e: any) => {
+    setSearchQuery(e.target.value);
+    refetchFavorite();
+    router.push(`/sekilas-ilmu/favorite?page=1`);
+  };
+
+
+  if (favoriteDataError) {
+    // Handle error
+    return <div>Error: {favoriteData?.message}</div>;
+  }
+
+  if (!favoriteData) {
+    // Data is still loading
+    return <div>Loading...</div>;
+  }
 
   if (pathname === '/sekilas-ilmu') {
     return (
@@ -105,18 +131,9 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
         )}
       </main>
     );
-  } else if (pathname === '/sekilas-ilmu/favorite' && session) {
-    const { data: favoriteData, refetch: refetchFavorite, error: favoriteDataError } = useGetArticleFavorite();
-    if (favoriteDataError) {
-      // Handle error
-      return <div>Error: {favoriteData?.message}</div>;
-    }
-  
-    if (!favoriteData) {
-      // Data is still loading
-      return <div>Loading...</div>;
-    }
-    console.log("favorite article", favoriteData);
+  } else if (pathname === '/sekilas-ilmu/favorite') {
+   
+    // console.log("favorite article", favoriteData);
     return (
       <main className="px-8 pb-20 md:px-14 lg:px-16">
         <section className="bg-neutral-100 h-[56px] mb-10 mt-10 w-full rounded-md shadow-sm">
@@ -127,7 +144,7 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
               className="w-full text-sm bg-neutral-100 text-neutral-700 focus:outline-none"
               placeholder="Cari Mata Kuliah"
               value={searchQuery}
-              onChange={handleChange}
+              onChange={handleChangeFavorite}
             />
           </div>
         </section>
@@ -147,23 +164,26 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
         </section>
         <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* <SuspenseError loadingFallback={<CardLoading />}> */}
-          {favoriteData?.data?.map((item: any) => (
-            <GlimpseKnowledgeCard key={item.id} data={item} refetch={refetchFavorite} />
-          ))}
+          {getArticleFavoriteData?.data?.data?.map((item: any) => {
+            // console.log(item.id);
+            return (
+              <GlimpseKnowledgeCard key={item.id} data={item} refetch={refetchFavorite}/>
+            )
+             
+  })}
           {/* <GlimpseKnowledgeCard /> */}
           {/* </SuspenseError> */}
         </section>
-        {/* <section>
+        <section>
           <Pagination
-            onPageChange={handlePageChange}
-            totalPages={Number(articleData?.data?.max_page)}
+            onPageChange={handlePageFavoriteChange}
+            totalPages={Number(favoriteData?.data?.max_page)}
             currentPage={Number(page)}
           />
-        </section> */}
+        </section>
       </main>
     );
   } else {
-    const router = useRouter();
-    return router.push('/auth/login') as any; 
+    return null as any; 
   }
 };

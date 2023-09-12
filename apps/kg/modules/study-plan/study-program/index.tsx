@@ -26,6 +26,8 @@ export const StudyProgram: FC<StudyProgramProps> = ({
 
   const [query, setQuery] = useState<string>('');
 
+  console.log(data);
+
   useEffect(() => {
     if (data) {
       setStudyProgram(data.data);
@@ -114,7 +116,7 @@ export const StudyProgram: FC<StudyProgramProps> = ({
               <div className="grid grid-cols-1 gap-4 pb-40 lg:grid-cols-4">
                 {studyProgram?.map((x, i) => (
                   <Card
-                    href={'/kontrak-krs/' + x.id}
+                    href={'/rencana-studi/kontrak-krs/' + x.id}
                     key={i}
                     className="px-3 rounded-lg "
                     hasImage={true}

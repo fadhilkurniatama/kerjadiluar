@@ -1,4 +1,7 @@
-import { STUDENT_SUBJECT_MAJOR_CONTRACTS } from '@kampus-gratis/utils';
+import {
+  STUDENT_MAJOR_ENROLL,
+  STUDENT_SUBJECT_MAJOR_CONTRACTS,
+} from '@kampus-gratis/utils';
 import { api } from '../../config/api/apiConfig';
 import {
   TFacultyResponse,
@@ -31,11 +34,9 @@ export const majorContractRequest = async (
 };
 
 export const majorEnrollRequest = async (
-  id: TMajorEnrollParams
+  id: string
 ): Promise<TMajorEnrollResponse> => {
-  const { data } = await api.post(
-    `${STUDENT_SUBJECT_MAJOR_CONTRACTS}/${id}/contracts`
-  );
+  const { data } = await api.post(`${STUDENT_MAJOR_ENROLL}/${id}/enroll`);
 
   return data;
 };

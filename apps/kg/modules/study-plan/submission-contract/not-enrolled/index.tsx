@@ -3,17 +3,32 @@
 import Image from 'next/image';
 import {
   useDataMajorContract,
+  useMajorContract,
+  useMajorEnroll,
   usePopupConfirmCardStudy,
 } from '../../../../hooks/study-plan/hook';
 import { FC, Fragment } from 'react';
 import { PopupModal } from '@kampus-gratis/components/molecules';
 
-export const NotEnrolled: FC = () => {
+export const NotEnrolled = ({ id }: { id: string }) => {
   const { setPopupStatus, getPopupStatus } = usePopupConfirmCardStudy();
   const { getMajorContractData } = useDataMajorContract();
 
   const majorData = getMajorContractData?.dataMajor;
   const subjectData = getMajorContractData?.dataSubjects;
+
+  const { mutate } = useMajorEnroll();
+  const { refetch } = useMajorContract(id);
+  //   console.log(id);
+
+  const handleMajorContract = async () => {
+    mutate(id, {
+      onSuccess: () => {
+        setPopupStatus(false);
+        refetch();
+      },
+    });
+  };
 
   return (
     <div className="flex flex-col max-w-[1440px] mx-auto">
@@ -183,6 +198,9 @@ export const NotEnrolled: FC = () => {
           <button
             className="lg:w-[230px] lg:h-[56px] w-[110px] h-[56px] bg-[#106FA4] rounded-[8px] text-white"
             type={'button'}
+            onClick={() => {
+              handleMajorContract();
+            }}
             // page={'/kontrak-krs/detail'}
           >
             Konfirmasi

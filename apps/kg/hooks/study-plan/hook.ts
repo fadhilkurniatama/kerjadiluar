@@ -78,7 +78,7 @@ export const useDataMajorContract = (): TuseMajorContractData => {
 export const useMajorEnroll = (): UseMutationResult<
   TMajorEnrollResponse,
   TMetaErrorResponse,
-  TMajorEnrollParams,
+  string,
   unknown
 > => {
   // const { data: session } = useSession();

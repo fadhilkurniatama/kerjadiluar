@@ -7,6 +7,7 @@ import {
 } from '../../../hooks/study-plan/hook';
 import { FC, ReactElement, useEffect } from 'react';
 import { NotEnrolled } from './not-enrolled';
+import { Enrolled } from './enrolled';
 
 type Props = {
   id: string;
@@ -14,7 +15,7 @@ type Props = {
 
 export const SubmissionContractStudy: FC<Props> = ({ id }): ReactElement => {
   const { setMajorContractData } = useDataMajorContract();
-  const { data } = useMajorContract(id);
+  const { data, refetch } = useMajorContract(id);
 
   useEffect(() => {
     if (data) {
@@ -24,7 +25,8 @@ export const SubmissionContractStudy: FC<Props> = ({ id }): ReactElement => {
 
   return (
     <main className="py-2 px-6 md:px-14 lg:px-16 bg-neutral-50 min-h-[150vh] w-full overflow-hidden">
-      {!data?.data?.studentTakenMajor && <NotEnrolled />}
+      {!data?.data?.studentTakenMajor && <NotEnrolled id={id} />}
+      {data?.data?.studentTakenMajor && <Enrolled id={id} />}
     </main>
   );
 };

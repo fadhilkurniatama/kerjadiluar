@@ -132,3 +132,16 @@ export type TuseMajorContractData = {
   getMajorContractData: StudentSubjectContract;
   setMajorContractData: (val: StudentSubjectContract) => void;
 };
+
+export interface MajorResponse {
+  id: string;
+  student_id: string;
+  major_id: string;
+  semester_id: string;
+  status: string;
+  updated_at: string;
+  created_at: string;
+  deleted_at: any;
+}
+
+export type TMajorEnrollResponse = TMetaResponseSingle<TMajorResponse>;

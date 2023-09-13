@@ -6,6 +6,7 @@ import {
   TFacultyResponse,
   TMajorResponse,
   TStudentSubjectContractResponse,
+  TuseMajorContractData,
 } from '../../types/study-plan';
 import { useSession } from 'next-auth/react';
 import { TMetaErrorResponse } from '@kampus-gratis/utils';
@@ -17,6 +18,7 @@ import {
 import { useRecoilState } from 'recoil';
 import {
   PopupModalConfirmCard,
+  dataMajorContractState,
   dataStudyCardState,
   dataTableState,
   optionFacultyState,
@@ -54,6 +56,15 @@ export const useMajorContract = (
     queryKey: ['get-major-contract', id],
     queryFn: async () => await majorContractRequest(id),
   });
+};
+
+export const useDataMajorContract = (): TuseMajorContractData => {
+  const [get, set] = useRecoilState(dataMajorContractState);
+
+  return {
+    getMajorContractData: get,
+    setMajorContractData: (val) => set(val),
+  };
 };
 
 type OptionFacultyTypes = {

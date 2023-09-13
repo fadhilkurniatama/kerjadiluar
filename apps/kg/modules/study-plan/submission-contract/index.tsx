@@ -4,6 +4,7 @@ import Image from 'next/image';
 import {
   useDataCard,
   useDataTable,
+  useMajorContract,
   usePopupConfirmCardStudy,
 } from '../../../hooks/study-plan/hook';
 import { FC, Fragment, ReactElement } from 'react';
@@ -18,11 +19,17 @@ export const SubmissionContractStudy: FC<Props> = ({ id }): ReactElement => {
   const { getDataCard } = useDataCard();
   const { setPopupStatus, getPopupStatus } = usePopupConfirmCardStudy();
 
+  const { data } = useMajorContract(id);
+
+  const majorData = data?.data?.dataMajor;
+  const subjectData = data?.data?.dataSubjects;
+  // console.log(data);
+
   return (
     <main className="py-2 px-6 md:px-14 lg:px-16 bg-neutral-50 min-h-[220vh] w-full overflow-hidden">
       <div className="flex flex-col max-w-[1440px] mx-auto">
         <div className="flex py-4 w-[100%]">
-          <div className="flex flex-col py-4 pb-4">
+          <div className="flex flex-col py-4 pb-4 w-full">
             <div className="flex gap-6">
               <h1 className="flex items-center justify-center text-xl font-semibold lg:text-2xl">
                 Pengajuan Kartu Rencana Study
@@ -37,16 +44,38 @@ export const SubmissionContractStudy: FC<Props> = ({ id }): ReactElement => {
               </div>
             </div>
             {/*isi span dari API */}
-            {getDataCard.map((x, i) => (
-              <p key={i} className="flex py-2 lg:text-xl text-md">
-                <div className="flex w-full jutify-start">
-                  <span>{x.label}</span>
-                </div>
-                <div className="flex items-start justify-start w-full">
-                  <span> : {x.desc}</span>
-                </div>
-              </p>
-            ))}
+            <div className="flex py-2 lg:text-xl text-md">
+              <div className="flex w-[300px] jutify-start">
+                <span>Jurusan</span>
+              </div>
+              <div className="flex items-start justify-start w-full">
+                <span> : {majorData?.name}</span>
+              </div>
+            </div>
+            <div className="flex py-2 lg:text-xl text-md">
+              <div className="flex w-[300px] jutify-start">
+                <span>Semester saat ini</span>
+              </div>
+              <div className="flex items-start justify-start w-full">
+                <span> : {majorData?.current_semester}</span>
+              </div>
+            </div>
+            <div className="flex py-2 lg:text-xl text-md">
+              <div className="flex w-[300px] jutify-start">
+                <span>Total SKS</span>
+              </div>
+              <div className="flex items-start justify-start w-full">
+                <span> : {majorData?.credit_count}</span>
+              </div>
+            </div>
+            <div className="flex py-2 lg:text-xl text-md">
+              <div className="flex w-[300px] jutify-start">
+                <span>Kepala Prodi</span>
+              </div>
+              <div className="flex items-start justify-start w-full">
+                <span> : {majorData?.head_of_major}</span>
+              </div>
+            </div>
           </div>
         </div>
         <div className="flex items-center justify-end ">
@@ -66,18 +95,18 @@ export const SubmissionContractStudy: FC<Props> = ({ id }): ReactElement => {
               <div className="bg-gray-100 text-center md:text-[16px] rounded-md p-3 font-semibold col-span-1 lg:text-[16px] text-[12px] dark:bg-transparent">
                 No.
               </div>
-              <div className="lg:flex md:flex md:gap-[4px] md:text-[16px] lg:gap-[4px] bg-gray-100 lg:text-start text-center py-3 font-semibold col-span-3 lg:text-[16px] text-[12px] dark:bg-transparent">
+              <div className="lg:flex md:flex md:gap-[4px] md:text-[16px] lg:gap-[4px] bg-gray-100 lg:text-start text-center py-3 font-semibold col-span-6 lg:text-[16px] text-[12px] dark:bg-transparent">
                 <p>Mata</p>
                 <p> Kuliah</p>
               </div>
-              <div className="lg:flex md:flex md:gap-[4px] md:text-[16px] lg:gap-[4px] bg-gray-100 lg:text-start text-center py-3 font-semibold col-span-2 lg:text-[16px] text-[12px] dark:bg-transparent">
+              <div className="lg:flex md:flex md:gap-[4px] md:text-[16px] lg:gap-[4px] bg-gray-100 lg:text-start text-center py-3 font-semibold col-span-1 lg:text-[16px] text-[12px] dark:bg-transparent">
                 <p>Kode </p>
                 <p>Matkul</p>
               </div>
-              <div className="bg-gray-100 lg:text-start text-center py-3 font-semibold col-span-2 lg:text-[16px] text-[12px] dark:bg-transparent">
+              <div className="bg-gray-100 lg:text-start text-center py-3 font-semibold col-span-1 lg:text-[16px] text-[12px] dark:bg-transparent">
                 SKS
               </div>
-              <div className="bg-gray-100 lg:text-start text-center py-3 font-semibold col-span-2 lg:text-[16px] md:text-[16px] text-[12px] dark:bg-transparent">
+              <div className="bg-gray-100 lg:text-start text-center py-3 font-semibold col-span-1 lg:text-[16px] md:text-[16px] text-[12px] dark:bg-transparent">
                 Semester
               </div>
               <div className="lg:flex md:flex md:gap-[4px] lg:gap-[4px] bg-gray-100 lg:text-start text-center py-3 font-semibold col-span-2 md:text-[16px] lg:text-[16px] text-[12px] dark:bg-transparent">
@@ -85,36 +114,41 @@ export const SubmissionContractStudy: FC<Props> = ({ id }): ReactElement => {
                 <p>Pertemuan</p>
               </div>
 
-              {getDataTable.map((x, i) => (
+              {subjectData?.map((x, i) => (
                 <Fragment key={i}>
                   <div
                     key={i}
                     className="p-3 text-center border-t border-[#E5E5E5] dark:divide-gray-700 col-span-1 lg:text-[16px] md:text-[16px] text-[12px] flex items-center justify-center"
                   >
-                    {x.no}
+                    {i + 1}
                   </div>
-                  <div className="border-t border-[#E5E5E5] dark:divide-gray-700 col-span-3 lg:text-[16px] md:text-[16px] text-[12px] flex items-center justify-center">
+                  <div className="border-t border-[#E5E5E5] dark:divide-gray-700 col-span-6 lg:text-[16px] md:text-[16px] text-[12px] flex items-center justify-center">
                     <div className="w-full p-4 flex flex-col lg:flex-row  lg:justify-center lg:gap-4">
-                      <Image src={x.img} alt="User" width={60} height={60} />
-                      <div className="flex flex-col w-full">
-                        <h1 className="font-bold text-start ">{x.matkul}</h1>
+                      <Image
+                        src={x.thumbnail || '/icons/rencana-studi/example1.svg'}
+                        alt="User"
+                        width={60}
+                        height={60}
+                      />
+                      <div className="flex flex-col w-full truncate text-ellipsis">
+                        <h1 className="font-bold text-start ">{x.name}</h1>
                         <p className="text-gray-400 text-start">
-                          {x.jmlh_mahasiswa} Mahasiswa terdaftar
+                          {x.enrolled_count} Mahasiswa terdaftar
                         </p>
                       </div>
                     </div>
                   </div>
+                  <div className="border-t border-[#E5E5E5] dark:divide-gray-700 col-span-1 lg:text-[16px] md:text-[16px] text-[12px] lg:text-start text-center flex items-center justify-start">
+                    {x.subject_code || '-'}
+                  </div>
+                  <div className="border-t border-[#E5E5E5] dark:divide-gray-700 col-span-1 lg:text-[16px] md:text-[16px] text-[12px] lg:text-start text-center flex items-center justify-center lg:justify-start">
+                    {x.credit} SKS
+                  </div>
+                  <div className="border-t border-[#E5E5E5] dark:divide-gray-700 col-span-1 lg:text-[16px] md:text-[16px] text-[12px] lg:text-start text-center flex items-center justify-center lg:justify-start">
+                    {x.current_semester}
+                  </div>
                   <div className="border-t border-[#E5E5E5] dark:divide-gray-700 col-span-2 lg:text-[16px] md:text-[16px] text-[12px] lg:text-start text-center flex items-center justify-start">
-                    {x.kode_matkul}
-                  </div>
-                  <div className="border-t border-[#E5E5E5] dark:divide-gray-700 col-span-2 lg:text-[16px] md:text-[16px] text-[12px] lg:text-start text-center flex items-center justify-center lg:justify-start">
-                    {x.jmlh_sks} SKS
-                  </div>
-                  <div className="border-t border-[#E5E5E5] dark:divide-gray-700 col-span-2 lg:text-[16px] md:text-[16px] text-[12px] lg:text-start text-center flex items-center justify-center lg:justify-start">
-                    {x.semester}
-                  </div>
-                  <div className="border-t border-[#E5E5E5] dark:divide-gray-700 col-span-2 lg:text-[16px] md:text-[16px] text-[12px] lg:text-start text-center flex items-center justify-start">
-                    {x.jmlh_pertemuan} Pertemuan
+                    {x.session_count} Pertemuan
                   </div>
                 </Fragment>
               ))}

@@ -1,3 +1,4 @@
+import { STUDENT_SUBJECT_MAJOR_CONTRACTS } from '@kampus-gratis/utils';
 import { api } from '../../config/api/apiConfig';
 import {
   TFacultyResponse,
@@ -21,7 +22,7 @@ export const majorContractRequest = async (
   id: string
 ): Promise<TStudentSubjectContractResponse> => {
   const { data } = await api.get(
-    `STUDENT_SUBJECT_MAJOR_CONTRACTS/${id}/contracts`
+    `${STUDENT_SUBJECT_MAJOR_CONTRACTS}/${id}/contracts`
   );
 
   return data;

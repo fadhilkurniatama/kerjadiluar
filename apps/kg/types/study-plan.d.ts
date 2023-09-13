@@ -1,4 +1,4 @@
-import { TMetaResponse } from '@kampus-gratis/utils';
+import { TMetaResponse, TMetaResponseSingle } from '@kampus-gratis/utils';
 
 export type TFaculty = {
   id: string;
@@ -126,4 +126,4 @@ export type StudentSubjectContract = {
 };
 
 export type TStudentSubjectContractResponse =
-  TMetaResponse<StudentSubjectContract>;
+  TMetaResponseSingle<StudentSubjectContract>;

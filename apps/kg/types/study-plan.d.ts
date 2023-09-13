@@ -99,3 +99,31 @@ export type DataTable = {
   waktu: string;
   waktu_selesai: string;
 };
+
+export interface DataMajor {
+  id: string;
+  name: string;
+  current_semester: number;
+  credit_count: number;
+  head_of_major: string;
+}
+
+export interface DataSubject {
+  id: string;
+  name: string;
+  thumbnail: string;
+  enrolled_count: number;
+  subject_code: string;
+  credit: number;
+  current_semester: number;
+  session_count: number;
+}
+
+export type StudentSubjectContract = {
+  studentTakenMajor: boolean;
+  dataMajor: DataMajor;
+  dataSubjects: DataSubject[];
+};
+
+export type TStudentSubjectContractResponse =
+  TMetaResponse<StudentSubjectContract>;

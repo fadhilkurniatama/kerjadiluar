@@ -26,8 +26,6 @@ export const StudyProgram: FC<StudyProgramProps> = ({
 
   const [query, setQuery] = useState<string>('');
 
-  console.log(data);
-
   useEffect(() => {
     if (data) {
       setStudyProgram(data.data);

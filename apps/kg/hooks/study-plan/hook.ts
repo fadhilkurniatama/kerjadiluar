@@ -4,6 +4,7 @@ import {
   DataTable,
   OptionFaculty,
   TFacultyResponse,
+  TMajorEnrollResponse,
   TMajorResponse,
   TStudentSubjectContractResponse,
   TuseMajorContractData,
@@ -13,6 +14,7 @@ import { TMetaErrorResponse } from '@kampus-gratis/utils';
 import {
   facultyRequest,
   majorContractRequest,
+  majorEnrollRequest,
   majorGetByIdRequest,
 } from './request';
 import { useRecoilState } from 'recoil';
@@ -65,6 +67,17 @@ export const useDataMajorContract = (): TuseMajorContractData => {
     getMajorContractData: get,
     setMajorContractData: (val) => set(val),
   };
+};
+
+export const useMajorEnroll = (
+  id: string
+): UseQueryResult<TMajorEnrollResponse, TMetaErrorResponse> => {
+  const { data: session } = useSession();
+  return useQuery({
+    enabled: !!session,
+    queryKey: ['get-major-enroll', id],
+    queryFn: async () => await majorEnrollRequest(id),
+  });
 };
 
 type OptionFacultyTypes = {

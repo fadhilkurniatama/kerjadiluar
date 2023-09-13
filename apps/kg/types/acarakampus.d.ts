@@ -6,8 +6,14 @@ type TMetaItem = {
   status: string;
   message: string;
 };
-type TMetaResponse<T> = {
-  data: Array<T>;
+type TMetaResponse = {
+  data: {
+    current_page: number;
+    events: Array<TEventItem>;
+    max_page: number;
+    page_size: number;
+    total_data: number;
+  };
 } & TMetaItem;
 
 export type TEventItem = {
@@ -26,7 +32,7 @@ export type TEventItem = {
   type_event: string;
 };
 
-export type TEventResponse = TMetaResponse<TEventItem>;
+export type TEventResponse = TMetaResponse<Array<TEventItem>>;
 
 export interface CardListProps {
   slug?: string;

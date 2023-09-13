@@ -7,9 +7,9 @@ export const AcaraKampusSideBar: FC<SideBarProps> = ({
   active,
 }): ReactElement => {
   return (
-    <div className="flex flex-col gap-[36px] w-[339px] ">
-      <div className="flex flex-col gap-[24px] bg-primary-500 text-white rounded px-5 py-2">
-        <h1 className="text-[28px] font-[600]">Acara Kampus</h1>
+    <div className="flex flex-col gap-[36px] w-[339px]">
+      <div className="flex flex-col bg-primary-500 text-white rounded px-5 py-3">
+        <h1 className="text-[28px] font-bold">Acara Kampus</h1>
         <p className="text-[18px] font-[400]">
           Pilih dan ikuti beragam webinar seru dan menarik dari Kampus Gratis
         </p>

@@ -127,3 +127,8 @@ export type StudentSubjectContract = {
 
 export type TStudentSubjectContractResponse =
   TMetaResponseSingle<StudentSubjectContract>;
+
+export type TuseMajorContractData = {
+  getMajorContractData: StudentSubjectContract;
+  setMajorContractData: (val: StudentSubjectContract) => void;
+};

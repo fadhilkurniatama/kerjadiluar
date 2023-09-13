@@ -26,7 +26,7 @@ export const SubmissionContractStudy: FC<Props> = ({ id }): ReactElement => {
   // console.log(data);
 
   return (
-    <main className="py-2 px-6 md:px-14 lg:px-16 bg-neutral-50 min-h-[220vh] w-full overflow-hidden">
+    <main className="py-2 px-6 md:px-14 lg:px-16 bg-neutral-50 min-h-[150vh] w-full overflow-hidden">
       <div className="flex flex-col max-w-[1440px] mx-auto">
         <div className="flex py-4 w-[100%]">
           <div className="flex flex-col py-4 pb-4 w-full">

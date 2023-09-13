@@ -1,9 +1,15 @@
-import { UseQueryResult, useQuery } from '@tanstack/react-query';
+import {
+  UseMutationResult,
+  UseQueryResult,
+  useMutation,
+  useQuery,
+} from '@tanstack/react-query';
 import {
   DataCard,
   DataTable,
   OptionFaculty,
   TFacultyResponse,
+  TMajorEnrollParams,
   TMajorEnrollResponse,
   TMajorResponse,
   TStudentSubjectContractResponse,
@@ -69,14 +75,16 @@ export const useDataMajorContract = (): TuseMajorContractData => {
   };
 };
 
-export const useMajorEnroll = (
-  id: string
-): UseQueryResult<TMajorEnrollResponse, TMetaErrorResponse> => {
-  const { data: session } = useSession();
-  return useQuery({
-    enabled: !!session,
-    queryKey: ['get-major-enroll', id],
-    queryFn: async () => await majorEnrollRequest(id),
+export const useMajorEnroll = (): UseMutationResult<
+  TMajorEnrollResponse,
+  TMetaErrorResponse,
+  TMajorEnrollParams,
+  unknown
+> => {
+  // const { data: session } = useSession();
+  return useMutation({
+    mutationKey: ['post-major-enroll'],
+    mutationFn: async (id) => await majorEnrollRequest(id),
   });
 };
 

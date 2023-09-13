@@ -145,3 +145,7 @@ export interface MajorResponse {
 }
 
 export type TMajorEnrollResponse = TMetaResponseSingle<TMajorResponse>;
+
+export type TMajorEnrollParams = {
+  id: string;
+};

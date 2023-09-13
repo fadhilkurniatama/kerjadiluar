@@ -3,8 +3,25 @@ import {
   DataTable,
   OptionFaculty,
   OptionSubject,
+  StudentSubjectContract,
+  TMajorResponse,
 } from '../../types/study-plan';
 import { atom, selectorFamily } from 'recoil';
+
+export const dataMajorContractState = atom<StudentSubjectContract>({
+  key: 'data-major-contract-state',
+  default: {
+    studentTakenMajor: false,
+    dataMajor: {
+      id: 'string',
+      name: 'string',
+      current_semester: 0,
+      credit_count: 0,
+      head_of_major: 'string',
+    },
+    dataSubjects: [],
+  },
+});
 
 export const optionFacultyState = atom<Array<OptionFaculty>>({
   key: 'option-faculty-state',

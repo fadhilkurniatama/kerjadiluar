@@ -1,17 +1,32 @@
-import { UseQueryResult, useQuery } from '@tanstack/react-query';
+import {
+  UseMutationResult,
+  UseQueryResult,
+  useMutation,
+  useQuery,
+} from '@tanstack/react-query';
 import {
   DataCard,
   DataTable,
   OptionFaculty,
   TFacultyResponse,
+  TMajorEnrollParams,
+  TMajorEnrollResponse,
   TMajorResponse,
+  TStudentSubjectContractResponse,
+  TuseMajorContractData,
 } from '../../types/study-plan';
 import { useSession } from 'next-auth/react';
 import { TMetaErrorResponse } from '@kampus-gratis/utils';
-import { facultyRequest, majorGetByIdRequest } from './request';
+import {
+  facultyRequest,
+  majorContractRequest,
+  majorEnrollRequest,
+  majorGetByIdRequest,
+} from './request';
 import { useRecoilState } from 'recoil';
 import {
   PopupModalConfirmCard,
+  dataMajorContractState,
   dataStudyCardState,
   dataTableState,
   optionFacultyState,
@@ -37,6 +52,39 @@ export const useMajorById = (
     enabled: !!session,
     queryKey: ['get-major-by-id', id],
     queryFn: async () => await majorGetByIdRequest(id as string),
+  });
+};
+
+export const useMajorContract = (
+  id: string
+): UseQueryResult<TStudentSubjectContractResponse, TMetaErrorResponse> => {
+  const { data: session } = useSession();
+  return useQuery({
+    enabled: !!session,
+    queryKey: ['get-major-contract', id],
+    queryFn: async () => await majorContractRequest(id),
+  });
+};
+
+export const useDataMajorContract = (): TuseMajorContractData => {
+  const [get, set] = useRecoilState(dataMajorContractState);
+
+  return {
+    getMajorContractData: get,
+    setMajorContractData: (val) => set(val),
+  };
+};
+
+export const useMajorEnroll = (): UseMutationResult<
+  TMajorEnrollResponse,
+  TMetaErrorResponse,
+  string,
+  unknown
+> => {
+  // const { data: session } = useSession();
+  return useMutation({
+    mutationKey: ['post-major-enroll'],
+    mutationFn: async (id) => await majorEnrollRequest(id),
   });
 };
 

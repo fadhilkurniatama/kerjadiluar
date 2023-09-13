@@ -5,10 +5,15 @@ import {
   OptionFaculty,
   TFacultyResponse,
   TMajorResponse,
+  TStudentSubjectContractResponse,
 } from '../../types/study-plan';
 import { useSession } from 'next-auth/react';
 import { TMetaErrorResponse } from '@kampus-gratis/utils';
-import { facultyRequest, majorGetByIdRequest } from './request';
+import {
+  facultyRequest,
+  majorContractRequest,
+  majorGetByIdRequest,
+} from './request';
 import { useRecoilState } from 'recoil';
 import {
   PopupModalConfirmCard,
@@ -37,6 +42,17 @@ export const useMajorById = (
     enabled: !!session,
     queryKey: ['get-major-by-id', id],
     queryFn: async () => await majorGetByIdRequest(id as string),
+  });
+};
+
+export const useMajorContract = (
+  id: string
+): UseQueryResult<TStudentSubjectContractResponse, TMetaErrorResponse> => {
+  const { data: session } = useSession();
+  return useQuery({
+    enabled: !!session,
+    queryKey: ['get-major-contract', id],
+    queryFn: async () => await majorContractRequest(id),
   });
 };
 

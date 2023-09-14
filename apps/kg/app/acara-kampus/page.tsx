@@ -10,8 +10,8 @@ import { constantAcaraKampus } from 'apps/kg/utils/constantAcaraKampus';
 const AcaraKampusPage: NextPage = (): ReactElement => {
   return (
     <BaseLayout>
+      <BreadCrumb items={constantAcaraKampus} />
       <div className=" bg-neutral-100">
-        <BreadCrumb items={constantAcaraKampus} />
         <AcaraKampusModule />
       </div>
     </BaseLayout>

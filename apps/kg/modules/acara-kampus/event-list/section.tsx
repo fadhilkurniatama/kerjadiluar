@@ -1,5 +1,4 @@
 import { FC, Fragment, ReactElement, useEffect } from 'react';
-import { AcaraKampusSideBar } from '../sidebar/module';
 import { CardList } from 'apps/kg/components/card-list';
 import { SearchBar } from 'apps/kg/components/searchbar';
 import { useAcaraKampus, useGetEvent } from 'apps/kg/hooks/acarakampus/hooks';
@@ -7,12 +6,14 @@ import { StaticImageData } from 'next/image';
 import Pagination from 'apps/kg/components/general/pagination';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { TEventItem } from 'apps/kg/types/acarakampus';
+import { AcaraKampusSideBar } from 'apps/kg/components/acarakampus/sidebar';
 
 export const EventList: FC = (): ReactElement => {
+  const { getAcaraKampus, setAcaraKampus } = useAcaraKampus();
+
   const searchParams = useSearchParams();
   const page = searchParams.get('page') || '1';
   const { data, refetch } = useGetEvent(page);
-  const { getAcaraKampus, setAcaraKampus } = useAcaraKampus();
   console.log(data);
 
   const router = useRouter();
@@ -25,12 +26,12 @@ export const EventList: FC = (): ReactElement => {
 
   const handlePageChange = async (page: number) => {
     window.scrollTo(0, 0);
-    router.push(`/event?page=${page}`);
     const data = await refetch;
+    router.push(`/acara-kampus?page=${page}`);
   };
   return (
     <Fragment>
-      <div className="flex flex-col md:flex gap-4 lg:gap-0 lg:flex-row">
+      <div className="flex flex-col gap-4 md:flex-row lg:gap-0 lg:flex-row">
         <div className="flex justify-center md:justify-start lg:justify-start lg:basis-1/3">
           <AcaraKampusSideBar active="EventList" />
         </div>
@@ -49,7 +50,7 @@ export const EventList: FC = (): ReactElement => {
                   date={item.date_start}
                 />
               ))
-              .slice(0, 4)}
+              .slice(0, 10)}
           </div>
           <Pagination
             currentPage={Number(page)}

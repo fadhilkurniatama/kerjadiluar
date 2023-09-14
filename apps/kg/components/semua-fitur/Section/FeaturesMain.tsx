@@ -1,8 +1,5 @@
 'use client';
 import { FC, ReactElement } from "react";
-import search from "../../../public/icons/semua-fitur/search.svg";
-import random from "../../../public/icons/semua-fitur/random.svg";
-import random2 from "../../../public/icons/semua-fitur/random2.svg";
 import Image from "next/image";
 import { useRecoilState, useRecoilValue } from "recoil";
 
@@ -26,10 +23,10 @@ const Features: FC = (): ReactElement => {
       </div>
             
       <div className="flex absolute z-0 top-0 left-0 lg:top-30">
-        <Image src={random} alt={"tes"} />
+        <Image src="/icons/semua-fitur/random.svg" alt={"tes"} width={0} height={0} style={{width: "100%", height:"auto"}}/>
       </div>
       <div className="flex absolute z-0 top-28 lg:top-20 md:top-14 right-0 md:right-0 lg:right-24 ">
-        <Image src={random2} alt={"tes"} />
+        <Image src="/icons/semua-fitur/random2.svg" alt={"tes"} width={0} height={0} style={{width: "100%", height:"auto"}}/>
       </div>
       <div className="flex relative flex-col items-center mt-8">
         <h1 className="font-bold text-[28px] text-center text-white">Fitur Kampus Gratis</h1>
@@ -38,7 +35,7 @@ const Features: FC = (): ReactElement => {
           Berbagai macam jenis materi tersedia.
         </p>
         <div className="flex bg-white my-[36px] z-10 rounded-lg py-[16px] px-[26px] w-4/5  items-center">
-          <Image src={search} alt={"tes"} />
+          <Image src="/icons/semua-fitur/search.svg" alt={"tes"} width={20} height={20}/>
           <input
             type="text"
             placeholder="Cari Fitur"

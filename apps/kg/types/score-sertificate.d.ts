@@ -1,4 +1,4 @@
-import { TMetaResponse } from '@kampus-gratis/utils';
+import { TMetaResponse, TMetaResponseSingle } from '@kampus-gratis/utils';
 
 export type ContentLayoutTypes = {
   children: ReactNode;
@@ -32,3 +32,57 @@ export type certificateTypes = {
   type: string;
   urlDownload: string;
 };
+
+export type TScoreResponse = TMetaResponseSingle<TScore>;
+
+export interface TScore {
+  semestrial_average: SemestrialAverage
+  semestrial_reports: SemestrialReports
+  transcript_report: TranscriptReport
+}
+
+export interface SemestrialAverage {
+  semester_grades: SemesterGrade[]
+  average_gpa: string
+}
+
+export interface SemesterGrade {
+  semester: number
+  credit_count: number
+  passed_credit_count: number
+  gpa: string
+}
+
+export interface SemestrialReports {
+  semestrial_grades: SemestrialGrade[]
+}
+
+export interface SemestrialGrade {
+  semester: number
+  subjects: Subject[]
+}
+
+export interface Subject {
+  subject_code: string
+  subject_name: string
+  credit: number
+  score_letter: string
+  score_gpa: string
+  score: number
+  enroll_status: string
+}
+
+export interface TranscriptReport {
+  subjects: Subject2[]
+  cumulative_gpa: string
+}
+
+export interface Subject2 {
+  subject_code: string
+  subject_name: string
+  credit: number
+  score_letter: string
+  score_gpa: string
+  score: number
+  enroll_status: string
+}

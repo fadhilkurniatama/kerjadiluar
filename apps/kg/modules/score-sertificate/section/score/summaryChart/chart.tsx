@@ -21,6 +21,7 @@ ChartJS.register(
   LineElement,
   Filler,
 );
+import { dataNilai } from '../../../constant';
 
 const labels = [
   "Semester 1",
@@ -32,12 +33,15 @@ const labels = [
   "Semester 7",
   "Semester 8",
 ];
+
+const dataScore = dataNilai.semestrial_average.semester_grades.map((item) => item.gpa)
+
 const dataLine = {
   labels: labels,
   datasets: [
     {
       label: "IPK",
-      data: [3.0, 2.5, 3.0, 4.0, 3.59, 0, 0, 0],
+      data: dataScore,
       borderColor: "white",
       tension: 0.1,
       fill: true,

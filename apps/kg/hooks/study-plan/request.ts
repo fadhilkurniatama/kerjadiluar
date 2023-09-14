@@ -5,7 +5,6 @@ import {
 import { api } from '../../config/api/apiConfig';
 import {
   TFacultyResponse,
-  TMajorEnrollParams,
   TMajorEnrollResponse,
   TMajorResponse,
   TStudentSubjectContractResponse,

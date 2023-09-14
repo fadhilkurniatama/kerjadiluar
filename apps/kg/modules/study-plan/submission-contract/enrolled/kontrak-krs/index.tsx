@@ -108,6 +108,7 @@ export const SubmissionContractTable: FC<MoveProps> = ({ onClick, onMove }) => {
                   } dark:divide-gray-700 col-span-2 lg:text-[16px] md:text-[16px] text-[12px] lg:text-start text-center flex items-center justify-start`}
                 >
                   <button
+                    onClick={() => setPopupStatus(true)}
                     className={`flex gap-2 items-center p-4 font-semibold text-blue-600 `}
                   >
                     <BiPlusCircle className="w-6 h-6" />

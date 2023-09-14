@@ -149,3 +149,46 @@ export type TMajorEnrollResponse = TMetaResponseSingle<TMajorResponse>;
 export type TMajorEnrollParams = {
   id: string;
 };
+
+export interface Pending {
+  subjects: any[];
+  total_credit: number;
+}
+
+export interface Ongoing {
+  subjects: any[];
+  total_credit: number;
+}
+
+export interface Draft {
+  subjects: Subject[];
+  total_credit: number;
+}
+
+export interface Subject {
+  id: string;
+  name: string;
+  thumbnail: string;
+  subject_code: string;
+  credit: number;
+  current_semester: number;
+  date_taken: any;
+  date_finished: any;
+  proof: any;
+}
+
+export interface Rejected {
+  subjects: any[];
+  total_credit: number;
+}
+
+export interface StudentSubjectPlanResponse {
+  pending: Pending;
+  ongoing: Ongoing;
+  draft: Draft;
+  rejected: Rejected;
+  total_plan_credit: number;
+}
+
+export type TStudentSubjectPlanResponse =
+  TMetaResponseSingle<StudentSubjectPlanResponse>;

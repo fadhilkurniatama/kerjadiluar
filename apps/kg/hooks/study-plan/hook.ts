@@ -5,11 +5,7 @@ import {
   useQuery,
 } from '@tanstack/react-query';
 import {
-  DataCard,
-  DataTable,
-  OptionFaculty,
   TFacultyResponse,
-  TMajorEnrollParams,
   TMajorEnrollResponse,
   TMajorResponse,
   TStudentSubjectContractResponse,
@@ -25,11 +21,11 @@ import {
 } from './request';
 import { useRecoilState } from 'recoil';
 import {
+  PopupModalAddStudy,
   PopupModalConfirmCard,
+  PopupModalConfirmStatus,
+  PopupModalSuccessConversi,
   dataMajorContractState,
-  dataStudyCardState,
-  dataTableState,
-  optionFacultyState,
 } from '../../recoil/atoms/study-plan';
 
 export const useFaculty = (): UseQueryResult<
@@ -88,46 +84,6 @@ export const useMajorEnroll = (): UseMutationResult<
   });
 };
 
-type OptionFacultyTypes = {
-  setOptionFaculty: (val: Array<OptionFaculty>) => void;
-  getOptionFaculty: Array<OptionFaculty>;
-};
-
-export const useOptionFaculty = (): OptionFacultyTypes => {
-  const [getOptionFaculty, setOptionFaculty] =
-    useRecoilState(optionFacultyState);
-  return {
-    setOptionFaculty: (val: Array<OptionFaculty>) => setOptionFaculty(val),
-    getOptionFaculty: getOptionFaculty,
-  };
-};
-
-type DataTableTypes = {
-  setDataTable: (val: Array<DataTable>) => void;
-  getDataTable: Array<DataTable>;
-};
-
-export const useDataTable = (): DataTableTypes => {
-  const [getDataTable, setDataTable] = useRecoilState(dataTableState);
-  return {
-    setDataTable: (val: Array<DataTable>) => setDataTable(val),
-    getDataTable: getDataTable,
-  };
-};
-
-type DataCardTypes = {
-  setDataCard: (val: Array<DataCard>) => void;
-  getDataCard: Array<DataCard>;
-};
-
-export const useDataCard = (): DataCardTypes => {
-  const [getDataCard, setDataCard] = useRecoilState(dataStudyCardState);
-  return {
-    setDataCard: (val: Array<DataCard>) => setDataCard(val),
-    getDataCard: getDataCard,
-  };
-};
-
 type ReturnTypes = {
   setPopupStatus: (val: boolean) => void;
   getPopupStatus: boolean;
@@ -135,6 +91,45 @@ type ReturnTypes = {
 
 export const usePopupConfirmCardStudy = (): ReturnTypes => {
   const [get, set] = useRecoilState(PopupModalConfirmCard);
+  return {
+    setPopupStatus: (val: boolean) => set(val),
+    getPopupStatus: get,
+  };
+};
+
+type ReturnType = {
+  setPopupSuccess: (val: boolean) => void;
+  getPopupSuccess: boolean;
+};
+
+export const usePopupSucces = (): ReturnType => {
+  const [get, set] = useRecoilState(PopupModalSuccessConversi);
+  return {
+    setPopupSuccess: (val: boolean) => set(val),
+    getPopupSuccess: get,
+  };
+};
+
+type ReturnTypeAddStudy = {
+  setPopupAdd: (val: boolean) => void;
+  getPopupAdd: boolean;
+};
+
+export const usePopupAddStudy = (): ReturnTypeAddStudy => {
+  const [get, set] = useRecoilState(PopupModalAddStudy);
+  return {
+    setPopupAdd: (val: boolean) => set(val),
+    getPopupAdd: get,
+  };
+};
+
+type ReturnTypesConfirm = {
+  setPopupStatus: (val: boolean) => void;
+  getPopupStatus: boolean;
+};
+
+export const usePopupConfirmStatus = (): ReturnTypesConfirm => {
+  const [get, set] = useRecoilState(PopupModalConfirmStatus);
   return {
     setPopupStatus: (val: boolean) => set(val),
     getPopupStatus: get,

@@ -137,3 +137,18 @@ export const PopupModalConfirmCard = atom({
   key: 'modal-popup-confirm-card-2',
   default: false,
 });
+
+export const PopupModalAddStudy = atom({
+  key: 'modalPopup-addStudy-studyContract',
+  default: false,
+});
+
+export const PopupModalSuccessConversi = atom({
+  key: 'modalPopup-successConversi-studyContract',
+  default: false,
+});
+
+export const PopupModalConfirmStatus = atom({
+  key: 'modalPopup-confirmStatus-studyContract',
+  default: false,
+});

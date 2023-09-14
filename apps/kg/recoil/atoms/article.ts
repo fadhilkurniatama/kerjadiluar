@@ -17,3 +17,20 @@ export const articleDataState = atom<TArticleResponse>({
     }
   },
 });
+
+export const articleFavoriteDataState = atom<TArticleResponse>({
+  key: 'article-favorite',
+  default: {
+    code: 0,
+    status: '',
+    message: '',
+    data: {
+        data: [  
+        ],
+        page_size: 0,
+        total_data: 0,
+        current_page: 1,
+        max_page: 1,
+    }
+  },
+});

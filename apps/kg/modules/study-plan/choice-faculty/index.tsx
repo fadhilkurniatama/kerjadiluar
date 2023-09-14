@@ -1,12 +1,11 @@
 'use client';
 
 import Image from 'next/image';
-import { useFaculty, useOptionFaculty } from '../../../hooks/study-plan/hook';
+import { useFaculty } from '../../../hooks/study-plan/hook';
 import { FC } from 'react';
 import { Card } from '@kampus-gratis/components/molecules';
 
 export const ChoiceFaculty: FC = () => {
-  const { getOptionFaculty } = useOptionFaculty();
   const { data } = useFaculty();
   const facultyData = data?.data;
   // console.log(facultyData);
@@ -55,28 +54,6 @@ export const ChoiceFaculty: FC = () => {
                     </div>
                   </Card>
                 ))}
-                {/* {getOptionFaculty.map((x, i) => (
-                <Card
-                  key={i}
-                  href={'/rencana-studi/fakultas' + x.slug}
-                  className="px-3 rounded-lg "
-                  imgStyle="rounded-lg"
-                  hasImage={true}
-                  src={x.src}
-                  titleStyle={'text-xl font-bold mt-0 text-[#106FA4]'}
-                  icon={
-                    <div className="flex flex-row px-2 space-x-1">
-                      <div className="lg:h-[22px] text-[#3EB449] px-2 my-[10px] text-[12px] rounded-[5px] justify-center bg-[#E3FBDA]">
-                        {x.jumlahstudi} Program Study
-                      </div>
-                    </div>
-                  }
-                >
-                  <div className="text-xl mt-0 text-[#106FA4] w-full">
-                    {x.deskripsi}
-                  </div>
-                </Card>
-              ))} */}
               </>
             )}
           </>

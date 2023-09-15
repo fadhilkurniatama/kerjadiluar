@@ -8,6 +8,9 @@ import { useRecoilState } from "recoil";
 import { articleDataState, articleFavoriteDataState } from "../../recoil/atoms/article";
 import { TDetailArticleResponse } from "../../types/articlesDetail";
 import { useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
+
+
 
 export const useGetArticle = (
   page: number,
@@ -94,12 +97,23 @@ export const useFavoriteArticleDelete = (): UseMutationResult<
 export const useGetArticleFavorite = (
   page: number,
   limit: number,
-  search: string
-): UseQueryResult<TArticleResponse, TMetaErrorResponse> =>
-  useQuery({
+  search: string,
+): UseQueryResult<TArticleResponse, TMetaErrorResponse> => {
+  const { data: session } = useSession();
+  return useQuery({
+    enabled: !!session,
     queryKey: ['article-get-favorite'],
-    queryFn: async () => await articleFavoriteGetRequest(page, limit, search),
+    queryFn: async () => {
+      try {
+        const response = await articleFavoriteGetRequest(page, limit, search);
+        return response;
+      } catch (error) {
+       
+      }
+    },
   });
+};
+
 
   export const useArticleFavoriteData = (): TuseArticleFavortieData => {
     const [get, set] = useRecoilState(articleFavoriteDataState);

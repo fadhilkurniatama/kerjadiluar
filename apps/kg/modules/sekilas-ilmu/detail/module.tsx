@@ -108,7 +108,7 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
         <section className="col-span-3 lg:col-span-1 mt-6">
           <h1 className="font-bold">Lainnya dari Sekilas Ilmu</h1>
           <span className="h-[4px] w-24 bg-[#0B568D] block rounded-md mb-2"></span>
-          <div className="h-[500px] overflow-y-scroll">
+          <div className="h-[400px] overflow-auto scrollbar-thin scrollbar-thumb-[#0B568D] scrollbar-track-gray-100">
             {relatedArticles?.map((article: any) => {
               return (
                 <Fragment key={article.id}>

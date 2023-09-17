@@ -166,3 +166,24 @@ export const dataNilai = {
     cumulative_gpa: '3.96',
   },
 };
+
+export const dataCertif = [
+  {
+    id: '26228b47-fdce-4b39-84a5-360a38c98a37',
+    student_id: '96b994d0-21be-46e7-bfec-b599fc8caa1b',
+    subject_id: 'd6746cb6-4fe7-4520-8000-6e6eb774c420',
+    event_id: '96b994d0-21be-46e7-bfec-b599fc8caa1b',
+    type: 'SUBJECT',
+    id_certificate: 'XY3MNM2GKLK5',
+    file: 'XY3MNM2GKLK5-Fathoni Zikri Nugroho-certificate.pdf',
+    link: 'http://res.cloudinary.com/dlwncfs2u/image/upload/v1/certificates/certificate_XY3MNM2GKLK5-Fathoni%20Zikri%20Nugroho-certificate',
+    thumbnail: 'XY3MNM2GKLK5-Fathoni Zikri Nugroho.png',
+    thumbnail_link:
+      'http://res.cloudinary.com/dlwncfs2u/image/upload/v1/certificates/thumbnail/certificate_thumbnail_XY3MNM2GKLK5-Fathoni%20Zikri%20Nugroho-certificate',
+    subject_certificate: {
+      name: 'NodeJS',
+      subject_code: 'CS_001',
+      level: 2,
+    },
+  },
+];

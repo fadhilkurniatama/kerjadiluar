@@ -19,10 +19,10 @@ import { useGetAllScore } from '../../../../hooks/score-certificate/hook';
 const ScoreSection: FC = (): ReactElement => {
   const getDetailStatus = useRecoilValue(ShowDetailStatus);
   const { data } = useGetAllScore();
-  console.log(data);
+  // console.log('datascore',data);
   return (
     <>
-      {data !== undefined ? (
+      {/* {data !== undefined ? ( */}
         <ContentLayouts
           withGrid={!getDetailStatus ? true : false}
           className={`${montserrat.className} ${
@@ -40,14 +40,14 @@ const ScoreSection: FC = (): ReactElement => {
             <ScoreDetail />
           )}
         </ContentLayouts>
-      ) : (
+      {/* ) : (
         <div className="col-span-12 grid place-content-center">
           <Image src={ImageNull2} alt="image-null2" />
           <p className="text-center text-neutral-900 text-[18px] font-[500] dark:text-white">
             Kamu belum menyelesaikan matakuliah
           </p>
         </div>
-      )}
+      )} */}
     </>
   );
 };

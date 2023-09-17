@@ -10,11 +10,12 @@ import {
   useGetAllCertificate,
   usePopupCertificate,
 } from '../../../../hooks/score-certificate/hook';
+import { dataCertif } from '../../constant';
 
 export const CertificateSection = (): ReactElement => {
   const { data } = useGetAllCertificate();
-  const getCertif = data?.data;
-  console.log(data);
+  // const dataCertif = data?.data;
+  // console.log(data);
   const [open, setOpen] = useState(false);
   const [filter, setFilter] = useState('SEMUA');
   const { setPopupStatus, getPopupStatus } = usePopupCertificate();
@@ -82,8 +83,8 @@ export const CertificateSection = (): ReactElement => {
 
       <div className={'lg:grid grid-cols-12 gap-[36px] relative mt-4'}>
         {filter === 'SEMUA' ? (
-          getCertif?.length !== 0 ? (
-            getCertif?.map((item: TItemCertificate) => {
+          dataCertif.length !== 0 && dataCertif !== undefined  ? (
+            dataCertif.map((item: TItemCertificate) => {
               return (
                 <div className="lg:col-span-4 w-full h-full" key={item?.id}>
                   <Card
@@ -98,7 +99,7 @@ export const CertificateSection = (): ReactElement => {
                   >
                     <div className="w-full mt-[12px]">
                       <h1 className="text-center text-neutral-900 text-[18px] font-[500] dark:text-white">
-                        {item?.event_certificate?.name}
+                        {item?.subject_certificate?.name}
                       </h1>
                       <p className="text-center text-neutral-base dark:text-white text-[16px] font-[500]">
                         {item?.type === 'EVENT'
@@ -150,8 +151,8 @@ export const CertificateSection = (): ReactElement => {
               </p>
             </div>
           )
-        ) : getCertif?.filter((x: any) => x?.type.includes(filter)).length ===
-          0 ? (
+        ) : dataCertif.filter((x: any) => x?.type.includes(filter)).length ===
+          0 || dataCertif.filter((x: any) => x?.type.includes(filter)) === undefined ? (
           <div className=" col-span-12 grid place-content-center  ">
             <Image src={ImageNull} alt="image-null" />
             {filter === 'SUBJECT' ? (
@@ -165,7 +166,7 @@ export const CertificateSection = (): ReactElement => {
             )}
           </div>
         ) : (
-          getCertif
+          dataCertif
             ?.filter((item: TItemCertificate) => item?.type.includes(filter))
             .map((item: TItemCertificate) => {
               return (
@@ -185,7 +186,7 @@ export const CertificateSection = (): ReactElement => {
                   >
                     <div className="w-full mt-[12px]">
                       <h1 className="text-center text-neutral-900 text-[18px] font-[500] dark:text-white">
-                        {item?.event_certificate?.name}
+                        {item?.subject_certificate?.name}
                       </h1>
                       <p className="text-center text-neutral-base text-[16px] font-[500] dark:text-white">
                         {item?.type === 'EVENT'

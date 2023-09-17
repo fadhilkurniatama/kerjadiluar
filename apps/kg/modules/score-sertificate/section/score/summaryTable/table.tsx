@@ -16,25 +16,25 @@ export const SummaryTable: FC = (): ReactElement => {
                 <tr className="divide-x divide-neutral-300 dark:divide-gray-700">
                   <th
                     scope="col"
-                    className="px-6 py-3 text-center font-medium text-white text-sm"
+                    className="lg:px-6 lg:py-3 px-3 py-2 text-center font-medium text-white text-sm"
                   >
                     Semester
                   </th>
                   <th
                     scope="col"
-                    className="px-6 py-3 text-center font-medium text-white text-sm"
+                    className="lg:px-6 lg:py-3 px-3 py-2 text-center font-medium text-white text-sm"
                   >
                     SKS Diambil
                   </th>
                   <th
                     scope="col"
-                    className=" col-span-2 px-6 py-3 text-center font-medium text-white text-sm"
+                    className=" col-span-2 lg:px-6 lg:py-3 px-3 py-2 text-center font-medium text-white text-sm"
                   >
                     SKS Luus
                   </th>
                   <th
                     scope="col"
-                    className="px-6 py-3 text-center font-medium text-white text-sm"
+                    className="lg:px-6 lg:py-3 px-3 py-2 text-center font-medium text-white text-sm"
                   >
                     IPK
                   </th>

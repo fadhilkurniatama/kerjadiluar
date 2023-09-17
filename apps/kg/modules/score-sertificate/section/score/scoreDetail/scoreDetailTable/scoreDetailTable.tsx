@@ -18,43 +18,43 @@ export const ScoreDetailTable: FC<scoreSubject> = ({
                 <tr className="divide-x divide-neutral-300 dark:divide-gray-700">
                   <th
                     scope="col"
-                    className="px-6 py-3 text-center font-medium text-white text-sm"
+                    className="lg:px-6 lg:py-3 px-3 py-1  text-center font-medium text-white lg:text-sm text-[4px]"
                   >
                     No
                   </th>
                   <th
                     scope="col"
-                    className="px-6 py-3 text-center font-medium text-white text-sm"
+                    className="lg:px-6 lg:py-3 px-3 py-1  text-center font-medium text-white lg:text-sm text-[4px]"
                   >
                     Kode Matkul
                   </th>
                   <th
                     scope="col"
-                    className="px-6 py-3 text-center font-medium text-white text-sm"
+                    className="lg:px-6 lg:py-3 px-3 py-1  text-center font-medium text-white lg:text-sm text-[4px]"
                   >
                     Mata Kuliah
                   </th>
                   <th
                     scope="col"
-                    className=" col-span-2 px-6 py-3 text-center font-medium text-white text-sm"
+                    className=" col-span-2 lg:px-6 lg:py-3 px-3 py-1  text-center font-medium text-white lg:text-sm text-[4px]"
                   >
                     SKS
                   </th>
                   <th
                     scope="col"
-                    className="px-6 py-3 text-center font-medium text-white text-sm"
+                    className="lg:px-6 lg:py-3 px-3 py-1  text-center font-medium text-white lg:text-sm text-[4px]"
                   >
                     Huruf Mutu
                   </th>
                   <th
                     scope="col"
-                    className="px-6 py-3 text-center font-medium text-white text-sm"
+                    className="lg:px-6 lg:py-3 px-3 py-1  text-center font-medium text-white lg:text-sm text-[4px]"
                   >
                     Angka Mutu
                   </th>
                   <th
                     scope="col"
-                    className="px-6 py-3 text-center font-medium text-white text-sm"
+                    className="lg:px-6 lg:py-3 px-3 py-1  text-center font-medium text-white lg:text-sm text-[4px]"
                   >
                     Keterangan
                   </th>
@@ -63,25 +63,25 @@ export const ScoreDetailTable: FC<scoreSubject> = ({
               <tbody className="divide-y divide-neutral-200 dark:divide-gray-700 text-center text-primary-600 font-bold">
                 {detailScore.map((item, i) => (
                   <tr key={i}>
-                    <td className="px-6 py-4 border-r whitespace-nowrap text-sm ">
+                    <td className="lg:px-6 lg:py-4 px-3 py-1 border-r whitespace-nowrap lg:text-sm text-[5px] ">
                       {i + 1}
                     </td>
-                    <td className="px-6 py-4 border-r whitespace-nowrap text-sm ">
+                    <td className="lg:px-6 lg:py-4 px-3 py-1 border-r whitespace-nowrap lg:text-sm text-[5px] ">
                       {item.subject_code}
                     </td>
-                    <td className="px-6 py-4 border-r whitespace-nowrap text-sm ">
+                    <td className="lg:px-6 lg:py-4 px-3 py-1 border-r whitespace-nowrap lg:text-sm text-[4px] ">
                       {item.subject_name}
                     </td>
-                    <td className="px-6 py-4  border-r whitespace-nowrap text-sm ">
+                    <td className="lg:px-6 lg:py-4 px-3 py-1  border-r whitespace-nowrap lg:text-sm text-[5px] ">
                       {item.credit}
                     </td>
-                    <td className="px-6 py-4  border-r whitespace-nowrap text-sm ">
+                    <td className="lg:px-6 lg:py-4 px-3 py-1  border-r whitespace-nowrap lg:text-sm text-[5px] ">
                       {item.score_letter}
                     </td>
-                    <td className="px-6 py-4  border-r whitespace-nowrap text-sm ">
+                    <td className="lg:px-6 lg:py-4 px-3 py-1  border-r whitespace-nowrap lg:text-sm text-[5px] ">
                       {item.score_gpa}
                     </td>
-                    <td className="px-6 py-4  border-r whitespace-nowrap text-sm ">
+                    <td className="lg:px-6 lg:py-4 px-3 py-1  border-r whitespace-nowrap lg:text-sm text-[5px] ">
                       {item.enroll_status}
                     </td>
                   </tr>

@@ -12,7 +12,12 @@ import {
 } from '../../../hooks/article/hook';
 
 import Pagination from '../../general/pagination';
-import { useSearchParams, useRouter, usePathname } from 'next/navigation';
+import {
+  useSearchParams,
+  useRouter,
+  usePathname,
+  redirect,
+} from 'next/navigation';
 import { AiOutlineSearch } from 'react-icons/ai';
 import { useSession } from 'next-auth/react';
 export const GlimpseKnowledgeMain: FC = (): ReactElement => {
@@ -21,7 +26,7 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
 
   const router = useRouter();
   const { setArticleData, getArticleData } = useArticleData();
-
+  const [newPage, setNewPage] = useState(1);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const pathname = usePathname();
 
@@ -64,6 +69,7 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
     data: favoriteData,
     refetch: refetchFavorite,
     error: favoriteDataError,
+    isLoading: favoriteDataisLoading,
   } = useGetArticleFavorite(Number(page), 5, searchQuery);
 
   useEffect(() => {
@@ -82,16 +88,6 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
     refetchFavorite();
     router.push(`/sekilas-ilmu/favorite?page=1`);
   };
-
-  if (favoriteDataError) {
-    // Handle error
-    return <div>Error: {favoriteData?.message}</div>;
-  }
-
-  if (!favoriteData) {
-    // Data is still loading
-    return <div>Loading...</div>;
-  }
 
   if (pathname === '/sekilas-ilmu') {
     return (
@@ -147,7 +143,17 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
         )}
       </main>
     );
-  } else if (pathname === '/sekilas-ilmu/favorite') {
+  } else if (pathname === '/sekilas-ilmu/favorite' && session) {
+    if (!session || favoriteDataError || !favoriteData) {
+      return router.push('/auth/login') as any;
+    }
+
+    console.log(session);
+
+    if (favoriteDataisLoading) {
+      // Data is still loading
+      return <div>Loading...</div>;
+    }
     // console.log("favorite article", favoriteData);
     return (
       <main className="px-8 pb-20 md:px-14 lg:px-16">
@@ -201,6 +207,6 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
       </main>
     );
   } else {
-    return null as any;
+    return redirect('/auth/login');
   }
 };

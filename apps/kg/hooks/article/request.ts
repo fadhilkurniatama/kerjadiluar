@@ -82,7 +82,7 @@ export const articleFavoriteDeleteRequest = async (
 export const articleFavoriteGetRequest = async (
   page: number,
   limit: number,
-  search: string
+  search: string,
 ): Promise<TArticleResponse> => {
   const { data } = await api.get(
     `${ARTICLE_FAVORITE}?page=${page}&limit=${limit}&search=${search}&sort_by=TITLE`

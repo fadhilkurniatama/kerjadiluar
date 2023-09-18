@@ -1,6 +1,7 @@
 'use client';
 
-import { PanduanModule } from 'apps/kg/modules';
+
+import { PanduanModule } from '../../modules/panduan/landing';
 import { NextPage } from 'next';
 import { ReactElement } from 'react';
 

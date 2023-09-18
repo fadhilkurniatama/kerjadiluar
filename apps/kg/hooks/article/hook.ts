@@ -104,12 +104,8 @@ export const useGetArticleFavorite = (
     enabled: !!session,
     queryKey: ['article-get-favorite'],
     queryFn: async () => {
-      try {
         const response = await articleFavoriteGetRequest(page, limit, search);
         return response;
-      } catch (error) {
-       
-      }
     },
   });
 };

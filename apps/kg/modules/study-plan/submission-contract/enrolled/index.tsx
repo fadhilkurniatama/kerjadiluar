@@ -4,6 +4,7 @@ import { FC, useState } from 'react';
 import { SubmissionContractTable } from './kontrak-krs';
 import { BsExclamationCircleFill } from 'react-icons/bs';
 import { MdClose } from 'react-icons/md';
+import { DrafContractModule } from './draft-krs';
 type Props = {
   id: string;
 };
@@ -120,6 +121,13 @@ export const Enrolled: FC<Props> = ({ id }) => {
         <div>
           {active === 'kontrak-krs' && (
             <SubmissionContractTable
+              onClick={() => moveKRS()}
+              onMove={() => moveKonversi()}
+              id={id}
+            />
+          )}
+          {active === 'draft-krs' && (
+            <DrafContractModule
               onClick={() => moveKRS()}
               onMove={() => moveKonversi()}
               id={id}

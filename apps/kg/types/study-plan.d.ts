@@ -114,6 +114,7 @@ export interface DataSubject {
   thumbnail: string;
   enrolled_count: number;
   subject_code: string;
+  status: string;
   credit: number;
   current_semester: number;
   session_count: number;

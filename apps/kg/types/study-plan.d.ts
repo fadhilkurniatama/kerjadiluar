@@ -1,4 +1,4 @@
-import { TMetaResponse } from '@kampus-gratis/utils';
+import { TMetaResponse, TMetaResponseSingle } from '@kampus-gratis/utils';
 
 export type TFaculty = {
   id: string;
@@ -99,3 +99,96 @@ export type DataTable = {
   waktu: string;
   waktu_selesai: string;
 };
+
+export interface DataMajor {
+  id: string;
+  name: string;
+  current_semester: number;
+  credit_count: number;
+  head_of_major: string;
+}
+
+export interface DataSubject {
+  id: string;
+  name: string;
+  thumbnail: string;
+  enrolled_count: number;
+  subject_code: string;
+  credit: number;
+  current_semester: number;
+  session_count: number;
+}
+
+export type StudentSubjectContract = {
+  studentTakenMajor: boolean;
+  dataMajor: DataMajor;
+  dataSubjects: DataSubject[];
+};
+
+export type TStudentSubjectContractResponse =
+  TMetaResponseSingle<StudentSubjectContract>;
+
+export type TuseMajorContractData = {
+  getMajorContractData: StudentSubjectContract;
+  setMajorContractData: (val: StudentSubjectContract) => void;
+};
+
+export interface MajorResponse {
+  id: string;
+  student_id: string;
+  major_id: string;
+  semester_id: string;
+  status: string;
+  updated_at: string;
+  created_at: string;
+  deleted_at: any;
+}
+
+export type TMajorEnrollResponse = TMetaResponseSingle<TMajorResponse>;
+
+export type TMajorEnrollParams = {
+  id: string;
+};
+
+export interface Pending {
+  subjects: any[];
+  total_credit: number;
+}
+
+export interface Ongoing {
+  subjects: any[];
+  total_credit: number;
+}
+
+export interface Draft {
+  subjects: Subject[];
+  total_credit: number;
+}
+
+export interface Subject {
+  id: string;
+  name: string;
+  thumbnail: string;
+  subject_code: string;
+  credit: number;
+  current_semester: number;
+  date_taken: any;
+  date_finished: any;
+  proof: any;
+}
+
+export interface Rejected {
+  subjects: any[];
+  total_credit: number;
+}
+
+export interface StudentSubjectPlanResponse {
+  pending: Pending;
+  ongoing: Ongoing;
+  draft: Draft;
+  rejected: Rejected;
+  total_plan_credit: number;
+}
+
+export type TStudentSubjectPlanResponse =
+  TMetaResponseSingle<StudentSubjectPlanResponse>;

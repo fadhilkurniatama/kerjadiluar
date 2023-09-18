@@ -4,20 +4,29 @@ import { FC, ReactElement, useEffect, useState } from 'react';
 import { GlimpseKnowledgeCard } from './Card/GlimpseKnowledgeCard';
 // import { GlimpseKnowledgeSearch } from "./Search/GlimpseKnowledgeMain";
 import Link from 'next/link';
-import { useArticleData, useArticleFavoriteData, useGetArticle, useGetArticleFavorite } from '../../../hooks/article/hook';
+import {
+  useArticleData,
+  useArticleFavoriteData,
+  useGetArticle,
+  useGetArticleFavorite,
+} from '../../../hooks/article/hook';
 
 import Pagination from '../../general/pagination';
-import { useSearchParams, useRouter, usePathname, redirect } from 'next/navigation';
+import {
+  useSearchParams,
+  useRouter,
+  usePathname,
+  redirect,
+} from 'next/navigation';
 import { AiOutlineSearch } from 'react-icons/ai';
 import { useSession } from 'next-auth/react';
 export const GlimpseKnowledgeMain: FC = (): ReactElement => {
-
   const { data: session, status } = useSession();
   // console.log('session', session, status);
 
   const router = useRouter();
   const { setArticleData, getArticleData } = useArticleData();
-  const [ newPage, setNewPage ] = useState(1);
+  const [newPage, setNewPage] = useState(1);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const pathname = usePathname();
 
@@ -28,9 +37,13 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
   const searchParams = useSearchParams();
   const page = searchParams.get('page') || '1';
 
-  console.log("page di params", page);
+  console.log('page di params', page);
 
-  const { data: articleData, refetch: refetchArticle } = useGetArticle(Number(page), 5, searchQuery);
+  const { data: articleData, refetch: refetchArticle } = useGetArticle(
+    Number(page),
+    5,
+    searchQuery
+  );
 
   useEffect(() => {
     setArticleData(articleData as any);
@@ -38,7 +51,7 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
 
   const handlePageChange = async (page: number) => {
     window.scrollTo(0, 0);
-    const {data} = await refetchArticle();
+    const { data } = await refetchArticle();
 
     router.push(`/sekilas-ilmu?page=${page}`);
   };
@@ -49,10 +62,15 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
     router.push(`/sekilas-ilmu?page=1`);
   };
 
-  
-  const { setArticleFavoriteData, getArticleFavoriteData } = useArticleFavoriteData();
+  const { setArticleFavoriteData, getArticleFavoriteData } =
+    useArticleFavoriteData();
 
-  const { data: favoriteData, refetch: refetchFavorite, error: favoriteDataError, isLoading: favoriteDataisLoading } = useGetArticleFavorite(Number(page), 5, searchQuery);
+  const {
+    data: favoriteData,
+    refetch: refetchFavorite,
+    error: favoriteDataError,
+    isLoading: favoriteDataisLoading,
+  } = useGetArticleFavorite(Number(page), 5, searchQuery);
 
   useEffect(() => {
     setArticleFavoriteData(favoriteData as any);
@@ -60,7 +78,7 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
 
   const handlePageFavoriteChange = async (page: number) => {
     window.scrollTo(0, 0);
-    const {data} = await refetchFavorite();
+    const { data } = await refetchFavorite();
 
     router.push(`/sekilas-ilmu/favorite?page=${page}`);
   };
@@ -70,7 +88,6 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
     refetchFavorite();
     router.push(`/sekilas-ilmu/favorite?page=1`);
   };
-
 
   if (pathname === '/sekilas-ilmu') {
     return (
@@ -92,9 +109,8 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
             <div className="flex gap-x-4">
               <div>
                 <Link href={'/sekilas-ilmu'}>Sekilas Ilmu</Link>
-             
-                  <span className="h-[4px] w-10 bg-[#0B568D] block rounded-md mt-2 mb-10 tex-center"></span>
-               
+
+                <span className="h-[4px] w-10 bg-[#0B568D] block rounded-md mt-2 mb-10 tex-center"></span>
               </div>
               <div>
                 <Link href={'/sekilas-ilmu/favorite'}>Disimpan</Link>
@@ -105,7 +121,13 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
         <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* <SuspenseError loadingFallback={<CardLoading />}> */}
           {getArticleData?.data?.data?.map((item: any) => (
-            <GlimpseKnowledgeCard key={item.id} data={item} refetch={refetchArticle} session={session} router={router} />
+            <GlimpseKnowledgeCard
+              key={item.id}
+              data={item}
+              refetch={refetchArticle}
+              session={session}
+              router={router}
+            />
           ))}
           {/* <GlimpseKnowledgeCard /> */}
           {/* </SuspenseError> */}
@@ -122,13 +144,12 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
       </main>
     );
   } else if (pathname === '/sekilas-ilmu/favorite' && session) {
-    if(!session || favoriteDataError || !favoriteData){
+    if (!session || favoriteDataError || !favoriteData) {
       return router.push('/auth/login') as any;
     }
 
     console.log(session);
-    
-  
+
     if (favoriteDataisLoading) {
       // Data is still loading
       return <div>Loading...</div>;
@@ -156,8 +177,7 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
               </div>
               <div>
                 <Link href={'/sekilas-ilmu/favorite'}>Disimpan</Link>
-                  <span className="h-[4px] w-10 bg-[#0B568D] block rounded-md mt-2 mb-10"></span>
-               
+                <span className="h-[4px] w-10 bg-[#0B568D] block rounded-md mt-2 mb-10"></span>
               </div>
             </div>
           </section>
@@ -167,10 +187,13 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
           {getArticleFavoriteData?.data?.data?.map((item: any) => {
             // console.log(item.id);
             return (
-              <GlimpseKnowledgeCard key={item.id} data={item} refetch={refetchFavorite}/>
-            )
-             
-  })}
+              <GlimpseKnowledgeCard
+                key={item.id}
+                data={item}
+                refetch={refetchFavorite}
+              />
+            );
+          })}
           {/* <GlimpseKnowledgeCard /> */}
           {/* </SuspenseError> */}
         </section>
@@ -184,6 +207,6 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
       </main>
     );
   } else {
-    return redirect('/auth/login'); 
+    return redirect('/auth/login');
+  }
 };
-}

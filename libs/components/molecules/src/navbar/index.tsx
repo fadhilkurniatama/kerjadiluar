@@ -12,6 +12,11 @@ const { BottomNav, TopNav } = lazily(() => import('./section'));
 export const Navbar: FC<TNavbarProps> = (props): ReactElement => {
   const { data: session } = useSession();
   const pathname = usePathname();
+
+  const includesPath = props?.bottomNavRules?.some((path) =>
+    pathname.includes(path)
+  );
+
   return (
     <Fragment>
       <header className="bg-white  sticky   w-full top-0 z-50 py-[14px] md:py-[16px] lg:py-[18px] px-6 md:px-14 lg:px-16 ">
@@ -21,7 +26,7 @@ export const Navbar: FC<TNavbarProps> = (props): ReactElement => {
           </Suspense>
         </div>
       </header>
-      {session && props.bottomNavRules?.includes(pathname) && (
+      {session && includesPath && (
         <Suspense fallback={<LBottomNav />}>
           <BottomNav {...props} />
         </Suspense>

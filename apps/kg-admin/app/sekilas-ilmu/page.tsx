@@ -1,15 +1,15 @@
 'use client';
 import BaseLayout from '@/modules/base/BaseLayout';
 import { useRouter, useSearchParams } from 'next/navigation';
-// import useArticle from '@/modules/lib/useArticle';
 import Pagination from '@/components/pagination/Pagination';
 import Table from '@/components/table/Table';
 import { useEffect, useState } from 'react';
-import { useArticle, useArticleData } from '@/modules/lib/useArticle';
 import { IconEdit } from '@/components/icons/ic-edit';
 import { IconDelete } from '@/components/icons/ic-delete';
 import Button from '@/components/button/Button';
+import Link from 'next/link';
 import Searchbar from '@/components/searchbar/Searchbar';
+import { useArticle, useArticleData } from 'hooks/article/hook';
 
 export default function SekilasIlmuPage() {
   // const router = useRouter();
@@ -28,7 +28,7 @@ export default function SekilasIlmuPage() {
     setArticleData(data);
   }, [data, setArticleData]);
 
-  const handlePageChange = async (page: string) => {
+  const handlePageChange = async (page: number) => {
     window.scrollTo(0, 0);
     const { data } = await refetch();
     // console.log(data);
@@ -43,49 +43,51 @@ export default function SekilasIlmuPage() {
   return (
     <BaseLayout>
       <div className="absolute right-0 w-[calc(100%-300px)] top-[15%] ml-10">
-        <div className="flex justify-between pr-[50px]">
-          <p>Sekilas Ilmu</p>
-          <div className="flex">
-            <Button
-              plus="&#43;"
-              title="Artikel"
-              buttonStyle="flex items-center justify-center bg-primary-base w-[200px] rounded text-white"
-              onClick={addArtikel}
-            />
-            <Searchbar placeholder="Cari Mahasiswa" />
+        <div className="max-w-full mt-5 mb-10 pr-10">
+          <div className="flex justify-between mb-10">
+            <p className="font-bold">Sekilas Ilmu</p>
+            <div className="flex">
+              <Button
+                plus={true}
+                title="Artikel"
+                buttonStyle="flex items-center justify-center bg-primary-base w-full px-3 rounded text-white"
+                onClick={addArtikel}
+              />
+              <Searchbar placeholder="Cari Mahasiswa" />
+            </div>
           </div>
-        </div>
-        <div className="w-full mt-5 mb-16 pr-10">
-          <Table>
-            <tr>
-              <th>No</th>
-              <th>Judul Artikel</th>
-              <th>Tanggal Upload</th>
-              <th>Disimpan</th>
-              <th>Tags</th>
-              <th>Action</th>
-            </tr>
-            {getArticleData?.data?.data.map((article: any, i: number) => (
-              <tr key={article.id}>
-                <td>{i + (Number(page) - 1) * 10 + 1}</td>
-                <td>{article.title}</td>
-                <td>{article.created_at}</td>
-                <td>{article.views}</td>
-                <td>{article.tags}</td>
-                <td>
-                  <div className="flex justify-between">
-                    <IconEdit />
-                    <IconDelete />
-                  </div>
-                </td>
+          <div className="bg-white rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.12)] p-3">
+            <Table>
+              <tr>
+                <th>No</th>
+                <th>Judul Artikel</th>
+                <th>Tanggal Upload</th>
+                <th>Disimpan</th>
+                <th>Tags</th>
+                <th>Action</th>
               </tr>
-            ))}
-          </Table>
-          <Pagination
-            onPageChange={handlePageChange}
-            totalPages={getArticleData?.data?.total_data}
-            currentPage={page}
-          />
+              {getArticleData?.data?.data.map((article: any, i: number) => (
+                <tr key={article.id}>
+                  <td>{i + (Number(page) - 1) * 5 + 1}</td>
+                  <td>{article.title}</td>
+                  <td>{article.created_at.slice(0, 10)}</td>
+                  <td>{article.views}</td>
+                  <td>#{article.tags}</td>
+                  <td>
+                    <div className="flex justify-evenly">
+                      <IconEdit />
+                      <IconDelete />
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </Table>
+            <Pagination
+              onPageChange={handlePageChange}
+              totalPages={Number(getArticleData?.data?.max_page)}
+              currentPage={Number(page)}
+            />
+          </div>
         </div>
       </div>
     </BaseLayout>

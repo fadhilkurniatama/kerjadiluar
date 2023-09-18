@@ -39,7 +39,7 @@ export const SummaryChart: FC = (): ReactElement => {
     "Semester 8",
   ];
   
-  const dataScore = data?.data?.semestrial_average.semester_grades.map((item: any) => item.gpa)
+  const dataScore = data?.data?.semestrial_average?.semester_grades?.map((item: any) => item.gpa)
   
   const dataLine = {
     labels: labels,

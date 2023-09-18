@@ -45,8 +45,9 @@ export const otpEmailRequest = async (
 export const loginRequest = async (
   payload?: TLoginPayload
 ): Promise<TLoginResponse> => {
-  const { data } = await api.post<TLoginResponse>(LOGIN, payload);
-  return data;
+  const data = await api.post<TLoginResponse>(LOGIN, payload);
+  // console.log('data', data);
+  return data.data;
 };
 
 export const loginByGoogleRequest = async (

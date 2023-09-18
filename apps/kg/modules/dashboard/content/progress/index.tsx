@@ -2,7 +2,7 @@ import Image from 'next/image';
 import { useDashboardData } from '../../../../hooks/dashboard/hook';
 import { FC, ReactElement, useState } from 'react';
 import { RxDividerVertical } from 'react-icons/rx';
-import progressStyle from './progress.module.css';
+import './index.css';
 
 export const ProgressSection: FC = (): ReactElement => {
   const { getDashboardData } = useDashboardData();
@@ -60,7 +60,7 @@ export const ProgressSection: FC = (): ReactElement => {
                         </div>
                         <div className="flex justify-between lg:justify-normal lg:grid lg:grid-cols-8 gap-x-2 items-center mb-3">
                           <progress
-                            className={`${progressStyle.progress} col-span-5 h-[10px] rounded-lg overflow-hidden`}
+                            className={`progress col-span-5 h-[10px] rounded-lg overflow-hidden`}
                             max="100"
                             value={`${subject?.progress_percentage}`}
                           />

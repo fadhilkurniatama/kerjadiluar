@@ -81,7 +81,7 @@ export const CertificateSection = (): ReactElement => {
         </button>
       </div>
 
-      <div className={'lg:grid grid-cols-12 gap-[36px] relative mt-4'}>
+      <div className={'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-[36px] relative mt-4'}>
         {filter === 'SEMUA' ? (
           dataCertif.length !== 0 && dataCertif !== undefined  ? (
             dataCertif.map((item: TItemCertificate) => {

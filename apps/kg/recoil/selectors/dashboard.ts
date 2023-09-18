@@ -4,13 +4,6 @@ import { TDashboardCalendar, TFilteredCalendar } from '../../types';
 import { atom, selector } from 'recoil';
 import { dashboardDataState } from '../atoms/dashboard';
 
-const now = new Date();
-
-export const selectedDate = atom({
-  key: 'selectedDate',
-  default: now,
-});
-
 export const days: string[] = [
   'Sunday',
   'Monday',

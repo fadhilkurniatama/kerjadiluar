@@ -182,6 +182,10 @@ export interface Rejected {
   total_credit: number;
 }
 
+export type TStudentSubjectPlanPayload = {
+  id: string;
+};
+
 export interface StudentSubjectPlanResponse {
   pending: Pending;
   ongoing: Ongoing;

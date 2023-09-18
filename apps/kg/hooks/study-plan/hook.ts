@@ -9,6 +9,8 @@ import {
   TMajorEnrollResponse,
   TMajorResponse,
   TStudentSubjectContractResponse,
+  TStudentSubjectPlanPayload,
+  TStudentSubjectPlanResponse,
   TuseMajorContractData,
 } from '../../types/study-plan';
 import { useSession } from 'next-auth/react';
@@ -18,6 +20,7 @@ import {
   majorContractRequest,
   majorEnrollRequest,
   majorGetByIdRequest,
+  studentSubjectPlanResponse,
 } from './request';
 import { useRecoilState } from 'recoil';
 import {
@@ -59,6 +62,18 @@ export const useMajorContract = (
     enabled: !!session,
     queryKey: ['get-major-contract', id],
     queryFn: async () => await majorContractRequest(id),
+  });
+};
+
+export const useStudentSubjectPlan = (): UseMutationResult<
+  TStudentSubjectPlanResponse,
+  TMetaErrorResponse,
+  string,
+  unknown
+> => {
+  return useMutation({
+    mutationKey: ['post-student-subject-plan'],
+    mutationFn: async (id) => await studentSubjectPlanResponse(id),
   });
 };
 

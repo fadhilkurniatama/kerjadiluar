@@ -17,6 +17,8 @@ export const SubmissionContractStudy: FC<Props> = ({ id }): ReactElement => {
   const { setMajorContractData } = useDataMajorContract();
   const { data, refetch } = useMajorContract(id);
 
+  console.log(id);
+
   useEffect(() => {
     if (data) {
       setMajorContractData(data?.data);

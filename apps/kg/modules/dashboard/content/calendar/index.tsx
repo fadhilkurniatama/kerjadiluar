@@ -1,8 +1,4 @@
-import {
-  days,
-  months,
-  selectedDate,
-} from '../../../../recoil/selectors/dashboard';
+import { days, months } from '../../../../recoil/selectors/dashboard';
 import {
   useFilteredCalendar,
   useMatchCalendarByDate,
@@ -12,6 +8,7 @@ import { FC, ReactElement } from 'react';
 import { useRecoilState } from 'recoil';
 import { TDashboardCalendar } from '../../../../types/dashboard';
 import Link from 'next/link';
+import { selectedDate } from '../../../../recoil/atoms/dashboard';
 
 const montserrat = Montserrat({
   subsets: ['latin'],

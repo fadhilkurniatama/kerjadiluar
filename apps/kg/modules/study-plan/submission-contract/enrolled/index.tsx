@@ -12,6 +12,8 @@ export const Enrolled: FC<Props> = ({ id }) => {
   const [isClose, setClose] = useState(false);
   // const { setPopupAdd } = usePopupAddStudy();
   // const { setPopupSuccess } = usePopupSucces();
+  console.log(id);
+
   const moveKRS = (): void => {
     setactive('draft-krs');
     // setPopupAdd(false);
@@ -120,6 +122,7 @@ export const Enrolled: FC<Props> = ({ id }) => {
             <SubmissionContractTable
               onClick={() => moveKRS()}
               onMove={() => moveKonversi()}
+              id={id}
             />
           )}
           {/* {active === 'kontrak-krs' ? (

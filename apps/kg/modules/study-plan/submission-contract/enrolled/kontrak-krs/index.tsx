@@ -2,9 +2,11 @@ import { Button } from '@kampus-gratis/components/atoms';
 import { PopupModal } from '@kampus-gratis/components/molecules';
 import {
   useDataMajorContract,
+  useMajorContract,
   usePopupAddStudy,
   usePopupConfirmStatus,
   usePopupSucces,
+  useStudentSubjectPlan,
 } from '../../../../../hooks/study-plan/hook';
 import Image from 'next/image';
 import { FC, Fragment, MouseEventHandler, useState } from 'react';
@@ -15,13 +17,22 @@ import { MdClose } from 'react-icons/md';
 export type MoveProps = {
   onClick: MouseEventHandler<HTMLButtonElement>;
   onMove: MouseEventHandler<HTMLButtonElement>;
+  id: string;
 };
 
-export const SubmissionContractTable: FC<MoveProps> = ({ onClick, onMove }) => {
+export const SubmissionContractTable: FC<MoveProps> = ({
+  onClick,
+  onMove,
+  id,
+}) => {
   const { setPopupAdd, getPopupAdd } = usePopupAddStudy();
   const { setPopupSuccess, getPopupSuccess } = usePopupSucces();
   const { setPopupStatus, getPopupStatus } = usePopupConfirmStatus();
   const { getMajorContractData } = useDataMajorContract();
+
+  const { refetch } = useMajorContract(id);
+
+  const { mutate } = useStudentSubjectPlan();
 
   const majorData = getMajorContractData?.dataMajor;
   const subjectData = getMajorContractData?.dataSubjects;
@@ -115,6 +126,77 @@ export const SubmissionContractTable: FC<MoveProps> = ({ onClick, onMove }) => {
                     Tambah
                   </button>
                 </div>
+                <div className="absolute">
+                  <PopupModal
+                    onClose={() => setPopupStatus(false)}
+                    icon={'/icons/rencana-studi/confirm.svg'}
+                    popupTitle="Konfirmasi"
+                    lookup={getPopupStatus}
+                    className="col-span-12 !h-80 !w-[100%] text-md"
+                  >
+                    <h1 className="py-2 text-2xl">
+                      Apakah anda sudah pernah mengambil dan lulus pada mata
+                      kuliah ini?
+                    </h1>
+                    <div className="flex justify-center gap-3 my-2 py-4">
+                      <Button
+                        className="w-[230px] h-[56px] border-[#106FA4] border-2 rounded-[8px] text-[#106FA4] "
+                        onClick={() => {
+                          // setPopupSuccess(true);
+                          setPopupStatus(false);
+                        }}
+                        type={'button'}
+                      >
+                        Belum
+                      </Button>
+                      <Button
+                        className="w-[230px] h-[56px] bg-[#106FA4] rounded-[8px] text-white"
+                        type={'button'}
+                        onClick={() => {
+                          mutate(x.id, {
+                            onSuccess: () => {
+                              setPopupAdd(true);
+                              setPopupStatus(false);
+                              refetch();
+                            },
+                          });
+                        }}
+                      >
+                        Ambil kuliah ini
+                      </Button>
+                    </div>
+                  </PopupModal>
+                  {/* </SuspenseError>
+    <SuspenseError> */}
+                  <PopupModal
+                    onClose={() => setPopupSuccess(false)}
+                    icon={'/icons/rencana-studi/Success.svg'}
+                    popupTitle="Berhasil"
+                    lookup={getPopupAdd}
+                    className="col-span-12 !h-80 !w-[100%] text-md py-10"
+                  >
+                    <h1 className="py-2 text-2xl">
+                      Mata kuliah berhasil di tambah ke{' '}
+                      <span className="font-bold">Draft KRS</span>
+                    </h1>
+                    <div className="flex gap-3 my-2 py-4">
+                      <Button
+                        className="w-[230px] h-[56px] border-[#106FA4] border-2 rounded-[8px] text-[#106FA4] "
+                        onClick={onClick}
+                        type={'button'}
+                      >
+                        Lihat Draft KRS
+                      </Button>
+                      <Button
+                        className="w-[230px] h-[56px] bg-[#106FA4] rounded-[8px] text-white"
+                        type={'button'}
+                        onClick={() => setPopupAdd(false)}
+                      >
+                        Kembali
+                      </Button>
+                    </div>
+                  </PopupModal>
+                </div>
               </Fragment>
             ))}
 
@@ -142,100 +224,9 @@ export const SubmissionContractTable: FC<MoveProps> = ({ onClick, onMove }) => {
       </tfoot> */}
 
         {/* <SuspenseError> */}
-        <PopupModal
-          onClose={() => setPopupStatus(false)}
-          icon={'/icons/rencana-studi/confirm.svg'}
-          popupTitle="Konfirmasi"
-          lookup={getPopupStatus}
-          className="!h-80 !w-[100%] text-md py-10"
-        >
-          <h1 className="py-2 text-2xl">
-            Apakah anda sudah mempelajari mata kuliah ini?
-          </h1>
-          <div className="flex gap-3 my-2 py-4">
-            <Button
-              className="w-[230px] h-[56px] border-[#106FA4] border-2 rounded-[8px] text-[#106FA4] "
-              onClick={() => {
-                setPopupSuccess(true);
-                setPopupStatus(false);
-              }}
-              type={'button'}
-            >
-              Pernah
-            </Button>
-            <Button
-              className="w-[230px] h-[56px] bg-[#106FA4] rounded-[8px] text-white"
-              type={'button'}
-              onClick={() => {
-                setPopupAdd(true);
-                setPopupStatus(false);
-              }}
-            >
-              Belum
-            </Button>
-          </div>
-        </PopupModal>
+
         {/* </SuspenseError>
     <SuspenseError> */}
-        <PopupModal
-          onClose={() => setPopupSuccess(false)}
-          icon={'/icons/rencana-studi/Success.svg'}
-          popupTitle="Berhasil"
-          lookup={getPopupSuccess}
-          className="!h-80 !w-[100%] text-md py-10"
-        >
-          <h1 className="py-2 text-2xl">
-            Mata kuliah berhasil di tambah ke{' '}
-            <span className="font-bold">Konversi</span>
-          </h1>
-          <div className="flex gap-3 my-2 py-4">
-            <Button
-              className="w-[230px] h-[56px] border-[#106FA4] border-2 rounded-[8px] text-[#106FA4] "
-              onClick={onMove}
-              type={'button'}
-            >
-              Lihat Konversi
-            </Button>
-            <Button
-              className="w-[230px] h-[56px] bg-[#106FA4] rounded-[8px] text-white"
-              type={'button'}
-              onClick={() => setPopupSuccess(false)}
-            >
-              Kembali
-            </Button>
-          </div>
-        </PopupModal>
-        {/* </SuspenseError>
-    <SuspenseError> */}
-        <PopupModal
-          onClose={() => setPopupSuccess(false)}
-          icon={'/icons/rencana-studi/Success.svg'}
-          popupTitle="Berhasil"
-          lookup={getPopupAdd}
-          className="!h-80 !w-[100%] text-md py-10"
-        >
-          <h1 className="py-2 text-2xl">
-            Mata kuliah berhasil di tambah ke{' '}
-            <span className="font-bold">Draft KRS</span>
-          </h1>
-          <div className="flex gap-3 my-2 py-4">
-            <Button
-              className="w-[230px] h-[56px] border-[#106FA4] border-2 rounded-[8px] text-[#106FA4] "
-              onClick={onClick}
-              type={'button'}
-            >
-              Lihat Draft KRS
-            </Button>
-            <Button
-              className="w-[230px] h-[56px] bg-[#106FA4] rounded-[8px] text-white"
-              type={'button'}
-              onClick={() => setPopupAdd(false)}
-            >
-              Kembali
-            </Button>
-          </div>
-        </PopupModal>
-        {/* </SuspenseError> */}
       </div>
     </>
   );

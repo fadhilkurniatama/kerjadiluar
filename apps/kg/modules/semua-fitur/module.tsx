@@ -1,6 +1,4 @@
 "use client"
-
-import FooterCredit from '../../components/footer/footer-credit/footer-credit';
 import { BaseLayout } from '../../../kg/components/layouts/base';
 import { FC, ReactElement } from 'react';
 import Features from '../../components/semua-fitur/Section/FeaturesMain';

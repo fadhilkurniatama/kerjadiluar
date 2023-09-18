@@ -207,35 +207,6 @@ export const SubmissionContractTable: FC<MoveProps> = ({ onClick, onMove }) => {
         </PopupModal>
         {/* </SuspenseError>
     <SuspenseError> */}
-        <PopupModal
-          onClose={() => setPopupSuccess(false)}
-          icon={'/icons/rencana-studi/Success.svg'}
-          popupTitle="Berhasil"
-          lookup={getPopupAdd}
-          className="!h-80 !w-[100%] text-md py-10"
-        >
-          <h1 className="py-2 text-2xl">
-            Mata kuliah berhasil di tambah ke{' '}
-            <span className="font-bold">Draft KRS</span>
-          </h1>
-          <div className="flex gap-3 my-2 py-4">
-            <Button
-              className="w-[230px] h-[56px] border-[#106FA4] border-2 rounded-[8px] text-[#106FA4] "
-              onClick={onClick}
-              type={'button'}
-            >
-              Lihat Draft KRS
-            </Button>
-            <Button
-              className="w-[230px] h-[56px] bg-[#106FA4] rounded-[8px] text-white"
-              type={'button'}
-              onClick={() => setPopupAdd(false)}
-            >
-              Kembali
-            </Button>
-          </div>
-        </PopupModal>
-        {/* </SuspenseError> */}
       </div>
     </>
   );

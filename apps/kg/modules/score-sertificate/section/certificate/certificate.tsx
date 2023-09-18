@@ -10,11 +10,11 @@ import {
   useGetAllCertificate,
   usePopupCertificate,
 } from '../../../../hooks/score-certificate/hook';
-import { dataCertif } from '../../constant';
+// import { dataCertif } from '../../constant';
 
 export const CertificateSection = (): ReactElement => {
   const { data } = useGetAllCertificate();
-  // const dataCertif = data?.data;
+  const dataCertif = data?.data;
   // console.log(data);
   const [open, setOpen] = useState(false);
   const [filter, setFilter] = useState('SEMUA');
@@ -83,7 +83,7 @@ export const CertificateSection = (): ReactElement => {
 
       <div className={'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-[36px] relative mt-4'}>
         {filter === 'SEMUA' ? (
-          dataCertif.length !== 0 && dataCertif !== undefined  ? (
+          dataCertif?.length !== 0 && dataCertif !== undefined  ? (
             dataCertif.map((item: TItemCertificate) => {
               return (
                 <div className="lg:col-span-4 w-full h-full" key={item?.id}>
@@ -151,8 +151,8 @@ export const CertificateSection = (): ReactElement => {
               </p>
             </div>
           )
-        ) : dataCertif.filter((x: any) => x?.type.includes(filter)).length ===
-          0 || dataCertif.filter((x: any) => x?.type.includes(filter)) === undefined ? (
+        ) : dataCertif?.filter((x: any) => x?.type.includes(filter)).length ===
+          0 || dataCertif?.filter((x: any) => x?.type.includes(filter)) === undefined ? (
           <div className=" col-span-12 grid place-content-center  ">
             <Image src={ImageNull} alt="image-null" />
             {filter === 'SUBJECT' ? (

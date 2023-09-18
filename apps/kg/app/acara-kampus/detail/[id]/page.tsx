@@ -1,0 +1,21 @@
+'use client';
+import type { NextPage } from 'next';
+import { ReactElement } from 'react';
+import { ErrorBoundary } from 'react-error-boundary';
+import { BaseLayout } from 'apps/kg/components';
+import { BreadCrumb } from '@kampus-gratis/components/atoms';
+import { constantAcaraKampus } from 'apps/kg/utils/constantAcaraKampus';
+import { EventDetail } from 'apps/kg/modules/acara-kampus/detail/module';
+
+const StudyPlanPage: NextPage = (): ReactElement => {
+  return (
+    <ErrorBoundary fallback={<>Error was happen</>}>
+      <BaseLayout>
+        <BreadCrumb items={constantAcaraKampus} />
+        <EventDetail />
+      </BaseLayout>
+    </ErrorBoundary>
+  );
+};
+
+export default StudyPlanPage;

@@ -9,7 +9,7 @@ export const useGetEvent = (
   page: string
 ): UseQueryResult<TEventResponse, TMetaErrorResponse> =>
   useQuery({
-    queryKey: ['get-acarakampus'],
+    queryKey: ['get-acarakampus', page],
     queryFn: async () => await eventGetRequest(page),
   });
 export const useAcaraKampus = () => {

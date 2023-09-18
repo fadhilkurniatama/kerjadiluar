@@ -8,7 +8,7 @@ import { AcaraKampusSideBar } from 'apps/kg/components/acarakampus/sidebar';
 
 export const RegisteredEvent: FC = (): ReactElement => {
   const { data } = useGetEventRegistered();
-  const eventListData = data?.data;
+  const eventListData = data?.data?.events;
   console.log(eventListData);
 
   return (

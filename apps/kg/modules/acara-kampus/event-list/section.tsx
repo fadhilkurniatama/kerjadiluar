@@ -14,7 +14,6 @@ export const EventList: FC = (): ReactElement => {
   const searchParams = useSearchParams();
   const page = searchParams.get('page') || '1';
   const { data, refetch } = useGetEvent(page);
-  console.log(data);
 
   const router = useRouter();
 

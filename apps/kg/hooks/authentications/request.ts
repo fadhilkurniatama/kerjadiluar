@@ -15,8 +15,12 @@ import {
 import {
   EMAIL_VERIFICATION_REQUEST,
   EMAIL_VERIFICATION_VERIFY,
+  GOOGLE_LOGIN_CALLBACK,
   LOGIN,
+  REFRESH,
   REGISTER,
+  RESET_PASSWORD,
+  RESET_PASSWORD_REQUEST,
   RESET_PASSWORD_VERIFY,
   TMetaItem,
 } from '@kampus-gratis/utils';
@@ -45,15 +49,16 @@ export const otpEmailRequest = async (
 export const loginRequest = async (
   payload?: TLoginPayload
 ): Promise<TLoginResponse> => {
-  const { data } = await api.post<TLoginResponse>(LOGIN, payload);
-  return data;
+  const data = await api.post<TLoginResponse>(LOGIN, payload);
+  // console.log('data', data);
+  return data.data;
 };
 
 export const loginByGoogleRequest = async (
   payload: TLoginByGooglePayload
 ): Promise<TLoginByGoogleResponse> => {
   const { data } = await api.post<TLoginByGoogleResponse>(
-    '/auth/login/google/callback',
+    GOOGLE_LOGIN_CALLBACK,
     payload
   );
   return data;
@@ -62,10 +67,7 @@ export const loginByGoogleRequest = async (
 export const forgotPasswordRequest = async (
   payload: TForgotPasswordPayload
 ): Promise<TMetaItem> => {
-  const { data } = await api.post<TMetaItem>(
-    '/reset-password/request',
-    payload
-  );
+  const { data } = await api.post<TMetaItem>(RESET_PASSWORD_REQUEST, payload);
   return data;
 };
 
@@ -89,16 +91,13 @@ export const logoutRequest = async ({
 export const refreshTokenRequest = async (
   payload?: TRefreshTokenPayload
 ): Promise<TRefreshTokenResponse> => {
-  const { data } = await api.post<TRefreshTokenResponse>(
-    '/auth/refresh',
-    payload
-  );
+  const { data } = await api.post<TRefreshTokenResponse>(REFRESH, payload);
   return data;
 };
 
 export const resetPasswordRequest = async (
   payload: TResetPasswordPayload
 ): Promise<TMetaItem> => {
-  const { data } = await api.post('/auth/reset-password', payload);
+  const { data } = await api.post(RESET_PASSWORD, payload);
   return data;
 };

@@ -13,6 +13,7 @@ import { FC, Fragment, MouseEventHandler, useState } from 'react';
 import { BiPlus, BiPlusCircle } from 'react-icons/bi';
 import { BsExclamationCircleFill } from 'react-icons/bs';
 import { MdClose } from 'react-icons/md';
+import { Subject } from '../../../../../types/study-plan';
 
 export type MoveProps = {
   onClick: MouseEventHandler<HTMLButtonElement>;
@@ -29,7 +30,10 @@ export const SubmissionContractTable: FC<MoveProps> = ({
   const { setPopupSuccess, getPopupSuccess } = usePopupSucces();
   const { setPopupStatus, getPopupStatus } = usePopupConfirmStatus();
   const { getMajorContractData } = useDataMajorContract();
-
+  const [subject, setSubject] = useState<Pick<Subject, 'id' | 'name'>>({
+    id: '',
+    name: '',
+  });
   const { refetch } = useMajorContract(id);
 
   const { mutate } = useStudentSubjectPlan();
@@ -125,7 +129,11 @@ export const SubmissionContractTable: FC<MoveProps> = ({
                     } dark:divide-gray-700 col-span-2 lg:text-[16px] md:text-[16px] text-[12px] lg:text-start text-center flex items-center justify-start`}
                   >
                     <button
-                      onClick={() => setPopupStatus(true)}
+                      onClick={() => {
+                        // console.log(x);
+                        setSubject(x);
+                        setPopupStatus(true);
+                      }}
                       className={`flex gap-2 items-center p-4 font-semibold text-blue-600 `}
                     >
                       <BiPlusCircle className="w-6 h-6" />
@@ -159,7 +167,7 @@ export const SubmissionContractTable: FC<MoveProps> = ({
                           className="w-[230px] h-[56px] bg-[#106FA4] rounded-[8px] text-white"
                           type={'button'}
                           onClick={() => {
-                            mutate(x.id, {
+                            mutate(subject.id, {
                               onSuccess: () => {
                                 setPopupAdd(true);
                                 setPopupStatus(false);
@@ -182,10 +190,11 @@ export const SubmissionContractTable: FC<MoveProps> = ({
                       className="col-span-12 !h-80 !w-[100%] text-md py-10"
                     >
                       <h1 className="py-2 text-2xl">
-                        Mata kuliah berhasil di tambah ke{' '}
+                        Mata kuliah <strong>{subject.name} </strong>
+                        <br /> berhasil di tambah ke{' '}
                         <span className="font-bold">Draft KRS</span>
                       </h1>
-                      <div className="flex gap-3 my-2 py-4">
+                      <div className="flex gap-3 my-2 py-4 justify-center">
                         <Button
                           className="w-[230px] h-[56px] border-[#106FA4] border-2 rounded-[8px] text-[#106FA4] "
                           onClick={onClick}

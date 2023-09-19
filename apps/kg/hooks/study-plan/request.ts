@@ -1,4 +1,6 @@
 import {
+  FACULTY,
+  MAJOR,
   STUDENT_MAJOR_ENROLL,
   STUDENT_SUBJECT_DRAFT,
   STUDENT_SUBJECT_MAJOR_CONTRACTS,
@@ -13,14 +15,14 @@ import {
 } from '../../types/study-plan';
 
 export const facultyRequest = async (): Promise<TFacultyResponse> => {
-  const { data } = await api.get('/faculty');
+  const { data } = await api.get(FACULTY);
   return data;
 };
 
 export const majorGetByIdRequest = async (
   id: string | number
 ): Promise<TMajorResponse> => {
-  const { data } = await api.get(`/major/${id}`);
+  const { data } = await api.get(`${MAJOR}/${id}`);
   return data;
 };
 
@@ -49,3 +51,7 @@ export const studentSubjectPlanResponse = async (
 
   return data;
 };
+
+// export const studentSubjectDeletePlanResponse = async(
+//   id: string
+// ): Promise

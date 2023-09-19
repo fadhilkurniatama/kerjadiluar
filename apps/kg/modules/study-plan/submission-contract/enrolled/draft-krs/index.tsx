@@ -9,10 +9,8 @@ import {
   useStudentSubjectPlan,
 } from '../../../../../hooks/study-plan/hook';
 import Image from 'next/image';
-import { FC, Fragment, MouseEventHandler, useState } from 'react';
-import { BiPlus, BiPlusCircle } from 'react-icons/bi';
-import { BsExclamationCircleFill } from 'react-icons/bs';
-import { MdClose, MdDelete } from 'react-icons/md';
+import { FC, Fragment, MouseEventHandler } from 'react';
+import { MdDelete } from 'react-icons/md';
 
 export type MoveProps = {
   onClick: MouseEventHandler<HTMLButtonElement>;
@@ -33,7 +31,10 @@ export const DrafContractModule: FC<MoveProps> = ({ onClick, onMove, id }) => {
   const majorData = getMajorContractData?.dataMajor;
   const subjectData = getMajorContractData?.dataSubjects;
 
+  // console.log(subjectData);
+
   const filteredSubjectData = subjectData?.filter((x) => x.status === 'DRAFT');
+
   return (
     <>
       <div className="mx-auto md:w-full">
@@ -153,13 +154,15 @@ export const DrafContractModule: FC<MoveProps> = ({ onClick, onMove, id }) => {
                           className="w-[230px] h-[56px] bg-[#106FA4] rounded-[8px] text-white"
                           type={'button'}
                           onClick={() => {
-                            mutate(x.id, {
-                              onSuccess: () => {
-                                setPopupAdd(true);
-                                setPopupStatus(false);
-                                refetch();
-                              },
-                            });
+                            console.log(x.id, x.name);
+
+                            // mutate(x.id, {
+                            //   onSuccess: () => {
+                            //     setPopupAdd(true);
+                            //     setPopupStatus(false);
+                            //     refetch();
+                            //   },
+                            // });
                           }}
                         >
                           Ambil kuliah ini
@@ -200,15 +203,13 @@ export const DrafContractModule: FC<MoveProps> = ({ onClick, onMove, id }) => {
                 </Fragment>
               );
             })}
-
-            <div className="bg-gray-100 text-center md:text-[16px] rounded-md p-3 font-semibold col-span-8 lg:text-[16px] text-[12px] dark:bg-transparent">
-              <strong>Total SKS</strong>
-            </div>
-            <div
-              className="border-[#E5E5E5] bg-[#F5F5F5]
-                   dark:divide-gray-700 col-span-1 lg:text-[16px] md:text-[16px] text-[12px] lg:text-start text-center flex items-center justify-center lg:justify-start"
-            >
-              <strong>24 SKS</strong>
+            <div className="bg-gray-100 text-center md:text-[16px] rounded-md p-3 font-semibold col-span-12 grid grid-cols-12">
+              <div className="col-span-8 lg:text-[16px] text-[12px] dark:bg-transparent">
+                <strong>Total SKS</strong>
+              </div>
+              <div className="col-span-1 lg:text-[16px] md:text-[16px] text-[12px] lg:text-start text-center flex items-center justify-center lg:justify-start">
+                <strong>24 SKS</strong>
+              </div>
             </div>
           </div>
         </div>

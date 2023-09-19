@@ -44,7 +44,7 @@ export const majorEnrollRequest = async (
   return data;
 };
 
-export const studentSubjectPlanResponse = async (
+export const studentSubjectPlanRequest = async (
   id: string
 ): Promise<TStudentSubjectPlanResponse> => {
   const { data } = await api.post(`${STUDENT_SUBJECT_DRAFT}/${id}`);
@@ -52,6 +52,10 @@ export const studentSubjectPlanResponse = async (
   return data;
 };
 
-// export const studentSubjectDeletePlanResponse = async(
-//   id: string
-// ): Promise
+export const studentSubjectDeletePlanRequest = async (
+  id: string
+): Promise<TStudentSubjectPlanResponse> => {
+  const { data } = await api.delete(`${STUDENT_SUBJECT_DRAFT}/${id}`);
+
+  return data;
+};

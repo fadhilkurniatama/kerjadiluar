@@ -2,7 +2,7 @@
 import React from 'react';
 import { NextPage } from 'next';
 import { ReactElement } from 'react';
-import { EventList } from './event-list/section';
+import { EventList } from './event-list';
 
 const AcaraKampusModule: NextPage = (): ReactElement => {
   return (

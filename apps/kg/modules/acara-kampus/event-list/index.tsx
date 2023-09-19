@@ -13,7 +13,7 @@ export const EventList: FC = (): ReactElement => {
 
   const searchParams = useSearchParams();
   const page = searchParams.get('page') || '1';
-  const { data, refetch } = useGetEvent(page);
+  const { data } = useGetEvent(page);
 
   const router = useRouter();
 
@@ -25,7 +25,6 @@ export const EventList: FC = (): ReactElement => {
 
   const handlePageChange = async (page: number) => {
     window.scrollTo(0, 0);
-    const data = await refetch;
     router.push(`/acara-kampus?page=${page}`);
   };
   return (
@@ -37,19 +36,17 @@ export const EventList: FC = (): ReactElement => {
         <div className="w-full lg:basis-2/3">
           <SearchBar />
           <div className="grid w-full grid-flow-row gap-4 lg:gap-16 lg:grid-cols-2">
-            {eventListData
-              ?.map((item: TEventItem, index: number) => (
-                <CardList
-                  key={index}
-                  slug={item.id}
-                  title={item.name}
-                  image={item.thumbnail as unknown as StaticImageData}
-                  price={'GRATIS'}
-                  day={item.date_start}
-                  date={item.date_start}
-                />
-              ))
-              .slice(0, 10)}
+            {eventListData?.map((item: TEventItem, index: number) => (
+              <CardList
+                key={index}
+                slug={item.id}
+                title={item.name}
+                image={item.thumbnail as unknown as StaticImageData}
+                price={'GRATIS'}
+                day={item.date_start.slice(0, 10)}
+                date={item.date_start.slice(0, 10)}
+              />
+            ))}
           </div>
           <Pagination
             currentPage={Number(page)}

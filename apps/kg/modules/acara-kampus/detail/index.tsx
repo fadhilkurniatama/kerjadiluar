@@ -9,9 +9,6 @@ import ImageEventList from '../../../assets/icons/ic-img-eventlist.svg';
 import { CheckList } from 'apps/kg/assets/icons/ic-check-list';
 import { EventSuccess } from 'apps/kg/assets/icons/ic-event-succes';
 
-// import Contact from "./contact";
-// import { Description } from "./description";
-// import { Information } from "./information";
 import Link from 'next/link';
 import { Button } from '@kampus-gratis/components/atoms';
 import { PopupModal } from '@kampus-gratis/components/molecules';
@@ -20,6 +17,9 @@ import {
   usePopupEvent,
 } from 'apps/kg/hooks/acarakampus/detail/hooks';
 import { useParams } from 'next/navigation';
+import { Description } from './description';
+import { Information } from './information';
+import Contact from './contact';
 
 const dummyBenefits = [
   'Sertifikat',
@@ -132,9 +132,15 @@ export const EventDetail: FC = (): ReactElement => {
             </Tab>
           </Tab.List>
           <Tab.Panels>
-            <Tab.Panel>{/* <Description content={''} /> */}</Tab.Panel>
-            <Tab.Panel>{/* <Information /> */}</Tab.Panel>
-            <Tab.Panel>{/* <Contact /> */}</Tab.Panel>
+            <Tab.Panel>
+              <Description content={''} />
+            </Tab.Panel>
+            <Tab.Panel>
+              <Information />
+            </Tab.Panel>
+            <Tab.Panel>
+              <Contact />
+            </Tab.Panel>
           </Tab.Panels>
         </Tab.Group>
       </main>

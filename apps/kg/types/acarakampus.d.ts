@@ -59,3 +59,8 @@ export interface StaticImageData {
   blurWidth?: number;
   blurHeight?: number;
 }
+
+export interface EventCardProps {
+  isOrder: boolean;
+  content?: string;
+}

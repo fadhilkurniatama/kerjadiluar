@@ -5,6 +5,11 @@ import { TMetaErrorResponse } from '@kampus-gratis/utils';
 import { useRecoilState } from 'recoil';
 import { AcaraKampusState } from './atom';
 
+// type TEventAcaraKampus = {
+//   setAcaraKampus: (val: boolean) => void;
+//   getAcaraKampus: boolean;
+// };
+
 export const useGetEvent = (
   page: string
 ): UseQueryResult<TEventResponse, TMetaErrorResponse> =>

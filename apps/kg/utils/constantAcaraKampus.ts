@@ -18,7 +18,7 @@ export const constantAcaraKampusRegistered = [
     link: 'acara-kampus',
   },
   {
-    name: 'Acara-Terdaftar',
+    name: 'Acara Terdaftar',
     link: 'acara-kampus/registered',
   },
 ];

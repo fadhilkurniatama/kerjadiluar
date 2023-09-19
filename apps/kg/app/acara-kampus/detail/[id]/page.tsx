@@ -5,7 +5,8 @@ import { ErrorBoundary } from 'react-error-boundary';
 import { BaseLayout } from 'apps/kg/components';
 import { BreadCrumb } from '@kampus-gratis/components/atoms';
 import { constantAcaraKampus } from 'apps/kg/utils/constantAcaraKampus';
-import { EventDetail } from 'apps/kg/modules/acara-kampus/detail/module';
+import { EventDetail } from 'apps/kg/modules/acara-kampus/detail';
+import FooterCredit from 'apps/kg/components/footer/footer-credit/footer-credit';
 
 const StudyPlanPage: NextPage = (): ReactElement => {
   return (
@@ -13,6 +14,7 @@ const StudyPlanPage: NextPage = (): ReactElement => {
       <BaseLayout>
         <BreadCrumb items={constantAcaraKampus} />
         <EventDetail />
+        <FooterCredit />
       </BaseLayout>
     </ErrorBoundary>
   );

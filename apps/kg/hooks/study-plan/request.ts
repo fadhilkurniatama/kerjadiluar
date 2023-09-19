@@ -4,6 +4,7 @@ import {
   STUDENT_MAJOR_ENROLL,
   STUDENT_SUBJECT_DRAFT,
   STUDENT_SUBJECT_MAJOR_CONTRACTS,
+  STUDENT_SUBJECT_STUDYPLAN,
 } from '@kampus-gratis/utils';
 import { api } from '../../config/api/apiConfig';
 import {
@@ -59,3 +60,10 @@ export const studentSubjectDeletePlanRequest = async (
 
   return data;
 };
+
+export const studentSubjectPengajuanRequest =
+  async (): Promise<TStudentSubjectPlanResponse> => {
+    const { data } = await api.get(`${STUDENT_SUBJECT_STUDYPLAN}`);
+
+    return data;
+  };

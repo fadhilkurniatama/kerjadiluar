@@ -89,21 +89,6 @@ export const Enrolled: FC<Props> = ({ id }) => {
                 <button>
                   <a
                     className={`inline-block p-4 ${
-                      active == 'konversi'
-                        ? 'text-[#0B568D] border-[#0B568D] dark:text-[#ffff] dark:border-[#ffff] border-b-2'
-                        : ''
-                    }     rounded-t-lg active hover:border-gray-300 dark:hover:text-gray-300 dark:text-white  `}
-                    aria-current="page"
-                    onClick={() => setactive('konversi')}
-                  >
-                    Konversi
-                  </a>
-                </button>
-              </li>
-              <li className="mr-2">
-                <button>
-                  <a
-                    className={`inline-block p-4 ${
                       active == 'pengajuan'
                         ? 'text-[#0B568D] border-[#ffff] dark:text-[#ffff] dark:border-[#ffff] border-b-2'
                         : ''

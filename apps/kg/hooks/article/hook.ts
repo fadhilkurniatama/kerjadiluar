@@ -18,7 +18,7 @@ export const useGetArticle = (
   search: string
 ): UseQueryResult<TArticleResponse, TMetaErrorResponse> =>
   useQuery({
-    queryKey: ['article-get'],
+    queryKey: ['article-get', page, limit, search],
     queryFn: async () => await articleGetRequest(page, limit, search),
   });
 

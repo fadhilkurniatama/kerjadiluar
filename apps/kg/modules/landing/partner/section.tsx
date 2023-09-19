@@ -68,7 +68,7 @@ const PartnerSection = () => {
           spaceBetween={30}
           centeredSlides={screenWidth === 2 ? true : false}
           autoplay={{
-            delay: 0,
+            delay: 1000,
             disableOnInteraction: false,
           }}
           modules={[Autoplay]}

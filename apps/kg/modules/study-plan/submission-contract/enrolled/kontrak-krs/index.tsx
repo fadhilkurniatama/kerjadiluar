@@ -10,9 +10,7 @@ import {
 } from '../../../../../hooks/study-plan/hook';
 import Image from 'next/image';
 import { FC, Fragment, MouseEventHandler, useState } from 'react';
-import { BiPlus, BiPlusCircle } from 'react-icons/bi';
-import { BsExclamationCircleFill } from 'react-icons/bs';
-import { MdClose } from 'react-icons/md';
+import { BiPlusCircle } from 'react-icons/bi';
 import { Subject } from '../../../../../types/study-plan';
 
 export type MoveProps = {
@@ -27,7 +25,7 @@ export const SubmissionContractTable: FC<MoveProps> = ({
   id,
 }) => {
   const { setPopupAdd, getPopupAdd } = usePopupAddStudy();
-  const { setPopupSuccess, getPopupSuccess } = usePopupSucces();
+  const { setPopupSuccess } = usePopupSucces();
   const { setPopupStatus, getPopupStatus } = usePopupConfirmStatus();
   const { getMajorContractData } = useDataMajorContract();
   const [subject, setSubject] = useState<Pick<Subject, 'id' | 'name'>>({

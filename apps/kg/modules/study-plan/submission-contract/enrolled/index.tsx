@@ -1,5 +1,3 @@
-import { Button } from '@kampus-gratis/components/atoms';
-import Image from 'next/image';
 import { FC, useState } from 'react';
 import { SubmissionContractTable } from './kontrak-krs';
 import { BsExclamationCircleFill } from 'react-icons/bs';
@@ -138,20 +136,8 @@ export const Enrolled: FC<Props> = ({ id }) => {
               id={id}
             />
           )}
-          {/* {active === 'kontrak-krs' ? (
-            <Contract onClick={() => moveKRS()} onMove={() => moveKonversi()} />
-          ) : active === 'draft-krs' ? (
-            <Draft />
-          ) : active === 'konversi' ? (
-            <PreTest />
-          ) : active === 'pengajuan' ? (
-            <Submission />
-          ) : (
-            <span>Tidak ada data</span>
-          )} */}
         </div>
       </div>
     </div>
-    /* </Suspense> */
   );
 };

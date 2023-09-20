@@ -21,7 +21,7 @@ export type MoveProps = {
 };
 
 export const DrafContractModule: FC<MoveProps> = ({ onClick, onMove, id }) => {
-  const { setPopupAdd, getPopupAdd } = usePopupAddStudy();
+  const { setPopupAdd } = usePopupAddStudy();
   const { setPopupSuccess, getPopupSuccess } = usePopupSucces();
   const { setPopupStatus, getPopupStatus } = usePopupConfirmStatus();
   const { getMajorContractData } = useDataMajorContract();
@@ -35,7 +35,6 @@ export const DrafContractModule: FC<MoveProps> = ({ onClick, onMove, id }) => {
 
   const { mutate } = useStudentSubjectDeletePlan();
   const { mutate: sendDraft } = useStudentSubjectSendDraft();
-  const majorData = getMajorContractData?.dataMajor;
   const subjectData = getMajorContractData?.dataSubjects;
 
   let totalCredit = 0;

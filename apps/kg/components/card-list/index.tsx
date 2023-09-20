@@ -1,6 +1,6 @@
 import { FC, ReactElement } from 'react';
 import { Card } from '@kampus-gratis/components/molecules';
-import { CardListProps } from 'apps/kg/types/acarakampus';
+import { CardListProps } from '../../types/acarakampus';
 
 export const CardList: FC<CardListProps> = ({
   title,

@@ -13,7 +13,7 @@ export const RegisteredEvent: FC = (): ReactElement => {
 
   return (
     <Fragment>
-      <div className="flex flex-col gap-4 md:flex-row lg:gap-0 lg:flex-row">
+      <div className="flex flex-col gap-4 md:flex-row lg:gap-0 lg:flex-row  mx-auto max-w-[1440px] ">
         <div className="flex justify-center lg:justify-start lg:basis-1/3">
           <AcaraKampusSideBar active="RegisteredEvent" />
         </div>
@@ -28,8 +28,8 @@ export const RegisteredEvent: FC = (): ReactElement => {
                   title={item.name}
                   image={item.thumbnail as unknown as StaticImageData}
                   price={'GRATIS'}
-                  day={item.date_start}
-                  date={item.date_start}
+                  day={item.date_start.slice(0, 10)}
+                  date={item.date_start.slice(0, 10)}
                   status={item.event_studentEvent[0].status}
                 />
               ))

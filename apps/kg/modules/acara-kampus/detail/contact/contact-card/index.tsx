@@ -6,7 +6,6 @@ export const ContactCard: FC = (): ReactElement => {
     <div className="bg-white shadow-sm rounded-md w-full px-7 py-10 mb-6">
       <header className="flex items-center gap-3 mb-10">
         <HiBuildingOffice2 className="text-[30px] text-yellow-500" />
-
         <p className="text-lg font-thin text-neutral-800">
           Abdul - Ketua Panitia
         </p>

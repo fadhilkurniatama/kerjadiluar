@@ -6,8 +6,6 @@ import { BsCheckCircleFill } from 'react-icons/bs';
 import { AiFillInfoCircle } from 'react-icons/ai';
 
 import ImageEventList from '../../../assets/icons/ic-img-eventlist.svg';
-import { CheckList } from 'apps/kg/assets/icons/ic-check-list';
-import { EventSuccess } from 'apps/kg/assets/icons/ic-event-succes';
 
 import Link from 'next/link';
 import { Button } from '@kampus-gratis/components/atoms';
@@ -20,6 +18,8 @@ import { useParams } from 'next/navigation';
 import { Description } from './description';
 import { Information } from './information';
 import Contact from './contact';
+import CheckList from 'apps/kg/assets/icons/ic-checklist.svg';
+import EventSuccess from 'apps/kg/assets/icons/ic-event-success.svg';
 
 const dummyBenefits = [
   'Sertifikat',
@@ -29,18 +29,17 @@ const dummyBenefits = [
 
 export const EventDetail: FC = (): ReactElement => {
   const { getPopupStatus, setPopupStatus } = usePopupEvent();
-  // const router = useRouter();
   const params = useParams();
   console.log(params);
 
-  const { id_event } = params;
+  const { id } = params;
 
-  const { data } = useGetEventById(id_event);
-  const eventData = data?.data?.events;
+  const { data } = useGetEventById(id);
+  const eventData = data?.data;
   console.log(eventData);
 
   return (
-    <div className="px-10 py-10 lg:px-20">
+    <div className="px-10 py-10 lg:px-20  max-w-[1440px] mx-auto">
       {/* card */}
       <section className="block mb-10 lg:flex gap-36">
         <Image
@@ -69,7 +68,7 @@ export const EventDetail: FC = (): ReactElement => {
           </div>
           <h1 className="text-lg font-bold text-red-500 mb-7">GRATIS</h1>
           <p className="text-sm text-neutral-600 mb-7">
-            Tuesday, {eventData?.date_start}
+            Tuesday, {eventData?.date_start.slice(0, 10)}
           </p>
           <Button
             onClick={() => setPopupStatus(true)}
@@ -133,7 +132,7 @@ export const EventDetail: FC = (): ReactElement => {
           </Tab.List>
           <Tab.Panels>
             <Tab.Panel>
-              <Description content={''} />
+              <Description content={eventData?.description} />
             </Tab.Panel>
             <Tab.Panel>
               <Information />

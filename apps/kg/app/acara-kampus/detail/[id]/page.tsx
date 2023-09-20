@@ -10,10 +10,12 @@ import FooterCredit from 'apps/kg/components/footer/footer-credit/footer-credit'
 
 const StudyPlanPage: NextPage = (): ReactElement => {
   return (
-    <ErrorBoundary fallback={<>Error was happen</>}>
+    <ErrorBoundary fallback={<>Error was happenned</>}>
       <BaseLayout>
         <BreadCrumb items={constantAcaraKampus} />
-        <EventDetail />
+        <div className=" bg-neutral-100">
+          <EventDetail />
+        </div>
         <FooterCredit />
       </BaseLayout>
     </ErrorBoundary>

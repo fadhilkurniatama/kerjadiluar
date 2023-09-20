@@ -23,6 +23,7 @@ import {
   studentSubjectDeletePlanRequest,
   studentSubjectPengajuanRequest,
   studentSubjectPlanRequest,
+  studentSubjectSendDraftRequest,
 } from './request';
 import { useRecoilState } from 'recoil';
 import {
@@ -88,6 +89,18 @@ export const useStudentSubjectDeletePlan = (): UseMutationResult<
   return useMutation({
     mutationKey: ['delete-student-subject-plan'],
     mutationFn: async (id) => await studentSubjectDeletePlanRequest(id),
+  });
+};
+
+export const useStudentSubjectSendDraft = (): UseMutationResult<
+  TStudentSubjectPlanResponse,
+  TMetaErrorResponse,
+  string,
+  unknown
+> => {
+  return useMutation({
+    mutationKey: ['post-student-send-draft'],
+    mutationFn: async () => await studentSubjectSendDraftRequest(),
   });
 };
 

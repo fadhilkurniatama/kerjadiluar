@@ -4,7 +4,11 @@ export const rescheduleBreadCumbs = [
     link: "/",
   },
   {
-    name: "Simulasi, Drill & Assessment",
-    link: "/drill-simulasi",
+    name: "Simulasi",
+    link: "/simulasi-drill-dan-assestment",
+  },
+  {
+    name: "Pengajuan Perubahan Jadwal Simulasi",
+    link: "/simulasi-drill-dan-assestment",
   },
 ];

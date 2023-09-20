@@ -22,14 +22,12 @@ export type TSimulationItem = {
   place: string;
   topic: string;
   status: string;
+  grade: any;
+  reschedulable: boolean;
+  student_name: string;
   assessor_name: string;
   picked_schedule: any;
-  schedules: Schedule[];
-};
-
-export type Schedule = {
-  date: string;
-  times: string[];
+  dates: Array<string>;
 };
 
 export type TSimulationResponse = TMetaResponse<TSimulationItem>;
@@ -40,13 +38,12 @@ export type THistoryItem = {
   place: string;
   topic: string;
   status: string;
+  grade: any;
+  reschedulable: boolean;
+  student_name: string;
   assessor_name: string;
   picked_schedule: any;
-  schedules: ScheduleHistory[];
-};
-export type ScheduleHistory = {
-  date: string;
-  times: string[];
+  dates: Array<string>;
 };
 
 export type TSimulationHistoryResponse = TMetaResponse<THistoryItem>;

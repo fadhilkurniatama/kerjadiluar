@@ -7,6 +7,7 @@ import { Button } from "@kampus-gratis/components/atoms";
 import { useGetAllSimulation } from "../../../../../hooks/drill-simulasi/hook";
 import { Card } from "@kampus-gratis/components/molecules";
 import { TSimulationItem } from "../../../../../types/drillSimulasi";
+import { dataSubmission } from "../../../constant";
 
 export const SubmissonSimulasion: FC = (): ReactElement => {
   const { data } = useGetAllSimulation();
@@ -15,14 +16,14 @@ export const SubmissonSimulasion: FC = (): ReactElement => {
 
   return (
     <>
-      {getSubmission?.length === 0 ? (
+      {dataSubmission?.length === 0 ? (
         <div className="flex flex-col align-center items-center ">
           <Image src={simulasiNull} alt="simulasi-null" />
           <h1 className="text-black mb-20">Belum ada simulasi yang tersedia.</h1>
         </div>
       ) : (
         <div className="flex flex-wrap mb-20 lg:justify-start md:justify-around justify-center md:gap-10 lg:gap-20 gap-5">
-          {getSubmission?.map((items: TSimulationItem, i: any) => (
+          {dataSubmission?.map((items: TSimulationItem, i: any) => (
             <Card
               key={i}
               hasImage
@@ -32,11 +33,11 @@ export const SubmissonSimulasion: FC = (): ReactElement => {
             >
               <div className="mb-10 px-5 w-full relative">
                 <div
-                  className={`text-black text-[12px] font-[500] rounded-[7px] inline-block px-3 absolute z-20 sm:-top-[170px] -top-[160px] md:-top-[180px] right-6 justify-end ${
+                  className={`text-black text-[12px] font-[500] rounded-[7px] inline-block px-3 py-1 absolute z-20 sm:-top-[170px] -top-[160px] md:-top-[180px] right-6 justify-end ${
                     items.meeting_type === "SIMULATION"
                       ? "bg-primary-500 text-white "
                       : items.meeting_type === "DRILL"
-                      ? "bg-secondary-yellow-600 text-white "
+                      ? "bg-yellow-600 text-white "
                       : items.meeting_type === "ASSESSMEN"
                       ? "bg-white"
                       : ""
@@ -54,11 +55,11 @@ export const SubmissonSimulasion: FC = (): ReactElement => {
                   <div className=" bg-[#E9F6FD] px-3 py-1 rounded-[9px] dark:bg-[#222529] dark:text-white">
                     {items.assessor_name}
                   </div>
-                  {items.schedules.length === undefined ? (
+                  {items.dates.length === 0 ? (
                     ""
                   ) : (
                     <div className="bg-[#E3FBDA] px-3 py-1 rounded-[9px]">
-                      {items.schedules.length} Jadwal Tersedia
+                      {items.dates.length} Jadwal Tersedia
                     </div>
                   )}
                 </div>
@@ -68,18 +69,18 @@ export const SubmissonSimulasion: FC = (): ReactElement => {
                 <div className="flex mt-4 justify-end">
                   <Link
                     href={`${
-                      items.schedules.length !== 0
-                        ? `/simulasi-drill-dan-assestment/perubahan-jadwal/${items.topic}`
+                      items.dates.length !== 0
+                        ? `/simulasi-drill-dan-assestment/${items.id}`
                         : ""
                     } `}
                   >
                     <Button
-                      disabled={items.schedules.length === 0 ? true : false}
+                      disabled={items.dates.length === 0 ? true : false}
                       type="submit"
                       className="bg-success-500  font-[600] text-[12px] rounded-[8px] text-white w-[182px] h-[35px]  disabled:bg-neutral-300 disabled:text-neutral-base  disabled:cursor-not-allowed"
                     >
                       <h1>
-                        {items.schedules.length === 0
+                        {items.dates.length === 0
                           ? "Tidak Ada Jadwal Tersedia"
                           : "Lihat Jadwal Simulasi"}
                       </h1>

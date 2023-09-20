@@ -1,24 +1,16 @@
 import { FC, ReactElement } from "react";
 import Image from "next/image";
 import iconWarning from "../../../../../assets/drill-simulasi/reschedule/iconWarning.svg";
-import { useRouter } from "next/router";
-import { useRecoilValue } from "recoil";
-import { filterSlug } from "../../../../../recoil/atoms/drill-simulasi";
 import drillDummy from "../../../../../assets/drill-simulasi/dummy-drill.svg";
 
 const Rules: FC = (): ReactElement => {
-  const { query } = useRouter();
-  const getSlug = useRecoilValue(filterSlug(query.title as unknown as string));
   return (
     <section className=" lg:basis-5/12">
-      {getSlug.map((x, y) => (
         <Image
-          key={y}
           src={drillDummy}
           alt={"reshedule-image"}
           className={"object-cover w-full h-48 rounded-[10px]"}
         />
-      ))}
       <div className="flex flex-row mt-3">
         <Image src={iconWarning} alt={"warning"} />
 

@@ -1,6 +1,6 @@
 import { FC, ReactElement } from "react";
 import { BaseLayout } from '../../../../components';
-import { BreadCrumb } from '../../../../components/bread-crumb/index';
+import { BreadCrumb } from '@kampus-gratis/components/atoms';
 import { rescheduleBreadCumbs } from "./constant";
 import { RescheduleContent } from "./section/content";
 

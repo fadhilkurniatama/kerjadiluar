@@ -18,6 +18,7 @@ import {
 import { useGetAllSimulation } from '../../../../../hooks/drill-simulasi/hook';
 import { Accordion, PopupModal } from '@kampus-gratis/components/molecules';
 import { TSimulationItem } from '../../../../../types/drillSimulasi';
+import { dataHistory } from '../../../constant';
 
 const DateTime: FC = (): ReactElement => {
   const [isOpen] = useState('');
@@ -47,7 +48,7 @@ const DateTime: FC = (): ReactElement => {
 
   return (
     <section className="lg:basis-7/12">
-      {getSchedule?.map((items: TSimulationItem, y: any) => (
+      {dataHistory?.map((items: TSimulationItem, y: any) => (
         <div key={y}>
           <h1 className="text-neutral-900 text-[20px] font-[600] dark:text-white">
             {items.topic}
@@ -66,40 +67,41 @@ const DateTime: FC = (): ReactElement => {
       </p>
 
       <div className="flex md:flex-row flex-col md:gap-4 gap-0 mb-5">
-        {getSchedule?.map((item: TSimulationItem) =>
-          item.schedules.map((x, y) => {
-            const Day = new Intl.DateTimeFormat('id', {
+        {dataHistory?.map((item: TSimulationItem) =>
+          item.dates.map((x, y) => {
+            const Day = new Date(x);
+            const newDay = new Intl.DateTimeFormat('id', {
               dateStyle: 'full',
-            }).format(new Date(x.date));
+            }).format(Day);
             return (
               <button
                 className={` px-6 py-3 rounded-[8px] flex flex-row text-center justify-center mt-5 border w-full dark:text-white ${
-                  getChooseSimulation === Day
-                    ? 'bg-success-500 border-none'
+                  getChooseSimulation === newDay
+                    ? 'bg-primary-500 border-none'
                     : 'border-2 border-neutral-500'
                 } `}
                 key={y}
                 onClick={() => {
-                  setChooseSimulation(Day);
-                  setactive(Day);
+                  setChooseSimulation(newDay);
+                  setactive(newDay);
                 }}
               >
                 <div
                   className={`flex items-center gap-2 text-neutral-500 dark:text-white ${
-                    getChooseSimulation === Day
+                    getChooseSimulation === newDay
                       ? 'dark:text-white text-white'
                       : ''
                   }`}
                 >
                   <BsCalendarDate />
-                  <p className="text-[12px] font-[400] mt-1">{Day}</p>
+                  <p className="text-[12px] font-[400] mt-1">{newDay}</p>
                 </div>
               </button>
             );
           })
         )}
       </div>
-      <Accordion
+      {/* <Accordion
         title="Sore"
         hasImage
         src={afternoon}
@@ -110,7 +112,7 @@ const DateTime: FC = (): ReactElement => {
       >
         <div className="flex gap-5 ">
           {getSchedule?.map((item: TSimulationItem) =>
-            item.schedules?.map((x: any) => {
+            item.dates?.map((x: any) => {
               const stringToDate = new Date(x.date);
               const Day = new Intl.DateTimeFormat('id', {
                 dateStyle: 'full',
@@ -148,7 +150,7 @@ const DateTime: FC = (): ReactElement => {
             })
           )}
         </div>
-      </Accordion>
+      </Accordion> */}
 
       <div className="flex justify-end mt-3">
         <button
@@ -159,12 +161,11 @@ const DateTime: FC = (): ReactElement => {
           className={` text-white text-[14px] font-[600] rounded-[8px] h-[45px] w-[289px] justify-center mt-4 ${
             getCategorySimulation === 'Active'
               ? 'bg-yellow-500'
-              : 'bg-success-500 '
+              : 'bg-neutral-300'
           }`}
+          disabled={getCategorySimulation === 'Active' ? false : true}
         >
-          {getCategorySimulation == 'Active'
-            ? 'Ajukan Perubahan Simulasi '
-            : 'Ajukan Jadwal Simulasi'}
+          Ajukan Perubahan Simulasi
         </button>
       </div>
 

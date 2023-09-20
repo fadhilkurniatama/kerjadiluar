@@ -21,6 +21,7 @@ import {
   majorEnrollRequest,
   majorGetByIdRequest,
   studentSubjectDeletePlanRequest,
+  studentSubjectPengajuanRequest,
   studentSubjectPlanRequest,
 } from './request';
 import { useRecoilState } from 'recoil';
@@ -87,6 +88,16 @@ export const useStudentSubjectDeletePlan = (): UseMutationResult<
   return useMutation({
     mutationKey: ['delete-student-subject-plan'],
     mutationFn: async (id) => await studentSubjectDeletePlanRequest(id),
+  });
+};
+
+export const useStudentSubjectPengajuan = (): UseQueryResult<
+  TStudentSubjectPlanResponse,
+  TMetaErrorResponse
+> => {
+  return useQuery({
+    queryKey: ['get-subject-pengajuan'],
+    queryFn: async () => await studentSubjectPengajuanRequest(),
   });
 };
 

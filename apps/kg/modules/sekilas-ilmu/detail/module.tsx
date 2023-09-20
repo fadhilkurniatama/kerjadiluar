@@ -35,6 +35,8 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
 
   console.log(relatedArticles);
 
+  const filterDate = detail?.created_at.slice(0, 10)
+
   // console.log(relatedArticles);
 
   const GlimpseKnowledgeBreadcumbs = [
@@ -70,7 +72,7 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
           <div>
             <div className="block md:flex justify-between md:py-6">
               <p>
-                {detail?.author.full_name} - {detail?.created_at}
+                {detail?.author.full_name} - {filterDate}
               </p>
               <div className="flex justify-end item-center py-4 md:py-0">
                 <div className="flex gap-1 pr-4 md:pr-6">

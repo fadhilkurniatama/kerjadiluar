@@ -11,7 +11,6 @@ export const YoutubeSection = (props: videoGuideTypes): ReactElement => {
   const opts: YouTubeProps["opts"] = {
     playerVars: {
       autoplay: 0,
-      origin: 'http://localhost:4200'
     },
   };
   return (

@@ -1,8 +1,11 @@
 import { ReactElement } from "react";
 import Image from "next/image";
 import { AiOutlineSearch } from "react-icons/ai";
+import { queryPanduanBook } from "apps/kg/recoil/atoms/buku-panduan";
+import { useRecoilState } from "recoil";
 
 export const HeroSection = (): ReactElement => {
+  const [query, setQuery] = useRecoilState(queryPanduanBook);
   return (
     <div className="md:grid md:grid-cols-2 md:gap-10 md:px-14 2xl:px-0 px-6 bg-white max-w-[1440px] mx-auto">
       <div className="col-span-1 ">
@@ -22,6 +25,8 @@ export const HeroSection = (): ReactElement => {
             id=""
             placeholder="Cari informasi"
             className=" bg-neutral-100 w-full focus:outline-none"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
           />
         </div>
       </div>

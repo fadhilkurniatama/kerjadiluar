@@ -3,23 +3,34 @@
 import { FC, Fragment, ReactElement } from "react";
 import { useRecoilValue } from "recoil";
 
-import { useParams, useRouter } from "next/navigation";
+import { redirect, useParams, useRouter } from "next/navigation";
 
 
 import { YoutubeSection } from "../youtube/youtube";
 import { Description } from "../description/description";
 import { ListVideo } from "../list-video/listVideo";
 import { filterOption } from "../../../../recoil/selectors/detail-video-panduan";
+import { videoGuideTypes } from "apps/kg/types/panduan";
 
-export const ContentSection: FC = (): ReactElement => {
+interface ContentSectionProps {
+  data: videoGuideTypes[]; // Define the data prop
+}
+
+
+export const ContentSection: FC<ContentSectionProps> = (): ReactElement => {
   const params = useParams()
 
-  console.log(params);
+  const idAvailable = params.videoId
   
-  const getOption = useRecoilValue(filterOption(params.videoId as unknown as string));
+  const getOption = useRecoilValue(filterOption(idAvailable as unknown as string));
   return (
     <Fragment>
       {getOption.map((item, index) => {
+  
+        
+        if(idAvailable != item.videoId as any){
+          redirect("/panduan/video-panduan")
+        }
         return (
           <div
             key={index}

@@ -1,27 +1,27 @@
-import { Button } from '@kampus-gratis/components/atoms';
-import Image from 'next/image';
 import { FC, useState } from 'react';
 import { SubmissionContractTable } from './kontrak-krs';
 import { BsExclamationCircleFill } from 'react-icons/bs';
 import { MdClose } from 'react-icons/md';
 import { DrafContractModule } from './draft-krs';
+import { PengajuanModule } from './pengajuan';
 type Props = {
   id: string;
 };
 export const Enrolled: FC<Props> = ({ id }) => {
   const [active, setactive] = useState('kontrak-krs');
   const [isClose, setClose] = useState(false);
-  // const { setPopupAdd } = usePopupAddStudy();
-  // const { setPopupSuccess } = usePopupSucces();
-  console.log(id);
+  const [desc, setDesc] = useState(
+    'KRS yang ditambahkan dapat dilihat pada tab Draf KRS'
+  );
 
   const moveKRS = (): void => {
     setactive('draft-krs');
-    // setPopupAdd(false);
   };
   const moveKonversi = (): void => {
     setactive('konversi');
-    // setPopupSuccess(false);
+  };
+  const movePengajuan = (): void => {
+    setactive('pengajuan');
   };
   return (
     <div
@@ -41,9 +41,7 @@ export const Enrolled: FC<Props> = ({ id }) => {
         role="alert"
       >
         <BsExclamationCircleFill className="text-[#106FA4] w-7 h-7" />
-        <span className="block px-4 sm:inline">
-          KRS yang ditambahkan dapat dilihat pada tab <strong>Draf KRS</strong>
-        </span>
+        <span className="block px-4 sm:inline">{desc}</span>
         <span className="absolute top-0 bottom-0 right-0 px-4 py-3">
           <MdClose
             className="text-gray-500 w-7 h-7"
@@ -64,7 +62,12 @@ export const Enrolled: FC<Props> = ({ id }) => {
                         : ''
                     }     rounded-t-lg active hover:border-gray-300 dark:hover:text-gray-300 dark:text-white  `}
                     aria-current="page"
-                    onClick={() => setactive('kontrak-krs')}
+                    onClick={() => {
+                      setDesc(
+                        'KRS yang ditambahkan dapat dilihat pada tab Draf KRS'
+                      );
+                      setactive('kontrak-krs');
+                    }}
                   >
                     Kontrak KRS
                   </a>
@@ -79,24 +82,14 @@ export const Enrolled: FC<Props> = ({ id }) => {
                         : ''
                     }     rounded-t-lg active hover:border-gray-300 dark:hover:text-gray-300  dark:text-white `}
                     aria-current="page"
-                    onClick={() => setactive('draft-krs')}
+                    onClick={() => {
+                      setactive('draft-krs');
+                      setDesc(
+                        'KRS yang ditambahkan dapat dilihat pada tab Draf KRS'
+                      );
+                    }}
                   >
                     Draft KRS
-                  </a>
-                </button>
-              </li>
-              <li className="mr-2">
-                <button>
-                  <a
-                    className={`inline-block p-4 ${
-                      active == 'konversi'
-                        ? 'text-[#0B568D] border-[#0B568D] dark:text-[#ffff] dark:border-[#ffff] border-b-2'
-                        : ''
-                    }     rounded-t-lg active hover:border-gray-300 dark:hover:text-gray-300 dark:text-white  `}
-                    aria-current="page"
-                    onClick={() => setactive('konversi')}
-                  >
-                    Konversi
                   </a>
                 </button>
               </li>
@@ -109,7 +102,10 @@ export const Enrolled: FC<Props> = ({ id }) => {
                         : ''
                     }     rounded-t-lg active hover:border-gray-300 dark:hover:text-gray-300 dark:text-white `}
                     aria-current="page"
-                    onClick={() => setactive('pengajuan')}
+                    onClick={() => {
+                      setactive('pengajuan');
+                      setDesc('Estimasi pengajuan adalah maksimal 7 hari');
+                    }}
                   >
                     Pengajuan
                   </a>
@@ -129,24 +125,19 @@ export const Enrolled: FC<Props> = ({ id }) => {
           {active === 'draft-krs' && (
             <DrafContractModule
               onClick={() => moveKRS()}
+              onMove={() => movePengajuan()}
+              id={id}
+            />
+          )}
+          {active === 'pengajuan' && (
+            <PengajuanModule
+              onClick={() => moveKRS()}
               onMove={() => moveKonversi()}
               id={id}
             />
           )}
-          {/* {active === 'kontrak-krs' ? (
-            <Contract onClick={() => moveKRS()} onMove={() => moveKonversi()} />
-          ) : active === 'draft-krs' ? (
-            <Draft />
-          ) : active === 'konversi' ? (
-            <PreTest />
-          ) : active === 'pengajuan' ? (
-            <Submission />
-          ) : (
-            <span>Tidak ada data</span>
-          )} */}
         </div>
       </div>
     </div>
-    /* </Suspense> */
   );
 };

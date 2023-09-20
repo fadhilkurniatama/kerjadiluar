@@ -7,6 +7,7 @@ import {
   usePopupConfirmStatus,
   usePopupSucces,
   useStudentSubjectDeletePlan,
+  useStudentSubjectSendDraft,
 } from '../../../../../hooks/study-plan/hook';
 import Image from 'next/image';
 import { FC, Fragment, MouseEventHandler, useState } from 'react';
@@ -28,13 +29,17 @@ export const DrafContractModule: FC<MoveProps> = ({ onClick, onMove, id }) => {
     id: '',
     name: '',
   });
+  const [popUpSend, setPopUpSend] = useState(false);
+  // const [popUpSuccess, setPopupSuccess] = useState(false);
   const { refetch } = useMajorContract(id);
 
   const { mutate } = useStudentSubjectDeletePlan();
-
+  const { mutate: sendDraft } = useStudentSubjectSendDraft();
   const majorData = getMajorContractData?.dataMajor;
   const subjectData = getMajorContractData?.dataSubjects;
 
+  let totalCredit = 0;
+  let totalSubject = 0;
   // console.log(subjectData);
 
   const filteredSubjectData = subjectData?.filter((x) => x.status === 'DRAFT');
@@ -67,6 +72,10 @@ export const DrafContractModule: FC<MoveProps> = ({ onClick, onMove, id }) => {
             </div>
             {filteredSubjectData?.map((x, i: number) => {
               // let num = 1;
+              console.log(x);
+
+              totalCredit += x.credit;
+              totalSubject += 1;
               return (
                 <Fragment key={i}>
                   <div
@@ -143,13 +152,13 @@ export const DrafContractModule: FC<MoveProps> = ({ onClick, onMove, id }) => {
                       className="col-span-12 !h-80 !w-[100%] text-md"
                     >
                       <h1 className="py-2 text-2xl">
-                        Apakah anda ingin mengahpus mata kuliah ini?
+                        Apakah anda ingin menghapus mata kuliah ini?
                       </h1>
                       <div className="flex justify-center gap-3 my-2 py-4">
                         <Button
                           className="w-[230px] h-[56px] border-[#106FA4] border-2 rounded-[8px] text-[#106FA4] "
                           onClick={() => {
-                            setPopupSuccess(true);
+                            // setPopupSuccess(true);
                             mutate(subject.id, {
                               onSuccess: () => {
                                 refetch();
@@ -182,7 +191,7 @@ export const DrafContractModule: FC<MoveProps> = ({ onClick, onMove, id }) => {
                 <strong>Total SKS</strong>
               </div>
               <div className="col-span-1 lg:text-[16px] md:text-[16px] text-[12px] lg:text-start text-center flex items-center justify-center lg:justify-start">
-                <strong>10 SKS</strong>
+                <strong>{totalCredit} SKS</strong>
               </div>
             </div>
           </div>
@@ -192,29 +201,82 @@ export const DrafContractModule: FC<MoveProps> = ({ onClick, onMove, id }) => {
             className="w-[230px] h-[56px]  border-2 rounded-[8px] text-white bg-green-500 "
             onClick={() => {
               // setPopupSuccess(true);
-              setPopupStatus(false);
+              setPopUpSend(true);
             }}
             type={'button'}
           >
             Kirim
           </Button>
         </div>
-
-        {/* <tfoot>
-        <tr>
-          <th scope="row" className="px-6 py-3 text-base">
-            Total SKS
-          </th>
-          <td></td>
-          <td></td>
-          <td className="font-bold">12 SKS</td>
-        </tr>
-      </tfoot> */}
-
-        {/* <SuspenseError> */}
-
-        {/* </SuspenseError>
-    <SuspenseError> */}
+        <PopupModal
+          onClose={() => setPopUpSend(false)}
+          icon={'/icons/rencana-studi/confirm.svg'}
+          popupTitle="Konfirmasi"
+          lookup={popUpSend}
+          className="col-span-12 !h-80 !w-[100%] text-md"
+        >
+          <h1 className="py-2 text-2xl text-center">
+            Apakah anda akan mengajukan Draf KRS sebanyak <br />
+            <strong>
+              {totalSubject} mata kuliah {totalCredit} SKS
+            </strong>
+          </h1>
+          <div className="flex justify-center gap-3 my-2 py-4">
+            <Button
+              className="w-[230px] h-[56px] border-[#106FA4] border-2 rounded-[8px] text-[#106FA4] "
+              onClick={() => {
+                setPopUpSend(false);
+              }}
+              type={'button'}
+            >
+              Kembali
+            </Button>
+            <Button
+              className="w-[230px] h-[56px] bg-[#106FA4] rounded-[8px] text-white"
+              type={'button'}
+              onClick={() => {
+                // setPopUpSend(false);
+                sendDraft('', {
+                  onSuccess: () => {
+                    refetch();
+                    setPopUpSend(false);
+                    setPopupSuccess(true);
+                  },
+                });
+                // console.log(subject);
+              }}
+            >
+              Lanjut
+            </Button>
+          </div>
+        </PopupModal>
+        <PopupModal
+          onClose={() => setPopupSuccess(false)}
+          icon={'/icons/rencana-studi/Success.svg'}
+          popupTitle="Berhasil"
+          lookup={getPopupSuccess}
+          className="col-span-12 !h-80 !w-[100%] text-md py-10"
+        >
+          <h1 className="py-2 text-2xl">
+            Draf KRS Anda telah ditambah ke <strong>Pengajuan</strong>
+          </h1>
+          <div className="flex gap-3 my-2 py-4 justify-center">
+            <Button
+              className="w-[230px] h-[56px] border-[#106FA4] border-2 rounded-[8px] text-[#106FA4] "
+              onClick={onMove}
+              type={'button'}
+            >
+              Lihat Pengajuan
+            </Button>
+            <Button
+              className="w-[230px] h-[56px] bg-[#106FA4] rounded-[8px] text-white"
+              type={'button'}
+              onClick={() => setPopupAdd(false)}
+            >
+              Kembali
+            </Button>
+          </div>
+        </PopupModal>
       </div>
     </>
   );

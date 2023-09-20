@@ -15,19 +15,15 @@ export const Enrolled: FC<Props> = ({ id }) => {
   const [desc, setDesc] = useState(
     'KRS yang ditambahkan dapat dilihat pada tab Draf KRS'
   );
-  // const { setPopupAdd } = usePopupAddStudy();
-  // const { setPopupSuccess } = usePopupSucces();
-  console.log(id);
 
   const moveKRS = (): void => {
     setactive('draft-krs');
-
-    // setDesc()
-    // setPopupAdd(false);
   };
   const moveKonversi = (): void => {
     setactive('konversi');
-    // setPopupSuccess(false);
+  };
+  const movePengajuan = (): void => {
+    setactive('pengajuan');
   };
   return (
     <div
@@ -131,7 +127,7 @@ export const Enrolled: FC<Props> = ({ id }) => {
           {active === 'draft-krs' && (
             <DrafContractModule
               onClick={() => moveKRS()}
-              onMove={() => moveKonversi()}
+              onMove={() => movePengajuan()}
               id={id}
             />
           )}

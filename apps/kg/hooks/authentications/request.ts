@@ -17,6 +17,7 @@ import {
   EMAIL_VERIFICATION_VERIFY,
   GOOGLE_LOGIN_CALLBACK,
   LOGIN,
+  LOGOUT,
   REFRESH,
   REGISTER,
   RESET_PASSWORD,
@@ -84,7 +85,7 @@ export const logoutRequest = async ({
 }: {
   refresh_token: string;
 }) => {
-  await api.post('/auth/logout', { refresh_token });
+  await api.post(LOGOUT, { refresh_token });
   signOut();
 };
 

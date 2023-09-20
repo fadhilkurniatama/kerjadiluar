@@ -7,7 +7,7 @@ import {
   useMajorEnroll,
   usePopupConfirmCardStudy,
 } from '../../../../hooks/study-plan/hook';
-import { FC, Fragment } from 'react';
+import { Fragment } from 'react';
 import { PopupModal } from '@kampus-gratis/components/molecules';
 
 export const NotEnrolled = ({ id }: { id: string }) => {

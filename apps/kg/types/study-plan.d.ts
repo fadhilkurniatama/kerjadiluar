@@ -24,82 +24,6 @@ export type TMajor = {
 
 export type TMajorResponse = TMetaResponse<TMajor>;
 
-export type OptionFaculty = {
-  src: string;
-  deskripsi: string;
-  jumlahstudi: number;
-  slug: string;
-};
-
-export type OptionSubject = {
-  src: string;
-  deskripsi: string;
-  jumlahmatkul: number;
-  sks: number;
-  slug: string;
-  faculty: string;
-};
-
-export type DataCard = {
-  label: string;
-  desc: string;
-};
-
-export type DataTable = {
-  no: number;
-  matkul: string;
-  img: string;
-  jmlh_mahasiswa: number;
-  kode_matkul: string;
-  jmlh_sks: number;
-  semester: number;
-  jmlh_pertemuan: number;
-  tindakan_kontrak: string;
-  tindakan_draft: string;
-  tindakan_pretest: string;
-  status: string;
-  waktu: string;
-  waktu_selesai: string;
-};
-
-export type OptionFaculty = {
-  src: string;
-  deskripsi: string;
-  jumlahstudi: number;
-  slug: string;
-};
-
-export type OptionSubject = {
-  src: string;
-  deskripsi: string;
-  jumlahmatkul: number;
-  sks: number;
-  slug: string;
-  faculty: string;
-};
-
-export type DataCard = {
-  label: string;
-  desc: string;
-};
-
-export type DataTable = {
-  no: number;
-  matkul: string;
-  img: string;
-  jmlh_mahasiswa: number;
-  kode_matkul: string;
-  jmlh_sks: number;
-  semester: number;
-  jmlh_pertemuan: number;
-  tindakan_kontrak: string;
-  tindakan_draft: string;
-  tindakan_pretest: string;
-  status: string;
-  waktu: string;
-  waktu_selesai: string;
-};
-
 export interface DataMajor {
   id: string;
   name: string;
@@ -114,6 +38,7 @@ export interface DataSubject {
   thumbnail: string;
   enrolled_count: number;
   subject_code: string;
+  status: string;
   credit: number;
   current_semester: number;
   session_count: number;
@@ -151,12 +76,12 @@ export type TMajorEnrollParams = {
 };
 
 export interface Pending {
-  subjects: any[];
+  subjects: Subject[];
   total_credit: number;
 }
 
 export interface Ongoing {
-  subjects: any[];
+  subjects: Subject[];
   total_credit: number;
 }
 
@@ -196,3 +121,24 @@ export interface StudentSubjectPlanResponse {
 
 export type TStudentSubjectPlanResponse =
   TMetaResponseSingle<StudentSubjectPlanResponse>;
+
+export interface SubjectPenugasan {
+  id: string;
+  name: string;
+  thumbnail: string;
+  subject_code: string;
+  credit: number;
+  current_semester: number;
+  date_taken: any;
+  date_finished: any;
+  proof: any;
+  status: string; // Add a status property
+}
+
+export type DataPenugasan = {
+  pending: Pending;
+  ongoing: Ongoing;
+  draft: Draft;
+  rejected: Rejected;
+  total_plan_credit: number;
+};

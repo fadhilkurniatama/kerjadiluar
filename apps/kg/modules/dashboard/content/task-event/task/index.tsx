@@ -33,10 +33,12 @@ export const TaskSection: FC = (): ReactElement => {
     }
   }
 
+  // console.log(assignments);
+
   return (
     <>
-      {assignments !== null ? (
-        <section className="bg-white p-7 rounded-md shadow-sm w-full overflow-hidden col-span-2">
+      {assignments !== null && assignments && assignments?.length > 0 ? (
+        <div className="bg-white p-7 rounded-md shadow-sm w-full overflow-hidden col-span-2">
           <Swiper
             pagination={true}
             modules={[Pagination]}
@@ -102,7 +104,7 @@ export const TaskSection: FC = (): ReactElement => {
               </SwiperSlide>
             ))}
           </Swiper>
-        </section>
+        </div>
       ) : (
         <section className="bg-primary-500/10 flex items-center justify-center dark:bg-[#1B1E21] p-7 rounded-md shadow-sm w-full">
           <div className="flex flex-col items-center">

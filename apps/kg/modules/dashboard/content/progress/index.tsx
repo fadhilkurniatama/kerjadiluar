@@ -31,8 +31,6 @@ export const ProgressSection: FC = (): ReactElement => {
             {subjectProgress?.dataSubjects
               ?.slice(0, lengthData)
               ?.map((subject, i) => {
-                console.log(subject);
-
                 return (
                   <div
                     key={i}

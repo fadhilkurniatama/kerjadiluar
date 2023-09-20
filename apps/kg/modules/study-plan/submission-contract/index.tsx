@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import {
   useDataMajorContract,
   useMajorContract,
@@ -15,7 +14,7 @@ type Props = {
 
 export const SubmissionContractStudy: FC<Props> = ({ id }): ReactElement => {
   const { setMajorContractData } = useDataMajorContract();
-  const { data, refetch } = useMajorContract(id);
+  const { data } = useMajorContract(id);
 
   useEffect(() => {
     if (data) {

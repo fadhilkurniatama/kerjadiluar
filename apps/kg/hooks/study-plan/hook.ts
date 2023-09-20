@@ -9,6 +9,8 @@ import {
   TMajorEnrollResponse,
   TMajorResponse,
   TStudentSubjectContractResponse,
+  TStudentSubjectPlanPayload,
+  TStudentSubjectPlanResponse,
   TuseMajorContractData,
 } from '../../types/study-plan';
 import { useSession } from 'next-auth/react';
@@ -18,6 +20,10 @@ import {
   majorContractRequest,
   majorEnrollRequest,
   majorGetByIdRequest,
+  studentSubjectDeletePlanRequest,
+  studentSubjectPengajuanRequest,
+  studentSubjectPlanRequest,
+  studentSubjectSendDraftRequest,
 } from './request';
 import { useRecoilState } from 'recoil';
 import {
@@ -59,6 +65,52 @@ export const useMajorContract = (
     enabled: !!session,
     queryKey: ['get-major-contract', id],
     queryFn: async () => await majorContractRequest(id),
+  });
+};
+
+export const useStudentSubjectPlan = (): UseMutationResult<
+  TStudentSubjectPlanResponse,
+  TMetaErrorResponse,
+  string,
+  unknown
+> => {
+  return useMutation({
+    mutationKey: ['post-student-subject-plan'],
+    mutationFn: async (id) => await studentSubjectPlanRequest(id),
+  });
+};
+
+export const useStudentSubjectDeletePlan = (): UseMutationResult<
+  TStudentSubjectPlanResponse,
+  TMetaErrorResponse,
+  string,
+  unknown
+> => {
+  return useMutation({
+    mutationKey: ['delete-student-subject-plan'],
+    mutationFn: async (id) => await studentSubjectDeletePlanRequest(id),
+  });
+};
+
+export const useStudentSubjectSendDraft = (): UseMutationResult<
+  TStudentSubjectPlanResponse,
+  TMetaErrorResponse,
+  string,
+  unknown
+> => {
+  return useMutation({
+    mutationKey: ['post-student-send-draft'],
+    mutationFn: async () => await studentSubjectSendDraftRequest(),
+  });
+};
+
+export const useStudentSubjectPengajuan = (): UseQueryResult<
+  TStudentSubjectPlanResponse,
+  TMetaErrorResponse
+> => {
+  return useQuery({
+    queryKey: ['get-subject-pengajuan'],
+    queryFn: async () => await studentSubjectPengajuanRequest(),
   });
 };
 

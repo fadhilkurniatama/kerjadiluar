@@ -60,7 +60,6 @@ export const LoginModule: FC = () => {
         password: data.password,
         redirect: false,
       });
-      console.log(response);
       if (response?.ok) {
         router.push('./dashboard');
       } else {

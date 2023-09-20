@@ -33,7 +33,7 @@ export type TArticleItem = {
         category_id: string;
         author_id: string;
         created_at: string;
-        tags: [];
+        tags: Array<{ tag: string }>;
       
 
 };
@@ -55,6 +55,11 @@ export type TArticleResponse = {
 export type TuseArticleData = {
   getArticleData: TArticleResponse;
   setArticleData: (val: TArticleResponse) => void;
+}
+
+export type TuseArticleFavortieData = {
+  getArticleFavoriteData: TArticleResponse;
+  setArticleFavoriteData: (val: TArticleResponse) => void;
 }
 
 export type TArticleFavoritePayload = {

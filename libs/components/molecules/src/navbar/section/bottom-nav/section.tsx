@@ -18,7 +18,7 @@ export const BottomNav: FC<TBottomNavProps> = ({
               href={item.link}
               key={index}
               className={`${
-                pathname === item.link
+                pathname.includes(item.link)
                   ? bottomNavItemStyle
                   : 'hover:text-version3-500 '
               }  px-4 py-2.5 text-sm transition-all ease-in-out duration-300`}

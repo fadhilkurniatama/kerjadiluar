@@ -47,8 +47,8 @@ const CardSemuaFitur: FC<TCardPropsSemuaFitur> = ({
               className={`w-full object-cover ${imgStyle}`}
               src={src}
               alt={title as string}
-              width={10}
-              height={10}
+              width={60}
+              height={60}
             />
           )}
           {icon}

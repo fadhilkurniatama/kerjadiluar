@@ -5,12 +5,16 @@ import { ReactElement } from 'react';
 import { BreadCrumb } from '@kampus-gratis/components/atoms';
 import { studyProgramBreadCumbs } from '../../../../utils/constantAdministrations';
 
-const FacultyPage = ({ params }: { params: { id: string } }): ReactElement => {
-  const { id } = params;
+const FacultyPage = ({
+  params,
+}: {
+  params: { id: string; fakultas: string };
+}): ReactElement => {
+  const { id, fakultas } = params;
   return (
     <BaseLayout title="Pilih Program Studi">
-      <BreadCrumb bgColor="bg-white" items={studyProgramBreadCumbs} />
-      <StudyProgram id={id} />
+      <BreadCrumb bgColor="bg-neutral-50" items={studyProgramBreadCumbs} />
+      <StudyProgram id={id} fakultas={fakultas} />
     </BaseLayout>
   );
 };

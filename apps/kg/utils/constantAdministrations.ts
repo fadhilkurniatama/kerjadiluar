@@ -142,7 +142,7 @@ export const studyContractBreadCumbs = [
   },
   {
     name: 'Program Studi',
-    link: '/rencana-studi/fakultas/{id}',
+    link: '/rencana-studi/{fakultas}/{id}',
   },
   {
     name: 'Kontrak KRS',

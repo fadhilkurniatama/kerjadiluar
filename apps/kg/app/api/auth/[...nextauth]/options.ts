@@ -39,7 +39,6 @@ export const authOptions: NextAuthOptions = {
             email: credentials?.email,
             password: credentials?.password,
           });
-          // console.log('data login', data);
 
           return data;
         } catch (error: any) {

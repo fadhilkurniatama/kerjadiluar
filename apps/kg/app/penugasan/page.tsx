@@ -1,4 +1,4 @@
-import { AssignmentModule } from '../../modules/penugasan';
+import { AssignmentModule } from '../../modules/penugasan/module';
 import { NextPage } from 'next';
 import { ReactElement } from 'react';
 

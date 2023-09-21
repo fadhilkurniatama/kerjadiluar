@@ -6,6 +6,25 @@ import { studyContractBreadCumbs } from '../../../../utils/constantAdministratio
 const SubmissionContractPage = ({ params }: { params: { id: string } }) => {
   const { id } = params;
 
+  const studyContractBreadCumbs = [
+    {
+      name: 'Home',
+      link: '/',
+    },
+    {
+      name: 'Fakultas',
+      link: '/rencana-studi',
+    },
+    {
+      name: 'Program Studi',
+      link: '/rencana-studi/{fakultas}/{id}',
+    },
+    {
+      name: 'Kontrak KRS',
+      link: '/kontrak-krs/{matkul}',
+    },
+  ]
+
   return (
     <BaseLayout>
       <BreadCrumb bgColor="bg-neutral-50" items={studyContractBreadCumbs} />

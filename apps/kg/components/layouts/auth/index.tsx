@@ -100,6 +100,8 @@ export const AuthLayout: FC<TAuthLayoutProps> = ({
 }): ReactElement => {
   const [getError, setError] = useState('');
 
+  console.log(error);
+
   useEffect(() => {
     setError(error as string);
   }, [error]);

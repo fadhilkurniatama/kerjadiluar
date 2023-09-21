@@ -12,10 +12,11 @@ import AssignedLate from '../../assets/assigned-late.svg';
 import ImageNull from '../../assets/data-null.svg';
 import { Assigment } from '../../component/assignment-card';
 import { ErrorAssignment } from './error';
+import Link from 'next/link';
 
 export const ContentSection: FC = (): ReactElement => {
   const { data } = useGetAssignment();
-  const getAss = data?.data;
+  const getAssigment = data?.data;
   const query = useSearchParams();
   const router = useRouter();
   const [active, setactive] = useState('semua-tugas');
@@ -42,101 +43,81 @@ export const ContentSection: FC = (): ReactElement => {
             <div className="text-[20px] font-semibold text-center text-[#262626] border-b border-gray-200 hover:text-[#000] px-[50px] mb-10">
               <ul className="flex flex-wrap ">
                 <li className="mr-2">
-                  <button>
-                    <a
-                      className={`inline-block p-4 ${
-                        query.get('tab') === 'semua-tugas' ||
-                        query.get('tab') === null
-                          ? 'text-[#0B568D] border-[#0B568D] dark:text-[#0B568D] dark:border-[#0B568D] border-b-2'
-                          : ''
-                      }     rounded-t-lg active hover:border-gray-300 dark:hover:text-gray-300 dark:text-[#0B568D]  `}
-                      aria-current="page"
-                      onClick={() => {
-                        router.push('penugasan/?tab=semua-tugas');
-                        setactive('semua-tugas');
-                      }}
-                    >
-                      Semua Tugas
-                    </a>
-                  </button>
+                  <Link
+                    href={'/penugasan/?tab=semua-tugas'}
+                    className={`inline-block p-4 ${
+                      query.get('tab') === 'semua-tugas' ||
+                      query.get('tab') === null
+                        ? 'text-[#0B568D] border-[#0B568D] dark:text-[#0B568D] dark:border-[#0B568D] border-b-2'
+                        : ''
+                    }     rounded-t-lg active hover:border-gray-300 dark:hover:text-gray-300 dark:text-[#0B568D]  `}
+                    aria-current="page"
+                    onClick={() => setactive('semua-tugas')}
+                  >
+                    Semua Tugas
+                  </Link>
                 </li>
                 <li className="mr-2">
-                  <button>
-                    <a
-                      className={`inline-block p-4 ${
-                        query.get('tab') === 'ditugaskan'
-                          ? 'text-[#0B568D] border-[#0B568D] dark:text-[#0B568D] dark:border-[#0B568D] border-b-2'
-                          : ''
-                      }     rounded-t-lg active hover:border-gray-300 dark:hover:text-gray-300  dark:text-[#0B568D] `}
-                      aria-current="page"
-                      onClick={() => {
-                        router.push('penugasan/?tab=ditugaskan');
-                        setactive('ONGOING');
-                      }}
-                    >
-                      Ditugaskan
-                    </a>
-                  </button>
+                  <Link
+                    href={'/penugasan/?tab=ditugaskan'}
+                    className={`inline-block p-4 ${
+                      query.get('tab') === 'ditugaskan'
+                        ? 'text-[#0B568D] border-[#0B568D] dark:text-[#0B568D] dark:border-[#0B568D] border-b-2'
+                        : ''
+                    }     rounded-t-lg active hover:border-gray-300 dark:hover:text-gray-300  dark:text-[#0B568D] `}
+                    aria-current="page"
+                    onClick={() => setactive('ONGOING')}
+                  >
+                    Ditugaskan
+                  </Link>
                 </li>
                 <li className="mr-2">
-                  <button>
-                    <a
-                      className={`inline-block p-4 ${
-                        query.get('tab') === 'terlambat'
-                          ? 'text-[#0B568D] border-[#0B568D] dark:text-[#0B568D] dark:border-[#0B568D] border-b-2'
-                          : ''
-                      }     rounded-t-lg active hover:border-gray-300 dark:hover:text-gray-300 dark:text-[#0B568D]  `}
-                      aria-current="page"
-                      onClick={() => {
-                        router.push('penugasan/?tab=terlambat');
-                        setactive('LATE');
-                      }}
-                    >
-                      Terlambat
-                    </a>
-                  </button>
+                  <Link
+                    href={'/penugasan/?tab=terlambat'}
+                    className={`inline-block p-4 ${
+                      query.get('tab') === 'terlambat'
+                        ? 'text-[#0B568D] border-[#0B568D] dark:text-[#0B568D] dark:border-[#0B568D] border-b-2'
+                        : ''
+                    }     rounded-t-lg active hover:border-gray-300 dark:hover:text-gray-300 dark:text-[#0B568D]  `}
+                    aria-current="page"
+                    onClick={() => setactive('LATE')}
+                  >
+                    Terlambat
+                  </Link>
                 </li>
                 <li className="mr-2">
-                  <button>
-                    <a
-                      className={`inline-block p-4 ${
-                        query.get('tab') === 'sedang-dinilai'
-                          ? 'text-[#0B568D] border-[#0B568D] dark:text-[#0B568D] dark:border-[#0B568D] border-b-2'
-                          : ''
-                      }     rounded-t-lg active hover:border-gray-300 dark:hover:text-gray-300 dark:text-[#0B568D] `}
-                      aria-current="page"
-                      onClick={() => {
-                        router.push('penugasan/?tab=sedang-dinilai');
-                        setactive('GRADING');
-                      }}
-                    >
-                      Sedang Dinilai
-                    </a>
-                  </button>
+                  <Link
+                    href={'/penugasan/?tab=sedang-dinilai'}
+                    className={`inline-block p-4 ${
+                      query.get('tab') === 'sedang-dinilai'
+                        ? 'text-[#0B568D] border-[#0B568D] dark:text-[#0B568D] dark:border-[#0B568D] border-b-2'
+                        : ''
+                    }     rounded-t-lg active hover:border-gray-300 dark:hover:text-gray-300 dark:text-[#0B568D] `}
+                    aria-current="page"
+                    onClick={() => setactive('GRADING')}
+                  >
+                    Sedang Dinilai
+                  </Link>
                 </li>
                 <li className="mr-2">
-                  <button>
-                    <a
-                      className={`inline-block p-4 ${
-                        query.get('tab') === 'selesai'
-                          ? 'text-[#0B568D] border-[#0B568D] dark:text-[#0B568D] dark:border-[#0B568D] border-b-2'
-                          : ''
-                      }     rounded-t-lg active hover:border-gray-300 dark:hover:text-gray-300 dark:text-[#0B568D]`}
-                      aria-current="page"
-                      onClick={() => {
-                        router.push('penugasan/?tab=selesai');
-                        setactive('FINISHED');
-                      }}
-                    >
-                      Selesai
-                    </a>
-                  </button>
+                  <Link
+                    href={'/penugasan/?tab=selesai'}
+                    className={`inline-block p-4 ${
+                      query.get('tab') === 'selesai'
+                        ? 'text-[#0B568D] border-[#0B568D] dark:text-[#0B568D] dark:border-[#0B568D] border-b-2'
+                        : ''
+                    }     rounded-t-lg active hover:border-gray-300 dark:hover:text-gray-300 dark:text-[#0B568D]`}
+                    aria-current="page"
+                    onClick={() => setactive('FINISHED')}
+                  >
+                    Selesai
+                  </Link>
                 </li>
               </ul>
             </div>
-            <div className=" pb-8 ">
+            <div className="pb-8">
               {active === 'semua-tugas' ? (
-                getAss?.map((item: TAssignmentUser) => (
+                getAssigment?.map((item: TAssignmentUser) => (
                   <Assigment
                     key={item.assignment_id}
                     titleAssigment={item.assignment_title}
@@ -151,7 +132,7 @@ export const ContentSection: FC = (): ReactElement => {
                         ? 'Sedang Dinilai'
                         : ''
                     }
-                    titleCourse={item.assignment_desc}
+                    titleCourse={item.subject_name}
                     date={item.progress_deadline}
                     time={item.progress_deadline}
                     bgLine={
@@ -189,14 +170,16 @@ export const ContentSection: FC = (): ReactElement => {
                     }
                   />
                 ))
-              ) : getAss?.filter((item) =>
+              ) : getAssigment?.filter((item) =>
                   item.progress_status.includes(active)
-                ).length == undefined ? (
+                ).length == 0 ||
+                undefined ||
+                null ? (
                 <div className="flex justify-center">
                   <Image src={ImageNull} alt={'empty'} />
                 </div>
               ) : (
-                getAss
+                getAssigment
                   ?.filter((item) => item.progress_status.includes(active))
                   .map((item) => (
                     <Assigment
@@ -213,7 +196,7 @@ export const ContentSection: FC = (): ReactElement => {
                           ? 'Sedang Dinilai'
                           : ''
                       }
-                      titleCourse={item.assignment_desc}
+                      titleCourse={item.subject_name}
                       date={item.progress_deadline}
                       time={item.progress_deadline}
                       bgLine={

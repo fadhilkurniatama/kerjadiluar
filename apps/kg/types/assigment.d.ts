@@ -9,6 +9,7 @@ type TAssignmentUser = {
   progress_type: string;
   progress_timestamp_taken: string;
   progress_deadline: string;
+  subject_name: string;
 };
 
 export type TMyAssignmentResponse = TMetaResponse<TAssignmentUser>;

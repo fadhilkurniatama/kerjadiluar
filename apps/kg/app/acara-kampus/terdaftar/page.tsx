@@ -1,11 +1,11 @@
 'use client';
 import { NextPage } from 'next';
 import { ReactElement } from 'react';
-import { BaseLayout } from 'apps/kg/components';
+import { BaseLayout } from '../../../../kg/components';
 import { BreadCrumb } from '@kampus-gratis/components/atoms';
-import { constantAcaraKampusRegistered } from 'apps/kg/utils/constantAcaraKampus';
-import { RegisteredEvent } from 'apps/kg/modules/acara-kampus/registered';
-import FooterCredit from 'apps/kg/components/footer/footer-credit/footer-credit';
+import { constantAcaraKampusRegistered } from '../../../utils/constantAcaraKampus';
+import { RegisteredEvent } from '../../../modules/acara-kampus/registered';
+import FooterCredit from '../../../components/footer/footer-credit/footer-credit';
 
 const EventPages: NextPage = (): ReactElement => {
   return (

@@ -3,6 +3,7 @@ import type { FC, ReactElement } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { TCardHistory } from '../../../../types/acarakampus';
+import { DownloadIcon } from '../../../../assets/icons/ic-download';
 
 export const CardHistory: FC<TCardHistory> = ({
   className,
@@ -17,11 +18,12 @@ export const CardHistory: FC<TCardHistory> = ({
   hasImage,
   imgStyle,
   onClick,
+  status,
 }): ReactElement => {
   return (
     <>
       {href ? (
-        <Link href={`${href}`}>
+        <Link target="_blank" href={`${href}`}>
           <div
             className={`${className} flex auto p-4 bg-white shadow-md flex-col gap-2`}
             onClick={onClick}
@@ -42,12 +44,12 @@ export const CardHistory: FC<TCardHistory> = ({
         </Link>
       ) : (
         <div
-          className={`${className} grid grid-cols-2 bg-white shadow-md space-x-2  auto p-4  cursor-pointer`}
+          className={`${className} flex bg-white shadow-md space-x-2  auto p-4  cursor-pointer`}
           onClick={onClick}
         >
           {hasImage && (
             <Image
-              className={`w-full object-cover ${imgStyle}`}
+              className={`object-cover ${imgStyle}`}
               src={src}
               alt={title as string}
               width={imgwidth}
@@ -55,7 +57,19 @@ export const CardHistory: FC<TCardHistory> = ({
             />
           )}
           {icon}
-          <h1 className={titleStyle}>{title}</h1>
+          <div className="grid grid-cols-2 w-full">
+            <div className="flex flex-col place-items-center justify-center">
+              <h1 className={titleStyle}>{title}</h1>
+              {status && (
+                <h1 className="text-[18px] text-[#3EB449]">
+                  {status && status}
+                </h1>
+              )}
+            </div>
+            <button className="flex justify-center place-items-center">
+              <DownloadIcon />
+            </button>
+          </div>
           {children}
         </div>
       )}

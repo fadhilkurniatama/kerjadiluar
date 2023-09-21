@@ -23,6 +23,7 @@ export interface EventStudentEvent {
   status: string;
 }
 export type TEventItem = {
+  status: string;
   id: string;
   name: string;
   registration_close_date: string;
@@ -66,6 +67,7 @@ export interface EventCardProps {
 }
 
 export interface TCardHistory {
+  status?: string;
   className?: string;
   title?: string;
   icon?: ReactNode;

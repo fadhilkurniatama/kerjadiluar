@@ -5,6 +5,7 @@ import { useGetEventHistory } from '../../../hooks/acarakampus/riwayat/hooks';
 import { TEventItem } from '../../../types/acarakampus';
 import { StaticImageData } from 'next/image';
 import { FC, Fragment, ReactElement } from 'react';
+import ImageEventList from '../../../assets/icons/ic-img-eventlist.svg';
 // import { Pagination } from 'swiper/modules';
 // import { useRouter } from 'next/navigation';
 
@@ -34,11 +35,13 @@ export const EventHistory: FC = (): ReactElement => {
                   key={index}
                   title={item.name}
                   titleStyle={'text-[16px]'}
-                  src={item.thumbnail as unknown as StaticImageData}
+                  src={ImageEventList as unknown as StaticImageData}
                   hasImage={true}
                   imgwidth={100}
                   imgheight={100}
-                  imgStyle={'w-[100px] h-[100px]'}
+                  imgStyle={'h-full w-full rounded'}
+                  className="rounded"
+                  status="SELESAI"
                 />
               ))
               .slice(0, 4)}

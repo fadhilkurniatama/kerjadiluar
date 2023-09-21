@@ -1,4 +1,4 @@
-import { EventCardProps } from 'apps/kg/types/acarakampus';
+import { EventCardProps } from '../../../../../types/acarakampus';
 import { FC, ReactElement } from 'react';
 import { HiOutlineTicket } from 'react-icons/hi';
 import { TbCalendarStats } from 'react-icons/tb';

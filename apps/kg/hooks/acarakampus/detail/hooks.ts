@@ -3,7 +3,7 @@ import { PopupModalSuccessOpen } from './atom';
 import { UseQueryResult, useQuery } from '@tanstack/react-query';
 import { TMetaErrorResponse } from '@kampus-gratis/utils';
 import { eventGetByIdRequest } from './api';
-import { TEventResponse } from 'apps/kg/types/acarakampus';
+import { TEventResponse } from '../../../types/acarakampus';
 
 type TReturnTypes = {
   setPopupStatus: (val: boolean) => void;

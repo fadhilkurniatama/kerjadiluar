@@ -7,6 +7,24 @@ export const constantAcaraKampus = [
     name: 'Acara Kampus',
     link: 'acara-kampus',
   },
+  {
+    name: 'Daftar Acara',
+    link: 'acara-kampus',
+  },
+];
+export const constantAcaraKampusDetail = [
+  {
+    name: 'Home',
+    link: '/',
+  },
+  {
+    name: 'Acara Kampus',
+    link: 'acara-kampus',
+  },
+  {
+    name: 'Event',
+    link: '',
+  },
 ];
 export const constantAcaraKampusRegistered = [
   {

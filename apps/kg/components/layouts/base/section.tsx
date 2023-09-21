@@ -128,7 +128,6 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
     '/penugasan',
     '/rencana-studi',
     '/nilai-dan-sertifikat',
-    '/acara-kampus',
   ];
 
   const { data: profileData } = useProfile();

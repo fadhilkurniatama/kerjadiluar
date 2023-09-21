@@ -1,10 +1,10 @@
 import { FC, Fragment, ReactElement } from 'react';
 import { StaticImageData } from 'next/image';
-import { SearchBar } from 'apps/kg/components/searchbar';
-import { CardList } from 'apps/kg/components/card-list';
-import { useGetEventRegistered } from 'apps/kg/hooks/acarakampus/registered/hooks';
-import { TEventItem } from 'apps/kg/types/acarakampus';
-import { AcaraKampusSideBar } from 'apps/kg/components/acarakampus/sidebar';
+import { SearchBar } from '../../..//components/searchbar';
+import { CardList } from '../../../components/card-list';
+import { useGetEventRegistered } from '../../..//hooks/acarakampus/registered/hooks';
+import { TEventItem } from '../../../types/acarakampus';
+import { AcaraKampusSideBar } from '../../../components/acarakampus/sidebar';
 
 export const RegisteredEvent: FC = (): ReactElement => {
   const { data } = useGetEventRegistered();
@@ -27,7 +27,7 @@ export const RegisteredEvent: FC = (): ReactElement => {
                   slug={item.id}
                   title={item.name}
                   image={item.thumbnail as unknown as StaticImageData}
-                  price={'GRATIS'}
+                  price={''}
                   day={item.date_start.slice(0, 10)}
                   date={item.date_start.slice(0, 10)}
                   status={item.event_studentEvent[0].status}

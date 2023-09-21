@@ -13,13 +13,13 @@ import { PopupModal } from '@kampus-gratis/components/molecules';
 import {
   useGetEventById,
   usePopupEvent,
-} from 'apps/kg/hooks/acarakampus/detail/hooks';
+} from '../../../hooks/acarakampus/detail/hooks';
 import { useParams } from 'next/navigation';
 import { Description } from './description';
 import { Information } from './information';
 import Contact from './contact';
-import CheckList from 'apps/kg/assets/icons/ic-checklist.svg';
-import EventSuccess from 'apps/kg/assets/icons/ic-event-success.svg';
+import CheckList from '../../../assets/icons/ic-checklist.svg';
+import EventSuccess from '../../../assets/icons/ic-event-success.svg';
 
 const dummyBenefits = [
   'Sertifikat',

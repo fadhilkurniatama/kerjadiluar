@@ -1,6 +1,6 @@
 import React from 'react';
 import { ReactElement, FC } from 'react';
-import { SideBarProps } from 'apps/kg/types/acarakampus';
+import { SideBarProps } from '../../../types/acarakampus';
 import Link from 'next/link';
 
 export const AcaraKampusSideBar: FC<SideBarProps> = ({

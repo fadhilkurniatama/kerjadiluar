@@ -1,6 +1,6 @@
 import { useQuery, UseQueryResult } from '@tanstack/react-query';
 import { eventRegisteredGetRequest } from './api';
-import { TEventResponse } from 'apps/kg/types/acarakampus';
+import { TEventResponse } from '../../../types/acarakampus';
 import { TMetaErrorResponse } from '@kampus-gratis/utils';
 
 export const useGetEventRegistered = (): UseQueryResult<

@@ -11,13 +11,9 @@ import { TMajor } from '../../../types/study-plan';
 
 type StudyProgramProps = {
   id: string;
-  fakultas: string;
 };
 
-export const StudyProgram: FC<StudyProgramProps> = ({
-  id: id_fakultas,
-  fakultas,
-}) => {
+export const StudyProgram: FC<StudyProgramProps> = ({ id: id_fakultas }) => {
   const { data } = useMajorById(id_fakultas as string);
 
   const [studyProgram, setStudyProgram] = useState<TMajor[] | undefined>(
@@ -51,7 +47,7 @@ export const StudyProgram: FC<StudyProgramProps> = ({
         <div className="flex flex-col items-center gap-2 my-4 justify-center ">
           <h3 className="text-gray-500 text-xl">Fakultas</h3>
           <h2 className="text-primary-500 text-2xl font-semibold">
-            {formatString(fakultas)}
+            {studyProgram && studyProgram[0]?.faculty?.name}
           </h2>
         </div>
         <div className=" flex flex-col items-center justify-center">
@@ -114,7 +110,7 @@ export const StudyProgram: FC<StudyProgramProps> = ({
               <div className="grid grid-cols-1 gap-4 pb-40 lg:grid-cols-4">
                 {studyProgram?.map((x, i) => (
                   <Card
-                    href={'/rencana-studi/kontrak-krs/' + x.id}
+                    href={`/rencana-studi/${id_fakultas}/${x.id}`}
                     key={i}
                     className="px-3 rounded-lg "
                     hasImage={true}

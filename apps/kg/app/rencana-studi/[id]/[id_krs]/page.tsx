@@ -1,10 +1,13 @@
 import { SubmissionContractStudy } from '../../../../modules/study-plan/submission-contract';
 import { BaseLayout } from '../../../../components/layouts/base/section';
 import { BreadCrumb } from '@kampus-gratis/components/atoms';
-import { studyContractBreadCumbs } from '../../../../utils/constantAdministrations';
 
-const SubmissionContractPage = ({ params }: { params: { id: string } }) => {
-  const { id } = params;
+const SubmissionContractPage = ({
+  params,
+}: {
+  params: { id: string; id_krs: string };
+}) => {
+  const { id, id_krs } = params;
 
   const studyContractBreadCumbs = [
     {
@@ -17,18 +20,18 @@ const SubmissionContractPage = ({ params }: { params: { id: string } }) => {
     },
     {
       name: 'Program Studi',
-      link: '/rencana-studi/{fakultas}/{id}',
+      link: `/rencana-studi/${id}`,
     },
     {
       name: 'Kontrak KRS',
-      link: '/kontrak-krs/{matkul}',
+      link: `/rencana-studi/${id}/${id_krs}`,
     },
-  ]
+  ];
 
   return (
     <BaseLayout>
       <BreadCrumb bgColor="bg-neutral-50" items={studyContractBreadCumbs} />
-      <SubmissionContractStudy id={id} />
+      <SubmissionContractStudy id={id_krs} />
     </BaseLayout>
   );
 };

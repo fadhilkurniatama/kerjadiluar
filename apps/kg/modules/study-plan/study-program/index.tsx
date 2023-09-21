@@ -47,7 +47,7 @@ export const StudyProgram: FC<StudyProgramProps> = ({ id: id_fakultas }) => {
         <div className="flex flex-col items-center gap-2 my-4 justify-center ">
           <h3 className="text-gray-500 text-xl">Fakultas</h3>
           <h2 className="text-primary-500 text-2xl font-semibold">
-            {studyProgram && studyProgram[0].faculty.name}
+            {studyProgram && studyProgram[0]?.faculty?.name}
           </h2>
         </div>
         <div className=" flex flex-col items-center justify-center">

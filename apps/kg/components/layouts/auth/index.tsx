@@ -1,6 +1,6 @@
 'use client';
 
-import { FC, ReactElement, useState } from 'react';
+import { FC, ReactElement, useEffect, useState } from 'react';
 import Image from 'next/image';
 
 // Import Swiper React components
@@ -98,7 +98,11 @@ export const AuthLayout: FC<TAuthLayoutProps> = ({
   h = 'screen',
   error,
 }): ReactElement => {
-  const [getError, setError] = useState(error);
+  const [getError, setError] = useState('');
+
+  useEffect(() => {
+    setError(error as string);
+  }, [error]);
 
   return (
     <section

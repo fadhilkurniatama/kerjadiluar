@@ -16,7 +16,7 @@ export const ContentSection: FC = (): ReactElement => {
             <div
               className={`${
                 selected ? "border-b-2 outline-none  border-primary-500 text-primary-500" : ""
-              } py-2 px-4 cursor-pointer`}
+              } py-2 px-4 cursor-pointer text-center`}
             >
               Pengajuan Simulasi
             </div>
@@ -27,7 +27,7 @@ export const ContentSection: FC = (): ReactElement => {
             <div
               className={`${
                 selected ? "border-b-2 outline-none  border-primary-500 text-primary-500" : ""
-              } py-2 px-4 cursor-pointer`}
+              } py-2 px-4 cursor-pointer text-center`}
             >
               Riwayat Simulasi
             </div>

@@ -1,19 +1,22 @@
-import { FC, ReactElement } from "react";
-import Image from "next/image";
-import Link from "next/link";
-import Done from "../../../../../assets/drill-simulasi/assigned-done.svg";
-import drillDummy from "../../../../../assets/drill-simulasi/dummy-drill.svg";
-import simulasiDone from "../../../../../assets/drill-simulasi/dummy-success.svg";
-import simulasiChecked from "../../../../../assets/drill-simulasi/simulasi-checked.svg";
-import { useGetHistorySimulation, usePopupSubmissionStatus } from "../../../../../hooks/drill-simulasi/hook";
-import { PopupModal } from "@kampus-gratis/components/molecules";
-import { THistoryItem } from "../../../../../types/drillSimulasi";
-import { dataHistory } from "../../../constant";
+import { FC, ReactElement } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import Done from '../../../../../assets/drill-simulasi/assigned-done.svg';
+import drillDummy from '../../../../../assets/drill-simulasi/dummy-drill.svg';
+import simulasiDone from '../../../../../assets/drill-simulasi/dummy-success.svg';
+import simulasiChecked from '../../../../../assets/drill-simulasi/simulasi-checked.svg';
+import {
+  useGetHistorySimulation,
+  usePopupSubmissionStatus,
+} from '../../../../../hooks/drill-simulasi/hook';
+import { PopupModal } from '@kampus-gratis/components/molecules';
+import { THistoryItem } from '../../../../../types/drillSimulasi';
+import { dataHistory } from '../../../constant';
 
 export const HistorySimulasion: FC = (): ReactElement => {
   const { data } = useGetHistorySimulation();
   const getHistory = data?.data;
-  console.log("history: ", getHistory);
+  console.log('history: ', getHistory);
   // console.log(data)
   const { setPopupStatus, getPopupStatus } = usePopupSubmissionStatus();
 
@@ -26,17 +29,19 @@ export const HistorySimulasion: FC = (): ReactElement => {
               <div
                 key={i}
                 className={`flex flex-col md:flex-row bg-white rounded-lg drop-shadow-lg relative justify-between  mb-5 md:items-center lg:py-3 px-6 lg:px-0 ${
-                  items.status === "FINISHED" ? "cursor-pointer" : ""
+                  items.status === 'FINISHED' ? 'cursor-pointer' : ''
                 }`}
                 onClick={
-                  items.status === "FINISHED"
+                  items.status === 'FINISHED'
                     ? () => setPopupStatus(true)
                     : () => setPopupStatus(false)
                 }
               >
                 <div
                   className={`flex absolute -left-0 top-0 rounded-tl-lg rounded-bl-lg h-full w-2 ${
-                    items.status === "FINISHED" ? "bg-success-500" : "bg-yellow-500"
+                    items.status === 'FINISHED'
+                      ? 'bg-success-500'
+                      : 'bg-yellow-500'
                   }`}
                 />
                 <div className="flex lg:flex-row flex-col items-start lg:items-center ">
@@ -55,16 +60,22 @@ export const HistorySimulasion: FC = (): ReactElement => {
                   </div>
                 </div>
                 <div className="flex flex-col md:items-center items-start mr-6 md:mr-0 md:px-8 px-0 mb-7 md:py-0 md:mt-3">
-                  {items.status === "FINISHED" ? (
+                  {items.status === 'FINISHED' ? (
                     <div className="flex md:flex-col flex-row gap-3 md:gap-0 items-center ">
-                      <Image alt="Image" src={Done} className="md:mt-3 mt-0 md:w-[21px] w-[19px]" />
+                      <Image
+                        alt="Image"
+                        src={Done}
+                        className="md:mt-3 mt-0 md:w-[21px] w-[19px]"
+                      />
 
                       <p className="md:text-[16px] text-[14px] font-[600] text-success-500">
                         Selesai
                       </p>
                     </div>
                   ) : (
-                    <Link href={`/simulasi-drill-dan-assestment/perubahan-jadwal/${items.id}`}>
+                    <Link
+                      href={`/simulasi-drill-dan-assestment/perubahan-jadwal/${items.id}`}
+                    >
                       <button className="bg-yellow-500 text-white md:text-[14px] text-[12px] font-[600] rounded-[8px] px-2 md:px-4 py-2 md:py-3 w-max md:mt-3 mt-0">
                         Ajukan Perubahan Jadwal
                       </button>
@@ -82,7 +93,9 @@ export const HistorySimulasion: FC = (): ReactElement => {
                 <PopupModal
                   icon={simulasiChecked}
                   image={simulasiDone}
-                  stylePopup={"font-[700] text-[16px] md:text-[20px] lg:text-[23.4px]"}
+                  stylePopup={
+                    'font-[700] text-[16px] md:text-[20px] lg:text-[23.4px]'
+                  }
                   lookup={getPopupStatus}
                   className="!h-85 w-[100%] text-md py-10"
                   onClose={() => setPopupStatus(false)}
@@ -95,9 +108,13 @@ export const HistorySimulasion: FC = (): ReactElement => {
                     <p className=" text-neutral-base font-[600] text-[20px]">
                       Kamu telah melakukan simulasi di hari
                       <span className="text-neutral-500 ">
-                        {" "}
-                        {new Date(items.picked_schedule).toString().slice(0, 15)} Pukul{" "}
-                        {items.picked_schedule.slice(11, 16)} WIB
+                        {' '}
+                        {
+                            new Intl.DateTimeFormat('id', {
+                              dateStyle: 'full',
+                            }).format(new Date(items.picked_schedule.slice(0, 15)))
+                        }{' '}
+                        Pukul {items.picked_schedule.slice(11, 16)} WIB
                       </span>
                     </p>
                   </p>

@@ -17,8 +17,8 @@ export const MajorSection: FC<TDataMajor> = (dataMajorProps): ReactElement => {
   const majorDetailsAmount = [student_count, subject_count, credit_count, current_semester];
 
   return (
-    <div className="flex md:flex-row flex-col w-full sm:w-[85%] mx-auto py-8 bg-white gap-0 lg:gap-4">
-      <div className="min-w-[240px] min-h-[240px] mx-auto lg:mx-0">
+    <div className="flex md:flex-row flex-col mx-auto py-8 bg-white gap-0 md:gap-4">
+      <div className="lg:min-w-[240px] md:min-w-[300px] max-md:w-full md:min-h-[240px] mx-auto lg:mx-0">
         <Image
           src={thumbnail}
           alt={"thumbnail-images"}
@@ -27,7 +27,7 @@ export const MajorSection: FC<TDataMajor> = (dataMajorProps): ReactElement => {
           className="w-full h-full rounded-xl"
         />
       </div>
-      <div className="px-4 py-6 md:py-0 w-full flex flex-col gap-y-6 sm:gap-y-6 lg:justify-between">
+      <div className="py-6 md:py-0 w-full flex flex-col gap-y-6 sm:gap-y-6 lg:justify-between">
         <div className="mx-auto md:mx-0">
           <h2 className="text-sm font-medium">Program Studi</h2>
           <h1 className="text-[28px] leading-9 font-bold my-1">{name || "unknown"}</h1>
@@ -43,9 +43,9 @@ export const MajorSection: FC<TDataMajor> = (dataMajorProps): ReactElement => {
               >
                 <div className="flex min-w-[120px] md:min-w-fit">
                   <Image src={x.icon} alt={`${x.detail}-icon`} className="mr-3" />
-                  <div className="flex flex-col text-neutral-800 justify-center">
-                    <p className="font-bold text-sm">{majorDetailsAmount[i] || "-"}</p>
-                    <p className="text-sm font-semibold">{x.detail}</p>
+                  <div className="flex flex-row items-center gap-1 lg:flex-col text-neutral-800 justify-center">
+                    <p className="font-bold text-lg lg:text-sm">{majorDetailsAmount[i] || "-"}</p>
+                    <p className="text-lg lg:text-sm font-semibold">{x.detail}</p>
                   </div>
                 </div>
               </div>

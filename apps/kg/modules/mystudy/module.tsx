@@ -1,5 +1,5 @@
 'use client';
-import { FC, Fragment, ReactElement } from 'react';
+import { FC, ReactElement } from 'react';
 import { useGetMyStudy } from '../../hooks/mystudy-module/hook';
 import { MajorSection } from './major/section';
 import { TDataMajor, TDataSubject } from '../../types/mystudy-module';
@@ -15,7 +15,7 @@ export const MyStudyModule: FC = (): ReactElement => {
   const dataSubjectProps = data?.data?.dataSubjects;
   return (
     <BaseLayout title="Studi-ku">
-      <div className="w-full">
+      <div className="w-full w-max-[1440px] mx-auto px-5 lg:px-16">
         {dataMajorProps ? (
           <div className='flex flex-col gap-7 mt-5'>
             <MajorSection {...(dataMajorProps as TDataMajor)} />

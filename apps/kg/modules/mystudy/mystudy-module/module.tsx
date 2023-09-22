@@ -1,13 +1,13 @@
 'use client';
 import { FC, ReactElement } from 'react';
-import { useGetMyStudy } from '../../hooks/mystudy-module/hook';
+import { useGetMyStudy } from '../../../hooks/mystudy/mystudy-module/hook';
 import { MajorSection } from './major/section';
-import { TDataMajor, TDataSubject } from '../../types/mystudy-module';
+import { TDataMajor, TDataSubject } from '../../../types/mystudy-module';
 import { SubjectSection } from './subject/section';
 import Image from 'next/image';
-import OrangBingungIcon from '../../public/images/mystudy-module/orang-bingung.svg';
+import OrangBingungIcon from '../../../public/images/mystudy/mystudy-module/orang-bingung.svg';
 
-import { BaseLayout } from '../../components/layouts/base/section';
+import { BaseLayout } from '../../../components/layouts/base/section';
 
 export const MyStudyModule: FC = (): ReactElement => {
   const { data } = useGetMyStudy();
@@ -15,9 +15,9 @@ export const MyStudyModule: FC = (): ReactElement => {
   const dataSubjectProps = data?.data?.dataSubjects;
   return (
     <BaseLayout title="Studi-ku">
-      <div className="w-full w-max-[1440px] mx-auto px-5 lg:px-16">
+      <div className="mx-auto px-5 lg:px-16 w-full max-w-[1440px]">
         {dataMajorProps ? (
-          <div className='flex flex-col gap-7 mt-5'>
+          <div className="flex flex-col gap-7 mt-5">
             <MajorSection {...(dataMajorProps as TDataMajor)} />
             <SubjectSection
               dataSubjectProps={dataSubjectProps as Array<TDataSubject>}

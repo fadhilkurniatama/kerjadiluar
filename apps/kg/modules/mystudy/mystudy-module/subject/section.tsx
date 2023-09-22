@@ -1,11 +1,11 @@
 import { FC, ReactElement } from 'react';
 import Image from 'next/image';
 import { Card } from '@kampus-gratis/components/molecules';
-import { TDataSubject } from '../../../types/mystudy-module';
-import OrangBingungIcon from '../../../public/images/mystudy-module/orang-bingung.svg';
-import Search from "../../../assets/drill-simulasi/search.svg";
+import { TDataSubject } from '../../../../types/mystudy-module';
+import OrangBingungIcon from '../../../../public/images/mystudy/mystudy-module/orang-bingung.svg';
+import Search from '../../../../assets/drill-simulasi/search.svg';
 import { useRecoilState } from 'recoil';
-import { queryMyStudySimulation } from '../../../recoil/atoms/mystudy-module';
+import { queryMyStudySimulation } from '../../../../recoil/atoms/mystudy-module';
 
 export const SubjectSection: FC<{ dataSubjectProps: Array<TDataSubject> }> = ({
   dataSubjectProps,
@@ -17,9 +17,9 @@ export const SubjectSection: FC<{ dataSubjectProps: Array<TDataSubject> }> = ({
       <div className="">
         <div className="bg-[#F5F5F5] dark:bg-[#222529] h-[56px] mt-10 mb-10 rounded-[8px] text-black">
           <div className="flex gap-3 py-4 ">
-            <Image src={Search} alt={"search"} width={28} className='ml-3'/>
+            <Image src={Search} alt={'search'} width={28} className="ml-3" />
             <input
-              type={"text"}
+              type={'text'}
               value={query}
               className="bg-transparent w-full focus:outline-none bg-[#F5F5F5]"
               placeholder="Cari Matakuliah"
@@ -69,7 +69,9 @@ export const SubjectSection: FC<{ dataSubjectProps: Array<TDataSubject> }> = ({
                   >
                     <div className="flex flex-col w-full">
                       <p className="text-sm text-neutral-base">
-                        {subject.subject_code ? subject.subject_code : '#NoSubject'}
+                        {subject.subject_code
+                          ? subject.subject_code
+                          : '#NoSubject'}
                       </p>
                       <h1 className="text-base font-bold mt-0 text-primary-500 w-full">
                         Matkul {subject.name}

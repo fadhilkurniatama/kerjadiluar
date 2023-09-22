@@ -4,6 +4,7 @@
   "license": "MIT",
   "scripts": {
     "kg:serve": "yarn nx serve kg",
+    "kg:serve-prod": "yarn nx serve kg --prod",
     "kg:build": "yarn nx build kg",
     "kg:build-prod": "yarn nx build kg --prod",
     "kg:lint": "yarn nx lint kg",

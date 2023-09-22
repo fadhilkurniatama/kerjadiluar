@@ -8,7 +8,7 @@ export const Empty: FC = (): ReactElement => {
     <section className="mx-auto my-auto text-center">
       <center>
         <Image
-          src="/images/penugasan/empty.svg"
+          src="/images/assigment/empty.svg"
           alt="empty"
           width={300}
           height={300}

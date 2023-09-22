@@ -21,6 +21,8 @@ export const config = {
     '/administrasi',
     '/rencana-studi',
     '/rencana-studi/:path*',
-    '/sekilas-ilmu/favorite'
+    '/sekilas-ilmu/favorite',
+    '/penugasan',
+    '/penugasan/:path*',
   ],
 };

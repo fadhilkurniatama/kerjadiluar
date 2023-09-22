@@ -24,5 +24,7 @@ export const config = {
     '/sekilas-ilmu/favorite',
     '/penugasan',
     '/penugasan/:path*',
+    '/acara-kampus',
+    '/acara-kampus/:path*',
   ],
 };

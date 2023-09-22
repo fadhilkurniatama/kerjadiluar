@@ -20,6 +20,7 @@ const nextConfig = {
       'lh3.googleusercontent.com',
       'picsum.photos',
       'images.unsplash.com',
+      'i.ytimg.com',
     ],
   },
 };

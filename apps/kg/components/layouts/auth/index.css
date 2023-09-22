@@ -9,3 +9,11 @@
 .swiper-pagination {
   @apply bottom-0 !important;
 }
+
+.swiper-pagination {
+  position: absolute !important;
+  top: unset !important;
+  bottom: 0 !important;
+  text-align: center !important;
+  z-index: 0 !important;
+}

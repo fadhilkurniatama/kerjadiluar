@@ -33,7 +33,7 @@ export const ChoiceFaculty: FC = () => {
                 {facultyData?.map((x, i) => (
                   <Card
                     key={i}
-                    href={`/rencana-studi/${x.slug}/${x.id}`}
+                    href={`/rencana-studi/${x.id}`}
                     className="px-3 rounded-lg "
                     imgStyle="rounded-lg"
                     hasImage={true}

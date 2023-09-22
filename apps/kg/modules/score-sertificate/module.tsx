@@ -17,9 +17,9 @@ export const ScoreModule: FC = (): ReactElement => {
   const setDetailStatus = useSetRecoilState(ShowDetailStatus);
   return (
     <BaseLayout>
-      <BreadCrumb items={scoreBreadCumbs} bgColor="bg-white" />
-      <section className="py-1 bg-[#FAFAFA] dark:bg-gray-900">
-        <main className="lg:px-5 px-4 min-h-[80vh] max-w-[1440px] py-4 w-full mx-auto">
+      <BreadCrumb items={scoreBreadCumbs} bgColor="bg-gray-50" />
+      <section className="py-1 bg-[#FAFAFA] dark:bg-gray-900 px-6 md:px-14 lg:px-16">
+        <main className="max-w-[1440px] mx-auto min-h-[80vh] py-4">
           <Tab.Group>
             <Tab.List
               as={'div'}
@@ -63,7 +63,9 @@ export const ScoreModule: FC = (): ReactElement => {
               <Tab.Panel>
                 <ScoreSection />
               </Tab.Panel>
-              <Tab.Panel><CertificateSection /></Tab.Panel>
+              <Tab.Panel>
+                <CertificateSection />
+              </Tab.Panel>
             </Tab.Panels>
           </Tab.Group>
         </main>

@@ -27,14 +27,21 @@ export const ArticleSection: FC = (): ReactElement => {
       <div className=" w-full  ">
         <div className="flex flex-row items-center justify-between mb-4">
           <h1 className="text-xl font-semibold">Sekilas Ilmu</h1>
-          <Link className="text-sm text-primary-500 font-semibold" href={'/'}>
+          <Link
+            className="text-sm text-primary-500 font-semibold"
+            href={'/sekilas-ilmu'}
+          >
             Lihat Detail
           </Link>
         </div>
         <Swiper slidesPerView={1} modules={[Pagination]}>
           {articles?.map((article, i) => (
             <SwiperSlide key={i}>
-              <div key={i} className="flex flex-col shadow-md">
+              <Link
+                href={`/sekilas-ilmu/${article.slug}`}
+                key={i}
+                className="flex flex-col shadow-md"
+              >
                 <div className="block w-full h-[200px] rounded-lg bg-neutral-100">
                   <Image
                     width={340}
@@ -69,7 +76,7 @@ export const ArticleSection: FC = (): ReactElement => {
                     {changeFormatByTime(article.created_at)}
                   </p>
                 </div>
-              </div>
+              </Link>
             </SwiperSlide>
           ))}
         </Swiper>

@@ -168,7 +168,7 @@ export default function DashboardPage() {
             <div className="h-full w-full">
               <h1 className="font-bold text-lg mb-3">Grafik Pengguna</h1>
               <div className="flex w-full justify-center items-center bg-white h-full rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.12)]">
-                  <RequestChart />
+                <RequestChart />
               </div>
             </div>
 
@@ -211,7 +211,9 @@ export default function DashboardPage() {
                                   className="rounded-full w-10 h-10"
                                 />
                                 <div className="flex flex-col items-start">
-                                  <p className="text-sm font-bold">Mknows Jaya!</p>
+                                  <p className="text-sm font-bold">
+                                    Mknows Jaya!
+                                  </p>
                                   <p className="text-sm text-primary-base">
                                     7000 Poin
                                   </p>

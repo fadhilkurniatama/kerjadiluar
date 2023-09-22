@@ -31,24 +31,12 @@ export type TJadwalMk = {
   position: 'vert' | 'hor';
 };
 
-export interface author {
-  full_name: string;
-}
-
 export type TArticleResponse = {
-  data: {
-    id: string;
-    title: string;
-    content: string;
-    thumbnail: string;
-    slug: string;
-    views: number;
-    created_at: string;
-    author: author;
-    category: string;
-    tags: string[];
-    is_favorite: boolean;
-  };
+  title: string;
+  content: string;
+  thumbnail: string;
+  category_id: string;
+  tags: string[];
 };
 
 export interface TButton {
@@ -107,6 +95,8 @@ export type TextInput = {
   placeholder: string;
   id: string;
   title: string;
+  name: string;
+  onChange: (event: string) => void;
 };
 
 export type JPGInput = {
@@ -184,7 +174,7 @@ type Users = {
 };
 
 export type TUserData = {
-  users: Users[]
-}
+  users: Users[];
+};
 
 export type TUserDataResponse = TMetaResponseSingle<TUserData>;

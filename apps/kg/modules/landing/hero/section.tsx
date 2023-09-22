@@ -11,9 +11,9 @@ const HeroSection: FC = () => {
         style={{ backgroundImage: `url('images/hero-background.svg')`}}
       >
         <div className="max-w-[1440px] mx-auto">
-          <div className="pt-12 px-6">
+          <div className="pt-12 px-6 lg:px-0">
             <div className="flex flex-wrap">
-              <div className="w-full md:w-1/2 self-center px-6">
+              <div className="w-full md:w-1/2 self-center px-6 2xl:px-0">
                 <h1 className="w-full md:w-[751px] md:text-[44px] md:leading-[54px] text-center md:text-start text-white text-2xl font-bold leading-[34px]">
                   SARJANA Gratis & Berkualitas Dengan Konversi SKS :
                 </h1>

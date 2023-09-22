@@ -3,7 +3,7 @@ import type { FC, ReactElement } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { TCardHistory } from '../../../../types/acarakampus';
-import { DownloadIcon } from '../../../../assets/icons/ic-download';
+// import { DownloadIcon } from '../../../../assets/icons/ic-download';
 
 export const CardHistory: FC<TCardHistory> = ({
   className,
@@ -67,7 +67,13 @@ export const CardHistory: FC<TCardHistory> = ({
               )}
             </div>
             <button className="flex justify-center place-items-center">
-              <DownloadIcon />
+              {/* <DownloadIcon /> */}
+              <Image
+                src="/icons/acara-kampus/ic-download.svg"
+                width={24}
+                height={16}
+                alt="acara kampus"
+              />
             </button>
           </div>
           {children}

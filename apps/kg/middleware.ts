@@ -20,6 +20,7 @@ export const config = {
     '/profile/:path*',
     '/administrasi',
     '/rencana-studi',
+    '/rencana-studi/:path*',
     '/sekilas-ilmu/favorite'
   ],
 };

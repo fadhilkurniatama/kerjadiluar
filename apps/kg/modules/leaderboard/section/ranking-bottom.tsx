@@ -53,9 +53,12 @@ export const RankingSection: FC = (): ReactElement => {
                             setPopupLeaderboardStatus(true);
                           }}
                         />
-                        <h1 className="font-[600] lg:text-[18px] text-[14px]">
-                          {x?.author?.full_name}
-                        </h1>
+                        <div className="flex flex-col">
+                          <h1 className="font-[600] lg:text-[18px] text-[14px]">
+                            {x.author?.full_name}
+                          </h1>
+                          <h1>Prodi</h1>
+                        </div>
                       </div>
                       <div className="flex items-center">
                         <h1 className="font-[600] lg:text-[16px] text-[14px] text-primary-600">

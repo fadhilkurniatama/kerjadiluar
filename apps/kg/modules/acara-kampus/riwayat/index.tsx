@@ -14,7 +14,7 @@ export const EventHistory: FC = (): ReactElement => {
   // const router = useRouter();
 
   const eventListData = data?.data;
-  console.log(eventListData);
+  // console.log(eventListData);
 
   // const handlePageChange = async (page: number) => {
   //   window.scrollTo(0, 0);

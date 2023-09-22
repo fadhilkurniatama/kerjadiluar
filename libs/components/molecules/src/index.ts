@@ -7,5 +7,6 @@ export * from './card';
 export * from './popup-modal';
 export * from './modal';
 export * from './globalButton';
+export * from './card-leaderboard';
 // export * from './card-cs';
 // export * from './admin-sidebar';

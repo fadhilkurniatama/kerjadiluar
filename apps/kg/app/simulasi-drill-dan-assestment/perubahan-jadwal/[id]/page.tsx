@@ -5,13 +5,13 @@ import { ReactElement } from 'react';
 
 type Tparams = {
   params: {
-    id: string
-  }
-}
+    id: string;
+  };
+};
 
 const RescheduleSimulation = ({ params }: Tparams): ReactElement => {
-  const {id} = params;
-  console.log(id)
+  const { id } = params;
+  // console.log(id)
   return <RescheduleModule />;
 };
 

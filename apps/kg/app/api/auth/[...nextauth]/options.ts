@@ -62,7 +62,6 @@ export const authOptions: NextAuthOptions = {
           const { data } = await loginByGoogleRequest({
             credential: account.id_token as string,
           });
-          // console.log('data', data);
 
           account.access_token = data?.token?.access_token;
           account.refresh_token = data?.token?.refresh_token;

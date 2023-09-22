@@ -34,4 +34,33 @@ api.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
+api.interceptors.response.use(
+  (response) => response,
+  async (error) => {
+    console.log(error);
+    const originalRequest = error.config;
+
+    if (error.response.status === 401 && !originalRequest._retry) {
+      originalRequest._retry = true;
+
+      const session: Session = (await getSession()) as Session;
+
+      const refreshToken = session?.user?.token?.refresh_token as string;
+
+      const { data } = await refreshTokenRequest({
+        refresh_token: refreshToken,
+      });
+
+      const token = data?.access_token as string;
+
+      api.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+
+      originalRequest.headers['Authorization'] = `Bearer ${token}`;
+
+      return api(originalRequest);
+    }
+    return Promise.reject(error);
+  }
+);
+
 export { api };

@@ -20,9 +20,9 @@ export const articleGetRequest = async (
   const { data } = await api.get(
     `${ARTICLE_FILTER}?page=${page}&limit=${limit}&search=${search}&sort_by=TITLE`
   );
-  console.log(page);
+  // console.log(page);
 
-  console.log(data);
+  // console.log(data);
 
   return data;
 };
@@ -57,7 +57,7 @@ export const articleFavoriteRequest = async (
   payload: TArticleFavoritePayload
 ): Promise<TArticleFavoriteResponse> => {
   const { data } = await api.post(ARTICLE_FAVORITE, payload);
-  console.log(payload);
+  // console.log(payload);
   return data;
 };
 
@@ -82,14 +82,14 @@ export const articleFavoriteDeleteRequest = async (
 export const articleFavoriteGetRequest = async (
   page: number,
   limit: number,
-  search: string,
+  search: string
 ): Promise<TArticleResponse> => {
   const { data } = await api.get(
     `${ARTICLE_FAVORITE}?page=${page}&limit=${limit}&search=${search}&sort_by=TITLE`
   );
-  console.log(limit);
+  // console.log(limit);
 
-  console.log(data);
+  // console.log(data);
 
   return data;
 };

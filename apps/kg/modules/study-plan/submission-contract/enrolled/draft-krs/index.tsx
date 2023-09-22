@@ -71,7 +71,7 @@ export const DrafContractModule: FC<MoveProps> = ({ onClick, onMove, id }) => {
             </div>
             {filteredSubjectData?.map((x, i: number) => {
               // let num = 1;
-              console.log(x);
+              // console.log(x);
 
               totalCredit += x.credit;
               totalSubject += 1;

@@ -16,7 +16,7 @@ export const AssignmentModule: FC = (): ReactElement => {
 
   return (
     <BaseLayout title="Penugasan">
-      <BreadCrumb items={assignmentBreadCumbs} bgColor={'bg-white'} />
+      <BreadCrumb items={assignmentBreadCumbs} bgColor={'bg-neutral-50'} />
       {data?.data?.length === 0 || undefined ? (
         <Empty />
       ) : (

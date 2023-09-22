@@ -31,7 +31,7 @@ export default function UserPage() {
             />
             <div className="flex">
               <Button
-                plus="&#43;"
+                plus={true}
                 title="Buat KRS Mahasiswa"
                 buttonStyle="flex items-center justify-center bg-primary-base w-[200px] rounded text-white"
                 onClick={routeClick}

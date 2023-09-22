@@ -72,7 +72,12 @@ const AnalitikPage = () => {
           <Breadcrumb items={analitikPageBC} />
           <div className="grid grid-cols-4 gap-10 mt-10">
             {cardItems.map((card, i) => (
-              <Card amount={card.amount} title={card.title} logo={card.icon} key={i}/>
+              <Card
+                amount={card.amount}
+                title={card.title}
+                logo={card.icon}
+                key={i}
+              />
             ))}
           </div>
         </div>

@@ -57,8 +57,8 @@ export const CardHistory: FC<TCardHistory> = ({
             />
           )}
           {icon}
-          <div className="grid grid-cols-2 w-full">
-            <div className="flex flex-col place-items-center justify-center">
+          <div className="grid grid-cols-2 w-full sm:grid-cols-2 ">
+            <div className="flex flex-col pl-[50px] justify-center">
               <h1 className={titleStyle}>{title}</h1>
               {status && (
                 <h1 className="text-[18px] text-[#3EB449]">

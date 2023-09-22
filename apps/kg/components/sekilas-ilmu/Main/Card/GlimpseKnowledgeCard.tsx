@@ -31,12 +31,16 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
   const router = useRouter();
 
   const queryClient = useQueryClient();
-  const date = new Date(data.created_at);
   const pathname = usePathname();
 
   // Options for formatting
 
-  const formattedDate = date.toLocaleString('en-ID');
+  const filterDate = data?.created_at?.slice(0, 10)
+
+  const Day = new Date(filterDate as string);
+            const newDay = new Intl.DateTimeFormat('id', {
+              dateStyle: 'full',
+            }).format(Day);
   // console.log(formattedDate);
   // console.log(data);
 
@@ -113,7 +117,7 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
           </p>
         ))}
       </div>
-      <p className="text-[12px] text-neutral-500">{formattedDate}</p>
+      <p className="text-[12px] text-neutral-500">{newDay}</p>
     </div>
     <div>
       <h1 className="text-black font-bold text-[18px] overflow-hidden mt-2">

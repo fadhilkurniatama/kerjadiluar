@@ -64,13 +64,13 @@ const PartnerSection = () => {
       <div className="flex justify-center items-center lg:w-full relative w-full lg:px-32">
         <Swiper
           slidesPerView={screenWidth}
+          rewind={true}
           spaceBetween={30}
           centeredSlides={screenWidth === 2 ? true : false}
           autoplay={{
-            delay: 500,
-            disableOnInteraction: true,
+            delay: 1000,
+            disableOnInteraction: false,
           }}
-          rewind={true}
           modules={[Autoplay]}
           className="flex justify-center gap-3 mt-6 items-center min-h-fit"
         >

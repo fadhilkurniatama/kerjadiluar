@@ -1,9 +1,9 @@
 import type { FC, ReactElement } from 'react';
-import { CardProps } from './type';
+import { TCardProps } from './type';
 import Link from 'next/link';
 import Image from 'next/image';
 
-export const Card: FC<CardProps> = ({
+export const Card: FC<TCardProps> = ({
   className,
   children,
   title,

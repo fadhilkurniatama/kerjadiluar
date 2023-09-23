@@ -1,6 +1,6 @@
 import { FC, ReactElement } from 'react';
 
-export const SearchBar: FC = (): ReactElement => {
+export const SearchBar: FC = ({ onChange }: any): ReactElement => {
   return (
     <div className=" flex justify-center w-full rounded-[8px] mb-4 text-[#A3A3A3] bg-neutral-200 ">
       <button
@@ -28,6 +28,7 @@ export const SearchBar: FC = (): ReactElement => {
         className="flex-auto rounded-r px-3 py-1.5 bg-transparent text-[16px] font-[500] outline-none"
         placeholder="Cari mata kuliah"
         aria-label="Cari mata kuliah"
+        onChange={onChange}
       />
     </div>
   );

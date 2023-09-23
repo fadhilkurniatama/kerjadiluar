@@ -6,6 +6,8 @@ import { useGetEventRegistered } from '../../..//hooks/acarakampus/registered/ho
 import { TEventItem } from '../../../types/acarakampus';
 import { AcaraKampusSideBar } from '../../../components/acarakampus/sidebar';
 
+import ImageEventList from '../../../assets/icons/ic-img-eventlist.svg';
+
 export const RegisteredEvent: FC = (): ReactElement => {
   const { data } = useGetEventRegistered();
   const eventListData = data?.data;
@@ -26,7 +28,7 @@ export const RegisteredEvent: FC = (): ReactElement => {
                   key={index}
                   slug={item.id}
                   title={item.name}
-                  image={item.thumbnail as unknown as StaticImageData}
+                  image={ImageEventList as unknown as StaticImageData}
                   price={''}
                   day={item.date_start.slice(0, 10)}
                   date={item.date_start.slice(0, 10)}

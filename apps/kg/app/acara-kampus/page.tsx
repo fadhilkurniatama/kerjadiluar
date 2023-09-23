@@ -13,11 +13,11 @@ const AcaraKampusPage: NextPage = (): ReactElement => {
     <BaseLayout>
       <BreadCrumb items={constantAcaraKampus} />
       <div className=" bg-neutral-100">
-        <div className="w-full px-6 py-5 md:px-8 lg:px-[60px] bg-neutral-100 h-screen">
+        <div className="w-full px-6 py-5 md:px-8 lg:px-[60px] h-screen">
           <AcaraKampusModule />
         </div>
-        <FooterCredit />
       </div>
+      <FooterCredit />
     </BaseLayout>
   );
 };

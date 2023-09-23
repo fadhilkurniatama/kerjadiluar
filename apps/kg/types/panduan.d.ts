@@ -19,9 +19,3 @@ export type bookGuideType = {
   img?: string;
   href?: string;
 }
-
-const bookGuide: bookGuideType = {
-  title: "Default Title",
-  img: "Default Image URL",
-  href: "Default Href URL",
-};

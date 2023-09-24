@@ -79,7 +79,7 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
   };
 
   return (
-    <section className="flex flex-col border border-neutral-300 w-auto rounded-lg min-h-[450px] h-[400px] bg-white justify-between">
+    <section className="flex flex-col border border-neutral-300 w-auto rounded-lg min-h-[450px] h-full bg-white justify-between">
       
      <div className="w-full h-full  group">
       <div className='p-4'>
@@ -90,7 +90,7 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
   {/* Gambar thumbnail */}
   <Image
     src={data.thumbnail}
-    alt={'card-landing'}
+    alt={'image-article'}
     width={282}
     height={208}
     loading={'eager'}
@@ -139,7 +139,7 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
             {' '}
             <Image
               src="/icons/article-saved.svg"
-              alt={'card-landing'}
+              alt={'icon-favorite'}
               width={30}
               height={30}
               loading={'lazy'}
@@ -157,7 +157,7 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
             {' '}
             <Image
               src="/icons/article-saved.svg"
-              alt={'card-landing'}
+              alt={'icon-favorite'}
               width={30}
               height={30}
               loading={'lazy'}
@@ -175,7 +175,7 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
             {' '}
             <Image
               src="/icons/article-unsave.svg"
-              alt={'card-landing'}
+              alt={'icon-favorite'}
               width={30}
               height={30}
               loading={'lazy'}

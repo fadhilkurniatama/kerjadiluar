@@ -102,7 +102,7 @@ export const useGetArticleFavorite = (
   const { data: session } = useSession();
   return useQuery({
     enabled: !!session,
-    queryKey: ['article-get-favorite'],
+    queryKey: ['article-get-favorite', page, limit],
     queryFn: async () => {
         const response = await articleFavoriteGetRequest(page, limit, search);
         return response;

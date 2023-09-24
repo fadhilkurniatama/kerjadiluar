@@ -1,7 +1,7 @@
 'use client';
 
 import { FC, Fragment, ReactElement } from 'react';
-import { BreadCrumb } from '@kampus-gratis/components/atoms';
+import { BreadCrumb, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { RelatedGlimpseKnowledgeCard } from '../../../components/sekilas-ilmu/Detail/RelatedGlimpseKnowledgeCard';
 import Image from 'next/image';
 import {
@@ -22,7 +22,7 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
 
   const _slug = slug;
 
-  const { data } = useGetArticleDetail(slug);
+  const { data, isLoading } = useGetArticleDetail(slug);
 
   // console.log(data);
 
@@ -36,6 +36,16 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
   console.log(relatedArticles);
 
   const filterDate = detail?.created_at.slice(0, 10)
+  const formattedDate = filterDate?.replace(/-/g, '/');
+
+  // const Day = new Date(formattedDate as string);
+  // const newDay = new Intl.DateTimeFormat('id', {
+  //   dateStyle: 'full',
+  // }).format(Day);
+
+  console.log(formattedDate);
+  
+
 
   // console.log(relatedArticles);
 
@@ -50,6 +60,12 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
       link: `/sekilas-ilmu/${_slug}`,
     },
   ];
+
+  if(isLoading){
+    return <LoadingSpinner/>
+  }
+
+
   return (
     <section className="min-h-[100vh] bg-neutral-50/60 mt-3 ">
       <div className=''>
@@ -72,7 +88,7 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
           <div>
             <div className="block md:flex justify-between md:py-6">
               <p>
-                {detail?.author.full_name} - {filterDate}
+                {detail?.author.full_name} -
               </p>
               <div className="flex justify-end item-center py-4 md:py-0">
                 <div className="flex gap-1 pr-4 md:pr-6">

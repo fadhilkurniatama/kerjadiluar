@@ -1,6 +1,5 @@
 import { FC, MouseEventHandler, ReactElement } from 'react';
 import { StaticImageData } from 'next/image';
-import { DownloadIcon } from '../../../assets/icons/ic-download';
 import { CardHistoryChild } from './cardchild-history';
 
 export interface CardHistory {
@@ -16,6 +15,7 @@ export interface CardHistory {
 
 export const CardHistory: FC<CardHistory> = ({
   // slug,
+  onClick,
   title,
   image,
   status,
@@ -29,10 +29,11 @@ export const CardHistory: FC<CardHistory> = ({
       imgStyle={'w-full h-full bg-cover rounded'}
       imgheight={100}
       imgwidth={100}
-      status="SELESAI"
+      status={status}
       titleStyle="flex place-items-end text-[16px]"
       statusstyle="text-[18px] text-[#3EB449]"
       descstyle=" flex justify-around"
+      onClick={onClick}
     ></CardHistoryChild>
   );
 };

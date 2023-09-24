@@ -22,13 +22,13 @@ export const EventHistory: FC = (): ReactElement => {
   // };
   return (
     <Fragment>
-      <div className="flex flex-col gap-4 md:flex-row lg:gap-0 lg:flex-row  mx-auto max-w-[1440px]">
+      <div className="flex flex-col px-6 gap-4 md:flex-row lg:gap-0 lg:flex-row  mx-auto max-w-[1440px]">
         <div className="flex justify-center md:flex-row lg:gap-0 lg:flex-row lg:justify-start lg:basis-1/3 ">
           <AcaraKampusSideBar active="EventHistory" />
         </div>
         <div className="w-full lg:basis-2/3">
           <SearchBar />
-          <div className="grid w-full grid-flow-row gap-4 md:grid-rows-2 lg:gap-8 ">
+          <div className="grid w-full grid-flow-row gap-4 lg:gap-8">
             {eventListData
               ?.map((item: TEventItem, index: number) => (
                 <CardHistory

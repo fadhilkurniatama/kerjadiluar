@@ -61,7 +61,6 @@ export const CardHistoryChild: FC<CardHistoryChildProps> = ({
             <button type={'submit'}>
               <DownloadIcon />
             </button>
-
             {icon}
           </div>
           {children}

@@ -20,5 +20,6 @@ export const config = {
     '/profile/:path*',
     '/administrasi',
     '/rencana-studi',
+    '/acara-kampus',
   ],
 };

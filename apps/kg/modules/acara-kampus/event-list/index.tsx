@@ -1,6 +1,5 @@
-import { FC, Fragment, ReactElement, useEffect } from 'react';
+import { FC, Fragment, ReactElement, useEffect, useState } from 'react';
 import { CardList } from '../../../components/card-list';
-import { SearchBar } from '../../../components/searchbar';
 import { useAcaraKampus, useGetEvent } from '../../../hooks/acarakampus/hooks';
 import { StaticImageData } from 'next/image';
 import Pagination from '../../../components/general/pagination';
@@ -9,10 +8,10 @@ import { TEventItem } from '../../../types/acarakampus';
 import { AcaraKampusSideBar } from '../../../components/acarakampus/sidebar';
 
 import ImageEventList from '../../../assets/icons/ic-img-eventlist.svg';
+import { SearchBar } from '../../../components/searchbar';
 
 export const EventList: FC = (): ReactElement => {
   const { getAcaraKampus, setAcaraKampus } = useAcaraKampus();
-
   const searchParams = useSearchParams();
   const page = searchParams.get('page') || '1';
   const { data } = useGetEvent(page);
@@ -29,9 +28,16 @@ export const EventList: FC = (): ReactElement => {
     window.scrollTo(0, 0);
     router.push(`/acara-kampus?page=${page}`);
   };
+
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const handleChange = (e: any) => {
+    setSearchQuery(e.target.value);
+    // refetchArticle();
+    router.push(`/sekilas-ilmu?page=1`);
+  };
   return (
     <Fragment>
-      <div className="flex flex-col gap-4 md:flex-row lg:gap-0 lg:flex-row  mx-auto max-w-[1440px]">
+      <div className="flex flex-col gap-4 px-6 md:flex-row lg:gap-0 lg:flex-row  mx-auto max-w-[1440px]">
         <div className="flex justify-center md:justify-start lg:justify-start lg:basis-1/3">
           <AcaraKampusSideBar active="EventList" />
         </div>

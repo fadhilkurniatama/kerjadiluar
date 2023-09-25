@@ -86,7 +86,7 @@ export const NavbarMobileMenu: FC<TMobileMenuProps> = ({
           </section>
         </section>
       ) : null}
-      <section className="border-b-[1px] border-neutral-200 pb-4 flex flex-col gap-y-4">
+      {/* <section className="border-b-[1px] border-neutral-200 pb-4 flex flex-col gap-y-4">
         {mobileitems.map((item, index) => {
           return (
             <Link
@@ -101,7 +101,7 @@ export const NavbarMobileMenu: FC<TMobileMenuProps> = ({
             </Link>
           );
         })}
-      </section>
+      </section> */}
       {session ? (
         <section className=" px-1 py-2">
           {items.map(({ icon, name, onClick }, index) => (

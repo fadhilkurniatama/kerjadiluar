@@ -21,5 +21,6 @@ export const config = {
     '/administrasi',
     '/rencana-studi',
     '/acara-kampus',
+    '/penyaluran-kerja',
   ],
 };

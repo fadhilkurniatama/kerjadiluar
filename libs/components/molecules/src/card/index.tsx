@@ -22,7 +22,7 @@ export const Card: FC<CardProps> = ({
       {href ? (
         <Link href={`${href}`}>
           <div
-            className={`${className} flex auto p-4 bg-white shadow-md flex-col gap-2`}
+            className={`${className} flex auto p-4 bg-white border flex-col gap-2`}
             onClick={onClick}
           >
             {hasImage && (

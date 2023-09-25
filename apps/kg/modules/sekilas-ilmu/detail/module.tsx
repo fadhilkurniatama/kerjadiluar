@@ -28,12 +28,12 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
 
   const detail = data?.data;
 
-  console.log(detail?.id);
+  // console.log(detail?.id);
 
   const relatedArticleData = useGetArticleRelated(detail?.id as string, 10);
   const relatedArticles = relatedArticleData?.data as any;
 
-  console.log(relatedArticles);
+  // console.log(relatedArticles);
 
   const filterDate = detail?.created_at.slice(0, 10)
   const formattedDate = filterDate?.replace(/-/g, '/');
@@ -68,8 +68,8 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
 
   return (
     <section className="min-h-[100vh] bg-neutral-50/60 mt-3 ">
-      <div className=''>
-      <BreadCrumb items={GlimpseKnowledgeBreadcumbs}/>
+      <div className="">
+        <BreadCrumb items={GlimpseKnowledgeBreadcumbs} />
       </div>
       <div className='px-4 md:px-12 lg:px-14 lg:gap-x-24'>
 
@@ -139,7 +139,6 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
       </main>
       </div>
       </div>
-      
     </section>
   );
 };

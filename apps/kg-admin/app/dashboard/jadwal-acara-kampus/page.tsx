@@ -105,7 +105,7 @@ const EventKampusPage = () => {
                       title={item.title}
                       dateEven={item.dateEven}
                       time={item.time}
-                      position='vert'
+                      position="vert"
                     />
                   </div>
                 ))}

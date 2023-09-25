@@ -17,8 +17,6 @@ export const EventSection: FC = (): ReactElement => {
   const { getDashboardData } = useDashboardData();
   const events = getDashboardData?.events;
 
-  console.log(events);
-
   function formatDateToMonthYear(iso: string): string {
     const date = new Date(iso);
     const month = date.toLocaleString('id-ID', { month: 'short' });
@@ -35,7 +33,7 @@ export const EventSection: FC = (): ReactElement => {
 
   return (
     <>
-      {events !== null ? (
+      {events !== null && events && events.length > 0 ? (
         <div className="bg-white p-7 rounded-md shadow-sm w-full flex overflow-hidden">
           <Swiper
             pagination={true}

@@ -108,14 +108,14 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
   <div className="flex flex-col p-[10px] px-4">
     <div className="flex justify-between w-full">
       <div className="flex space-x-2">
-        {/* {data.tags.map(item => (
+        {data.tags.map(item => (
           <p
             key={item as any}
             className="text-sm bg-[#E3FBDA] font-semibold px-3 rounded-md"
           >
             # {item as any}
           </p>
-        ))} */}
+        ))}
       
       </div>
       <p className="text-[12px] text-neutral-500">{newDay}</p>

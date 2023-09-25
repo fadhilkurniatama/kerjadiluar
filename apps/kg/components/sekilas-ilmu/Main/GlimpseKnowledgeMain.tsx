@@ -39,7 +39,7 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
   const searchParams = useSearchParams();
   const page = searchParams.get('page') || '1';
 
-  console.log('page di params', page);
+  // console.log('page di params', page);
 
   const { data: articleData, refetch: refetchArticle, isLoading: isLoadingArticle} = useGetArticle(
     Number(page),
@@ -113,7 +113,7 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
             <input
               type={'text'}
               className="w-full bg-neutral-100 h-full text-sm  text-neutral-700 focus:outline-none"
-              placeholder="Cari Mata Kuliah"
+              placeholder="Cari Artikel"
               value={searchArticle}
               onChange={handleArticle}
             />
@@ -174,7 +174,7 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
             <input
               type={'text'}
               className="w-full text-sm h-full bg-neutral-100 text-neutral-700 focus:outline-none"
-              placeholder="Cari Mata Kuliah"
+              placeholder="Cari Artikel"
               value={searchQuery}
               onChange={handleChangeFavorite}
             />

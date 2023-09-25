@@ -2,3 +2,4 @@ export * from './authentications';
 export * from './layouts';
 export * from './dashboard';
 export * from './administration';
+export * from './leaderboard';

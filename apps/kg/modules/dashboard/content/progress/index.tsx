@@ -3,6 +3,7 @@ import { useDashboardData } from '../../../../hooks/dashboard/hook';
 import { FC, ReactElement, useState } from 'react';
 import { RxDividerVertical } from 'react-icons/rx';
 import './index.css';
+import Link from 'next/link';
 
 export const ProgressSection: FC = (): ReactElement => {
   const { getDashboardData } = useDashboardData();
@@ -19,9 +20,10 @@ export const ProgressSection: FC = (): ReactElement => {
   const handleMore = (): void => {
     setMore((prev) => !prev);
   };
+
   return (
     <section className="bg-white w-full pt-[28px] px-[24px] rounded-md pb-[44px] mb-[48px]">
-      {subjectProgress ? (
+      {subjectProgress && subjectProgress?.dataSubjects?.length > 0 ? (
         <>
           <p className="font-semibold text-xl text-neutral-900 mb-[8px] ">
             Lanjutkan Mata Kuliah Kamu
@@ -107,9 +109,12 @@ export const ProgressSection: FC = (): ReactElement => {
             alt="Empty"
           />
           <p className="text-lg">Kamu belum mengambil mata kuliah</p>
-          <button className="bg-primary-500 text-white w-[280px] text-center py-2 rounded-md">
+          <Link
+            href={'/rencana-studi'}
+            className="bg-primary-500 text-white w-[280px] text-center py-2 rounded-md"
+          >
             Ambil Sekarang
-          </button>
+          </Link>
         </div>
       )}
     </section>

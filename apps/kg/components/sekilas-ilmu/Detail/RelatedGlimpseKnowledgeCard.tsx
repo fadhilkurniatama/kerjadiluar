@@ -26,7 +26,7 @@ export const RelatedGlimpseKnowledgeCard: FC<any> = ({
                 <h1>#{data?.tags}</h1>
               </div>{' '}
               <span>|</span>{' '}
-              <h1 className="text-xs text-neutral-600">01/04/2023 - 18.42</h1>
+              <h1 className="text-xs text-neutral-600">{data?.created_at}</h1>
             </section>
           </main>
         </section>

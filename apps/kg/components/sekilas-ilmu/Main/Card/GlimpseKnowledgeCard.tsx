@@ -42,7 +42,7 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
               dateStyle: 'full',
             }).format(Day);
   // console.log(formattedDate);
-  // console.log(data);
+  console.log(data);
 
   const { mutate: mutateFavoritePost } = useFavoriteArticle();
   const { mutate: mutateFavoriteDelete } = useFavoriteArticleDelete();
@@ -108,14 +108,15 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
   <div className="flex flex-col p-[10px] px-4">
     <div className="flex justify-between w-full">
       <div className="flex space-x-2">
-        {data.tags.map((tagObject, index) => (
+        {/* {data.tags.map(item => (
           <p
-            key={index}
+            key={item as any}
             className="text-sm bg-[#E3FBDA] font-semibold px-3 rounded-md"
           >
-            # {tagObject.tag}
+            # {item as any}
           </p>
-        ))}
+        ))} */}
+      
       </div>
       <p className="text-[12px] text-neutral-500">{newDay}</p>
     </div>

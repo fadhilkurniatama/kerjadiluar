@@ -22,8 +22,8 @@ import { AiOutlineSearch } from 'react-icons/ai';
 import { useSession } from 'next-auth/react';
 import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 export const GlimpseKnowledgeMain: FC = (): ReactElement => {
-  const { data: session, status } = useSession();
-  console.log('session', session, status);
+  // const { data: session, status } = useSession();
+  // console.log('session', session, status);
 
   const router = useRouter();
   const { setArticleData, getArticleData } = useArticleData();
@@ -44,7 +44,7 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
   const { data: articleData, refetch: refetchArticle, isLoading: isLoadingArticle} = useGetArticle(
     Number(page),
     5,
-    searchQuery
+    searchArticle
   );
 
   useEffect(() => {
@@ -58,13 +58,19 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
     router.push(`/sekilas-ilmu?page=${page}`);
   };
 
-  const handleSubmit = (e: any) => {
-    console.log("submit");
-  ;
-    setSearchQuery(searchArticle);
-    refetchFavorite();
+  // const handleSubmit = (e: any) => {
+  //   console.log("submit");
+  // ;
+  //   setSearchQuery(searchArticle);
+  //   refetchFavorite();
+  //   router.push(`/sekilas-ilmu?page=1`);
+  //   e.preventDefault();
+  // };
+
+  const handleArticle = (e: any) => {
+    setSearchArticle(e.target.value);
+    refetchArticle();
     router.push(`/sekilas-ilmu?page=1`);
-    e.preventDefault();
   };
 
   const { setArticleFavoriteData, getArticleFavoriteData } =
@@ -103,16 +109,14 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
       <main className="px-8 pb-20 md:px-14 lg:px-16">
         <section className="bg-neutral-100 h-[56px] mb-10 mt-10 w-full rounded-md shadow-sm">
           <div className="flex items-center gap-4 px-4 py-4 md:px-6">
-            <AiOutlineSearch className="text-xl text-neutral-400" />
-            <form onSubmit={handleSubmit} className='w-full h-full'>
+            <AiOutlineSearch className="text-xl text-neutral-400" />     
             <input
               type={'text'}
               className="w-full bg-neutral-100 h-full text-sm  text-neutral-700 focus:outline-none"
               placeholder="Cari Mata Kuliah"
               value={searchArticle}
-              onChange={(e) => setSearchArticle(e.target.value)}
+              onChange={handleArticle}
             />
-            </form>
           </div>
         </section>
         <section>
@@ -136,7 +140,7 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
               key={item.id}
               data={item}
               refetch={refetchArticle}
-              session={session}
+              // session={session}
               router={router}
             />
           ))}
@@ -154,7 +158,7 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
         )}
       </main>
     );
-  } else if (pathname === '/sekilas-ilmu/favorite' && session) {
+  } else if (pathname === '/sekilas-ilmu/favorite') {
 
     if (favoriteDataisLoading) {
       // Data is still loading

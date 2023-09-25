@@ -88,7 +88,7 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
           <div>
             <div className="block md:flex justify-between md:py-6">
               <p>
-                {detail?.author.full_name} -
+                {detail?.author.full_name} - {formattedDate}
               </p>
               <div className="flex justify-end item-center py-4 md:py-0">
                 <div className="flex gap-1 pr-4 md:pr-6">

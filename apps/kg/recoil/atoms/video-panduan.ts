@@ -6,7 +6,7 @@ export const videoGuideState = atom<Array<videoGuideTypes>>({
   key: "video-guide-state-1",
   default: [
     {
-      videoId: "2PkWBWhHiwE",
+      videoId: "lZnwl3tdz2I",
       titleVideo: "Cara daftar studi",
       descVideo:
         "Video ini menjelaskan tentang cara melakukan Pendaftaran Kampus Gratis. Formulir Pendaftaran di sini bisa berupa formulir pendaftaran seminar, workshop, sekolah, kursus, bimbel, dan segala bentuk formulir pendaftaran yang melibatkan pengisian data secara online. Kelebihan dari Formulir Pendaftaran dengan Google Form ini adalah sangat fleksibel dalam penggunaannya, sehingga kita bisa mengaplikasikan pembuatan formulir pendaftaran untuk semua jenis kegiatan. Dan yang paling utama adalah kemampuan server google drive yang tentunya sudah tidak diragukan lagi kehandalannya.",

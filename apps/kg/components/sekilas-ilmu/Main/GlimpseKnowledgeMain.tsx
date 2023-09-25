@@ -20,13 +20,15 @@ import {
 } from 'next/navigation';
 import { AiOutlineSearch } from 'react-icons/ai';
 import { useSession } from 'next-auth/react';
+import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 export const GlimpseKnowledgeMain: FC = (): ReactElement => {
-  const { data: session, status } = useSession();
+  // const { data: session, status } = useSession();
   // console.log('session', session, status);
 
   const router = useRouter();
   const { setArticleData, getArticleData } = useArticleData();
   const [newPage, setNewPage] = useState(1);
+  const [searchArticle, setSearchArticle] = useState<string>('');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const pathname = usePathname();
 
@@ -39,10 +41,10 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
 
   // console.log('page di params', page);
 
-  const { data: articleData, refetch: refetchArticle } = useGetArticle(
+  const { data: articleData, refetch: refetchArticle, isLoading: isLoadingArticle} = useGetArticle(
     Number(page),
     5,
-    searchQuery
+    searchArticle
   );
 
   useEffect(() => {
@@ -56,8 +58,17 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
     router.push(`/sekilas-ilmu?page=${page}`);
   };
 
-  const handleChange = (e: any) => {
-    setSearchQuery(e.target.value);
+  // const handleSubmit = (e: any) => {
+  //   console.log("submit");
+  // ;
+  //   setSearchQuery(searchArticle);
+  //   refetchFavorite();
+  //   router.push(`/sekilas-ilmu?page=1`);
+  //   e.preventDefault();
+  // };
+
+  const handleArticle = (e: any) => {
+    setSearchArticle(e.target.value);
     refetchArticle();
     router.push(`/sekilas-ilmu?page=1`);
   };
@@ -90,30 +101,34 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
   };
 
   if (pathname === '/sekilas-ilmu') {
+    if (isLoadingArticle) {
+      // Data is still loading
+      return <LoadingSpinner/>;
+    }
     return (
       <main className="px-8 pb-20 md:px-14 lg:px-16">
         <section className="bg-neutral-100 h-[56px] mb-10 mt-10 w-full rounded-md shadow-sm">
           <div className="flex items-center gap-4 px-4 py-4 md:px-6">
-            <AiOutlineSearch className="text-xl text-neutral-400" />
+            <AiOutlineSearch className="text-xl text-neutral-400" />     
             <input
               type={'text'}
-              className="w-full text-sm bg-neutral-100 text-neutral-700 focus:outline-none"
+              className="w-full bg-neutral-100 h-full text-sm  text-neutral-700 focus:outline-none"
               placeholder="Cari Mata Kuliah"
-              value={searchQuery}
-              onChange={handleChange}
+              value={searchArticle}
+              onChange={handleArticle}
             />
           </div>
         </section>
         <section>
           <section>
-            <div className="flex gap-x-4">
+            <div className="flex gap-x-6">
               <div>
-                <Link href={'/sekilas-ilmu'}>Sekilas Ilmu</Link>
+                <Link href={'/sekilas-ilmu'} className='text-[#106FA4] text-[16px] font-semibold'>Sekilas Ilmu</Link>
 
-                <span className="h-[4px] w-10 bg-[#0B568D] block rounded-md mt-2 mb-10 tex-center"></span>
+                <span className="h-[2px] w-full bg-[#106FA4] block rounded-md mt-2 mb-10 mx-auto"></span>
               </div>
               <div>
-                <Link href={'/sekilas-ilmu/favorite'}>Disimpan</Link>
+                <Link href={'/sekilas-ilmu/favorite'} className='text-[#A3A3A3] text-[16px] font-semibold'>Disimpan</Link>
               </div>
             </div>
           </section>
@@ -125,14 +140,14 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
               key={item.id}
               data={item}
               refetch={refetchArticle}
-              session={session}
+              // session={session}
               router={router}
             />
           ))}
           {/* <GlimpseKnowledgeCard /> */}
           {/* </SuspenseError> */}
         </section>
-        {Number(articleData?.data?.max_page) > 0 && (
+        {Number(articleData?.data?.max_page) > 0 && Number(articleData?.data?.max_page) <= Number(articleData?.data?.max_page) && (
           <section>
             <Pagination
               onPageChange={handlePageChange}
@@ -143,16 +158,20 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
         )}
       </main>
     );
+<<<<<<< HEAD
   } else if (pathname === '/sekilas-ilmu/favorite' && session) {
     if (!session || favoriteDataError || !favoriteData) {
       return router.push('/auth/login') as any;
     }
 
     // console.log(session);
+=======
+  } else if (pathname === '/sekilas-ilmu/favorite') {
+>>>>>>> 9c98a3c6069ab038ab8cd3b7122fd75e438d7471
 
     if (favoriteDataisLoading) {
       // Data is still loading
-      return <div>Loading...</div>;
+      return <LoadingSpinner/>;
     }
     // console.log("favorite article", favoriteData);
     return (
@@ -160,9 +179,10 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
         <section className="bg-neutral-100 h-[56px] mb-10 mt-10 w-full rounded-md shadow-sm">
           <div className="flex items-center gap-4 px-4 py-4 md:px-6">
             <AiOutlineSearch className="text-xl text-neutral-400" />
+          
             <input
               type={'text'}
-              className="w-full text-sm bg-neutral-100 text-neutral-700 focus:outline-none"
+              className="w-full text-sm h-full bg-neutral-100 text-neutral-700 focus:outline-none"
               placeholder="Cari Mata Kuliah"
               value={searchQuery}
               onChange={handleChangeFavorite}
@@ -170,14 +190,15 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
           </div>
         </section>
         <section>
-          <section>
-            <div className="flex gap-x-4">
+        <section>
+            <div className="flex gap-x-6">
               <div>
-                <Link href={'/sekilas-ilmu'}>Sekilas Ilmu</Link>
+                <Link href={'/sekilas-ilmu'} className='text-[#A3A3A3] text-[16px] font-semibold'>Sekilas Ilmu</Link>
+
               </div>
               <div>
-                <Link href={'/sekilas-ilmu/favorite'}>Disimpan</Link>
-                <span className="h-[4px] w-10 bg-[#0B568D] block rounded-md mt-2 mb-10"></span>
+                <Link href={'/sekilas-ilmu/favorite'} className='text-[#106FA4] text-[16px] font-semibold'>Disimpan</Link>
+                <span className="h-[2px] w-full bg-[#106FA4] block rounded-md mt-2 mb-10 mx-auto"></span>
               </div>
             </div>
           </section>
@@ -197,6 +218,7 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
           {/* <GlimpseKnowledgeCard /> */}
           {/* </SuspenseError> */}
         </section>
+        {Number(favoriteData?.data?.max_page) > 0 && Number(favoriteData?.data?.max_page) <= Number(favoriteData?.data?.max_page) &&  (
         <section>
           <Pagination
             onPageChange={handlePageFavoriteChange}
@@ -204,6 +226,7 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
             currentPage={Number(page)}
           />
         </section>
+        )}
       </main>
     );
   } else {

@@ -42,7 +42,7 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
               dateStyle: 'full',
             }).format(Day);
   // console.log(formattedDate);
-  // console.log(data);
+  console.log(data);
 
   const { mutate: mutateFavoritePost } = useFavoriteArticle();
   const { mutate: mutateFavoriteDelete } = useFavoriteArticleDelete();
@@ -79,7 +79,7 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
   };
 
   return (
-    <section className="flex flex-col border border-neutral-300 w-auto rounded-lg min-h-[450px] h-[400px] bg-white justify-between">
+    <section className="flex flex-col border border-neutral-300 w-auto rounded-lg min-h-[450px] h-full bg-white justify-between">
       
      <div className="w-full h-full  group">
       <div className='p-4'>
@@ -90,7 +90,7 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
   {/* Gambar thumbnail */}
   <Image
     src={data.thumbnail}
-    alt={'card-landing'}
+    alt={'image-article'}
     width={282}
     height={208}
     loading={'eager'}
@@ -108,14 +108,15 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
   <div className="flex flex-col p-[10px] px-4">
     <div className="flex justify-between w-full">
       <div className="flex space-x-2">
-        {data.tags.map((tagObject, index) => (
+        {/* {data.tags.map(item => (
           <p
-            key={index}
+            key={item as any}
             className="text-sm bg-[#E3FBDA] font-semibold px-3 rounded-md"
           >
-            # {tagObject.tag}
+            # {item as any}
           </p>
-        ))}
+        ))} */}
+      
       </div>
       <p className="text-[12px] text-neutral-500">{newDay}</p>
     </div>
@@ -139,7 +140,7 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
             {' '}
             <Image
               src="/icons/article-saved.svg"
-              alt={'card-landing'}
+              alt={'icon-favorite'}
               width={30}
               height={30}
               loading={'lazy'}
@@ -157,7 +158,7 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
             {' '}
             <Image
               src="/icons/article-saved.svg"
-              alt={'card-landing'}
+              alt={'icon-favorite'}
               width={30}
               height={30}
               loading={'lazy'}
@@ -175,7 +176,7 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
             {' '}
             <Image
               src="/icons/article-unsave.svg"
-              alt={'card-landing'}
+              alt={'icon-favorite'}
               width={30}
               height={30}
               loading={'lazy'}

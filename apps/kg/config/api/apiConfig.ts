@@ -26,7 +26,7 @@ api.interceptors.request.use(
     const token = session?.user?.token?.access_token as string;
 
     if (token) {
-      config.headers.Authorization = `Bearer ${token}1`;
+      config.headers.Authorization = `Bearer ${token}`;
     }
     return config;
   },
@@ -44,7 +44,7 @@ api.interceptors.response.use(
       // redirect to login page with signout
       signOut({ callbackUrl: '/auth/login' });
 
-      window.location.href = '/auth/login';
+      // window.location.href = '/auth/login';
 
       // originalRequest._retry = true;
 

@@ -1,6 +1,5 @@
-import { refreshTokenRequest } from '../../hooks/authentications/request';
 import axios, { AxiosRequestConfig } from 'axios';
-import { getSession } from 'next-auth/react';
+import { getSession, signOut } from 'next-auth/react';
 
 type Session = {
   user?: {
@@ -27,7 +26,7 @@ api.interceptors.request.use(
     const token = session?.user?.token?.access_token as string;
 
     if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
+      config.headers.Authorization = `Bearer ${token}1`;
     }
     return config;
   },
@@ -42,23 +41,28 @@ api.interceptors.response.use(
     const originalRequest = error.config;
 
     if (error.response.status === 401 && !originalRequest._retry) {
-      originalRequest._retry = true;
+      // redirect to login page with signout
+      signOut({ callbackUrl: '/auth/login' });
 
-      const session: Session = (await getSession()) as Session;
+      window.location.href = '/auth/login';
 
-      const refreshToken = session?.user?.token?.refresh_token as string;
+      // originalRequest._retry = true;
 
-      const { data } = await refreshTokenRequest({
-        refresh_token: refreshToken,
-      });
+      // const session: Session = (await getSession()) as Session;
 
-      const token = data?.access_token as string;
+      // const refreshToken = session?.user?.token?.refresh_token as string;
 
-      api.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+      // const { data } = await refreshTokenRequest({
+      //   refresh_token: refreshToken,
+      // });
 
-      originalRequest.headers['Authorization'] = `Bearer ${token}`;
+      // const token = data?.access_token as string;
 
-      return api(originalRequest);
+      // api.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+
+      // originalRequest.headers['Authorization'] = `Bearer ${token}`;
+
+      // return api(originalRequest);
     }
     return Promise.reject(error);
   }

@@ -22,7 +22,7 @@ export const FileInformation: FC = (): ReactElement => {
 
   type ValidationSchema = z.infer<typeof validationSchemaFileInformation>;
   const { mutate } = useFileInformation();
-  const { data } = useGetAllAdministration();
+  const { data, refetch } = useGetAllAdministration();
   const administrationData = data?.data?.file;
 
   const {
@@ -61,6 +61,7 @@ export const FileInformation: FC = (): ReactElement => {
             setFileStatus(true);
             setAdministrationStatus('finished');
             setFileStatus(true);
+            refetch();
           },
         }
       );

@@ -13,6 +13,7 @@ import { MdCameraAlt } from 'react-icons/md';
 import { Modal } from '@kampus-gratis/components/molecules';
 import { PostCreateModal } from '../modal/Post-Create';
 import { PostEditModal } from '../modal/Post-Edit';
+import { DeleteConfirmationModal } from '../modal/Delete-Confirmation';
 
 export const DiscussionContent: FC = (): ReactElement => {
   const [isOptionOpen, setOptionOpen] = useRecoilState(isModalOpen);
@@ -69,7 +70,8 @@ export const DiscussionContent: FC = (): ReactElement => {
                 hasImage={discussion.images[0] ? true : false}
                 imgSource={discussion.images}
                 countLikes={discussion.likes}
-                time={`${daysAgo(discussion.created_at)} Hari yang lalu`}
+                time={discussion.time_elapsed}
+                // time={`${daysAgo(discussion.created_at)} Hari yang lalu`}
                 userName={discussion.author.full_name}
                 title={discussion.title}
                 text={discussion.content}
@@ -117,14 +119,14 @@ export const DiscussionContent: FC = (): ReactElement => {
         {getSelectedOption === 'edit' && <PostEditModal />}
         {/* {getSelectedOption === 'report' && <PostReportModal />}
         {getSelectedOption === 'reportDetail' && <PostSpamModal />}
-        {getSelectedOption === 'reportSuccess' && <ReportSuccessModal />}
-        {getSelectedOption === 'delete' && <DeleteConfirmModal />} */}
+        {getSelectedOption === 'reportSuccess' && <ReportSuccessModal />} */}
+        {getSelectedOption === 'delete' && <DeleteConfirmationModal />}
 
         {/* {getSelectedOption === 'edit' && console.log('edit')} */}
         {getSelectedOption === 'report' && console.log('report')}
         {getSelectedOption === 'reportDetail' && console.log('reportDetail')}
         {getSelectedOption === 'reportSuccess' && console.log('reportSuccess')}
-        {getSelectedOption === 'delete' && console.log('delete')}
+        {/* {getSelectedOption === 'delete' && console.log('delete')} */}
       </Modal>
     </div>
   );

@@ -6,7 +6,11 @@ import {
   TDiscussionPayload,
   TDiscussionResponse,
 } from '../../types/ruang-diskusi';
-import { DISCUSSION, DISCUSSION_FORUM } from '@kampus-gratis/utils';
+import {
+  DISCUSSION,
+  DISCUSSION_FORUM,
+  TMetaResponseSingle,
+} from '@kampus-gratis/utils';
 
 export const getDisscussionRequest = async (
   limit: string,
@@ -53,24 +57,6 @@ export const CreateDiscussion = async (
   return data;
 };
 
-// export const CreateDiscussion = async (
-//   payload: TDiscussionPayload
-// ): Promise<TDiscussionDetailResponse> => {
-//   const { data } = await api.post('/v1/discussion', serialize(payload));
-//   return data;
-// };
-
-// export const UpdateDiscussion = async (
-//   id: string,
-//   payload: TDiscussionPayload
-// ): Promise<TDiscussionDetailResponse> => {
-//   const { data } = await api.post(
-//     `/v1/discussion/forum/${id}`,
-//     serialize(payload)
-//   );
-//   return data;
-// };
-
 export const UpdateDiscussion = async (
   id: string,
   payload: TDiscussionPayload
@@ -82,6 +68,19 @@ export const UpdateDiscussion = async (
       'Content-Type': 'multipart/form-data',
     },
     data: serialize(payload),
+  });
+  return data;
+};
+
+export const DeleteDiscussion = async (
+  id: string
+): Promise<TDiscussionResponse> => {
+  const { data } = await api({
+    method: 'delete',
+    url: `${DISCUSSION_FORUM}/${id}`,
+    headers: {
+      'Content-Type': 'application/json',
+    },
   });
   return data;
 };

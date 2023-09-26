@@ -27,6 +27,8 @@ export const PostEditModal: FC = (): ReactElement => {
   const { data } = useGetCommentById(getSelectedPostId as string);
   const discussionData = data?.data;
 
+  console.log(discussionData);
+
   const MAX_FILE_SIZE = 3 * 1024 * 1024;
   const ACCEPTED_MEDIA_TYPES = [
     'image/jpeg',

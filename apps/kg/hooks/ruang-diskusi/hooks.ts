@@ -12,11 +12,12 @@ import {
 } from '../../types/ruang-diskusi';
 import {
   CreateDiscussion,
+  DeleteDiscussion,
   UpdateDiscussion,
   getCommentByIdRequest,
   getDisscussionRequest,
 } from './request';
-import { TMetaErrorResponse } from '@kampus-gratis/utils';
+import { TMetaErrorResponse, TMetaResponseSingle } from '@kampus-gratis/utils';
 
 export const useGetAllDiscussion = (
   limit: string,
@@ -57,5 +58,14 @@ export const useUpdateDiscussion = (
   return useMutation({
     mutationKey: ['update-discussion', id],
     mutationFn: async (payload) => await UpdateDiscussion(id, payload),
+  });
+};
+
+export const useDeleteDiscussion = (
+  id: string
+): UseMutationResult<TDiscussionResponse, TMetaErrorResponse> => {
+  return useMutation({
+    mutationKey: ['delete-discussion', id],
+    mutationFn: async () => await DeleteDiscussion(id),
   });
 };

@@ -59,15 +59,21 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
           {option}
         </div>
         <section className="text-sm text-neutral-900">
-          {hasImage && (
-            <Image
-              src={imgSource as unknown as string}
-              alt={`imageby${userName}`}
-              className="w-40"
-              width={100}
-              height={100}
-            />
+          {hasImage && Array.isArray(imgSource) && (
+            <div className="flex gap-4 my-3">
+              {imgSource.map((image: string, index: number) => (
+                <Image
+                  src={image}
+                  alt={`imageby${userName}${index}`}
+                  className="w-40"
+                  width={100}
+                  height={100}
+                  key={index}
+                />
+              ))}
+            </div>
           )}
+
           <h1 className="mb-3 text-sm font-bold md:text-base">{title}</h1>
           <p className="pr-0 mb-6 text-xs text-neutral-700 md:text-sm md:pr-4 lg:pr-20 md:mb-8 lg:mb-10">
             {text}

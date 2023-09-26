@@ -6,6 +6,7 @@ import {
   TDiscussionPayload,
   TDiscussionResponse,
 } from '../../types/ruang-diskusi';
+import { DISCUSSION, DISCUSSION_FORUM } from '@kampus-gratis/utils';
 
 export const getDisscussionRequest = async (
   limit: string,
@@ -40,18 +41,47 @@ export const getCommentByIdRequest = async (
 
 export const CreateDiscussion = async (
   payload: TDiscussionPayload
-): Promise<TDiscussionDetailResponse> => {
-  const { data } = await api.post('/v1/discussion', serialize(payload));
+): Promise<TDiscussionPayload> => {
+  const { data } = await api({
+    method: 'post',
+    url: DISCUSSION,
+    headers: {
+      'Content-Type': 'multipart/form-data',
+    },
+    data: serialize(payload),
+  });
   return data;
 };
+
+// export const CreateDiscussion = async (
+//   payload: TDiscussionPayload
+// ): Promise<TDiscussionDetailResponse> => {
+//   const { data } = await api.post('/v1/discussion', serialize(payload));
+//   return data;
+// };
+
+// export const UpdateDiscussion = async (
+//   id: string,
+//   payload: TDiscussionPayload
+// ): Promise<TDiscussionDetailResponse> => {
+//   const { data } = await api.post(
+//     `/v1/discussion/forum/${id}`,
+//     serialize(payload)
+//   );
+//   return data;
+// };
 
 export const UpdateDiscussion = async (
   id: string,
   payload: TDiscussionPayload
-): Promise<TDiscussionDetailResponse> => {
-  const { data } = await api.post(
-    `/v1/discussion/forum//${id}`,
-    serialize(payload)
-  );
+): Promise<TDiscussionPayload> => {
+  const { data } = await api({
+    method: 'put',
+    url: `${DISCUSSION_FORUM}/${id}`,
+    headers: {
+      'Content-Type': 'multipart/form-data',
+    },
+    data: serialize(payload),
+  });
   return data;
 };

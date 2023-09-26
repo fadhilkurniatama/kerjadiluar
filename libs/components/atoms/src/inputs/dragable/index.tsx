@@ -5,6 +5,7 @@ import { useDropzone } from 'react-dropzone';
 import Image from 'next/image';
 import { TUploadFieldProps } from './types';
 import { FieldValues, useController } from 'react-hook-form';
+import { AiOutlineCloseCircle } from 'react-icons/ai';
 
 export const UploadDragbleField = <T extends FieldValues>(
   props: TUploadFieldProps<T>
@@ -36,15 +37,15 @@ export const UploadDragbleField = <T extends FieldValues>(
       className={`flex items-center min-h-[300px] bg-neutral-100 justify-center relative w-full p-2 border-2 rounded-lg border-neutral-300 hover:text-white ${props.className}`}
     >
       {type && getName && (
-        <span
+        <div
           onClick={() => {
             setType('');
             setName('');
           }}
-          className="text-error-600 right-10 shadow-sm bg-white rounded-full p-4 w-[30px] h-[30px] items-center flex justify-center font-bold  absolute top-10"
+          className="absolute right-4 top-4 shadow-md rounded-full bg-white cursor-pointer"
         >
-          x
-        </span>
+          <AiOutlineCloseCircle color="#e63a3a" size={30} />
+        </div>
       )}
       {field.value && ACCEPTED_IMAGE_TYPES.includes(type) ? (
         <Image

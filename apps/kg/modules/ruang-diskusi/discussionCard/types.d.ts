@@ -2,7 +2,7 @@ export type TDiscussinCardProps = {
   avatar?: string;
   hasImage?: boolean;
   text: string;
-  imgSource?: string;
+  imgSource?: array;
   userName: string;
   title: string;
   time: string;

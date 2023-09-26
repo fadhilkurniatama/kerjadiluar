@@ -12,6 +12,7 @@ import {
 } from '../../types/ruang-diskusi';
 import {
   CreateDiscussion,
+  UpdateDiscussion,
   getCommentByIdRequest,
   getDisscussionRequest,
 } from './request';
@@ -43,5 +44,18 @@ export const useCreateDiscussion = (): UseMutationResult<
   return useMutation({
     mutationKey: ['create-discussion'],
     mutationFn: async (payload) => await CreateDiscussion(payload),
+  });
+};
+
+export const useUpdateDiscussion = (
+  id: string
+): UseMutationResult<
+  TDiscussionDetailResponse,
+  TMetaErrorResponse,
+  TDiscussionPayload
+> => {
+  return useMutation({
+    mutationKey: ['update-discussion', id],
+    mutationFn: async (payload) => await UpdateDiscussion(id, payload),
   });
 };

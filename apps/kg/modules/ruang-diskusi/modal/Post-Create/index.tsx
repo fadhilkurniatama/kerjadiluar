@@ -14,11 +14,14 @@ import { useSetRecoilState } from 'recoil';
 import { isModalOpen } from '../../store';
 import { useCreateDiscussion } from '../../../../hooks/ruang-diskusi/hooks';
 import { TDiscussionPayload } from '../../../../types/ruang-diskusi';
+import { useQueryClient } from '@tanstack/react-query';
 
 export const PostCreateModal: FC = (): ReactElement => {
   type ValidationSchema = z.infer<typeof validationSchema>;
   const setOptionOpen = useSetRecoilState(isModalOpen);
   const { mutate, isLoading } = useCreateDiscussion();
+
+  const queryClient = useQueryClient();
 
   const MAX_FILE_SIZE = 3 * 1024 * 1024;
   const ACCEPTED_MEDIA_TYPES = [
@@ -66,10 +69,14 @@ export const PostCreateModal: FC = (): ReactElement => {
 
   const onSubmit = handleSubmit(async (data) => {
     try {
-      mutate(data as TDiscussionPayload);
-      setOptionOpen(false);
-      reset(data);
-      console.log(data);
+      mutate(data, {
+        onSuccess: () => {
+          queryClient.invalidateQueries(['get-all-discussion']);
+          setOptionOpen(false);
+          reset(data);
+          console.log(data);
+        },
+      });
     } catch (err) {
       console.log('Gagal Mengunggah');
     }
@@ -88,7 +95,7 @@ export const PostCreateModal: FC = (): ReactElement => {
           }}
         />
       </header>
-      <main className="px-4 py-8">
+      <main className="px-4 py-5">
         <form onSubmit={onSubmit}>
           <TextField
             required
@@ -121,9 +128,9 @@ export const PostCreateModal: FC = (): ReactElement => {
               status={errors.content ? 'error' : undefined}
               message={errors.content?.message}
             />
-            <section className="border-[1px] p-2 -mt-2 border-neutral-300 rounded-md flex flex-col justify-center items-center  m-4 gap-2">
+            <section className="border-[1px] p-2 -mt-2 border-neutral-300 rounded-md flex flex-col justify-center items-center m-4 gap-2">
               <UploadDragbleField
-                className="border-none min-h-[110px]"
+                className="border-none min-h-[80px]"
                 name={'images'}
                 variant={'lg'}
                 control={control}
@@ -139,7 +146,7 @@ export const PostCreateModal: FC = (): ReactElement => {
             <Button
               disabled={!isValid}
               type="submit"
-              className="relative z-10 flex items-center justify-center gap-2 py-2 text-sm font-bold transition-colors duration-300 ease-in-out border-2 rounded-md border-version2-500 disabled:bg-neutral-300 bg-[#3EB449] text-neutral-100 hover:opacity-75 w-28"
+              className="relative z-10 flex items-center justify-center gap-2 px-4 py-2 text-sm font-bold transition-colors duration-300 ease-in-out border-2 rounded-md border-version2-500 disabled:bg-neutral-300 bg-[#3EB449] text-neutral-100 hover:opacity-75 w-28"
             >
               <RiSendPlaneFill />
               <h1>{isLoading ? 'Sedang Mengirim' : 'Kirim'} </h1>

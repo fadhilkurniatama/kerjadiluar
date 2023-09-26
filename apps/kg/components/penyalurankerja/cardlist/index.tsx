@@ -16,6 +16,7 @@ export const CardJobList: FC<CardJobListProps> = ({
   max_salary,
   type,
   time,
+  slug,
 }): ReactElement => {
   return (
     <Card
@@ -23,7 +24,7 @@ export const CardJobList: FC<CardJobListProps> = ({
       title={title}
       titleStyle="text-[16px] font-bold text-blue-800"
       src={image as unknown as StaticImageData}
-      href={'/penyaluran-kerja'}
+      href={'/penyaluran-kerja/detail/' + slug}
       hasImage={true}
       imgStyle={'flex justify-center w-full'}
       imgheight={20}

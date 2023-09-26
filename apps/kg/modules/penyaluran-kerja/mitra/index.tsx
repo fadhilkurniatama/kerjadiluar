@@ -1,13 +1,29 @@
+import { useRouter, useSearchParams } from 'next/navigation';
 import { CardJobList } from '../../../components/penyalurankerja/cardlist';
-import { useGetJob } from '../../../hooks/penyalurankerja/hook';
-import { FC, Fragment, ReactElement } from 'react';
+import { useGetJob, useJob } from '../../../hooks/penyalurankerja/hook';
+import { FC, Fragment, ReactElement, useEffect } from 'react';
+import Pagination from '../../../components/general/pagination';
+import { StaticImageData } from 'next/image';
 // import { CardJob } from '../../../components/penyalurankerja/cardlist';
 
 export const MitraPenyaluranKerja: FC = (): ReactElement => {
-  const { data } = useGetJob();
+  const { setPenyaluranKerja } = useJob();
+  const searchParams = useSearchParams();
+  const page = searchParams.get('page') || '1';
+  const { data } = useGetJob(page);
   const jobListData = data?.data;
   console.log(jobListData);
 
+  const router = useRouter();
+  useEffect(() => {
+    setPenyaluranKerja(data);
+  }, [data, setPenyaluranKerja]);
+
+  const handlePageChange = async (page: number) => {
+    window.scrollTo(0, 0);
+
+    router.push(`/penyaluran-kerja?page=${page}`);
+  };
   return (
     <Fragment>
       <div className="flex flex-col gap-4 px-6 md:flex-row lg:gap-0 lg:flex-row">
@@ -19,7 +35,7 @@ export const MitraPenyaluranKerja: FC = (): ReactElement => {
                   key={index}
                   title={item.position}
                   desc={item.company}
-                  image={item.company_logo}
+                  image={item.company_logo as unknown as StaticImageData}
                   location={item.location}
                   type={item.type}
                   time={item.closing_date.slice(0, 10)}
@@ -28,6 +44,11 @@ export const MitraPenyaluranKerja: FC = (): ReactElement => {
                 />
               ))}
             </div>
+            <Pagination
+              currentPage={Number(page)}
+              totalPages={Number(data?.meta?.page_size)}
+              onPageChange={handlePageChange}
+            />
           </div>
         </div>
       </div>

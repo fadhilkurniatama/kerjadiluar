@@ -5,16 +5,15 @@ import { jobGetRequest } from './api';
 import { useRecoilState } from 'recoil';
 import { penyalurankerjaState } from './atom';
 
-export const useGetJob = (): UseQueryResult<
-  TPenyaluranKerjaResponse,
-  TMetaErrorResponse
-> =>
+export const useGetJob = (
+  page: string
+): UseQueryResult<TPenyaluranKerjaResponse, TMetaErrorResponse> =>
   useQuery({
-    queryKey: ['get-penyalurankerja'],
-    queryFn: async () => await jobGetRequest(),
+    queryKey: ['get-penyalurankerja', page],
+    queryFn: async () => await jobGetRequest(page),
   });
 
-export const usePenyaluranKerja = () => {
+export const useJob = () => {
   const [get, set] = useRecoilState(penyalurankerjaState);
 
   return {

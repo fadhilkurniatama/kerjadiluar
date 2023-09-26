@@ -79,3 +79,16 @@ export type TuseCurrentQuizNumber = {
   setCurrNumber: (val: number) => void;
   getCurrNumber: number;
 };
+
+export type TAlreadyReturnQuiz = {
+  status: boolean;
+};
+
+export type WindowScrollReturnTypes = {
+  isScrollY: string;
+};
+
+export interface TSize {
+  width: number | undefined;
+  height: number | undefined;
+}

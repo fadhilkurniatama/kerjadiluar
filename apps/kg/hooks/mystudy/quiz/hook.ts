@@ -8,12 +8,14 @@ import {
   useQuery,
 } from '@tanstack/react-query';
 import {
+  TAlreadyReturnQuiz,
   TQuizDescResponse,
   TQuizQuestionsAnswers,
   TQuizRequestSubmit,
   TQuizSubmitPayload,
   TQuizSubmitResponse,
   TQuizTakeResponse,
+  TSize,
   TuseCurrentQuizNumber,
   TuseQuizQuestion,
   TuseQuizRequestSubmit,
@@ -24,6 +26,7 @@ import {
   quizTakeGetRequest,
 } from './request';
 import {
+  alreadyReturnQuizState,
   currentQuizNumberState,
   quizQuestionState,
   quizRequestSubmitState,
@@ -117,3 +120,34 @@ export const useSubmitQuiz = (): UseMutationResult<
     mutationKey: ['submit-quiz'],
     mutationFn: async (payload) => await quizSubmitRequest(payload),
   });
+
+export const useAlreadyReturnQuiz = () => {
+  const [get, set] = useRecoilState(alreadyReturnQuizState);
+
+  return {
+    getAlreadyReturnQuizProp: get,
+    setAlreadyReturnQuizProp: (val: TAlreadyReturnQuiz) => set(val),
+  };
+};
+
+export function useWindowSize(): TSize {
+  const [windowSize, setWindowSize] = useState<TSize>({
+    width: undefined,
+    height: undefined,
+  });
+  useEffect(() => {
+    function handleResize(): void {
+      setWindowSize({
+        width: window.innerWidth,
+        height: window.innerHeight,
+      });
+    }
+
+    window.addEventListener('resize', handleResize);
+
+    handleResize();
+
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+  return windowSize;
+}

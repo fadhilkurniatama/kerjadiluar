@@ -1,4 +1,8 @@
-import { TQuizQuestionsAnswers, TQuizRequestSubmit } from '../../types/quiz';
+import {
+  TAlreadyReturnQuiz,
+  TQuizQuestionsAnswers,
+  TQuizRequestSubmit,
+} from '../../types/quiz';
 import { atom } from 'recoil';
 
 export const quizQuestionState = atom<Array<TQuizQuestionsAnswers>>({
@@ -25,4 +29,11 @@ export const quizRequestSubmitState = atom<Array<TQuizRequestSubmit>>({
 export const currentQuizNumberState = atom({
   key: 'currentQuizNumberState',
   default: 1,
+});
+
+export const alreadyReturnQuizState = atom<TAlreadyReturnQuiz>({
+  key: 'quiz-already-return-state',
+  default: {
+    status: true,
+  },
 });

@@ -43,7 +43,7 @@ const QuizPage = ({ params }: TParams): ReactElement => {
   return (
     <BaseLayout>
       <BreadCrumb bgColor="bg-neutral-50" items={quizBreadCumbs} />
-      <div className="bg-neutral-50 h-[calc(100vh-180px)] w-full overflow-hidden  px-8 md:px-14 lg:px-16">
+      <div className="bg-neutral-50 w-full pb-8 px-8 md:px-14 lg:px-16">
         <div className="max-w-[1440px] mx-auto">
           <QuizModule id={sessionId} />
         </div>

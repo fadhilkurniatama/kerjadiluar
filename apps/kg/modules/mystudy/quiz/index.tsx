@@ -14,10 +14,10 @@ export const QuizModule: FC<TId> = ({ id }) => {
 
   const quizDesc = data?.data;
   return (
-    <div className="flex flex-col items-center gap-y-4 min-h-[calc(100vh-160px)] px-[20px] md:px-[88px] mt-8 mb-15">
+    <div className="flex flex-col items-center gap-y-4 min-h-[calc(100vh-192px)] h-full mt-8">
       <div className="flex flex-col items-center gap-y-[18px] text-center">
         <h1 className="text-4xl font-semibold text-neutral-900">
-          Quiz {quizDesc?.title}
+          {quizDesc?.title}
         </h1>
         <p className="text-2xl font-normal text-neutral-500">Pertemuan 1</p>
       </div>
@@ -27,13 +27,14 @@ export const QuizModule: FC<TId> = ({ id }) => {
             src={'/images/mystudy/quiz-home-person.svg'}
             width={0}
             height={0}
+            priority
             alt=""
             style={{ width: '550px', height: 'auto' }}
             className="m-auto h-full w-full scale-125 left-0 absolute top-0"
           />
         </div>
         <div className="flex flex-col gap-y-[39px] h-[475px]">
-          <div className="flex flex-col justify-between text-sm h-[380px]">
+          <div className="flex flex-col justify-between text-sm h-[380px] gap-2">
             <p>
               Quiz ini bertujuan untuk menguji pengetahuan Anda tentang materi
               yang telah dipelajari di pertemuan ini.

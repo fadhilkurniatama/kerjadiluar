@@ -1,3 +1,5 @@
+'use client';
+
 import { TMetaErrorResponse } from '@kampus-gratis/utils';
 import { UseQueryResult, useQuery } from '@tanstack/react-query';
 import { TQuizDescResponse } from '../../../types/quiz';

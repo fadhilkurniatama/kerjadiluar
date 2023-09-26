@@ -19,7 +19,7 @@ export const ModuleMyStudyModule: FC<any> = ({ dataParams }): ReactElement => {
   const dataModules: Array<TModuleItem> = data?.data as Array<TModuleItem>;
 
   return (
-    <div className="w-full justify-start lg:px-32 p-2 lg:p-10 mt-4">
+    <div className="w-full justify-start lg:px-32 p-2 lg:p-10 mt-4 max-w-[1440px] mx-auto">
       <div className="w-full mb-12">
         <h3 className="w-fit mx-auto text-[28px] font-extrabold text-neutral-900">
           {decodeURIComponent(subjectName)}

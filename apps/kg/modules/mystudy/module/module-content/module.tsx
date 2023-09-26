@@ -87,7 +87,7 @@ export const ModuleContentModule = ({ dataParams }: any): ReactElement => {
     <Fragment>
       <ModulePopup moduleId={dataModuleContents?.id as string} /> 
       {dataModuleContents && (
-        <div className="flex flex-col h-full w-full items-center px-4 lg:px-24 mb-10 ">
+        <div className="flex flex-col h-full w-full items-center px-4 lg:px-24 mb-10 max-w-[1440px] mx-auto">
           <h1 className="mx-auto lg:text-3xl text-lg font-bold my-10">
             {dataModuleContents?.title}
           </h1>

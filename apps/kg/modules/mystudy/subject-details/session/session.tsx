@@ -78,7 +78,7 @@ export const SessionSection: FC<{ session: TDataSession; index: number }> = ({
               <Image src={imgQuizIcon} alt="quiz" />
               {/* link not fix */}
               <Link
-                href={`${pathname}/kuis`}
+                href={`${pathname}/kuis/${session.id}`}
                 className="text-base text-neutral-800 hover:underline"
               >
                 Quiz

@@ -1,3 +1,5 @@
+'use client';
+
 import { FC, ReactElement, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -9,12 +11,14 @@ import imgAssignmentIcon from '../../../../public/images/mystudy/subject-details
 import imgDiscussionIcon from '../../../../public/images/mystudy/subject-details/discussion-icon.svg';
 import imgDoneIcon from '../../../../public/images/mystudy/subject-details/done-icon.svg';
 import imgLockIcon from '../../../../public/images/mystudy/subject-details/lock-icon.svg';
+import { usePathname } from 'next/navigation';
 
 export const SessionSection: FC<{ session: TDataSession; index: number }> = ({
   session,
   index,
 }): ReactElement => {
   const [isOpen, setIsOpen] = useState('');
+  const pathname = usePathname();
 
   function isProgressFinished(status: string) {
     return session.progress.some((progress) => progress.type === status);
@@ -57,7 +61,7 @@ export const SessionSection: FC<{ session: TDataSession; index: number }> = ({
               <Image src={imgModuleIcon} alt="module" />
               {/* link not fix */}
               <Link
-                href={`studi-ku/modul-${index + 1}/${session.id}`}
+                href={`${pathname}/modul-${index + 1}/${session.id}`}
                 className="text-base text-neutral-800 hover:underline"
               >
                 Modul
@@ -74,7 +78,7 @@ export const SessionSection: FC<{ session: TDataSession; index: number }> = ({
               <Image src={imgQuizIcon} alt="quiz" />
               {/* link not fix */}
               <Link
-                href={`studi-ku/kuis/${session.id}`}
+                href={`${pathname}/kuis/${session.id}`}
                 className="text-base text-neutral-800 hover:underline"
               >
                 Quiz
@@ -91,7 +95,7 @@ export const SessionSection: FC<{ session: TDataSession; index: number }> = ({
               <Image src={imgAssignmentIcon} alt="assignment" />
               {/* link not fix */}
               <Link
-                href={`studi-ku/tugas/${session.id}`}
+                href={`${pathname}/tugas/${session.id}`}
                 className="text-base text-neutral-800 hover:underline"
               >
                 Tugas
@@ -108,7 +112,7 @@ export const SessionSection: FC<{ session: TDataSession; index: number }> = ({
               <Image src={imgDiscussionIcon} alt="discussion" />
               {/* link not fix */}
               <Link
-                href={`studi-ku/diskusi/${session.id}`}
+                href={`${pathname}/diskusi/${session.id}`}
                 className="text-base text-neutral-800 hover:underline"
               >
                 Diskusi

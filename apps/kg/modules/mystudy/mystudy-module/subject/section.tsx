@@ -53,7 +53,7 @@ export const SubjectSection: FC<{ dataSubjectProps: Array<TDataSubject> }> = ({
                     hasImage={true}
                     imgwidth={240}
                     imgheight={240}
-                    imgStyle="rounded-lg lg:h-[240px] lg:w-full object-cover mx-auto md:mx-0"
+                    imgStyle="rounded-lg md:h-[240px] md:w-full object-cover mx-auto md:mx-0"
                     src={thumbnailImg || OrangBingungIcon}
                     titleStyle={'text-xl font-bold mt-0 text-primary-500'}
                     icon={
@@ -90,7 +90,7 @@ export const SubjectSection: FC<{ dataSubjectProps: Array<TDataSubject> }> = ({
                             />
                           </div>
                         </div>
-                        <p className="text-neutral-base text-center w-[35%] lg:w-[20%]">
+                        <p className="text-neutral-base text-center w-[35%] lg:w-[20%] pr-3">
                           {subject.progress_percentage}%
                         </p>
                       </div>

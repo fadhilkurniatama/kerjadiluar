@@ -1,8 +1,7 @@
-import { NextPage } from 'next';
-import { ReactElement } from 'react';
-import StudyPlanAssigmentModule from '../../../../../../modules/mystudy/assignment';
-import { BaseLayout } from '../../../../../../components';
 import { BreadCrumb } from '@kampus-gratis/components/atoms';
+import { ReactElement } from 'react';
+import { BaseLayout } from '../../../../../../components';
+import StudyPlanAssigmentModule from '../../../../../../modules/mystudy/assignment';
 
 const StudyPlanAssigmentPage = ({
   params,
@@ -10,10 +9,9 @@ const StudyPlanAssigmentPage = ({
   params: {
     subjectName: string;
     subjectId: string;
-    sessionId: string;
   };
 }): ReactElement => {
-  const { subjectName, subjectId, sessionId } = params;
+  const { subjectName, subjectId } = params;
   const studyAssigmentBreadcrumb = [
     {
       name: 'Dashboard',
@@ -34,7 +32,7 @@ const StudyPlanAssigmentPage = ({
   ];
   return (
     <BaseLayout title="Tugas">
-      <BreadCrumb items={studyAssigmentBreadcrumb} bgColor="bg-white" />
+      <BreadCrumb items={studyAssigmentBreadcrumb} bgColor="bg-neutral-50" />
       <StudyPlanAssigmentModule />
     </BaseLayout>
   );

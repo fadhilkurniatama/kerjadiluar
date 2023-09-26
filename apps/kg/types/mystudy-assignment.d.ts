@@ -1,4 +1,4 @@
-import { TMetaResponseSingle } from "@mknows-frontend-services/utils";
+import { TMetaResponseSingle } from '@mknows-frontend-services/utils';
 
 export type TuseMyStudyAssignmentItem = {
   getMyStudyAssignmentItem: TMyStudyAssignmentItem | null;
@@ -48,7 +48,8 @@ export type TStudentProgress = {
   deadline: string;
 };
 
-export type TMyStudyAssignmentResponse = TMetaResponseSingle<TMyStudyAssignmentItem>;
+export type TMyStudyAssignmentResponse =
+  TMetaResponseSingle<TMyStudyAssignmentItem>;
 
 export type TPayloadRequest = {
   files: File[] | null;

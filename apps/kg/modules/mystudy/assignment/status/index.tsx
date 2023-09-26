@@ -1,29 +1,40 @@
-import { FC, Fragment, ReactElement, ReactNode, useEffect } from 'react';
-import { Button } from '@kampus-gratis/components/atoms';
-import { useGetMyStudyAssignmentById, useMyStudyAssignmentItem } from './hooks';
-import { UploadDragbleField } from '@kampus-gratis/components/atoms';
-import { useRouter } from 'next/router';
-import { z } from 'zod';
-import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useUpdateSubmissionMyStudyAssigment } from './hooks';
+import { Button, UploadDragbleField } from '@kampus-gratis/components/atoms';
+import Image from 'next/image';
+import Link from 'next/link';
+import { useParams } from 'next/navigation';
+import {
+  FC,
+  Fragment,
+  ReactElement,
+  ReactNode,
+  useEffect,
+  useState,
+} from 'react';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
+import {
+  useGetMyStudyAssignmentById,
+  useMyStudyAssignmentItem,
+  useUpdateSubmissionMyStudyAssigment,
+} from '../../../../hooks/mystudy/assignment/hook';
 import {
   TMyStudyAssignmentItem,
   TMyStudyAssignmentSubmissionPayload,
   TPayloadRequest,
-} from './type';
-import Image from 'next/image';
-import Link from 'next/link';
+} from '../../../../types/mystudy-assignment';
 
 export const Status: FC = (): ReactElement => {
-  const router = useRouter();
+  const params = useParams();
   const { data: beforeSubmissionData } = useGetMyStudyAssignmentById(
-    router.query.sessionId as string
+    params.sessionId as string
   );
   const { data: afterSubmissionData, mutate } =
     useUpdateSubmissionMyStudyAssigment();
   const { getMyStudyAssignmentItem, setMyStudyAssignmentItem } =
     useMyStudyAssignmentItem();
+
+  const [disable, setDisable] = useState(true);
 
   useEffect(() => {
     setMyStudyAssignmentItem(
@@ -66,6 +77,14 @@ export const Status: FC = (): ReactElement => {
     },
   });
 
+  //disable button if file is null
+  useEffect(() => {
+    if (control._formValues.files !== null) {
+      setDisable(false);
+    }
+    console.log(control._formValues.files);
+  }, [control._formValues.files]);
+
   const onSubmitHandler = handleSubmit((data) => {
     if (data) {
       const payloadReq: TPayloadRequest = {
@@ -75,8 +94,9 @@ export const Status: FC = (): ReactElement => {
             ? getMyStudyAssignmentItem?.student_progress?.assignment_answer?.[0]
             : null,
       };
+      console.log(payloadReq);
       const payload: TMyStudyAssignmentSubmissionPayload = {
-        id: router.query.sessionId as string,
+        id: params.sessionId as string,
         req: payloadReq,
       };
       mutate(payload);
@@ -160,59 +180,69 @@ export const Status: FC = (): ReactElement => {
     return 'bg-transparent';
   };
   return (
-    <section className="bg-white lg:py-[92px] md:py-[70px] py-[50px] lg:px-[109px] md:px-[70px] px-[50px] w-full">
-      <p className="text-[20px] font-semibold mb-[8px]">
-        {getMyStudyAssignmentItem?.assignment?.title}
-      </p>
-      <p className="text-[16px] font-medium mb-[8px]">
-        Tugas [Pertemuan ke-
-        {getMyStudyAssignmentItem?.assignment?.session_assignment?.session_no}]
-      </p>
-      <p className="text-[16px] font-medium mb-[8px]">
-        {
-          getMyStudyAssignmentItem?.assignment.session_assignment
-            ?.subject_session?.teacher_subject?.full_name
-        }
-      </p>
-      <p className="text-[14px] mb-[35px] font-normal">
-        {getMyStudyAssignmentItem?.assignment?.timestamp_created} WIB
-      </p>
-      <p className="text-[16px] font-normal">
-        Silahkan baca dan kerjakan tugas pada modul berikut ini.
-      </p>
-      <div className="flex-col gap-y-2">
-        {getMyStudyAssignmentItem?.assignment?.documents?.map((document, i) => (
-          <div key={i} className="w-full flex items-center gap-x-1">
-            <Image
-              src="/icons/assignmnet/pdf.svg"
-              alt="File tugas"
-              className="inline-block mr-[8px] scale-[0.8] lg:scale-[1]"
-            />
-            <Link
-              href={document}
-              target="_blank"
-              className="w-fit overflow-hidden whitespace-nowrap text-ellipsis hover:underline hover:text-primary-500"
-            >
-              {document}
-            </Link>
-          </div>
-        ))}
-      </div>
-
-      <div className="mt-[36px]">
-        <p className="text-[20px] font-semibold mb-[25px]">Status Penugasan</p>
-        <div className="grid lg:grid-cols-4 md:grid-cols-4 grid-cols-5 lg:text-[12px] text-[10px]">
-          {tabelState.map((row, index) => {
-            return (
-              <Fragment key={index}>
-                <div className="lg:col-span-1 md:col-span-1 col-span-2 bg-neutral-100 dark:bg-[#1B1E21] py-[20px] px-[20px] border-solid border-b-[1px] border-neutral-300 font-semibold">
-                  {row.namaTabel}
+    <div className="bg-neutral-50">
+      <section className="max-w-[1440px] mx-auto lg:pt-12 lg:pb-20 md:py-10 py-5 lg:px-32 md:px-14 px-7">
+        <div className="bg-white w-full py-5 md:py-10 lg:py-12 px-6 md:px-12">
+          <p className="text-[20px] font-semibold mb-[8px]">
+            {getMyStudyAssignmentItem?.assignment?.title}
+          </p>
+          <p className="text-[16px] font-medium mb-[8px]">
+            Tugas [Pertemuan ke-
+            {
+              getMyStudyAssignmentItem?.assignment?.session_assignment
+                ?.session_no
+            }
+            ]
+          </p>
+          <p className="text-[16px] font-medium mb-[8px]">
+            {
+              getMyStudyAssignmentItem?.assignment.session_assignment
+                ?.subject_session?.teacher_subject?.full_name
+            }
+          </p>
+          <p className="text-[14px] mb-[35px] font-normal">
+            {getMyStudyAssignmentItem?.assignment?.timestamp_created} WIB
+          </p>
+          <p className="text-[16px] font-normal">
+            Silahkan baca dan kerjakan tugas pada modul berikut ini.
+          </p>
+          <div className="flex-col gap-y-2">
+            {getMyStudyAssignmentItem?.assignment?.documents?.map(
+              (document, i) => (
+                <div key={i} className="w-full flex items-center gap-x-1">
+                  <Image
+                    src="/icons/assignmnet/pdf.svg"
+                    alt="File tugas"
+                    className="inline-block mr-[8px] scale-[0.8] lg:scale-[1]"
+                  />
+                  <Link
+                    href={document}
+                    target="_blank"
+                    className="w-fit overflow-hidden whitespace-nowrap text-ellipsis hover:underline hover:text-primary-500"
+                  >
+                    {document}
+                  </Link>
                 </div>
-                <div
-                  className={`flex items-center col-span-3 py-[20px] px-[20px] border-solid border-b-[1px] border-neutral-300 font-medium ${
-                    row.namaTabel === 'Pengiriman Tugas' &&
-                    'text-primary-500 flex-col gap-y-2'
-                  }
+              )
+            )}
+          </div>
+
+          <div className="mt-[36px]">
+            <p className="text-[20px] font-semibold mb-[25px]">
+              Status Penugasan
+            </p>
+            <div className="grid lg:grid-cols-4 md:grid-cols-4 grid-cols-5 lg:text-[12px] text-[10px]">
+              {tabelState.map((row, index) => {
+                return (
+                  <Fragment key={index}>
+                    <div className="lg:col-span-1 md:col-span-1 col-span-2 bg-neutral-100 dark:bg-[#1B1E21] py-[20px] px-[20px] border-solid border-b-[1px] border-neutral-300 font-semibold">
+                      {row.namaTabel}
+                    </div>
+                    <div
+                      className={`flex items-center col-span-3 py-[20px] px-[20px] border-solid border-b-[1px] border-neutral-300 font-medium ${
+                        row.namaTabel === 'Pengiriman Tugas' &&
+                        'text-primary-500 flex-col gap-y-2'
+                      }
                   ${
                     row.response === 'Belum Mengumpulkan'
                       ? lateState()
@@ -222,52 +252,59 @@ export const Status: FC = (): ReactElement => {
                     row.response === 'Telah melewati batas waktu' &&
                     'text-warning-500 font-bold'
                   }`}
-                >
-                  {row.namaTabel === 'Pengiriman Tugas' ? (
-                    row.response instanceof Array && row.response.length > 0 ? (
-                      <Fragment>
-                        {row.response instanceof Array &&
-                          row.response.map((link, index) => (
-                            <Link
-                              href={link as string}
-                              target="_blank"
-                              key={index}
-                              className="block w-full overflow-hidden whitespace-nowrap text-ellipsis hover:underline"
-                            >
-                              {link}
-                            </Link>
-                          ))}
-                      </Fragment>
-                    ) : (
-                      ''
-                    )
-                  ) : (
-                    row.response
-                  )}
-                </div>
-              </Fragment>
-            );
-          })}
+                    >
+                      {row.namaTabel === 'Pengiriman Tugas' ? (
+                        row.response instanceof Array &&
+                        row.response.length > 0 ? (
+                          <Fragment>
+                            {row.response instanceof Array &&
+                              row.response.map((link, index) => (
+                                <Link
+                                  href={link as string}
+                                  target="_blank"
+                                  key={index}
+                                  className="block w-full overflow-hidden whitespace-nowrap text-ellipsis hover:underline"
+                                >
+                                  {link}
+                                </Link>
+                              ))}
+                          </Fragment>
+                        ) : (
+                          ''
+                        )
+                      ) : (
+                        row.response
+                      )}
+                    </div>
+                  </Fragment>
+                );
+              })}
+            </div>
+          </div>
+          <form onSubmit={onSubmitHandler}>
+            <UploadDragbleField
+              control={control}
+              name="files"
+              className="border-dashed border-2 border-neutral-300 mt-[28px]"
+              variant={'sm'}
+            />
+            <p className="text-neutral-base text-[14px] font-medium my-[24px]">
+              <span className="font-semibold">Note</span> : Pastikan berkas
+              sudah sesuai dengan ketentuan
+            </p>
+            <Button
+              type={'submit'}
+              className={`mx-auto py-6 lg:py-0 w-full h-[27px] md:w-[160px] md:h-[48px] text-[16px] font-medium flex gap-x-2 rounded justify-center items-center hover:opacity-50 transition-opacity duration-300 ${
+                disable
+                  ? 'bg-neutral-300 text-neutral-600 cursor-not-allowed'
+                  : 'bg-primary-500 text-white cursor-pointer'
+              }`}
+            >
+              Unggah Tugas
+            </Button>
+          </form>
         </div>
-      </div>
-      <form onSubmit={onSubmitHandler}>
-        <UploadDragbleField
-          control={control}
-          name="files"
-          className="border-dashed border-2 border-neutral-300 mt-[28px]"
-          variant={'sm'}
-        />
-        <p className="text-neutral-base text-[14px] font-medium my-[24px]">
-          <span className="font-semibold">Note</span> : Pastikan berkas sudah
-          sesuai dengan ketentuan
-        </p>
-        <Button
-          type={'submit'}
-          className="mx-auto py-6 lg:py-0 w-full h-[27px] md:w-[160px] md:h-[48px] text-[16px] font-medium bg-primary-500 text-white disabled:bg-neutral-300 disabled:text-neutral-300 flex gap-x-2 rounded justify-center items-center hover:opacity-50 transition-opacity duration-300"
-        >
-          Unggah Tugas
-        </Button>
-      </form>
-    </section>
+      </section>
+    </div>
   );
 };

@@ -33,7 +33,7 @@ export const UploadDragbleField = <T extends FieldValues>(
   return (
     <div
       {...getRootProps(props)}
-      className={`flex items-center min-h-[300px] bg-neutral-100 justify-center relative w-full p-2 border-2 rounded-lg border-neutral-300 hover:text-white ${props.className}`}
+      className={`flex items-center min-h-[300px] bg-neutral-100 justify-center relative w-full p-2 border-2 rounded-lg border-neutral-300 ${props.className}`}
     >
       {type && getName && (
         <span
@@ -41,7 +41,7 @@ export const UploadDragbleField = <T extends FieldValues>(
             setType('');
             setName('');
           }}
-          className="text-error-600 right-10 shadow-sm bg-white rounded-full p-4 w-[30px] h-[30px] items-center flex justify-center font-bold  absolute top-10"
+          className="text-error-600 right-10 shadow-sm bg-white rounded-full p-4 w-[30px] h-[30px] items-center flex justify-center font-bold absolute top-10 cursor-pointer"
         >
           x
         </span>
@@ -63,10 +63,10 @@ export const UploadDragbleField = <T extends FieldValues>(
       ) : field.value && type === 'application/pdf' ? (
         <span className="text-black">{getName}</span>
       ) : (
-        <label className="flex flex-col items-center w-full px-4 py-6 bg-[#F5F5F5] dark:bg-transparent rounded-lg cursor-pointer hover:text-white">
+        <label className="flex flex-col items-center w-full px-4 py-6 bg-[#F5F5F5] dark:bg-transparent rounded-lg cursor-pointer">
           <svg
-            width="47"
-            height="32"
+            width="70"
+            height="40"
             viewBox="0 0 47 32"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
@@ -147,11 +147,13 @@ export const UploadDragbleField = <T extends FieldValues>(
             />
           </svg>
 
-          <span className="mt-2 text-[14px] text-black dark:text-white">
-            Tambahkan foto/video
+          <span className="mt-2 text-xs md:text-sm lg:text-sm text-center text-black font-semibold dark:text-white">
+            Seret, taruh dan <span className="text-blue-base">pilih file</span>{' '}
+            untuk mengunggah
           </span>
-          <span className="mt-2 text-[12px] text-[#737373] dark:text-white">
-            atau seret dan letakkan
+          <span className="flex justify-center items-center text-xs md:text-sm lg:text-sm mt-2 rounded-lg border overflow-hidden">
+            <p className="bg-neutral-300 font-semibold p-3">Pilih File</p>
+            <p className="px-5">Belum memilih tugas</p>
           </span>
           <input
             {...getInputProps(props)}

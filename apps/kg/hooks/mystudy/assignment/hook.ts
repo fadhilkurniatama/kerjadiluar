@@ -1,13 +1,18 @@
-import { UseMutationResult, UseQueryResult, useMutation, useQuery } from "@tanstack/react-query";
-import { mystudyAssignmentState } from "./stores";
+import {
+  UseMutationResult,
+  UseQueryResult,
+  useMutation,
+  useQuery,
+} from '@tanstack/react-query';
+import { mystudyAssignmentState } from '../../../recoil/atoms/mystudy-assignment';
 import {
   TMyStudyAssignmentResponse,
   TMyStudyAssignmentSubmissionPayload,
   TuseMyStudyAssignmentItem,
-} from "./type";
-import { useRecoilState } from "recoil";
-import { TMetaErrorResponse } from "@mknows-frontend-services/utils";
-import { assignmentGetRequest, assignmentSubmissionRequest } from "./api";
+} from '../../../types/mystudy-assignment';
+import { useRecoilState } from 'recoil';
+import { TMetaErrorResponse } from '@kampus-gratis/utils';
+import { assignmentGetRequest, assignmentSubmissionRequest } from './request';
 
 export const useMyStudyAssignmentItem = (): TuseMyStudyAssignmentItem => {
   const [get, set] = useRecoilState(mystudyAssignmentState);
@@ -18,10 +23,10 @@ export const useMyStudyAssignmentItem = (): TuseMyStudyAssignmentItem => {
 };
 
 export const useGetMyStudyAssignmentById = (
-  id: string | number,
+  id: string | number
 ): UseQueryResult<TMyStudyAssignmentResponse, TMetaErrorResponse> =>
   useQuery({
-    queryKey: ["mystudy-assignment-get", id],
+    queryKey: ['mystudy-assignment-get', id],
     queryFn: async () => await assignmentGetRequest(id),
   });
 
@@ -32,6 +37,6 @@ export const useUpdateSubmissionMyStudyAssigment = (): UseMutationResult<
   unknown
 > =>
   useMutation({
-    mutationKey: ["update-submission-assignment"],
+    mutationKey: ['update-submission-assignment'],
     mutationFn: async (payload) => await assignmentSubmissionRequest(payload),
   });

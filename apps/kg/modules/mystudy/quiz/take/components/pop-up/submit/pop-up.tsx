@@ -8,7 +8,7 @@ import { CustomPopup } from '../custom';
 import Image from 'next/image';
 import { QuizStaticTimer } from '../../static-timer';
 // import { useAutoSaveQuizAnswer, useSubmitQuiz } from "../../../hooks";
-import { useRouter } from 'next/router';
+import { useRouter } from 'next/navigation';
 import {
   useAutoSaveQuizAnswer,
   useSubmitQuiz,

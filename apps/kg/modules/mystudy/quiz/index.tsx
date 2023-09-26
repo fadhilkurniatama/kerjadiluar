@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useGetQuizDescById } from '../../../hooks/mystudy/quiz/hook';
 import { FC } from 'react';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 
 type TId = {
   id: string;
@@ -11,7 +12,7 @@ type TId = {
 
 export const QuizModule: FC<TId> = ({ id }) => {
   const { data } = useGetQuizDescById(id);
-
+  const pathname = usePathname();
   const quizDesc = data?.data;
   return (
     <div className="flex flex-col items-center gap-y-4 min-h-[calc(100vh-192px)] h-full mt-8">
@@ -75,7 +76,7 @@ export const QuizModule: FC<TId> = ({ id }) => {
 
           <div className="w-full flex flex-col gap-y-2">
             {quizDesc?.remaining_attempt > 0 && (
-              <Link href={`/mulai/${quizDesc?.id}`}>
+              <Link href={`${pathname}/mulai/${quizDesc?.id}`}>
                 <button className="w-full h-[42px] lg:w-[328px] lg:h-[48px] text-[16px] font-medium bg-[#106FA4] text-white  flex gap-x-2 rounded justify-center items-center hover:opacity-75 duration-200">
                   Mulai Quiz (Sisa {quizDesc?.remaining_attempt})
                 </button>

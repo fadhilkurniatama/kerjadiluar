@@ -7,7 +7,7 @@ import InfoIcon from '../../../assets/info.svg';
 import Image from 'next/image';
 import { TRemainingTimeProps } from './types';
 import { useTimerByGlobalState } from '../static-timer/hooks';
-import { useRouter } from 'next/router';
+import { useRouter } from 'next/navigation';
 import {
   useAutoSaveQuizAnswer,
   useSubmitQuiz,

@@ -1,9 +1,13 @@
 import { FC, Fragment } from 'react';
 import { TDiscussinCardProps } from './types';
 import Image from 'next/image';
-import { AiOutlineLike } from 'react-icons/ai';
+import { AiOutlineLike, AiFillLike } from 'react-icons/ai';
 import { GoCommentDiscussion } from 'react-icons/go';
 import Avatar from 'react-avatar';
+import { useRecoilValue } from 'recoil';
+import { selectedPostId } from '../store';
+import { useQueryClient } from '@tanstack/react-query';
+import { useLikeDiscussion } from '../../../hooks/ruang-diskusi/hooks';
 
 export const DiscussionCard: FC<TDiscussinCardProps> = ({
   avatar,
@@ -17,7 +21,23 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
   countLikes,
   children,
   option,
+  id,
 }) => {
+  const queryClient = useQueryClient();
+  const { mutate, isLoading, isSuccess } = useLikeDiscussion(id as string);
+  console.log(id);
+
+  const handleSubmit = async () => {
+    await mutate({
+      onSuccess: () => {
+        queryClient.invalidateQueries(['get-all-discussion']);
+      },
+    });
+  };
+
+  if (isSuccess) {
+    queryClient.invalidateQueries(['get-all-discussion']);
+  }
   return (
     <Fragment>
       <div
@@ -73,15 +93,29 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
               ))}
             </div>
           )}
+          {type === 'comment' && hasImage && (
+            <Image
+              src={imgSource as string}
+              alt={`imageby${userName}`}
+              className="w-40"
+              width={100}
+              height={100}
+            />
+          )}
+          {title && (
+            <h1 className="mb-3 text-sm font-bold md:text-base">{title}</h1>
+          )}
 
-          <h1 className="mb-3 text-sm font-bold md:text-base">{title}</h1>
           <p className="pr-0 mb-6 text-xs text-neutral-700 md:text-sm md:pr-4 lg:pr-20 md:mb-8 lg:mb-10">
             {text}
           </p>
 
           <div className="flex items-center gap-6">
-            <div className="flex items-center gap-2 text-[#106FA4] ">
-              <AiOutlineLike />
+            <div
+              className="flex items-center gap-2 text-[#106FA4]"
+              onClick={handleSubmit}
+            >
+              {isSuccess ? <AiFillLike /> : <AiOutlineLike />}
               <h1 className="text-xs md:text-sm ">{countLikes} Disukai</h1>
             </div>
             <div className="flex items-center gap-2 text-[#106FA4] ">

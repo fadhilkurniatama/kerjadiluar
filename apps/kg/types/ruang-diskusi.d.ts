@@ -35,9 +35,10 @@ export type TDiscussionItem = {
   time_elapsed: string;
 };
 
-// export type TCommentsItem = {
-
-// }
+export type TCommentsPayload = {
+  content?: string;
+  images?: File;
+};
 
 export interface TDiscussionComment {
   id: string;
@@ -46,6 +47,7 @@ export interface TDiscussionComment {
   image: string[];
   created_at: string;
   comment_replies: CommentReply[];
+  time_elapsed: string;
   likes: number;
   replies: number;
   author: Author2;

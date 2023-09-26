@@ -14,6 +14,7 @@ import { Modal } from '@kampus-gratis/components/molecules';
 import { PostCreateModal } from '../modal/Post-Create';
 import { PostEditModal } from '../modal/Post-Edit';
 import { DeleteConfirmationModal } from '../modal/Delete-Confirmation';
+import { CommentInput } from '../commentInput';
 
 export const DiscussionContent: FC = (): ReactElement => {
   const [isOptionOpen, setOptionOpen] = useRecoilState(isModalOpen);
@@ -63,7 +64,10 @@ export const DiscussionContent: FC = (): ReactElement => {
         {/* {console.log(listDiscussionData)} */}
         {listDiscussionData?.map((discussion, index) => {
           return (
-            <div key={index}>
+            <div
+              key={index}
+              className="p-2 m-3 border-2 border-gray-200 rounded-lg"
+            >
               <DiscussionCard
                 avatar={discussion.author.avatar}
                 type="post"
@@ -75,28 +79,15 @@ export const DiscussionContent: FC = (): ReactElement => {
                 userName={discussion.author.full_name}
                 title={discussion.title}
                 text={discussion.content}
+                id={discussion.id}
                 option={
                   <DiscussionPostOption
                     id={discussion.id as unknown as string}
                   />
                 }
               >
-                <section className="w-full gap-5 mb-6 border-2 rounded-md shadow-sm border-neutral-100">
-                  <label
-                    htmlFor="postComment"
-                    className="flex items-center justify-between w-full gap-4 px-3 py-3 rounded-md bg-neutral-100 text-neutral-500 "
-                  >
-                    <input
-                      type="text"
-                      className="w-full px-2 text-xs bg-transparent outline-none bg-neutral-100 text-neutral-700 md:text-sm"
-                      id="postComment"
-                      placeholder="Ketikan Balasan Disini"
-                    />
-                    <section className="flex items-center gap-2 text-lg lg:text-xl">
-                      <MdCameraAlt className="text-neutral-600 " />
-                      <FaTelegramPlane className="text-version3-500 text-[#106FA4]" />
-                    </section>
-                  </label>
+                <section className="w-full gap-5 mb-3 border-2 rounded-md shadow-sm border-neutral-100">
+                  <CommentInput id={discussion.id} />
                 </section>
                 <section>
                   <h1 className="mb-6 text-sm font-bold md:mb-8 lg:mb-10 text-[#106FA4]">

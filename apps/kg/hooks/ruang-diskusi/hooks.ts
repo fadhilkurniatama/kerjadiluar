@@ -6,13 +6,16 @@ import {
 } from '@tanstack/react-query';
 import {
   TCommentResponse,
+  TCommentsPayload,
   TDiscussionDetailResponse,
   TDiscussionPayload,
   TDiscussionResponse,
 } from '../../types/ruang-diskusi';
 import {
+  CreateComment,
   CreateDiscussion,
   DeleteDiscussion,
+  LikeDiscussion,
   UpdateDiscussion,
   getCommentByIdRequest,
   getDisscussionRequest,
@@ -67,5 +70,27 @@ export const useDeleteDiscussion = (
   return useMutation({
     mutationKey: ['delete-discussion', id],
     mutationFn: async () => await DeleteDiscussion(id),
+  });
+};
+
+export const useCreateComment = (
+  id: string
+): UseMutationResult<
+  TCommentResponse,
+  TMetaErrorResponse,
+  TCommentsPayload
+> => {
+  return useMutation({
+    mutationKey: ['create-comment', id],
+    mutationFn: async (payload) => await CreateComment(id, payload),
+  });
+};
+
+export const useLikeDiscussion = (
+  id: string
+): UseMutationResult<TDiscussionResponse, TMetaErrorResponse> => {
+  return useMutation({
+    mutationKey: ['like-discussion', id],
+    mutationFn: async () => await LikeDiscussion(id),
   });
 };

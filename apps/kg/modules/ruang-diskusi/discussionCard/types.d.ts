@@ -4,10 +4,11 @@ export type TDiscussinCardProps = {
   text: string;
   imgSource?: array;
   userName: string;
-  title: string;
+  title?: string;
   time: string;
   type: string;
   countLikes: number;
   option: ReactNode;
   children?: ReactNode;
+  id?: string;
 };

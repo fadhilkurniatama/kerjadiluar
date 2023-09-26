@@ -11,7 +11,6 @@ import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 
 
-
 export const useGetArticle = (
   page: number,
   limit: number,
@@ -50,17 +49,6 @@ export const useGetArticleRelated = (id: string, limit: number): UseQueryResult<
     });
   };
 
-  // export const useFavoriteArticle = (id: string): UseQueryResult<TArticleFavoritePayload, TMetaErrorResponse> => {
-  //   return useQuery(["article-favorite", id], async () => {
-  //     if (!id) {
-  //       return null;
-  //     }
-  //     const response = await articleFavoriteRequest({ article_id: id });
-  //     articleFavoriteGetRequest()
-  //     return response.data; // Sesuaikan dengan struktur respons API Anda
-  //   });
-  // };
-
   export const useFavoriteArticle = (): UseMutationResult<
   TArticleResponse,
   TMetaErrorResponse,
@@ -83,16 +71,6 @@ export const useFavoriteArticleDelete = (): UseMutationResult<
   });
 };
 
-// export const useGetArticleFavorite = (): UseQueryResult<TArticleResponse, TMetaErrorResponse> => {
-//   return useQuery(["article-get-favorite"], async () => {
-//     try {
-//       const data = await articleFavoriteGetRequest();
-//       return data;
-//     } catch (error) {
-//       throw error;
-//     }
-//   });
-// }
 
 export const useGetArticleFavorite = (
   page: number,

@@ -13,6 +13,9 @@ import {
   TDetailArticleData,
   TDetailArticleResponse,
 } from '../../../types/articlesDetail';
+import { format } from 'date-fns';
+import { id } from 'date-fns/locale';
+
 // import { useSession } from "next-auth/react";
 
 export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
@@ -35,15 +38,6 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
 
   // console.log(relatedArticles);
 
-  const filterDate = detail?.created_at.slice(0, 10)
-  const formattedDate = filterDate?.replace(/-/g, '/');
-
-  // const Day = new Date(formattedDate as string);
-  // const newDay = new Intl.DateTimeFormat('id', {
-  //   dateStyle: 'full',
-  // }).format(Day);
-
-  console.log(formattedDate);
   
 
 
@@ -65,6 +59,19 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
     return <LoadingSpinner/>
   }
 
+
+  const filterDate = detail?.created_at.slice(0, 10)
+  const dateStr = filterDate?.replace(/-/g, '/');
+  console.log(dateStr);
+
+  const formattedDate = format(new Date(dateStr as string), 'EEEE, dd MMMM yyyy', { locale: id });
+  
+  // const Day = new Date(formattedDate as string);
+  // const newDay = new Intl.DateTimeFormat('id', {
+  //   dateStyle: 'full',
+  // }).format(Day);
+
+  console.log(formattedDate);
 
   return (
     <section className="min-h-[100vh] bg-neutral-50/60 mt-3 ">
@@ -125,8 +132,8 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
         </section>
         <section className="col-span-3 lg:col-span-1 mt-6">
           <h1 className="font-bold">Lainnya dari Sekilas Ilmu</h1>
-          <span className="h-[4px] w-24 bg-[#0B568D] block rounded-md mb-2"></span>
-          <div className="h-[400px] overflow-auto scrollbar-thin scrollbar-thumb-[#0B568D] scrollbar-track-gray-100">
+          <span className="h-[4px] w-24 bg-blue-base block rounded-md mb-2"></span>
+          <div className="h-[400px] overflow-auto scrollbar-thin scrollbar-thumb-blue-base scrollbar-thumb-rounded-lg">
             {relatedArticles?.map((article: any) => {
               return (
                 <Fragment key={article.id}>

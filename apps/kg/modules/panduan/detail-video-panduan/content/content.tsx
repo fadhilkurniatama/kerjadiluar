@@ -10,7 +10,7 @@ import { YoutubeSection } from "../youtube/youtube";
 import { Description } from "../description/description";
 import { ListVideo } from "../list-video/listVideo";
 import { filterOption } from "../../../../recoil/selectors/detail-video-panduan";
-import { videoGuideTypes } from "apps/kg/types/panduan";
+import { videoGuideTypes } from "../../../../types/panduan";
 
 interface ContentSectionProps {
   data: videoGuideTypes[]; // Define the data prop

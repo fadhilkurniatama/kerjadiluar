@@ -2,11 +2,19 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { FC, ReactElement } from 'react';
+import { format } from 'date-fns';
+import { id } from 'date-fns/locale';
 
 export const RelatedGlimpseKnowledgeCard: FC<any> = ({
   data,
 }): ReactElement => {
   // console.log(data);
+
+  const filterDate = data?.created_at.slice(0, 10)
+  const dateStr = filterDate?.replace(/-/g, '/');
+  console.log(dateStr);
+
+  const formattedDate = format(new Date(dateStr as string), 'EEEE, dd MMMM yyyy', { locale: id });
 
   return (
     <Link href={`/sekilas-ilmu/${data.slug}`}>
@@ -26,7 +34,7 @@ export const RelatedGlimpseKnowledgeCard: FC<any> = ({
                 <h1>#{data?.tags}</h1>
               </div>{' '}
               <span>|</span>{' '}
-              <h1 className="text-xs text-neutral-600">{data?.created_at}</h1>
+              <h1 className="text-xs text-neutral-600">{formattedDate}</h1>
             </section>
           </main>
         </section>

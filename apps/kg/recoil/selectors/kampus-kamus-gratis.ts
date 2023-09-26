@@ -10,7 +10,7 @@ export const filterOptionDictionary = selectorFamily({
   });
 
   export const filterPanduanKamus = selector({
-    key: "filter-option-dictionary",
+    key: "filter-panduan-kamus",
     get: ({ get }) =>
       get(GuideDictionaryState).filter((item) =>
         item?.title?.toLowerCase().includes(get(queryOptionDictionary).toLowerCase()),

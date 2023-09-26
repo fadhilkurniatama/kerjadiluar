@@ -106,8 +106,8 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
       return <LoadingSpinner/>;
     }
     return (
-      <main className="px-8 pb-20 md:px-14 lg:px-16">
-        <section className="bg-neutral-100 h-[56px] mb-10 mt-10 w-full rounded-md shadow-sm">
+      <main className="pb-20">
+        <section className="bg-neutral-100 h-[56px] mb-10 mt-10 w-5/6 mx-auto rounded-md shadow-sm">
           <div className="flex items-center gap-4 px-4 py-4 md:px-6">
             <AiOutlineSearch className="text-xl text-neutral-400" />     
             <input
@@ -119,8 +119,7 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
             />
           </div>
         </section>
-        <section>
-          <section>
+          <section className='px-6 md:px-14 2xl:px-0'>
             <div className="flex gap-x-6">
               <div>
                 <Link href={'/sekilas-ilmu'} className='text-[#106FA4] text-[16px] font-semibold'>Sekilas Ilmu</Link>
@@ -132,8 +131,7 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
               </div>
             </div>
           </section>
-        </section>
-        <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 px-6 md:px-14 2xl:px-0">
           {/* <SuspenseError loadingFallback={<CardLoading />}> */}
           {getArticleData?.data?.data?.map((item: any) => (
             <GlimpseKnowledgeCard
@@ -166,8 +164,8 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
     }
     // console.log("favorite article", favoriteData);
     return (
-      <main className="px-8 pb-20 md:px-14 lg:px-16">
-        <section className="bg-neutral-100 h-[56px] mb-10 mt-10 w-full rounded-md shadow-sm">
+      <main className="pb-20">
+        <section className="bg-neutral-100 h-[56px] mb-10 mt-10 w-5/6 mx-auto rounded-md shadow-sm">
           <div className="flex items-center gap-4 px-4 py-4 md:px-6">
             <AiOutlineSearch className="text-xl text-neutral-400" />
           
@@ -180,8 +178,7 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
             />
           </div>
         </section>
-        <section>
-        <section>
+        <section className='px-6 md:px-14 2xl:px-0'>
             <div className="flex gap-x-6">
               <div>
                 <Link href={'/sekilas-ilmu'} className='text-[#A3A3A3] text-[16px] font-semibold'>Sekilas Ilmu</Link>
@@ -192,9 +189,8 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
                 <span className="h-[2px] w-full bg-[#106FA4] block rounded-md mt-2 mb-10 mx-auto"></span>
               </div>
             </div>
-          </section>
         </section>
-        <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 px-6 md:px-14 2xl:px-0">
           {/* <SuspenseError loadingFallback={<CardLoading />}> */}
           {getArticleFavoriteData?.data?.data?.map((item: any) => {
             // console.log(item.id);

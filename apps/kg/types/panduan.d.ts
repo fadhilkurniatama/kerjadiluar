@@ -19,3 +19,9 @@ export type bookGuideType = {
   img?: string;
   href?: string;
 }
+
+export type globalPanduanType = {
+  id?: string;
+  title?: string;
+  href?: string;
+}

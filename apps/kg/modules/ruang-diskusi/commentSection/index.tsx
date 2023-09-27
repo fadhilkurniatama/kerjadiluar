@@ -23,7 +23,7 @@ export const CommentSection: FC<TCommentProps> = ({ id }): ReactElement => {
     return String((+today - +createdOn) / msInDay);
   }
 
-  console.log(listCommentData);
+  // console.log(listCommentData);
 
   return (
     <Fragment>
@@ -35,6 +35,7 @@ export const CommentSection: FC<TCommentProps> = ({ id }): ReactElement => {
               hasImage={comment.image ? true : false}
               countLikes={comment.likes}
               time={comment.time_elapsed}
+              id={comment.id}
               // time={`${daysAgo(comment.created_at)} Hari yang lalu`}
               type="comment"
               userName={comment.author.full_name}

@@ -24,3 +24,13 @@ export const selectedPostId = atom({
   key: 'post-id',
   default: '',
 });
+
+export const isCommentInputOpen = atom({
+  key: 'comment-input-opened',
+  default: false,
+});
+
+export const isImageInputOpen = atom({
+  key: 'image-input-opened',
+  default: false,
+});

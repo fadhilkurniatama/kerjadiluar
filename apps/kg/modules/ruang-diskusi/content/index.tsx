@@ -85,10 +85,8 @@ export const DiscussionContent: FC = (): ReactElement => {
                     id={discussion.id as unknown as string}
                   />
                 }
+                isLiked={discussion.isLiked}
               >
-                <section className="w-full gap-5 mb-3 border-2 rounded-md shadow-sm border-neutral-100">
-                  <CommentInput id={discussion.id} />
-                </section>
                 <section>
                   <h1 className="mb-6 text-sm font-bold md:mb-8 lg:mb-10 text-[#106FA4]">
                     {discussion?.comments} balasan

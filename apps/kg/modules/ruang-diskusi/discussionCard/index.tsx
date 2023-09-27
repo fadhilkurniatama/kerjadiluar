@@ -4,10 +4,11 @@ import Image from 'next/image';
 import { AiOutlineLike, AiFillLike } from 'react-icons/ai';
 import { GoCommentDiscussion } from 'react-icons/go';
 import Avatar from 'react-avatar';
-import { useRecoilValue } from 'recoil';
-import { selectedPostId } from '../store';
+import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
+import { isCommentInputOpen, selectedPostId } from '../store';
 import { useQueryClient } from '@tanstack/react-query';
 import { useLikeDiscussion } from '../../../hooks/ruang-diskusi/hooks';
+import { CommentInput } from '../commentInput';
 
 export const DiscussionCard: FC<TDiscussinCardProps> = ({
   avatar,
@@ -22,11 +23,15 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
   children,
   option,
   id,
+  isLiked,
 }) => {
   const queryClient = useQueryClient();
   const { mutate, isLoading, isSuccess } = useLikeDiscussion(id as string);
-  console.log(id);
+  const [isOptionOpen, setOptionOpen] = useRecoilState(isCommentInputOpen);
+  const setSelectedPosId = useSetRecoilState(selectedPostId);
+  const getSelectedPostId = useRecoilValue(selectedPostId);
 
+  // const [isCommentOpen, setCommentOpen] = useRecoilState(isCommentInputOpen);
   const handleSubmit = async () => {
     await mutate({
       onSuccess: () => {
@@ -38,12 +43,13 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
   if (isSuccess) {
     queryClient.invalidateQueries(['get-all-discussion']);
   }
+
   return (
     <Fragment>
       <div
         className={`${
           type === 'post' ? 'bg-neutral-50' : 'bg-neutral-100'
-        } px-5 md:px-8 lg:px-10 py-5 mb-6  border-neutral-100 border-2 rounded-md shadow-sm`}
+        } px-5 md:px-8 lg:px-10 py-5 mb-3  border-neutral-100 border-2 rounded-md shadow-sm`}
       >
         <div className="relative flex justify-between">
           <section className="flex items-center gap-4 mb-6 border-neutral-100/60">
@@ -78,7 +84,7 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
           </section>
           {option}
         </div>
-        <section className="text-sm text-neutral-900">
+        <section className="text-sm text-neutral-900 z-20">
           {hasImage && Array.isArray(imgSource) && (
             <div className="flex gap-4 my-3">
               {imgSource.map((image: string, index: number) => (
@@ -112,35 +118,37 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
 
           <div className="flex items-center gap-6">
             <div
-              className="flex items-center gap-2 text-[#106FA4]"
+              className="flex items-center gap-2 text-[#106FA4] cursor-pointer z-10"
               onClick={handleSubmit}
             >
-              {isSuccess ? <AiFillLike /> : <AiOutlineLike />}
+              {isLiked ? <AiFillLike /> : <AiOutlineLike />}
               <h1 className="text-xs md:text-sm ">{countLikes} Disukai</h1>
             </div>
-            <div className="flex items-center gap-2 text-[#106FA4] ">
+
+            <div
+              className="flex items-center gap-2 text-[#106FA4] cursor-pointer z-10"
+              onClick={() => {
+                setSelectedPosId(id);
+                if (getSelectedPostId === id) {
+                  setOptionOpen(!isOptionOpen);
+                }
+              }}
+            >
               <GoCommentDiscussion />
               <h1 className="text-xs md:text-sm">Balas</h1>
             </div>
           </div>
         </section>
       </div>
-      {/* {type == "post" && (
-    <section className="relative my-5 w-fit">
-      <Image
-        src={"/assets/dashboard/dummyCourse.png"}
-        width={100}
-        height={100}
-        alt="dummy-view"
-        className="w-36"
-      />
-      <AiFillCloseCircle className="absolute top-0 text-2xl text-neutral-300 md:text-3xl -right-8" />
-      <div className="bg-neutral-300 h-3 w-[200%] my-3 rounded-md shadow-sm">
-        <span className="h-full w-[65%] bg-[#3EB449] dark:bg-[#17A2B8] block"></span>
-      </div>
-    </section>
-  )} */}
-      {/* <DiscussionComment /> */}
+      <section
+        className={`w-full gap-5 mb-3 border-2 rounded-md shadow-sm border-neutral-10 ${
+          isOptionOpen && getSelectedPostId === id
+            ? 'block max-h-[1000px] transition-all duration-500 opacity-100 ease-in-out translate-y-0'
+            : 'max-h-0 transition-all duration-300 opacity-0 ease-out -translate-y-12 '
+        }`}
+      >
+        <CommentInput id={id} />
+      </section>
       {children}
     </Fragment>
   );

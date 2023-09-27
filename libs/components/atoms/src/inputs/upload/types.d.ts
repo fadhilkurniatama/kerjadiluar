@@ -19,5 +19,4 @@ export type TUploadFieldProps<T extends FieldValues> = UseControllerProps<T> & {
   variant: 'sm' | 'md' | 'lg';
   status?: 'error' | 'success' | 'warning' | 'none';
   message?: string;
-  type?: string;
 };

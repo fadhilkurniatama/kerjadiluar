@@ -20,7 +20,7 @@ export const PostCreateModal: FC = (): ReactElement => {
   type ValidationSchema = z.infer<typeof validationSchema>;
   const setOptionOpen = useSetRecoilState(isModalOpen);
   const { mutate, isLoading } = useCreateDiscussion();
-
+  console.log(isModalOpen);
   const queryClient = useQueryClient();
 
   const MAX_FILE_SIZE = 3 * 1024 * 1024;

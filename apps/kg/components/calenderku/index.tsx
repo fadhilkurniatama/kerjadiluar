@@ -2,35 +2,33 @@
 import React, { useState } from 'react';
 import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
 import { MdOutlineKeyboardArrowLeft } from 'react-icons/md';
-
-interface Event {
-  startDate: string;
-  endDate: string;
-  title: string;
-  type: string;
-}
+import { TCalendarItems } from '../../types';
 
 interface CalendarProps {
-  events: Event[];
+  events: TCalendarItems[];
 }
 
 export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
   const [currentDate, setCurrentDate] = useState(new Date());
   const [viewMode, setViewMode] = useState<'month' | 'week' | 'day'>('month');
   const [selectedDay, setSelectedDay] = useState<number>(0);
-  const [dataAllSelect, setDataAllSelect] = useState<Event[]>([]);
-  const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
+  const [dataAllSelect, setDataAllSelect] = useState<TCalendarItems[]>([]);
+  const [selectedEvent, setSelectedEvent] = useState<TCalendarItems | null>(
+    null
+  );
 
-  const handleEventClick = (event: Event | undefined) => {
+  const handleEventClick = (event: TCalendarItems | undefined) => {
     if (event) {
       // Filter semua acara yang cocok dengan tanggal yang sama
-      const selectedEvents = events.filter(
-        (e) => e.startDate === event.startDate
-      );
+      const selectedEvents = events
+        ? events.filter((e) => e.startAt === event.endAt)
+        : [];
       setDataAllSelect(selectedEvents);
       setSelectedEvent(event);
     }
   };
+
+  console.log(dataAllSelect);
 
   const daysInMonth = (date: Date) => {
     const year = date.getFullYear();
@@ -49,20 +47,20 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
         </div>
       ); // Pastikan ada event yang terpilih
 
-    const startDateComponents = selectedEvent.startDate.split(' ');
-    const endDateComponents = selectedEvent.endDate.split(' ');
+    const startDateComponents = selectedEvent.startAt.split(' ');
+    const endDateComponents = selectedEvent.endAt.split(' ');
 
     const startDate = startDateComponents; // Tanggal Start Date
     const endDate = endDateComponents; // Tanggal End Date
 
-    const startYear = new Date(selectedEvent.startDate).getFullYear();
-    const endYear = new Date(selectedEvent.endDate).getFullYear();
+    const startYear = new Date(selectedEvent.startAt).getFullYear();
+    const endYear = new Date(selectedEvent.endAt).getFullYear();
 
-    const startMonth = new Date(selectedEvent.startDate).getMonth();
-    const endMonth = new Date(selectedEvent.endDate).getMonth();
+    const startMonth = new Date(selectedEvent.startAt).getMonth();
+    const endMonth = new Date(selectedEvent.endAt).getMonth();
 
-    const startDay = new Date(selectedEvent.startDate).getDate();
-    const endDay = new Date(selectedEvent.endDate).getDate();
+    const startDay = new Date(selectedEvent.startAt).getDate();
+    const endDay = new Date(selectedEvent.endAt).getDate();
 
     const monthNames = [
       'Januari',
@@ -92,14 +90,14 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
     const startMonthName = monthNames[startMonth];
     const endMonthName = monthNames[endMonth];
 
-    const startDayName = dayNames[new Date(selectedEvent.startDate).getDay()];
-    const endDayName = dayNames[new Date(selectedEvent.endDate).getDay()];
+    const startDayName = dayNames[new Date(selectedEvent.startAt).getDay()];
+    const endDayName = dayNames[new Date(selectedEvent.endAt).getDay()];
     console.log(startDayName);
-    if (startDate === endDate) {
+    if (startDayName === endDayName) {
       return (
-        <div className="flex flex-col justify-end items-center align-end">
-          <span className="text-[35px]">
-            {startDay} {startMonthName}
+        <div className="flex flex-col justify-end items-end align-end">
+          <span className="text-[35px]s">
+            {startDay} {endMonthName}
           </span>
           <span className="text-[27px]">{startDayName}</span>
         </div>
@@ -139,9 +137,9 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
     );
   };
 
-  const isEventInRange = (date: Date, event: Event) => {
-    const startDate = new Date(event.startDate);
-    const endDate = new Date(event.endDate);
+  const isEventInRange = (date: Date, event: TCalendarItems) => {
+    const startDate = new Date(event.startAt);
+    const endDate = new Date(event.endAt);
 
     // Set time to 00:00:00 for startDate and 23:59:59 for endDate
     startDate.setHours(0, 0, 0, 0);
@@ -246,9 +244,9 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
         currentDate.getMonth(),
         i
       );
-      const eventsForDay = events.filter((event) =>
-        isEventInRange(currentDayDate, event)
-      );
+      const eventsForDay = events
+        ? events.filter((event) => isEventInRange(currentDayDate, event))
+        : [];
 
       const isTodayDate = isToday(currentDayDate);
 
@@ -314,10 +312,11 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
     for (let i = 0; i < 7; i++) {
       const currentDayDate = new Date(firstDayOfWeek);
       currentDayDate.setDate(firstDayOfWeek.getDate() + i);
-      const eventsForDay = events.filter((event) =>
-        isEventInRange(currentDayDate, event)
-      );
+      const eventsForDay = events
+        ? events.filter((event) => isEventInRange(currentDayDate, event))
+        : [];
 
+      console.log(eventsForDay);
       const isTodayDate = isToday(currentDayDate);
 
       days.push(
@@ -326,7 +325,7 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
           className={`flex flex-col p-2 pt-10 h-[420px] justify-center items-center ${
             i === 6 ? '' : 'border-r-2'
           } }`}
-          onClick={() => handleEventClick(eventsForDay[0])} // Add onClick handler
+          // Add onClick handler
         >
           <div className="justify-center items-center flex">
             <div className={`text-md ${isTodayDate ? '' : ''}`}>
@@ -336,10 +335,15 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
           {eventsForDay.length > 0 ? (
             <div
               className={`${isTodayDate ? 'bg-blue-500' : ''} ${
-                eventsForDay.length > 0 ? 'bg-red-500 ' : ''
+                eventsForDay[0].type === 'QUIZ'
+                  ? 'bg-green-500'
+                  : eventsForDay[0].type === 'MEETING'
+                  ? 'bg-blue-500'
+                  : 'bg-red-500'
               } h-full w-full event-title text-center rounded-md `}
+              onClick={() => handleEventClick(eventsForDay[0])}
             >
-              {eventsForDay[0].title}
+              {eventsForDay[0].summary}
             </div>
           ) : (
             <div className={` h-full w-full event-title text-center`}></div>
@@ -362,11 +366,13 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
       const endTime = new Date(currentDayDate);
       endTime.setHours(i, 59, 59, 999);
 
-      const eventsForTimeSlot = events.filter(
-        (event) =>
-          new Date(event.startDate) <= endTime &&
-          new Date(event.endDate) >= startTime
-      );
+      const eventsForTimeSlot = events
+        ? events.filter(
+            (event) =>
+              new Date(event.startAt) <= endTime &&
+              new Date(event.endAt) >= startTime
+          )
+        : [];
 
       const isTodayDate = isToday(currentDayDate);
 
@@ -377,7 +383,7 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
           key={i}
           className={`day p-2 border border-gray-200 relative ${
             isTodayDate ? 'bg-blue-500' : ''
-          } ${isEventTime ? 'bg-red-500' : ''}`}
+          } ${isEventTime ? 'bg-green-500' : ''}`}
           onClick={() => handleEventClick(eventsForTimeSlot[0])} // Add onClick handler
         >
           <div className="day-header">
@@ -391,7 +397,7 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
           </div>
           {isEventTime && (
             <div className="event-title text-center text-white absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-              {eventsForTimeSlot[0].title}
+              {eventsForTimeSlot[0].summary}
             </div>
           )}
           {i === 0 && (
@@ -418,21 +424,31 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
       day: 'numeric',
     });
 
-    // Jika dataAllSelect tidak ada atau kosong, gunakan event.filter.start
-    const eventsToRender =
-      dataAllSelect.length > 0
-        ? dataAllSelect
-        : events.filter((event) => {
-            const eventStartDate = new Date(event.startDate).toLocaleDateString(
-              'id-ID',
-              {
+    const getTimeString = (date: any) => {
+      const hours = date.getHours().toString().padStart(2, '0');
+      const minutes = date.getMinutes().toString().padStart(2, '0');
+      return `${hours}.${minutes}`;
+    };
+
+    let eventsToRender: any = [];
+
+    if (events) {
+      eventsToRender =
+        dataAllSelect.length > 0
+          ? dataAllSelect
+          : events.filter((event) => {
+              const eventStartDate = new Date(
+                event.startAt
+              )?.toLocaleDateString('id-ID', {
                 year: 'numeric',
                 month: 'numeric',
                 day: 'numeric',
-              }
-            );
-            return eventStartDate === today;
-          });
+              });
+              return eventStartDate === today;
+            });
+    }
+
+    console.log(eventsToRender);
 
     if (eventsToRender.length === 0) {
       return (
@@ -443,23 +459,26 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
     }
 
     return (
-      <div>
-        {eventsToRender.map((event, i) => (
+      <div className="flex flex-col gap-1">
+        {eventsToRender.map((event: any, i: any) => (
           <div
             key={i}
-            className={
-              event.type === 'Quiz'
-                ? 'bg-[#2D9A41]'
-                : event.type === 'Meeting'
-                ? 'bg-[#0B568D]'
-                : 'bg-[#YourRedColorHere]'
-            }
+            className={` py-4 px-6 text-white rounded-md flex flex-col gap-2
+              ${
+                event.type === 'QUIZ'
+                  ? 'bg-[#2D9A41]'
+                  : event.type === 'MEETING'
+                  ? 'bg-[#0B568D]'
+                  : 'bg-[#D63649]'
+              }
+            `}
           >
-            <h1 className="font-semibold text-lg text-[12px]">{event.title}</h1>
-            <h1 className="font-semibold text-lg text-[12px]">{event.type}</h1>
-            <h1 className="font-semibold text-lg text-[12px] text-primary-600">
-              {event.startDate}
-            </h1>
+            <span className="text-[14px]">
+              {getTimeString(new Date(event.startAt))}-
+              {getTimeString(new Date(event.endAt))}
+            </span>
+            <h1 className="font-bold text-[14px]">{event.summary}</h1>
+            <h1 className="text-[14px]">{event.type}</h1>
           </div>
         ))}
       </div>
@@ -661,7 +680,12 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
           <div className="py-10  border-b-2 font-bold flex justify-end items-end align-end">
             {renderInformationDate()}
           </div>
-          {RenderedCardEvent()}
+          <div
+            className={`${dataAllSelect.length < 3 ? 'overflow-y-auto' : ''}
+           py-4 `}
+          >
+            {RenderedCardEvent()}
+          </div>
         </div>
       </div>
     </div>

@@ -1,4 +1,8 @@
-import { STUDI_KU_QUIZ_DESCRIPTION } from '@kampus-gratis/utils';
+import {
+  STUDI_KU_QUIZ_DESCRIPTION,
+  STUDI_KU_QUIZ_SUBMIT,
+  STUDI_KU_QUIZ_TAKE,
+} from '@kampus-gratis/utils';
 import { api } from '../../../config';
 import {
   TQuizDescResponse,
@@ -17,7 +21,7 @@ export const quizDescGetRequest = async (
 export const quizTakeGetRequest = async (
   id: string | number
 ): Promise<TQuizTakeResponse> => {
-  const { data } = await api.get(`/studi-ku/quiz/take/${id}`);
+  const { data } = await api.get(`${STUDI_KU_QUIZ_TAKE}/${id}`);
   return data;
 };
 
@@ -25,7 +29,7 @@ export const quizSubmitRequest = async (
   payload: TQuizSubmitPayload
 ): Promise<TQuizSubmitResponse> => {
   const { data } = await api.post(
-    `/studi-ku/quiz/submit/${payload.id}`,
+    `${STUDI_KU_QUIZ_SUBMIT}/${payload.id}`,
     JSON.stringify(payload.req)
   );
   return data;

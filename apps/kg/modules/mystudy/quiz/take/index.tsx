@@ -1,6 +1,12 @@
 'use client';
 
 import {
+  TQuestionsAnswersPayloadItem,
+  TQuizRequestSubmit,
+  TQuizSubmitPayloadReq,
+  TQuizTakeItem,
+} from '../../../../types/quiz';
+import {
   useAlreadyReturnQuiz,
   useAutoSaveQuizAnswer,
   useCurrentQuizNumber,
@@ -9,48 +15,40 @@ import {
   useQuizRequestSubmit,
   useWindowSize,
 } from '../../../../hooks/mystudy/quiz/hook';
-import { useRouter } from 'next/navigation';
-import {
-  FC,
-  Fragment,
-  ReactElement,
-  useEffect,
-  useMemo,
-  useState,
-} from 'react';
-import { useQuizQuitPopup } from './components/pop-up/quit/hooks';
-import { useQuizSubmitPopup } from './components/pop-up/submit/hooks';
-import {
-  TQuestionsAnswersPayloadItem,
-  TQuizRequestSubmit,
-  TQuizSubmitPayloadReq,
-  TQuizTakeItem,
-} from '../../../../types/quiz';
+import { IoIosArrowForward, IoIosArrowBack } from 'react-icons/io';
+import { usePathname } from 'next/navigation';
+import { FC, ReactElement, useEffect, useMemo, useState } from 'react';
 import { TQuizSubmitPopup } from './components/pop-up/submit/types';
+import { useQuizSubmitPopup } from './components/pop-up/submit/hooks';
+import { AiOutlineQuestionCircle } from 'react-icons/ai';
+import { QuizTimer } from './components/quiz-timer';
 import { QuizSubmitPopup } from './components/pop-up/submit';
 import { QuizQuitPopup } from './components/pop-up/quit';
 import { QuizTakeBreadCrumb } from './components/bread-crumb';
 import { ReturnToQuizTake } from './return';
-import { AiOutlineQuestionCircle } from 'react-icons/ai';
-import { IoIosArrowForward, IoIosArrowBack } from 'react-icons/io';
-import { QuizTimer } from './components/quiz-timer';
+import { useQuizQuitPopup } from './components/pop-up/quit/hooks';
+
 type TId = {
   id: string;
 };
 export const QuizTakeModule: FC<TId> = ({ id: quizId }): ReactElement => {
-  const router = useRouter();
-  const windowSize = useWindowSize();
+  const { data } = useGetQuizTakeById(quizId);
   const { getQuestionsData, setQuestionsData } = useQuizQuestion();
   const { getCurrNumber, setCurrNumber } = useCurrentQuizNumber();
   const { getQuizRequestSubmit, setQuizRequestSubmit } = useQuizRequestSubmit();
-  const { storedAnswer, setNewStoredAnswer } = useAutoSaveQuizAnswer();
-  const { getQuizQuitPopup, setQuizQuitPopup } = useQuizQuitPopup();
   const { getQuizSubmitPopup, setQuizSubmitPopup } = useQuizSubmitPopup();
   const { getAlreadyReturnQuizProp, setAlreadyReturnQuizProp } =
     useAlreadyReturnQuiz();
-  const { data } = useGetQuizTakeById(quizId as string);
+  const { getQuizQuitPopup, setQuizQuitPopup } = useQuizQuitPopup();
+  const { storedAnswer, setNewStoredAnswer } = useAutoSaveQuizAnswer();
+
+  const pathname = usePathname();
+  const prevPath = pathname.split('/').slice(0, -2).join('/');
+
+  const windowSize = useWindowSize();
   const dataQuizTake = useMemo(() => data?.data as TQuizTakeItem, [data]);
-  const prevPath = 'detail-matkul';
+
+  console.log('dataQuizTake', dataQuizTake);
 
   useEffect(() => {
     setQuestionsData(dataQuizTake?.questions_answers);
@@ -115,6 +113,7 @@ export const QuizTakeModule: FC<TId> = ({ id: quizId }): ReactElement => {
     }
     return temp;
   }
+
   function handleSaveAnswer(questionId: string, answerId: string) {
     const isQuestionSame = getQuizRequestSubmit?.some(
       (req) => req.question === questionId
@@ -151,6 +150,7 @@ export const QuizTakeModule: FC<TId> = ({ id: quizId }): ReactElement => {
   function isAnswerAlreadyExist(answerId: string) {
     return getQuizRequestSubmit?.some((req) => req.answer === answerId);
   }
+
   function handleReturnPayloadReq(): TQuizSubmitPayloadReq {
     const removedHelpKey: TQuestionsAnswersPayloadItem[] =
       getQuizRequestSubmit.map((quiz) => {
@@ -190,6 +190,7 @@ export const QuizTakeModule: FC<TId> = ({ id: quizId }): ReactElement => {
       }
     }
   }
+
   function handleHelpButton() {
     const isQuestionIdSame = getQuizRequestSubmit.some(
       (req) => req.question === getQuestionsData[getCurrNumber - 1].id
@@ -203,6 +204,7 @@ export const QuizTakeModule: FC<TId> = ({ id: quizId }): ReactElement => {
       setQuizRequestSubmit(temp);
     }
   }
+
   function handleClassNameButtonGroup(index: number) {
     if (
       getQuizRequestSubmit[index] &&
@@ -228,140 +230,127 @@ export const QuizTakeModule: FC<TId> = ({ id: quizId }): ReactElement => {
       }`;
     }
   }
-
   return (
-    <Fragment>
+    <>
       {!getAlreadyReturnQuizProp.status ? (
         <ReturnToQuizTake />
       ) : (
-        <Fragment>
+        <>
           <QuizSubmitPopup />
           <QuizQuitPopup />
           <QuizTakeBreadCrumb />
-          <div className="px-0 lg:px-[88px]">
-            <div className="py-[52px] px-4 sm:px-[38px] flex flex-col-reverse xl:flex-row gap-x-[55px]">
-              <section className="flex flex-col justify-between py-[44px] mx-auto lg:mx-0 px-5 lg:px-[51px] w-full min-h-[550px] gap-[70px] border border-solid border-neutral-200 rounded-lg">
-                {/* Question section */}
-                <p className="text-black text-center w-full text-xl font-semibold ">
-                  {getCurrNumber}.{' '}
-                  {dataQuizTake &&
-                    dataQuizTake?.questions_answers.length > 0 &&
-                    getQuestionsData?.[getCurrNumber - 1]?.question}
-                </p>
-                {/* Answer section */}
-                <div className="flex flex-col items-center gap-y-7 w-full min-h-[120px]">
-                  {dataQuizTake &&
-                    dataQuizTake?.questions_answers.length > 0 &&
-                    getQuestionsData?.[getCurrNumber - 1]?.answers.map(
-                      (answers, index) => (
-                        <button
-                          key={index}
-                          onClick={() =>
-                            handleSaveAnswer(
-                              getQuestionsData?.[getCurrNumber - 1]?.id,
-                              answers.id
-                            )
-                          }
-                          className={`relative w-full sm:w-[70%] py-4 border-primary-500 border-2 text-base rounded-lg text-primary-500  flex place-content-center hover:bg-primary-500 hover:text-neutral-200 ${
-                            isAnswerAlreadyExist(answers.id) &&
-                            'bg-primary-500 text-neutral-200'
-                          }`}
-                        >
-                          <p className="min-w-[120px] text-left">
-                            {String.fromCharCode(97 + index)}. {answers.answer}
-                          </p>
-                        </button>
-                      )
-                    )}
-                </div>
-                {/* Button Section */}
-                <div className="w-full flex justify-between sm:justify-around items-center gap-x-4 px-0 sm:px-10">
-                  {/* Prev Button */}
-                  <button
-                    className={`bg-transparent border-2 !h-12
-                w-full lg:w-[160px] lg:h-[48px] text-[16px] font-medium flex gap-x-2 rounded justify-center items-center hover:bg-neutral-200 ${
-                  getCurrNumber === 1
-                    ? 'border-neutral-400 text-neutral-400'
-                    : 'text-primary-500 border-primary-500'
-                }`}
-                    disabled={getCurrNumber === 1}
-                    onClick={() => {
-                      getCurrNumber > 1 && setCurrNumber(getCurrNumber - 1);
-                    }}
-                  >
-                    <IoIosArrowBack />
-                    {(windowSize?.width as number) > 640
-                      ? 'Sebelumnya'
-                      : undefined}
-                  </button>
-                  {/* Help Button */}
-                  <button
-                    onClick={handleHelpButton}
-                    className="h-12 w-full lg:w-[160px] lg:h-[48px] text-[16px] font-medium bg-yellow-500 text-white flex gap-x-2 rounded justify-center items-center hover:opacity-75"
-                  >
-                    <AiOutlineQuestionCircle />
-                    {(windowSize?.width as number) > 640
-                      ? 'Ragu-Ragu'
-                      : undefined}
-                  </button>
-                  {/* Next Button */}
-                  <button
-                    className="flex flex-row-reverse h-12 w-full lg:w-[160px] lg:h-[48px] text-sm sm:text-[16px] font-medium bg-primary-500 text-white gap-x-2 rounded justify-center items-center hover:opacity-75"
-                    onClick={handleNextButton}
-                  >
-                    <IoIosArrowForward />
-                    {(windowSize?.width as number) > 640
-                      ? getCurrNumber >= getQuestionsData?.length
-                        ? 'Kirim'
-                        : 'Selanjutnya'
-                      : ''}
-                  </button>
-                </div>
-              </section>
-              {/* Timer Section */}
-              <section className="flex flex-col h-[232px] gap-5 lg:w-[35%] w-full mx-auto">
-                <div className="px-[22px] py-4 border border-solid border-neutral-200 rounded-lg">
-                  <p className="text-base text-black font-bold mb-6">
-                    Daftar Soal :
-                  </p>
-                  {dataQuizTake &&
-                    dataQuizTake?.questions_answers.length > 0 && (
-                      <div className="flex flex-wrap gap-1">
-                        {[...Array(getQuestionsData?.length)].map(
-                          (_, index) => (
-                            <div
-                              key={index}
-                              className="w-12 h-12 bg-transparent p-1"
-                              onClick={() => {
-                                setCurrNumber(index + 1);
-                              }}
-                            >
-                              <button
-                                className={`${handleClassNameButtonGroup(
-                                  index
-                                )} w-full h-full transition-colors ease-in-out duration-300 rounded-lg m-auto text-base font-bold `}
-                              >
-                                {index + 1}
-                              </button>
-                            </div>
+          <div className="py-[52px] px-4 sm:px-[38px] flex flex-col-reverse xl:flex-row gap-x-[55px]">
+            <section className="flex flex-col justify-between py-[44px] mx-auto lg:mx-0 px-5 lg:px-[51px] w-full min-h-[550px] gap-[70px] border border-solid border-neutral-200 rounded-lg">
+              {/* Question section */}
+              <p className="text-black text-center w-full text-xl font-semibold ">
+                {getCurrNumber}.{' '}
+                {dataQuizTake &&
+                  dataQuizTake?.questions_answers.length > 0 &&
+                  getQuestionsData?.[getCurrNumber - 1]?.question}
+              </p>
+              {/* Answer section */}
+              <div className="flex flex-col items-center gap-y-7 w-full min-h-[120px]">
+                {dataQuizTake &&
+                  dataQuizTake?.questions_answers.length > 0 &&
+                  getQuestionsData?.[getCurrNumber - 1]?.answers.map(
+                    (answers, index) => (
+                      <button
+                        key={index}
+                        onClick={() =>
+                          handleSaveAnswer(
+                            getQuestionsData?.[getCurrNumber - 1]?.id,
+                            answers.id
                           )
-                        )}
+                        }
+                        className={`relative w-full sm:w-[70%] py-4 border-primary-500 border-2 text-base rounded-lg text-primary-500  flex place-content-center hover:bg-primary-500 hover:text-neutral-200 ${
+                          isAnswerAlreadyExist(answers.id) &&
+                          'bg-primary-500 text-neutral-200'
+                        }`}
+                      >
+                        <p className="min-w-[120px] text-left">
+                          {String.fromCharCode(97 + index)}. {answers.answer}
+                        </p>
+                      </button>
+                    )
+                  )}
+              </div>
+              {/* Button Section */}
+              <div className="w-full flex justify-between sm:justify-around items-center gap-x-4 px-0 sm:px-10">
+                {/* Prev Button */}
+                <button
+                  className={`bg-transparent border-2 !h-12
+              w-full lg:w-[160px] lg:h-[48px] text-[16px] font-medium flex gap-x-2 rounded justify-center items-center hover:bg-neutral-200 ${
+                getCurrNumber === 1
+                  ? 'border-neutral-400 text-neutral-400'
+                  : 'text-primary-500 border-primary-500'
+              }`}
+                  disabled={getCurrNumber === 1}
+                  onClick={() => {
+                    getCurrNumber > 1 && setCurrNumber(getCurrNumber - 1);
+                  }}
+                >
+                  <IoIosArrowBack />
+                  {(windowSize?.width as number) > 640
+                    ? 'Sebelumnya'
+                    : undefined}
+                </button>
+                {/* Help Button */}
+                <button
+                  onClick={handleHelpButton}
+                  className="h-12 w-full lg:w-[160px] lg:h-[48px] text-[16px] font-medium bg-yellow-500 text-white flex gap-x-2 rounded justify-center items-center hover:opacity-75"
+                >
+                  <AiOutlineQuestionCircle />
+                  {(windowSize?.width as number) > 640
+                    ? 'Ragu-Ragu'
+                    : undefined}
+                </button>
+                {/* Next Button */}
+                <button
+                  className="flex flex-row-reverse h-12 w-full lg:w-[160px] lg:h-[48px] text-sm sm:text-[16px] font-medium bg-primary-500 text-white gap-x-2 rounded justify-center items-center hover:opacity-75"
+                  onClick={handleNextButton}
+                >
+                  <IoIosArrowForward />
+                  {(windowSize?.width as number) > 640
+                    ? getCurrNumber >= getQuestionsData?.length
+                      ? 'Kirim'
+                      : 'Selanjutnya'
+                    : ''}
+                </button>
+              </div>
+            </section>
+            {/* Timer Section */}
+            <section className="flex flex-col h-[232px] gap-5 lg:w-[35%] w-full mx-auto">
+              <div className="px-[22px] py-4 border border-solid border-neutral-200 rounded-lg">
+                <p className="text-base text-black font-bold mb-6">
+                  Daftar Soal :
+                </p>
+                {dataQuizTake && dataQuizTake?.questions_answers.length > 0 && (
+                  <div className="flex flex-wrap gap-1">
+                    {[...Array(getQuestionsData?.length)].map((_, index) => (
+                      <div
+                        key={index}
+                        className="w-12 h-12 bg-transparent p-1"
+                        onClick={() => {
+                          setCurrNumber(index + 1);
+                        }}
+                      >
+                        <button
+                          className={`${handleClassNameButtonGroup(
+                            index
+                          )} w-full h-full transition-colors ease-in-out duration-300 rounded-lg m-auto text-base font-bold `}
+                        >
+                          {index + 1}
+                        </button>
                       </div>
-                    )}
-                </div>
-                <div className="flex justify-end">
-                  <QuizTimer
-                    prevPath={prevPath}
-                    quizTakeId={quizId as string}
-                    payloadReq={payloadReqReturnValue}
-                    expiryTimestamp={dataQuizTake?.duration / 60}
-                  />
-                </div>
-              </section>
-            </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+              <div className="flex justify-end"></div>
+            </section>
           </div>
-        </Fragment>
+        </>
       )}
-    </Fragment>
+    </>
   );
 };

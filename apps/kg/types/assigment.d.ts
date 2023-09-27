@@ -11,6 +11,7 @@ type TAssignmentUser = {
   progress_timestamp_taken: string;
   progress_deadline: string;
   subject_name: string;
+  subject_id: string;
 };
 
 export type TMyAssignmentResponse = TMetaResponse<TAssignmentUser>;
@@ -20,6 +21,8 @@ export interface AssigmentProps {
   date?: string;
   time?: string;
   titleCourse?: string;
+  courseId?: string;
+  assignmentId?: string;
   bgLine?: string;
   classNameCategory?: string;
   imgAssigment?: StaticImageData;

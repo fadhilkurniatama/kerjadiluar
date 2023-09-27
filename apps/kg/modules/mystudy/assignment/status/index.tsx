@@ -3,14 +3,7 @@ import { Button, UploadDragbleField } from '@kampus-gratis/components/atoms';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import {
-  FC,
-  Fragment,
-  ReactElement,
-  ReactNode,
-  useEffect,
-  useState,
-} from 'react';
+import { FC, Fragment, ReactElement, ReactNode, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import {
@@ -34,7 +27,8 @@ export const Status: FC = (): ReactElement => {
   const { getMyStudyAssignmentItem, setMyStudyAssignmentItem } =
     useMyStudyAssignmentItem();
 
-  const [disable, setDisable] = useState(true);
+  // console.log('before', beforeSubmissionData);
+  // console.log('after', afterSubmissionData);
 
   useEffect(() => {
     setMyStudyAssignmentItem(
@@ -69,23 +63,21 @@ export const Status: FC = (): ReactElement => {
 
   type TValidationSchema = z.infer<typeof validationSchema>;
 
-  const { control, handleSubmit } = useForm<TValidationSchema>({
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<TValidationSchema>({
     resolver: zodResolver(validationSchema),
     mode: 'all',
     defaultValues: {
-      files: null,
+      files: null || undefined,
     },
   });
-
-  //disable button if file is null
-  useEffect(() => {
-    if (control._formValues.files !== null) {
-      setDisable(false);
-    }
-    console.log(control._formValues.files);
-  }, [control._formValues.files]);
+  console.log(errors);
 
   const onSubmitHandler = handleSubmit((data) => {
+    console.log('clik');
     if (data) {
       const payloadReq: TPayloadRequest = {
         files: data.files[0],
@@ -102,6 +94,11 @@ export const Status: FC = (): ReactElement => {
       mutate(payload);
     }
   });
+
+  // const onSubmitHandler = handleSubmit((data) => {
+  //   console.log(data);
+  //   console.log('clik');
+  // });
 
   function timestampRemainingHandler(
     timestamp_taken: string,
@@ -294,11 +291,7 @@ export const Status: FC = (): ReactElement => {
             </p>
             <Button
               type={'submit'}
-              className={`mx-auto py-6 lg:py-0 w-full h-[27px] md:w-[160px] md:h-[48px] text-[16px] font-medium flex gap-x-2 rounded justify-center items-center hover:opacity-50 transition-opacity duration-300 ${
-                disable
-                  ? 'bg-neutral-300 text-neutral-600 cursor-not-allowed'
-                  : 'bg-primary-500 text-white cursor-pointer'
-              }`}
+              className="mx-auto py-6 lg:py-0 w-full h-[27px] md:w-[160px] md:h-[48px] text-[16px] font-medium bg-primary-500 text-white disabled:bg-neutral-300 disabled:text-neutral-300 flex gap-x-2 rounded justify-center items-center hover:opacity-50 transition-opacity duration-300"
             >
               Unggah Tugas
             </Button>

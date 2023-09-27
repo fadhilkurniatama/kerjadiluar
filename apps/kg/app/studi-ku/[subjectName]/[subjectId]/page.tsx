@@ -22,7 +22,7 @@ const MyStudyPage = ({ params }: Tparams): ReactElement => {
       link: '/studi-ku',
     },
     {
-      name: subjectName,
+      name: decodeURIComponent(subjectName.replace(/\+/g, ' ')),
       link: `/studi-ku/${subjectName}/${subjectId}`,
     },
   ];

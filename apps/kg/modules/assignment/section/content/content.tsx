@@ -18,6 +18,8 @@ export const ContentSection: FC = (): ReactElement => {
   const router = useRouter();
   const [active, setactive] = useState('semua-tugas');
 
+  console.log(getAssigment);
+
   useEffect(() => {
     if (query.get('tab') === 'semua-tugas' || query.get('tab') === null) {
       setactive('semua-tugas');
@@ -129,6 +131,8 @@ export const ContentSection: FC = (): ReactElement => {
                       : ''
                   }
                   titleCourse={item.subject_name}
+                  courseId={item.subject_id}
+                  assignmentId={item.assignment_session_id}
                   date={item.progress_deadline}
                   time={item.progress_deadline}
                   bgLine={

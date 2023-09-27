@@ -14,12 +14,17 @@ export type TMyStudyAssignmentItem = {
 
 export type TAssignment = {
   id: string;
-  documents: string[];
+  assignment_documents: TAssignmentDocument[];
   title: string;
   desc: string;
   duration_days: number;
   session_assignment: TSessionAssignment;
   timestamp_created: string;
+};
+
+type TAssignmentDocument = {
+  document_url: string;
+  document_filename: string;
 };
 
 type TSessionAssignment = {
@@ -42,10 +47,15 @@ export type TStudentProgress = {
   type: string;
   score: number;
   is_late: boolean;
-  assignment_answer: string[] | null;
+  assignment_answer: TAssignmentAnswer[] | null;
   timestamp_taken: string;
   timestamp_submitted: string;
   deadline: string;
+};
+
+type TAssignmentAnswer = {
+  document_url: string;
+  document_filename: string;
 };
 
 export type TMyStudyAssignmentResponse =

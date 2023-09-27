@@ -27,9 +27,6 @@ export const Status: FC = (): ReactElement => {
   const { getMyStudyAssignmentItem, setMyStudyAssignmentItem } =
     useMyStudyAssignmentItem();
 
-  // console.log('before', beforeSubmissionData);
-  // console.log('after', afterSubmissionData);
-
   useEffect(() => {
     setMyStudyAssignmentItem(
       afterSubmissionData?.data as TMyStudyAssignmentItem
@@ -74,16 +71,17 @@ export const Status: FC = (): ReactElement => {
       files: null || undefined,
     },
   });
-  console.log(errors);
 
   const onSubmitHandler = handleSubmit((data) => {
-    console.log('clik');
     if (data) {
       const payloadReq: TPayloadRequest = {
         files: data.files[0],
         filesToDelete:
-          getMyStudyAssignmentItem?.student_progress?.assignment_answer !== null
-            ? getMyStudyAssignmentItem?.student_progress?.assignment_answer?.[0]
+          getMyStudyAssignmentItem?.student_progress?.assignment_answer !==
+            null &&
+          getMyStudyAssignmentItem?.student_progress?.assignment_answer !==
+            undefined
+            ? getMyStudyAssignmentItem?.student_progress?.assignment_answer?.[0].toString()
             : null,
       };
       console.log(payloadReq);
@@ -94,11 +92,6 @@ export const Status: FC = (): ReactElement => {
       mutate(payload);
     }
   });
-
-  // const onSubmitHandler = handleSubmit((data) => {
-  //   console.log(data);
-  //   console.log('clik');
-  // });
 
   function timestampRemainingHandler(
     timestamp_taken: string,
@@ -164,9 +157,10 @@ export const Status: FC = (): ReactElement => {
       namaTabel: 'Pengiriman Tugas',
       response:
         getMyStudyAssignmentItem?.student_progress.assignment_answer === null
-          ? ([] as string[])
-          : (getMyStudyAssignmentItem?.student_progress
-              .assignment_answer as string[]),
+          ? []
+          : getMyStudyAssignmentItem?.student_progress.assignment_answer.map(
+              (link) => link.document_url
+            ),
     },
   ];
 
@@ -204,7 +198,7 @@ export const Status: FC = (): ReactElement => {
             Silahkan baca dan kerjakan tugas pada modul berikut ini.
           </p>
           <div className="flex-col gap-y-2">
-            {getMyStudyAssignmentItem?.assignment?.documents?.map(
+            {getMyStudyAssignmentItem?.assignment?.assignment_documents?.map(
               (document, i) => (
                 <div key={i} className="w-full flex items-center gap-x-1">
                   <Image
@@ -213,11 +207,11 @@ export const Status: FC = (): ReactElement => {
                     className="inline-block mr-[8px] scale-[0.8] lg:scale-[1]"
                   />
                   <Link
-                    href={document}
+                    href={document.document_url}
                     target="_blank"
                     className="w-fit overflow-hidden whitespace-nowrap text-ellipsis hover:underline hover:text-primary-500"
                   >
-                    {document}
+                    {document.document_filename}
                   </Link>
                 </div>
               )
@@ -257,7 +251,7 @@ export const Status: FC = (): ReactElement => {
                             {row.response instanceof Array &&
                               row.response.map((link, index) => (
                                 <Link
-                                  href={link as string}
+                                  href={link}
                                   target="_blank"
                                   key={index}
                                   className="block w-full overflow-hidden whitespace-nowrap text-ellipsis hover:underline"

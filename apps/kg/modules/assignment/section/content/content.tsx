@@ -18,8 +18,6 @@ export const ContentSection: FC = (): ReactElement => {
   const router = useRouter();
   const [active, setactive] = useState('semua-tugas');
 
-  console.log(getAssigment);
-
   useEffect(() => {
     if (query.get('tab') === 'semua-tugas' || query.get('tab') === null) {
       setactive('semua-tugas');

@@ -31,12 +31,12 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
 
   const detail = data?.data;
 
-  // console.log(detail?.id);
+  console.log(detail?.id);
 
   const relatedArticleData = useGetArticleRelated(detail?.id as string, 10);
   const relatedArticles = relatedArticleData?.data as any;
 
-  // console.log(relatedArticles);
+  console.log(relatedArticles);
 
   
 
@@ -55,8 +55,8 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
     },
   ];
 
-  if(isLoading){
-    return <LoadingSpinner/>
+  if (isLoading) {
+    return <LoadingSpinner />;
   }
 
 

@@ -57,7 +57,8 @@ export const videoGuideState = atom<videoGuideTypesResponse>({
     code: 0,
     status: '',
     message: '',
-        data: [  
+        data: [ 
+           
         ],
     }
   },

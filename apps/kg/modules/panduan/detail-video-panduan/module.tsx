@@ -10,13 +10,11 @@ import { ContentSection } from "./content/content";
 
 
 export const DetailVideoPanduanModule = (): ReactElement => {
-  const { getVideoData } = useVideoData();
-  const videoData = getVideoData.data
   
   return (
     <BaseLayout>
       <BreadCrumb items={registrationVideoBreadCumbs} />
-      <ContentSection data={videoData}/>
+      <ContentSection/>
       <LayoutFooter/>
     </BaseLayout>
   );

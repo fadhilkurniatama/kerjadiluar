@@ -42,12 +42,18 @@ export const useGetArticleDetail = (slug: string) => {
     });
   };
   
-export const useGetArticleRelated = (id: string, limit: number): UseQueryResult<TDetailArticleResponse, TMetaErrorResponse> => {
+  export const useGetArticleRelated = (id: string, limit: number): UseQueryResult<TDetailArticleResponse, TMetaErrorResponse> => {
     return useQuery(["article-related", id, limit], async () => {
-      const response = await articleRelatedGetRequest(id, limit);
-      return response.data;
+      if (!id) return null;
+      try {
+        const response = await articleRelatedGetRequest(id, limit);
+        return response.data;
+      } catch (error) {
+        return null; // Mengembalikan null jika terjadi kesalahan
+      }
     });
   };
+
 
   export const useFavoriteArticle = (): UseMutationResult<
   TArticleResponse,

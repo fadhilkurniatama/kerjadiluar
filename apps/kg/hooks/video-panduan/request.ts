@@ -12,3 +12,13 @@ export const panduanVideoGetRequest = async (
     
   return data;
 };
+
+export const panduanDetailVideoGetRequest = async (id : string
+  ): Promise<videoGuideTypesResponse> => {
+    const { data } = await api.get(
+      `v1/guides/videos/${id}`
+    );
+      console.log(data);
+      
+    return data;
+  };

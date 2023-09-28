@@ -116,7 +116,12 @@ export const DiscussionContent: FC = (): ReactElement => {
         {getSelectedOption === 'create' && <PostCreateModal />}
         {getSelectedOption === 'editDiscussion' && <PostEditModal />}
         {getSelectedOption === 'editComment' && <PostEditCommentModal />}
-        {getSelectedOption === 'report' && <PostReportModal />}
+        {getSelectedOption === 'reportDiscussion' && (
+          <PostReportModal type="discussion" />
+        )}
+        {getSelectedOption === 'reportComment' && (
+          <PostReportModal type="comment" />
+        )}
         {getSelectedOption === 'reportSuccess' && <ReportSuccessModal />}
         {getSelectedOption === 'deleteDiscussion' && (
           <DeleteConfirmationModal type="discussion" />

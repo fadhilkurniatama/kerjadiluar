@@ -12,10 +12,16 @@ import {
   selectedPostId,
 } from '../../store';
 import { Button, TextField } from '@kampus-gratis/components/atoms';
-import { useReportDiscussion } from '../../../../hooks/ruang-diskusi/hooks';
+import {
+  useReportComment,
+  useReportDiscussion,
+} from '../../../../hooks/ruang-diskusi/hooks';
 import { useQueryClient } from '@tanstack/react-query';
+import { TPostReportProps } from './types';
 
-export const PostReportModal: FC = (): ReactElement => {
+export const PostReportModal: FC<TPostReportProps> = ({
+  type,
+}): ReactElement => {
   //report_type must be one of the following values: SPAM, HATE_SPEECH, VIOLENCE_DANGEROUS_ORGANIZATION, NUDITY_SEXUAL_ACT, ILLEGAL_GOODS_SPECIAL_PERMIT, BULLYING, COPYRIGHT_INFRINGEMENT, SUICIDE_SELF_HARM, SCAM, FALSE_INFORMATION, I_DONT_LIKE_THIS
   const reportOption = [
     {
@@ -81,6 +87,7 @@ export const PostReportModal: FC = (): ReactElement => {
 
   const queryClient = useQueryClient();
   const { mutate } = useReportDiscussion(getSeletedPostId);
+  const { mutate: mutateComment } = useReportComment(getSeletedPostId);
 
   const handleReport = async () => {
     const reportPayload = {
@@ -88,15 +95,25 @@ export const PostReportModal: FC = (): ReactElement => {
       report_detail: reportDetailValue,
     };
     try {
-      mutate(reportPayload, {
-        onSuccess: () => {
-          queryClient.invalidateQueries(['get-all-discussion']);
-          // setOptionOpen(false);
-          setReportDetailValue('');
-          setReportDetail('');
-          setSelectedOption('reportSuccess');
-        },
-      });
+      type === 'discussion'
+        ? mutate(reportPayload, {
+            onSuccess: () => {
+              queryClient.invalidateQueries(['get-all-discussion']);
+              // setOptionOpen(false);
+              setReportDetailValue('');
+              setReportDetail('');
+              setSelectedOption('reportSuccess');
+            },
+          })
+        : mutateComment(reportPayload, {
+            onSuccess: () => {
+              queryClient.invalidateQueries(['comment-get-by-id']);
+              // setOptionOpen(false);
+              setReportDetailValue('');
+              setReportDetail('');
+              setSelectedOption('reportSuccess');
+            },
+          });
     } catch (err) {
       console.log('Gagal Report');
     }

@@ -11,6 +11,7 @@ import {
 import {
   DISCUSSION,
   DISCUSSION_COMMENT,
+  DISCUSSION_COMMENT_REPORT,
   DISCUSSION_FORUM,
   DISCUSSION_FORUM_REPORT,
   DISCUSSION_LIKE,
@@ -169,6 +170,21 @@ export const LikeComment = async (id: string): Promise<TCommentResponse> => {
     headers: {
       'Content-Type': 'application/json',
     },
+  });
+  return data;
+};
+
+export const ReportComment = async (
+  id: string,
+  payload: TReportPayload
+): Promise<TCommentResponse> => {
+  const { data } = await api({
+    method: 'post',
+    url: `${DISCUSSION_COMMENT_REPORT}/${id}`,
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    data: serialize(payload),
   });
   return data;
 };

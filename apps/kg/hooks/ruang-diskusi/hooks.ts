@@ -19,6 +19,7 @@ import {
   DeleteDiscussion,
   LikeComment,
   LikeDiscussion,
+  ReportComment,
   ReportDiscussion,
   UpdateComment,
   UpdateDiscussion,
@@ -141,5 +142,14 @@ export const useLikeComment = (
   return useMutation({
     mutationKey: ['like-comment', id],
     mutationFn: async () => await LikeComment(id),
+  });
+};
+
+export const useReportComment = (
+  id: string
+): UseMutationResult<TCommentResponse, TMetaErrorResponse, TReportPayload> => {
+  return useMutation({
+    mutationKey: ['report-comment', id],
+    mutationFn: async (payload) => await ReportComment(id, payload),
   });
 };

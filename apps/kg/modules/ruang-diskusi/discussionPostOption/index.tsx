@@ -26,7 +26,7 @@ export const DiscussionPostOption: FC<TSelectedOptionId> = ({
     {
       title: 'Report',
       icon: <AiFillFlag className="text-blue-600" />,
-      option: 'report',
+      option: type === 'discussion' ? 'reportDiscussion' : 'reportComment',
     },
   ];
 

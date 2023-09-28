@@ -14,6 +14,7 @@ import {
   DISCUSSION_FORUM,
   DISCUSSION_FORUM_REPORT,
   DISCUSSION_LIKE,
+  DISCUSSION_LIKE_COMMENT,
   TMetaResponseSingle,
 } from '@kampus-gratis/utils';
 
@@ -154,6 +155,17 @@ export const DeleteComment = async (
   const { data } = await api({
     method: 'delete',
     url: `${DISCUSSION_COMMENT}/${id}`,
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  });
+  return data;
+};
+
+export const LikeComment = async (id: string): Promise<TCommentResponse> => {
+  const { data } = await api({
+    method: 'post',
+    url: `${DISCUSSION_LIKE_COMMENT}/${id}`,
     headers: {
       'Content-Type': 'application/json',
     },

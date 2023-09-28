@@ -7,7 +7,10 @@ import Avatar from 'react-avatar';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
 import { isCommentInputOpen, selectedPostId } from '../store';
 import { useQueryClient } from '@tanstack/react-query';
-import { useLikeDiscussion } from '../../../hooks/ruang-diskusi/hooks';
+import {
+  useLikeComment,
+  useLikeDiscussion,
+} from '../../../hooks/ruang-diskusi/hooks';
 import { CommentInput } from '../commentInput';
 
 export const DiscussionCard: FC<TDiscussinCardProps> = ({
@@ -26,22 +29,34 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
   isLiked,
 }) => {
   const queryClient = useQueryClient();
-  const { mutate, isLoading, isSuccess } = useLikeDiscussion(id as string);
+  const { mutate, isSuccess } = useLikeDiscussion(id as string);
+  const { mutate: mutateLikeComment, isSuccess: isSuccessLikeComment } =
+    useLikeComment(id as string);
   const [isOptionOpen, setOptionOpen] = useRecoilState(isCommentInputOpen);
   const setSelectedPosId = useSetRecoilState(selectedPostId);
   const getSelectedPostId = useRecoilValue(selectedPostId);
 
   // const [isCommentOpen, setCommentOpen] = useRecoilState(isCommentInputOpen);
   const handleSubmit = async () => {
-    await mutate({
-      onSuccess: () => {
-        queryClient.invalidateQueries(['get-all-discussion']);
-      },
-    });
+    type === 'post'
+      ? await mutate({
+          onSuccess: () => {
+            queryClient.invalidateQueries(['get-all-discussion']);
+          },
+        })
+      : await mutateLikeComment({
+          onSuccess: () => {
+            queryClient.invalidateQueries(['comment-get-by-id']);
+          },
+        });
   };
 
   if (isSuccess) {
     queryClient.invalidateQueries(['get-all-discussion']);
+  }
+
+  if (isSuccessLikeComment) {
+    queryClient.invalidateQueries(['comment-get-by-id']);
   }
 
   return (

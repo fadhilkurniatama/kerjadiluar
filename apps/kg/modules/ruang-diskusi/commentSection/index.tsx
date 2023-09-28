@@ -23,8 +23,6 @@ export const CommentSection: FC<TCommentProps> = ({ id }): ReactElement => {
     return String((+today - +createdOn) / msInDay);
   }
 
-  // console.log(listCommentData);
-
   return (
     <Fragment>
       {listCommentData?.map((comment: TDiscussionComment, index: number) => {
@@ -36,6 +34,7 @@ export const CommentSection: FC<TCommentProps> = ({ id }): ReactElement => {
               countLikes={comment.likes}
               time={comment.time_elapsed}
               id={comment.id}
+              isLiked={comment.isLiked}
               // time={`${daysAgo(comment.created_at)} Hari yang lalu`}
               type="comment"
               userName={comment.author.full_name}

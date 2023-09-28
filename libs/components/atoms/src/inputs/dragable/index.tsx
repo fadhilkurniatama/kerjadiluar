@@ -15,14 +15,6 @@ export const UploadDragbleField = <T extends FieldValues>(
   const [type, setType] = useState('');
   const [getName, setName] = useState('');
 
-  // const onDrop = useCallback(
-  //   (acceptedFiles: Array<File>) => {
-  //     field.onChange(acceptedFiles[0]);
-  //     setType(acceptedFiles[0]?.type);
-  //     setName(acceptedFiles[0]?.name);
-  //   },
-  //   [field, setType]
-  // );
   const [file, setFile] = useState<File | null>(null);
 
   const onDrop = useCallback(
@@ -73,6 +65,7 @@ export const UploadDragbleField = <T extends FieldValues>(
             setType('');
             setName('');
             field.onChange(null);
+            setFile(null);
           }}
           className="absolute right-4 top-4 shadow-md rounded-full bg-white cursor-pointer"
         >

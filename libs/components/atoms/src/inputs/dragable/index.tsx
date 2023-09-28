@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { TUploadFieldProps } from './types';
 import { FieldValues, useController } from 'react-hook-form';
 import IconFile from './ic-file';
+import { AiOutlineCloseCircle } from 'react-icons/ai';
 
 export const UploadDragbleField = <T extends FieldValues>(
   props: TUploadFieldProps<T>
@@ -14,16 +15,42 @@ export const UploadDragbleField = <T extends FieldValues>(
   const [type, setType] = useState('');
   const [getName, setName] = useState('');
 
+  // const onDrop = useCallback(
+  //   (acceptedFiles: Array<File>) => {
+  //     field.onChange(acceptedFiles[0]);
+  //     setType(acceptedFiles[0]?.type);
+  //     setName(acceptedFiles[0]?.name);
+  //   },
+  //   [field, setType]
+  // );
+  const [file, setFile] = useState<File | null>(null);
+
   const onDrop = useCallback(
     (acceptedFiles: Array<File>) => {
-      field.onChange(acceptedFiles[0]);
-      setType(acceptedFiles[0]?.type);
-      setName(acceptedFiles[0]?.name);
-    },
-    [field, setType]
-  );
+      // Check if the 'type' prop is set to 'comments'
+      if (props.type === 'comments') {
+        // Accept only the first image if 'type' is 'comments'
+        const imageFile = acceptedFiles.find((file) =>
+          file.type.startsWith('image/')
+        );
 
-  // console.log('field', field);
+        if (imageFile) {
+          field.onChange(imageFile);
+          setFile(imageFile);
+        }
+      } else {
+        // For other types, accept the first accepted file
+        if (acceptedFiles && acceptedFiles.length > 0) {
+          const selectedFile = acceptedFiles[0];
+          field.onChange(selectedFile);
+          setType(selectedFile.type);
+          setName(selectedFile.name);
+          setFile(selectedFile);
+        }
+      }
+    },
+    [field, setType, setName, setFile, props.type]
+  );
 
   const { getRootProps, getInputProps } = useDropzone({ ...props, onDrop });
   const ACCEPTED_IMAGE_TYPES = [
@@ -41,16 +68,16 @@ export const UploadDragbleField = <T extends FieldValues>(
       className={`flex items-center min-h-[300px] bg-neutral-100 justify-center relative w-full p-2 border-2 rounded-lg border-neutral-300 ${props.className}`}
     >
       {type && getName && (
-        <span
+        <div
           onClick={() => {
             setType('');
             setName('');
             field.onChange(null);
           }}
-          className="text-error-600 right-10 shadow-sm bg-white rounded-full p-4 w-[30px] h-[30px] items-center flex justify-center font-bold absolute top-10 cursor-pointer"
+          className="absolute right-4 top-4 shadow-md rounded-full bg-white cursor-pointer"
         >
-          x
-        </span>
+          <AiOutlineCloseCircle color="#e63a3a" size={30} />
+        </div>
       )}
       {field.value && ACCEPTED_IMAGE_TYPES.includes(type) ? (
         <Image

@@ -31,12 +31,12 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
 
   const detail = data?.data;
 
-  console.log(detail?.id);
+  // console.log(detail?.id);
 
   const relatedArticleData = useGetArticleRelated(detail?.id as string, 10);
   const relatedArticles = relatedArticleData?.data as any;
 
-  console.log(relatedArticles);
+  // console.log(relatedArticles);
 
   
 
@@ -62,7 +62,7 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
 
   const filterDate = detail?.created_at.slice(0, 10)
   const dateStr = filterDate?.replace(/-/g, '/');
-  console.log(dateStr);
+  // console.log(dateStr);
 
   const formattedDate = format(new Date(dateStr as string), 'EEEE, dd MMMM yyyy', { locale: id });
   
@@ -71,7 +71,7 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
   //   dateStyle: 'full',
   // }).format(Day);
 
-  console.log(formattedDate);
+  // console.log(formattedDate);
 
   return (
     <section className="min-h-[100vh] bg-neutral-50/60 mt-3 ">

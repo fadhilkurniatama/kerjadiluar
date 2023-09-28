@@ -12,7 +12,8 @@ export const RelatedGlimpseKnowledgeCard: FC<any> = ({
 
   const filterDate = data?.created_at.slice(0, 10)
   const dateStr = filterDate?.replace(/-/g, '/');
-  console.log(dateStr);
+  
+  // console.log(dateStr);
 
   const formattedDate = format(new Date(dateStr as string), 'EEEE, dd MMMM yyyy', { locale: id });
 

@@ -42,8 +42,6 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
             const newDay = new Intl.DateTimeFormat('id', {
               dateStyle: 'full',
             }).format(Day);
-  // console.log(formattedDate);
-  console.log(data);
 
   const { mutate: mutateFavoritePost } = useFavoriteArticle();
   const { mutate: mutateFavoriteDelete } = useFavoriteArticleDelete();

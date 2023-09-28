@@ -7,24 +7,34 @@ import { useSetRecoilState } from 'recoil';
 
 import { TSelectedOptionId } from './types';
 import { isModalOpen, selectedOption, selectedPostId } from '../store';
+import { useProfile } from '../../../hooks/profile/hook';
 
 export const DiscussionPostOption: FC<TSelectedOptionId> = ({
   id,
+  author_id,
 }): ReactElement => {
-  const options = [
+  const { data } = useProfile();
+
+  let options = [
     {
       title: 'Report',
       icon: <AiFillFlag className="text-blue-600" />,
     },
-    {
-      title: 'Edit',
-      icon: <BsPencilFill className="text-version3-400" />,
-    },
-    {
-      title: 'Delete',
-      icon: <MdDelete className="text-warning-500" />,
-    },
   ];
+
+  if (data?.data.user.id === author_id) {
+    options = [
+      ...options,
+      {
+        title: 'Edit',
+        icon: <BsPencilFill className="text-version3-400" />,
+      },
+      {
+        title: 'Delete',
+        icon: <MdDelete className="text-warning-500" />,
+      },
+    ];
+  }
 
   const setSeletedOption = useSetRecoilState(selectedOption);
   const setOptionOpen = useSetRecoilState(isModalOpen);

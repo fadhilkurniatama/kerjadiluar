@@ -10,12 +10,14 @@ import {
   TDiscussionDetailResponse,
   TDiscussionPayload,
   TDiscussionResponse,
+  TReportPayload,
 } from '../../types/ruang-diskusi';
 import {
   CreateComment,
   CreateDiscussion,
   DeleteDiscussion,
   LikeDiscussion,
+  ReportDiscussion,
   UpdateDiscussion,
   getCommentByIdRequest,
   getDisscussionRequest,
@@ -73,6 +75,28 @@ export const useDeleteDiscussion = (
   });
 };
 
+export const useLikeDiscussion = (
+  id: string
+): UseMutationResult<TDiscussionResponse, TMetaErrorResponse> => {
+  return useMutation({
+    mutationKey: ['like-discussion', id],
+    mutationFn: async () => await LikeDiscussion(id),
+  });
+};
+
+export const useReportDiscussion = (
+  id: string
+): UseMutationResult<
+  TDiscussionDetailResponse,
+  TMetaErrorResponse,
+  TReportPayload
+> => {
+  return useMutation({
+    mutationKey: ['report-discussion', id],
+    mutationFn: async (payload) => await ReportDiscussion(id, payload),
+  });
+};
+
 export const useCreateComment = (
   id: string
 ): UseMutationResult<
@@ -83,14 +107,5 @@ export const useCreateComment = (
   return useMutation({
     mutationKey: ['create-comment', id],
     mutationFn: async (payload) => await CreateComment(id, payload),
-  });
-};
-
-export const useLikeDiscussion = (
-  id: string
-): UseMutationResult<TDiscussionResponse, TMetaErrorResponse> => {
-  return useMutation({
-    mutationKey: ['like-discussion', id],
-    mutationFn: async () => await LikeDiscussion(id),
   });
 };

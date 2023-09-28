@@ -15,11 +15,15 @@ import { PostCreateModal } from '../modal/Post-Create';
 import { PostEditModal } from '../modal/Post-Edit';
 import { DeleteConfirmationModal } from '../modal/Delete-Confirmation';
 import { CommentInput } from '../commentInput';
+import { useProfile } from '../../../hooks/profile/hook';
+import { PostReportModal } from '../modal/Post-Report';
 
 export const DiscussionContent: FC = (): ReactElement => {
   const [isOptionOpen, setOptionOpen] = useRecoilState(isModalOpen);
   const [getSelectedOption, setSelectedOption] = useRecoilState(selectedOption);
 
+  const { data: user } = useProfile();
+  // console.log(user?.data?.user?.id);
   const { data } = useGetAllDiscussion('100', 'LATEST');
   const listDiscussionData = data?.data;
   function daysAgo(days: string) {
@@ -83,6 +87,7 @@ export const DiscussionContent: FC = (): ReactElement => {
                 option={
                   <DiscussionPostOption
                     id={discussion.id as unknown as string}
+                    author_id={discussion.user_id}
                   />
                 }
                 isLiked={discussion.isLiked}
@@ -106,14 +111,14 @@ export const DiscussionContent: FC = (): ReactElement => {
       >
         {getSelectedOption === 'create' && <PostCreateModal />}
         {getSelectedOption === 'edit' && <PostEditModal />}
-        {/* {getSelectedOption === 'report' && <PostReportModal />}
-        {getSelectedOption === 'reportDetail' && <PostSpamModal />}
-        {getSelectedOption === 'reportSuccess' && <ReportSuccessModal />} */}
+        {getSelectedOption === 'report' && <PostReportModal />}
+        {/* {getSelectedOption === 'reportDetail' && <PostSpamModal />} */}
+        {/* {getSelectedOption === 'reportSuccess' && <ReportSuccessModal />} */}
         {getSelectedOption === 'delete' && <DeleteConfirmationModal />}
 
         {/* {getSelectedOption === 'edit' && console.log('edit')} */}
-        {getSelectedOption === 'report' && console.log('report')}
-        {getSelectedOption === 'reportDetail' && console.log('reportDetail')}
+        {/* {getSelectedOption === 'report' && console.log('report')} */}
+        {/* {getSelectedOption === 'reportDetail' && console.log('reportDetail')} */}
         {getSelectedOption === 'reportSuccess' && console.log('reportSuccess')}
         {/* {getSelectedOption === 'delete' && console.log('delete')} */}
       </Modal>

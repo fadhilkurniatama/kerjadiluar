@@ -15,6 +15,11 @@ export const reportDetailTitle = atom({
   default: '',
 });
 
+export const reportDetailType = atom({
+  key: 'report-detail-type',
+  default: '',
+});
+
 export const reportSuccess = atom({
   key: 'report-success',
   default: false,

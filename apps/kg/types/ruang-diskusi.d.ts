@@ -40,6 +40,10 @@ export type TCommentsPayload = {
   images?: File;
 };
 
+export type TReportPayload = {
+  report_type: string;
+  report_detail: string;
+};
 export interface TDiscussionComment {
   id: string;
   user_id: string;

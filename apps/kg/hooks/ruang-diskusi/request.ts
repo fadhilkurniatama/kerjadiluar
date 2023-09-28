@@ -6,11 +6,13 @@ import {
   TDiscussionDetailResponse,
   TDiscussionPayload,
   TDiscussionResponse,
+  TReportPayload,
 } from '../../types/ruang-diskusi';
 import {
   DISCUSSION,
   DISCUSSION_COMMENT,
   DISCUSSION_FORUM,
+  DISCUSSION_FORUM_REPORT,
   DISCUSSION_LIKE,
   TMetaResponseSingle,
 } from '@kampus-gratis/utils';
@@ -88,6 +90,34 @@ export const DeleteDiscussion = async (
   return data;
 };
 
+export const LikeDiscussion = async (
+  id: string
+): Promise<TDiscussionResponse> => {
+  const { data } = await api({
+    method: 'post',
+    url: `${DISCUSSION_LIKE}/${id}`,
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  });
+  return data;
+};
+
+export const ReportDiscussion = async (
+  id: string,
+  payload: TReportPayload
+): Promise<TDiscussionResponse> => {
+  const { data } = await api({
+    method: 'post',
+    url: `${DISCUSSION_FORUM_REPORT}/${id}`,
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    data: serialize(payload),
+  });
+  return data;
+};
+
 export const CreateComment = async (
   id: string,
   payload: TCommentsPayload
@@ -99,19 +129,6 @@ export const CreateComment = async (
       'Content-Type': 'multipart/form-data',
     },
     data: serialize(payload),
-  });
-  return data;
-};
-
-export const LikeDiscussion = async (
-  id: string
-): Promise<TDiscussionResponse> => {
-  const { data } = await api({
-    method: 'post',
-    url: `${DISCUSSION_LIKE}/${id}`,
-    headers: {
-      'Content-Type': 'application/json',
-    },
   });
   return data;
 };

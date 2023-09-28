@@ -114,7 +114,7 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
               ))}
             </div>
           )}
-          {type === 'comment' && hasImage && (
+          {(type === 'comment' || type === 'reply') && hasImage && (
             <Image
               src={imgSource as string}
               alt={`imageby${userName}`}
@@ -162,7 +162,7 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
             : 'none max-h-0 transition-all duration-300 opacity-0 ease-out -translate-y-12 '
         }`}
       >
-        <CommentInput id={id} />
+        <CommentInput id={id} type={type === 'post' ? 'comment' : 'reply'} />
       </section>
       {children}
     </Fragment>

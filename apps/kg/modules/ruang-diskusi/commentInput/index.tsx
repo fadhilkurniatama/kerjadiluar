@@ -1,5 +1,8 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { useCreateComment } from '../../../hooks/ruang-diskusi/hooks';
+import {
+  useCreateComment,
+  useCreateReply,
+} from '../../../hooks/ruang-diskusi/hooks';
 import React, { ChangeEvent, FC, useState } from 'react';
 import { FaTelegramPlane } from 'react-icons/fa';
 import { MdCameraAlt } from 'react-icons/md';
@@ -13,14 +16,22 @@ import {
 } from '@kampus-gratis/components/atoms';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
 import { isImageInputOpen, selectedPostId } from '../store';
+import { type } from 'os';
 
 type TCommentInputProps = {
   id: string;
+  type: string;
 };
 
-export const CommentInput: FC<TCommentInputProps> = ({ id }) => {
+export const CommentInput: FC<TCommentInputProps> = ({ id, type }) => {
   type ValidationSchema = z.infer<typeof validationSchema>;
   const { mutate, isLoading, isSuccess } = useCreateComment(id);
+  const {
+    mutate: mutateReply,
+    isLoading: isLoadingReply,
+    isSuccess: isSuccessReply,
+  } = useCreateReply(id);
+
   const [isImageOpen, setIsImageOpen] = useRecoilState(isImageInputOpen);
   const setSelectedPosId = useSetRecoilState(selectedPostId);
   const getSelectedPostId = useRecoilValue(selectedPostId);
@@ -69,15 +80,27 @@ export const CommentInput: FC<TCommentInputProps> = ({ id }) => {
     },
   });
 
+  {
+    isSuccessReply && queryClient.invalidateQueries(['comment-get-by-id', id]);
+  }
+
   const onSubmit = handleSubmit(async (data) => {
     try {
-      mutate(data, {
-        onSuccess: () => {
-          queryClient.invalidateQueries(['comment-get-by-id', id]);
-          reset(data);
-          console.log(data);
-        },
-      });
+      type === 'comment'
+        ? mutate(data, {
+            onSuccess: () => {
+              queryClient.invalidateQueries(['comment-get-by-id', id]);
+              reset(data);
+              console.log(data);
+            },
+          })
+        : mutateReply(data, {
+            onSuccess: () => {
+              queryClient.invalidateQueries(['comment-get-by-id', id]);
+              reset(data);
+              console.log(data);
+            },
+          });
     } catch (err) {
       console.log('Gagal Create Comment');
     }

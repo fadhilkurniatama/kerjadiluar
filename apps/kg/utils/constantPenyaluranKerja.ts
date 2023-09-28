@@ -19,7 +19,7 @@ export const detailPenyaluranKerja = [
     link: '/penyaluran-kerja',
   },
   {
-    name: 'Detail',
+    name: 'Detail Kerja',
     link: '',
   },
 ];

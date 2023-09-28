@@ -6,10 +6,14 @@ import Image from 'next/image';
 export const JobDetailModule: FC = (): ReactElement => {
   const params = useParams();
   console.log(params);
+
   const { id } = params;
+
   const { data } = useGetJobById(id);
-  const jobData = data?.data;
-  console.log(jobData);
+
+  const jobDataDetail = data?.data;
+
+  console.log(jobDataDetail);
   return (
     <Fragment>
       <div className="px-10 py-10 lg:px-20">
@@ -28,13 +32,12 @@ export const JobDetailModule: FC = (): ReactElement => {
             </h1>
             <div className="mb-7">
               <h1 className="mb-2 text-lg text-neutral-600"></h1>
-              {/* {dummyBenefits.map((item, index) => {
+              {/* {jobData.map((item:any, index:number) => {
                 return (
                   <div
                     key={index}
                     className="flex gap-x-1.5 items-center mb-1 text-sm text-neutral-800"
                   >
-                    <BsCheckCircleFill className="text-green-500" />
                     <p>{item}</p>
                   </div>
                 );

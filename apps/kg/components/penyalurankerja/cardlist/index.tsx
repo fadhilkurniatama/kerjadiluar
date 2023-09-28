@@ -1,7 +1,6 @@
 import { FC, ReactElement } from 'react';
 import { Card } from '@kampus-gratis/components/molecules';
 import { CardJobListProps } from '../../../types/penyalurankerja';
-import { StaticImageData } from 'next/image';
 import { DollarIcon } from '../../../modules/penyaluran-kerja/assets/icon/dollar';
 import { LocationIcon } from '../../../modules/penyaluran-kerja/assets/icon/location';
 import { BaggageIcon } from '../../../modules/penyaluran-kerja/assets/icon/baggage';
@@ -23,7 +22,7 @@ export const CardJobList: FC<CardJobListProps> = ({
       className="w-full bg-white rounded-lg dark:bg-[#1b1e21] h-fit"
       title={title}
       titleStyle="text-[16px] font-bold text-blue-800"
-      src={image as StaticImageData}
+      src={image as unknown as string}
       href={'/penyaluran-kerja/detail/' + slug}
       hasImage={true}
       imgStyle={'flex justify-center w-full'}
@@ -33,24 +32,24 @@ export const CardJobList: FC<CardJobListProps> = ({
       <>
         <div className="flex flex-row">
           <div className="space-y-2">
-            <h1 className="font-semibold text-blue-600">{desc}</h1>
+            <h1 className="font-semibold text-blue-600">{desc && desc}</h1>
             <div className="flex place-items-center">
               <LocationIcon />
-              <p>{location}</p>
+              <p>{location && location}</p>
             </div>
             <div className="flex place-items-center">
               <DollarIcon />
               <p>
-                {min_salary} - {max_salary}
+                {min_salary && min_salary} - {max_salary && max_salary}
               </p>
             </div>
             <div className="flex">
               <BaggageIcon />
-              <p> {type}</p>
+              <p> {type && type}</p>
             </div>
             <div className="flex justify-center place-items-center text-blue-700 bg-blue-300 overflow-clip">
               <TimelockIcon />
-              <p>Terbuka Hingga {time}</p>
+              <p>Terbuka Hingga {time && time}</p>
             </div>
           </div>
         </div>

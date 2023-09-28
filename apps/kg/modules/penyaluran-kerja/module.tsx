@@ -5,10 +5,10 @@ import { MitraPenyaluranKerja } from './mitra';
 import { HamburderIcon } from '../../modules/penyaluran-kerja/assets/icon/hamburger';
 
 export const DistributionOfWorkModule: FC = (): ReactElement => {
-  const [isOpen, setIsOpen] = useState(false);
-  const handleMenu = () => {
-    setIsOpen(!isOpen);
-  };
+  // const [isOpen, setIsOpen] = useState(false);
+  // const handleMenu = () => {
+  //   setIsOpen(!isOpen);
+  // };
 
   return (
     <Fragment>
@@ -26,7 +26,7 @@ export const DistributionOfWorkModule: FC = (): ReactElement => {
             />
             <div className="md:hidden">
               <button
-                onClick={handleMenu}
+                // onClick={handleMenu}
                 className="flex flex-col bg-blue-600  h-9 w-9  p-2 rounded-md justify-center items-center group md:hidden"
               >
                 <HamburderIcon />
@@ -36,9 +36,7 @@ export const DistributionOfWorkModule: FC = (): ReactElement => {
         </section>
         <section className="flex gap-[60px]">
           <div
-            className={`bg-white w-[378px] h-[800px] overflow-y-scroll rounded-md my-6 p-12 gap-3 hidden md:block ${
-              isOpen ? 'md:block' : 'md:hidden'
-            }`}
+            className={`bg-white w-[378px] h-[800px] overflow-y-scroll rounded-md my-6 p-12 gap-3 hidden md:block`}
           >
             <h1 className="text-[18px] font-bold">Daftar Lowongan</h1>
             <p className="text-neutral-500 py-3">

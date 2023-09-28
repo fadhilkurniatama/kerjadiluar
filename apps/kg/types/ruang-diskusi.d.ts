@@ -37,7 +37,7 @@ export type TDiscussionItem = {
 
 export type TCommentsPayload = {
   content?: string;
-  images?: File;
+  image?: File;
 };
 
 export type TReportPayload = {

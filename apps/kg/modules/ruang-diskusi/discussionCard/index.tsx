@@ -144,7 +144,7 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
         className={`w-full gap-5 mb-3 border-2 rounded-md shadow-sm border-neutral-10 ${
           isOptionOpen && getSelectedPostId === id
             ? 'block max-h-[1000px] transition-all duration-500 opacity-100 ease-in-out translate-y-0'
-            : 'max-h-0 transition-all duration-300 opacity-0 ease-out -translate-y-12 '
+            : 'none max-h-0 transition-all duration-300 opacity-0 ease-out -translate-y-12 '
         }`}
       >
         <CommentInput id={id} />

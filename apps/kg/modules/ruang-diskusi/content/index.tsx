@@ -17,6 +17,8 @@ import { DeleteConfirmationModal } from '../modal/Delete-Confirmation';
 import { CommentInput } from '../commentInput';
 import { useProfile } from '../../../hooks/profile/hook';
 import { PostReportModal } from '../modal/Post-Report';
+import { ReportSuccessModal } from '../modal/Report-Success';
+import { PostEditCommentModal } from '../modal/Post-Edit-Comment';
 
 export const DiscussionContent: FC = (): ReactElement => {
   const [isOptionOpen, setOptionOpen] = useRecoilState(isModalOpen);
@@ -86,8 +88,10 @@ export const DiscussionContent: FC = (): ReactElement => {
                 id={discussion.id}
                 option={
                   <DiscussionPostOption
+                    discussion_id={discussion.id}
                     id={discussion.id as unknown as string}
                     author_id={discussion.user_id}
+                    type="discussion"
                   />
                 }
                 isLiked={discussion.isLiked}
@@ -110,17 +114,16 @@ export const DiscussionContent: FC = (): ReactElement => {
         onClose={() => setOptionOpen(false)}
       >
         {getSelectedOption === 'create' && <PostCreateModal />}
-        {getSelectedOption === 'edit' && <PostEditModal />}
+        {getSelectedOption === 'editDiscussion' && <PostEditModal />}
+        {getSelectedOption === 'editComment' && <PostEditCommentModal />}
         {getSelectedOption === 'report' && <PostReportModal />}
-        {/* {getSelectedOption === 'reportDetail' && <PostSpamModal />} */}
-        {/* {getSelectedOption === 'reportSuccess' && <ReportSuccessModal />} */}
-        {getSelectedOption === 'delete' && <DeleteConfirmationModal />}
-
-        {/* {getSelectedOption === 'edit' && console.log('edit')} */}
-        {/* {getSelectedOption === 'report' && console.log('report')} */}
-        {/* {getSelectedOption === 'reportDetail' && console.log('reportDetail')} */}
-        {getSelectedOption === 'reportSuccess' && console.log('reportSuccess')}
-        {/* {getSelectedOption === 'delete' && console.log('delete')} */}
+        {getSelectedOption === 'reportSuccess' && <ReportSuccessModal />}
+        {getSelectedOption === 'deleteDiscussion' && (
+          <DeleteConfirmationModal type="discussion" />
+        )}
+        {getSelectedOption === 'deleteComment' && (
+          <DeleteConfirmationModal type="comment" />
+        )}
       </Modal>
     </div>
   );

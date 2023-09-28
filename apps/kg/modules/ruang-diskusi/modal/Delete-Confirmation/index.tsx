@@ -4,14 +4,24 @@ import { FaTrash } from 'react-icons/fa';
 import { isModalOpen, selectedPostId } from '../../store';
 import { Button } from '@kampus-gratis/components/atoms';
 import { useForm } from 'react-hook-form';
-import { useDeleteDiscussion } from '../../../../hooks/ruang-diskusi/hooks';
+import {
+  useDeleteComment,
+  useDeleteDiscussion,
+} from '../../../../hooks/ruang-diskusi/hooks';
 import { useQueryClient } from '@tanstack/react-query';
+import { TDeleteConfirmationProps } from './types';
 
-export const DeleteConfirmationModal: FC = (): ReactElement => {
+export const DeleteConfirmationModal: FC<TDeleteConfirmationProps> = ({
+  type,
+}): ReactElement => {
   const setOptionOpen = useSetRecoilState(isModalOpen);
   const getSeletedPostId = useRecoilValue(selectedPostId);
   const queryClient = useQueryClient();
   const { mutate, isLoading, isSuccess } = useDeleteDiscussion(
+    getSeletedPostId as string
+  );
+
+  const { mutate: mutateComment, isSuccess: successComment } = useDeleteComment(
     getSeletedPostId as string
   );
 
@@ -29,6 +39,18 @@ export const DeleteConfirmationModal: FC = (): ReactElement => {
     setOptionOpen(false);
   }
 
+  const handleSubmitComment = async () => {
+    await mutateComment({
+      onSuccess: () => {
+        queryClient.invalidateQueries([
+          'comment-get-by-id',
+          getSeletedPostId as string,
+        ]);
+        setOptionOpen(false);
+      },
+    });
+  };
+
   return (
     <section className="flex flex-col items-center justify-center px-10 py-6">
       <div className="relative grid w-10 h-10 rounded-full place-items-center">
@@ -37,13 +59,15 @@ export const DeleteConfirmationModal: FC = (): ReactElement => {
       <div className="flex flex-col gap-3 items-center justify-center py-2 w-[490px]">
         <h1 className="text-lg font-bold text-neutral-800">Konfirmasi</h1>
         <p className="w-full mb-4 text-sm text-center ">
-          Apakah anda ingin menghapus postingan ini?
+          {`Apakah anda ingin menghapus ${
+            type === 'discussion' ? 'postingan' : 'komentar'
+          }  ini?`}
         </p>
         <section className="flex w-full gap-6">
           <Button
             type="button"
             className="py-2.5 w-full text-sm font-bold transition-colors ease-in-out relative z-10 rounded-md duration-300  border-2 border-version2-500 flex items-center justify-center gap-2 bg-neutral-50 text-version2-500 hover:border-version2-300 hover:bg-neutral-100 hover:text-version2-400 "
-            onClick={handleSubmit}
+            onClick={type === 'discussion' ? handleSubmit : handleSubmitComment}
           >
             {isLoading ? <h1>Sedang menghapus</h1> : <h1>Ya, hapus</h1>}
           </Button>

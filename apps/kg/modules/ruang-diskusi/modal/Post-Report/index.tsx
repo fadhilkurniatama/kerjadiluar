@@ -91,14 +91,16 @@ export const PostReportModal: FC = (): ReactElement => {
       mutate(reportPayload, {
         onSuccess: () => {
           queryClient.invalidateQueries(['get-all-discussion']);
-          setOptionOpen(false);
+          // setOptionOpen(false);
           setReportDetailValue('');
+          setReportDetail('');
+          setSelectedOption('reportSuccess');
         },
       });
     } catch (err) {
       console.log('Gagal Report');
     }
-    console.log(reportPayload);
+    // console.log(reportPayload);
   };
 
   return (

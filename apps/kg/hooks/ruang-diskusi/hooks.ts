@@ -15,9 +15,11 @@ import {
 import {
   CreateComment,
   CreateDiscussion,
+  DeleteComment,
   DeleteDiscussion,
   LikeDiscussion,
   ReportDiscussion,
+  UpdateComment,
   UpdateDiscussion,
   getCommentByIdRequest,
   getDisscussionRequest,
@@ -107,5 +109,27 @@ export const useCreateComment = (
   return useMutation({
     mutationKey: ['create-comment', id],
     mutationFn: async (payload) => await CreateComment(id, payload),
+  });
+};
+
+export const useUpdateComment = (
+  id: string
+): UseMutationResult<
+  TCommentResponse,
+  TMetaErrorResponse,
+  TCommentsPayload
+> => {
+  return useMutation({
+    mutationKey: ['update-comment', id],
+    mutationFn: async (payload) => await UpdateComment(id, payload),
+  });
+};
+
+export const useDeleteComment = (
+  id: string
+): UseMutationResult<TCommentResponse, TMetaErrorResponse> => {
+  return useMutation({
+    mutationKey: ['delete-comment', id],
+    mutationFn: async () => await DeleteComment(id),
   });
 };

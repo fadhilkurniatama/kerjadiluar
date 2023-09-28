@@ -43,7 +43,10 @@ export const CommentSection: FC<TCommentProps> = ({ id }): ReactElement => {
               imgSource={comment.image}
               option={
                 <DiscussionPostOption
-                  id={`test id ${(index + 1) as unknown as string}`}
+                  type="comment"
+                  author_id={comment.user_id}
+                  id={comment.id}
+                  discussion_id={id}
                 />
               }
             >

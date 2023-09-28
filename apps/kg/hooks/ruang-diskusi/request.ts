@@ -132,3 +132,31 @@ export const CreateComment = async (
   });
   return data;
 };
+
+export const UpdateComment = async (
+  id: string,
+  payload: TCommentsPayload
+): Promise<TCommentsPayload> => {
+  const { data } = await api({
+    method: 'put',
+    url: `${DISCUSSION_COMMENT}/${id}`,
+    headers: {
+      'Content-Type': 'multipart/form-data',
+    },
+    data: serialize(payload),
+  });
+  return data;
+};
+
+export const DeleteComment = async (
+  id: string
+): Promise<TDiscussionResponse> => {
+  const { data } = await api({
+    method: 'delete',
+    url: `${DISCUSSION_COMMENT}/${id}`,
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  });
+  return data;
+};

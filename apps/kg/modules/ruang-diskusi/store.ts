@@ -30,6 +30,11 @@ export const selectedPostId = atom({
   default: '',
 });
 
+export const selectedCommentId = atom({
+  key: 'comment-id',
+  default: '',
+});
+
 export const isCommentInputOpen = atom({
   key: 'comment-input-opened',
   default: false,

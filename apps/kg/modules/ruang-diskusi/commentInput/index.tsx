@@ -70,11 +70,6 @@ export const CommentInput: FC<TCommentInputProps> = ({ id }) => {
   });
 
   const onSubmit = handleSubmit(async (data) => {
-    const tempData = {
-      ...data,
-      images: file,
-    };
-
     try {
       mutate(data, {
         onSuccess: () => {
@@ -139,38 +134,14 @@ export const CommentInput: FC<TCommentInputProps> = ({ id }) => {
           className={`border-[1px] p-2 -mt-2 border-neutral-300 rounded-md flex flex-col justify-center items-center m-4 gap-2 ${
             isImageOpen && getSelectedPostId === id
               ? 'block max-h-[1000px] transition-all duration-500 opacity-100 ease-in-out translate-y-3'
-              : 'max-h-0 transition-all duration-300 opacity-0 ease-out -translate-y-12'
+              : 'none max-h-0 transition-all duration-300 opacity-0 ease-out -translate-y-12'
           }`}
         >
-          {/* <Controller
-            name="image"
-            control={control}
-            render={({ field }) => (
-              <input
-                {...field}
-                type="text"
-                className="w-full px-2 text-xs bg-transparent outline-none bg-neutral-100 text-neutral-700 md:text-sm z-50"
-                placeholder="Ketikan Balasan Disini"
-              />
-            )}
-          /> */}
-          {/* <input
-            type="file"
-            accept="image/*"
-            onChange={onSelectFile}
-            id="avatar"
-            className="hidden"
-          /> */}
-          {/* <input
-            {...register('image', {
-              onChange: (e) => onSelectFile(e),
-            })}
-            type="file"
-          /> */}
           <UploadDragbleField
-            className={`border-none min-h-[80px] ${
-              !(isImageOpen && getSelectedPostId === id) &&
-              '!cursor-move none h-0'
+            className={`border-none  ${
+              !(isImageOpen && getSelectedPostId === id)
+                ? '!cursor-default none !h-0 -z-50'
+                : 'min-h-[80px]'
             }`}
             name={'image'}
             variant={'lg'}

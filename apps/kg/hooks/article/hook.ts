@@ -47,6 +47,7 @@ export const useGetArticleDetail = (slug: string) => {
       if (!id) return null;
       try {
         const response = await articleRelatedGetRequest(id, limit);
+        console.log(response);
         return response.data;
       } catch (error) {
         return null; // Mengembalikan null jika terjadi kesalahan

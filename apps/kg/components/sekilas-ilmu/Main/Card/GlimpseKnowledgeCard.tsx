@@ -79,8 +79,9 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
     );
   };
 
+
   return (
-    <section className="flex flex-col border border-neutral-300 w-auto rounded-lg min-h-[400px] h-full bg-white justify-between">
+    <section className="flex flex-col border border-neutral-300 w-auto rounded-lg min-h-[400px] h-full bg-white justify-between" >
       
      <div className="w-full h-full  group">
       <div className='p-4'>

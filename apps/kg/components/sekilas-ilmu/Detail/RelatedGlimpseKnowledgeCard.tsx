@@ -8,7 +8,7 @@ import { id } from 'date-fns/locale';
 export const RelatedGlimpseKnowledgeCard: FC<any> = ({
   data,
 }): ReactElement => {
-  // console.log(data);
+  console.log(data);
 
   const filterDate = data?.created_at.slice(0, 10)
   const dateStr = filterDate?.replace(/-/g, '/');

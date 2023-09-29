@@ -7,6 +7,7 @@ import MultipleChoiceQuestion from './MultipleChoiceQuestion';
 import QuestionNavigation from './QuestionNavigation';
 import QuestionList from './QuestionList';
 import { quizTempData } from '../../../../utils/quizFunction';
+import CountdownTimer from './CountDownTimer';
 
 type TId = {
   id: string;
@@ -73,8 +74,6 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
     setCurrentQuestion(index);
   };
 
-  console.log(selectedAnswers);
-
   return (
     <div className="bg-white py-14 px-10 rounded-lg flex md:gap-5 lg:gap-10">
       <div className="flex gap-8 w-full">
@@ -99,6 +98,7 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
             currentQuestion={currentQuestion}
             onQuestionClick={handleQuestionClick}
           />
+          <CountdownTimer quizData={data} />
         </div>
       </div>
     </div>

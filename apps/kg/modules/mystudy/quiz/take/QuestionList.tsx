@@ -18,8 +18,6 @@ const QuestionList = ({
       <h4 className="text-lg font-semibold">Daftar Soal:</h4>
       <div className="flex flex-wrap gap-2">
         {questions?.map((question, index) => {
-          console.log(selectedAnswers[index]);
-
           return (
             <button
               key={index}

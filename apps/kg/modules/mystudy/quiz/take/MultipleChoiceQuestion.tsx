@@ -5,7 +5,7 @@ import { translateIndex } from '../../../../utils/quizFunction';
 type TMultipleChoiceQuestion = {
   question: string;
   answers: { id: string; answer: string }[];
-  selectedAnswer: string | null;
+  selectedAnswer: { answer: string; status: string };
   onAnswerClick: (id: string) => void;
   currentQuestion: number;
 };
@@ -24,9 +24,9 @@ const MultipleChoiceQuestion = ({
       </p>
       {answers?.map((answer, index) => (
         <label
-          key={answer?.id}
+          key={index}
           className={`block mb-5 max-w-[550px] w-[80%] py-3 rounded-md font-medium cursor-pointer border-2 tracking-wider ${
-            selectedAnswer === answer?.id
+            selectedAnswer?.answer === answer?.id
               ? 'bg-primary-500 text-white border-transparent'
               : 'bg-white text-primary-500 border-primary-500'
           }`}
@@ -35,7 +35,7 @@ const MultipleChoiceQuestion = ({
             type="radio"
             name="answers"
             value={answer?.id}
-            checked={selectedAnswer === answer?.id}
+            checked={selectedAnswer.answer === answer?.id}
             onChange={() => onAnswerClick(answer?.id)}
             className="mr-2 w-0 h-0"
           />

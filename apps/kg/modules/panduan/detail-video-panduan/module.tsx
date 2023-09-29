@@ -2,19 +2,21 @@
 
 import { BaseLayout, BreadCrumb } from "../../../components";
 import { ReactElement } from "react";
-import { ContentSection } from "./content/content";
+
 import { registrationVideoBreadCumbs } from "./constant";
 import { LayoutFooter } from "../../../components/footer";
-import { useGuideVideo } from "apps/kg/hooks/video-panduan/hooks";
+import { useVideoData } from "../../../hooks/video-panduan/hooks";
+import { ContentSection } from "./content/content";
 
 
 export const DetailVideoPanduanModule = (): ReactElement => {
-  const { getGuideVideo } = useGuideVideo();
+  const { getVideoData } = useVideoData();
+  const videoData = getVideoData.data
   
   return (
     <BaseLayout>
       <BreadCrumb items={registrationVideoBreadCumbs} />
-      <ContentSection data={getGuideVideo}/>
+      <ContentSection data={videoData}/>
       <LayoutFooter/>
     </BaseLayout>
   );

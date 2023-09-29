@@ -4,7 +4,7 @@ import React, { FC } from 'react';
 const AdvantageSection: FC = () => {
   return (
     <section className="w-full lg:flex px-8 py-5 max-w-[1440px] mx-auto">
-      <div className="w-full lg:w-1/2 lg py-5 md:flex md:justify-center lg:justify-start">
+      <div className="w-full lg:w-1/2 lg py-5 md:flex md:justify-center lg:justify-center">
         <Image
           width={500}
           height={500}

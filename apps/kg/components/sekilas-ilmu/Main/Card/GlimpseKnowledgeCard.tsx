@@ -14,6 +14,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 
+
 interface GlimpseKnowledgeCardProps {
   data: TArticleItem;
   refetch?: () => void;
@@ -41,8 +42,6 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
             const newDay = new Intl.DateTimeFormat('id', {
               dateStyle: 'full',
             }).format(Day);
-  // console.log(formattedDate);
-  console.log(data);
 
   const { mutate: mutateFavoritePost } = useFavoriteArticle();
   const { mutate: mutateFavoriteDelete } = useFavoriteArticleDelete();
@@ -79,7 +78,7 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
   };
 
   return (
-    <section className="flex flex-col border border-neutral-300 w-auto rounded-lg min-h-[450px] h-full bg-white justify-between">
+    <section className="flex flex-col border border-neutral-300 w-auto rounded-lg min-h-[400px] h-full bg-white justify-between">
       
      <div className="w-full h-full  group">
       <div className='p-4'>
@@ -108,14 +107,14 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
   <div className="flex flex-col p-[10px] px-4">
     <div className="flex justify-between w-full">
       <div className="flex space-x-2">
-        {/* {data.tags.map(item => (
+        {data.tags.map(item => (
           <p
             key={item as any}
             className="text-sm bg-[#E3FBDA] font-semibold px-3 rounded-md"
           >
             # {item as any}
           </p>
-        ))} */}
+        ))}
       
       </div>
       <p className="text-[12px] text-neutral-500">{newDay}</p>

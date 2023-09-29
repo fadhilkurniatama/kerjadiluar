@@ -9,10 +9,10 @@ import { queryPanduanVideo, videoGuideState } from "../atoms/video-panduan";
 //         get(videoGuideState).filter((item) => (item.videoId as string).includes(query)),
 //   });
   
-  export const filterPanduanVideo = selector({
-    key: "filter-panduan-video",
-    get: ({ get }) =>
-      get(videoGuideState).filter((item) =>
-        item?.titleVideo?.toLowerCase().includes(get(queryPanduanVideo).toLowerCase()),
-      ),
-  });
+  // export const filterPanduanVideo = selector({
+  //   key: "filter-panduan-video",
+  //   get: ({ get }) =>
+  //     get(videoGuideState).filter((item : any) =>
+  //       item?.titleVideo?.toLowerCase().includes(get(queryPanduanVideo).toLowerCase()),
+  //     ),
+  // });

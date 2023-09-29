@@ -19,9 +19,9 @@ export const ModuleMyStudyModule: FC<any> = ({ dataParams }): ReactElement => {
   const dataModules: Array<TModuleItem> = data?.data as Array<TModuleItem>;
 
   return (
-    <div className="w-full justify-start lg:px-32 p-2 lg:p-10 mt-4 max-w-[1440px] mx-auto">
+    <div className="w-full justify-start md:px-10 lg:px-32 p-2 lg:p-10 mt-4 max-w-[1440px] mx-auto">
       <div className="w-full mb-12">
-        <h3 className="w-fit mx-auto text-[28px] font-extrabold text-neutral-900">
+        <h3 className="text-center text-lg md:text-xl lg:text-[28px] font-extrabold text-neutral-900">
           {decodeURIComponent(subjectName)}
         </h3>
       </div>
@@ -30,7 +30,7 @@ export const ModuleMyStudyModule: FC<any> = ({ dataParams }): ReactElement => {
           <Link
             key={index}
             href={`${pathname}/${module?.title}/${module?.id}`}
-            className="relative flex auto p-4 flex-col bg-neutral-300/30 shadow-[0_3px_22px_10px_rgba(229, 229, 229, 1)] text-start rounded-lg"
+            className="relative flex auto p-4 m-2 lg:m-0 flex-col bg-white shadow-lg text-start rounded-lg"
           >
             {module?.is_all_video_seen && (
               <div className="absolute top-7 right-7 w-5 h-5">
@@ -40,8 +40,9 @@ export const ModuleMyStudyModule: FC<any> = ({ dataParams }): ReactElement => {
             <div className="flex flex-col p-4">
               <h1 className="font-bold text-xl">{module?.title}</h1>
 
-              <p className="text-md text-gray-600 py-4">
-                Pertemuan {sessionIndex} |{' '}
+              <p className="text-md flex flex-col md:flex-row gap-2 text-gray-600 py-4">
+                Pertemuan {sessionIndex}
+                <span className='max-md:hidden block'>|</span>
                 <span className="text-gray-400">{module?.description}</span>
               </p>
               <div className="flex gap-3">
@@ -58,7 +59,7 @@ export const ModuleMyStudyModule: FC<any> = ({ dataParams }): ReactElement => {
                       fill="#3EB449"
                     />
                   </svg>
-                  <p>{module?.total_videos} video</p>
+                  <p>{module?.total_videos} Video</p>
                 </div>
                 <div className="flex gap-3 text-black px-2 py-2 my-[10px] text-[12px] rounded-[5px] bg-yellow-100">
                   <svg

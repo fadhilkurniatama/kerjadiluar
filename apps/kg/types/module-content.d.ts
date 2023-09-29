@@ -1,4 +1,4 @@
-import { TMetaResponse, TMetaResponseSingle } from "@kampus-gratis/utils";
+import { TMetaResponse, TMetaResponseSingle } from '@kampus-gratis/utils';
 
 export type ConfirmModulTypes = {
   setConfirmModul: (val: boolean) => void;
@@ -54,6 +54,7 @@ export type TModuleContentItem = {
   description: string;
   module_moduleVideos: TModuleModuleVideo[];
   module_moduleDocuments: TModuleModuleDocument[];
+  status: string;
 };
 
 type TWatchedVideoProgressItem = {
@@ -66,7 +67,8 @@ type TWatchedVideoProgressItem = {
 };
 
 export type TModuleContentResponse = TMetaResponseSingle<TModuleContentItem>;
-export type TWatchedVideoProgressReponse = TMetaResponseSingle<TWatchedVideoProgressItem>;
+export type TWatchedVideoProgressReponse =
+  TMetaResponseSingle<TWatchedVideoProgressItem>;
 
 type TModuleResumeItem = {
   student_id: string;

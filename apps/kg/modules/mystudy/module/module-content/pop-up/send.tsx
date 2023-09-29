@@ -20,8 +20,6 @@ export const ModulePopup: FC<{ moduleId: string }> = ({
       id: moduleId,
       req: { module_answer: inputRef.current?.value as string },
     };
-    // console.log(payload.id)
-    // console.log(payload.req)
     mutate(payload);
     setPopupStatus(false);
     setConfirmModul(true);

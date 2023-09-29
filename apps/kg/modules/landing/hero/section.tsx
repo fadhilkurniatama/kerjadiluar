@@ -33,18 +33,15 @@ const HeroSection: FC = () => {
                   </Button>
                 </div>
               </div>
-              <div className="w-full md:w-full md:flex md:justify-center lg:w-1/2">
-                <Image
-                  src="/images/hero-image.png"
-                  alt="hero image"
-                  // loading="lazy"
-                  sizes="100vw"
-                  width={0}
-                  height={0}
-                  priority={true}
-                  style={{ width: '500px', height: 'auto' }}
-                />
-              </div>
+              <Image
+                width={0}
+                height={0}
+                src="/images/hero-image.png"
+                sizes="100vw"
+                alt=""
+                style={{ width: '500px', height: 'auto' }}
+              />
+              <div className="w-full md:w-full md:flex md:justify-center lg:w-1/2"></div>
             </div>
           </div>
         </div>

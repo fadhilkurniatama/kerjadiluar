@@ -1,6 +1,7 @@
 import { FC, ReactElement } from 'react';
 import Image, { StaticImageData } from 'next/image';
 import { AssigmentProps } from '../../types/assigment';
+import Link from 'next/link';
 
 export const Assigment: FC<AssigmentProps> = ({
   titleAssigment,
@@ -8,6 +9,8 @@ export const Assigment: FC<AssigmentProps> = ({
   date,
   time,
   titleCourse,
+  courseId,
+  assignmentId,
   bgLine,
   classNameCategory,
   imgAssigment,
@@ -21,9 +24,13 @@ export const Assigment: FC<AssigmentProps> = ({
         />
         <div className=" basis-3/4">
           <div className="banner px-8 py-9">
-            <h1 className="text-[20px] font-[700] dark:text-gray-600 ">
+            {/* belom fix */}
+            <Link
+              href={`/studi-ku/${titleCourse}/${courseId}/tugas/${assignmentId}`}
+              className="text-[20px] font-[700] dark:text-gray-600 cursor-pointer"
+            >
               {titleAssigment}
-            </h1>
+            </Link>
             <p className="text-[#A3A3A3] font-[400] text-[16px] mt-3">
               {titleCourse}
             </p>

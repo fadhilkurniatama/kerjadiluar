@@ -1,0 +1,59 @@
+import { FC, Fragment, ReactElement } from 'react';
+// import { DiscussionPostOption } from "./post/option";
+// import { useGetCommentById } from "./hooks";
+// import { ReplySection } from "./ReplySection";
+import { DiscussionCard } from '../discussionCard';
+import { DiscussionPostOption } from '../discussionPostOption';
+import { useGetCommentById } from '../../../hooks/ruang-diskusi/hooks';
+import { TDiscussionComment } from '../../../types/ruang-diskusi';
+type TCommentProps = {
+  id: string;
+};
+
+export const CommentSection: FC<TCommentProps> = ({ id }): ReactElement => {
+  const { data } = useGetCommentById(id);
+  const listCommentData = data?.data.discussion_comments;
+
+  function daysAgo(days: string) {
+    const today = new Date();
+    const msInDay = 24 * 60 * 60 * 1000;
+    const createdOn = new Date(days);
+    createdOn.setHours(0, 0, 0, 0);
+    today.setHours(0, 0, 0, 0);
+    return String((+today - +createdOn) / msInDay);
+  }
+
+  console.log(listCommentData);
+
+  return (
+    <Fragment>
+      {listCommentData?.map((comment: TDiscussionComment, index: number) => {
+        return (
+          <section key={index} className="pl-6 mb-10 md:pl-8 lg:pl-14">
+            <DiscussionCard
+              avatar={comment.author.avatar}
+              hasImage={comment.image ? true : false}
+              countLikes={comment.likes}
+              time={comment.time_elapsed}
+              // time={`${daysAgo(comment.created_at)} Hari yang lalu`}
+              type="comment"
+              userName={comment.author.full_name}
+              text={comment.content}
+              imgSource={comment.image}
+              option={
+                <DiscussionPostOption
+                  id={`test id ${(index + 1) as unknown as string}`}
+                />
+              }
+            >
+              <h1 className="mb-6 text-sm font-bold md:mb-8 lg:mb-10 text-[#106FA4]">
+                {comment?.replies} balasan
+              </h1>
+              {/* <ReplySection data={comment.comment_replies} /> */}
+            </DiscussionCard>
+          </section>
+        );
+      })}
+    </Fragment>
+  );
+};

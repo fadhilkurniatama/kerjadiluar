@@ -1,7 +1,7 @@
 export const assignmentBreadCumbs = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Dashboard',
+    link: '/dashboard',
   },
   {
     name: 'Penugasan',

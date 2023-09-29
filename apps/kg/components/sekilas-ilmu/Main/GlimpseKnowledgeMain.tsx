@@ -37,7 +37,7 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
   const searchParams = useSearchParams();
   const page = searchParams.get('page') || '1';
 
-  console.log('page di params', page);
+  // console.log('page di params', page);
 
   const { data: articleData, refetch: refetchArticle } = useGetArticle(
     Number(page),
@@ -148,7 +148,7 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
       return router.push('/auth/login') as any;
     }
 
-    console.log(session);
+    // console.log(session);
 
     if (favoriteDataisLoading) {
       // Data is still loading

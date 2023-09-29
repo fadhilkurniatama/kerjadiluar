@@ -6,7 +6,6 @@ import { FooterDesc } from './desc';
 import { FooterIcons } from './icons';
 import { FooterLinks } from './links';
 import { FooterAddress } from './address';
-import { AiFillCopyrightCircle } from 'react-icons/ai';
 import FooterCredit from '../footer-credit/footer-credit';
 
 export const LayoutFooter: FC = (): ReactElement => {

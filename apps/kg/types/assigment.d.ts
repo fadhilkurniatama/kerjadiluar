@@ -1,4 +1,5 @@
 import { TMetaResponse } from '@kampus-gratis/utils';
+import { StaticImageData } from 'next/image';
 
 type TAssignmentUser = {
   assignment_id: string;
@@ -9,6 +10,27 @@ type TAssignmentUser = {
   progress_type: string;
   progress_timestamp_taken: string;
   progress_deadline: string;
+  subject_name: string;
 };
 
 export type TMyAssignmentResponse = TMetaResponse<TAssignmentUser>;
+export interface AssigmentProps {
+  titleAssigment?: string;
+  category?: string;
+  date?: string;
+  time?: string;
+  titleCourse?: string;
+  bgLine?: string;
+  classNameCategory?: string;
+  imgAssigment?: StaticImageData;
+  alt?: string;
+}
+
+export type CrumbItem = {
+  link: string;
+  name: string;
+};
+
+export type BreadCrumbProps = {
+  items: CrumbItem[];
+};

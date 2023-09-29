@@ -71,13 +71,12 @@ export type TRefreshTokenPayload = {
   refresh_token: string;
 };
 
-export type TRefreshTokenResponse = {
-  data: {
-    token: {
-      access_token: string;
-    };
-  };
-};
+export interface DataRefreshToken {
+  access_token: string;
+  refresh_token: string;
+}
+
+export type TRefreshTokenResponse = TMetaResponseSingle<DataRefreshToken>;
 
 export type TResetPasswordVerifyResponse = {
   data: {

@@ -96,12 +96,12 @@ export const StudyProgram: FC<StudyProgramProps> = ({ id: id_fakultas }) => {
               <div className="hidden w-auto h-auto p-1 bg-gray-100 rounded-full lg:flex dark:bg-gray-600 lg:p-4">
                 <Image
                   src={'/icons/rencana-studi/data-kosong.png'}
-                  width={200}
-                  height={200}
+                  width={250}
+                  height={250}
                   alt="simulasi-null"
                 />
               </div>
-              <h1 className="text-xl font-bold">
+              <h1 className="text-xl font-bold mt-5">
                 Tidak Ada Data Program Studi
               </h1>
             </div>

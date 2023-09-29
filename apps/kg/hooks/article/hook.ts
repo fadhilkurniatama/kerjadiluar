@@ -18,7 +18,7 @@ export const useGetArticle = (
   search: string
 ): UseQueryResult<TArticleResponse, TMetaErrorResponse> =>
   useQuery({
-    queryKey: ['article-get'],
+    queryKey: ['article-get', page, limit, search],
     queryFn: async () => await articleGetRequest(page, limit, search),
   });
 
@@ -104,12 +104,8 @@ export const useGetArticleFavorite = (
     enabled: !!session,
     queryKey: ['article-get-favorite'],
     queryFn: async () => {
-      try {
         const response = await articleFavoriteGetRequest(page, limit, search);
         return response;
-      } catch (error) {
-       
-      }
     },
   });
 };

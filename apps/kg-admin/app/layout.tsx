@@ -1,6 +1,7 @@
 import './global.css';
 import { Montserrat } from 'next/font/google';
 import { Provider } from './utils/Provider';
+import BaseLayout from '@/modules/base/BaseLayout';
 
 export const metadata = {
   title: 'Welcome to kg-admin',

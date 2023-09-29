@@ -33,6 +33,7 @@ export const MitraPenyaluranKerja: FC = (): ReactElement => {
               {jobListData?.map((item: any, index: number) => (
                 <CardJobList
                   key={index}
+                  slug={item.id}
                   title={item.position}
                   desc={item.company}
                   image={item.company_logo as unknown as StaticImageData}

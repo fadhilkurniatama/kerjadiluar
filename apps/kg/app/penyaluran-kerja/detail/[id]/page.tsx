@@ -13,7 +13,7 @@ const StudyPlanPage: NextPage = (): ReactElement => {
     <ErrorBoundary fallback={<>Error was happenned</>}>
       <BaseLayout>
         <BreadCrumb items={detailPenyaluranKerja} />
-        <div className=" bg-neutral-100">
+        <div className=" bg-neutral-50">
           <JobDetail />
         </div>
         <FooterCredit />

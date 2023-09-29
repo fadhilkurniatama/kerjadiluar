@@ -1,5 +1,3 @@
-import { StaticImageData } from 'next/image';
-
 export type TPenyaluranKerjaData = {
   id?: string;
   position?: string;
@@ -18,25 +16,25 @@ export type TPenyaluranKerjaData = {
   closing_date?: string;
 };
 
-// export type TPenyaluranKerjaDataById = {
-//   data: {
-//     id?: string;
-//     position?: string;
-//     company?: string;
-//     company_logo?: StaticImageData;
-//     location?: string;
-//     min_salary?: number;
-//     max_salary?: number;
-//     workhour_start?: string;
-//     workhour_end?: string;
-//     workday?: string[];
-//     experience?: string;
-//     description?: string[];
-//     type?: string;
-//     tag?: string;
-//     closing_date?: string;
-//   };
-// };
+export type TPenyaluranKerjaDataById = {
+  data: {
+    id?: string;
+    position?: string;
+    company?: string;
+    company_logo?: StaticImageData | undefined;
+    location?: string;
+    min_salary?: number;
+    max_salary?: number;
+    workhour_start?: string;
+    workhour_end?: string;
+    workday?: string[];
+    experience?: string;
+    description?: string[];
+    type?: string;
+    tag?: string;
+    closing_date?: string;
+  };
+};
 
 export type TPenyaluranKerjaResponse = {
   meta: {
@@ -65,3 +63,12 @@ export interface CardJobListProps {
   type?: string;
   time?: string;
 }
+
+// export interface StaticImageData {
+//   src: string;
+//   height: number;
+//   width: number;
+//   blurDataURL?: string;
+//   blurWidth?: number;
+//   blurHeight?: number;
+// }

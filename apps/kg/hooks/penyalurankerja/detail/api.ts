@@ -7,7 +7,7 @@ import {
 
 export const jobGetByIdRequest = async (
   id: string | number
-): Promise<TPenyaluranKerjaData> => {
+): Promise<TPenyaluranKerjaResponse> => {
   const { data } = await api.get(`${JOB}/${id}`);
   return data;
 };

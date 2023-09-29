@@ -91,6 +91,7 @@ export const DiscussionContent: FC = (): ReactElement => {
                     discussion_id={discussion.id}
                     id={discussion.id as unknown as string}
                     author_id={discussion.user_id}
+                    comment_id=""
                     type="discussion"
                   />
                 }
@@ -100,7 +101,7 @@ export const DiscussionContent: FC = (): ReactElement => {
                   <h1 className="mb-6 text-sm font-bold md:mb-8 lg:mb-10 text-[#106FA4]">
                     {discussion?.comments} balasan
                   </h1>
-                  <CommentSection id={discussion.id} />
+                  <CommentSection id={discussion.id} key={index} />
                 </section>
               </DiscussionCard>
             </div>
@@ -115,7 +116,12 @@ export const DiscussionContent: FC = (): ReactElement => {
       >
         {getSelectedOption === 'create' && <PostCreateModal />}
         {getSelectedOption === 'editDiscussion' && <PostEditModal />}
-        {getSelectedOption === 'editComment' && <PostEditCommentModal />}
+        {getSelectedOption === 'editComment' && (
+          <PostEditCommentModal type="comment" />
+        )}
+        {getSelectedOption === 'editReply' && (
+          <PostEditCommentModal type="reply" />
+        )}
         {getSelectedOption === 'reportDiscussion' && (
           <PostReportModal type="discussion" />
         )}
@@ -128,6 +134,9 @@ export const DiscussionContent: FC = (): ReactElement => {
         )}
         {getSelectedOption === 'deleteComment' && (
           <DeleteConfirmationModal type="comment" />
+        )}
+        {getSelectedOption === 'deleteReply' && (
+          <DeleteConfirmationModal type="reply" />
         )}
       </Modal>
     </div>

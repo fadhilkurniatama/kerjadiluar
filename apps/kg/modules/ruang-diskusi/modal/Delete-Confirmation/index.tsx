@@ -7,6 +7,7 @@ import { useForm } from 'react-hook-form';
 import {
   useDeleteComment,
   useDeleteDiscussion,
+  useDeleteReply,
 } from '../../../../hooks/ruang-diskusi/hooks';
 import { useQueryClient } from '@tanstack/react-query';
 import { TDeleteConfirmationProps } from './types';
@@ -21,9 +22,17 @@ export const DeleteConfirmationModal: FC<TDeleteConfirmationProps> = ({
     getSeletedPostId as string
   );
 
-  const { mutate: mutateComment, isSuccess: successComment } = useDeleteComment(
-    getSeletedPostId as string
-  );
+  const {
+    mutate: mutateComment,
+    isSuccess: successComment,
+    isLoading: isLoadingComment,
+  } = useDeleteComment(getSeletedPostId as string);
+
+  const {
+    mutate: mutateReply,
+    isSuccess: isSuccessReply,
+    isLoading: isLoadingReply,
+  } = useDeleteReply(getSeletedPostId as string);
 
   const handleSubmit = async () => {
     await mutate({
@@ -32,23 +41,53 @@ export const DeleteConfirmationModal: FC<TDeleteConfirmationProps> = ({
         setOptionOpen(false);
       },
     });
+    setOptionOpen(false);
   };
 
-  if (isSuccess) {
-    queryClient.invalidateQueries(['get-all-discussion']);
-    setOptionOpen(false);
-  }
+  // if (isSuccess) {
+  //   setOptionOpen(false);
+  //   queryClient.invalidateQueries(['get-all-discussion']);
+  // }
 
   const handleSubmitComment = async () => {
     await mutateComment({
       onSuccess: () => {
-        queryClient.invalidateQueries([
-          'comment-get-by-id',
-          getSeletedPostId as string,
-        ]);
+        console.log(`success`);
+        // queryClient.invalidateQueries([
+        //   'comment-get-by-id',
+        //   getSeletedPostId as string,
+        // ]);
+      },
+      onSettled: async () => {
+        console.log(`settled`);
+        // setOptionOpen(false);
+      },
+    });
+    setOptionOpen(false);
+    // if (successComment) {
+    //   setOptionOpen(false);
+    //   queryClient.invalidateQueries([
+    //     'comment-get-by-id',
+    //     getSeletedPostId as string,
+    //   ]);
+    // }
+  };
+
+  const handleSubmitReply = async () => {
+    await mutateReply({
+      onSuccess: () => {
+        queryClient.invalidateQueries(['get-all-discussion']);
         setOptionOpen(false);
       },
     });
+    setOptionOpen(false);
+    // if (isSuccessReply) {
+    //   setOptionOpen(false);
+    //   queryClient.invalidateQueries([
+    //     'comment-get-by-id',
+    //     getSeletedPostId as string,
+    //   ]);
+    // }
   };
 
   return (
@@ -60,16 +99,30 @@ export const DeleteConfirmationModal: FC<TDeleteConfirmationProps> = ({
         <h1 className="text-lg font-bold text-neutral-800">Konfirmasi</h1>
         <p className="w-full mb-4 text-sm text-center ">
           {`Apakah anda ingin menghapus ${
-            type === 'discussion' ? 'postingan' : 'komentar'
+            type === 'discussion'
+              ? 'postingan'
+              : type === 'comment'
+              ? 'komentar'
+              : 'balasan'
           }  ini?`}
         </p>
         <section className="flex w-full gap-6">
           <Button
             type="button"
             className="py-2.5 w-full text-sm font-bold transition-colors ease-in-out relative z-10 rounded-md duration-300  border-2 border-version2-500 flex items-center justify-center gap-2 bg-neutral-50 text-version2-500 hover:border-version2-300 hover:bg-neutral-100 hover:text-version2-400 "
-            onClick={type === 'discussion' ? handleSubmit : handleSubmitComment}
+            onClick={
+              type === 'discussion'
+                ? handleSubmit
+                : type === 'comment'
+                ? handleSubmitComment
+                : handleSubmitReply
+            }
           >
-            {isLoading ? <h1>Sedang menghapus</h1> : <h1>Ya, hapus</h1>}
+            {isLoading || isLoadingComment || isLoadingReply ? (
+              <h1>Sedang menghapus</h1>
+            ) : (
+              <h1>Ya, hapus</h1>
+            )}
           </Button>
           <Button
             type="button"

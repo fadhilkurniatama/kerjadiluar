@@ -46,7 +46,7 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
         })
       : await mutateLikeComment({
           onSuccess: () => {
-            queryClient.invalidateQueries(['comment-get-by-id']);
+            queryClient.invalidateQueries(['get-all-discussion']);
           },
         });
   };
@@ -55,16 +55,12 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
     queryClient.invalidateQueries(['get-all-discussion']);
   }
 
-  if (isSuccessLikeComment) {
-    queryClient.invalidateQueries(['comment-get-by-id']);
-  }
-
   return (
     <Fragment>
       <div
         className={`${
           type === 'post' ? 'bg-neutral-50' : 'bg-neutral-100'
-        } px-5 md:px-8 lg:px-10 py-5 mb-3  border-neutral-100 border-2 rounded-md shadow-sm`}
+        } px-5 md:px-8 lg:px-10 py-5 mb-1  border-neutral-100 border-2 rounded-md shadow-sm`}
       >
         <div className="relative flex justify-between">
           <section className="flex items-center gap-4 mb-6 border-neutral-100/60">
@@ -156,10 +152,10 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
         </section>
       </div>
       <section
-        className={`w-full gap-5 mb-3 border-2 rounded-md shadow-sm border-neutral-10 ${
+        className={`w-full mb-1 border-2 rounded-md shadow-sm border-neutral-10 ${
           isOptionOpen && getSelectedPostId === id
             ? 'block max-h-[1000px] transition-all duration-500 opacity-100 ease-in-out translate-y-0'
-            : 'none max-h-0 transition-all duration-300 opacity-0 ease-out -translate-y-12 '
+            : 'none  max-h-0 transition-all duration-300 opacity-0 ease-out -translate-y-12 '
         }`}
       >
         <CommentInput id={id} type={type === 'post' ? 'comment' : 'reply'} />

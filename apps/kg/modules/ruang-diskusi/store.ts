@@ -35,6 +35,11 @@ export const selectedCommentId = atom({
   default: '',
 });
 
+export const selectedReplyId = atom({
+  key: 'reply-id',
+  default: '',
+});
+
 export const isCommentInputOpen = atom({
   key: 'comment-input-opened',
   default: false,

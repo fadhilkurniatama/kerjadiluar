@@ -16,6 +16,7 @@ import {
   DISCUSSION_FORUM_REPORT,
   DISCUSSION_LIKE,
   DISCUSSION_LIKE_COMMENT,
+  DISCUSSION_LIKE_REPLY,
   DISCUSSION_REPLY,
   TMetaResponseSingle,
 } from '@kampus-gratis/utils';
@@ -201,6 +202,43 @@ export const CreateReply = async (
       'Content-Type': 'multipart/form-data',
     },
     data: serialize(payload),
+  });
+  return data;
+};
+
+export const UpdateReply = async (
+  id: string,
+  payload: TCommentsPayload
+): Promise<TCommentsPayload> => {
+  const { data } = await api({
+    method: 'put',
+    url: `${DISCUSSION_REPLY}/${id}`,
+    headers: {
+      'Content-Type': 'multipart/form-data',
+    },
+    data: serialize(payload),
+  });
+  return data;
+};
+
+export const DeleteReply = async (id: string): Promise<TCommentResponse> => {
+  const { data } = await api({
+    method: 'delete',
+    url: `${DISCUSSION_REPLY}/${id}`,
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  });
+  return data;
+};
+
+export const LikeReply = async (id: string): Promise<TCommentResponse> => {
+  const { data } = await api({
+    method: 'post',
+    url: `${DISCUSSION_LIKE_REPLY}/${id}`,
+    headers: {
+      'Content-Type': 'application/json',
+    },
   });
   return data;
 };

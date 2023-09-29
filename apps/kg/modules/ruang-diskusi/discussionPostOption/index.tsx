@@ -11,12 +11,14 @@ import {
   selectedCommentId,
   selectedOption,
   selectedPostId,
+  selectedReplyId,
 } from '../store';
 import { useProfile } from '../../../hooks/profile/hook';
 
 export const DiscussionPostOption: FC<TSelectedOptionId> = ({
   id,
   discussion_id,
+  comment_id,
   author_id,
   type,
 }): ReactElement => {
@@ -46,7 +48,8 @@ export const DiscussionPostOption: FC<TSelectedOptionId> = ({
               option: 'deleteDiscussion',
             },
           ])
-        : (options = [
+        : type === 'comment'
+        ? (options = [
             ...options,
             {
               title: 'Edit',
@@ -58,6 +61,19 @@ export const DiscussionPostOption: FC<TSelectedOptionId> = ({
               icon: <MdDelete className="text-warning-500" />,
               option: 'deleteComment',
             },
+          ])
+        : (options = [
+            ...options,
+            {
+              title: 'Edit',
+              icon: <BsPencilFill className="text-version3-400" />,
+              option: 'editReply',
+            },
+            {
+              title: 'Delete',
+              icon: <MdDelete className="text-warning-500" />,
+              option: 'deleteReply',
+            },
           ]);
     }
   }
@@ -66,6 +82,7 @@ export const DiscussionPostOption: FC<TSelectedOptionId> = ({
   const setOptionOpen = useSetRecoilState(isModalOpen);
   const setSelectedPosId = useSetRecoilState(selectedPostId);
   const setSelectedCommentId = useSetRecoilState(selectedCommentId);
+  const setSelectedReplyId = useSetRecoilState(selectedReplyId);
 
   return (
     <div className="z-50">
@@ -99,11 +116,16 @@ export const DiscussionPostOption: FC<TSelectedOptionId> = ({
                 }
                 onClick={() => {
                   {
-                    option === 'editComment'
+                    option === 'editComment' || option === 'editReply'
                       ? setSelectedPosId(discussion_id)
                       : setSelectedPosId(id);
                   }
-                  setSelectedCommentId(id);
+                  {
+                    option === 'editReply'
+                      ? setSelectedCommentId(comment_id)
+                      : setSelectedCommentId(id);
+                  }
+                  setSelectedReplyId(id);
                   setSeletedOption(option);
                   setOptionOpen(true);
                 }}

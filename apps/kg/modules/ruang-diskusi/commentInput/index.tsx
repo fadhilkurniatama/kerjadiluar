@@ -107,8 +107,8 @@ export const CommentInput: FC<TCommentInputProps> = ({ id, type }) => {
   });
 
   return (
-    <div>
-      <form onSubmit={onSubmit}>
+    <div className="h-fit">
+      <form onSubmit={onSubmit} className="h-fit">
         <div>
           <div className="flex items-center justify-between w-full gap-4 px-3 py-3 rounded-md bg-neutral-100 text-neutral-500 z-40">
             <Controller
@@ -154,9 +154,9 @@ export const CommentInput: FC<TCommentInputProps> = ({ id, type }) => {
           </div>
         </div>
         <section
-          className={`border-[1px] p-2 -mt-2 border-neutral-300 rounded-md flex flex-col justify-center items-center m-4 gap-2 ${
+          className={`border-[1px] border-neutral-300 rounded-md flex flex-col justify-center items-center ${
             isImageOpen && getSelectedPostId === id
-              ? 'block max-h-[1000px] transition-all duration-500 opacity-100 ease-in-out translate-y-3'
+              ? 'block max-h-[1000px] transition-all duration-500 opacity-100 ease-in-out translate-y-3 p-2 m-4 -mt-2'
               : 'none max-h-0 transition-all duration-300 opacity-0 ease-out -translate-y-12'
           }`}
         >

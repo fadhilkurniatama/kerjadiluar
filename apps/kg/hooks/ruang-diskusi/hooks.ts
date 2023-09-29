@@ -18,12 +18,15 @@ import {
   CreateReply,
   DeleteComment,
   DeleteDiscussion,
+  DeleteReply,
   LikeComment,
   LikeDiscussion,
+  LikeReply,
   ReportComment,
   ReportDiscussion,
   UpdateComment,
   UpdateDiscussion,
+  UpdateReply,
   getCommentByIdRequest,
   getDisscussionRequest,
 } from './request';
@@ -165,5 +168,36 @@ export const useCreateReply = (
   return useMutation({
     mutationKey: ['create-reply', id],
     mutationFn: async (payload) => await CreateReply(id, payload),
+  });
+};
+
+export const useUpdateReply = (
+  id: string
+): UseMutationResult<
+  TCommentResponse,
+  TMetaErrorResponse,
+  TCommentsPayload
+> => {
+  return useMutation({
+    mutationKey: ['update-reply', id],
+    mutationFn: async (payload) => await UpdateReply(id, payload),
+  });
+};
+
+export const useDeleteReply = (
+  id: string
+): UseMutationResult<TCommentResponse, TMetaErrorResponse> => {
+  return useMutation({
+    mutationKey: ['delete-reply', id],
+    mutationFn: async () => await DeleteReply(id),
+  });
+};
+
+export const useLikeReply = (
+  id: string
+): UseMutationResult<TCommentResponse, TMetaErrorResponse> => {
+  return useMutation({
+    mutationKey: ['like-reply', id],
+    mutationFn: async () => await LikeReply(id),
   });
 };

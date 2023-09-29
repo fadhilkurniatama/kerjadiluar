@@ -43,7 +43,7 @@ export const NavbarMobileMenu: FC<TMobileMenuProps> = ({
     <div
       className={`${
         getMobileNavbar ? 'top-0' : '-top-[100vh]'
-      } px-4 py-4 absolute left-0 lg:hidden right-0 bg-white transition-all ease-in-out duration-300`}
+      } px-4 py-4 absolute left-0 lg:hidden right-0 bg-white transition-all ease-in-out duration-300 shadow-md border-b-2 border-neutral-300`}
     >
       <section className="w-full flex justify-between pr-4 py-1.5 mb-4 pl-1">
         <Image
@@ -57,7 +57,7 @@ export const NavbarMobileMenu: FC<TMobileMenuProps> = ({
           priority
         />
         <AiOutlineClose
-          className="text-neutral-base font-bold text-xl"
+          className="text-neutral-base font-bold text-xl cursor-pointer"
           onClick={() => setMobileNavbar(!getMobileNavbar)}
         />
       </section>

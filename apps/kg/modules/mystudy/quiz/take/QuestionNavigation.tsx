@@ -1,3 +1,7 @@
+import { BiChevronLeft, BiChevronRight } from 'react-icons/bi';
+import { BsExclamationCircle } from 'react-icons/bs';
+import { FcNext, FcPrevious } from 'react-icons/fc';
+
 type TQuestionParams = {
   onPrevious: () => void;
   onUndecided: () => void;
@@ -10,24 +14,27 @@ const QuestionNavigation = ({
   onNext,
 }: TQuestionParams) => {
   return (
-    <div className="flex justify-between mb-4">
+    <div className="flex justify-center items-center gap-3 mb-4">
       <button
-        className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
+        className=" flex items-center justify-center bg-blue-500 hover:bg-blue-700 text-white font-bold py-3 px-2 w-[160px] rounded"
         onClick={onPrevious}
       >
-        Previous
+        <BiChevronLeft className="w-6 h-6 inline-block mr-1 text-white" />
+        Sebelumnya
       </button>
       <button
-        className="bg-yellow-500 hover:bg-yellow-700 text-white font-bold py-2 px-4 rounded"
+        className=" flex items-center justify-center bg-yellow-500 hover:bg-yellow-700 text-white font-bold py-3 px-2 w-[160px] rounded"
         onClick={onUndecided}
       >
-        Undecided
+        <BsExclamationCircle className="w-6 h-6 inline-block mr-2 text-white" />
+        Ragu-ragu
       </button>
       <button
-        className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
+        className=" flex items-center justify-center bg-blue-500 hover:bg-blue-700 text-white font-bold py-3 px-2 w-[160px] rounded"
         onClick={onNext}
       >
-        Next
+        Selanjutnya
+        <BiChevronRight className="w-6 h-6 inline-block ml-1 text-white" />
       </button>
     </div>
   );

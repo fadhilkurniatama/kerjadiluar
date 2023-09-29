@@ -1,5 +1,7 @@
 'use client';
 
+import { translateIndex } from '../../../../utils/quizFunction';
+
 type TMultipleChoiceQuestion = {
   question: string;
   answers: { id: string; answer: string }[];
@@ -15,22 +17,6 @@ const MultipleChoiceQuestion = ({
   onAnswerClick,
   currentQuestion,
 }: TMultipleChoiceQuestion) => {
-  const translateIndex = (index: string) => {
-    switch (index) {
-      case '0':
-        return 'a';
-      case '1':
-        return 'b';
-      case '2':
-        return 'c';
-      case '3':
-        return 'd';
-      case '4':
-        return 'e';
-      default:
-        return 'f';
-    }
-  };
   return (
     <div className="text-center flex flex-col items-center justify-center  mb-4">
       <p className="font-semibold text-xl  mb-10">

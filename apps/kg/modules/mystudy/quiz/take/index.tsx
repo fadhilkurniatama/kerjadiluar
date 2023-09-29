@@ -1,7 +1,6 @@
 'use client';
 
-import { TQuizQuestionsAnswers, TQuizTakeItem } from '../../../../types/quiz';
-import { useGetQuizTakeById } from '../../../../hooks/mystudy/quiz/hook';
+import { TQuizTakeItem } from '../../../../types/quiz';
 import { FC, useState } from 'react';
 import MultipleChoiceQuestion from './MultipleChoiceQuestion';
 import QuestionNavigation from './QuestionNavigation';

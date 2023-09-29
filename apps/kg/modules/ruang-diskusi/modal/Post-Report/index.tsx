@@ -15,6 +15,7 @@ import { Button, TextField } from '@kampus-gratis/components/atoms';
 import {
   useReportComment,
   useReportDiscussion,
+  useReportReply,
 } from '../../../../hooks/ruang-diskusi/hooks';
 import { useQueryClient } from '@tanstack/react-query';
 import { TPostReportProps } from './types';
@@ -88,6 +89,7 @@ export const PostReportModal: FC<TPostReportProps> = ({
   const queryClient = useQueryClient();
   const { mutate } = useReportDiscussion(getSeletedPostId);
   const { mutate: mutateComment } = useReportComment(getSeletedPostId);
+  const { mutate: mutateReply } = useReportReply(getSeletedPostId);
 
   const handleReport = async () => {
     const reportPayload = {
@@ -105,7 +107,20 @@ export const PostReportModal: FC<TPostReportProps> = ({
               setSelectedOption('reportSuccess');
             },
           })
-        : mutateComment(reportPayload, {
+        : type === 'discussion'
+        ? mutateComment(reportPayload, {
+            onSuccess: () => {
+              queryClient.invalidateQueries([
+                'comment-get-by-id',
+                getSeletedPostId,
+              ]);
+              // setOptionOpen(false);
+              setReportDetailValue('');
+              setReportDetail('');
+              setSelectedOption('reportSuccess');
+            },
+          })
+        : mutateReply(reportPayload, {
             onSuccess: () => {
               queryClient.invalidateQueries(['comment-get-by-id']);
               // setOptionOpen(false);

@@ -26,5 +26,7 @@ export const config = {
     '/penugasan/:path*',
     '/acara-kampus',
     '/acara-kampus/:path*',
+    '/studi-ku',
+    '/studi-ku/:path*',
   ],
 };

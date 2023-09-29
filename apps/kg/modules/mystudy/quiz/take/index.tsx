@@ -1,25 +1,20 @@
 'use client';
 
-import { TQuizQuestionsAnswers } from '../../../../types/quiz';
+import { TQuizQuestionsAnswers, TQuizTakeItem } from '../../../../types/quiz';
 import { useGetQuizTakeById } from '../../../../hooks/mystudy/quiz/hook';
 import { FC, useState } from 'react';
 import MultipleChoiceQuestion from './MultipleChoiceQuestion';
 import QuestionNavigation from './QuestionNavigation';
 import QuestionList from './QuestionList';
+import { quizTempData } from '../../../../utils/quizFunction';
 
 type TId = {
   id: string;
 };
 
-type TUserAnswers = {
-  question: string;
-  answer: string;
-  isDoubt: boolean;
-};
-
 export const QuizTakeModule: FC<TId> = ({ id }) => {
-  const { data: quiz } = useGetQuizTakeById(id);
-  const data = quiz?.data;
+  // const { data: quiz } = useGetQuizTakeById(id);
+  const data = quizTempData as TQuizTakeItem;
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState(() => {
     if (data) {
@@ -61,17 +56,18 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
     setCurrentQuestion(index);
   };
 
-  console.log(data);
+  console.log(selectedAnswers);
 
   return (
     <div className="bg-white py-14 px-10 rounded-lg flex md:gap-5 lg:gap-10">
-      <div className="border-neutral-300 border-[1px] rounded-2xl p-8">
-        <div className="w-3/4 pr-4">
+      <div className="flex gap-8 w-full">
+        <div className="flex flex-col p-8 border-neutral-300 border-[1px] rounded-2xl w-3/4">
           <MultipleChoiceQuestion
             question={data?.questions_answers[currentQuestion]?.question}
             answers={data?.questions_answers[currentQuestion]?.answers}
             selectedAnswer={selectedAnswers[currentQuestion]}
             onAnswerClick={handleAnswerClick}
+            currentQuestion={currentQuestion}
           />
           <QuestionNavigation
             onPrevious={handlePrevious}

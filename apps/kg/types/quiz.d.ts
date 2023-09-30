@@ -58,37 +58,7 @@ export type TQuizSubmitItem = {
 
 export type TQuizSubmitResponse = TMetaResponseSingle<TQuizSubmitItem>;
 
-export type TQuestion = {
-  id: number;
-  question: string;
-  choices: array<string>;
-  rightAnswer: string;
+export type TUseRemaingTimeQuiz = {
+  getRemainingTime: number;
+  setRemainingTime: (val: number) => void;
 };
-
-export type TuseQuizQuestion = {
-  setQuestionsData: (val: Array<TQuizQuestionsAnswers>) => void;
-  getQuestionsData: Array<TQuizQuestionsAnswers>;
-};
-
-export type TuseQuizRequestSubmit = {
-  setQuizRequestSubmit: (val: Array<TQuizRequestSubmit>) => void;
-  getQuizRequestSubmit: Array<TQuizRequestSubmit>;
-};
-
-export type TuseCurrentQuizNumber = {
-  setCurrNumber: (val: number) => void;
-  getCurrNumber: number;
-};
-
-export type TAlreadyReturnQuiz = {
-  status: boolean;
-};
-
-export type WindowScrollReturnTypes = {
-  isScrollY: string;
-};
-
-export interface TSize {
-  width: number | undefined;
-  height: number | undefined;
-}

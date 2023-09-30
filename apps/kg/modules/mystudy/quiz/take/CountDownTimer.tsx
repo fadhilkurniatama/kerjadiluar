@@ -1,7 +1,6 @@
 'use client';
 
 import { BsExclamationCircleFill } from 'react-icons/bs';
-import { TQuizQuestionsAnswers } from '../../../../types/quiz';
 import React, { useEffect, useState } from 'react';
 
 const CountdownTimer: React.FC<{ duration: number }> = ({ duration }) => {

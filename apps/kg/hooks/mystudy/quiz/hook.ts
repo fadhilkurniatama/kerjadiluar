@@ -12,12 +12,15 @@ import {
   TQuizSubmitPayload,
   TQuizSubmitResponse,
   TQuizTakeResponse,
+  TUseRemaingTimeQuiz,
 } from '../../../types/quiz';
 import {
   quizDescGetRequest,
   quizSubmitRequest,
   quizTakeGetRequest,
 } from './request';
+import { useRecoilState } from 'recoil';
+import { remainingTime } from '../../../recoil/atoms/quiz';
 
 export const useGetQuizDescById = (
   id: string | number
@@ -47,3 +50,12 @@ export const useSubmitQuiz = (): UseMutationResult<
     mutationKey: ['submit-quiz'],
     mutationFn: async (payload) => await quizSubmitRequest(payload),
   });
+
+export const useRemainingTimeQuiz = (): TUseRemaingTimeQuiz => {
+  const [get, set] = useRecoilState(remainingTime);
+
+  return {
+    setRemainingTime: (val: number) => set(val),
+    getRemainingTime: get,
+  };
+};

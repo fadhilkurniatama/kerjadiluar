@@ -1,17 +1,36 @@
+'use client';
+
 import { BsExclamationCircleFill } from 'react-icons/bs';
 import { TQuizQuestionsAnswers } from '../../../../types/quiz';
 import React, { useEffect, useState } from 'react';
 
-interface TQuizTakeItem {
-  type: string;
-  duration: number;
-  questions_answers: Array<TQuizQuestionsAnswers>;
-}
+const CountdownTimer: React.FC<{ duration: number }> = ({ duration }) => {
+  const [remainingTime, setRemainingTime] = useState(duration);
 
-const CountdownTimer: React.FC<{ quizData: TQuizTakeItem }> = ({
-  quizData,
-}) => {
-  const [remainingTime, setRemainingTime] = useState(quizData.duration);
+  useEffect(() => {
+    setRemainingTime(() => {
+      if (typeof window !== 'undefined') {
+        const storedEndTime = localStorage.getItem('endTime');
+
+        if (storedEndTime) {
+          const endTime = parseInt(storedEndTime, 10);
+          const currentTime = Date.now();
+
+          if (endTime > currentTime) {
+            // Calculate the remaining time based on the stored end time
+            return Math.floor((endTime - currentTime) / 1000);
+          }
+        }
+
+        // If there's no stored end time or it has expired, set a new end time
+        const newEndTime = Date.now() + duration * 1000;
+        localStorage.setItem('endTime', newEndTime.toString());
+        return duration;
+      } else {
+        return duration;
+      }
+    });
+  }, [duration]);
 
   useEffect(() => {
     const timerInterval = setInterval(() => {

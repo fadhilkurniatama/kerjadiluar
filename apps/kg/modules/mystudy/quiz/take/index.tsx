@@ -104,7 +104,7 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
             currentQuestion={currentQuestion}
             onQuestionClick={handleQuestionClick}
           />
-          <CountdownTimer quizData={data} />
+          <CountdownTimer duration={data?.duration} />
         </div>
       </div>
     </div>

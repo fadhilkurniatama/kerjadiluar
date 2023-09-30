@@ -1,0 +1,117 @@
+import { serialize } from 'object-to-formdata';
+import { api } from '../../config/api';
+import {
+  TCommentResponse,
+  TCommentsPayload,
+  TDiscussionDetailResponse,
+  TDiscussionPayload,
+  TDiscussionResponse,
+} from '../../types/ruang-diskusi';
+import {
+  DISCUSSION,
+  DISCUSSION_COMMENT,
+  DISCUSSION_FORUM,
+  DISCUSSION_LIKE,
+  TMetaResponseSingle,
+} from '@kampus-gratis/utils';
+
+export const getDisscussionRequest = async (
+  limit: string,
+  order?: string,
+  session_id?: string,
+  page?: string,
+  title?: string
+): Promise<TDiscussionResponse> => {
+  const { data } = await api({
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    params: {
+      limit,
+      order,
+      session_id,
+      page,
+      title,
+    },
+    url: '/v1/discussion',
+  });
+  return data;
+};
+
+export const getCommentByIdRequest = async (
+  id: string
+): Promise<TCommentResponse> => {
+  const { data } = await api.get(`v1/discussion/forum/${id}`);
+  return data;
+};
+
+export const CreateDiscussion = async (
+  payload: TDiscussionPayload
+): Promise<TDiscussionPayload> => {
+  const { data } = await api({
+    method: 'post',
+    url: DISCUSSION,
+    headers: {
+      'Content-Type': 'multipart/form-data',
+    },
+    data: serialize(payload),
+  });
+  return data;
+};
+
+export const UpdateDiscussion = async (
+  id: string,
+  payload: TDiscussionPayload
+): Promise<TDiscussionPayload> => {
+  const { data } = await api({
+    method: 'put',
+    url: `${DISCUSSION_FORUM}/${id}`,
+    headers: {
+      'Content-Type': 'multipart/form-data',
+    },
+    data: serialize(payload),
+  });
+  return data;
+};
+
+export const DeleteDiscussion = async (
+  id: string
+): Promise<TDiscussionResponse> => {
+  const { data } = await api({
+    method: 'delete',
+    url: `${DISCUSSION_FORUM}/${id}`,
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  });
+  return data;
+};
+
+export const CreateComment = async (
+  id: string,
+  payload: TCommentsPayload
+): Promise<TCommentsPayload> => {
+  const { data } = await api({
+    method: 'post',
+    url: `${DISCUSSION_COMMENT}/${id}`,
+    headers: {
+      'Content-Type': 'multipart/form-data',
+    },
+    data: serialize(payload),
+  });
+  return data;
+};
+
+export const LikeDiscussion = async (
+  id: string
+): Promise<TDiscussionResponse> => {
+  const { data } = await api({
+    method: 'post',
+    url: `${DISCUSSION_LIKE}/${id}`,
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  });
+  return data;
+};

@@ -8,7 +8,7 @@ const HeroSection: FC = () => {
     <>
       <section
         className="z-0 left-0 top-0 bg-white w-full h-full bg-cover bg-no-repeat"
-        style={{ backgroundImage: `url('images/hero-background.svg')`}}
+        style={{ backgroundImage: `url('images/hero-background.svg')` }}
       >
         <div className="max-w-[1440px] mx-auto">
           <div className="pt-12 px-6 lg:px-0">
@@ -33,14 +33,15 @@ const HeroSection: FC = () => {
                   </Button>
                 </div>
               </div>
-              <div className="w-full md:w-full md:flex md:justify-center lg:w-1/2">
-                <Image
-                  width={500}
-                  height={500}
-                  src="/images/hero-image.png"
-                  alt=""
-                />
-              </div>
+              <Image
+                width={0}
+                height={0}
+                src="/images/hero-image.png"
+                sizes="100vw"
+                alt=""
+                style={{ width: '500px', height: 'auto' }}
+              />
+              <div className="w-full md:w-full md:flex md:justify-center lg:w-1/2"></div>
             </div>
           </div>
         </div>

@@ -30,7 +30,7 @@ export const ContentSection = (): ReactElement => {
                   </div>
                 }
               >
-                <p className="w-full text-sm font-base mt-3.5 dark:text-white text-black">
+                <p className="w-full text-sm font-base mt-2 dark:text-white text-black">
                   {item.descVideo?.substring(0, 80)} ...
                 </p>
               </Card>

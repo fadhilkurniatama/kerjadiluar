@@ -73,6 +73,10 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
     setCurrentQuestion(index);
   };
 
+  const handleSubmit = () => {
+    return 'submit';
+  };
+
   return (
     <div className="bg-white py-14 px-10 rounded-lg flex md:gap-5 lg:gap-10">
       <div className="flex gap-8 w-full">
@@ -88,6 +92,9 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
             onPrevious={handlePrevious}
             onUndecided={handleUndecided}
             onNext={handleNext}
+            currentQuestion={currentQuestion}
+            lengthQuestions={data?.questions_answers?.length}
+            handleSubmit={handleSubmit}
           />
         </div>
         <div className="w-[400px] flex flex-col gap-4">

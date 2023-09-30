@@ -90,7 +90,7 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
             onNext={handleNext}
           />
         </div>
-        <div className="w-[400px]">
+        <div className="w-[400px] flex flex-col gap-4">
           <QuestionList
             questions={data?.questions_answers}
             selectedAnswers={selectedAnswers}

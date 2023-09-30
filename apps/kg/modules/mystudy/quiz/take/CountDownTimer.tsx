@@ -1,3 +1,4 @@
+import { BsExclamationCircleFill } from 'react-icons/bs';
 import { TQuizQuestionsAnswers } from '../../../../types/quiz';
 import React, { useEffect, useState } from 'react';
 
@@ -34,7 +35,10 @@ const CountdownTimer: React.FC<{ quizData: TQuizTakeItem }> = ({
   return (
     <div>
       {/* <h2>{quizData.title}</h2> */}
-      <p>Time remaining: {formatTime(remainingTime)} seconds</p>
+      <div className="text-red-700 bg-red-200 flex gap-2 w-fit py-3 px-5 rounded-lg text-sm items-center">
+        <BsExclamationCircleFill className="text-red-700 w-5 h-5" /> Sisa Waktu:{' '}
+        {formatTime(remainingTime)}
+      </div>
     </div>
   );
 };

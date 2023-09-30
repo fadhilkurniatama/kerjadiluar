@@ -1,5 +1,3 @@
-"use client"
-
 import { BreadCrumb } from '@kampus-gratis/components/atoms';
 import { BaseLayout } from '../../components/layouts/base/section';
 import { Metadata, NextPage } from 'next';

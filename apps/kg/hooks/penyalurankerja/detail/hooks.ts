@@ -1,9 +1,6 @@
 import { TMetaErrorResponse } from '@kampus-gratis/utils';
 import { UseQueryResult, useQuery } from '@tanstack/react-query';
-import {
-  TPenyaluranKerjaDataById,
-  TPenyaluranKerjaResponse,
-} from '../../../types/penyalurankerja';
+import { TPenyaluranKerjaDataById } from '../../../types/penyalurankerja';
 import { jobGetByIdRequest } from './api';
 
 export const useGetJobById = (

@@ -7,6 +7,7 @@ import { DollarIcon } from '../../assets/icon/dollar';
 import { CalenderIcon } from '../../assets/icon/calender';
 import { ClockIcon } from '../../assets/icon/clock';
 import { BagIcon } from '../../assets/icon/bag';
+import { AnotherJob } from '../anotherjob';
 
 export const JobDetailModule: FC = (): ReactElement => {
   const params = useParams();
@@ -119,9 +120,7 @@ export const JobDetailModule: FC = (): ReactElement => {
                 <h1 className="text-[16px]">{jobDataDetail?.description}</h1>
               </div>
             </div>
-            <div className="flex flex-col place-items-start w-[500px]">
-              <h1 className="text-lg font-bold">Lowongan Lain Untukmu</h1>
-            </div>
+            <AnotherJob />
           </section>
         </div>
       </main>

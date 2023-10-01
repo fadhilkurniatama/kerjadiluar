@@ -72,3 +72,34 @@ export interface CardJobListProps {
 //   blurWidth?: number;
 //   blurHeight?: number;
 // }
+
+export type TJobConstanstResponse = {
+  data?: Data;
+} & TMetaItem;
+
+export interface Data {
+  type?: Type;
+  experience?: Experience;
+  tag?: Tag;
+  location?: Location;
+}
+
+export interface Type {
+  keys?: string[];
+  values?: string[];
+}
+
+export interface Experience {
+  keys?: string[];
+  values?: string[];
+}
+
+export interface Tag {
+  keys?: string[];
+  values?: string[];
+}
+
+export interface Location {
+  keys?: string[];
+  values?: string[];
+}

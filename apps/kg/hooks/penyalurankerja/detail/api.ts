@@ -1,9 +1,6 @@
 import { JOB } from '@kampus-gratis/utils';
 import { api } from '../../../config';
-import {
-  TPenyaluranKerjaData,
-  TPenyaluranKerjaResponse,
-} from '../../..//types/penyalurankerja';
+import { TPenyaluranKerjaResponse } from '../../..//types/penyalurankerja';
 
 export const jobGetByIdRequest = async (
   id: string | number

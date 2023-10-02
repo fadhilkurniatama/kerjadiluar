@@ -24,6 +24,7 @@ export const BreadCrumb: FC<TBreadCrumbProps> = ({
                     href={crumb.link}
                     key={index}
                     className={`inline-flex  font-[600] items-center ${textColor}`}
+                    scroll={true}
                   >
                     {crumb.name}
                   </Link>

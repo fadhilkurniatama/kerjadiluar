@@ -1,16 +1,21 @@
-import { FC, ReactElement } from 'react';
+import { FC, ReactElement, useState } from 'react';
 import Image from 'next/image';
 import { Card } from '@kampus-gratis/components/molecules';
 import { TDataSubject } from '../../../../types/mystudy-module';
 import OrangBingungIcon from '../../../../public/images/mystudy/mystudy-module/orang-bingung.svg';
 import Search from '../../../../assets/drill-simulasi/search.svg';
-import { useRecoilState } from 'recoil';
-import { queryMyStudySimulation } from '../../../../recoil/atoms/mystudy-module';
 
 export const SubjectSection: FC<{ dataSubjectProps: Array<TDataSubject> }> = ({
   dataSubjectProps,
 }): ReactElement => {
-  const [query, setQuery] = useRecoilState(queryMyStudySimulation);
+  const [filteredData, setFilteredData] = useState(dataSubjectProps);
+  const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const name = event.target.value.toLowerCase();
+    const filtered = name
+      ? dataSubjectProps.filter((item) => item.name.toLowerCase().includes(name))
+      : dataSubjectProps;
+    setFilteredData(filtered);
+  };
   return (
     <div className="w-full mx-auto">
       <h1 className="w-fit mx-auto font-bold text-2xl">Mata Kuliah</h1>
@@ -20,16 +25,15 @@ export const SubjectSection: FC<{ dataSubjectProps: Array<TDataSubject> }> = ({
             <Image src={Search} alt={'search'} width={28} className="ml-3" />
             <input
               type={'text'}
-              value={query}
               className="bg-transparent w-full focus:outline-none bg-[#F5F5F5]"
               placeholder="Cari Matakuliah"
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(e) => handleInputChange(e)}
             />
           </div>
         </div>
       </div>
       <div className="relative grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-y-7 gap-x-9 mt-[30px] pb-40">
-        {dataSubjectProps?.length === 0 ? (
+        {filteredData?.length === 0 ? (
           <div className="w-full absolute">
             <div className="w-fit m-auto p-1 lg:p-4 bg-white dark:bg-gray-600 mb-10">
               <Image src={OrangBingungIcon} alt="simulasi-null" />
@@ -40,8 +44,8 @@ export const SubjectSection: FC<{ dataSubjectProps: Array<TDataSubject> }> = ({
           </div>
         ) : (
           <>
-            {dataSubjectProps?.length > 0 &&
-              dataSubjectProps?.map((subject) => {
+            {filteredData?.length > 0 &&
+              filteredData?.map((subject) => {
                 const thumbnailImg = subject.thumbnail.includes('.')
                   ? subject.thumbnail
                   : '';

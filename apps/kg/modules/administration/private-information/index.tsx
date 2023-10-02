@@ -1,3 +1,5 @@
+'use client';
+
 import { FC, ReactElement, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';

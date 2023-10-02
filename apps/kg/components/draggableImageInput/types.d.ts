@@ -2,7 +2,7 @@
 import { ChangeEventHandler } from 'react';
 import { FieldValues, UseControllerProps } from 'react-hook-form';
 
-export type TDraggableImageProps<T extends FieldValues> =
+export type TDraggableImageInputProps<T extends FieldValues> =
   UseControllerProps<T> & {
     multiple?: boolean;
     onChange?: ChangeEventHandler<HTMLInputElement>;

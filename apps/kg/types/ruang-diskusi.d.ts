@@ -16,7 +16,14 @@ export type TDiscussion = {
 export type TDiscussionPayload = {
   title: string;
   content?: string;
-  images?: File;
+  images?: Array<File>;
+};
+
+export type TDiscussionUpdatePayload = {
+  title: string;
+  content?: string;
+  images?: File[];
+  imagesToDelete?: string[];
 };
 
 export type TDiscussionItem = {

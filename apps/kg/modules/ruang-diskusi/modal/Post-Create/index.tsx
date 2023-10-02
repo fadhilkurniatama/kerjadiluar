@@ -15,6 +15,7 @@ import { isModalOpen } from '../../store';
 import { useCreateDiscussion } from '../../../../hooks/ruang-diskusi/hooks';
 import { TDiscussionPayload } from '../../../../types/ruang-diskusi';
 import { useQueryClient } from '@tanstack/react-query';
+import { DraggableImageInput } from '../../../../components/draggableImageInput';
 
 export const PostCreateModal: FC = (): ReactElement => {
   type ValidationSchema = z.infer<typeof validationSchema>;
@@ -38,18 +39,21 @@ export const PostCreateModal: FC = (): ReactElement => {
       .min(5, { message: 'Min. 5 Karakter' })
       .max(250, { message: 'Maks. 250 Karakter' }),
     content: z.string().max(1000, { message: 'Isi diskusi melebihi batas' }),
-    images: z.optional(
-      z
-        .any()
-        .refine(
-          (files: File) => files !== undefined && files?.size <= MAX_FILE_SIZE,
-          'Ukuran maksimum adalah 3mb.'
-        )
-        .refine(
-          (files: File) => ACCEPTED_MEDIA_TYPES.includes(files?.type),
-          'hanya menerima .jpg, .jpeg, .png, .webp, dan .mp4.'
-        )
-    ),
+    images: z
+      .array(
+        z
+          .any()
+          .refine(
+            (files: File) =>
+              files !== undefined && files?.size <= MAX_FILE_SIZE,
+            'Ukuran maksimum adalah 3mb.'
+          )
+          .refine(
+            (files: File) => ACCEPTED_MEDIA_TYPES.includes(files?.type),
+            'hanya menerima .jpg, .jpeg, .png, .webp, dan .mp4.'
+          )
+      )
+      .optional(),
   });
 
   const {
@@ -67,13 +71,16 @@ export const PostCreateModal: FC = (): ReactElement => {
     },
   });
 
+  console.log(errors);
+
   const onSubmit = handleSubmit(async (data) => {
+    console.log(data);
     try {
       mutate(data, {
         onSuccess: () => {
           queryClient.invalidateQueries(['get-all-discussion']);
           setOptionOpen(false);
-          reset(data);
+          reset();
           console.log(data);
         },
       });
@@ -129,7 +136,7 @@ export const PostCreateModal: FC = (): ReactElement => {
               message={errors.content?.message}
             />
             <section className="border-[1px] p-2 -mt-2 border-neutral-300 rounded-md flex flex-col justify-center items-center m-4 gap-2">
-              <UploadDragbleField
+              <DraggableImageInput
                 className="border-none min-h-[80px]"
                 name={'images'}
                 variant={'lg'}

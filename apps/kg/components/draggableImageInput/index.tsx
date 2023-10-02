@@ -1,89 +1,104 @@
 'use client';
 
-import { ChangeEvent, ReactElement, useCallback, useState } from 'react';
-import { DropEvent, FileRejection, useDropzone } from 'react-dropzone';
+import { ReactElement, useCallback, useState } from 'react';
+import { useDropzone } from 'react-dropzone';
 import Image from 'next/image';
-import { TDraggableImageProps } from './types';
+import { TDraggableImageInputProps } from './types';
 import { FieldValues, useController } from 'react-hook-form';
 import { AiOutlineCloseCircle } from 'react-icons/ai';
 
 export const DraggableImageInput = <T extends FieldValues>(
-  props: TDraggableImageProps<T>
+  props: TDraggableImageInputProps<T>
 ): ReactElement => {
   const { field } = useController(props);
-  const [type, setType] = useState('');
-  const [getName, setName] = useState('');
-  //   const onDrop = useCallback(
-  //     (acceptedFiles: Array<File>) => {
-  //       field.onChange(acceptedFiles[0]);
-  //       setType(acceptedFiles[0]?.type);
-  //       setName(acceptedFiles[0]?.name);
-  //     },
-  //     [field, setType]
-  //   );
-  const onDropHandler = (
-    acceptedFiles: File[],
-    fileRejections: FileRejection[],
-    event: DropEvent
-  ) => {
-    if (acceptedFiles.length > 0) {
-      const selectedFile = acceptedFiles[0];
-      onSelectFile(selectedFile);
-    }
+  const [files, setFiles] = useState<Array<File>>([]);
+  const [type, setType] = useState<string>('');
+  const [getNames, setNames] = useState<Array<string>>([]);
+
+  const onDrop = useCallback(
+    (acceptedFiles: Array<File>) => {
+      const newFiles = [...files, ...acceptedFiles];
+      setFiles(newFiles);
+
+      const newTypes = newFiles.map((file) => file.type);
+      setType(newTypes.join(', '));
+
+      const newNames = newFiles.map((file) => file.name);
+      setNames(newNames);
+
+      field.onChange(newFiles);
+    },
+    [field, files]
+  );
+
+  const removeFile = (index: number) => {
+    const newFiles = [...files];
+    newFiles.splice(index, 1);
+    setFiles(newFiles);
+
+    const newTypes = newFiles.map((file) => file.type);
+    setType(newTypes.join(', '));
+
+    const newNames = newFiles.map((file) => file.name);
+    setNames(newNames);
+
+    field.onChange(newFiles);
   };
 
-  const onSelectFile = (selectedFile: File) => {
-    field.onChange(selectedFile);
-    setType(selectedFile.type);
-    setName(selectedFile.name);
-  };
-
-  const { getRootProps, getInputProps } = useDropzone({
-    ...props,
-    onDrop: onDropHandler, // Use the intermediary function here
-  });
+  const { getRootProps, getInputProps } = useDropzone({ ...props, onDrop });
   const ACCEPTED_IMAGE_TYPES = [
     'image/jpeg',
     'image/jpg',
     'image/webp',
     'image/png',
   ];
-
   const ACCEPTED_VIDEO_TYPES = ['video/ogg', 'video/webm', 'video/mp4'];
 
   return (
     <div
       {...getRootProps(props)}
-      className={`flex items-center min-h-[300px] bg-neutral-100 justify-center relative w-full p-2 border-2 rounded-lg border-neutral-300 hover:text-white ${props.className}`}
+      className={`flex flex-wrap items-center bg-neutral-100 justify-center relative w-full p-2 border-2 rounded-lg border-neutral-300 hover:text-white ${props.className}`}
     >
-      {type && getName && (
+      {files.length > 0 && (
         <div
           onClick={() => {
+            setFiles([]);
             setType('');
-            setName('');
+            setNames([]);
           }}
           className="absolute right-4 top-4 shadow-md rounded-full bg-white cursor-pointer"
         >
           <AiOutlineCloseCircle color="#e63a3a" size={30} />
         </div>
       )}
-      {field.value && ACCEPTED_IMAGE_TYPES.includes(type) ? (
-        <Image
-          src={URL.createObjectURL(field.value)}
-          width={400}
-          height={400}
-          alt={'drag'}
-        />
-      ) : field.value && ACCEPTED_VIDEO_TYPES.includes(type) ? (
-        <video
-          width={400}
-          controls
-          height={400}
-          src={URL.createObjectURL(field.value)}
-        />
-      ) : field.value && type === 'application/pdf' ? (
-        <span className="text-black">{getName}</span>
-      ) : (
+      {files.map((file, index) => (
+        <div key={index} className="relative">
+          {ACCEPTED_IMAGE_TYPES.includes(file.type) ? (
+            <Image
+              src={URL.createObjectURL(file)}
+              width={400}
+              height={400}
+              alt={'drag'}
+            />
+          ) : ACCEPTED_VIDEO_TYPES.includes(file.type) ? (
+            <video
+              width={400}
+              controls
+              height={400}
+              src={URL.createObjectURL(file)}
+            />
+          ) : (
+            <span className="text-black">{getNames[index]}</span>
+          )}
+          <div
+            onClick={() => removeFile(index)}
+            className="absolute top-0 right-0 p-1 bg-white rounded-full cursor-pointer"
+          >
+            <AiOutlineCloseCircle color="#e63a3a" size={20} />
+          </div>
+        </div>
+      ))}
+      {files.length === 0 && (
         <label className="flex flex-col items-center w-full px-4 py-6 bg-[#F5F5F5] dark:bg-transparent rounded-lg cursor-pointer hover:text-white">
           <svg
             width="47"
@@ -168,20 +183,28 @@ export const DraggableImageInput = <T extends FieldValues>(
             />
           </svg>
 
-          <span className="mt-2 text-[14px] text-black dark:text-white">
-            Tambahkan foto/video
-          </span>
-          <span className="mt-2 text-[12px] text-[#737373] dark:text-white">
-            atau seret dan letakkan
-          </span>
+          {/* Your SVG and text for adding more files here */}
           <input
             {...getInputProps(props)}
             {...props}
             onChange={(event) => {
-              field.onChange(event.target.files);
+              const fileList = event.target.files;
+              if (fileList) {
+                const newFiles = Array.from(fileList);
+                setFiles(newFiles);
+
+                const newTypes = newFiles.map((file) => file.type);
+                setType(newTypes.join(', '));
+
+                const newNames = newFiles.map((file) => file.name);
+                setNames(newNames);
+
+                field.onChange(newFiles);
+              }
             }}
             className="hidden"
             type="file"
+            multiple // Enable multiple file selection
           />
         </label>
       )}

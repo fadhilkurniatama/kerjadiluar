@@ -15,11 +15,17 @@ import { PostCreateModal } from '../modal/Post-Create';
 import { PostEditModal } from '../modal/Post-Edit';
 import { DeleteConfirmationModal } from '../modal/Delete-Confirmation';
 import { CommentInput } from '../commentInput';
+import { useProfile } from '../../../hooks/profile/hook';
+import { PostReportModal } from '../modal/Post-Report';
+import { ReportSuccessModal } from '../modal/Report-Success';
+import { PostEditCommentModal } from '../modal/Post-Edit-Comment';
 
 export const DiscussionContent: FC = (): ReactElement => {
   const [isOptionOpen, setOptionOpen] = useRecoilState(isModalOpen);
   const [getSelectedOption, setSelectedOption] = useRecoilState(selectedOption);
 
+  const { data: user } = useProfile();
+  // console.log(user?.data?.user?.id);
   const { data } = useGetAllDiscussion('100', 'LATEST');
   const listDiscussionData = data?.data;
   function daysAgo(days: string) {
@@ -82,18 +88,20 @@ export const DiscussionContent: FC = (): ReactElement => {
                 id={discussion.id}
                 option={
                   <DiscussionPostOption
+                    discussion_id={discussion.id}
                     id={discussion.id as unknown as string}
+                    author_id={discussion.user_id}
+                    comment_id=""
+                    type="discussion"
                   />
                 }
+                isLiked={discussion.isLiked}
               >
-                <section className="w-full gap-5 mb-3 border-2 rounded-md shadow-sm border-neutral-100">
-                  <CommentInput id={discussion.id} />
-                </section>
                 <section>
-                  <h1 className="mb-6 text-sm font-bold md:mb-8 lg:mb-10 text-[#106FA4]">
+                  <span className="mb-3 text-sm font-bold text-[#106FA4] mx-2">
                     {discussion?.comments} balasan
-                  </h1>
-                  <CommentSection id={discussion.id} />
+                  </span>
+                  <CommentSection id={discussion.id} key={index} />
                 </section>
               </DiscussionCard>
             </div>
@@ -107,17 +115,29 @@ export const DiscussionContent: FC = (): ReactElement => {
         onClose={() => setOptionOpen(false)}
       >
         {getSelectedOption === 'create' && <PostCreateModal />}
-        {getSelectedOption === 'edit' && <PostEditModal />}
-        {/* {getSelectedOption === 'report' && <PostReportModal />}
-        {getSelectedOption === 'reportDetail' && <PostSpamModal />}
-        {getSelectedOption === 'reportSuccess' && <ReportSuccessModal />} */}
-        {getSelectedOption === 'delete' && <DeleteConfirmationModal />}
-
-        {/* {getSelectedOption === 'edit' && console.log('edit')} */}
-        {getSelectedOption === 'report' && console.log('report')}
-        {getSelectedOption === 'reportDetail' && console.log('reportDetail')}
-        {getSelectedOption === 'reportSuccess' && console.log('reportSuccess')}
-        {/* {getSelectedOption === 'delete' && console.log('delete')} */}
+        {getSelectedOption === 'editDiscussion' && <PostEditModal />}
+        {getSelectedOption === 'editComment' && (
+          <PostEditCommentModal type="comment" />
+        )}
+        {getSelectedOption === 'editReply' && (
+          <PostEditCommentModal type="reply" />
+        )}
+        {getSelectedOption === 'reportDiscussion' && (
+          <PostReportModal type="discussion" />
+        )}
+        {getSelectedOption === 'reportComment' && (
+          <PostReportModal type="comment" />
+        )}
+        {getSelectedOption === 'reportSuccess' && <ReportSuccessModal />}
+        {getSelectedOption === 'deleteDiscussion' && (
+          <DeleteConfirmationModal type="discussion" />
+        )}
+        {getSelectedOption === 'deleteComment' && (
+          <DeleteConfirmationModal type="comment" />
+        )}
+        {getSelectedOption === 'deleteReply' && (
+          <DeleteConfirmationModal type="reply" />
+        )}
       </Modal>
     </div>
   );

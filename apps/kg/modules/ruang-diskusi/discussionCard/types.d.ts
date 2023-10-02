@@ -10,5 +10,7 @@ export type TDiscussinCardProps = {
   countLikes: number;
   option: ReactNode;
   children?: ReactNode;
-  id?: string;
+  id: string;
+  isLiked?: boolean;
+  discussionId?: string;
 };

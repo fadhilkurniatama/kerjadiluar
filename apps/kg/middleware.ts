@@ -26,5 +26,6 @@ export const config = {
     '/penugasan/:path*',
     '/acara-kampus',
     '/acara-kampus/:path*',
+    '/ruang-diskusi',
   ],
 };

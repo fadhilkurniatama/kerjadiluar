@@ -1,6 +1,6 @@
 import { FC, ReactElement, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { z } from 'zod';
+import { object, z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 
 import {
@@ -11,13 +11,15 @@ import {
 import { RxCross1 } from 'react-icons/rx';
 import { RiSendPlaneFill } from 'react-icons/ri';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
-import { isModalOpen, selectedPostId } from '../../store';
+import { isModalOpen, selectedCommentId, selectedPostId } from '../../store';
 import Image from 'next/image';
 import {
   useUpdateDiscussion,
   useGetCommentById,
+  useUpdateComment,
 } from '../../../../hooks/ruang-diskusi/hooks';
 import { useQueryClient } from '@tanstack/react-query';
+import { TCommentResponse } from '../../../../types/ruang-diskusi';
 
 export const PostEditModal: FC = (): ReactElement => {
   const getSelectedPostId = useRecoilValue(selectedPostId);
@@ -26,8 +28,6 @@ export const PostEditModal: FC = (): ReactElement => {
   type ValidationSchema = z.infer<typeof validationSchema>;
   const { data } = useGetCommentById(getSelectedPostId as string);
   const discussionData = data?.data;
-
-  console.log(discussionData);
 
   const MAX_FILE_SIZE = 3 * 1024 * 1024;
   const ACCEPTED_MEDIA_TYPES = [
@@ -38,6 +38,7 @@ export const PostEditModal: FC = (): ReactElement => {
     'video/mp4',
   ];
   const { mutate, isLoading } = useUpdateDiscussion(getSelectedPostId);
+  const { mutate: mutateComment } = useUpdateComment(getSelectedPostId);
 
   const [isEdit, setIsEdit] = useState(false);
   const setOptionOpen = useSetRecoilState(isModalOpen);
@@ -92,6 +93,7 @@ export const PostEditModal: FC = (): ReactElement => {
       console.log('Gagal Mengunggah');
     }
   });
+
   return (
     <section className="bg-neutral-50 min-w-[500px] max-w-[700px]">
       <header className=" flex justify-center border-b-[0.5px] pt-2 pb-4 border-neutral-300  relative">
@@ -114,7 +116,7 @@ export const PostEditModal: FC = (): ReactElement => {
             name={'title'}
             placeholder="Ketik judul diskusi kamu"
             label="Judul Diskusi"
-            className="!h-[46px] text-sm !rounded-[8px] !border-[1px] !border-[#D4D4D4]"
+            className="!h-[46px] text-sm !rounded-[8px] !border-[1px] !border-[#c8bdbd]"
             status={errors.title ? 'error' : undefined}
             message={errors.title?.message}
           />

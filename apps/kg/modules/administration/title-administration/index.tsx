@@ -1,3 +1,5 @@
+'use client';
+
 import { useGetAllAdministration } from '../../../hooks/administration/hook';
 import React, { FC, ReactElement } from 'react';
 import { RiErrorWarningFill } from 'react-icons/ri';

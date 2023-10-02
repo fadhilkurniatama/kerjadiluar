@@ -16,7 +16,7 @@ export const ContentSection = (): ReactElement => {
   const { getPopupUser } = usePopupGetUser();
   return (
     <div className="mt-[71px] w-full lg:px-[170px] md:px-[100px] px-3  mb-10 ">
-      <h1 className="text-center  dark:text-white text-black text-[50px] font-[700] rounded-[8px]">
+      <h1 className="text-center lg:text-[50px] md:text-[50px] dark:text-white text-black text-[30px] font-[700] rounded-[8px]">
         Papan Skor
       </h1>
       <div className="card bg-white  mt-[39px] w-full rounded-[8px] py-10 ">

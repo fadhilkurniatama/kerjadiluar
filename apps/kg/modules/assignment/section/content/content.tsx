@@ -129,6 +129,8 @@ export const ContentSection: FC = (): ReactElement => {
                       : ''
                   }
                   titleCourse={item.subject_name}
+                  courseId={item.subject_id}
+                  assignmentId={item.assignment_session_id}
                   date={item.progress_deadline}
                   time={item.progress_deadline}
                   bgLine={

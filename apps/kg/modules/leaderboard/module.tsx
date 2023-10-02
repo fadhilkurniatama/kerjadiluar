@@ -11,9 +11,11 @@ export const LeaderBoardModules = (): ReactElement => {
   return (
     <>
       <BaseLayout title="Administrasi">
-        <div className="bg-[#F5F5F5] w-full pb-[249px]">
-          <BreadCrumb items={leaderBoardBreadCumbs} />
-          <ContentSection />
+        <div className="bg-[#F5F5F5]">
+          <div className=" w-full pb-[249px] max-w-[1440px] mx-auto">
+            <BreadCrumb items={leaderBoardBreadCumbs} />
+            <ContentSection />
+          </div>
         </div>
       </BaseLayout>
       <LayoutFooter />

@@ -20,6 +20,7 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
   const [isFirstRender, setIsFirstRender] = useState(false);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [isAlreadySubmit, setIsAlreadySubmit] = useState(false);
+  const [popUpSubmit, setPopUpSubmit] = useState(false);
   const [selectedAnswers, setSelectedAnswers] = useState(() => {
     if (data) {
       // create empty array with length of questions_answers
@@ -34,12 +35,15 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
     return [];
   });
 
+  const { getRemainingTime } = useRemainingTimeQuiz();
+
   useEffect(() => {
     // get selected answers from local storage if exists
     if (typeof window !== 'undefined' && id && !isFirstRender) {
       const storedSelectedAnswers = localStorage.getItem(
         `selectedAnswers-${id}`
       );
+
       if (storedSelectedAnswers !== null) {
         setSelectedAnswers(JSON.parse(storedSelectedAnswers));
         setIsFirstRender(true);
@@ -109,7 +113,8 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
   const handleSubmit = () => {
     // submit when time is up
     if (!isAlreadySubmit) {
-      console.log('submit');
+      console.log('remove');
+
       localStorage.removeItem(`selectedAnswers-${id}`);
       localStorage.removeItem(`endTime-${id}`);
       setIsAlreadySubmit(true);
@@ -119,6 +124,7 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
 
   const handleClickSubmit = () => {
     // submit when click kirim button
+    setPopUpSubmit(true);
     localStorage.removeItem(`selectedAnswers-${id}`);
     localStorage.removeItem(`endTime-${id}`);
   };
@@ -140,7 +146,7 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
             onNext={handleNext}
             currentQuestion={currentQuestion}
             lengthQuestions={data?.questions_answers?.length}
-            handleSubmit={() => handleClickSubmit()}
+            handleSubmit={handleClickSubmit}
           />
         </div>
         <div className="w-[400px] flex flex-col gap-4">
@@ -152,7 +158,7 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
           />
           <CountdownTimer
             duration={data?.duration}
-            onSubmit={() => handleSubmit()}
+            onSubmit={handleSubmit}
             isAlreadySubmit={isAlreadySubmit}
             id={id}
           />

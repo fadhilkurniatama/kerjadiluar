@@ -58,6 +58,7 @@ const CountdownTimer: React.FC<TCountdownTimer> = ({
     // Clear the timer when the component unmounts
     return () => {
       clearInterval(timerInterval);
+
       if (remainingTime <= 0) {
         // submit when time is up
         onSubmit();

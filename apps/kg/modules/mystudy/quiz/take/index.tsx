@@ -91,14 +91,19 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
   };
 
   const handleSubmit = () => {
+    // submit when time is up
     if (!isAlreadySubmit) {
       console.log('submit');
       localStorage.removeItem(`selectedAnswers-${id}`);
       localStorage.removeItem(`endTime-${id}`);
       setIsAlreadySubmit(true);
     }
-
     return 'submit';
+  };
+
+  const handleClickSubmit = () => {
+    localStorage.removeItem(`selectedAnswers-${id}`);
+    localStorage.removeItem(`endTime-${id}`);
   };
 
   return (
@@ -118,7 +123,7 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
             onNext={handleNext}
             currentQuestion={currentQuestion}
             lengthQuestions={data?.questions_answers?.length}
-            handleSubmit={handleSubmit}
+            handleSubmit={() => handleClickSubmit()}
           />
         </div>
         <div className="w-[400px] flex flex-col gap-4">
@@ -130,7 +135,7 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
           />
           <CountdownTimer
             duration={data?.duration}
-            onSubmit={handleSubmit}
+            onSubmit={() => handleSubmit()}
             isAlreadySubmit={isAlreadySubmit}
             id={id}
           />

@@ -14,34 +14,23 @@ export const UploadDragbleField = <T extends FieldValues>(
   const { field } = useController(props);
   const [type, setType] = useState('');
   const [getName, setName] = useState('');
-
+  // const onDrop = useCallback(
+  //   (acceptedFiles: Array<File>) => {
+  //     field.onChange(acceptedFiles[0]);
+  //     setType(acceptedFiles[0]?.type);
+  //     setName(acceptedFiles[0]?.name);
+  //   },
+  //   [field, setType]
+  // );
   const [file, setFile] = useState<File | null>(null);
 
   const onDrop = useCallback(
     (acceptedFiles: Array<File>) => {
-      // Check if the 'type' prop is set to 'comments'
-      if (props.type === 'comments') {
-        // Accept only the first image if 'type' is 'comments'
-        const imageFile = acceptedFiles.find((file) =>
-          file.type.startsWith('image/')
-        );
-
-        if (imageFile) {
-          field.onChange(imageFile);
-          setFile(imageFile);
-        }
-      } else {
-        // For other types, accept the first accepted file
-        if (acceptedFiles && acceptedFiles.length > 0) {
-          const selectedFile = acceptedFiles[0];
-          field.onChange(selectedFile);
-          setType(selectedFile.type);
-          setName(selectedFile.name);
-          setFile(selectedFile);
-        }
-      }
+      field.onChange(acceptedFiles[0]);
+      setType(acceptedFiles[0]?.type);
+      setName(acceptedFiles[0]?.name);
     },
-    [field, setType, setName, setFile, props.type]
+    [field, setType]
   );
 
   const { getRootProps, getInputProps } = useDropzone({ ...props, onDrop });
@@ -57,7 +46,7 @@ export const UploadDragbleField = <T extends FieldValues>(
   return (
     <div
       {...getRootProps(props)}
-      className={`flex items-center min-h-[300px] bg-neutral-100 justify-center relative w-full p-2 border-2 rounded-lg border-neutral-300 ${props.className}`}
+      className={`flex items-center min-h-[300px] bg-neutral-100 justify-center relative w-full p-2 border-2 rounded-lg border-neutral-300 hover:text-white ${props.className}`}
     >
       {type && getName && (
         <div

@@ -16,7 +16,14 @@ export type TDiscussion = {
 export type TDiscussionPayload = {
   title: string;
   content?: string;
-  images?: File;
+  images?: Array<File>;
+};
+
+export type TDiscussionUpdatePayload = {
+  title: string;
+  content?: string;
+  images?: File[];
+  imagesToDelete?: string[];
 };
 
 export type TDiscussionItem = {
@@ -37,9 +44,13 @@ export type TDiscussionItem = {
 
 export type TCommentsPayload = {
   content?: string;
-  images?: File;
+  image?: File;
 };
 
+export type TReportPayload = {
+  report_type: string;
+  report_detail: string;
+};
 export interface TDiscussionComment {
   id: string;
   user_id: string;

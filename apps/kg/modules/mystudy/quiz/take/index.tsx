@@ -1,12 +1,13 @@
 'use client';
 
 import { TQuizTakeItem } from '../../../../types/quiz';
-import { FC, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import MultipleChoiceQuestion from './MultipleChoiceQuestion';
 import QuestionNavigation from './QuestionNavigation';
 import QuestionList from './QuestionList';
 import { quizTempData } from '../../../../utils/quizFunction';
 import CountdownTimer from './CountDownTimer';
+import { useRemainingTimeQuiz } from '../../../../hooks/mystudy/quiz/hook';
 
 type TId = {
   id: string;
@@ -15,6 +16,7 @@ type TId = {
 export const QuizTakeModule: FC<TId> = ({ id }) => {
   // const { data: quiz } = useGetQuizTakeById(id);
   const data = quizTempData as TQuizTakeItem;
+
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState(() => {
     if (data) {
@@ -26,6 +28,8 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
 
     return [];
   });
+  const [isAlreadySubmit, setIsAlreadySubmit] = useState(false);
+  const { getRemainingTime } = useRemainingTimeQuiz();
 
   const handleAnswerClick = (answerId: string) => {
     setSelectedAnswers((prevAnswers) =>
@@ -74,6 +78,13 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
   };
 
   const handleSubmit = () => {
+    if (!isAlreadySubmit) {
+      console.log('submit');
+
+      localStorage.removeItem(`endTime-${id}`);
+      setIsAlreadySubmit(true);
+    }
+
     return 'submit';
   };
 
@@ -104,7 +115,12 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
             currentQuestion={currentQuestion}
             onQuestionClick={handleQuestionClick}
           />
-          <CountdownTimer duration={data?.duration} />
+          <CountdownTimer
+            duration={data?.duration}
+            onSubmit={handleSubmit}
+            isAlreadySubmit={isAlreadySubmit}
+            id={id}
+          />
         </div>
       </div>
     </div>

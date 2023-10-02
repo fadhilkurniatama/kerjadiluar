@@ -75,12 +75,14 @@ export const useUpdateDiscussion = (
   });
 };
 
-export const useDeleteDiscussion = (
-  id: string
-): UseMutationResult<TDiscussionResponse, TMetaErrorResponse> => {
+export const useDeleteDiscussion = (): UseMutationResult<
+  TDiscussionResponse,
+  TMetaErrorResponse,
+  string
+> => {
   return useMutation({
-    mutationKey: ['delete-discussion', id],
-    mutationFn: async () => await DeleteDiscussion(id),
+    mutationKey: ['delete-discussion'],
+    mutationFn: async (id: string) => await DeleteDiscussion(id),
   });
 };
 
@@ -132,12 +134,14 @@ export const useUpdateComment = (
   });
 };
 
-export const useDeleteComment = (
-  id: string
-): UseMutationResult<TCommentResponse, TMetaErrorResponse> => {
+export const useDeleteComment = (): UseMutationResult<
+  TCommentResponse,
+  TMetaErrorResponse,
+  string
+> => {
   return useMutation({
-    mutationKey: ['delete-comment', id],
-    mutationFn: async () => await DeleteComment(id),
+    mutationKey: ['delete-comment'],
+    mutationFn: async (id: string) => await DeleteComment(id),
   });
 };
 
@@ -185,12 +189,14 @@ export const useUpdateReply = (
   });
 };
 
-export const useDeleteReply = (
-  id: string
-): UseMutationResult<TCommentResponse, TMetaErrorResponse> => {
+export const useDeleteReply = (): UseMutationResult<
+  TCommentResponse,
+  TMetaErrorResponse,
+  string
+> => {
   return useMutation({
-    mutationKey: ['delete-reply', id],
-    mutationFn: async () => await DeleteReply(id),
+    mutationKey: ['delete-reply'],
+    mutationFn: async (id: string) => await DeleteReply(id),
   });
 };
 

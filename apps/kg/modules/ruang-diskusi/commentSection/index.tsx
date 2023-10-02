@@ -38,6 +38,7 @@ export const CommentSection: FC<TCommentProps> = ({ id }): ReactElement => {
               time={comment.time_elapsed}
               id={comment.id}
               isLiked={comment.isLiked}
+              discussionId={id}
               // time={`${daysAgo(comment.created_at)} Hari yang lalu`}
               type="comment"
               userName={comment.author.full_name}
@@ -68,6 +69,7 @@ export const CommentSection: FC<TCommentProps> = ({ id }): ReactElement => {
                     hasImage={reply.image ? true : false}
                     countLikes={reply.likes}
                     // time={reply.time_elapsed}
+                    discussionId={id}
                     id={reply.id}
                     isLiked={reply.isLiked}
                     time={`${daysAgo(reply.created_at)} Hari yang lalu`}

@@ -1,4 +1,4 @@
-import { FC, Fragment } from 'react';
+import { FC, Fragment, useEffect, useState } from 'react';
 import { TDiscussinCardProps } from './types';
 import Image from 'next/image';
 import { AiOutlineLike, AiFillLike } from 'react-icons/ai';
@@ -7,6 +7,7 @@ import Avatar from 'react-avatar';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
 import {
   isCommentInputOpen,
+  postState,
   selectedCommentId,
   selectedPostId,
 } from '../store';
@@ -32,6 +33,7 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
   option,
   id,
   isLiked,
+  discussionId,
 }) => {
   const queryClient = useQueryClient();
   const { mutate, isSuccess } = useLikeDiscussion(id as string);
@@ -44,6 +46,10 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
   const getSelectedPostId = useRecoilValue(selectedPostId);
   const getSelectedComment = useRecoilValue(selectedCommentId);
 
+  const setPostState = useSetRecoilState(postState);
+  const getPostState = useRecoilValue(postState);
+
+  // setSelectedPosId(id);
   // const [isCommentOpen, setCommentOpen] = useRecoilState(isCommentInputOpen);
   const handleSubmit = async () => {
     type === 'post'
@@ -147,39 +153,44 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
           <p className="pr-0 mb-6 text-xs text-neutral-700 md:text-sm md:pr-4 lg:pr-20 md:mb-8 lg:mb-10">
             {text}
           </p>
-
           <div className="flex items-center gap-6">
             <div
-              className="flex items-center gap-2 text-[#106FA4] cursor-pointer z-10"
+              className="flex items-center gap-2 text-[#106FA4] cursor-pointer z-50"
               onClick={handleSubmit}
             >
               {isLiked ? <AiFillLike /> : <AiOutlineLike />}
               <h1 className="text-xs md:text-sm ">{countLikes} Disukai</h1>
             </div>
-
-            <div
-              className="flex items-center gap-2 text-[#106FA4] cursor-pointer z-10"
-              onClick={() => {
-                setSelectedPosId(id);
-                if (getSelectedPostId === id) {
-                  setOptionOpen(!isOptionOpen);
-                }
-              }}
-            >
-              <GoCommentDiscussion />
-              <h1 className="text-xs md:text-sm">Balas</h1>
-            </div>
+            {type !== 'reply' && (
+              <div
+                className="flex items-center gap-2 text-[#106FA4] cursor-pointer z-50"
+                onClick={() => {
+                  setPostState({
+                    id: id,
+                    isCommentOpen: !getPostState.isCommentOpen,
+                  });
+                }}
+              >
+                <GoCommentDiscussion />
+                <h1 className="text-xs md:text-sm">Balas</h1>
+              </div>
+            )}
           </div>
         </section>
       </div>
       <section
         className={`w-full mb-1 border-2 rounded-md shadow-sm border-neutral-10 ${
-          isOptionOpen && getSelectedPostId === id
+          // isOptionOpen && getSelectedPostId === id
+          getPostState.isCommentOpen && getPostState.id === id
             ? 'block max-h-[1000px] transition-all duration-500 opacity-100 ease-in-out translate-y-0'
             : 'none  max-h-0 transition-all duration-300 opacity-0 ease-out -translate-y-12 '
         }`}
       >
-        <CommentInput id={id} type={type === 'post' ? 'comment' : 'reply'} />
+        <CommentInput
+          id={id}
+          type={type === 'post' ? 'comment' : 'reply'}
+          discussion_id={discussionId}
+        />
       </section>
       {children}
     </Fragment>

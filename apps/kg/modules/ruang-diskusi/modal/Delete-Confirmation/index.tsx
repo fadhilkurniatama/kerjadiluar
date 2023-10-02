@@ -1,7 +1,7 @@
 import { FC, ReactElement } from 'react';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
 import { FaTrash } from 'react-icons/fa';
-import { isModalOpen, selectedPostId } from '../../store';
+import { isModalOpen, selectedDiscussionId, selectedPostId } from '../../store';
 import { Button } from '@kampus-gratis/components/atoms';
 import { useForm } from 'react-hook-form';
 import {
@@ -17,77 +17,53 @@ export const DeleteConfirmationModal: FC<TDeleteConfirmationProps> = ({
 }): ReactElement => {
   const setOptionOpen = useSetRecoilState(isModalOpen);
   const getSeletedPostId = useRecoilValue(selectedPostId);
+  const getSeletedDiscussionId = useRecoilValue(selectedDiscussionId);
   const queryClient = useQueryClient();
-  const { mutate, isLoading, isSuccess } = useDeleteDiscussion(
-    getSeletedPostId as string
-  );
+  const { mutate, isLoading, isSuccess } = useDeleteDiscussion();
 
   const {
     mutate: mutateComment,
     isSuccess: successComment,
     isLoading: isLoadingComment,
-  } = useDeleteComment(getSeletedPostId as string);
+  } = useDeleteComment();
 
   const {
     mutate: mutateReply,
     isSuccess: isSuccessReply,
     isLoading: isLoadingReply,
-  } = useDeleteReply(getSeletedPostId as string);
+  } = useDeleteReply();
 
   const handleSubmit = async () => {
-    await mutate({
+    await mutate(getSeletedPostId, {
       onSuccess: () => {
         queryClient.invalidateQueries(['get-all-discussion']);
         setOptionOpen(false);
       },
     });
-    setOptionOpen(false);
   };
 
-  // if (isSuccess) {
-  //   setOptionOpen(false);
-  //   queryClient.invalidateQueries(['get-all-discussion']);
-  // }
-
   const handleSubmitComment = async () => {
-    await mutateComment({
+    await mutateComment(getSeletedPostId, {
       onSuccess: () => {
-        console.log(`success`);
-        // queryClient.invalidateQueries([
-        //   'comment-get-by-id',
-        //   getSeletedPostId as string,
-        // ]);
-      },
-      onSettled: async () => {
-        console.log(`settled`);
-        // setOptionOpen(false);
+        queryClient.invalidateQueries([
+          'comment-get-by-id',
+          getSeletedDiscussionId,
+        ]);
+        setOptionOpen(false);
       },
     });
-    setOptionOpen(false);
-    // if (successComment) {
-    //   setOptionOpen(false);
-    //   queryClient.invalidateQueries([
-    //     'comment-get-by-id',
-    //     getSeletedPostId as string,
-    //   ]);
-    // }
   };
 
   const handleSubmitReply = async () => {
-    await mutateReply({
+    await mutateReply(getSeletedPostId, {
       onSuccess: () => {
-        queryClient.invalidateQueries(['get-all-discussion']);
+        queryClient.invalidateQueries([
+          'comment-get-by-id',
+          getSeletedDiscussionId,
+        ]);
         setOptionOpen(false);
       },
     });
-    setOptionOpen(false);
-    // if (isSuccessReply) {
-    //   setOptionOpen(false);
-    //   queryClient.invalidateQueries([
-    //     'comment-get-by-id',
-    //     getSeletedPostId as string,
-    //   ]);
-    // }
   };
 
   return (

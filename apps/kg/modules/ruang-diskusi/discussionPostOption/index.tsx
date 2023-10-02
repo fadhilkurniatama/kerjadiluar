@@ -9,6 +9,7 @@ import { TSelectedOptionId } from './types';
 import {
   isModalOpen,
   selectedCommentId,
+  selectedDiscussionId,
   selectedOption,
   selectedPostId,
   selectedReplyId,
@@ -83,6 +84,7 @@ export const DiscussionPostOption: FC<TSelectedOptionId> = ({
   const setSelectedPosId = useSetRecoilState(selectedPostId);
   const setSelectedCommentId = useSetRecoilState(selectedCommentId);
   const setSelectedReplyId = useSetRecoilState(selectedReplyId);
+  const setSelectedDiscussionId = useSetRecoilState(selectedDiscussionId);
 
   return (
     <div className="z-50">
@@ -127,6 +129,7 @@ export const DiscussionPostOption: FC<TSelectedOptionId> = ({
                   }
                   setSelectedReplyId(id);
                   setSeletedOption(option);
+                  setSelectedDiscussionId(discussion_id);
                   setOptionOpen(true);
                 }}
               >

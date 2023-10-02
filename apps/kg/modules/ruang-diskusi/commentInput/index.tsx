@@ -21,9 +21,14 @@ import { type } from 'os';
 type TCommentInputProps = {
   id: string;
   type: string;
+  discussion_id?: string;
 };
 
-export const CommentInput: FC<TCommentInputProps> = ({ id, type }) => {
+export const CommentInput: FC<TCommentInputProps> = ({
+  id,
+  type,
+  discussion_id,
+}) => {
   type ValidationSchema = z.infer<typeof validationSchema>;
   const { mutate, isLoading, isSuccess } = useCreateComment(id);
   const {
@@ -80,9 +85,9 @@ export const CommentInput: FC<TCommentInputProps> = ({ id, type }) => {
     },
   });
 
-  {
-    isSuccessReply && queryClient.invalidateQueries(['comment-get-by-id', id]);
-  }
+  // {
+  //   isSuccessReply && queryClient.invalidateQueries(['comment-get-by-id', id]);
+  // }
 
   const onSubmit = handleSubmit(async (data) => {
     try {
@@ -90,15 +95,18 @@ export const CommentInput: FC<TCommentInputProps> = ({ id, type }) => {
         ? mutate(data, {
             onSuccess: () => {
               queryClient.invalidateQueries(['comment-get-by-id', id]);
-              reset(data);
-              console.log(data);
+              reset();
+              // console.log(data);
             },
           })
         : mutateReply(data, {
             onSuccess: () => {
-              queryClient.invalidateQueries(['comment-get-by-id', id]);
-              reset(data);
-              console.log(data);
+              queryClient.invalidateQueries([
+                'comment-get-by-id',
+                discussion_id,
+              ]);
+              reset();
+              // console.log(data);
             },
           });
     } catch (err) {
@@ -171,6 +179,7 @@ export const CommentInput: FC<TCommentInputProps> = ({ id, type }) => {
             control={control}
             status={errors.image ? 'error' : undefined}
             disabled={!(isImageOpen && getSelectedPostId === id)}
+
             // message={errors.images?.message}
           />
         </section>

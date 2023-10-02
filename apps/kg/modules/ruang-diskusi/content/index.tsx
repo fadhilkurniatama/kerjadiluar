@@ -98,9 +98,9 @@ export const DiscussionContent: FC = (): ReactElement => {
                 isLiked={discussion.isLiked}
               >
                 <section>
-                  <h1 className="mb-6 text-sm font-bold md:mb-8 lg:mb-10 text-[#106FA4]">
+                  <span className="mb-3 text-sm font-bold text-[#106FA4] mx-2">
                     {discussion?.comments} balasan
-                  </h1>
+                  </span>
                   <CommentSection id={discussion.id} key={index} />
                 </section>
               </DiscussionCard>

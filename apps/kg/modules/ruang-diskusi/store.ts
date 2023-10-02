@@ -49,3 +49,16 @@ export const isImageInputOpen = atom({
   key: 'image-input-opened',
   default: false,
 });
+
+export const postState = atom({
+  key: 'post-state',
+  default: {
+    id: '',
+    isCommentOpen: false,
+  },
+});
+
+export const selectedDiscussionId = atom({
+  key: 'discussion-id',
+  default: '',
+});

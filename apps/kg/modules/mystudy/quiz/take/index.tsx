@@ -20,14 +20,26 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState(() => {
     if (data) {
-      return Array(data?.questions_answers?.length).fill({
+      const emptyArray = Array(data?.questions_answers?.length).fill({
         answer: null,
         status: 'not-answered',
       });
+
+      return emptyArray;
     }
 
     return [];
   });
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && id) {
+      localStorage.setItem(
+        `selectedAnswers-${id}`,
+        JSON.stringify(selectedAnswers)
+      );
+    }
+  }, [id, selectedAnswers]);
+
   const [isAlreadySubmit, setIsAlreadySubmit] = useState(false);
   const { getRemainingTime } = useRemainingTimeQuiz();
 
@@ -40,6 +52,7 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
             status: 'answered',
           };
         }
+        console.log(answer);
 
         return answer;
       })
@@ -80,7 +93,7 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
   const handleSubmit = () => {
     if (!isAlreadySubmit) {
       console.log('submit');
-
+      localStorage.removeItem(`selectedAnswers-${id}`);
       localStorage.removeItem(`endTime-${id}`);
       setIsAlreadySubmit(true);
     }

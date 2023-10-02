@@ -17,9 +17,12 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
   // const { data: quiz } = useGetQuizTakeById(id);
   const data = quizTempData as TQuizTakeItem;
 
+  const [isFirstRender, setIsFirstRender] = useState(false);
   const [currentQuestion, setCurrentQuestion] = useState(0);
+  const [isAlreadySubmit, setIsAlreadySubmit] = useState(false);
   const [selectedAnswers, setSelectedAnswers] = useState(() => {
     if (data) {
+      // create empty array with length of questions_answers
       const emptyArray = Array(data?.questions_answers?.length).fill({
         answer: null,
         status: 'not-answered',
@@ -32,6 +35,20 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
   });
 
   useEffect(() => {
+    // get selected answers from local storage if exists
+    if (typeof window !== 'undefined' && id && !isFirstRender) {
+      const storedSelectedAnswers = localStorage.getItem(
+        `selectedAnswers-${id}`
+      );
+      if (storedSelectedAnswers !== null) {
+        setSelectedAnswers(JSON.parse(storedSelectedAnswers));
+        setIsFirstRender(true);
+      }
+    }
+  }, [id, isFirstRender]);
+
+  useEffect(() => {
+    // save selected answers to local storage
     if (typeof window !== 'undefined' && id) {
       localStorage.setItem(
         `selectedAnswers-${id}`,
@@ -40,34 +57,32 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
     }
   }, [id, selectedAnswers]);
 
-  const [isAlreadySubmit, setIsAlreadySubmit] = useState(false);
-  const { getRemainingTime } = useRemainingTimeQuiz();
-
   const handleAnswerClick = (answerId: string) => {
-    setSelectedAnswers((prevAnswers) =>
-      prevAnswers.map((answer, index) => {
+    // set selected answer
+    setSelectedAnswers((prevAnswers: any) =>
+      prevAnswers.map((answer: any, index: number) => {
         if (index === currentQuestion) {
           return {
             answer: answerId,
             status: 'answered',
           };
         }
-        console.log(answer);
-
         return answer;
       })
     );
   };
 
   const handlePrevious = () => {
+    // go to previous question
     if (currentQuestion > 0) {
       setCurrentQuestion(currentQuestion - 1);
     }
   };
 
   const handleUndecided = () => {
-    setSelectedAnswers((prevAnswers) =>
-      prevAnswers.map((answer, index) => {
+    // set undecided answer
+    setSelectedAnswers((prevAnswers: any) =>
+      prevAnswers.map((answer: any, index: number) => {
         if (index === currentQuestion) {
           return {
             answer: answer.answer,
@@ -81,6 +96,7 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
   };
 
   const handleNext = () => {
+    // go to next question
     if (currentQuestion < data?.questions_answers?.length - 1) {
       setCurrentQuestion(currentQuestion + 1);
     }
@@ -102,6 +118,7 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
   };
 
   const handleClickSubmit = () => {
+    // submit when click kirim button
     localStorage.removeItem(`selectedAnswers-${id}`);
     localStorage.removeItem(`endTime-${id}`);
   };

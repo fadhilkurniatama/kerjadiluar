@@ -51,6 +51,8 @@ import { videoGuideTypesResponse } from "apps/kg/types/panduan";
 // });
 
 
+
+
 export const videoGuideState = atom<videoGuideTypesResponse>({
   key: "video-guide-state-1",
   default: {

@@ -29,8 +29,18 @@ useEffect(() => {
     <div className="w-full px-6 md:px-8 lg:px-16 max-w-[1440px] mx-auto 2xl:px-0">
       <div className="md:mt-[24px] mt-0 mb-[54px] justify-between grid lg:grid-cols-3 md:grid-cols-2 lg:gap-x-8 md:gap-x-8 md:gap-y-5 gap-y-5">
         {videoDataFilter?.map((item, i) => {
-          const parts = item.url.split('=');
-          const videoId = parts.pop();
+           let videoId;
+
+           if (item.url.includes('=')) {
+             videoId = item.url.split('=').pop();
+           } else if (item.url.includes('/')) {
+             videoId = item.url.split('/').pop();
+           } else {
+             console.error('URL tidak valid');
+           }
+
+          console.log(videoId);
+          
           return (
             <Link href={`/panduan/video-panduan/${item.id}`} key={i}>
               <Card

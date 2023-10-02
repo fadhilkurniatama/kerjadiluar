@@ -73,6 +73,8 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
 
   console.log(formattedDate);
 
+  const content = `${detail?.content}`
+
   return (
     <section className="min-h-[100vh] bg-neutral-50/60 mt-3 ">
       <div className="">
@@ -127,7 +129,7 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
                 className="object-fill"
               />
             </div>
-            <p className="py-4 md:text-lg">{detail?.content}</p>
+            <p className="py-4 md:text-lg" dangerouslySetInnerHTML={{ __html: content }}></p>
           </div>
         </section>
         <section className="col-span-3 lg:col-span-1 mt-6">

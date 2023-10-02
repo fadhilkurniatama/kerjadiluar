@@ -6,7 +6,9 @@ import { Button } from "@kampus-gratis/components/atoms";
 
 export const ChoiceBannerCard: FC<TChoiceBannerCardProps> = (props): ReactElement => {
   return (
-    <main className={`flex max-w-5xl mx-auto w-full justify-center items-center shadow-lg border-2 rounded-md md:rounded-lg ${props.bg}  mt-10 ${props.color}`}>
+    <section className="flex max-w-5xl mx-auto w-full justify-center items-center shadow-lg  rounded-md md:rounded-lg bg-blue-base pl-2 lg:pl-4">
+    <main className={`${props.bg} items-center ${props.color} flex`}>
+    
     <div className=" px-4 lg:px-8 w-1/2">
     <h1 className="font-bold lg:font-semibold text-lg md:text-3xl lg:text-5xl md:py-4">{props.title}</h1>
     <p className="text-xs font-semibold md:text-lg lg:text-xl">{props.desc}</p>
@@ -18,11 +20,12 @@ export const ChoiceBannerCard: FC<TChoiceBannerCardProps> = (props): ReactElemen
     width={431}
     height={431}
     alt="Partner Logo"
-    loading="lazy"
-    priority={false}
+    loading="eager"
+    priority={true}
     className="h-[178px] md:h-[248px] lg:h-[308px] object-cover overflow-hidden rounded-r-md lg:rounded-r-lg"
     />
     </div>
   </main>
+  </section>
   );
 };

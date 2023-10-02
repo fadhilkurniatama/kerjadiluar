@@ -30,6 +30,7 @@ export type globalPanduanType = {
 
 
 export type videoGuideTypesResponse = {
+
   code: number
   status: string
   message: string

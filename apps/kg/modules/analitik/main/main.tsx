@@ -2,6 +2,8 @@ import { FC, ReactElement } from "react";
 import { AnalyticChart } from "./chart/chart";
 import { AnalyticRecentPerformance } from "./recent-performance/recent";
 import { AnalyticPerformance } from "./performance/performance";
+import { FavoriteMatkulChart } from "./favorite-matkul/favoritematkul";
+import { ActivityChart } from "./aktifitas/chart";
 
 
 export const MainSection: FC = (): ReactElement => {
@@ -15,9 +17,17 @@ export const MainSection: FC = (): ReactElement => {
           <AnalyticChart />
         </main>
       </section>
-      <section className="grid grid-cols-3 min-h-[300px]">
+      <section className="grid grid-cols-3 min-h-[300px] gap-4">
         <AnalyticRecentPerformance />
         <AnalyticPerformance />
+      </section>
+      <section className="">
+        <FavoriteMatkulChart/>
+      </section>
+      <section className="grid grid-cols-4 min-h-[300px] gap-4">
+        <ActivityChart/>
+        <ActivityChart/>
+      
       </section>
     </main>
   );

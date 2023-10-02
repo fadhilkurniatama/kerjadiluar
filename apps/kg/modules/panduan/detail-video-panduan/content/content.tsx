@@ -36,8 +36,16 @@ const data = getDetailVideoData?.data
 
 console.log(console.log(data))
 
-const parts = data?.url.split('=');
-const videoId = parts?.pop();
+          let videoId;
+
+           if (data?.url.includes('=')) {
+             videoId = data?.url.split('=').pop();
+           } else if (data?.url.includes('/')) {
+             videoId = data?.url.split('/').pop();
+           } 
+
+// const parts = data?.url.split('=');
+// const videoId = parts?.pop();
 
 
 

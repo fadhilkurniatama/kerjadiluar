@@ -27,9 +27,9 @@ export const MitraPenyaluranKerja: FC = (): ReactElement => {
   return (
     <Fragment>
       <div className="flex flex-col gap-4 px-6 md:flex-row md:gap-0 lg:flex-row max-w-[1440px]">
-        <div className="w-full pt-6  ">
+        <div className="w-full pt-6 gap-4 ">
           <div className="grid w-full grid-flow-row gap-4 lg:gap-16">
-            <div className="flex flex-col lg:flex-row gap-5 lg:gap-0 justify-evenly place-items-center">
+            <div className="grid grid-rows-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-5 lg:gap-5 justify-evenly place-items-center">
               {jobListData?.map((item: any, index: number) => (
                 <CardJobList
                   key={index}

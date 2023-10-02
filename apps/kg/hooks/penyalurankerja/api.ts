@@ -5,6 +5,6 @@ import { TPenyaluranKerjaResponse } from '../../types/penyalurankerja';
 export const jobGetRequest = async (
   page: string
 ): Promise<TPenyaluranKerjaResponse> => {
-  const { data } = await api.get(`${JOB}?page=${page}`);
+  const { data } = await api.get(`${JOB}?page=${page}&limit=3`);
   return data;
 };

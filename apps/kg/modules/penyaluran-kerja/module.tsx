@@ -6,11 +6,6 @@ import { HamburderIcon } from '../../modules/penyaluran-kerja/assets/icon/hambur
 import { JobSibeBar } from './sidebar';
 
 export const DistributionOfWorkModule: FC = (): ReactElement => {
-  // const [isOpen, setIsOpen] = useState(false);
-  // const handleMenu = () => {
-  //   setIsOpen(!isOpen);
-  // };
-
   return (
     <Fragment>
       <main className="bg-neutral-50 h-full px-[20px] lg:px-[66px] py-[30px]">
@@ -26,17 +21,16 @@ export const DistributionOfWorkModule: FC = (): ReactElement => {
               className=" bg-neutral-200 w-full focus:outline-none"
             />
             <div className="md:hidden">
-              <button
-                // onClick={handleMenu}
-                className="flex flex-col bg-blue-600  h-9 w-9  p-2 rounded-md justify-center items-center group md:hidden"
-              >
+              <button className="flex flex-col bg-blue-600  h-9 w-9  p-2 rounded-md justify-center items-center group md:hidden">
                 <HamburderIcon />
               </button>
             </div>
           </div>
         </section>
         <section className="flex gap-[60px]">
-          <JobSibeBar />
+          <div>
+            <JobSibeBar />
+          </div>
           <div className="w-full gap-[28px]">
             <MitraPenyaluranKerja />
           </div>

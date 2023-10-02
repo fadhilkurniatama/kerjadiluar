@@ -5,19 +5,20 @@ export const AnotherJob: FC = (): ReactElement => {
   return (
     <>
       <div className="flex flex-col place-items-start w-full">
-        <h1 className="text-lg font-bold">Lowongan Lain Untukmu</h1>
+        <h1 className="text-lg font-bold pb-4">Lowongan Lain Untukmu</h1>
         <AnotherJobCard
-          className="shadow-sm rounded"
-          company="Apa aja"
+          openUntil="24 Maret"
+          className="shadow-sm rounded-t-md"
+          company="M-Knows Consulting"
           company_logo={Gojek}
           imgStyle=""
           imgheight={200}
           imgwidth={200}
           jobtype="Intern"
-          location="Jaksel"
+          location="Jakarta Selatan, Indonesia"
           max_salary={120000}
           min_salary={300000}
-          position="Devops"
+          position="UI/UX Designer"
           key={1}
         />
       </div>

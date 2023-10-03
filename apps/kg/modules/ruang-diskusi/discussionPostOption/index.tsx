@@ -6,35 +6,91 @@ import { MdDelete } from 'react-icons/md';
 import { useSetRecoilState } from 'recoil';
 
 import { TSelectedOptionId } from './types';
-import { isModalOpen, selectedOption, selectedPostId } from '../store';
+import {
+  isModalOpen,
+  selectedCommentId,
+  selectedDiscussionId,
+  selectedOption,
+  selectedPostId,
+  selectedReplyId,
+} from '../store';
+import { useProfile } from '../../../hooks/profile/hook';
 
 export const DiscussionPostOption: FC<TSelectedOptionId> = ({
   id,
+  discussion_id,
+  comment_id,
+  author_id,
+  type,
 }): ReactElement => {
-  const options = [
+  const { data } = useProfile();
+
+  let options = [
     {
       title: 'Report',
       icon: <AiFillFlag className="text-blue-600" />,
-    },
-    {
-      title: 'Edit',
-      icon: <BsPencilFill className="text-version3-400" />,
-    },
-    {
-      title: 'Delete',
-      icon: <MdDelete className="text-warning-500" />,
+      option: type === 'discussion' ? 'reportDiscussion' : 'reportComment',
     },
   ];
+
+  if (data?.data.user.id === author_id) {
+    {
+      type === 'discussion'
+        ? (options = [
+            ...options,
+            {
+              title: 'Edit',
+              icon: <BsPencilFill className="text-version3-400" />,
+              option: 'editDiscussion',
+            },
+            {
+              title: 'Delete',
+              icon: <MdDelete className="text-warning-500" />,
+              option: 'deleteDiscussion',
+            },
+          ])
+        : type === 'comment'
+        ? (options = [
+            ...options,
+            {
+              title: 'Edit',
+              icon: <BsPencilFill className="text-version3-400" />,
+              option: 'editComment',
+            },
+            {
+              title: 'Delete',
+              icon: <MdDelete className="text-warning-500" />,
+              option: 'deleteComment',
+            },
+          ])
+        : (options = [
+            ...options,
+            {
+              title: 'Edit',
+              icon: <BsPencilFill className="text-version3-400" />,
+              option: 'editReply',
+            },
+            {
+              title: 'Delete',
+              icon: <MdDelete className="text-warning-500" />,
+              option: 'deleteReply',
+            },
+          ]);
+    }
+  }
 
   const setSeletedOption = useSetRecoilState(selectedOption);
   const setOptionOpen = useSetRecoilState(isModalOpen);
   const setSelectedPosId = useSetRecoilState(selectedPostId);
+  const setSelectedCommentId = useSetRecoilState(selectedCommentId);
+  const setSelectedReplyId = useSetRecoilState(selectedReplyId);
+  const setSelectedDiscussionId = useSetRecoilState(selectedDiscussionId);
 
   return (
-    <div>
+    <div className="z-50">
       <Menu
         as="div"
-        className={' inline-block bg-neutral-50/0   text-left left-0 mt-1.5'}
+        className={'inline-block bg-neutral-50/0 text-left left-0 mt-1.5  z-40'}
       >
         <Menu.Button>
           <div className="cursor-pointer text-neutral-800 group">
@@ -53,7 +109,7 @@ export const DiscussionPostOption: FC<TSelectedOptionId> = ({
             as="div"
             className="absolute right-0 overflow-hidden origin-top-right bg-white rounded-md shadow-lg bg-neutral-50 top-2 w-30 "
           >
-            {options.map(({ icon, title }, index) => (
+            {options.map(({ icon, title, option }, index) => (
               <Menu.Item
                 key={index}
                 as="div"
@@ -61,8 +117,19 @@ export const DiscussionPostOption: FC<TSelectedOptionId> = ({
                   'flex gap-3 items-center px-4 py-3 cursor-pointer  hover:bg-neutral-100 transition-all duration-300 ease-in-out'
                 }
                 onClick={() => {
-                  setSelectedPosId(id as unknown as string);
-                  setSeletedOption(title.toLowerCase());
+                  {
+                    option === 'editComment' || option === 'editReply'
+                      ? setSelectedPosId(discussion_id)
+                      : setSelectedPosId(id);
+                  }
+                  {
+                    option === 'editReply'
+                      ? setSelectedCommentId(comment_id)
+                      : setSelectedCommentId(id);
+                  }
+                  setSelectedReplyId(id);
+                  setSeletedOption(option);
+                  setSelectedDiscussionId(discussion_id);
                   setOptionOpen(true);
                 }}
               >

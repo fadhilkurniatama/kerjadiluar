@@ -28,5 +28,6 @@ export const config = {
     '/acara-kampus/:path*',
     '/studi-ku',
     '/studi-ku/:path*',
+    '/ruang-diskusi',
   ],
 };

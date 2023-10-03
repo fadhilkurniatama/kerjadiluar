@@ -19,15 +19,13 @@ export type bookGuideType = {
   title?: string;
   img?: string;
   href?: string;
-}
+};
 
 export type globalPanduanType = {
   id?: string;
   title?: string;
   href?: string;
-}
-
-
+};
 
 export type videoGuideTypesResponse = {
 

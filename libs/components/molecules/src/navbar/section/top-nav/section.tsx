@@ -93,7 +93,7 @@ export const TopNav: FC<TNavbarProps> = ({
         <NavbarFeatureMenu features={props.features} />
         {session ? (
           <>
-            <NavbarNotification />
+            {/* <NavbarNotification /> */}
             <NavbarUserMenu
               userData={{
                 full_name: userData?.full_name,

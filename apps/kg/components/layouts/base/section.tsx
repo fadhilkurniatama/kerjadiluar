@@ -47,11 +47,11 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
   const { data } = useSession();
 
   const _pop_up_menu = [
-    {
-      name: 'Dashboard',
-      onClick: () => router.push('/dashboard'),
-      icon: <MdDashboard size={20} className="text-primary-base" />,
-    },
+    // {
+    //   name: 'Dashboard',
+    //   onClick: () => router.push('/dashboard'),
+    //   icon: <MdDashboard size={20} className="text-primary-base" />,
+    // },
     {
       name: 'Profile',
       onClick: () => {
@@ -59,11 +59,11 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
       },
       icon: <FaRegUserCircle size={20} className="text-warning-base" />,
     },
-    {
-      name: 'Administrasi',
-      icon: <FcDocument size={20} className="text-success-base" />,
-      onClick: () => router.push('/administrasi'),
-    },
+    // {
+    //   name: 'Administrasi',
+    //   icon: <FcDocument size={20} className="text-success-base" />,
+    //   onClick: () => router.push('/administrasi'),
+    // },
     {
       name: 'Logout',
       icon: <MdLogout size={20} className="text-error-base" />,

@@ -78,8 +78,8 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
     },
   ];
 
-  if(isLoading){
-    return <LoadingSpinner/>
+  if (isLoading) {
+    return <LoadingSpinner />;
   }
 
 
@@ -94,8 +94,12 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
     return <LoadingSpinner/>
   }
 
-  const formattedDate = format(new Date(dateStr as string), 'EEEE, dd MMMM yyyy', { locale: id });
-  
+  const formattedDate = format(
+    new Date(dateStr as string),
+    'EEEE, dd MMMM yyyy',
+    { locale: id }
+  );
+
   // const Day = new Date(formattedDate as string);
   // const newDay = new Intl.DateTimeFormat('id', {
   //   dateStyle: 'full',

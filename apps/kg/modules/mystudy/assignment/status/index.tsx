@@ -58,20 +58,22 @@ export const Status: FC = (): ReactElement => {
   const MAX_FILE_SIZE = 5 * 1024 * 1024;
   const ACCEPTED_MEDIA_TYPES = ['application/pdf'];
 
-  function validateFile(files: File[]) {
-    if (files === undefined || files?.[0]?.size > MAX_FILE_SIZE) {
-      return 'Ukuran maksimum adalah 5mb.';
-    }
-
-    if (!ACCEPTED_MEDIA_TYPES.includes(files?.[0]?.type)) {
-      return 'hanya menerima .pdf';
-    }
-
-    return true;
-  }
-
   const validationSchema = z.object({
-    files: z.any().refine(validateFile),
+    files: z
+      .any()
+      .refine(
+        (files: File) => files !== undefined && files !== null,
+        'File tidak boleh kosong'
+      )
+      .refine(
+        (files: File) => files !== undefined && files?.size <= MAX_FILE_SIZE,
+        'Ukuran maksimum adalah 5mb.'
+      )
+      .refine(
+        (files: File) =>
+          files !== undefined && ACCEPTED_MEDIA_TYPES.includes(files?.type),
+        'Hanya menerima file dengan tipe .pdf'
+      ),
   });
 
   type TValidationSchema = z.infer<typeof validationSchema>;
@@ -87,6 +89,8 @@ export const Status: FC = (): ReactElement => {
       files: null || undefined,
     },
   });
+
+  console.log(errors.files?.message);
 
   const onSubmitHandler = handleSubmit(async (data) => {
     const { files } = data;
@@ -108,7 +112,7 @@ export const Status: FC = (): ReactElement => {
         mutate(payload);
       }
     } catch (error) {
-      console.log(error);
+      // console.log('ini error', error);
     }
   });
 
@@ -299,6 +303,11 @@ export const Status: FC = (): ReactElement => {
                 className="border-dashed border-2 border-neutral-300 mt-[28px]"
                 variant={'sm'}
               />
+              {errors.files?.message && (
+                <p className="text-[14px] text-red-500 mt-[8px] pt-2 font-semibold">
+                  *{String(errors.files?.message)}
+                </p>
+              )}
               <p className="text-neutral-base text-[14px] font-medium my-[24px]">
                 <span className="font-semibold">Note</span> : Pastikan berkas
                 sudah sesuai dengan ketentuan

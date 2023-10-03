@@ -82,15 +82,11 @@ export const Status: FC = (): ReactElement => {
     control,
     handleSubmit,
     formState: { errors },
+    reset,
   } = useForm<TValidationSchema>({
     resolver: zodResolver(validationSchema),
     mode: 'all',
-    defaultValues: {
-      files: null || undefined,
-    },
   });
-
-  console.log(errors.files?.message);
 
   const onSubmitHandler = handleSubmit(async (data) => {
     const { files } = data;
@@ -104,12 +100,16 @@ export const Status: FC = (): ReactElement => {
               ? getMyStudyAssignmentItem?.student_progress?.assignment_answer?.[0]?.toString()
               : null,
         };
-        // console.log(payloadReq);
         const payload: TMyStudyAssignmentSubmissionPayload = {
           id: params.sessionId as string,
           req: payloadReq,
         };
-        mutate(payload);
+        mutate(payload, {
+          onSuccess: () => {
+            alert('Berhasil mengunggah tugas');
+            reset({ files: null });
+          },
+        });
       }
     } catch (error) {
       // console.log('ini error', error);

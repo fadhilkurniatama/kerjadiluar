@@ -96,7 +96,7 @@ export const CommentInput: FC<TCommentInputProps> = ({
             onSuccess: () => {
               queryClient.invalidateQueries(['comment-get-by-id', id]);
               reset();
-              // console.log(data);
+              console.log(data);
             },
           })
         : mutateReply(data, {

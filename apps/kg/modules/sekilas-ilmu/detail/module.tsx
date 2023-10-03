@@ -105,7 +105,7 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
   //   dateStyle: 'full',
   // }).format(Day);
 
-  console.log(formattedDate);
+  // console.log(formattedDate);
 
 
 
@@ -115,7 +115,7 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
 
   return (
     <Fragment>
-
+      <ErrorBoundary fallback={<ErrorArticle />}>
     <section className="min-h-[100vh] bg-neutral-50/60 mt-3 ">
       <div className="">
         <BreadCrumb items={GlimpseKnowledgeBreadcumbs} />
@@ -190,6 +190,7 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
       </div>
       </div>
     </section>
+    </ErrorBoundary>
     </Fragment>
   );
 };

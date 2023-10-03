@@ -38,11 +38,10 @@ export const useGetArticleDetail = (slug: string) => {
       if (response) {
         return response; // Return the response data if it exists
       } else {
-        throw new Error("No data found"); // Throw an error if response is undefined or empty
+         router.push('/sekilas-ilmu');
       }
     } catch (error) {
       router.push('/sekilas-ilmu');
-      throw error; // Rethrow the error for React Query to handle
     }
   });
 };

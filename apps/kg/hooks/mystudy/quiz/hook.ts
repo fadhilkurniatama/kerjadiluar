@@ -9,6 +9,7 @@ import {
 } from '@tanstack/react-query';
 import {
   TQuizDescResponse,
+  TQuizHistoryResponse,
   TQuizScoreResponse,
   TQuizSubmitPayload,
   TQuizSubmitResponse,
@@ -17,6 +18,7 @@ import {
 } from '../../../types/quiz';
 import {
   quizDescGetRequest,
+  quizHistoryGetRequest,
   quizScoreGetRequest,
   quizSubmitRequest,
   quizTakeGetRequest,
@@ -68,4 +70,12 @@ export const useGetQuizScoreById = (
   useQuery({
     queryKey: ['quiz-score-get', id],
     queryFn: async () => await quizScoreGetRequest(id),
+  });
+
+export const useGetQuizHistoryById = (
+  id: string | number
+): UseQueryResult<TQuizHistoryResponse, TMetaErrorResponse> =>
+  useQuery({
+    queryKey: ['quiz-history-get', id],
+    queryFn: async () => await quizHistoryGetRequest(id),
   });

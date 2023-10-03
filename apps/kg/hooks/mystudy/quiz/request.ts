@@ -1,5 +1,6 @@
 import {
   STUDI_KU_QUIZ_DESCRIPTION,
+  STUDI_KU_QUIZ_HISTORY,
   STUDI_KU_QUIZ_RESULT,
   STUDI_KU_QUIZ_SUBMIT,
   STUDI_KU_QUIZ_TAKE,
@@ -7,6 +8,7 @@ import {
 import { api } from '../../../config';
 import {
   TQuizDescResponse,
+  TQuizHistoryResponse,
   TQuizScoreResponse,
   TQuizSubmitPayload,
   TQuizSubmitResponse,
@@ -41,5 +43,12 @@ export const quizScoreGetRequest = async (
   id: string | number
 ): Promise<TQuizScoreResponse> => {
   const { data } = await api.get(`${STUDI_KU_QUIZ_RESULT}/${id}`);
+  return data;
+};
+
+export const quizHistoryGetRequest = async (
+  id: string | number
+): Promise<TQuizHistoryResponse> => {
+  const { data } = await api.get(`${STUDI_KU_QUIZ_HISTORY}/${id}`);
   return data;
 };

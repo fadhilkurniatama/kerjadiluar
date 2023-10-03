@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useGetArticle } from '../../../hooks/article/hook';
 import { GlimpseKnowledgeCard } from '../../../components/sekilas-ilmu/Main/Card/GlimpseKnowledgeCard';
+import { ScrollTopFunction } from '../../../app/utils/scrollTopFunction';
 
 const ArticleSection = () => {
   const { data } = useGetArticle(2, 4, '');

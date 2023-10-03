@@ -30,17 +30,23 @@ export const useArticleData = (): TuseArticleData => {
 };
 
 export const useGetArticleDetail = (slug: string) => {
-    const router = useRouter();
-  
-    return useQuery(["article-detail", slug], async () => {
-      try {
-        const response = await articleDetailGetRequest(slug);
-        return response;
-      } catch (error) {
-        router.push('/sekilas-ilmu');
+  const router = useRouter();
+
+  return useQuery(["article-detail", slug], async () => {
+    try {
+      const response = await articleDetailGetRequest(slug);
+      if (response) {
+        return response; // Return the response data if it exists
+      } else {
+        throw new Error("No data found"); // Throw an error if response is undefined or empty
       }
-    });
-  };
+    } catch (error) {
+      router.push('/sekilas-ilmu');
+      throw error; // Rethrow the error for React Query to handle
+    }
+  });
+};
+
   
   export const useGetArticleRelated = (id: string, limit: number): UseQueryResult<TDetailArticleResponse, TMetaErrorResponse> => {
     return useQuery(["article-related", id, limit], async () => {

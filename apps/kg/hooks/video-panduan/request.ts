@@ -1,4 +1,3 @@
-import { log } from 'console';
 import { api } from '../../config/api/apiConfig';
 import { videoGuideTypesResponse } from "../../types/panduan";
 

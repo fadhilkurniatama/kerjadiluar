@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { FC, ReactElement } from 'react';
 import { format } from 'date-fns';
 import { id } from 'date-fns/locale';
+import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 
 export const RelatedGlimpseKnowledgeCard: FC<any> = ({
   data,
@@ -13,6 +14,10 @@ export const RelatedGlimpseKnowledgeCard: FC<any> = ({
   const filterDate = data?.created_at.slice(0, 10)
   const dateStr = filterDate?.replace(/-/g, '/');
   console.log(dateStr);
+
+  if(!data){
+    return <LoadingSpinner/>
+  }
 
   const formattedDate = format(new Date(dateStr as string), 'EEEE, dd MMMM yyyy', { locale: id });
 

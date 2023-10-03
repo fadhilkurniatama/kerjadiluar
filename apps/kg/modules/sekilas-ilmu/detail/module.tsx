@@ -15,10 +15,32 @@ import {
 } from '../../../types/articlesDetail';
 import { format } from 'date-fns';
 import { id } from 'date-fns/locale';
+import { ScrollTopFunction } from '../../../app/utils/scrollTopFunction';
+import { useRecoilValue } from 'recoil';
+import { articleSlugState } from '../../../recoil/atoms/article';
+import { redirect } from 'next/navigation';
+import { ErrorBoundary } from 'react-error-boundary';
+import { ErrorArticle } from './error';
+
 
 // import { useSession } from "next-auth/react";
 
 export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
+
+  
+  
+  const articleSlug = useRecoilValue(articleSlugState);
+
+  // if (!articleSlug.includes(slug)) {
+  //   redirect("/sekilas-ilmu");
+  // }
+  
+
+  
+  // if (articleSlug[0] !== slug) {
+  //   redirect("/sekilas-ilmu");
+  // }
+  
   // const { data: session, status } = useSession();
 
   // console.log(session, status);
@@ -37,6 +59,7 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
   const relatedArticles = relatedArticleData?.data as any;
 
   // console.log(relatedArticles);
+
 
   
 
@@ -60,9 +83,16 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
   }
 
 
+  
+
+
   const filterDate = detail?.created_at.slice(0, 10)
   const dateStr = filterDate?.replace(/-/g, '/');
   console.log(dateStr);
+
+  if(!detail){
+    return <LoadingSpinner/>
+  }
 
   const formattedDate = format(new Date(dateStr as string), 'EEEE, dd MMMM yyyy', { locale: id });
   
@@ -73,12 +103,19 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
 
   console.log(formattedDate);
 
+
+
   const content = `${detail?.content}`
 
+  ScrollTopFunction()
+
   return (
+    <Fragment>
+
     <section className="min-h-[100vh] bg-neutral-50/60 mt-3 ">
       <div className="">
         <BreadCrumb items={GlimpseKnowledgeBreadcumbs} />
+  
       </div>
       <div className='px-4 md:px-12 lg:px-14 lg:gap-x-24'>
 
@@ -149,5 +186,6 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
       </div>
       </div>
     </section>
+    </Fragment>
   );
 };

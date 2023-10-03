@@ -13,6 +13,8 @@ import { usePathname } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
+import { useRecoilState } from 'recoil';
+import { articleSlugState } from '../../../../recoil/atoms/article';
 
 
 interface GlimpseKnowledgeCardProps {
@@ -27,6 +29,7 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
   refetch,
 }): ReactElement => {
   const { data: session, status } = useSession();
+  const [articleSlug, setArticleSlug] = useRecoilState<string[]>(articleSlugState);
   // console.log('session', session, status);
 
   const router = useRouter();
@@ -80,6 +83,8 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
   };
 
 
+
+
   return (
     <section className="flex flex-col border border-neutral-300 w-auto rounded-lg min-h-[400px] h-full bg-white justify-between" >
       
@@ -101,8 +106,9 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
   />
 
   <div className="absolute inset-0 flex items-center justify-center w-full h-full mx-auto bg-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-    <Link href={`/sekilas-ilmu/${data.slug}`} className="bg-[#FAB317] rounded-md flex items-center justify-center px-6 py-2 text-white font-semibold">
+    <Link href={`/sekilas-ilmu/${data.slug}`} className="bg-[#FAB317] rounded-md flex items-center justify-center px-6 py-2 text-white font-semibold" onClick={() => setArticleSlug([data.slug])}>
       Lihat
+      
     </Link>
   </div>
   </div>

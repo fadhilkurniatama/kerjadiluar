@@ -5,15 +5,19 @@ import Image from "next/image";
 import { Card } from "@kampus-gratis/components/molecules";
 import { useGetVideoPanduan, useVideoData } from "../../../../hooks/video-panduan/hooks";
 // import { filterPanduanVideo } from "apps/kg/recoil/selectors/video-panduan";
-import { useRecoilValue } from "recoil";
+import { useRecoilState, useRecoilValue } from "recoil";
 import { url } from "inspector";
 import { LoadingSpinner } from "@kampus-gratis/components/atoms";
 import { filterPanduanVideo } from "apps/kg/recoil/selectors/video-panduan";
+import { videoIdState } from "../../../../recoil/atoms/video-panduan";
 
 export const ContentSection = (): ReactElement => {
   const { setVideoData, getVideoData } = useVideoData();
+  const [videoIds, setVideoIds] = useRecoilState<string[]>(videoIdState);
     const { data: videoData, refetch: refetchVideo, isLoading: isLoadingVideo} = useGetVideoPanduan(
 );
+
+
 
 const videoDataFilter = useRecoilValue(filterPanduanVideo); // Use
 
@@ -35,9 +39,9 @@ useEffect(() => {
              videoId = item.url.split('=').pop();
            } else if (item.url.includes('/')) {
              videoId = item.url.split('/').pop();
-           } else {
-             console.error('URL tidak valid');
-           }
+           } 
+
+          // setVideoId(item.id); 
 
           console.log(videoId);
           
@@ -57,6 +61,7 @@ useEffect(() => {
                     <Image src="/images/panduan/play-button.svg" width={30} height={30} alt="play button" />
                   </div>
                 }
+                onClick={() => setVideoIds([...videoIds, item.id])}
               >
                 <p className="w-full text-sm font-base mt-2 dark:text-white text-black">
                   {item.description?.substring(0, 80)} ...

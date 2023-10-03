@@ -38,16 +38,21 @@ export const useVideoData = (): TuseVideoPanduan => {
 
 export const useGetVideoPanduanDetail = (id: string) => {
   const router = useRouter();
-
   return useQuery(["panduan-detail-video", id], async () => {
     try {
       const response = await panduanDetailVideoGetRequest(id);
-      return response;
+      if (response) {
+        return response;
+      } else {
+        // Jika response kosong, Anda dapat mengembalikan nilai default atau pesan error
+        throw new Error("Data not found");
+      }
     } catch (error) {
       router.push('/panduan/video-panduan');
     }
   });
 };
+
 
 export const useDetailVideoData = (): TuseDetailVideoPanduan => {
   const [get, set] = useRecoilState(detailVideoGuideState);

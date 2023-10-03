@@ -66,6 +66,10 @@ export const videoGuideState = atom<videoGuideTypesResponse>({
   },
 )
 
+export const videoIdState = atom<string[]>({
+  key: 'videoIdState',
+  default: [], // Inisialisasi sebagai array kosong
+});
 export const queryPanduanVideo= atom({
     key: "query-panduan-video",
     default: "",

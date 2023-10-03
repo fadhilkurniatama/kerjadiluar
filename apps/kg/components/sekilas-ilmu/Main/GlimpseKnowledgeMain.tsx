@@ -21,16 +21,22 @@ import {
 import { AiOutlineSearch } from 'react-icons/ai';
 import { useSession } from 'next-auth/react';
 import { LoadingSpinner } from '@kampus-gratis/components/atoms';
+import { ScrollTopFunction } from '../../../app/utils/scrollTopFunction';
+import { useRecoilState } from 'recoil';
+import { articleSlugState } from 'apps/kg/recoil/atoms/article';
+import { TArticleItem } from 'apps/kg/types/articles';
+
 export const GlimpseKnowledgeMain: FC = (): ReactElement => {
   // const { data: session, status } = useSession();
   // console.log('session', session, status);
-
+  // const [articleSlug, setArticleSlug] = useRecoilState<string[]>(articleSlugState);
   const router = useRouter();
   const { setArticleData, getArticleData } = useArticleData();
   const [newPage, setNewPage] = useState(1);
   const [searchArticle, setSearchArticle] = useState<string>('');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const pathname = usePathname();
+
 
   // console.log(searchQuery);
 
@@ -47,8 +53,25 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
     searchArticle
   );
 
+  
+
+
+
+  // useEffect(() => {
+  //   // Clear the articleSlug before adding new values
+  //   setArticleSlug([]);
+
+  //   articleData?.data?.data?.forEach((element: TArticleItem) => {
+  //     setArticleSlug((prevSlug) => [...prevSlug, element.slug]);
+  //   });
+  // }, [articleData]);
+
+
+  // console.log(articleSlug)
+  
   useEffect(() => {
     setArticleData(articleData as any);
+   
   }, [articleData, setArticleData]);
 
   const handlePageChange = async (page: number) => {
@@ -99,6 +122,8 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
     refetchFavorite();
     router.push(`/sekilas-ilmu/favorite?page=1`);
   };
+
+  ScrollTopFunction();
 
   if (pathname === '/sekilas-ilmu') {
     if (isLoadingArticle) {

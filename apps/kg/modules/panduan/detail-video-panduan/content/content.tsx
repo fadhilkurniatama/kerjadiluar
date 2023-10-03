@@ -11,10 +11,19 @@ import { Description } from "../description/description";
 import { useDetailVideoData, useGetVideoPanduanDetail } from "apps/kg/hooks/video-panduan/hooks";
 import { LoadingSpinner } from "@kampus-gratis/components/atoms";
 import { ListVideo } from "../list-video/listVideo";
+import { videoIdState } from "../../../../recoil/atoms/video-panduan";
 
 
 
 export const ContentSection: FC = (): ReactElement => {
+
+  const videoIds = useRecoilValue(videoIdState);
+
+  if (videoIds[0]) {
+    redirect("/panduan/video-panduan");
+  }
+  
+
   
   const params = useParams()
 

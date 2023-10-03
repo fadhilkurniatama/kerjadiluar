@@ -204,6 +204,15 @@ export const quizTempData = {
   duration: 100,
 };
 
+export const resultQuiz = {
+  right: 8,
+  wrong: 2,
+  total_question: 10,
+  remaining_attempt: 2,
+  time_elapsed: 360,
+  score: 80,
+};
+
 export const translateIndex = (index: string) => {
   switch (index) {
     case '0':

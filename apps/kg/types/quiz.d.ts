@@ -62,3 +62,21 @@ export type TUseRemaingTimeQuiz = {
   getRemainingTime: number;
   setRemainingTime: (val: number) => void;
 };
+
+export type TQuizScoreItem = {
+  right: number;
+  wrong: number;
+  total_question: number;
+  remaining_attempt: number;
+  time_elapsed: number;
+  score: number;
+  status: string;
+};
+
+export type TQuizScoreResponse = TMetaResponseSingle<TQuizScoreItem>;
+
+export type DetailCardProps = {
+  value: string | number;
+  type: 'trueAnswer' | 'falseAnswer' | 'timeFinished' | 'totalQuestions';
+  link?: string;
+};

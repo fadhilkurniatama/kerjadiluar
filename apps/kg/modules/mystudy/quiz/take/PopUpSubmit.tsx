@@ -1,7 +1,7 @@
 'use client';
 
 import { Dialog, Transition } from '@headlessui/react';
-import { useRemainingTimeQuiz } from '../../../../../hooks/mystudy/quiz/hook';
+import { useRemainingTimeQuiz } from '../../../../hooks/mystudy/quiz/hook';
 import { FC, Fragment, ReactNode, useState } from 'react';
 import { BsExclamationCircleFill } from 'react-icons/bs';
 

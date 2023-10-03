@@ -1,6 +1,6 @@
 'use client';
 
-import { TQuizQuestionsAnswers, TQuizTakeItem } from '../../../../types/quiz';
+import { TQuizTakeItem } from '../../../../types/quiz';
 import { FC, useEffect, useState } from 'react';
 import MultipleChoiceQuestion from './MultipleChoiceQuestion';
 import QuestionNavigation from './QuestionNavigation';
@@ -8,7 +8,7 @@ import QuestionList from './QuestionList';
 import { quizTempData } from '../../../../utils/quizFunction';
 import CountdownTimer from './CountDownTimer';
 import { useRemainingTimeQuiz } from '../../../../hooks/mystudy/quiz/hook';
-import { PopUpSubmit } from './Components/PopUpSubmit';
+import { PopUpSubmit } from './PopUpSubmit';
 
 type TId = {
   id: string;
@@ -39,8 +39,6 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
 
     return [];
   });
-
-  const { getRemainingTime } = useRemainingTimeQuiz();
 
   useEffect(() => {
     // get selected answers from local storage if exists

@@ -1,11 +1,13 @@
 import {
   STUDI_KU_QUIZ_DESCRIPTION,
+  STUDI_KU_QUIZ_RESULT,
   STUDI_KU_QUIZ_SUBMIT,
   STUDI_KU_QUIZ_TAKE,
 } from '@kampus-gratis/utils';
 import { api } from '../../../config';
 import {
   TQuizDescResponse,
+  TQuizScoreResponse,
   TQuizSubmitPayload,
   TQuizSubmitResponse,
   TQuizTakeResponse,
@@ -32,5 +34,12 @@ export const quizSubmitRequest = async (
     `${STUDI_KU_QUIZ_SUBMIT}/${payload.id}`,
     JSON.stringify(payload.req)
   );
+  return data;
+};
+
+export const quizScoreGetRequest = async (
+  id: string | number
+): Promise<TQuizScoreResponse> => {
+  const { data } = await api.get(`${STUDI_KU_QUIZ_RESULT}/${id}`);
   return data;
 };

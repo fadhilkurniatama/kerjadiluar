@@ -23,6 +23,7 @@ const CountdownTimer: React.FC<TCountdownTimer> = ({
   useEffect(() => {
     if (isAlreadySubmit) return;
     setRemainingTime(() => {
+      console.log('storedEndTime', id, localStorage.getItem(`endTime-${id}`));
       if (typeof window !== 'undefined' && id) {
         const storedEndTime = localStorage.getItem(`endTime-${id}`);
 
@@ -32,7 +33,6 @@ const CountdownTimer: React.FC<TCountdownTimer> = ({
 
           if (endTime > currentTime) {
             // Calculate the remaining time based on the stored end time
-            setGlobalRemaingTime(Math.floor((endTime - currentTime) / 1000));
             return Math.floor((endTime - currentTime) / 1000);
           }
         }
@@ -40,10 +40,9 @@ const CountdownTimer: React.FC<TCountdownTimer> = ({
         // If there's no stored end time or it has expired, set a new end time
         const newEndTime = Date.now() + duration * 1000;
         localStorage.setItem(`endTime-${id}`, newEndTime.toString());
-        setGlobalRemaingTime(duration);
+
         return duration;
       } else {
-        setGlobalRemaingTime(duration);
         return duration;
       }
     });
@@ -53,6 +52,7 @@ const CountdownTimer: React.FC<TCountdownTimer> = ({
     const timerInterval = setInterval(() => {
       // Decrease the remaining time by 1 second
       setRemainingTime((prevRemainingTime) => prevRemainingTime - 1);
+      setGlobalRemaingTime(remainingTime - 1);
     }, 1000);
 
     // Clear the timer when the component unmounts
@@ -64,7 +64,7 @@ const CountdownTimer: React.FC<TCountdownTimer> = ({
         onSubmit();
       }
     };
-  }, [onSubmit, remainingTime]);
+  }, [onSubmit, remainingTime, setGlobalRemaingTime]);
 
   const formatTime = (seconds: number) => {
     const hours = Math.floor(seconds / 3600);

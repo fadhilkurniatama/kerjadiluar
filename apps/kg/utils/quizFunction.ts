@@ -201,7 +201,7 @@ export const quizTempData = {
       ],
     },
   ],
-  duration: 10,
+  duration: 100,
 };
 
 export const translateIndex = (index: string) => {

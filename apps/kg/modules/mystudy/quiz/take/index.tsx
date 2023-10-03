@@ -1,6 +1,6 @@
 'use client';
 
-import { TQuizTakeItem } from '../../../../types/quiz';
+import { TQuizQuestionsAnswers, TQuizTakeItem } from '../../../../types/quiz';
 import { FC, useEffect, useState } from 'react';
 import MultipleChoiceQuestion from './MultipleChoiceQuestion';
 import QuestionNavigation from './QuestionNavigation';
@@ -8,6 +8,7 @@ import QuestionList from './QuestionList';
 import { quizTempData } from '../../../../utils/quizFunction';
 import CountdownTimer from './CountDownTimer';
 import { useRemainingTimeQuiz } from '../../../../hooks/mystudy/quiz/hook';
+import { PopUpSubmit } from './Components/PopUpSubmit';
 
 type TId = {
   id: string;
@@ -21,10 +22,14 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [isAlreadySubmit, setIsAlreadySubmit] = useState(false);
   const [popUpSubmit, setPopUpSubmit] = useState(false);
+  const [questionData, setDataQuestion] = useState<TQuizTakeItem>(
+    data as TQuizTakeItem
+  );
+
   const [selectedAnswers, setSelectedAnswers] = useState(() => {
     if (data) {
       // create empty array with length of questions_answers
-      const emptyArray = Array(data?.questions_answers?.length).fill({
+      const emptyArray = Array(questionData?.questions_answers?.length).fill({
         answer: null,
         status: 'not-answered',
       });
@@ -50,6 +55,20 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
       }
     }
   }, [id, isFirstRender]);
+
+  useEffect(() => {
+    // get remaining time from local storage if exists
+    if (data && typeof window !== 'undefined' && id) {
+      const storedQuestionData = localStorage.getItem(`questionData-${id}`);
+
+      if (storedQuestionData !== null) {
+        setDataQuestion(JSON.parse(storedQuestionData));
+      } else {
+        localStorage.setItem(`questionData-${id}`, JSON.stringify(data));
+        setDataQuestion(data);
+      }
+    }
+  }, [data, id]);
 
   useEffect(() => {
     // save selected answers to local storage
@@ -101,7 +120,7 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
 
   const handleNext = () => {
     // go to next question
-    if (currentQuestion < data?.questions_answers?.length - 1) {
+    if (currentQuestion < questionData?.questions_answers?.length - 1) {
       setCurrentQuestion(currentQuestion + 1);
     }
   };
@@ -117,16 +136,22 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
 
       localStorage.removeItem(`selectedAnswers-${id}`);
       localStorage.removeItem(`endTime-${id}`);
+      localStorage.removeItem(`questionData-${id}`);
       setIsAlreadySubmit(true);
     }
     return 'submit';
   };
 
+  const handleClosePopUpSubmit = () => {
+    setPopUpSubmit(false);
+  };
+
   const handleClickSubmit = () => {
     // submit when click kirim button
-    setPopUpSubmit(true);
-    localStorage.removeItem(`selectedAnswers-${id}`);
-    localStorage.removeItem(`endTime-${id}`);
+    setPopUpSubmit(false);
+    // localStorage.removeItem(`selectedAnswers-${id}`);
+    // localStorage.removeItem(`endTime-${id}`);
+    // localStorage.removeItem(`questionData-${id}`);
   };
 
   return (
@@ -134,8 +159,10 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
       <div className="flex gap-8 w-full">
         <div className="flex flex-col p-8 border-neutral-300 border-[1px] rounded-2xl w-[calc(100%-400px)]">
           <MultipleChoiceQuestion
-            question={data?.questions_answers[currentQuestion]?.question}
-            answers={data?.questions_answers[currentQuestion]?.answers}
+            question={
+              questionData?.questions_answers[currentQuestion]?.question
+            }
+            answers={questionData?.questions_answers[currentQuestion]?.answers}
             selectedAnswer={selectedAnswers[currentQuestion]}
             onAnswerClick={handleAnswerClick}
             currentQuestion={currentQuestion}
@@ -145,25 +172,40 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
             onUndecided={handleUndecided}
             onNext={handleNext}
             currentQuestion={currentQuestion}
-            lengthQuestions={data?.questions_answers?.length}
-            handleSubmit={handleClickSubmit}
+            lengthQuestions={questionData?.questions_answers?.length}
+            handleSubmit={() => setPopUpSubmit(true)}
           />
         </div>
         <div className="w-[400px] flex flex-col gap-4">
           <QuestionList
-            questions={data?.questions_answers}
+            questions={questionData?.questions_answers}
             selectedAnswers={selectedAnswers}
             currentQuestion={currentQuestion}
             onQuestionClick={handleQuestionClick}
           />
           <CountdownTimer
-            duration={data?.duration}
+            duration={questionData?.duration}
             onSubmit={handleSubmit}
             isAlreadySubmit={isAlreadySubmit}
             id={id}
           />
         </div>
       </div>
+      <PopUpSubmit
+        isOpen={popUpSubmit}
+        setIsOpen={setPopUpSubmit}
+        closeModal={handleClosePopUpSubmit}
+        openModal={() => setPopUpSubmit(true)}
+        handleClickSubmit={handleClickSubmit}
+        CountdownTimer={
+          <CountdownTimer
+            duration={questionData?.duration}
+            onSubmit={handleSubmit}
+            isAlreadySubmit={isAlreadySubmit}
+            id={id}
+          />
+        }
+      />
     </div>
   );
 };

@@ -2,5 +2,5 @@ import { atom } from 'recoil';
 
 export const remainingTime = atom({
   key: 'remaining-time-quiz',
-  default: 0,
+  default: 100,
 });

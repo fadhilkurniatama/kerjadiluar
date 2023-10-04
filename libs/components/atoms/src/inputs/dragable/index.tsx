@@ -1,12 +1,12 @@
 'use client';
 
+import Image from 'next/image';
 import { ReactElement, useCallback, useState } from 'react';
 import { useDropzone } from 'react-dropzone';
-import Image from 'next/image';
-import { TUploadFieldProps } from './types';
 import { FieldValues, useController } from 'react-hook-form';
-import IconFile from './ic-file';
 import { AiOutlineCloseCircle } from 'react-icons/ai';
+import IconFile from './ic-file';
+import { TUploadFieldProps } from './types';
 
 export const UploadDragbleField = <T extends FieldValues>(
   props: TUploadFieldProps<T>
@@ -14,15 +14,6 @@ export const UploadDragbleField = <T extends FieldValues>(
   const { field } = useController(props);
   const [type, setType] = useState('');
   const [getName, setName] = useState('');
-  // const onDrop = useCallback(
-  //   (acceptedFiles: Array<File>) => {
-  //     field.onChange(acceptedFiles[0]);
-  //     setType(acceptedFiles[0]?.type);
-  //     setName(acceptedFiles[0]?.name);
-  //   },
-  //   [field, setType]
-  // );
-  const [file, setFile] = useState<File | null>(null);
 
   const onDrop = useCallback(
     (acceptedFiles: Array<File>) => {
@@ -46,15 +37,14 @@ export const UploadDragbleField = <T extends FieldValues>(
   return (
     <div
       {...getRootProps(props)}
-      className={`flex items-center min-h-[300px] bg-neutral-100 justify-center relative w-full p-2 border-2 rounded-lg border-neutral-300 hover:text-white ${props.className}`}
+      className={`flex items-center min-h-[300px] bg-neutral-100 justify-center relative w-full p-2 border-2 rounded-lg border-neutral-300 ${props.className}`}
     >
-      {type && getName && (
+      {type && getName && field.value && (
         <div
           onClick={() => {
             setType('');
             setName('');
             field.onChange(null);
-            setFile(null);
           }}
           className="absolute right-4 top-4 shadow-md rounded-full bg-white cursor-pointer"
         >
@@ -75,9 +65,11 @@ export const UploadDragbleField = <T extends FieldValues>(
           height={400}
           src={URL.createObjectURL(field.value)}
         />
-      ) : field.value && type === 'application/pdf' ? (
+      ) : field.value !== null &&
+        field.value !== undefined &&
+        type === 'application/pdf' ? (
         <span className="text-black">{getName}</span>
-      ) : (
+      ) : field.value === null || field.value === undefined ? (
         <label className="flex flex-col items-center w-full px-4 py-6 bg-[#F5F5F5] dark:bg-transparent rounded-lg cursor-pointer">
           <IconFile />
           <span className="mt-2 text-xs md:text-sm lg:text-sm text-center text-black font-semibold dark:text-white">
@@ -98,7 +90,7 @@ export const UploadDragbleField = <T extends FieldValues>(
             type="file"
           />
         </label>
-      )}
+      ) : null}
     </div>
   );
 };

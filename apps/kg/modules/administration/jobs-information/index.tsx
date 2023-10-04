@@ -1,9 +1,18 @@
 'use client';
 
-import { FC, ReactElement, useEffect } from 'react';
-import { z } from 'zod';
-import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import {
+  Button,
+  SelectField,
+  TextField,
+} from '@kampus-gratis/components/atoms';
+import { Accordion } from '@kampus-gratis/components/molecules';
+import { FC, ReactElement, useEffect } from 'react';
+import { useForm } from 'react-hook-form';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import { z } from 'zod';
+import { validationSchemaJobsInformation } from '../../../config/validation/administration';
 import {
   useFamilyInformation,
   useGetAllAdministration,
@@ -11,18 +20,11 @@ import {
   usePrivateInformationStatus,
 } from '../../../hooks/administration/hook';
 import {
-  optionOccupation,
-  optionSalary,
   optionCollegeFeesPaid,
   optionLiveWith,
+  optionOccupation,
+  optionSalary,
 } from '../constant';
-import {
-  Button,
-  SelectField,
-  TextField,
-} from '@kampus-gratis/components/atoms';
-import { Accordion } from '@kampus-gratis/components/molecules';
-import { validationSchemaJobsInformation } from '../../../config/validation/administration';
 
 export const JobsInformation: FC = (): ReactElement => {
   const { setJobStatus, getJobStatus } = useJobInformationStatus();
@@ -62,6 +64,16 @@ export const JobsInformation: FC = (): ReactElement => {
         onSuccess: () => {
           setJobStatus(true);
         },
+      });
+      toast.success('Berhasil Menyimpan Data', {
+        position: 'top-right',
+        autoClose: 2000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: 'light',
       });
     } catch (err) {
       setJobStatus(false);
@@ -200,6 +212,7 @@ export const JobsInformation: FC = (): ReactElement => {
               >
                 Simpan Informasi Pekerjaan
               </Button>
+              <ToastContainer />
             </div>
           </div>
         </div>

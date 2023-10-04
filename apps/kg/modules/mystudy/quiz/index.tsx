@@ -76,7 +76,9 @@ export const QuizModule: FC<TId> = ({ id }) => {
 
           <div className="w-full flex flex-col gap-y-2">
             {quizDesc?.remaining_attempt > 0 && (
-              <Link href={`${pathname}/mulai/${quizDesc?.id}`}>
+              <Link
+                href={`${pathname}/mulai/${quizDesc?.id}?total_question=${quizDesc?.total_questions}`}
+              >
                 <button className="w-full h-[42px] lg:w-[328px] lg:h-[48px] text-[16px] font-medium bg-[#106FA4] text-white  flex gap-x-2 rounded justify-center items-center hover:opacity-75 duration-200">
                   Mulai Quiz (Sisa {quizDesc?.remaining_attempt})
                 </button>

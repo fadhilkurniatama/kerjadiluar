@@ -15,8 +15,6 @@ export const UploadDragbleField = <T extends FieldValues>(
   const [type, setType] = useState('');
   const [getName, setName] = useState('');
 
-  console.log(field);
-
   const onDrop = useCallback(
     (acceptedFiles: Array<File>) => {
       field.onChange(acceptedFiles[0]);

@@ -5,6 +5,8 @@ import { validationSchemaChangePassword } from '../../../../config/validation/pr
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button, TextField } from '@kampus-gratis/components/atoms';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 export const ChangePasswordSection: FC = () => {
   const { mutate, isLoading } = useUpdatePassword();
@@ -28,6 +30,16 @@ export const ChangePasswordSection: FC = () => {
   const onSubmit = handleSubmit((data) => {
     try {
       mutate(data);
+      toast.success('Berhasil Mengubah Password', {
+        position: 'top-right',
+        autoClose: 2000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: 'light',
+      });
     } catch (err) {
       // throw handleError(err);
     }
@@ -84,6 +96,7 @@ export const ChangePasswordSection: FC = () => {
           >
             {isLoading ? 'Loading' : 'Reset Password'}
           </Button>
+          <ToastContainer />
         </section>
       </form>
     </main>

@@ -17,6 +17,7 @@ import {
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
 import { isImageInputOpen, selectedPostId } from '../store';
 import { type } from 'os';
+import { DraggableImageInput } from '../../../components/draggableImageInput';
 
 type TCommentInputProps = {
   id: string;
@@ -56,19 +57,64 @@ export const CommentInput: FC<TCommentInputProps> = ({
 
   const validationSchema = z.object({
     content: z.string().max(1000, { message: 'Isi diskusi melebihi batas' }),
-    image: z.optional(
-      z
-        .any()
-        .refine(
-          (files: File) => files !== undefined && files?.size <= MAX_FILE_SIZE,
-          'Ukuran maksimum adalah 3mb.'
-        )
-        .refine(
-          (files: File) => ACCEPTED_MEDIA_TYPES.includes(files?.type),
-          'hanya menerima .jpg, .jpeg, .png, .webp, dan .mp4.'
-        )
-    ),
+    image: z
+      .array(
+        z
+          .any()
+          .refine(
+            (files: File) =>
+              files !== undefined && files?.size <= MAX_FILE_SIZE,
+            'Ukuran maksimum adalah 3mb.'
+          )
+          .refine(
+            (files: File) => ACCEPTED_MEDIA_TYPES.includes(files?.type),
+            'hanya menerima .jpg, .jpeg, .png, .webp, dan .mp4.'
+          )
+      )
+      .optional(),
   });
+
+  // const validationSchema = z.object({
+  //   title: z
+  //     .string()
+  //     .min(5, { message: 'Min. 5 Karakter' })
+  //     .max(250, { message: 'Maks. 250 Karakter' }),
+  //   content: z.string().max(1000, { message: 'Isi diskusi melebihi batas' }),
+  //   image: z
+  //     .any()
+  //     .refine(
+  //       (files: File) => files !== undefined && files?.size <= MAX_FILE_SIZE,
+  //       'Ukuran maksimum adalah 3mb.'
+  //     )
+  //     .refine(
+  //       (files: File) => ACCEPTED_MEDIA_TYPES.includes(files?.type),
+  //       'hanya menerima .jpg, .jpeg, .png, .webp, dan .mp4.'
+  //     )
+  //     .optional(),
+  // });
+
+  // const validationSchema = z.object({
+  //   title: z
+  //     .string()
+  //     .min(5, { message: 'Min. 5 Karakter' })
+  //     .max(250, { message: 'Maks. 250 Karakter' }),
+  //   content: z.string().max(1000, { message: 'Isi diskusi melebihi batas' }),
+  //   image: z
+  //     .any()
+  //     .refine(
+  //       (files: File) => files !== undefined && files !== null,
+  //       'File tidak boleh kosong'
+  //     )
+  //     .refine(
+  //       (files: File) => files !== undefined && files?.size <= MAX_FILE_SIZE,
+  //       'Ukuran maksimum adalah 3mb.'
+  //     )
+  //     .refine(
+  //       (files: File) =>
+  //         files !== undefined && ACCEPTED_MEDIA_TYPES.includes(files?.type),
+  //       'Hanya menerima file dengan tipe .pdf'
+  //     ),
+  // });
 
   const {
     control,
@@ -89,17 +135,24 @@ export const CommentInput: FC<TCommentInputProps> = ({
   //   isSuccessReply && queryClient.invalidateQueries(['comment-get-by-id', id]);
   // }
 
+  // console.log(errors);
+
   const onSubmit = handleSubmit(async (data) => {
+    const tempData = {
+      ...data,
+      image: data.image ? data.image[0] : undefined,
+    };
+
     try {
       type === 'comment'
-        ? mutate(data, {
+        ? mutate(tempData, {
             onSuccess: () => {
               queryClient.invalidateQueries(['comment-get-by-id', id]);
               reset();
-              console.log(data);
+              console.log(tempData);
             },
           })
-        : mutateReply(data, {
+        : mutateReply(tempData, {
             onSuccess: () => {
               queryClient.invalidateQueries([
                 'comment-get-by-id',
@@ -168,7 +221,7 @@ export const CommentInput: FC<TCommentInputProps> = ({
               : 'none max-h-0 transition-all duration-300 opacity-0 ease-out -translate-y-12'
           }`}
         >
-          <UploadDragbleField
+          <DraggableImageInput
             className={`border-none  ${
               !(isImageOpen && getSelectedPostId === id)
                 ? '!cursor-default none !h-0 -z-50'
@@ -179,9 +232,10 @@ export const CommentInput: FC<TCommentInputProps> = ({
             control={control}
             status={errors.image ? 'error' : undefined}
             disabled={!(isImageOpen && getSelectedPostId === id)}
-
+            labelStyle={isImageOpen ? 'cursor-pointer' : ''}
             // message={errors.images?.message}
           />
+          <p> {errors.image && errors.image.message}</p>
         </section>
       </form>
     </div>

@@ -71,8 +71,6 @@ export const PostCreateModal: FC = (): ReactElement => {
     },
   });
 
-  console.log(errors);
-
   const onSubmit = handleSubmit(async (data) => {
     console.log(data);
     const formData = new FormData();
@@ -156,6 +154,7 @@ export const PostCreateModal: FC = (): ReactElement => {
                 variant={'lg'}
                 control={control}
                 status={errors.images ? 'error' : undefined}
+                postType="discussion"
                 // message={errors.images?.message}
               />
             </section>

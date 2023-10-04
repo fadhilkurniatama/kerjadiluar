@@ -24,10 +24,10 @@ import {
 
 export const getDisscussionRequest = async (
   limit: string,
-  order?: string,
-  session_id?: string,
-  page?: string,
-  title?: string
+  order: string,
+  title: string,
+  page: string,
+  session_id?: string
 ): Promise<TDiscussionResponse> => {
   const { data } = await api({
     method: 'GET',
@@ -37,9 +37,9 @@ export const getDisscussionRequest = async (
     params: {
       limit,
       order,
-      session_id,
-      page,
       title,
+      page,
+      session_id,
     },
     url: '/v1/discussion',
   });

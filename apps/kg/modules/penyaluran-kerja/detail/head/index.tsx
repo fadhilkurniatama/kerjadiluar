@@ -2,6 +2,7 @@ import { FC, Fragment, ReactElement } from 'react';
 import {
   useGetJobById,
   usePopUpJob,
+  usePopUpJobLetter,
 } from '../../../../hooks/penyalurankerja/detail/hooks';
 import { useParams } from 'next/navigation';
 import Image from 'next/image';
@@ -11,10 +12,18 @@ import { CalenderIcon } from '../../assets/icon/calender';
 import { ClockIcon } from '../../assets/icon/clock';
 import { BagIcon } from '../../assets/icon/bag';
 import { AnotherJob } from '../anotherjob';
-import { Button } from '@kampus-gratis/components/atoms';
-import { PopupAjukanLamran } from '../../../../components/penyalurankerja/popup';
+import {
+  Button,
+  TextField,
+  UploadField,
+} from '@kampus-gratis/components/atoms';
+import { PopupAjukanLamaran } from '../../../../components/penyalurankerja/popup';
 import CheckList from '../../../../assets/icons/ic-checklist.svg';
 import { InformationIcon } from '../../assets/icon/i-logo';
+import { z } from 'zod';
+import { validationSubmitApplication } from '../../../../config/validation/penyalurankerja';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
 
 export const JobDetailModule: FC = (): ReactElement => {
   const params = useParams();
@@ -26,8 +35,36 @@ export const JobDetailModule: FC = (): ReactElement => {
 
   console.log(jobDataDetail);
   const { getPopupStatus, setPopupStatus } = usePopUpJob();
+  const { getPopupLetter, setPopupLetter } = usePopUpJobLetter();
 
   const recruitmentDummy = '(Recruitment Industry)';
+
+  type ValidationApplyJob = z.infer<typeof validationSubmitApplication>;
+
+  const {
+    control,
+    handleSubmit,
+    reset,
+    formState: { isValid, errors },
+  } = useForm<ValidationApplyJob>({
+    mode: 'all',
+    resolver: zodResolver(validationSubmitApplication),
+    defaultValues: {
+      full_name: '',
+      noWhatsapp: undefined,
+      cv: undefined,
+      portofolio: undefined,
+    },
+  });
+
+  const handleSetPopUp = () => {
+    setPopupStatus(true);
+  };
+
+  const handleNextSetPopup = () => {
+    setPopupStatus(false);
+    setPopupLetter(true);
+  };
   return (
     <Fragment>
       <div className="px-10 py-10 lg:px-20 bg-[#E9F6FD]">
@@ -98,7 +135,7 @@ export const JobDetailModule: FC = (): ReactElement => {
               <Button
                 type="submit"
                 className="bg-primary-500 text-white px-5 py-2 rounded-lg hover:bg-primary-600"
-                onClick={() => setPopupStatus(true)}
+                onClick={handleSetPopUp}
               >
                 Ajukan Lamaran
               </Button>
@@ -159,7 +196,7 @@ export const JobDetailModule: FC = (): ReactElement => {
           </section>
         </div>
       </main>
-      <PopupAjukanLamran
+      <PopupAjukanLamaran
         icon={CheckList}
         lookup={getPopupStatus}
         image={jobDataDetail?.company_logo}
@@ -169,40 +206,45 @@ export const JobDetailModule: FC = (): ReactElement => {
         <div className="block space-y-5">
           <form action="" className="flex flex-col gap-8">
             <div className="space-y-2">
-              <p className="justify-start flex">Nama Lengkap</p>
-              <input
+              <TextField
+                name="full_name"
+                control={control}
+                label="Nama Lengkap"
                 type="text"
-                name="fullName"
-                id="fullName"
-                className="border-2 rounded-lg w-full py-2 pl-3"
-                placeholder="Nama Lengkap"
+                variant="md"
+                required
+                placeholder="Masukkan Nama Lengkap"
+                className="outline outline-none focus:outline-none !border-2 !border-grey-200"
+                labelClassName="text-start"
+                message={errors.full_name?.message?.toString()}
+                status={errors.full_name ? 'error' : 'none'}
               />
             </div>
             <div className="space-y-2">
-              <p className="justify-start flex">Nomor WhatsApp</p>
-              <input
-                type="number"
+              <TextField
                 name="noWhatsapp"
-                id="noWhatsapp"
-                className="border-2 rounded-lg w-full py-2 pl-3 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
-                placeholder="No Whatsapp"
+                control={control}
+                label="Nomor Whatsapp"
+                type="number"
+                variant="md"
+                required
+                placeholder="Masukkan Nomor Whatsapp"
+                className="outline outline-none focus:outline-none !border-2 !border-grey-200"
+                labelClassName="text-start"
+                message={errors.noWhatsapp?.message?.toString()}
+                status={errors.noWhatsapp ? 'error' : 'none'}
               />
             </div>
             <hr />
             <div className="space-y-3">
-              <h1 className="flex justify-start font-semibold">CV</h1>
-              <div className="flex">
-                <input
-                  type="file"
-                  name="cv"
-                  id="cv"
-                  className="w-full file:text-white file:cursor-pointer file:px-2 file:py-2 file:outline-0 border-2 rounded-l-lg file:bg-primary-500 file:rounded-l-lg file:border-0"
-                  accept=".pdf"
-                />
-                <p className="bg-blue-300 text-gray-700 w-[200px] flex place-items-center justify-center rounded-r-lg">
-                  .pdf
-                </p>
-              </div>
+              <UploadField
+                variant="md"
+                control={control}
+                required
+                name={'cv'}
+                accepted=".pdf"
+                label="CV"
+              />
               <div className="flex justify-end place-items-center gap-2">
                 <InformationIcon />
                 <p className="text-gray-500">Max 3 MB</p>
@@ -210,19 +252,14 @@ export const JobDetailModule: FC = (): ReactElement => {
             </div>
             <hr />
             <div className="space-y-3">
-              <h1 className="flex justify-start font-semibold">Portofolio</h1>
-              <div className="flex">
-                <input
-                  type="file"
-                  name="portofolio"
-                  id="portofolio"
-                  className="w-full file:text-white file:cursor-pointer file:px-2 file:py-2 border-2 rounded-l-lg file:bg-primary-500 file:rounded-l-lg file:border-0"
-                  accept=".jpg,.jpeg,.pdf"
-                />
-                <p className="bg-blue-300 w-[200px] text-gray-700 flex place-items-center justify-center rounded-r-lg ">
-                  .jpg,.jpeg,.pdf
-                </p>
-              </div>
+              <UploadField
+                variant="md"
+                control={control}
+                required
+                name={'portofolio'}
+                accepted=".jpg, .jpeg, .pdf"
+                label="Portofolio"
+              />
               <div className="flex justify-end place-items-center gap-2">
                 <InformationIcon />
                 <p className="text-gray-500">Max 3 MB</p>
@@ -230,19 +267,50 @@ export const JobDetailModule: FC = (): ReactElement => {
             </div>
           </form>
           <div className="flex space-x-4 justify-end place-items-center">
-            <p>Langkah 1 dari 2</p>
+            <p className="text-gray-400">Langkah 1 dari 2</p>
             <Button
               type="button"
               className="rounded-lg ease-in-out w-[100px] bg-primary-500 text-white py-2 hover:bg-primary-600"
-              onClick={() => {
-                setPopupStatus(false);
-              }}
+              onClick={handleNextSetPopup}
             >
               Lanjut
             </Button>
           </div>
         </div>
-      </PopupAjukanLamran>
+      </PopupAjukanLamaran>
+      <PopupAjukanLamaran
+        icon={CheckList}
+        lookup={getPopupLetter}
+        image={jobDataDetail?.company_logo}
+        popupTitle="Melamar Mudah Di Kampus Gratis"
+        onClose={() => setPopupLetter(false)}
+      >
+        <div className="flex flex-col">
+          <div className="flex flex-row justify-between">
+            <p>Surat Lamaran</p>
+            <span className="text-primary-400">Optional</span>
+          </div>
+          <textarea
+            className="border-2 rounded-lg h-[200px] px-2 py-2"
+            placeholder="Isi surat Lamaran Kamu disini"
+          />
+          <div className="flex flex-row justify-end gap-3 place-items-center mt-4">
+            <p className="text-gray-400">Langkah 2 dari 2</p>
+            <Button
+              type="button"
+              className="py-1 px-6 rounded-lg border-2 text-primary-500 border-primary-500"
+            >
+              Lewati
+            </Button>
+            <Button
+              type="submit"
+              className="py-1 px-6 bg-primary-500 text-white rounded-lg border-2 border-white"
+            >
+              Lanjut
+            </Button>
+          </div>
+        </div>
+      </PopupAjukanLamaran>
     </Fragment>
   );
 };

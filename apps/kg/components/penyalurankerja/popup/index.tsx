@@ -18,7 +18,7 @@ export type TPopupAjukanLamaran = {
   hasButton?: boolean;
 };
 
-export const PopupAjukanLamran: FC<TPopupAjukanLamaran> = ({
+export const PopupAjukanLamaran: FC<TPopupAjukanLamaran> = ({
   popupTitle,
   description,
   icon,
@@ -41,7 +41,7 @@ export const PopupAjukanLamran: FC<TPopupAjukanLamaran> = ({
       hasButton={hasButton}
     >
       <div
-        className={` flex flex-col items-center justify-center w-full text-center dark:bg-[#222529] ${className}`}
+        className={` gap-6 flex flex-col items-center justify-center w-full text-center dark:bg-[#222529] ${className}`}
       >
         {icon ? (
           <>
@@ -75,12 +75,16 @@ export const PopupAjukanLamran: FC<TPopupAjukanLamaran> = ({
           </>
         )}
 
-        <h1 className={`font-bold text-[23.4px] ${stylePopup}`}>
-          {popupTitle}
-        </h1>
-        <h5 className="font-medium text-[16px] text-[#A3A3A3] px-10 mb-4">
-          {description}
-        </h5>
+        <div>
+          <h1 className={`font-bold text-[23.4px] ${stylePopup}`}>
+            {popupTitle}
+          </h1>
+          <h5 className="font-medium text-[16px] text-[#A3A3A3] px-10 mb-4">
+            {description}
+          </h5>
+        </div>
+
+        {/*  */}
         <div className="flex w-full flex-col justify-center">{children}</div>
       </div>
     </ModalJob>

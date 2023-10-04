@@ -10,7 +10,7 @@ export const AnalyticPerformance: FC = (): ReactElement => {
   return (
     <section className="col-span-3 lg:col-span-2 bg-white shadow-md px-8 py-3 rounded-md ">
       <header className="border-b-[0.5px] border-neutral-200 py-2 flex items-center justify-between">
-        <h1 className="text-sm font-bold">Analisa Performa Karyawan</h1>
+        <h1 className="text-sm font-bold">Analisa Performa Mahasiswa</h1>
         <div className="flex justify-end  ">
         <button
           className="w-[120px] h-[40px] rounded-[8px] text-center border-[3px] border-primary-500 relative"

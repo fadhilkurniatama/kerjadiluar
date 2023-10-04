@@ -17,11 +17,11 @@ import { videoIdState } from "../../../../recoil/atoms/video-panduan";
 
 export const ContentSection: FC = (): ReactElement => {
 
-  const videoIds = useRecoilValue(videoIdState);
+  // const videoIds = useRecoilValue(videoIdState);
 
-  if (videoIds[0]) {
-    redirect("/panduan/video-panduan");
-  }
+  // if (videoIds.length === 0) {
+  //   redirect("/panduan/video-panduan");
+  // }
   
 
   

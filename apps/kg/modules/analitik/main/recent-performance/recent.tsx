@@ -43,11 +43,11 @@ export const AnalyticRecentPerformance: FC = (): ReactElement => {
       <section className="col-span-3 lg:col-span-1 bg-white shadow-md rounded-md  px-4 py-3">
         <header className="border-b-[0.5px] border-neutral-200 py-2 mb-6 flex justify-between items-center">
           <h1 className="text-sm font-bold">Performa Semester Ini</h1>
-          <div className="flex items-center px-2 py-1 rounded-lg bg-[#E3FBDA]"><Image src={"icons/analitik/arrow-up.svg"} alt="icons-analitik" width={16} height={16}/>
-          <p className="text-sm text-[#3EB449] font-semibold">20%</p>
+          <div className="flex items-center px-2 py-1 rounded-lg bg-[#E3FBDA]"><Image src={"icons/analitik/arrow-up.svg"} alt="icons-analitik" width={14} height={14}/>
+          <p className="text-[10px] text-[#3EB449] font-semibold">20%</p>
           </div>
         </header>
-        <div className=" flex items-center justify-center p-4">
+        <div className=" flex items-center justify-center max-h-[200px]">
           <DoughnutChart data={data} option={options}/>
           <h1 className="absolute text-2xl font-bold">{data.datasets[0].data[0]}%</h1>
         </div>

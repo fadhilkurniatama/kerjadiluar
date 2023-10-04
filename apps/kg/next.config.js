@@ -23,6 +23,7 @@ const nextConfig = {
       'i.ytimg.com',
     ],
   },
+  reactStrictMode: false,
 };
 
 const plugins = [

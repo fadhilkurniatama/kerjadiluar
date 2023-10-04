@@ -50,7 +50,7 @@ export const TopNav: FC<TNavbarProps> = ({
             priority
           />
         </Link>
-        <div className="pl-8">
+        {/* <div className="pl-8">
           <ul className="hidden lg:flex gap-x-6 text-[#545559] font-[500]">
             <li>
               <Link href={"#"}>Beranda</Link>
@@ -59,7 +59,7 @@ export const TopNav: FC<TNavbarProps> = ({
             <li>Program</li>
             <li>Layanan</li>
           </ul>
-        </div>
+        </div> */}
         {session && props?.bottomNavRules?.includes(pathname) && (
           <NavMenuDropDown
             bottomNavItems={props.bottomNavItems}

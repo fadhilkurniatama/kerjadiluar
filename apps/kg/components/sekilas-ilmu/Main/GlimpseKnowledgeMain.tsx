@@ -93,7 +93,8 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
   const handleArticle = (e: any) => {
     setSearchArticle(e.target.value);
     refetchArticle();
-    router.push(`/sekilas-ilmu?page=1`);
+    router.replace(`/sekilas-ilmu`);
+    // router.push(`/sekilas-ilmu?page=1`);
   };
 
   const { setArticleFavoriteData, getArticleFavoriteData } =

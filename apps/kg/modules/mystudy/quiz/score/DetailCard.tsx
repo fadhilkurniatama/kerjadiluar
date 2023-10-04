@@ -38,7 +38,7 @@ export const DetailCard: FC<DetailCardProps> = ({
         <AiFillInfoCircle className="text-neutral-500 mt-1 text-4xl" />
       )}
       <div className="text-neutral-900 text-center md:text-left">
-        <h1 className="font-bold text-sm lg:text-base">{value}</h1>
+        <h1 className="font-bold text-sm lg:text-base">{value ? value : 0}</h1>
         <h1 className="text-sm lg:text-base">
           {type === 'trueAnswer' && 'Jawaban Benar'}
           {type === 'falseAnswer' && 'Jawaban Salah'}

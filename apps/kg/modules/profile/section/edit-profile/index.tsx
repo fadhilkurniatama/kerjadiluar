@@ -25,6 +25,8 @@ import Avatar from 'react-avatar';
 import { useState } from 'react';
 import AvatarUploadTrigger from './AvatarUploadTrigger';
 import { Dialog } from './Dialog';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 type ValidationSchema = z.infer<typeof validationSchemaEditProfile>;
 type validationSchemaUpdatePhoto = z.infer<typeof validationSchemaUpdatePhoto>;
@@ -69,11 +71,20 @@ export const EditProfileSection = () => {
       full_name,
       phone_number,
     };
-    // console.log(data);
-
+    console.log(data);
     await mutate(editData);
     await refetch();
     await onCancel();
+    toast.success('Berhasil Mengubah Data', {
+      position: 'top-right',
+      autoClose: 2000,
+      hideProgressBar: false,
+      closeOnClick: true,
+      pauseOnHover: true,
+      draggable: true,
+      progress: undefined,
+      theme: 'light',
+    });
   });
 
   return (
@@ -177,7 +188,7 @@ export const EditProfileSection = () => {
             variant={'md'}
             message={errors.phone_number?.message}
           />
-          <section className="flex justify-end w-full col-span-2">
+          <section className="flex justify-end w-full col-span-2 gap-2">
             <Button
               type={'button'}
               onClick={onCancel}
@@ -194,6 +205,7 @@ export const EditProfileSection = () => {
             >
               Simpan
             </Button>
+            <ToastContainer />
           </section>
         </form>
       </div>

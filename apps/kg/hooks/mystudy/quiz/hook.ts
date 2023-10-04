@@ -25,6 +25,7 @@ import {
 } from './request';
 import { useRecoilState } from 'recoil';
 import { remainingTime } from '../../../recoil/atoms/quiz';
+import { truncate } from 'fs';
 
 export const useGetQuizDescById = (
   id: string | number
@@ -38,12 +39,12 @@ export const useGetQuizDescById = (
 
 export const useGetQuizTakeById = (
   id: string | number
-): UseQueryResult<TQuizTakeResponse, TMetaErrorResponse> =>
-  useQuery({
+): UseQueryResult<TQuizTakeResponse, TMetaErrorResponse> => {
+  return useQuery({
     queryKey: ['quiz-take-get', id],
     queryFn: async () => await quizTakeGetRequest(id),
   });
-
+};
 export const useSubmitQuiz = (): UseMutationResult<
   TQuizSubmitResponse,
   TMetaErrorResponse,

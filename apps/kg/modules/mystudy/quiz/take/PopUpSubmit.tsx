@@ -2,7 +2,7 @@
 
 import { Dialog, Transition } from '@headlessui/react';
 import { useRemainingTimeQuiz } from '../../../../hooks/mystudy/quiz/hook';
-import { FC, Fragment, ReactNode, useState } from 'react';
+import { FC, Fragment } from 'react';
 import { BsExclamationCircleFill } from 'react-icons/bs';
 
 type TMyModal = {
@@ -10,7 +10,7 @@ type TMyModal = {
   setIsOpen: (isOpen: boolean) => void;
   closeModal: () => void;
   openModal: () => void;
-  CountdownTimer: ReactNode;
+
   handleClickSubmit: () => void;
 };
 
@@ -19,7 +19,6 @@ export const PopUpSubmit: FC<TMyModal> = ({
   setIsOpen,
   closeModal,
   openModal,
-  CountdownTimer,
   handleClickSubmit,
 }) => {
   const { getRemainingTime } = useRemainingTimeQuiz();

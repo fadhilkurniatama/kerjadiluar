@@ -23,7 +23,6 @@ const CountdownTimer: React.FC<TCountdownTimer> = ({
   useEffect(() => {
     if (isAlreadySubmit) return;
     setRemainingTime(() => {
-      console.log('storedEndTime', id, localStorage.getItem(`endTime-${id}`));
       if (typeof window !== 'undefined' && id) {
         const storedEndTime = localStorage.getItem(`endTime-${id}`);
 
@@ -46,7 +45,7 @@ const CountdownTimer: React.FC<TCountdownTimer> = ({
         return duration;
       }
     });
-  }, [duration, id, isAlreadySubmit, setGlobalRemaingTime]);
+  }, [duration, id, isAlreadySubmit]);
 
   useEffect(() => {
     const timerInterval = setInterval(() => {

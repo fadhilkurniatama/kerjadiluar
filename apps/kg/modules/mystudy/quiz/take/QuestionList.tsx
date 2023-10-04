@@ -4,7 +4,7 @@ type TQuestionList = {
   questions: { id: string }[];
   currentQuestion: number;
   onQuestionClick: (index: number) => void;
-  selectedAnswers: { answer: string; status: string }[];
+  selectedAnswers: { answer: string | null; status: string }[];
 };
 
 const QuestionList = ({

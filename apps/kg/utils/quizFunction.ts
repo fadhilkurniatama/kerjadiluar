@@ -204,6 +204,23 @@ export const quizTempData = {
   duration: 100,
 };
 
+export const quizTakeItem = {
+  type: '',
+  duration: 0,
+  questions_answers: [
+    {
+      id: '',
+      question: '',
+      answers: [
+        {
+          id: 'string',
+          answer: 'string',
+        },
+      ],
+    },
+  ],
+};
+
 export const resultQuiz = {
   right: 8,
   wrong: 2,

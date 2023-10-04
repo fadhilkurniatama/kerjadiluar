@@ -34,7 +34,7 @@ export const quizSubmitRequest = async (
 ): Promise<TQuizSubmitResponse> => {
   const { data } = await api.post(
     `${STUDI_KU_QUIZ_SUBMIT}/${payload.id}`,
-    JSON.stringify(payload.req)
+    payload.req
   );
   return data;
 };

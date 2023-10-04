@@ -1,22 +1,32 @@
 'use client';
 
-import { TQuizTakeItem } from '../../../../types/quiz';
+import { TQuizQuestionsAnswers, TQuizTakeItem } from '../../../../types/quiz';
 import { FC, useEffect, useState } from 'react';
 import MultipleChoiceQuestion from './MultipleChoiceQuestion';
 import QuestionNavigation from './QuestionNavigation';
 import QuestionList from './QuestionList';
 import { quizTempData } from '../../../../utils/quizFunction';
 import CountdownTimer from './CountDownTimer';
-import { useRemainingTimeQuiz } from '../../../../hooks/mystudy/quiz/hook';
+import {
+  useGetQuizTakeById,
+  useRemainingTimeQuiz,
+  useSubmitQuiz,
+} from '../../../../hooks/mystudy/quiz/hook';
 import { PopUpSubmit } from './PopUpSubmit';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
 type TId = {
   id: string;
 };
 
 export const QuizTakeModule: FC<TId> = ({ id }) => {
-  // const { data: quiz } = useGetQuizTakeById(id);
-  const data = quizTempData as TQuizTakeItem;
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+  const router = useRouter();
+  const lengthQuestion = searchParams.get('total_question');
+  const { data } = useGetQuizTakeById(id);
+  const { mutate } = useSubmitQuiz();
+  // const data = quizTempData as TQuizTakeItem;
 
   const [isFirstRender, setIsFirstRender] = useState(false);
   const [currentQuestion, setCurrentQuestion] = useState(0);
@@ -27,17 +37,15 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
   );
 
   const [selectedAnswers, setSelectedAnswers] = useState(() => {
-    if (data) {
-      // create empty array with length of questions_answers
-      const emptyArray = Array(questionData?.questions_answers?.length).fill({
-        answer: null,
-        status: 'not-answered',
-      });
+    // create empty array with length of questions_answers
 
-      return emptyArray;
-    }
+    const emptyArray = Array(Number(lengthQuestion)).fill({
+      answer: '',
+      id: '',
+      status: 'not-answered',
+    });
 
-    return [];
+    return emptyArray;
   });
 
   useEffect(() => {
@@ -53,20 +61,6 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
       }
     }
   }, [id, isFirstRender]);
-
-  useEffect(() => {
-    // get remaining time from local storage if exists
-    if (data && typeof window !== 'undefined' && id) {
-      const storedQuestionData = localStorage.getItem(`questionData-${id}`);
-
-      if (storedQuestionData !== null) {
-        setDataQuestion(JSON.parse(storedQuestionData));
-      } else {
-        localStorage.setItem(`questionData-${id}`, JSON.stringify(data));
-        setDataQuestion(data);
-      }
-    }
-  }, [data, id]);
 
   useEffect(() => {
     // save selected answers to local storage
@@ -107,6 +101,7 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
         if (index === currentQuestion) {
           return {
             answer: answer.answer,
+            id: answer.id,
             status: 'undecided',
           };
         }
@@ -130,12 +125,23 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
   const handleSubmit = () => {
     // submit when time is up
     if (!isAlreadySubmit) {
-      console.log('remove');
+      const answers = {
+        questions_answers: data?.data?.questions_answers.map(
+          (question: TQuizQuestionsAnswers) => ({
+            question: question.id,
+            answer: question.answers.find((answer) =>
+              selectedAnswers.some((selected) => selected.answer === answer.id)
+            ),
+          })
+        ),
+      };
 
-      localStorage.removeItem(`selectedAnswers-${id}`);
-      localStorage.removeItem(`endTime-${id}`);
-      localStorage.removeItem(`questionData-${id}`);
-      setIsAlreadySubmit(true);
+      console.log(answers);
+
+      // localStorage.removeItem(`selectedAnswers-${id}`);
+      // localStorage.removeItem(`endTime-${id}`);
+      // localStorage.removeItem(`questionData-${id}`);
+      // setIsAlreadySubmit(true);
     }
     return 'submit';
   };
@@ -146,47 +152,78 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
 
   const handleClickSubmit = () => {
     // submit when click kirim button
-    setPopUpSubmit(false);
+
+    const answers = {
+      id: id,
+      req: {
+        questions_answers: data?.data?.questions_answers.map(
+          (question: TQuizQuestionsAnswers) => ({
+            question: question.id,
+            answer: question.answers.find((answer) =>
+              selectedAnswers.some((selected) => selected.answer === answer.id)
+            )?.id,
+          })
+        ),
+      },
+    };
+
+    mutate(answers, {
+      onSuccess: () => {
+        router.push(`${pathname}/nilai-quiz`);
+      },
+    });
+    console.log(answers);
+    // setPopUpSubmit(false);
     // localStorage.removeItem(`selectedAnswers-${id}`);
     // localStorage.removeItem(`endTime-${id}`);
     // localStorage.removeItem(`questionData-${id}`);
   };
 
+  console.log(data?.data?.questions_answers[currentQuestion]);
+
   return (
     <div className="bg-white py-14 px-10 rounded-lg flex md:gap-5 lg:gap-10">
       <div className="flex gap-8 w-full">
-        <div className="flex flex-col p-8 border-neutral-300 border-[1px] rounded-2xl w-[calc(100%-400px)]">
-          <MultipleChoiceQuestion
-            question={
-              questionData?.questions_answers[currentQuestion]?.question
-            }
-            answers={questionData?.questions_answers[currentQuestion]?.answers}
-            selectedAnswer={selectedAnswers[currentQuestion]}
-            onAnswerClick={handleAnswerClick}
-            currentQuestion={currentQuestion}
-          />
-          <QuestionNavigation
-            onPrevious={handlePrevious}
-            onUndecided={handleUndecided}
-            onNext={handleNext}
-            currentQuestion={currentQuestion}
-            lengthQuestions={questionData?.questions_answers?.length}
-            handleSubmit={() => setPopUpSubmit(true)}
-          />
-        </div>
+        {data && (
+          <>
+            <div className="flex flex-col p-8 border-neutral-300 border-[1px] rounded-2xl w-[calc(100%-400px)]">
+              <MultipleChoiceQuestion
+                question={
+                  data?.data?.questions_answers[currentQuestion]?.question
+                }
+                answers={data?.data?.questions_answers[currentQuestion].answers}
+                selectedAnswer={selectedAnswers[currentQuestion]}
+                onAnswerClick={handleAnswerClick}
+                currentQuestion={currentQuestion}
+              />
+              <QuestionNavigation
+                onPrevious={handlePrevious}
+                onUndecided={handleUndecided}
+                onNext={handleNext}
+                currentQuestion={currentQuestion}
+                lengthQuestions={data?.data?.questions_answers?.length}
+                handleSubmit={() => setPopUpSubmit(true)}
+              />
+            </div>
+          </>
+        )}
         <div className="w-[400px] flex flex-col gap-4">
           <QuestionList
-            questions={questionData?.questions_answers}
+            questions={data?.data?.questions_answers}
             selectedAnswers={selectedAnswers}
             currentQuestion={currentQuestion}
             onQuestionClick={handleQuestionClick}
           />
-          <CountdownTimer
-            duration={questionData?.duration}
-            onSubmit={handleSubmit}
-            isAlreadySubmit={isAlreadySubmit}
-            id={id}
-          />
+          {data && (
+            <>
+              <CountdownTimer
+                duration={Number(data?.data?.duration)}
+                onSubmit={handleSubmit}
+                isAlreadySubmit={isAlreadySubmit}
+                id={id}
+              />
+            </>
+          )}
         </div>
       </div>
       <PopUpSubmit
@@ -195,14 +232,6 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
         closeModal={handleClosePopUpSubmit}
         openModal={() => setPopUpSubmit(true)}
         handleClickSubmit={handleClickSubmit}
-        CountdownTimer={
-          <CountdownTimer
-            duration={questionData?.duration}
-            onSubmit={handleSubmit}
-            isAlreadySubmit={isAlreadySubmit}
-            id={id}
-          />
-        }
       />
     </div>
   );

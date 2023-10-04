@@ -8,6 +8,7 @@ import { quizTempData, resultQuiz } from '../../../../utils/quizFunction';
 import { TQuizScoreItem } from '../../../../types/quiz';
 import Link from 'next/link';
 import { DetailCard } from './DetailCard';
+import { useGetQuizScoreById } from '../../../../hooks/mystudy/quiz/hook';
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 type Props = {
@@ -16,10 +17,10 @@ type Props = {
 
 export const QuizScoreModule: FC<Props> = ({ id }): ReactElement => {
   const router = useRouter();
-  //   const { data: quizScoreData } = useGetQuizScoreById(router.query.quizId as string);
+  const { data: quizScoreData } = useGetQuizScoreById(id);
 
-  // const dataQuizScores: TQuizScoreItem = quizScoreData?.data as TQuizScoreItem;
-  const dataQuizScores = resultQuiz as TQuizScoreItem;
+  const dataQuizScores: TQuizScoreItem = quizScoreData?.data as TQuizScoreItem;
+  // const dataQuizScores = resultQuiz as TQuizScoreItem;
   const pathname = usePathname();
   const prevPath = pathname.split('/').slice(0, -2).join('/');
 

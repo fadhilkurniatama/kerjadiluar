@@ -76,8 +76,8 @@ const BaseLayout = ({ children }: TBaseLayout) => {
       <div className="flex justify-end">
         <Navbar />
       </div>
-      <section>
-        <div className="absolute right-0 w-[calc(100%-300px)] top-[15%] ml-10">
+      <section className="bg-neutral-100">
+        <div className="absolute right-0 w-[calc(100%-300px)] ml-10  top-[10%]">
           <div className="max-w-full mt-5 mb-16 pr-10">{children}</div>
         </div>
       </section>

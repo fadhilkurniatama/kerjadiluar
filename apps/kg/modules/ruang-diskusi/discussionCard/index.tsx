@@ -126,25 +126,29 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
           {hasImage && Array.isArray(imgSource) && (
             <div className="flex gap-4 my-3">
               {imgSource.map((image: string, index: number) => (
-                <Image
-                  src={image}
-                  alt={`imageby${userName}${index}`}
-                  className="w-40"
-                  width={100}
-                  height={100}
+                <div
                   key={index}
-                />
+                  className="relative w-40 h-40 overflow-hidden rounded-md shadow-md"
+                >
+                  <Image
+                    src={image}
+                    alt={`imageby${userName}${index}`}
+                    fill={true}
+                    style={{ objectFit: 'cover' }}
+                  />
+                </div>
               ))}
             </div>
           )}
           {(type === 'comment' || type === 'reply') && hasImage && (
-            <Image
-              src={imgSource as string}
-              alt={`imageby${userName}`}
-              className="w-40"
-              width={100}
-              height={100}
-            />
+            <div className="relative w-40 h-40 overflow-hidden rounded-md shadow-md">
+              <Image
+                src={imgSource as string}
+                alt={`imageby${userName}`}
+                fill={true}
+                style={{ objectFit: 'cover' }}
+              />
+            </div>
           )}
           {title && (
             <h1 className="mb-3 text-sm font-bold md:text-base">{title}</h1>

@@ -51,7 +51,7 @@ export const DiscussionContent: FC = (): ReactElement => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const page = searchParams.get('page') || '1';
-  // const search = searchParams.get('search') || '';
+  const search = searchParams.get('search') || '';
 
   const { data: user } = useProfile();
   // console.log(user?.data?.user?.id);
@@ -61,18 +61,15 @@ export const DiscussionContent: FC = (): ReactElement => {
     order: 'LATEST',
     title: '',
     page: '1',
-    // session_id: '',
   });
 
   const { data, refetch } = useGetAllDiscussion(
     option.limit,
     option.order,
-    option.title,
+    search,
     page
-    // option.session_id
   );
 
-  // console.log(search);
   const [deb, setDeb] = useState('');
 
   const listDiscussionData = data?.data;
@@ -80,15 +77,17 @@ export const DiscussionContent: FC = (): ReactElement => {
   useEffect(() => {
     setOption(option);
   }, [option]);
-  // router.push(`/ruang-diskusi?page=${page}?title=${search}`);
 
   useDebounce(
     () => {
       setOption((prev) => ({ ...prev, title: deb, page: '1' }));
+      router.replace(`/ruang-diskusi?page=1&search=${deb}`);
     },
     [deb],
-    2000
+    1000
   );
+
+  console.log(option.page);
 
   function daysAgo(days: string) {
     const today = new Date();
@@ -100,6 +99,7 @@ export const DiscussionContent: FC = (): ReactElement => {
   }
 
   const handlePageChange = async (page: number) => {
+    setOption((prev) => ({ ...prev, page: page.toString() }));
     router.push(`/ruang-diskusi?page=${page}`);
   };
 

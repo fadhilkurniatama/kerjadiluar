@@ -61,7 +61,7 @@ export const DraggableImageInput = <T extends FieldValues>(
       {...getRootProps(props)}
       className={`flex flex-wrap items-center bg-neutral-100 justify-center relative w-full p-2 border-2 rounded-lg border-neutral-300 hover:text-white ${props.className}`}
     >
-      {files.length > 0 && (
+      {/* {files.length > 0 && (
         <div
           onClick={() => {
             setFiles([]);
@@ -72,16 +72,33 @@ export const DraggableImageInput = <T extends FieldValues>(
         >
           <AiOutlineCloseCircle color="#e63a3a" size={30} />
         </div>
-      )}
+      )} */}
       {files.map((file, index) => (
         <div key={index} className="relative">
           {ACCEPTED_IMAGE_TYPES.includes(file.type) ? (
-            <Image
-              src={URL.createObjectURL(file)}
-              width={400}
-              height={400}
-              alt={'drag'}
-            />
+            // <Image
+            //   src={URL.createObjectURL(file)}
+            //   width={400}
+            //   height={400}
+            //   alt={'drag'}
+            // />
+            <div key={index} className="relative m-2">
+              <div className="relative w-40 h-40 overflow-hidden rounded-lg">
+                <Image
+                  src={URL.createObjectURL(file)}
+                  alt="Preview"
+                  // className="object-cover w-full h-full"
+                  fill={true}
+                  style={{ objectFit: 'cover' }}
+                />
+              </div>
+              <div
+                onClick={() => removeFile(index)}
+                className="absolute top-2 right-2 p-1 bg-white rounded-full cursor-pointer"
+              >
+                <AiOutlineCloseCircle color="#e63a3a" size={20} />
+              </div>
+            </div>
           ) : ACCEPTED_VIDEO_TYPES.includes(file.type) ? (
             <video
               width={400}
@@ -92,12 +109,6 @@ export const DraggableImageInput = <T extends FieldValues>(
           ) : (
             <span className="text-black">{getNames[index]}</span>
           )}
-          <div
-            onClick={() => removeFile(index)}
-            className="absolute top-0 right-0 p-1 bg-white rounded-full cursor-pointer"
-          >
-            <AiOutlineCloseCircle color="#e63a3a" size={20} />
-          </div>
         </div>
       ))}
       {files.length === 0 && (

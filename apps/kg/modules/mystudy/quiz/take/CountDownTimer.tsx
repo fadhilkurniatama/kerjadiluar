@@ -78,7 +78,7 @@ const CountdownTimer: React.FC<TCountdownTimer> = ({
   };
 
   return (
-    <div>
+    <div className="flex justify-center md:justify-start">
       <div className="text-red-700 bg-red-200 flex gap-2 w-fit py-3 px-5 rounded-lg text-sm items-center">
         <BsExclamationCircleFill className="text-red-700 w-5 h-5" /> Sisa Waktu:{' '}
         {formatTime(remainingTime)}

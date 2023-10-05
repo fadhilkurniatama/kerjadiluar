@@ -21,6 +21,10 @@ export const LeaderboardEverDone: FC = (): ReactElement => {
                 width={36}
                 src={'/icons/medal1Icon.svg'}
                 alt="firstplace"
+                style={{
+                  width: '36px',
+                  height: '36px',
+                }}
               />
             ) : index === 1 ? (
               <Image
@@ -28,6 +32,10 @@ export const LeaderboardEverDone: FC = (): ReactElement => {
                 width={36}
                 src={'/icons/medal2Icon.svg'}
                 alt="secondPlace"
+                style={{
+                  width: '36px',
+                  height: '36px',
+                }}
               />
             ) : index === 2 ? (
               <Image
@@ -35,6 +43,10 @@ export const LeaderboardEverDone: FC = (): ReactElement => {
                 width={36}
                 src={'/icons/medal3Icon.svg'}
                 alt="thirdPlace"
+                style={{
+                  width: '36px',
+                  height: '36px',
+                }}
               />
             ) : (
               <p className="w-9 text-center text-xl">{index + 1}</p>

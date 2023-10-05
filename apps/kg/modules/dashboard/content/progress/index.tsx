@@ -47,6 +47,12 @@ export const ProgressSection: FC = (): ReactElement => {
                       width={100}
                       height={100}
                       alt="tes"
+                      priority
+                      quality={100}
+                      style={{
+                        width: '100px',
+                        height: '100px',
+                      }}
                     />
                     <div className="grid grid-cols-1 md:grid-cols-2 items-center w-full">
                       <div>

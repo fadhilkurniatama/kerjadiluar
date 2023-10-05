@@ -11,7 +11,6 @@ import { Pagination } from 'swiper/modules';
 import { MdNavigateNext } from 'react-icons/md';
 import Image from 'next/image';
 import '../index.css';
-import { log } from 'console';
 
 export const EventSection: FC = (): ReactElement => {
   const { getDashboardData } = useDashboardData();
@@ -61,6 +60,10 @@ export const EventSection: FC = (): ReactElement => {
                             height={110}
                             className="h-full w-full object-cover rounded-lg"
                             alt="event thumbnail"
+                            style={{
+                              width: '90px',
+                              height: '110px',
+                            }}
                           />
                         </div>
                         <div className="flex flex-col justify-center">
@@ -133,6 +136,10 @@ export const EventSection: FC = (): ReactElement => {
                 height={190}
                 src={'/icons/emptyTask.svg'}
                 alt="emptyTask"
+                style={{
+                  width: '200px',
+                  height: '190px',
+                }}
               />
             </div>
             <h1 className="text-sm text-neutral-800 dark:text-white/80 font-medium -mt-5">

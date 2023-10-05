@@ -22,6 +22,10 @@ export const LeaderboardSection: FC = (): ReactElement => {
           height={80}
           src={'/icons/bigTrophyIcon.svg'}
           alt="papan skor"
+          style={{
+            width: '80px',
+            height: '80px',
+          }}
         />
       </section>
       {getDashboardData?.leaderboard !== null ? (

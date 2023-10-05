@@ -59,6 +59,12 @@ export const TaskSection: FC = (): ReactElement => {
                         height={110}
                         className="h-full w-full object-cover rounded-lg"
                         alt="assignment-thumbnail"
+                        priority
+                        quality={100}
+                        style={{
+                          width: '90px',
+                          height: '110px',
+                        }}
                       />
                     </div>
                     <div className="flex flex-col justify-center">
@@ -111,6 +117,10 @@ export const TaskSection: FC = (): ReactElement => {
               height={190}
               src={'/icons/emptyTask.svg'}
               alt="emptyTask"
+              style={{
+                width: '200px',
+                height: '190px',
+              }}
             />
             <h1 className="text-sm text-neutral-800 dark:text-white/80 font-medium -mt-5">
               Belum ada penugasan

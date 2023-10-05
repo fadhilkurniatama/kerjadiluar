@@ -1,8 +1,11 @@
+import BaseLayout from '@/modules/base/BaseLayout'
 import React from 'react'
 
 const ProgramStudiPage = () => {
   return (
-    <div>ProgramStudiPage</div>
+    <BaseLayout>
+      <div className="">Ini Page Pengajuan Konversi</div>
+    </BaseLayout>
   )
 }
 

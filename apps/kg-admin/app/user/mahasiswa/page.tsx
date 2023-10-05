@@ -30,8 +30,6 @@ const UserMahasiswaPage = () => {
 
   return (
     <BaseLayout>
-      <div className="absolute right-0 w-[calc(100%-300px)] top-[15%] ml-10">
-        <div className="max-w-full mt-5 mb-16 pr-10">
           <div className="flex justify-between mb-10">
             <Breadcrumb items={mahasiswaPageBC} />
             <div className="flex">
@@ -77,8 +75,6 @@ const UserMahasiswaPage = () => {
                 ))}
             </Table>
           </div>
-        </div>
-      </div>
     </BaseLayout>
   );
 };

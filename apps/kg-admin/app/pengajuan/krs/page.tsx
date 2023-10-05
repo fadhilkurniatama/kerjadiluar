@@ -1,8 +1,11 @@
+import BaseLayout from '@/modules/base/BaseLayout'
 import React from 'react'
 
 const KrsPage = () => {
   return (
-    <div>KrsPage</div>
+    <BaseLayout>
+      <div className="">Ini Page Pengajuan KRS</div>
+    </BaseLayout>
   )
 }
 

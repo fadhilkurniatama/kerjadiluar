@@ -4,7 +4,7 @@ import React from 'react';
 export default function RuangDiskusiPage() {
   return (
     <BaseLayout>
-      <div className="absolute top-[20%]">Ini Isi RuangDiskusi</div>
+      <div className="">Ini Isi RuangDiskusi</div>
     </BaseLayout>
   );
 }

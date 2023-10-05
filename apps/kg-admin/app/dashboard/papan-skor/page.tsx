@@ -44,8 +44,6 @@ const PapanSkorPage = () => {
 
   return (
     <BaseLayout>
-      <div className="absolute right-0 w-[calc(100%-300px)] top-[15%] ml-10">
-        <div className="w-max-full mt-5 mb-16 pr-10">
           <div className="flex justify-start">
             <Breadcrumb items={papanSkorPageBC} />
           </div>
@@ -107,8 +105,6 @@ const PapanSkorPage = () => {
               </Table>
             </div>
           </div>
-        </div>
-      </div>
     </BaseLayout>
   );
 };

@@ -4,7 +4,7 @@ import React from 'react';
 export default function KonsultasiPage() {
   return (
     <BaseLayout>
-      <div className="absolute top-[20%]">Ini Isi KonsulLayanan</div>
+      <div className="">Ini Isi KonsulLayanan</div>
     </BaseLayout>
   );
 }

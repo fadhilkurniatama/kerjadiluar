@@ -17,7 +17,7 @@ export const refreshTokenRequest = async (
   payload?: TRefreshTokenPayload
 ): Promise<TRefreshTokenResponse> => {
   const { data } = await api.post<TRefreshTokenResponse>(
-    'v1/auth/refresh',
+    '/auth/refresh',
     payload
   );
   return data;

@@ -131,6 +131,7 @@ export type TLoginData = {
 export type TLoginPayload = {
   email?: string;
   password?: string;
+  role?: string;
 };
 
 export type TLoginResponse = TLoginData;
@@ -184,7 +185,7 @@ type Users = {
 };
 
 export type TUserData = {
-  users: Users[]
-}
+  users: Users[];
+};
 
 export type TUserDataResponse = TMetaResponseSingle<TUserData>;

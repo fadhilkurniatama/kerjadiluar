@@ -1,5 +1,5 @@
-import BaseLayout from '@/modules/base/BaseLayout';
-import { PengajuanKRSModule } from '@/modules/pengajuan/krs';
+import BaseLayout from '../../../modules/base/BaseLayout';
+import { PengajuanKRSModule } from '../../../modules/pengajuan/krs';
 import React from 'react';
 const KrsPage = () => {
   return (

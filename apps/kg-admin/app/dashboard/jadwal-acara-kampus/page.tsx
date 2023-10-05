@@ -1,6 +1,6 @@
-import Breadcrumb from '@/components/breadcrumb/Breadcrumb';
-import { JadwalMk } from '@/components/jadwal-mk/JadwalMk';
-import BaseLayout from '@/modules/base/BaseLayout';
+import Breadcrumb from '../../../components/breadcrumb/Breadcrumb';
+import { JadwalMk } from '../../../components/jadwal-mk/JadwalMk';
+import BaseLayout from '../../../modules/base/BaseLayout';
 import { Fragment } from 'react';
 
 const EventKampusPage = () => {

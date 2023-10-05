@@ -1,13 +1,13 @@
 'use client';
 
-import Breadcrumb from '@/components/breadcrumb/Breadcrumb';
-import Button from '@/components/button/Button';
-import { IconDelete } from '@/components/icons/ic-delete';
-import { IconEdit } from '@/components/icons/ic-edit';
-import Searchbar from '@/components/searchbar/Searchbar';
-import Table from '@/components/table/Table';
-import BaseLayout from '@/modules/base/BaseLayout';
-import { useUser } from 'hooks/user/hook';
+import Breadcrumb from '../../../components/breadcrumb/Breadcrumb';
+import Button from '../../../components/button/Button';
+import { IconDelete } from '../../../components/icons/ic-delete';
+import { IconEdit } from '../../../components/icons/ic-edit';
+import Searchbar from '../../../components/searchbar/Searchbar';
+import Table from '../../../components/table/Table';
+import BaseLayout from '../../../modules/base/BaseLayout';
+import { useUser } from '../../../hooks/user/hook';
 import { useRouter } from 'next/navigation';
 
 import React from 'react';
@@ -54,7 +54,7 @@ const UserMahasiswaPage = () => {
               </tr>
               {data?.data?.users
                 .filter((user: any) => user.role.includes('STUDENT'))
-                .map((user: any, i) => (
+                .map((user: any, i:any) => (
                   <tr key={user.id}>
                     <td>{i + 1}</td>
                     <td>{user.full_name}</td>

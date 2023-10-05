@@ -1,11 +1,11 @@
 'use client';
 
-import Button from '@/components/button/Button';
-import Dropdown from '@/components/dropdown/Dropdown';
-import { IconArrowDown } from '@/components/icons/ic-arrow-down';
-import Searchbar from '@/components/searchbar/Searchbar';
-import Table from '@/components/table/Table';
-import BaseLayout from '@/modules/base/BaseLayout';
+import Button from '../../components/button/Button';
+import Dropdown from '../../components/dropdown/Dropdown';
+import { IconArrowDown } from '../../components/icons/ic-arrow-down';
+import Searchbar from '../../components/searchbar/Searchbar';
+import Table from '../../components/table/Table';
+import BaseLayout from '../../modules/base/BaseLayout';
 import { useRouter } from 'next/navigation';
 import React from 'react';
 

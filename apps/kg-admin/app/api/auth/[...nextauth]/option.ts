@@ -1,7 +1,7 @@
 import { NextAuthOptions } from 'next-auth';
 import CredentialsProvider from 'next-auth/providers/credentials';
-import { TLoginData } from '@/types';
-import { loginRequest } from 'hooks/auth/request';
+import { TLoginData } from '../../../../types';
+import { loginRequest } from '../../../../hooks/auth/request';
 
 export const authOptions: NextAuthOptions = {
   pages: {

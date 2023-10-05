@@ -87,8 +87,6 @@ export const FileInformation: FC = (): ReactElement => {
     reset(administrationData);
   }, [reset, administrationData]);
 
-  // console.log(watch());
-
   return (
     <>
       <Accordion

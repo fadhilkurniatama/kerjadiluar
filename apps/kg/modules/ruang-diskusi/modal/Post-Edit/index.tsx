@@ -79,14 +79,12 @@ export const PostEditModal: FC = (): ReactElement => {
   });
 
   const onSubmit = handleSubmit(async (data) => {
-    console.log(data);
     try {
       mutate(data, {
         onSuccess: () => {
           queryClient.invalidateQueries(['get-all-discussion']);
           setOptionOpen(false);
           reset(data);
-          console.log(data);
         },
       });
     } catch (err) {

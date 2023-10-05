@@ -131,12 +131,6 @@ export const CommentInput: FC<TCommentInputProps> = ({
     },
   });
 
-  // {
-  //   isSuccessReply && queryClient.invalidateQueries(['comment-get-by-id', id]);
-  // }
-
-  // console.log(errors);
-
   const onSubmit = handleSubmit(async (data) => {
     const tempData = {
       ...data,
@@ -149,7 +143,6 @@ export const CommentInput: FC<TCommentInputProps> = ({
             onSuccess: () => {
               queryClient.invalidateQueries(['comment-get-by-id', id]);
               reset();
-              console.log(tempData);
             },
           })
         : mutateReply(tempData, {
@@ -159,7 +152,6 @@ export const CommentInput: FC<TCommentInputProps> = ({
                 discussion_id,
               ]);
               reset();
-              // console.log(data);
             },
           });
     } catch (err) {

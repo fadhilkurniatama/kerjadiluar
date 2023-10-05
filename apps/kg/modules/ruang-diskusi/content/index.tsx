@@ -54,7 +54,6 @@ export const DiscussionContent: FC = (): ReactElement => {
   const search = searchParams.get('search') || '';
 
   const { data: user } = useProfile();
-  // console.log(user?.data?.user?.id);
 
   const [option, setOption] = useState({
     limit: '5',
@@ -73,7 +72,6 @@ export const DiscussionContent: FC = (): ReactElement => {
   const [deb, setDeb] = useState('');
 
   const listDiscussionData = data?.data;
-  // console.log(option);
   useEffect(() => {
     setOption(option);
   }, [option]);
@@ -86,8 +84,6 @@ export const DiscussionContent: FC = (): ReactElement => {
     [deb],
     1000
   );
-
-  console.log(option.page);
 
   function daysAgo(days: string) {
     const today = new Date();
@@ -135,7 +131,6 @@ export const DiscussionContent: FC = (): ReactElement => {
         </section>
       </section>
       <section className="relative w-full py-4">
-        {/* {console.log(listDiscussionData)} */}
         {listDiscussionData?.map((discussion, index) => {
           return (
             <div

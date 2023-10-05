@@ -20,10 +20,6 @@ export const articleGetRequest = async (
   const { data } = await api.get(
     `${ARTICLE_FILTER}?page=${page}&limit=${limit}&search=${search}&sort_by=TITLE`
   );
-  // console.log(page);
-
-  // console.log(data);
-
   return data;
 };
 
@@ -43,21 +39,10 @@ export const articleRelatedGetRequest = async (
   return response.data; // Mengembalikan data dari respons API
 };
 
-// export const articleFavoriteRequest = async (
-//     payload: TArticleFavoritePayload
-//   ): Promise<TArticleFavoriteResponse> => {
-//     const { data } = await api.post(ARTICLE_FAVORITE, payload);
-//     console.log(payload);
-
-//     return data;
-
-//   };
-
 export const articleFavoriteRequest = async (
   payload: TArticleFavoritePayload
 ): Promise<TArticleFavoriteResponse> => {
   const { data } = await api.post(ARTICLE_FAVORITE, payload);
-  // console.log(payload);
   return data;
 };
 
@@ -68,17 +53,6 @@ export const articleFavoriteDeleteRequest = async (
   return response.data; // Mengembalikan data dari respons API
 };
 
-// export const articleFavoriteGetRequest = async (): Promise<TArticleResponse> => {
-//   try {
-//     const { data } = await api.get(`${ARTICLE_FAVORITE}`);
-//     console.log(data);
-//     return data;
-//   } catch (error) {
-//     // Handle errors appropriately
-//     throw error;
-//   }
-// }
-
 export const articleFavoriteGetRequest = async (
   page: number,
   limit: number,
@@ -87,9 +61,6 @@ export const articleFavoriteGetRequest = async (
   const { data } = await api.get(
     `${ARTICLE_FAVORITE}?page=${page}&limit=${limit}&search=${search}&sort_by=TITLE`
   );
-  // console.log(limit);
-
-  // console.log(data);
 
   return data;
 };

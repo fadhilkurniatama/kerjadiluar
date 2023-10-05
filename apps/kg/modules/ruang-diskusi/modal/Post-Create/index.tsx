@@ -21,7 +21,6 @@ export const PostCreateModal: FC = (): ReactElement => {
   type ValidationSchema = z.infer<typeof validationSchema>;
   const setOptionOpen = useSetRecoilState(isModalOpen);
   const { mutate, isLoading } = useCreateDiscussion();
-  console.log(isModalOpen);
   const queryClient = useQueryClient();
 
   const MAX_FILE_SIZE = 3 * 1024 * 1024;
@@ -72,20 +71,17 @@ export const PostCreateModal: FC = (): ReactElement => {
   });
 
   const onSubmit = handleSubmit(async (data) => {
-    console.log(data);
     const formData = new FormData();
 
     // Append title and content as usual
     formData.append('title', data.title);
     formData.append('content', data.content);
-    console.log(1);
     // Append all image files as an array under the 'images' key
     if (data.images && data.images.length > 0) {
       data.images.forEach((file, index) => {
         formData.append(`images`, file);
       });
     }
-    console.log(2);
 
     try {
       mutate(formData as unknown as TDiscussionPayload, {
@@ -93,7 +89,6 @@ export const PostCreateModal: FC = (): ReactElement => {
           queryClient.invalidateQueries(['get-all-discussion']);
           setOptionOpen(false);
           reset();
-          console.log(formData);
         },
       });
     } catch (err) {

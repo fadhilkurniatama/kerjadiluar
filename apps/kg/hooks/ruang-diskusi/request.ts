@@ -56,7 +56,6 @@ export const getCommentByIdRequest = async (
 export const CreateDiscussion = async (
   payload: TDiscussionPayload
 ): Promise<TDiscussionPayload> => {
-  // console.log(`serialize payload`, serialize(payload));
   const { data } = await api({
     method: 'post',
     url: DISCUSSION,

@@ -16,8 +16,6 @@ import { dataHistory } from '../../../constant';
 export const HistorySimulasion: FC = (): ReactElement => {
   const { data } = useGetHistorySimulation();
   const getHistory = data?.data;
-  // console.log('history: ', getHistory);
-  // console.log(data)
   const { setPopupStatus, getPopupStatus } = usePopupSubmissionStatus();
 
   return (

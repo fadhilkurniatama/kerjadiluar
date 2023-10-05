@@ -71,7 +71,6 @@ export const EditProfileSection = () => {
       full_name,
       phone_number,
     };
-    console.log(data);
     await mutate(editData);
     await refetch();
     await onCancel();

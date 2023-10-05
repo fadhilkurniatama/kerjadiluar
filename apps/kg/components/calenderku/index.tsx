@@ -28,8 +28,6 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
     }
   };
 
-  console.log(dataAllSelect);
-
   const daysInMonth = (date: Date) => {
     const year = date.getFullYear();
     const month = date.getMonth();
@@ -92,7 +90,6 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
 
     const startDayName = dayNames[new Date(selectedEvent.startAt).getDay()];
     const endDayName = dayNames[new Date(selectedEvent.endAt).getDay()];
-    console.log(startDayName);
     if (startDayName === endDayName) {
       return (
         <div className="flex flex-col justify-end items-end align-end">
@@ -316,7 +313,6 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
         ? events.filter((event) => isEventInRange(currentDayDate, event))
         : [];
 
-      console.log(eventsForDay);
       const isTodayDate = isToday(currentDayDate);
 
       days.push(
@@ -447,8 +443,6 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
               return eventStartDate === today;
             });
     }
-
-    console.log(eventsToRender);
 
     if (eventsToRender.length === 0) {
       return (

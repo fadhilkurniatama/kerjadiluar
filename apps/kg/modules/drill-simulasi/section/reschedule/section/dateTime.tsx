@@ -34,7 +34,6 @@ const DateTime: FC = (): ReactElement => {
 
   const { data } = useGetAllSimulation();
   const getSchedule = data?.data;
-  // console.log('dataa', getSchedule);
 
   const onSucces = (): void => {
     if (!getScheduleSimulation) {

@@ -22,7 +22,6 @@ export const CommentSection: FC<TCommentProps> = ({ id }): ReactElement => {
     today.setHours(0, 0, 0, 0);
     return String((+today - +createdOn) / msInDay);
   }
-  // console.log(listCommentData);
   return (
     <Fragment>
       {listCommentData?.map((comment: TDiscussionComment, index: number) => {
@@ -63,7 +62,6 @@ export const CommentSection: FC<TCommentProps> = ({ id }): ReactElement => {
                   key={`reply-${index}`}
                   className="pl-6 mb-10 md:pl-8 lg:pl-14"
                 >
-                  {/* {console.log('reply', reply)} */}
                   <DiscussionCard
                     avatar={reply.author.avatar}
                     hasImage={reply.image ? true : false}

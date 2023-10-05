@@ -41,11 +41,11 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
 
   // console.log('page di params', page);
 
-  const { data: articleData, refetch: refetchArticle, isLoading: isLoadingArticle} = useGetArticle(
-    Number(page),
-    5,
-    searchArticle
-  );
+  const {
+    data: articleData,
+    refetch: refetchArticle,
+    isLoading: isLoadingArticle,
+  } = useGetArticle(Number(page), 5, searchArticle);
 
   useEffect(() => {
     setArticleData(articleData as any);
@@ -103,13 +103,13 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
   if (pathname === '/sekilas-ilmu') {
     if (isLoadingArticle) {
       // Data is still loading
-      return <LoadingSpinner/>;
+      return <LoadingSpinner />;
     }
     return (
       <main className="px-8 pb-20 md:px-14 lg:px-16">
         <section className="bg-neutral-100 h-[56px] mb-10 mt-10 w-full rounded-md shadow-sm">
           <div className="flex items-center gap-4 px-4 py-4 md:px-6">
-            <AiOutlineSearch className="text-xl text-neutral-400" />     
+            <AiOutlineSearch className="text-xl text-neutral-400" />
             <input
               type={'text'}
               className="w-full bg-neutral-100 h-full text-sm  text-neutral-700 focus:outline-none"
@@ -123,12 +123,22 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
           <section>
             <div className="flex gap-x-6">
               <div>
-                <Link href={'/sekilas-ilmu'} className='text-[#106FA4] text-[16px] font-semibold'>Sekilas Ilmu</Link>
+                <Link
+                  href={'/sekilas-ilmu'}
+                  className="text-[#106FA4] text-[16px] font-semibold"
+                >
+                  Sekilas Ilmu
+                </Link>
 
                 <span className="h-[2px] w-full bg-[#106FA4] block rounded-md mt-2 mb-10 mx-auto"></span>
               </div>
               <div>
-                <Link href={'/sekilas-ilmu/favorite'} className='text-[#A3A3A3] text-[16px] font-semibold'>Disimpan</Link>
+                <Link
+                  href={'/sekilas-ilmu/favorite'}
+                  className="text-[#A3A3A3] text-[16px] font-semibold"
+                >
+                  Disimpan
+                </Link>
               </div>
             </div>
           </section>
@@ -147,22 +157,23 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
           {/* <GlimpseKnowledgeCard /> */}
           {/* </SuspenseError> */}
         </section>
-        {Number(articleData?.data?.max_page) > 0 && Number(articleData?.data?.max_page) <= Number(articleData?.data?.max_page) && (
-          <section>
-            <Pagination
-              onPageChange={handlePageChange}
-              totalPages={Number(articleData?.data?.max_page)}
-              currentPage={Number(page)}
-            />
-          </section>
-        )}
+        {Number(articleData?.data?.max_page) > 0 &&
+          Number(articleData?.data?.max_page) <=
+            Number(articleData?.data?.max_page) && (
+            <section>
+              <Pagination
+                onPageChange={handlePageChange}
+                totalPages={Number(articleData?.data?.max_page)}
+                currentPage={Number(page)}
+              />
+            </section>
+          )}
       </main>
     );
   } else if (pathname === '/sekilas-ilmu/favorite') {
-
     if (favoriteDataisLoading) {
       // Data is still loading
-      return <LoadingSpinner/>;
+      return <LoadingSpinner />;
     }
     // console.log("favorite article", favoriteData);
     return (
@@ -170,7 +181,7 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
         <section className="bg-neutral-100 h-[56px] mb-10 mt-10 w-full rounded-md shadow-sm">
           <div className="flex items-center gap-4 px-4 py-4 md:px-6">
             <AiOutlineSearch className="text-xl text-neutral-400" />
-          
+
             <input
               type={'text'}
               className="w-full text-sm h-full bg-neutral-100 text-neutral-700 focus:outline-none"
@@ -181,14 +192,23 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
           </div>
         </section>
         <section>
-        <section>
+          <section>
             <div className="flex gap-x-6">
               <div>
-                <Link href={'/sekilas-ilmu'} className='text-[#A3A3A3] text-[16px] font-semibold'>Sekilas Ilmu</Link>
-
+                <Link
+                  href={'/sekilas-ilmu'}
+                  className="text-[#A3A3A3] text-[16px] font-semibold"
+                >
+                  Sekilas Ilmu
+                </Link>
               </div>
               <div>
-                <Link href={'/sekilas-ilmu/favorite'} className='text-[#106FA4] text-[16px] font-semibold'>Disimpan</Link>
+                <Link
+                  href={'/sekilas-ilmu/favorite'}
+                  className="text-[#106FA4] text-[16px] font-semibold"
+                >
+                  Disimpan
+                </Link>
                 <span className="h-[2px] w-full bg-[#106FA4] block rounded-md mt-2 mb-10 mx-auto"></span>
               </div>
             </div>
@@ -209,15 +229,17 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
           {/* <GlimpseKnowledgeCard /> */}
           {/* </SuspenseError> */}
         </section>
-        {Number(favoriteData?.data?.max_page) > 0 && Number(favoriteData?.data?.max_page) <= Number(favoriteData?.data?.max_page) &&  (
-        <section>
-          <Pagination
-            onPageChange={handlePageFavoriteChange}
-            totalPages={Number(favoriteData?.data?.max_page)}
-            currentPage={Number(page)}
-          />
-        </section>
-        )}
+        {Number(favoriteData?.data?.max_page) > 0 &&
+          Number(favoriteData?.data?.max_page) <=
+            Number(favoriteData?.data?.max_page) && (
+            <section>
+              <Pagination
+                onPageChange={handlePageFavoriteChange}
+                totalPages={Number(favoriteData?.data?.max_page)}
+                currentPage={Number(page)}
+              />
+            </section>
+          )}
       </main>
     );
   } else {

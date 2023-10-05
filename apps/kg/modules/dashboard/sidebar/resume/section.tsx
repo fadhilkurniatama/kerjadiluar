@@ -9,7 +9,6 @@ export const ResumeSection: FC = () => {
   const { getDashboardData } = useDashboardData();
 
   const profile = getDashboardData?.profile;
-  //   console.log(getDashboardData);
 
   const ItemAmounts = [
     profile?.finished_subjects,

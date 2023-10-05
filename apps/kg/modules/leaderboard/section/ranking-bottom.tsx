@@ -21,7 +21,6 @@ export const RankingSection: FC = (): ReactElement => {
           return b?.author?.poin - a?.author?.poin;
         })
         ?.map((x: any, index: any) => {
-          console.log(x);
           return (
             index >= 3 && (
               <>

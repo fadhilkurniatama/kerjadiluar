@@ -42,9 +42,6 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
 
   const { data } = useGetCommentById(getSelectedPostId as string);
   const discussionData = data?.data;
-  //   console.log('discuss', getSelectedPostId);
-  //   console.log('comment', getSelectedCommentId);
-  //   console.log('reply', getSelectedReplyId);
 
   const selectedCommentData = discussionData?.discussion_comments.find(
     (comment: TCommentResponse) => comment.id === getSelectedCommentId
@@ -52,14 +49,6 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
   const selectedReplyData = selectedCommentData?.comment_replies.find(
     (comment: TCommentResponse) => comment.id === getSelectedReplyId
   );
-
-  //   const selectedReplyData = discussionData?.discussion_comments
-  //     .find((comment: TCommentResponse) => comment.id === getSelectedCommentId)
-  //     .find((comment: TCommentResponse) => comment.id === getSelectedReplyId);
-
-  //   console.log(selectedCommentData);
-  //   console.log(selectedReplyData);
-  //   const selectedReplyData = discussionData?.discussion_comments
 
   const MAX_FILE_SIZE = 3 * 1024 * 1024;
   const ACCEPTED_MEDIA_TYPES = [
@@ -116,11 +105,8 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
           : selectedReplyData?.image,
     },
   });
-  //   console.log(selectedCommentData?.image);
-  //   console.log(errors);
 
   const onSubmit = handleSubmit(async (data) => {
-    console.log(data);
     try {
       type === 'comment'
         ? mutate(data, {
@@ -128,7 +114,6 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
               queryClient.invalidateQueries(['comment-get-by-id']);
               setOptionOpen(false);
               reset(data);
-              console.log(data);
             },
           })
         : mutateReply(data, {
@@ -136,7 +121,6 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
               queryClient.invalidateQueries(['comment-get-by-id']);
               setOptionOpen(false);
               reset(data);
-              console.log(data);
             },
           });
     } catch (err) {

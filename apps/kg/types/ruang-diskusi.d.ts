@@ -84,6 +84,17 @@ export interface Author {
 }
 
 export type TDiscussionSingleResponse = TMetaResponseSingle<TDiscussionItem>;
-export type TDiscussionResponse = TMetaResponse<TDiscussionItem>;
 export type TCommentResponse = TMetaResponseSingle<TDiscussionItem>;
 export type TDiscussionDetailResponse = TMetaResponseSingle<TDiscussion>;
+
+export type TmetaDiscussion = {
+  meta: {
+    page: number;
+    page_size: number;
+    per_page: number;
+    total_data: number;
+  };
+};
+
+export type TDiscussionResponse = TMetaResponse<TDiscussionItem> &
+  TmetaDiscussion;

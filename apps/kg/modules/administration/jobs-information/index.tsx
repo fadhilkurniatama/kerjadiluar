@@ -32,7 +32,6 @@ export const JobsInformation: FC = (): ReactElement => {
   const { mutate } = useFamilyInformation();
   const { data } = useGetAllAdministration();
   const administrationData = data?.data?.familial;
-  // console.log(getPrivateStatus);
 
   type ValidationSchema = z.infer<typeof validationSchemaJobsInformation>;
 

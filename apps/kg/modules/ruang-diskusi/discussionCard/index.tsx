@@ -81,7 +81,7 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
   if (isSuccessLikeComment) {
     queryClient.invalidateQueries(['comment-get-by-id', getSelectedComment]);
   }
-
+  const [isCommentOpen, setCommentOpen] = useState(false);
   return (
     <Fragment>
       <div
@@ -126,25 +126,29 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
           {hasImage && Array.isArray(imgSource) && (
             <div className="flex gap-4 my-3">
               {imgSource.map((image: string, index: number) => (
-                <Image
-                  src={image}
-                  alt={`imageby${userName}${index}`}
-                  className="w-40"
-                  width={100}
-                  height={100}
+                <div
                   key={index}
-                />
+                  className="relative w-40 h-40 overflow-hidden rounded-md shadow-md"
+                >
+                  <Image
+                    src={image}
+                    alt={`imageby${userName}${index}`}
+                    fill={true}
+                    style={{ objectFit: 'cover' }}
+                  />
+                </div>
               ))}
             </div>
           )}
           {(type === 'comment' || type === 'reply') && hasImage && (
-            <Image
-              src={imgSource as string}
-              alt={`imageby${userName}`}
-              className="w-40"
-              width={100}
-              height={100}
-            />
+            <div className="relative w-40 h-40 overflow-hidden rounded-md shadow-md">
+              <Image
+                src={imgSource as string}
+                alt={`imageby${userName}`}
+                fill={true}
+                style={{ objectFit: 'cover' }}
+              />
+            </div>
           )}
           {title && (
             <h1 className="mb-3 text-sm font-bold md:text-base">{title}</h1>
@@ -165,10 +169,7 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
               <div
                 className="flex items-center gap-2 text-[#106FA4] cursor-pointer z-50"
                 onClick={() => {
-                  setPostState({
-                    id: id,
-                    isCommentOpen: !getPostState.isCommentOpen,
-                  });
+                  setCommentOpen(!isCommentOpen);
                 }}
               >
                 <GoCommentDiscussion />
@@ -181,7 +182,7 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
       <section
         className={`w-full mb-1 border-2 rounded-md shadow-sm border-neutral-10 ${
           // isOptionOpen && getSelectedPostId === id
-          getPostState.isCommentOpen && getPostState.id === id
+          isCommentOpen
             ? 'block max-h-[1000px] transition-all duration-500 opacity-100 ease-in-out translate-y-0'
             : 'none  max-h-0 transition-all duration-300 opacity-0 ease-out -translate-y-12 '
         }`}

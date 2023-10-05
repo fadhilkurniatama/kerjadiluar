@@ -18,7 +18,7 @@ type Props = {
 export const QuizScoreModule: FC<Props> = ({ id }): ReactElement => {
   const router = useRouter();
   const { data: quizScoreData, isLoading } = useGetQuizScoreById(id);
-  console.log(quizScoreData);
+  // console.log(quizScoreData);
 
   const dataQuizScores: TQuizScoreItem = quizScoreData?.data as TQuizScoreItem;
   // const dataQuizScores = resultQuiz as TQuizScoreItem;

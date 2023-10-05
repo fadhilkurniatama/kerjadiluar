@@ -112,7 +112,7 @@ export const Status: FC = (): ReactElement => {
         });
       }
     } catch (error) {
-      console.log('ini error', error);
+      // console.log('ini error', error);
     }
   });
 

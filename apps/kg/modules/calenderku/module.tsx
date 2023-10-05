@@ -14,8 +14,6 @@ export const Calenderku: FC = (): ReactElement => {
   const { data: DataCalendar } = RequestCalendarData();
   const Calendar: any = DataCalendar?.data;
 
-  console.log(Calendar);
-
   // add type assertion here
   return (
     <>

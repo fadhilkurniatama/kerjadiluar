@@ -2,14 +2,19 @@
 
 import Breadcrumb from '@/components/breadcrumb/Breadcrumb';
 import Button from '@/components/button/Button';
+import { IconDelete } from '@/components/icons/ic-delete';
+import { IconEdit } from '@/components/icons/ic-edit';
 import Searchbar from '@/components/searchbar/Searchbar';
 import Table from '@/components/table/Table';
 import BaseLayout from '@/modules/base/BaseLayout';
+import { useUser } from 'hooks/user/hook';
 import { useRouter } from 'next/navigation';
 
 import React from 'react';
 
 const UserMahasiswaPage = () => {
+  const { data } = useUser();
+  console.log(data?.data?.users);
   const mahasiswaPageBC = [
     {
       name: 'User',
@@ -31,7 +36,7 @@ const UserMahasiswaPage = () => {
             <Breadcrumb items={mahasiswaPageBC} />
             <div className="flex">
               <Button
-                plus="&#43;"
+                plus={true}
                 title="Pengguna"
                 buttonStyle="flex items-center justify-center bg-primary-base w-full px-3 rounded text-white"
                 onClick={() => router.push('/user/tambah-user')}
@@ -49,21 +54,27 @@ const UserMahasiswaPage = () => {
                 <th>Berkas</th>
                 <th>Action</th>
               </tr>
-              {/* {users.map((user: any) => (
-                <tr key={user.id}>
-                  <td>{user.id}</td>
-                  <td>{user.name?.firstname}</td>
-                  <td>{user.name?.lastname}</td>
-                  <td>{user.phone}</td>
-                  <td>{user.email}</td>
-                  <td>
-                    <div className="flex justify-evenly">
-                      <IconAccept />
-                      <IconReject />
-                    </div>
-                  </td>
-                </tr>
-              ))} */}
+              {data?.data?.users
+                .filter((user: any) => user.role.includes('STUDENT'))
+                .map((user: any, i) => (
+                  <tr key={user.id}>
+                    <td>{i + 1}</td>
+                    <td>{user.full_name}</td>
+                    <td>{user.role.toLowerCase()}</td>
+                    <td>{user.email}</td>
+                    <td>
+                      <span className="text-primary-base font-semibold">
+                        Lihat Berkas
+                      </span>
+                    </td>
+                    <td>
+                      <div className="flex justify-center gap-3 mx-6">
+                        <IconEdit />
+                        <IconDelete />
+                      </div>
+                    </td>
+                  </tr>
+                ))}
             </Table>
           </div>
         </div>

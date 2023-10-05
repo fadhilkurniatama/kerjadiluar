@@ -10,11 +10,13 @@ import Popover from '@/components/popover/Popover';
 const Sidebar = ({ children, dataSidebar }: TSidebarProp) => {
   const pathname = usePathname();
   const [openUser, setOpenUser] = useState(false);
+  const [openPengajuan, setOpenPengajuan] = useState(false);
   const [openRencanaStudi, setOpenRencanaStudi] = useState(false);
   const [openNilaiSertif, setOpenNilaiSertif] = useState(false);
   const [openKonsulLayanan, setOpenKonsulLayanan] = useState(false);
 
   const menuUserPopover = ['Mahasiswa', 'Admin'];
+  const menuPengajuanPopover = ['Administrasi', 'KRS', 'Konversi'];
   const menuRencanaStudiPopover = ['Fakultas', 'Program Studi', 'Mata Kuliah'];
   const menuNilaiSertifPopover = ['Nilai', 'Sertifikat'];
   const menuKonsulLayananPopover = ['Konsultasi', 'Layanan'];
@@ -46,24 +48,34 @@ const Sidebar = ({ children, dataSidebar }: TSidebarProp) => {
               const handleClick = () => {
                 if (x.path === '/user') {
                   setOpenUser(!openUser);
+                  setOpenPengajuan(false)
+                  setOpenRencanaStudi(false)
+                  setOpenNilaiSertif(false)
+                  setOpenKonsulLayanan(false)
+                } else if (x.path == '/pengajuan'){
+                  setOpenUser(false);
+                  setOpenPengajuan(!openPengajuan)
                   setOpenRencanaStudi(false)
                   setOpenNilaiSertif(false)
                   setOpenKonsulLayanan(false)
                 } else if (x.path === '/rencana-studi') {
                   setOpenRencanaStudi(!openRencanaStudi);
                   setOpenUser(false)
+                  setOpenPengajuan(false)
                   setOpenNilaiSertif(false)
                   setOpenKonsulLayanan(false)
                 } else if (x.path === '/nilai-sertifikat') {
                   setOpenNilaiSertif(!openNilaiSertif);
                   setOpenRencanaStudi(false)
                   setOpenUser(false)
+                  setOpenPengajuan(false)
                   setOpenKonsulLayanan(false)
                 } else if (x.path === '/konsultasi-layanan') {
                   setOpenKonsulLayanan(!openKonsulLayanan);
                   setOpenRencanaStudi(false)
                   setOpenNilaiSertif(false)
                   setOpenUser(false)
+                  setOpenPengajuan(false)
                 }
               };
               return (
@@ -72,6 +84,13 @@ const Sidebar = ({ children, dataSidebar }: TSidebarProp) => {
                     <>
                       {openUser && (
                         <Popover title="User" menus={menuUserPopover} />
+                      )}
+                    </>
+                  )}
+                  {x.title?.includes('Pengajuan') && (
+                    <>
+                      {openPengajuan && (
+                        <Popover title="Pengajuan" menus={menuPengajuanPopover} />
                       )}
                     </>
                   )}
@@ -111,7 +130,8 @@ const Sidebar = ({ children, dataSidebar }: TSidebarProp) => {
                       x.path === '/user' ||
                       x.path === '/rencana-studi' ||
                       x.path === '/nilai-sertifikat' ||
-                      x.path === '/konsultasi-layanan'
+                      x.path === '/konsultasi-layanan' ||
+                      x.path === '/pengajuan'
                         ? pathname
                         : x.path
                     }

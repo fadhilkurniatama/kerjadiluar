@@ -29,9 +29,12 @@ const ArticleSection = () => {
           alt={'card-landing'}
           width={131}
           height={131}
-          loading={'lazy'}
-          priority={false}
+          priority
           className="absolute z-0 top-0 right-0 md:right-36 lg:right-80"
+          style={{
+            width: '131px',
+            height: '131px',
+          }}
         />
       </div>
 

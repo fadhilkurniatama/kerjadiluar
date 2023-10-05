@@ -54,12 +54,17 @@ export const TestimonySection: FC = (): ReactElement => {
         </p>
         <div className="absolute z-0 right-0 -top-40 md:top-40 lg:top-0 g:pt-[250px]">
           <Image
+            className="rounded-tr-lg md:block rounded-br-lg"
             src="/images/testimony-fire.png"
             width={600}
             height={600}
             alt={'Banner 1'}
-            loading="lazy"
-            className="rounded-tr-lg md:block rounded-br-lg"
+            priority
+            quality={100}
+            style={{
+              width: '600px',
+              height: '600px',
+            }}
           />
         </div>
       </div>

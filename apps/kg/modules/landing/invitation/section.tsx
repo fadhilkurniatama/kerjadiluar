@@ -36,9 +36,12 @@ const InvitationSection: FC = () => {
             width={515}
             height={515}
             alt="Partner Logo"
-            loading="lazy"
-            priority={false}
+            priority
             className="md:h-[500px] h-[100%] z-10 block md:absolute right-0 top-0 object-cover"
+            style={{
+              width: '515px',
+              height: '515px',
+            }}
           />
         </div>
       </main>

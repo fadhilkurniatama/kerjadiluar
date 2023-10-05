@@ -38,7 +38,8 @@ const HeroSection: FC = () => {
                 height={0}
                 src="/images/hero-image.png"
                 sizes="100vw"
-                alt=""
+                alt="hero section"
+                priority
                 style={{ width: '500px', height: 'auto' }}
               />
               <div className="w-full md:w-full md:flex md:justify-center lg:w-1/2"></div>

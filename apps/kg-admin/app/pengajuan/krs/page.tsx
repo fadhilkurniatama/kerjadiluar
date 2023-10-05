@@ -1,12 +1,12 @@
-import BaseLayout from '@/modules/base/BaseLayout'
-import React from 'react'
-
+import BaseLayout from '@/modules/base/BaseLayout';
+import { PengajuanKRSModule } from '@/modules/pengajuan/krs';
+import React from 'react';
 const KrsPage = () => {
   return (
     <BaseLayout>
-      <div className="">Ini Page Pengajuan KRS</div>
+      <PengajuanKRSModule />
     </BaseLayout>
-  )
-}
+  );
+};
 
-export default KrsPage
+export default KrsPage;

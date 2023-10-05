@@ -15,7 +15,7 @@ const Sidebar = ({ children, dataSidebar }: TSidebarProp) => {
   const [openNilaiSertif, setOpenNilaiSertif] = useState(false);
   const [openKonsulLayanan, setOpenKonsulLayanan] = useState(false);
 
-  const menuUserPopover = ['Mahasiswa', 'Admin'];
+  const menuUserPopover = ['Mahasiswa', 'Admin', 'Dosen'];
   const menuPengajuanPopover = ['Administrasi', 'KRS', 'Konversi'];
   const menuRencanaStudiPopover = ['Fakultas', 'Program Studi', 'Mata Kuliah'];
   const menuNilaiSertifPopover = ['Nilai', 'Sertifikat'];

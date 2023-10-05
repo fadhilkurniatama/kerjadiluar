@@ -1,14 +1,24 @@
+import Breadcrumb from '@/components/breadcrumb/Breadcrumb';
+import InputText from '@/components/input/text/InputText';
+import AddUser from '@/modules/adduser';
 import BaseLayout from '@/modules/base/BaseLayout';
 import React from 'react';
 
 const TambahUserPage = () => {
+  const constantAddUser = [
+    {
+      name: 'User',
+      link: 'not-routing',
+    },
+    {
+      name: 'Tambah User',
+      link: 'user/tambah-user',
+    },
+  ];
   return (
     <BaseLayout>
-      <div className="absolute right-0 w-[calc(100%-300px)] top-[15%] ml-10">
-        <div className="max-w-full mt-5 mb-16 pr-10">
-          
-        </div>
-      </div>
+      <Breadcrumb items={constantAddUser} />
+      <AddUser />
     </BaseLayout>
   );
 };

@@ -73,7 +73,7 @@ const BaseLayout = ({ children }: TBaseLayout) => {
   ];
   return (
     <Sidebar dataSidebar={DataSidebar}>
-      <div className="flex justify-end">
+      <div className="flex justify-end ">
         <Navbar />
       </div>
       <section>

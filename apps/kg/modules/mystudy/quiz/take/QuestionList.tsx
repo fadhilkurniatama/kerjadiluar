@@ -1,11 +1,6 @@
 'use client';
 
-type TQuestionList = {
-  questions: { id: string }[];
-  currentQuestion: number;
-  onQuestionClick: (index: number) => void;
-  selectedAnswers: { answer: string | null; status: string }[];
-};
+import { TQuestionList } from '../../../../types/quiz';
 
 const QuestionList = ({
   questions,
@@ -14,7 +9,7 @@ const QuestionList = ({
   selectedAnswers,
 }: TQuestionList) => {
   return (
-    <div className="flex flex-col gap-8 border-[2px] border-neutral-300 rounded-xl p-8">
+    <div className="flex flex-col gap-8 border-[2px] border-neutral-300 rounded-xl p-4 lg:p-8">
       <h4 className="text-lg font-semibold">Daftar Soal:</h4>
       <div className="flex flex-wrap gap-2">
         {questions?.map((question, index) => {

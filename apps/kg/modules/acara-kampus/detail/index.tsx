@@ -146,7 +146,7 @@ export const EventDetail: FC = (): ReactElement => {
       <PopupModal
         icon={CheckList}
         lookup={getPopupStatus}
-        image={EventSuccess}
+        image={EventSuccess as string}
         popupTitle={'Kamu Berhasil Mendaftar'}
         description={
           'Kamu telah mendaftar webinar di hari Selasa, 28 Februari 2023 Pukul 19:00 WIB'

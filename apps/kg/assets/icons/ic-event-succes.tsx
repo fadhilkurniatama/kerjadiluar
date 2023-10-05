@@ -285,7 +285,6 @@ export const EventSuccess: React.FC = () => (
       />
       <mask
         id="mask0_2558_20294"
-        style="mask-type:luminance"
         maskUnits="userSpaceOnUse"
         x="119"
         y="113"
@@ -341,7 +340,6 @@ export const EventSuccess: React.FC = () => (
       </g>
       <mask
         id="mask1_2558_20294"
-        style="mask-type:luminance"
         maskUnits="userSpaceOnUse"
         x="127"
         y="51"
@@ -393,7 +391,6 @@ export const EventSuccess: React.FC = () => (
       </g>
       <mask
         id="mask2_2558_20294"
-        style="mask-type:luminance"
         maskUnits="userSpaceOnUse"
         x="84"
         y="76"

@@ -98,3 +98,10 @@ export type TQuizHistoryItem = {
 };
 
 export type TQuizHistoryResponse = TMetaResponseSingle<TQuizHistoryItem>;
+
+export type TQuizQuitPopup = {
+  quizTakeId: string;
+  status: boolean;
+  prevPath: string;
+  link: string;
+};

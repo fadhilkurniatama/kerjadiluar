@@ -7,18 +7,13 @@ import { BsExclamationCircleFill } from 'react-icons/bs';
 
 type TMyModal = {
   isOpen: boolean;
-  setIsOpen: (isOpen: boolean) => void;
   closeModal: () => void;
-  openModal: () => void;
-
   handleClickSubmit: () => void;
 };
 
 export const PopUpSubmit: FC<TMyModal> = ({
   isOpen,
-  setIsOpen,
   closeModal,
-  openModal,
   handleClickSubmit,
 }) => {
   const { getRemainingTime } = useRemainingTimeQuiz();

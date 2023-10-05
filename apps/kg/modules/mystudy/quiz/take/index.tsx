@@ -19,22 +19,21 @@ type TId = {
   id: string;
 };
 
+type TQuizTakeItems = {
+  data: TQuizTakeItem;
+};
+
 export const QuizTakeModule: FC<TId> = ({ id }) => {
   const searchParams = useSearchParams();
-  const pathname = usePathname();
-  const router = useRouter();
   const lengthQuestion = searchParams.get('total_question');
-  const { data } = useGetQuizTakeById(id);
+  // const { data } = useGetQuizTakeById(id);
   const { mutate } = useSubmitQuiz();
-  // const data = quizTempData as TQuizTakeItem;
+  const data = quizTempData as TQuizTakeItems;
 
   const [isFirstRender, setIsFirstRender] = useState(false);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [isAlreadySubmit, setIsAlreadySubmit] = useState(false);
   const [popUpSubmit, setPopUpSubmit] = useState(false);
-  const [questionData, setDataQuestion] = useState<TQuizTakeItem>(
-    data as TQuizTakeItem
-  );
 
   const [selectedAnswers, setSelectedAnswers] = useState(() => {
     // create empty array with length of questions_answers
@@ -113,7 +112,7 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
 
   const handleNext = () => {
     // go to next question
-    if (currentQuestion < questionData?.questions_answers?.length - 1) {
+    if (currentQuestion < data?.data?.questions_answers?.length - 1) {
       setCurrentQuestion(currentQuestion + 1);
     }
   };
@@ -141,7 +140,7 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
       // localStorage.removeItem(`selectedAnswers-${id}`);
       // localStorage.removeItem(`endTime-${id}`);
       // localStorage.removeItem(`questionData-${id}`);
-      // setIsAlreadySubmit(true);
+      setIsAlreadySubmit(true);
     }
     return 'submit';
   };
@@ -167,19 +166,17 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
       },
     };
 
-    mutate(answers, {
-      onSuccess: () => {
-        router.push(`${pathname}/nilai-quiz`);
-      },
-    });
+    // mutate(answers, {
+    //   onSuccess: () => {
+    //     router.push(`${pathname}/nilai-quiz`);
+    //   },
+    // });
     console.log(answers);
     // setPopUpSubmit(false);
     // localStorage.removeItem(`selectedAnswers-${id}`);
     // localStorage.removeItem(`endTime-${id}`);
     // localStorage.removeItem(`questionData-${id}`);
   };
-
-  console.log(data?.data?.questions_answers[currentQuestion]);
 
   return (
     <div className="bg-white py-14 px-10 rounded-lg flex md:gap-5 lg:gap-10">
@@ -228,9 +225,7 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
       </div>
       <PopUpSubmit
         isOpen={popUpSubmit}
-        setIsOpen={setPopUpSubmit}
         closeModal={handleClosePopUpSubmit}
-        openModal={() => setPopUpSubmit(true)}
         handleClickSubmit={handleClickSubmit}
       />
     </div>

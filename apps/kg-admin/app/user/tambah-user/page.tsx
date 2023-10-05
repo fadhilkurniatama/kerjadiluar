@@ -1,7 +1,8 @@
-import Breadcrumb from '@/components/breadcrumb/Breadcrumb';
-import InputText from '@/components/input/text/InputText';
-import AddUser from '@/modules/adduser';
-import BaseLayout from '@/modules/base/BaseLayout';
+'use client';
+import Breadcrumb from '../../../components/breadcrumb/Breadcrumb';
+import InputText from '../../../components/input/text/InputText';
+import AddUser from '../../../modules/adduser';
+import BaseLayout from '../../../modules/base/BaseLayout';
 import React from 'react';
 
 const TambahUserPage = () => {

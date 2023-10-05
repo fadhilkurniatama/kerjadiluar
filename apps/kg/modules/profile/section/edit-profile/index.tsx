@@ -97,11 +97,18 @@ export const EditProfileSection = () => {
           <figure className="bg-neutral-200 h-[140px] w-[140px] rounded-full relative">
             {userData?.avatar !== null ? (
               <Image
-                src={userData?.avatar as string}
+                src={userData?.avatar || '/default-user.png'}
                 width={140}
                 height={140}
                 alt="Profile"
-                className="w-[140px] h-[140px] rounded-full object-cover bg-center"
+                quality={100}
+                style={{
+                  width: 'auto',
+                  height: 'auto',
+                  borderRadius: '50%',
+                  objectFit: 'cover',
+                }}
+                priority
               />
             ) : (
               <Avatar

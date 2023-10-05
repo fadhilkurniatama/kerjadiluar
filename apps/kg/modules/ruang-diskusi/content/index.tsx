@@ -1,6 +1,13 @@
 'use client';
 import { useGetAllDiscussion } from '../../../hooks/ruang-diskusi/hooks';
-import { FC, ReactElement } from 'react';
+import {
+  DependencyList,
+  FC,
+  ReactElement,
+  useCallback,
+  useEffect,
+  useState,
+} from 'react';
 import { AiOutlineSearch } from 'react-icons/ai';
 import { IoMdAddCircleOutline } from 'react-icons/io';
 import { DiscussionCard } from '../discussionCard';
@@ -19,15 +26,69 @@ import { useProfile } from '../../../hooks/profile/hook';
 import { PostReportModal } from '../modal/Post-Report';
 import { ReportSuccessModal } from '../modal/Report-Success';
 import { PostEditCommentModal } from '../modal/Post-Edit-Comment';
+import Pagination from '../../../components/general/pagination';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+
+export function useDebounce(
+  effect: VoidFunction,
+  dependencies: DependencyList,
+  delay: number
+): void {
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const callback = useCallback(effect, dependencies);
+
+  useEffect(() => {
+    const timeout = setTimeout(callback, delay);
+    return () => clearTimeout(timeout);
+  }, [callback, delay]);
+}
 
 export const DiscussionContent: FC = (): ReactElement => {
   const [isOptionOpen, setOptionOpen] = useRecoilState(isModalOpen);
   const [getSelectedOption, setSelectedOption] = useRecoilState(selectedOption);
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const pathname = usePathname();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const page = searchParams.get('page') || '1';
+  const search = searchParams.get('search') || '';
 
   const { data: user } = useProfile();
   // console.log(user?.data?.user?.id);
-  const { data } = useGetAllDiscussion('100', 'LATEST');
+
+  const [option, setOption] = useState({
+    limit: '5',
+    order: 'LATEST',
+    title: '',
+    page: '1',
+  });
+
+  const { data, refetch } = useGetAllDiscussion(
+    option.limit,
+    option.order,
+    search,
+    page
+  );
+
+  const [deb, setDeb] = useState('');
+
   const listDiscussionData = data?.data;
+  // console.log(option);
+  useEffect(() => {
+    setOption(option);
+  }, [option]);
+
+  useDebounce(
+    () => {
+      setOption((prev) => ({ ...prev, title: deb, page: '1' }));
+      router.replace(`/ruang-diskusi?page=1&search=${deb}`);
+    },
+    [deb],
+    1000
+  );
+
+  console.log(option.page);
+
   function daysAgo(days: string) {
     const today = new Date();
     const msInDay = 24 * 60 * 60 * 1000;
@@ -36,6 +97,11 @@ export const DiscussionContent: FC = (): ReactElement => {
     today.setHours(0, 0, 0, 0);
     return String((+today - +createdOn) / msInDay);
   }
+
+  const handlePageChange = async (page: number) => {
+    setOption((prev) => ({ ...prev, page: page.toString() }));
+    router.push(`/ruang-diskusi?page=${page}`);
+  };
 
   return (
     <div className="px-8 py-8 mx-8 my-8 bg-white rounded-md shadow-sm md:mx-14 lg:mx-16 md:px-14 lg:px-16">
@@ -50,6 +116,8 @@ export const DiscussionContent: FC = (): ReactElement => {
             className="w-full px-2 text-xs outline-none bg-neutral-100 text-neutral-700 md:text-sm"
             id="searchDiscussion"
             placeholder="Cari Topik Diskusi"
+            value={deb}
+            onChange={(e) => setDeb(e.target.value)}
           />
         </label>
         <section className="w-full md:w-[200px] gap-10 lg:w-[200px] h-[42px] lg:h-[50px] flex justify-start md:justify-end">
@@ -107,6 +175,13 @@ export const DiscussionContent: FC = (): ReactElement => {
             </div>
           );
         })}
+      </section>
+      <section>
+        <Pagination
+          onPageChange={handlePageChange}
+          totalPages={Number(data?.meta?.page_size) || 1}
+          currentPage={Number(data?.meta?.page) || 1}
+        />
       </section>
       <Modal
         withClose={false}

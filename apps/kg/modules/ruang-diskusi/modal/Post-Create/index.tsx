@@ -71,17 +71,29 @@ export const PostCreateModal: FC = (): ReactElement => {
     },
   });
 
-  console.log(errors);
-
   const onSubmit = handleSubmit(async (data) => {
     console.log(data);
+    const formData = new FormData();
+
+    // Append title and content as usual
+    formData.append('title', data.title);
+    formData.append('content', data.content);
+    console.log(1);
+    // Append all image files as an array under the 'images' key
+    if (data.images && data.images.length > 0) {
+      data.images.forEach((file, index) => {
+        formData.append(`images`, file);
+      });
+    }
+    console.log(2);
+
     try {
-      mutate(data, {
+      mutate(formData as unknown as TDiscussionPayload, {
         onSuccess: () => {
           queryClient.invalidateQueries(['get-all-discussion']);
           setOptionOpen(false);
           reset();
-          console.log(data);
+          console.log(formData);
         },
       });
     } catch (err) {
@@ -142,12 +154,13 @@ export const PostCreateModal: FC = (): ReactElement => {
                 variant={'lg'}
                 control={control}
                 status={errors.images ? 'error' : undefined}
+                postType="discussion"
                 // message={errors.images?.message}
               />
             </section>
           </section>
           <p className="mt-2 mb-4 text-xs text-neutral-400">
-            Maks. 250 karakter
+            {errors.images && errors.images.message}
           </p>
           <section className="grid mt-2 place-items-end">
             <Button

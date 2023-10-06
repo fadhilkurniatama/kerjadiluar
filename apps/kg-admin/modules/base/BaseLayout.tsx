@@ -1,17 +1,17 @@
-import { TBaseLayout } from '@/types';
-import Sidebar from '@/components/sidebar/Sidebar';
+import { TBaseLayout } from '../../types';
+import Sidebar from '../../components/sidebar/Sidebar';
 import React from 'react';
-import { IconDashboard } from '@/components/icons/ic-dashboard';
-import { IconUserMenu } from '@/components/icons/ic-user-menu';
-import { IconSekilasIlmu } from '@/components/icons/ic-sekilas-ilmu';
-import Navbar from '@/components/navbar/Navbar';
-import { IconPengajuan } from '@/components/icons/ic-pengajuan';
-import { IconRencanaStudi } from '@/components/icons/ic-rencana-studi';
-import { IconNilaiSertifikat } from '@/components/icons/ic-nilai-sertifikat';
-import { IconKonsulLayanan } from '@/components/icons/ic-konsul-layanan';
-import { IconAcaraKampus } from '@/components/icons/ic-acara-kampus';
-import { IconSalurKerja } from '@/components/icons/ic-salur-kerja';
-import { IconRuangDiskusi } from '@/components/icons/ic-ruang-diskusi';
+import { IconDashboard } from '../../components/icons/ic-dashboard';
+import { IconUserMenu } from '../../components/icons/ic-user-menu';
+import { IconSekilasIlmu } from '../../components/icons/ic-sekilas-ilmu';
+import Navbar from '../../components/navbar/Navbar';
+import { IconPengajuan } from '../../components/icons/ic-pengajuan';
+import { IconRencanaStudi } from '../../components/icons/ic-rencana-studi';
+import { IconNilaiSertifikat } from '../../components/icons/ic-nilai-sertifikat';
+import { IconKonsulLayanan } from '../../components/icons/ic-konsul-layanan';
+import { IconAcaraKampus } from '../../components/icons/ic-acara-kampus';
+import { IconSalurKerja } from '../../components/icons/ic-salur-kerja';
+import { IconRuangDiskusi } from '../../components/icons/ic-ruang-diskusi';
 
 const BaseLayout = ({ children }: TBaseLayout) => {
   const DataSidebar = [

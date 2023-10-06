@@ -1,5 +1,5 @@
-import { api } from 'config/apiConfig';
-import { TArticleResponse } from '@/types';
+import { api } from '../../config/apiConfig';
+import { TArticleResponse } from '../../types';
 
 export const articleRequest = async (
   page: string

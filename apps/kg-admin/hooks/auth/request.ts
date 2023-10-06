@@ -3,8 +3,8 @@ import {
   TLoginResponse,
   TRefreshTokenPayload,
   TRefreshTokenResponse,
-} from '@/types';
-import { api } from 'config/apiConfig';
+} from '../../types';
+import { api } from '../../config/apiConfig';
 
 export const loginRequest = async (
   payload?: TLoginPayload

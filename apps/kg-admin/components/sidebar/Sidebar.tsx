@@ -1,11 +1,11 @@
 'use client';
 
-import { TSidebarProp } from '@/types';
+import { TSidebarProp } from '../../types';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import React, { useState } from 'react';
-import Popover from '@/components/popover/Popover';
+import Popover from '../../components/popover/Popover';
 
 const Sidebar = ({ children, dataSidebar }: TSidebarProp) => {
   const pathname = usePathname();

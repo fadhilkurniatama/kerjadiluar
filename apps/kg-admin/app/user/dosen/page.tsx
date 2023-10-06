@@ -1,13 +1,13 @@
 'use client';
 
-import Breadcrumb from '@/components/breadcrumb/Breadcrumb';
-import Button from '@/components/button/Button';
-import { IconDelete } from '@/components/icons/ic-delete';
-import { IconEdit } from '@/components/icons/ic-edit';
-import Searchbar from '@/components/searchbar/Searchbar';
-import Table from '@/components/table/Table';
-import BaseLayout from '@/modules/base/BaseLayout';
-import { useUser } from 'hooks/user/hook';
+import Breadcrumb from '../../../components/breadcrumb/Breadcrumb';
+import Button from '../../../components/button/Button';
+import { IconDelete } from '../../../components/icons/ic-delete';
+import { IconEdit } from '../../../components/icons/ic-edit';
+import Searchbar from '../../../components/searchbar/Searchbar';
+import Table from '../../../components/table/Table';
+import BaseLayout from '../../../modules/base/BaseLayout';
+import { useUser } from '../../../hooks/user/hook';
 import { useSession } from 'next-auth/react';
 import React from 'react';
 
@@ -22,7 +22,7 @@ const UserAdminPage = () => {
       link: 'not-routing',
     },
     {
-      name: 'User',
+      name: 'Dosen',
       link: '/user/dosen',
     },
   ];

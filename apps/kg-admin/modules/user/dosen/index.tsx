@@ -27,11 +27,6 @@ export const DosenData: FC = (): ReactElement => {
                 <td>{user.role.toLowerCase()}</td>
                 <td>{user.email}</td>
                 <td>
-                  <span className="text-primary-base font-semibold">
-                    Lihat Berkas
-                  </span>
-                </td>
-                <td>
                   <div className="flex justify-center gap-3 mx-6">
                     <IconEdit />
                     <IconDelete />

@@ -149,13 +149,7 @@ export type TUserAdminData = {
 type RoleAdmin = {
   id: string;
   name: string;
-  UserRole: UserRoleAdmin[];
-};
-
-type UserRoleAdmin = {
-  id: string;
-  user_id: string;
-  role_id: string;
+  UserRole: { id: string; user_id: string; role_id: string };
 };
 
 export type TUserAdminDataResponse = TMetaResponse<TUserAdminData>;

@@ -1,11 +1,9 @@
-'use client';
-
 import { UseQueryResult, useQuery } from '@tanstack/react-query';
 import { userAdminRequest } from './request';
 import { useRecoilState } from 'recoil';
-import { userAdminDataState } from '../../recoil/atoms/userAdmin';
-import { TUserAdminData, TUserAdminDataResponse } from '../../types';
-import { TMetaErrorResponse } from '../../types/Meta';
+import { userAdminDataState } from '../../../recoil/atoms/userAdmin';
+import { TUserAdminData, TUserAdminDataResponse } from '../../../types';
+import { TMetaErrorResponse } from '../../../types/Meta';
 
 export const useUserAdmin = (): UseQueryResult<
   TUserAdminDataResponse,

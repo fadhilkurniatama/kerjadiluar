@@ -12,7 +12,9 @@ export const SubjectSection: FC<{ dataSubjectProps: Array<TDataSubject> }> = ({
   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const name = event.target.value.toLowerCase();
     const filtered = name
-      ? dataSubjectProps.filter((item) => item.name.toLowerCase().includes(name))
+      ? dataSubjectProps.filter((item) =>
+          item.name.toLowerCase().includes(name)
+        )
       : dataSubjectProps;
     setFilteredData(filtered);
   };
@@ -22,7 +24,16 @@ export const SubjectSection: FC<{ dataSubjectProps: Array<TDataSubject> }> = ({
       <div className="">
         <div className="bg-[#F5F5F5] dark:bg-[#222529] h-[56px] mt-10 mb-10 rounded-[8px] text-black">
           <div className="flex gap-3 py-4 ">
-            <Image src={Search} alt={'search'} width={28} className="ml-3" />
+            <Image
+              src={Search}
+              alt={'search'}
+              width={28}
+              className="ml-3"
+              style={{
+                width: 'auto',
+                height: 'auto',
+              }}
+            />
             <input
               type={'text'}
               className="bg-transparent w-full focus:outline-none bg-[#F5F5F5]"
@@ -36,7 +47,14 @@ export const SubjectSection: FC<{ dataSubjectProps: Array<TDataSubject> }> = ({
         {filteredData?.length === 0 ? (
           <div className="w-full absolute">
             <div className="w-fit m-auto p-1 lg:p-4 bg-white dark:bg-gray-600 mb-10">
-              <Image src={OrangBingungIcon} alt="simulasi-null" />
+              <Image
+                src={OrangBingungIcon}
+                alt="simulasi-null"
+                style={{
+                  width: 'auto',
+                  height: 'auto',
+                }}
+              />
               <h1 className="text-xl font-bold text-center">
                 Tidak Ada Data Mata Kuliah
               </h1>

@@ -10,8 +10,8 @@ module.exports = {
     ),
     ...createGlobPatternsForDependencies(__dirname),
   ],
-  extend: {
-    theme: {
+  theme: {
+    extend: {
       colors: {
         black: '#000000',
         primary: {

@@ -1,12 +1,12 @@
-import Breadcrumb from '@/components/breadcrumb/Breadcrumb';
-import Dropdown from '@/components/dropdown/Dropdown';
-import { IconArrowCircleDown } from '@/components/icons/ic-arrowcircle-down';
-import { IconFilter } from '@/components/icons/ic-filter';
-import { IconMedalFirst } from '@/components/icons/ic-medal-1';
-import { IconMedalSecond } from '@/components/icons/ic-medal-2';
-import { IconMedalThird } from '@/components/icons/ic-medal-3';
-import Table from '@/components/table/Table';
-import BaseLayout from '@/modules/base/BaseLayout';
+import Breadcrumb from '../../../components/breadcrumb/Breadcrumb';
+import Dropdown from '../../../components/dropdown/Dropdown';
+import { IconArrowCircleDown } from '../../../components/icons/ic-arrowcircle-down';
+import { IconFilter } from '../../../components/icons/ic-filter';
+import { IconMedalFirst } from '../../../components/icons/ic-medal-1';
+import { IconMedalSecond } from '../../../components/icons/ic-medal-2';
+import { IconMedalThird } from '../../../components/icons/ic-medal-3';
+import Table from '../../../components/table/Table';
+import BaseLayout from '../../../modules/base/BaseLayout';
 import Image from 'next/image';
 import React from 'react';
 

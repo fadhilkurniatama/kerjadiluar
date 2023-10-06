@@ -21,7 +21,7 @@ ChartJS.register(
   Filler
 );
 
-import Dropdown from '@/components/dropdown/Dropdown';
+import Dropdown from '../../components/dropdown/Dropdown';
 import { IconArrowDown } from '../icons/ic-arrow-down';
 
 const labels = [

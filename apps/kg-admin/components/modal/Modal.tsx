@@ -1,4 +1,4 @@
-import { TModal } from '@/types';
+import { TModal } from '../../types';
 import React from 'react';
 
 const Modal = ({ isVisible, children }: TModal) => {

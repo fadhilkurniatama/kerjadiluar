@@ -1,5 +1,5 @@
 import React from 'react';
-import { TPagination } from '@/types';
+import { TPagination } from '../../types';
 import { IconArrowLeft } from '../icons/ic-arrow-left';
 import { IconArrowRight } from '../icons/ic-arrow-right';
 
@@ -51,7 +51,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange }: TPagination) => {
       >
         <IconArrowLeft />
       </button>
-      <div className='mx-2'>
+      <div className="mx-2">
         {getPageNumbers().map((page, index) => (
           <button
             key={index}

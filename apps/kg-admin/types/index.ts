@@ -52,7 +52,7 @@ export type TArticleResponse = {
 };
 
 export interface TButton {
-  title: string;
+  children: ReactNode;
   buttonStyle: string;
   plus: boolean;
   onClick?: () => void;

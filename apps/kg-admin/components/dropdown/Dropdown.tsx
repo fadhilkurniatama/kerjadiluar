@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { TDropdown } from '@/types';
+import { TDropdown } from '../../types';
 
 const Dropdown = ({
   dataOptions,

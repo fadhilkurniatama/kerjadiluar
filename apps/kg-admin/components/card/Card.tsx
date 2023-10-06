@@ -1,4 +1,4 @@
-import { TCard } from '@/types';
+import { TCard } from '../../types';
 
 export const Card = ({ amount, title, logo }: TCard) => {
   return (

@@ -33,10 +33,9 @@ const UserAdminPage = () => {
         <div className="flex">
           <Button
             plus={true}
-            title="Pengguna"
             buttonStyle="flex items-center justify-center bg-primary-base w-full px-3 rounded text-white"
             onClick={undefined}
-          />
+          >Pengguna</Button>
           <Searchbar placeholder="Cari Pengguna" />
         </div>
       </div>

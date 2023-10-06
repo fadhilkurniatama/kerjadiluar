@@ -1,7 +1,7 @@
 'use client';
-import Breadcrumb from '@/components/breadcrumb/Breadcrumb';
-import { ReusableTable } from '@/components/reusable-table/reusable-table';
-import Searchbar from '@/components/searchbar/Searchbar';
+import Breadcrumb from '../../../components/breadcrumb/Breadcrumb';
+import { ReusableTable } from '../../../components/reusable-table/reusable-table';
+import Searchbar from '../../../components/searchbar/Searchbar';
 import Link from 'next/link';
 import React, { useState } from 'react';
 import FakeDummyData from './MOCK_DATA.json';

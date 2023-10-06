@@ -15,7 +15,7 @@ export const SubmissonSimulasion: FC = (): ReactElement => {
 
   return (
     <>
-      {dataSubmission?.length === 0 ? (
+      {getSubmission?.length === 0 ? (
         <div className="flex flex-col align-center items-center ">
           <Image src={simulasiNull} alt="simulasi-null" />
           <h1 className="text-black mb-20">
@@ -24,7 +24,7 @@ export const SubmissonSimulasion: FC = (): ReactElement => {
         </div>
       ) : (
         <div className="flex flex-wrap mb-20 lg:justify-start md:justify-around justify-center md:gap-10 lg:gap-20 gap-5">
-          {dataSubmission?.map((items: TSimulationItem, i: any) => (
+          {getSubmission?.map((items: TSimulationItem, i: any) => (
             <Card
               key={i}
               hasImage

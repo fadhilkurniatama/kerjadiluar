@@ -57,7 +57,7 @@ export const UploadField = <T extends FieldValues>(
             </p>
           </div>
           <div className="min-w-[120px] lg:min-w-[150px]">
-            <p className="px-4 py-3 lg:py-2 bg-[#E9F6FD] text-neutral-600 text-xs lg:text-sm">
+            <p className="px-4 py-3 lg:py-3 bg-[#E9F6FD] text-neutral-600 text-xs lg:text-sm">
               {props.accepted}
             </p>
           </div>

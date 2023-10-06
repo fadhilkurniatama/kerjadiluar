@@ -9,13 +9,15 @@ import FooterCredit from '../../../components/footer/footer-credit/footer-credit
 
 const EventPages: NextPage = (): ReactElement => {
   return (
-    <BaseLayout>
-      <BreadCrumb items={constantAcaraKampusRegistered} />
-      <div className="w-full px-6 py-5 md:px-8 lg:px-[60px] bg-neutral-100 h-screen">
-        <RegisteredEvent />
-      </div>
-      <FooterCredit />
-    </BaseLayout>
+    <>
+      <BaseLayout>
+        <BreadCrumb items={constantAcaraKampusRegistered} />
+        <div className="w-full px-6 py-5 md:px-8 lg:px-[60px] bg-neutral-100 h-screen">
+          <RegisteredEvent />
+        </div>
+        <FooterCredit />
+      </BaseLayout>
+    </>
   );
 };
 

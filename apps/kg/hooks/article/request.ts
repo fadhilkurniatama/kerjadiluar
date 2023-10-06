@@ -25,10 +25,17 @@ export const articleGetRequest = async (
 
 export const articleDetailGetRequest = async (
   slug: string
-): Promise<TDetailArticleResponse> => {
-  const { data } = await api.get(`${ARTICLE}/${slug}`);
-
-  return data;
+): Promise<TDetailArticleResponse | null> => {
+  try {
+    const { data } = await api.get(`${ARTICLE}/${slug}`);
+    if (data) {
+      return data;
+    } else {
+      return null;
+    }
+  } catch (error) {
+    return null;
+  }
 };
 
 export const articleRelatedGetRequest = async (
@@ -36,7 +43,7 @@ export const articleRelatedGetRequest = async (
   limit: number
 ): Promise<TDetailArticleResponse> => {
   const response = await api.get(`${ARTICLE_RELATED}/${id}?limit=${limit}`);
-  return response.data; // Mengembalikan data dari respons API
+  return response.data;
 };
 
 export const articleFavoriteRequest = async (
@@ -61,6 +68,5 @@ export const articleFavoriteGetRequest = async (
   const { data } = await api.get(
     `${ARTICLE_FAVORITE}?page=${page}&limit=${limit}&search=${search}&sort_by=TITLE`
   );
-
   return data;
 };

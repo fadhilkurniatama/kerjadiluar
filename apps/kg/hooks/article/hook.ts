@@ -11,7 +11,6 @@ import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 
 
-
 export const useGetArticle = (
   page: number,
   limit: number,
@@ -31,35 +30,36 @@ export const useArticleData = (): TuseArticleData => {
 };
 
 export const useGetArticleDetail = (slug: string) => {
-    const router = useRouter();
+  const router = useRouter();
+
+  return useQuery(["article-detail", slug], async () => {
+    try {
+      const response = await articleDetailGetRequest(slug);
+      if (response) {
+        return response; // Return the response data if it exists
+      } else {
+         router.push('/sekilas-ilmu');
+      }
+    } catch (error) {
+      router.push('/sekilas-ilmu');
+    }
+  });
+};
+
   
-    return useQuery(["article-detail", slug], async () => {
+  export const useGetArticleRelated = (id: string, limit: number): UseQueryResult<TDetailArticleResponse, TMetaErrorResponse> => {
+    return useQuery(["article-related", id, limit], async () => {
+      if (!id) return null;
       try {
-        const response = await articleDetailGetRequest(slug);
-        return response;
+        const response = await articleRelatedGetRequest(id, limit);
+        console.log(response);
+        return response.data;
       } catch (error) {
-        router.push('/sekilas-ilmu');
+        return null; // Mengembalikan null jika terjadi kesalahan
       }
     });
   };
-  
-export const useGetArticleRelated = (id: string, limit: number): UseQueryResult<TDetailArticleResponse, TMetaErrorResponse> => {
-    return useQuery(["article-related", id, limit], async () => {
-      const response = await articleRelatedGetRequest(id, limit);
-      return response.data;
-    });
-  };
 
-  // export const useFavoriteArticle = (id: string): UseQueryResult<TArticleFavoritePayload, TMetaErrorResponse> => {
-  //   return useQuery(["article-favorite", id], async () => {
-  //     if (!id) {
-  //       return null;
-  //     }
-  //     const response = await articleFavoriteRequest({ article_id: id });
-  //     articleFavoriteGetRequest()
-  //     return response.data; // Sesuaikan dengan struktur respons API Anda
-  //   });
-  // };
 
   export const useFavoriteArticle = (): UseMutationResult<
   TArticleResponse,
@@ -83,16 +83,6 @@ export const useFavoriteArticleDelete = (): UseMutationResult<
   });
 };
 
-// export const useGetArticleFavorite = (): UseQueryResult<TArticleResponse, TMetaErrorResponse> => {
-//   return useQuery(["article-get-favorite"], async () => {
-//     try {
-//       const data = await articleFavoriteGetRequest();
-//       return data;
-//     } catch (error) {
-//       throw error;
-//     }
-//   });
-// }
 
 export const useGetArticleFavorite = (
   page: number,

@@ -5,6 +5,7 @@ import { filterOptionDictionary, filterPanduanKamus } from "../../../../recoil/s
 import { Combobox } from "@headlessui/react";
 import { queryOptionDictionary } from "../../../../recoil/atoms/kamus-kampus-gratis";
 import Link from "next/link";
+import { AiOutlineSearch } from "react-icons/ai";
 
 
 export const ContentSection = (): ReactElement => {
@@ -24,7 +25,12 @@ export const ContentSection = (): ReactElement => {
         </div>
         <div className="lg:w-[700px] h-[56px] w-full rounded-[8px] mt-[48px] flex items-center gap-4 flex-wrap z-10 relative">
         <Combobox value={selectedKamus} onChange={setSelectedKamus}>
-      <Combobox.Input onChange={(event) => setQuery(event.target.value) } value={query} className={"w-full bg-neutral-100 h-[56px] pl-6 focus:outline-none rounded-[8px]"} placeholder="Search"/>
+          <div  className={"w-full flex bg-neutral-100 h-[56px] pl-6 focus:outline-none rounded-[8px]"}>
+            <div className="flex items-center justify-item-center">
+            <AiOutlineSearch className="text-2xl  text-neutral-400"  />
+            </div>
+          <Combobox.Input onChange={(event) => setQuery(event.target.value) } value={query} placeholder="Search" className={'w-full ml-3 bg-neutral-100 focus:outline-none'}/>
+          </div>
       <Combobox.Options className={"w-full"}>
         <div className="bg-neutral-100 rounded-[8px]">
         {getSemuaKamus.map((dummy: any, i : any) => (

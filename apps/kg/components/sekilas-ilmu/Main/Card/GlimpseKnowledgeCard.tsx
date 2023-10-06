@@ -25,6 +25,7 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
   refetch,
 }): ReactElement => {
   const { data: session, status } = useSession();
+  // const [articleSlug, setArticleSlug] = useRecoilState<string[]>(articleSlugState);
   // console.log('session', session, status);
 
   const router = useRouter();

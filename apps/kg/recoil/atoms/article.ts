@@ -34,3 +34,8 @@ export const articleFavoriteDataState = atom<TArticleResponse>({
     }
   },
 });
+
+export const articleSlugState = atom<string[]>({
+  key: 'article-slug-state',
+  default: [], // Inisialisasi sebagai array kosong
+});

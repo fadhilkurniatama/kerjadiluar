@@ -1,7 +1,7 @@
 'use client';
 import Breadcrumb from '../../../components/breadcrumb/Breadcrumb';
 import InputText from '../../../components/input/text/InputText';
-import AddUser from '../../../modules/adduser';
+import AddUser from '../../../modules/user/adduser';
 import BaseLayout from '../../../modules/base/BaseLayout';
 import React from 'react';
 

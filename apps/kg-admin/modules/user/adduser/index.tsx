@@ -1,5 +1,5 @@
 import React from 'react';
-import { TextField } from '../../../../libs/components/atoms/src/inputs/text/index';
+import { TextField } from '../../../../../libs/components/atoms/src/inputs/text/index';
 
 const AddUser = () => {
   return (

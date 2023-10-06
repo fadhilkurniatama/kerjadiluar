@@ -59,7 +59,6 @@ export const SessionSection: FC<{ session: TDataSession; index: number }> = ({
           <div className="h-[60px] items-center flex justify-between border-b border-neutral-300 pl-[21px] pr-[40.5px]">
             <div className="flex gap-x-6">
               <Image src={imgModuleIcon} alt="module" />
-              {/* link not fix */}
               <Link
                 href={`${pathname}/modul-${index + 1}/${session.id}`}
                 className="text-base text-neutral-800 hover:underline"
@@ -76,7 +75,6 @@ export const SessionSection: FC<{ session: TDataSession; index: number }> = ({
           <div className="h-[60px] items-center flex justify-between border-b border-neutral-300 pl-[21px] pr-[40.5px]">
             <div className="flex gap-x-6">
               <Image src={imgQuizIcon} alt="quiz" />
-              {/* link not fix */}
               <Link
                 href={`${pathname}/kuis/${session.id}`}
                 className="text-base text-neutral-800 hover:underline"
@@ -93,7 +91,6 @@ export const SessionSection: FC<{ session: TDataSession; index: number }> = ({
           <div className="h-[60px] items-center flex justify-between border-b border-neutral-300 pl-[21px] pr-[40.5px]">
             <div className="flex gap-x-6">
               <Image src={imgAssignmentIcon} alt="assignment" />
-              {/* link not fix */}
               <Link
                 href={`${pathname}/tugas/${session.id}`}
                 className="text-base text-neutral-800 hover:underline"
@@ -110,7 +107,6 @@ export const SessionSection: FC<{ session: TDataSession; index: number }> = ({
           <div className="h-[60px] items-center flex justify-between border-b border-neutral-300 pl-[21px] pr-[40.5px]">
             <div className="flex gap-x-6">
               <Image src={imgDiscussionIcon} alt="discussion" />
-              {/* link not fix */}
               <Link
                 href={`${pathname}/diskusi/${session.id}`}
                 className="text-base text-neutral-800 hover:underline"

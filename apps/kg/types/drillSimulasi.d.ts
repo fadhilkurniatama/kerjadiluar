@@ -27,8 +27,18 @@ export type TSimulationItem = {
   student_name: string;
   assessor_name: string;
   picked_schedule: any;
-  dates: Array<string>;
+  dates: Date[];
 };
+
+interface Date {
+  date: string;
+  times: Time[];
+}
+
+interface Time {
+  desc: string;
+  time: string[];
+}
 
 export type TSimulationResponse = TMetaResponse<TSimulationItem>;
 
@@ -43,7 +53,7 @@ export type THistoryItem = {
   student_name: string;
   assessor_name: string;
   picked_schedule: any;
-  dates: Array<string>;
+  dates: Date[];
 };
 
 export type TSimulationHistoryResponse = TMetaResponse<THistoryItem>;

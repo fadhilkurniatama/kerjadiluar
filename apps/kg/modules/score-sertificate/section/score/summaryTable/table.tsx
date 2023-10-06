@@ -2,10 +2,11 @@ import { Button } from '@kampus-gratis/components/atoms';
 import React, { FC, ReactElement } from 'react';
 import { useSetRecoilState } from 'recoil';
 import { ShowDetailStatus } from '../../../../../recoil/atoms/score-sertificate';
-import { dataNilai } from '../../../constant';
+import { useGetAllScore } from '../../../../../hooks/score-certificate/hook';
 
 export const SummaryTable: FC = (): ReactElement => {
   const setDetailStatus = useSetRecoilState(ShowDetailStatus);
+  const { data } = useGetAllScore();
   return (
     <div className="flex flex-col">
       <div className="-m-1.5 overflow-x-auto mb-6">
@@ -41,7 +42,7 @@ export const SummaryTable: FC = (): ReactElement => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-neutral-200 dark:divide-gray-700 text-center text-primary-600 font-bold">
-                {dataNilai.semestrial_average.semester_grades.map((item) => (
+                {data?.data?.semestrial_average?.semester_grades?.map((item) => (
                   <>
                     <tr>
                       <td className="px-6 py-4 border-r dark:border-r-white whitespace-nowrap text-sm dark:text-white ">
@@ -67,7 +68,7 @@ export const SummaryTable: FC = (): ReactElement => {
                   >
                     Rata-rata
                   </td>
-                  <td className="col-span-4 py-4 dark:text-white">{dataNilai.semestrial_average.average_gpa}</td>
+                  <td className="col-span-4 py-4 dark:text-white">{data?.data?.semestrial_average?.average_gpa}</td>
                 </tr>
               </tbody>
             </table>

@@ -1,20 +1,17 @@
 'use client';
 
 import { Button } from '@kampus-gratis/components/atoms';
+import { useQueryClient } from '@tanstack/react-query';
+import { useSession } from 'next-auth/react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { FC, ReactElement, use, useEffect, useState } from 'react';
-import { TArticleItem } from '../../../../types/articles';
+import { usePathname, useRouter } from 'next/navigation';
+import { FC, ReactElement } from 'react';
 import {
   useFavoriteArticle,
   useFavoriteArticleDelete,
 } from '../../../../hooks/article/hook';
-import { usePathname } from 'next/navigation';
-import { useQueryClient } from '@tanstack/react-query';
-import { useSession } from 'next-auth/react';
-import { useRouter } from 'next/navigation';
-import { useRecoilState } from 'recoil';
-import { articleSlugState } from 'apps/kg/recoil/atoms/article';
+import { TArticleItem } from '../../../../types/articles';
 
 interface GlimpseKnowledgeCardProps {
   data: TArticleItem;
@@ -28,7 +25,7 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
   refetch,
 }): ReactElement => {
   const { data: session, status } = useSession();
-  const [articleSlug, setArticleSlug] = useRecoilState<string[]>(articleSlugState);
+  // const [articleSlug, setArticleSlug] = useRecoilState<string[]>(articleSlugState);
   // console.log('session', session, status);
 
   const router = useRouter();
@@ -44,6 +41,8 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
   const newDay = new Intl.DateTimeFormat('id', {
     dateStyle: 'full',
   }).format(Day);
+  // console.log(formattedDate);
+  // console.log(data);
 
   const { mutate: mutateFavoritePost } = useFavoriteArticle();
   const { mutate: mutateFavoriteDelete } = useFavoriteArticleDelete();
@@ -78,11 +77,8 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
     );
   };
 
-
-
-
   return (
-    <section className="flex flex-col border border-neutral-300 w-auto rounded-lg min-h-[400px] h-full bg-white justify-between">
+    <section className="flex flex-col border border-neutral-300 w-auto rounded-lg min-h-[450px] h-full bg-white justify-between">
       <div className="w-full h-full  group">
         <div className="p-4">
           <div className="w-full relative">
@@ -104,7 +100,6 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
               <Link
                 href={`/sekilas-ilmu/${data.slug}`}
                 className="bg-[#FAB317] rounded-md flex items-center justify-center px-6 py-2 text-white font-semibold"
-                scroll={true}
               >
                 Lihat
               </Link>

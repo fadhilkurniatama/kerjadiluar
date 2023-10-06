@@ -18,13 +18,14 @@ const HeroSection: FC = () => {
             <div className="flex flex-wrap">
               <div className="w-full md:w-1/2 self-center px-6 2xl:px-0">
                 <h1 className="w-full md:w-[751px] md:text-[44px] md:leading-[54px] text-center md:text-start text-white text-2xl font-bold leading-[34px]">
-                Pendidikan Berkualitas Tanpa Biaya
+                  Pendidikan Berkualitas Tanpa Biaya
                 </h1>
                 <h2 className="w-full md:w-[751px] md:text-[28px] md:leading-[38px] text-center md:text-start text-orange-base text-xl font-bold leading-[27px] pt-6">
-                Kampus Gratis, Magang, dan Partime
+                  Kampus Gratis, Magang, dan Partime
                 </h2>
                 <div className="w-full md:w-[720px] text-center md:text-start text-neutral-50 text-xl font-normal leading-relaxed pt-6">
-                Platform Pendidikan Tinggi Gratis Pertama di Indonesia. Dengan akses belajar yang mudah bagi semua tanpa syarat
+                  Platform Pendidikan Tinggi Gratis Pertama di Indonesia. Dengan
+                  akses belajar yang mudah bagi semua tanpa syarat
                 </div>
                 <div className="justify-center flex mt-6 md:justify-start">
                   {/* <Button
@@ -34,32 +35,22 @@ const HeroSection: FC = () => {
                     Coba Sekarang - Gratis
                   </Button> */}
                   <Button
-          type="button"
-          className="text-white flex justify-center items-center bg-orange-base py-3 px-8  text-lg font-semibold rounded-lg"
-        >
-          Telusuri Program Kami{' '}
-          <AiOutlineSearch className='ml-2'/>
-        </Button>
+                    type="button"
+                    className="text-white flex justify-center items-center bg-orange-base py-3 px-8  text-lg font-semibold rounded-lg"
+                  >
+                    Telusuri Program Kami <AiOutlineSearch className="ml-2" />
+                  </Button>
                 </div>
               </div>
-              <div className="w-full md:w-full md:flex md:justify-center lg:justify-end lg:px-8 lg:w-1/2 relative">
-                <Image
-                  src="/images/hero-image-1.png"
-                  alt="hero image"
-                  sizes="100vw"
-                  width={0}
-                  height={0}
-                  priority={true}
-                  style={{ width: '500px', height: 'auto' }}
-                />
-                {/* <div className='absolute left-0 bottom-20  md:bottom-20 md:left-20 '>
-                <ProdiCardHero/>
-                </div>
-                <div className='absolute right-0 bottom-10  md:bottom-10 md:right-10'>
-                <MahasiswaCardHero/>
-                </div> */}
-               
-              </div>
+              <Image
+                width={0}
+                height={0}
+                src="/images/hero-image.png"
+                sizes="100vw"
+                alt=""
+                style={{ width: '500px', height: 'auto' }}
+              />
+              <div className="w-full md:w-full md:flex md:justify-center lg:w-1/2"></div>
             </div>
           </div>
         </div>

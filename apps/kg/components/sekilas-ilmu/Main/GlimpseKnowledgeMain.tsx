@@ -23,8 +23,8 @@ import { useSession } from 'next-auth/react';
 import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { ScrollTopFunction } from '../../../app/utils/scrollTopFunction';
 import { useRecoilState } from 'recoil';
-import { articleSlugState } from 'apps/kg/recoil/atoms/article';
-import { TArticleItem } from 'apps/kg/types/articles';
+import { articleSlugState } from '../../../recoil/atoms/article';
+import { TArticleItem } from '../../../types/articles';
 
 export const GlimpseKnowledgeMain: FC = (): ReactElement => {
   // const { data: session, status } = useSession();
@@ -36,7 +36,6 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
   const [searchArticle, setSearchArticle] = useState<string>('');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const pathname = usePathname();
-
 
   // console.log(searchQuery);
 
@@ -53,10 +52,6 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
     isLoading: isLoadingArticle,
   } = useGetArticle(Number(page), 5, searchArticle);
 
-  
-
-
-
   // useEffect(() => {
   //   // Clear the articleSlug before adding new values
   //   setArticleSlug([]);
@@ -66,12 +61,10 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
   //   });
   // }, [articleData]);
 
-
   // console.log(articleSlug)
-  
+
   useEffect(() => {
     setArticleData(articleData as any);
-   
   }, [articleData, setArticleData]);
 
   const handlePageChange = async (page: number) => {
@@ -129,11 +122,13 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
     if (isLoadingArticle) {
       // Data is still loading
       return <LoadingSpinner />;
+      return <LoadingSpinner />;
     }
     return (
       <main className="pb-20">
         <section className="bg-neutral-100 h-[56px] mb-10 mt-10 w-5/6 mx-auto rounded-md shadow-sm">
           <div className="flex items-center gap-4 px-4 py-4 md:px-6">
+            <AiOutlineSearch className="text-xl text-neutral-400" />
             <AiOutlineSearch className="text-xl text-neutral-400" />
             <input
               type={'text'}
@@ -193,11 +188,23 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
               />
             </section>
           )}
+        {Number(articleData?.data?.max_page) > 0 &&
+          Number(articleData?.data?.max_page) <=
+            Number(articleData?.data?.max_page) && (
+            <section>
+              <Pagination
+                onPageChange={handlePageChange}
+                totalPages={Number(articleData?.data?.max_page)}
+                currentPage={Number(page)}
+              />
+            </section>
+          )}
       </main>
     );
   } else if (pathname === '/sekilas-ilmu/favorite') {
     if (favoriteDataisLoading) {
       // Data is still loading
+      return <LoadingSpinner />;
       return <LoadingSpinner />;
     }
     // console.log("favorite article", favoriteData);
@@ -252,6 +259,17 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
           {/* <GlimpseKnowledgeCard /> */}
           {/* </SuspenseError> */}
         </section>
+        {Number(favoriteData?.data?.max_page) > 0 &&
+          Number(favoriteData?.data?.max_page) <=
+            Number(favoriteData?.data?.max_page) && (
+            <section>
+              <Pagination
+                onPageChange={handlePageFavoriteChange}
+                totalPages={Number(favoriteData?.data?.max_page)}
+                currentPage={Number(page)}
+              />
+            </section>
+          )}
         {Number(favoriteData?.data?.max_page) > 0 &&
           Number(favoriteData?.data?.max_page) <=
             Number(favoriteData?.data?.max_page) && (

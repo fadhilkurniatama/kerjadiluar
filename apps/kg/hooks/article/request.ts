@@ -20,7 +20,6 @@ export const articleGetRequest = async (
   const { data } = await api.get(
     `${ARTICLE_FILTER}?page=${page}&limit=${limit}&search=${search}&sort_by=TITLE`
   );
-
   return data;
 };
 
@@ -29,9 +28,9 @@ export const articleDetailGetRequest = async (
 ): Promise<TDetailArticleResponse | null> => {
   try {
     const { data } = await api.get(`${ARTICLE}/${slug}`);
-    if(data){
+    if (data) {
       return data;
-    }else{
+    } else {
       return null;
     }
   } catch (error) {

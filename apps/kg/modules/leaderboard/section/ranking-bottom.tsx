@@ -1,25 +1,19 @@
 import Image from 'next/image';
 import Avatar from '../assets/avatar.svg';
 import React, { FC, ReactElement } from 'react';
-import { useSession } from 'next-auth/react';
 import {
   usePopupProfilLeaderboard,
   usePopupGetUser,
   useGetLeaderboard,
 } from '../../../hooks/leaderboard/hook';
 import PopupProfil from '../components/popup-profil';
-import { useFaculty } from '../../../hooks/study-plan/hook';
-
 export const RankingSection: FC = (): ReactElement => {
   const { setPopupLeaderboardStatus, getPopupLeaderboardStatus } =
     usePopupProfilLeaderboard();
   const { data: dataLeaderboard } = useGetLeaderboard();
   const getRank = dataLeaderboard?.data;
   const { setPopupUser, getPopupUser } = usePopupGetUser();
-  const { data: dataFaculty } = useFaculty();
-  console.log('cek faculty', dataFaculty?.data);
-  const session = useSession();
-  console.log('cek session', session);
+
   return (
     <div className="relative lg:-top-56 md:-top-44 -top-36 ">
       {getRank
@@ -27,7 +21,6 @@ export const RankingSection: FC = (): ReactElement => {
           return b?.author?.poin - a?.author?.poin;
         })
         ?.map((x: any, index: any) => {
-          console.log(x);
           return (
             index >= 3 && (
               <>
@@ -54,14 +47,16 @@ export const RankingSection: FC = (): ReactElement => {
                           }}
                         />
                         <div className="flex flex-col">
-                          <h1 className="font-[600] lg:text-[18px] text-[14px]">
+                          <h1 className="font-[600] lg:text-[18px] text-[12px]">
                             {x.author?.full_name}
                           </h1>
-                          <h1>Prodi</h1>
+                          <h1 className="font-[600] lg:text-[18px] text-[12px] ">
+                            Prodi
+                          </h1>
                         </div>
                       </div>
                       <div className="flex items-center">
-                        <h1 className="font-[600] lg:text-[16px] text-[14px] text-primary-600">
+                        <h1 className="font-[600] lg:text-[16px] text-[12px] text-primary-600">
                           {x?.author?.poin === null ? '0' : x?.author?.poin}{' '}
                           Poin
                         </h1>

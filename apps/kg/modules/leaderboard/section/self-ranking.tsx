@@ -10,7 +10,6 @@ import { useFaculty } from '../../../hooks/study-plan/hook';
 import PopupProfil from '../components/popup-profil';
 
 export const SelfRankingSection: FC = (): ReactElement => {
-  const { data: session } = useSession();
   const { data: dataProfile } = useProfile();
   const myId = dataProfile?.data?.user?.id;
   const { setPopupLeaderboardStatus, getPopupLeaderboardStatus } =
@@ -18,7 +17,6 @@ export const SelfRankingSection: FC = (): ReactElement => {
   const { data: dataLeaderboard } = useGetLeaderboard();
   const getRank = dataLeaderboard?.data;
   const { setPopupUser, getPopupUser } = usePopupGetUser();
-  const { data: dataFaculty } = useFaculty();
 
   // Find the matching rank for the current user
   const matchingRank = getRank?.find((rank: any) => rank.student_id === myId);
@@ -47,14 +45,16 @@ export const SelfRankingSection: FC = (): ReactElement => {
                 onClick={openUserPopup}
               />
               <div className="flex flex-col">
-                <h1 className="font-[600] font-bold text-primary-600 lg:text-[18px] text-[14px]">
+                <h1 className="font-[600] sm: font-bold text-primary-600 lg:text-[18px] text-[12px]">
                   Peringkat Anda Saat Ini
                 </h1>
-                <h1>Prodi</h1>
+                <h1 className="font-[600] sm: font-bold lg:text-[18px] text-[12px]">
+                  {matchingRank.autor?.npm}
+                </h1>
               </div>
             </div>
             <div className="flex items-center">
-              <h1 className="font-[600] font-bold lg:text-[16px] text-[14px] text-primary-600">
+              <h1 className="font-[600] font-bold lg:text-[16px] text-[12px] text-primary-600">
                 {matchingRank.author?.poin} Poin
               </h1>
             </div>

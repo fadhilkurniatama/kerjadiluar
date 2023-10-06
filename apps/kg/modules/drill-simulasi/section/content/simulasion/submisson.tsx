@@ -12,7 +12,6 @@ import { dataSubmission } from '../../../constant';
 export const SubmissonSimulasion: FC = (): ReactElement => {
   const { data } = useGetAllSimulation();
   const getSubmission = data?.data;
-  // console.log('getSubmission', getSubmission);
 
   return (
     <>

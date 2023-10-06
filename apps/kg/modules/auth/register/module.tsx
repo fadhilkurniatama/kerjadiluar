@@ -66,7 +66,6 @@ export const RegisterModule: FC = () => {
         );
       },
       onError: (e) => {
-        console.log(e.response?.data.message);
         setError(e.response?.data.message as string);
       },
     });

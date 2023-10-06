@@ -54,7 +54,7 @@ export const StepRanking: FC = (): ReactElement => {
                   <div className="lg:mt-24 md:mt-[90px] mt-[70px] text-black font-[500] font-bold lg:text-[16px] md:text-[14px] text-[12px]">
                     {item?.author?.full_name}
                   </div>
-                  <button className="bg-yellow-500  text-white rounded-[8px] lg:text-[14px] md:text-[12px] text-[10px] p-3 font-bold mt-2">
+                  <button className="bg-yellow-500  text-white rounded-[4px] lg:text-[14px] md:text-[12px] text-[10px] p-1 lg:p-3 md:p-2 lg:rounded-[8px] md:rounded-[8px] font-bold mt-2">
                     {item?.author?.poin === null ? '0' : item?.author?.poin}{' '}
                     Poin
                   </button>
@@ -97,7 +97,7 @@ export const StepRanking: FC = (): ReactElement => {
                   <div className="lg:mt-56 md:mt-[160px] font-bold mt-32 text-black font-[500] lg:text-[16px] md:text-[14px] text-[12px]">
                     {item?.author?.full_name}
                   </div>
-                  <button className="bg-yellow-500 font-bold text-white rounded-[8px] lg:text-[14px] md:text-[12px] text-[10px] p-3 mt-2">
+                  <button className="bg-yellow-500 font-bold text-white rounded-[4px] lg:text-[14px] md:text-[12px] text-[10px] p-1 lg:p-3 md:p-2 lg:rounded-[8px] md:rounded-[8px] mt-2">
                     {item?.author?.poin === null ? '0' : item?.author?.poin}{' '}
                     Poin
                   </button>
@@ -135,7 +135,7 @@ export const StepRanking: FC = (): ReactElement => {
                   <div className="lg:mt-24 md:mt-[90px] mt-[70px] font-bold text-black font-[500] lg:text-[16px] md:text-[14px] text-[12px]">
                     {item?.author?.full_name}
                   </div>
-                  <button className="bg-yellow-500 text-white font-bold rounded-[8px] lg:text-[14px] md:text-[12px] text-[10px] p-3 mt-2">
+                  <button className="bg-yellow-500 text-white font-bold rounded-[4px] lg:text-[14px] md:text-[12px] text-[10px] p-1 lg:p-3 md:p-2 lg:rounded-[8px] md:rounded-[8px] mt-2">
                     {item?.author?.poin === null ? '0' : item?.author?.poin}{' '}
                     Poin
                   </button>

@@ -66,12 +66,10 @@ export const LoginModule: FC = () => {
       if (response?.ok) {
         router.push('./sekilas-ilmu');
       } else {
-        console.log(response?.error);
-
         setError(response?.error);
       }
     } catch (e) {
-      console.log(e);
+      // console.log(e);
     }
     setLoading(false);
   });

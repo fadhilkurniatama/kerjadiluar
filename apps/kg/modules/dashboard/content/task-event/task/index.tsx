@@ -33,8 +33,6 @@ export const TaskSection: FC = (): ReactElement => {
     }
   }
 
-  // console.log(assignments);
-
   return (
     <>
       {assignments !== null && assignments && assignments?.length > 0 ? (

@@ -32,10 +32,6 @@ const DateTime: FC = (): ReactElement => {
   const { getCategorySimulation, setCategorySimulation } =
     useCategorySimulation();
 
-  // const { data } = useGetAllSimulation();
-  // const getSchedule = data?.data;
-  // console.log('dataa', getSchedule);
-
   const onSucces = (): void => {
     if (!getScheduleSimulation) {
       setCategorySimulation('Active');

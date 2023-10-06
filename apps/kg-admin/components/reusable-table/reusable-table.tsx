@@ -7,11 +7,12 @@ export const ReusableTable: React.FC<TableProps> = ({
   children,
   classHead,
   classBody,
+  className,
   MainTableSort,
 }) => {
   const ChildreenMainTable = React.Children.toArray(children);
   return (
-    <table className="table-auto w-full text-[12px]">
+    <table className={`table-auto w-full text-[12px] ${className}`}>
       <thead className={`w-full ${classHead}`}>
         <tr>
           {columns.map((column, index) => (

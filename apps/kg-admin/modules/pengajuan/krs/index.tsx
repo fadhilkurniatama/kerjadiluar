@@ -1,10 +1,13 @@
 'use client';
-import Breadcrumb from '@/components/breadcrumb/Breadcrumb';
-import { ReusableTable } from '@/components/reusable-table/reusable-table';
-import Searchbar from '@/components/searchbar/Searchbar';
+import Breadcrumb from '../../../components/breadcrumb/Breadcrumb';
+import { ReusableTable } from '../../../components/reusable-table/reusable-table';
+import Searchbar from '../../../components/searchbar/Searchbar';
 import Link from 'next/link';
 import React, { useState } from 'react';
 import FakeDummyData from './MOCK_DATA.json';
+import { BsCheckCircleFill, BsFillXCircleFill } from 'react-icons/bs';
+import { Modal } from '../../../../../libs/components/molecules/src/modal';
+import { ModalDetailKRS } from './modalDetail';
 
 export const PengajuanKRSModule = () => {
   const PengajuanKRSBreadCrumb = [
@@ -17,20 +20,31 @@ export const PengajuanKRSModule = () => {
   const [sortColumn, setSortColumn] = useState<string>('_id');
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
 
+  const [isModalOpen, setIsModalOpen] = useState(false);
   //   const [userData, setUserData] = useState<TUserDataItem[]>([]);
 
   const columns = [
-    { header: 'No', className: 'w-[20px] h-10' },
+    { header: 'No', className: 'w-[20px] h-10 border-b rounded-s-md' },
     {
       header: 'Nama Mahasiswa',
       hasSorting: true,
-      className: 'text-center',
+      className: 'text-center border-b',
       sort_by: 'nik',
     },
-    { header: 'Tanggal Pengajuan', hasSorting: true, sort_by: 'name' },
-    { header: 'Email', hasSorting: true, sort_by: 'created_at' },
-    { header: 'Berkas' },
-    { header: 'Action' },
+    {
+      header: 'Program Studi',
+      hasSorting: true,
+      sort_by: 'name',
+      className: 'border-b',
+    },
+    {
+      header: 'NIM',
+      hasSorting: true,
+      sort_by: 'created_at',
+      className: 'border-b',
+    },
+    { header: 'Status KRS', className: 'border-b' },
+    { header: 'Action', className: 'border-b rounded-r-md' },
   ];
 
   const handleSort = (header: string) => {
@@ -46,60 +60,66 @@ export const PengajuanKRSModule = () => {
   const data = FakeDummyData;
   return (
     <div>
-      <div className="flex justify-between w-full">
+      <div className="flex justify-between w-full ">
         <Breadcrumb items={PengajuanKRSBreadCrumb} />
         <Searchbar placeholder="search" />
       </div>
-      <div className="bg-white p-5 shadow-lg rounded-lg">
+      <div className="bg-white p-5 shadow-lg rounded-lg ">
         {' '}
         <ReusableTable
-          classBody="bg-[#fff]"
-          classHead="bg-[#F5F8FF] text-neutral-400 border-b"
+          classBody=""
+          classHead="bg-[#fff] border-b border-solid"
           columns={columns}
+          className="rounded-md"
           MainTableSort={handleSort}
         >
           {data?.map((data, index) => {
             return (
               <tr key={index} className="border-b">
                 <td className="text-center">
-                  <div className="flex justify-center items-center py-2">
+                  <div className="flex justify-center items-center py-1">
                     {index + 1}
                   </div>
                 </td>
                 <td>
-                  <div className="flex justify-center items-center py-2">
+                  <div className="flex justify-center items-center py-1">
                     {data.name}
                   </div>
                 </td>
                 <td>
-                  <div className="flex justify-center items-center py-2">
-                    {data.tanggal_pengajuan}
+                  <div className="flex justify-center items-center py-1">
+                    {data.program_studi}
                   </div>
                 </td>
                 <td>
-                  <div className="flex justify-center items-center py-2">
+                  <div className="flex justify-center items-center py-1">
                     {/* {formatTime(data.created_at).formatedDate} */}
-                    {data.email}
+                    {data.nim}
                   </div>
                 </td>
                 <td>
-                  <div className="flex justify-center items-center py-2 text-secondary-600 hover:underline">
-                    <Link href={`dashboard/user/detail-user/${index}`}>
-                      Lihat Berkas
-                    </Link>
+                  <div className="flex justify-center items-center py-1">
+                    {data.status}
                   </div>
                 </td>
                 <td>
-                  <div className="flex justify-center items-center py-2 gap-3">
-                    <Link href={`dashboard/user/edit-user/${index}`}>
-                      <div className="rounded-full bg-neutral-200 p-1 cursor-pointer hover:bg-neutral-300">
-                        Edit
-                        {/* <IconEdit size={18} color="#897CC0" /> */}
-                      </div>
-                    </Link>
-                    <div className="rounded-full bg-neutral-200 p-1 cursor-pointer hover:bg-neutral-300">
-                      Delete
-                      {/* <IconTrash size={18} /> */}
+                  <div className="flex justify-center items-center py-1 gap-3">
+                    <div
+                      className="rounded-full p-1 cursor-pointer"
+                      onClick={() => setIsModalOpen(!isModalOpen)}
+                    >
+                      <BsCheckCircleFill
+                        size={20}
+                        color="#3EB449"
+                        className="hover:fill-green-400"
+                      />
+                    </div>
+                    <div className="rounded-full p-1 cursor-pointer">
+                      <BsFillXCircleFill
+                        size={20}
+                        color="#EE2D24"
+                        className="hover:fill-red-400"
+                      />
                     </div>
                   </div>
                 </td>
@@ -108,6 +128,12 @@ export const PengajuanKRSModule = () => {
           })}
         </ReusableTable>
       </div>
+      <Modal
+        children={<ModalDetailKRS />}
+        lookup={isModalOpen}
+        withClose={true}
+        onClose={() => setIsModalOpen(false)}
+      />
     </div>
   );
 };

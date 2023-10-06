@@ -4,12 +4,7 @@ import { Dialog, Transition } from '@headlessui/react';
 import { useRemainingTimeQuiz } from '../../../../hooks/mystudy/quiz/hook';
 import { FC, Fragment } from 'react';
 import { BsExclamationCircleFill } from 'react-icons/bs';
-
-type TMyModal = {
-  isOpen: boolean;
-  closeModal: () => void;
-  handleClickSubmit: () => void;
-};
+import { TMyModal } from '../../../../types/quiz';
 
 export const PopUpSubmit: FC<TMyModal> = ({
   isOpen,

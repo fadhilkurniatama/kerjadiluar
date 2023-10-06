@@ -1,14 +1,6 @@
+import { TQuestionParams } from '../../../../types/quiz';
 import { BiChevronLeft, BiChevronRight } from 'react-icons/bi';
 import { BsExclamationCircle } from 'react-icons/bs';
-
-type TQuestionParams = {
-  onPrevious: () => void;
-  onUndecided: () => void;
-  onNext: () => void;
-  currentQuestion: number;
-  lengthQuestions: number;
-  handleSubmit: () => void;
-};
 
 const QuestionNavigation = ({
   onPrevious,

@@ -18,10 +18,6 @@ type TId = {
   id: string;
 };
 
-type TQuizTakeItems = {
-  data: TQuizTakeItem;
-};
-
 export const QuizTakeModule: FC<TId> = ({ id }) => {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -30,7 +26,6 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
   const lengthQuestion = searchParams.get('total_question');
   const { data } = useGetQuizTakeById(id);
   const { mutate } = useSubmitQuiz();
-  // const data = quizTempData as TQuizTakeItems;
 
   const [isFirstRender, setIsFirstRender] = useState(false);
   const [currentQuestion, setCurrentQuestion] = useState(0);
@@ -122,6 +117,7 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
     setCurrentQuestion(index);
   };
 
+  // payload for submit quiz
   const answerPayload = () => {
     return {
       id: id,
@@ -160,7 +156,6 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
 
   const handleClickSubmit = () => {
     // submit when click kirim button
-
     const answers = answerPayload();
 
     mutate(answers, {
@@ -168,11 +163,9 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
         router.push(`${pathname}/nilai-quiz`);
       },
     });
-    console.log(answers);
-    // setPopUpSubmit(false);
-    // localStorage.removeItem(`selectedAnswers-${id}`);
-    // localStorage.removeItem(`endTime-${id}`);
-    // localStorage.removeItem(`questionData-${id}`);
+    setPopUpSubmit(false);
+    localStorage.removeItem(`selectedAnswers-${id}`);
+    localStorage.removeItem(`endTime-${id}`);
   };
 
   return (

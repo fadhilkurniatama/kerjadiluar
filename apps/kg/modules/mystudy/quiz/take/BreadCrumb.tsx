@@ -2,6 +2,7 @@ import { usePathname } from 'next/navigation';
 import { useQuizQuitPopup } from '../../../../hooks/mystudy/quiz/hook';
 import { FC, ReactElement, Fragment, useEffect } from 'react';
 import { MdChevronRight } from 'react-icons/md';
+
 type TParams = {
   params: {
     quizId: string;

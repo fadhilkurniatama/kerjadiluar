@@ -58,7 +58,6 @@ const GlimpseSection = () => {
             src="/images/glimpse-image.png"
             alt=""
             sizes="100vw"
-            // className="lg:w-[500px] lg:h-[540px]"
             style={{ width: '500px', height: 'auto' }}
           />
         </div>

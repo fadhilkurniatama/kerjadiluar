@@ -8,6 +8,8 @@ import FakeDummyData from './MOCK_DATA.json';
 import { BsCheckCircleFill, BsFillXCircleFill } from 'react-icons/bs';
 import { Modal } from '../../../../../libs/components/molecules/src/modal';
 import { ModalDetailKRS } from './modalDetail';
+import Pagination from '../../../components/pagination/Pagination';
+import { useRouter } from 'next/navigation';
 
 export const PengajuanKRSModule = () => {
   const PengajuanKRSBreadCrumb = [
@@ -17,9 +19,15 @@ export const PengajuanKRSModule = () => {
     },
     { name: 'Pengajuan KRS', link: '/pengajuan/krs' },
   ];
+  const router = useRouter();
   const [sortColumn, setSortColumn] = useState<string>('_id');
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
-
+  const [option, setOption] = useState({
+    limit: '5',
+    order: 'LATEST',
+    title: '',
+    page: '1',
+  });
   const [isModalOpen, setIsModalOpen] = useState(false);
   //   const [userData, setUserData] = useState<TUserDataItem[]>([]);
 
@@ -44,7 +52,7 @@ export const PengajuanKRSModule = () => {
       className: 'border-b',
     },
     { header: 'Status KRS', className: 'border-b' },
-    { header: 'Action', className: 'border-b rounded-r-md' },
+    { header: 'Action', className: 'border-b rounded-r-md min-w-[100px]' },
   ];
 
   const handleSort = (header: string) => {
@@ -56,6 +64,11 @@ export const PengajuanKRSModule = () => {
       setSortColumn(header);
       setSortOrder('asc');
     }
+  };
+
+  const handlePageChange = async (page: number) => {
+    setOption((prev) => ({ ...prev, page: page.toString() }));
+    // router.push(`/ruang-diskusi?page=${page}`);
   };
   const data = FakeDummyData;
   return (
@@ -77,49 +90,62 @@ export const PengajuanKRSModule = () => {
             return (
               <tr key={index} className="border-b">
                 <td className="text-center">
-                  <div className="flex justify-center items-center py-1">
+                  <div className="flex justify-center items-center py-2">
                     {index + 1}
                   </div>
                 </td>
                 <td>
-                  <div className="flex justify-center items-center py-1">
+                  <div className="flex justify-center items-center py-2">
                     {data.name}
                   </div>
                 </td>
                 <td>
-                  <div className="flex justify-center items-center py-1">
+                  <div className="flex justify-center items-center py-2">
                     {data.program_studi}
                   </div>
                 </td>
                 <td>
-                  <div className="flex justify-center items-center py-1">
+                  <div className="flex justify-center items-center py-2 ">
                     {/* {formatTime(data.created_at).formatedDate} */}
                     {data.nim}
                   </div>
                 </td>
                 <td>
-                  <div className="flex justify-center items-center py-1">
-                    {data.status}
+                  <div className="flex justify-center items-center py-2">
+                    <div
+                      className={`rounded-lg p-1 text-center w-full ${
+                        data.status === 'DISETUJUI'
+                          ? 'bg-green-100 text-green-600'
+                          : data.status === 'DITOLAK'
+                          ? 'bg-red-100 text-red-600'
+                          : 'bg-yellow-100 text-yellow-600'
+                      }`}
+                    >
+                      {data.status}
+                    </div>
                   </div>
                 </td>
                 <td>
-                  <div className="flex justify-center items-center py-1 gap-3">
-                    <div
-                      className="rounded-full p-1 cursor-pointer"
-                      onClick={() => setIsModalOpen(!isModalOpen)}
-                    >
+                  <div className="flex justify-around items-center w-full py-2 ">
+                    <div className="relative group">
                       <BsCheckCircleFill
                         size={20}
                         color="#3EB449"
-                        className="hover:fill-green-400"
+                        className="hover:fill-green-400 cursor-pointer"
                       />
+                      <div className="opacity-0 group-hover:opacity-100 absolute top-6 left-1/2 transform -translate-x-1/2 bg-white  text-gray-600 border border-neutral-300 py-1 px-2 rounded-md text-xs transition-opacity duration-300">
+                        Setujui
+                      </div>
                     </div>
-                    <div className="rounded-full p-1 cursor-pointer">
+                    <div className="relative group">
                       <BsFillXCircleFill
                         size={20}
                         color="#EE2D24"
-                        className="hover:fill-red-400"
+                        className="hover:fill-red-400 cursor-pointer"
                       />
+                      <div className="opacity-0 group-hover:opacity-100 absolute top-6 left-1/2 transform -translate-x-1/2 bg-white text-gray-600 border border-neutral-300 py-1 px-2 rounded-md text-xs transition-opacity duration-300">
+                        Tolak
+                      </div>
                     </div>
                   </div>
                 </td>
@@ -127,6 +153,13 @@ export const PengajuanKRSModule = () => {
             );
           })}
         </ReusableTable>
+        <Pagination
+          onPageChange={handlePageChange}
+          // totalPages={Number(data?.meta?.page_size) || 1}
+          // currentPage={Number(data?.meta?.page) || 1}
+          totalPages={Number(2)}
+          currentPage={Number(1)}
+        />
       </div>
       <Modal
         children={<ModalDetailKRS />}

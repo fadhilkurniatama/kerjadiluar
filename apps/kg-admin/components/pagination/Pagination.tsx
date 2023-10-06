@@ -45,20 +45,20 @@ const Pagination = ({ currentPage, totalPages, onPageChange }: TPagination) => {
   return (
     <div className="flex items-center justify-center my-4">
       <button
-        className="group p-2 rounded-md hover:bg-primary-base text-sm disabled:bg-white"
+        className="group p-2 rounded-md hover:bg-blue-500 text-sm disabled:bg-white"
         onClick={handlePrevClick}
         disabled={currentPage === 1}
       >
         <IconArrowLeft />
       </button>
-      <div className='mx-2'>
+      <div className="mx-2">
         {getPageNumbers().map((page, index) => (
           <button
             key={index}
             className={`mx-1 px-3 py-2 rounded-md text-sm font-semibold text-neutral-500 ${
               page === currentPage
-                ? 'bg-primary-base text-white'
-                : 'hover:bg-primary-base hover:text-white'
+                ? 'bg-blue-500  text-white'
+                : 'hover:bg-blue-300 hover:text-white'
             }`}
             onClick={() => {
               if (typeof page === 'number') {
@@ -72,7 +72,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange }: TPagination) => {
       </div>
 
       <button
-        className="group p-2 text-sm rounded-md hover:bg-primary-base disabled:bg-white"
+        className="group p-2 text-sm rounded-md hover:bg-blue-300 disabled:bg-white"
         onClick={handleNextClick}
         disabled={currentPage === totalPages}
       >

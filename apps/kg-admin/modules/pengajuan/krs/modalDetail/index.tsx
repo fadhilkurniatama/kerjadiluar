@@ -32,6 +32,7 @@ export const ModalDetailKRS = () => {
     { header: 'SKS', className: 'border-b rounded-r-md' },
   ];
   const data = FakeDummyData;
+
   return (
     <div className="flex flex-col items-center justify-center pb-4 px-4 min-w-[800px]">
       <div className="w-full font-bold pb-3">

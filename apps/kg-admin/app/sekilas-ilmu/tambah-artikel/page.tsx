@@ -40,14 +40,16 @@ export default function TambahArtikelPage() {
             <div className="flex justify-end pt-3 gap-2">
               <Button
                 plus={false}
-                title="Batal"
                 buttonStyle="bg-transparent border border-primary-base rounded-lg px-3 py-2 text-primary-base"
-              />
+              >
+                Batal
+              </Button>
               <Button
                 plus={false}
-                title="Unggah"
                 buttonStyle="bg-primary-base rounded-lg px-3 py-2 text-white"
-              />
+              >
+                Unggah
+              </Button>
             </div>
           </div>
         </div>

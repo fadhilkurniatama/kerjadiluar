@@ -47,10 +47,9 @@ export default function SekilasIlmuPage() {
         <div className="flex">
           <Button
             plus={true}
-            title="Artikel"
             buttonStyle="flex items-center justify-center bg-primary-base w-full px-3 rounded text-white"
             onClick={addArtikel}
-          />
+          >Artikel</Button>
           <Searchbar placeholder="Cari Mahasiswa" />
         </div>
       </div>

@@ -4,7 +4,6 @@ import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
 import { MdOutlineKeyboardArrowLeft } from 'react-icons/md';
 import { TCalendarItems } from '../../types';
 import { RiFlag2Fill } from 'react-icons/ri';
-import { Console } from 'console';
 
 interface CalendarProps {
   events: TCalendarItems[];
@@ -42,9 +41,6 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
       setSelectedEvent(event); // Set the clicked event to state
     }
   };
-
-  console.log(dataAllSelect);
-  console.log(selectedEvent);
 
   const daysInMonth = (date: Date) => {
     const year = date.getFullYear();
@@ -266,7 +262,6 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
       const eventsForDay = events
         ? events.filter((event) => isEventInRange(currentDayDate, event))
         : [];
-
       const isTodayDate = isToday(currentDayDate);
 
       days.push(
@@ -315,7 +310,6 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
         currentDate.getMonth() + 1,
         i
       );
-
       days.push(
         <div
           key={`empty-next-${i}`}
@@ -325,7 +319,6 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
         </div>
       );
     }
-
     return days;
   };
 

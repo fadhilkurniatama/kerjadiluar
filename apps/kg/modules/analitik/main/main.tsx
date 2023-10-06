@@ -31,5 +31,6 @@ export const MainSection: FC = (): ReactElement => {
       
       </section>
     </main>
+
   );
 };

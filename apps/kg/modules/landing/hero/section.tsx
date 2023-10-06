@@ -5,15 +5,16 @@ import Image from 'next/image';
 import React, { FC } from 'react';
 import { MahasiswaCardHero } from '../../../components/landing-page/card-mahasiswa';
 import { AiOutlineSearch } from 'react-icons/ai';
+import HeroBg from '../../../public/images/hero-background.svg';
 
 const HeroSection: FC = () => {
   return (
     <>
       <section
-        className="z-0 left-0 top-0 bg-white w-full h-full bg-cover bg-no-repeat"
-        style={{ backgroundImage: `url('images/hero-background.svg')` }}
+        className="relative"
       >
-        <div className="max-w-[1440px] mx-auto">
+        <Image src={HeroBg} alt={'hero-background'} className='absolute z-0 left-0 top-0 w-full h-full object-cover object-center' priority={true}/>
+        <div className="max-w-[1440px] mx-auto relative">
           <div className="pt-12 px-6 lg:px-0">
             <div className="flex flex-wrap">
               <div className="w-full md:w-1/2 self-center px-6 2xl:px-0">

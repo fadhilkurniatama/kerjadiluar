@@ -7,7 +7,7 @@ import { GlimpseKnowledgeCard } from '../../../components/sekilas-ilmu/Main/Card
 import { ScrollTopFunction } from '../../../app/utils/scrollTopFunction';
 
 const ArticleSection = () => {
-  const { data } = useGetArticle(2, 4, '');
+  const { data } = useGetArticle(1, 4, '');
   const allArticleData = data?.data;
 
   const router = useRouter();

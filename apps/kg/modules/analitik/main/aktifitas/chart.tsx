@@ -106,7 +106,7 @@ export const ActivityChart: FC = (): ReactElement => {
 
                 ></div>
               </div>
-              <h1 className="text-sm text-neutral-600 w-52 font-bold flex justify-center items-center">{item.title}</h1>
+              <h1 className="text-sm text-neutral-600 font-bold flex justify-center items-center">{item.title}</h1>
               
             </div>
             </div>

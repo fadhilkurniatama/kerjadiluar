@@ -38,7 +38,7 @@ const InvitationSection: FC = () => {
             alt="Partner Logo"
             loading="eager"
             priority={true}
-            className=" h-[100%] z-10 block md:absolute -right-28 md:top-28 scale-[1] object-contain md:scale-[1.5]"
+            className=" h-[100%] z-10 block md:absolute -right-28  md:top-28 scale-[1.2] object-contain   md:scale-[1.5]"
           />
         </div>
       </main>

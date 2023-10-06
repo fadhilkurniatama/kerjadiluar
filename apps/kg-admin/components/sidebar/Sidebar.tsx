@@ -34,7 +34,7 @@ const Sidebar = ({ children, dataSidebar }: TSidebarProp) => {
         <div className="h-screen px-3 py-4 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.12)]">
           <div>
             <Image
-              src="/assets/ic-logo.svg"
+              src="/images/dashboard/logo-tap.png"
               alt="logo"
               className="m-6"
               width={100}

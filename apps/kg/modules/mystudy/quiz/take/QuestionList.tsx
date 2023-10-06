@@ -1,11 +1,6 @@
 'use client';
 
-type TQuestionList = {
-  questions: { id: string }[];
-  currentQuestion: number;
-  onQuestionClick: (index: number) => void;
-  selectedAnswers: { answer: string | null; status: string }[];
-};
+import { TQuestionList } from '../../../../types/quiz';
 
 const QuestionList = ({
   questions,

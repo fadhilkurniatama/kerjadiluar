@@ -1,14 +1,7 @@
 'use client';
 
+import { TMultipleChoiceQuestion } from '../../../../types/quiz';
 import { translateIndex } from '../../../../utils/quizFunction';
-
-type TMultipleChoiceQuestion = {
-  question: string;
-  answers: { id: string; answer: string }[];
-  selectedAnswer: { answer: string | null; status: string };
-  onAnswerClick: (id: string) => void;
-  currentQuestion: number;
-};
 
 const MultipleChoiceQuestion = ({
   question,

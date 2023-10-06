@@ -1,3 +1,5 @@
+
+"use client";
 import FooterCredit from '../../components/footer/footer-credit/footer-credit';
 import { BaseLayout } from '../../../kg/components/layouts/base';
 import { GlimpseKnowledgePage } from '../../../kg/components/sekilas-ilmu/GlimpseKnowledgePage';

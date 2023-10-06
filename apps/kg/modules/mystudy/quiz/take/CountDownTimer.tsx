@@ -3,13 +3,7 @@
 import { BsExclamationCircleFill } from 'react-icons/bs';
 import React, { useEffect, useState } from 'react';
 import { useRemainingTimeQuiz } from '../../../../hooks/mystudy/quiz/hook';
-
-type TCountdownTimer = {
-  duration: number;
-  onSubmit: () => void;
-  isAlreadySubmit: boolean;
-  id: string;
-};
+import { TCountdownTimer } from '../../../../types/quiz';
 
 const CountdownTimer: React.FC<TCountdownTimer> = ({
   duration,

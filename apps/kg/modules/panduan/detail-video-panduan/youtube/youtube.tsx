@@ -2,7 +2,12 @@ import { videoGuideTypes } from "../../../../types/panduan";
 import { Fragment, ReactElement } from "react";
 import YouTube, { YouTubeProps } from "react-youtube";
 
-export const YoutubeSection = (props: videoGuideTypes): ReactElement => {
+type Props = {
+  videoId: string
+}
+
+export const YoutubeSection = (props: Props): ReactElement => {
+  
   const { videoId } = props;
 
   const onPlayerReady: YouTubeProps["onReady"] = (event: any) => {

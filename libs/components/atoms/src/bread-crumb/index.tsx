@@ -10,11 +10,11 @@ export const BreadCrumb: FC<TBreadCrumbProps> = ({
 }): ReactElement => {
   return (
     <div
-      className={`px-8 md:px-14 lg:px-16 place-content-start w-full  py-4 !font-extrabold text-xs md:text-sm ${bgColor}`}
+      className={` px-8 md:px-14 lg:px-16 place-content-start w-full text-xs md:text-sm py-4 !font-extrabold  ${bgColor}`}
       aria-label="Breadcrumb"
     >
       <div className="max-w-[1440px] mx-auto grid">
-        <ol className="flex w-full items-center gap-x-2">
+        <ol className="flex w-full items-center gap-x-2 flex-wrap">
           {items.map((crumb, index) => {
             const isLastItem = index === items.length - 1;
             if (!isLastItem) {
@@ -24,6 +24,7 @@ export const BreadCrumb: FC<TBreadCrumbProps> = ({
                     href={crumb.link}
                     key={index}
                     className={`inline-flex  font-[600] items-center ${textColor}`}
+                    scroll={true}
                   >
                     {crumb.name}
                   </Link>

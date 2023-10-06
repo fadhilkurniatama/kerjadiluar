@@ -13,7 +13,6 @@ import { DiscussionRoomIcon } from './assets/icons/ic-disccussion-room';
 import { CareerPlanIcon } from './assets/icons/ic-career-plan';
 import { ConsultationIcon } from './assets/icons/ic-consultation';
 import { WorkOpportunityIcon } from './assets/icons/ic-work';
-import Logo from './logo.svg';
 
 import { TbCategory2 } from 'react-icons/tb';
 import { Navbar } from '@kampus-gratis/components/molecules';
@@ -154,7 +153,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         mobileMenuItems={_mobile_menu_item}
         items={_pop_up_menu}
         features={_features}
-        logo={Logo}
+        logo={'/images/logo-kg-new.svg'}
         logoStyle="w-auto h-auto"
         userData={_profile_user}
         bottomNavItems={_bottom_nav_items}

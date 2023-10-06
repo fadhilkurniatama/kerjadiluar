@@ -57,7 +57,6 @@ export const PengajuanModule: FC<MoveProps> = ({ onClick, onMove, id }) => {
               Waktu Selesai
             </div>
             {filteredData?.map((x, i: number) => {
-              // console.log(i);
               totalCredit += x.credit;
               // let num = 1;
               return (

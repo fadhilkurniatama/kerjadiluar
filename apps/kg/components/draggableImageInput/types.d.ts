@@ -20,4 +20,6 @@ export type TDraggableImageInputProps<T extends FieldValues> =
     variant: 'sm' | 'md' | 'lg';
     status?: 'error' | 'success' | 'warning' | 'none';
     message?: string;
+    postType?: string;
+    labelStyle?: string;
   };

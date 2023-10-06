@@ -98,3 +98,47 @@ export type TQuizHistoryItem = {
 };
 
 export type TQuizHistoryResponse = TMetaResponseSingle<TQuizHistoryItem>;
+
+export type TQuizQuitPopup = {
+  quizTakeId: string;
+  status: boolean;
+  prevPath: string;
+  link: string;
+};
+
+export type TQuestionParams = {
+  onPrevious: () => void;
+  onUndecided: () => void;
+  onNext: () => void;
+  currentQuestion: number;
+  lengthQuestions: number;
+  handleSubmit: () => void;
+};
+
+export type TQuestionList = {
+  questions: { id: string }[];
+  currentQuestion: number;
+  onQuestionClick: (index: number) => void;
+  selectedAnswers: { answer: string | null; status: string }[];
+};
+
+export type TMyModal = {
+  isOpen: boolean;
+  closeModal: () => void;
+  handleClickSubmit: () => void;
+};
+
+export type TMultipleChoiceQuestion = {
+  question: string;
+  answers: { id: string; answer: string }[];
+  selectedAnswer: { answer: string | null; status: string };
+  onAnswerClick: (id: string) => void;
+  currentQuestion: number;
+};
+
+export type TCountdownTimer = {
+  duration: number;
+  onSubmit: () => void;
+  isAlreadySubmit: boolean;
+  id: string;
+};

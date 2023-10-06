@@ -39,7 +39,6 @@ export const DrafContractModule: FC<MoveProps> = ({ onClick, onMove, id }) => {
 
   let totalCredit = 0;
   let totalSubject = 0;
-  // console.log(subjectData);
 
   const filteredSubjectData = subjectData?.filter((x) => x.status === 'DRAFT');
 
@@ -70,9 +69,6 @@ export const DrafContractModule: FC<MoveProps> = ({ onClick, onMove, id }) => {
               Tindakan
             </div>
             {filteredSubjectData?.map((x, i: number) => {
-              // let num = 1;
-              // console.log(x);
-
               totalCredit += x.credit;
               totalSubject += 1;
               return (
@@ -164,7 +160,6 @@ export const DrafContractModule: FC<MoveProps> = ({ onClick, onMove, id }) => {
                                 setPopupStatus(false);
                               },
                             });
-                            // console.log(subject);
                           }}
                           type={'button'}
                         >
@@ -242,7 +237,6 @@ export const DrafContractModule: FC<MoveProps> = ({ onClick, onMove, id }) => {
                     setPopupSuccess(true);
                   },
                 });
-                // console.log(subject);
               }}
             >
               Lanjut

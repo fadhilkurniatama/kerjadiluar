@@ -127,7 +127,10 @@ export const PengajuanKRSModule = () => {
                 </td>
                 <td>
                   <div className="flex justify-around items-center w-full py-2 ">
-                    <div className="relative group">
+                    <div
+                      className="relative group"
+                      onClick={() => setIsModalOpen(true)}
+                    >
                       <BsCheckCircleFill
                         size={20}
                         color="#3EB449"

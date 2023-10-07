@@ -24,26 +24,84 @@ const BaseLayout = ({ children }: TBaseLayout) => {
       title: 'Pengajuan',
       path: '/pengajuan',
       icon: <IconPengajuan />,
+      children: [
+        {
+          title: 'Administrasi',
+          path: '/pengajuan/administrasi',
+        },
+        {
+          title: 'KRS',
+          path: '/pengajuan/krs',
+        },
+        {
+          title: 'Konversi',
+          path: '/pengajuan/konversi',
+        },
+      ],
     },
     {
       title: 'User',
       path: '/user',
       icon: <IconUserMenu />,
+      children: [
+        {
+          title: 'Mahasiswa',
+          path: '/user/mahasiswa',
+        },
+        {
+          title: 'Admin',
+          path: '/user/admin',
+        },
+      ],
     },
     {
       title: 'Rencana Studi',
       path: '/rencana-studi',
       icon: <IconRencanaStudi />,
+      children: [
+        {
+          title: 'Fakultas',
+          path: '/rencana-studi/fakultas',
+        },
+        {
+          title: 'Program Studi',
+          path: '/rencana-studi/program-studi',
+        },
+        {
+          title: 'Mata Kuliah',
+          path: '/rencana-studi/matakuliah',
+        },
+      ],
     },
     {
       title: 'Nilai dan Sertifikat',
       path: '/nilai-sertifikat',
       icon: <IconNilaiSertifikat />,
+      children: [
+        {
+          title: 'Nilai',
+          path: '/nilai-sertifikat/nilai',
+        },
+        {
+          title: 'Admin',
+          path: '/nilai-sertifikat/sertifikat',
+        },
+      ],
     },
     {
       title: 'Konsultasi & Layanan',
       path: '/konsultasi-layanan',
       icon: <IconKonsulLayanan />,
+      children: [
+        {
+          title: 'Konsultasi',
+          path: '/konsultasi-layanan/konsultasi',
+        },
+        {
+          title: 'Layanan',
+          path: '/konsultasi-layanan/layanan',
+        },
+      ],
     },
     {
       title: 'Sekilas Ilmu',

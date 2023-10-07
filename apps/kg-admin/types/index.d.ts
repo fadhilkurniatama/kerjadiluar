@@ -155,7 +155,7 @@ type RoleAdmin = {
 export type TUserAdminDataResponse = TMetaResponse<TUserAdminData>;
 
 type Users = {
-  id: string;
+  id: string | number;
   email: string;
   full_name: string;
   user_name: string;

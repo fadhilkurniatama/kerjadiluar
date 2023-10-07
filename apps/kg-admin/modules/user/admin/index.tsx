@@ -1,15 +1,22 @@
-import { useSession } from 'next-auth/react';
 import { useUser } from '../../../hooks/user/hook';
 import { FC, Fragment, ReactElement } from 'react';
 import Table from '../../../components/table/Table';
 import { IconEdit } from '../../../components/icons/ic-edit';
 import { IconDelete } from '../../../components/icons/ic-delete';
-
+import { useRouter } from 'next/navigation';
+import { Button } from '@kampus-gratis/components/atoms';
+import { usePopupDelete } from '../../../hooks/user/deleteuser/hook';
+import Junk from '../../../public/assets/ic-junk.svg';
+import { PopupModal } from '../../../components/popup';
+import { TUsersItem } from '../type';
 export const AdminData: FC = (): ReactElement => {
+  const router = useRouter();
   const { data } = useUser();
+  const { getDeleteStatus, setDeleteStatus } = usePopupDelete();
   console.log(data);
-  const { data: session, status } = useSession();
-  console.log('session', session, status);
+  const handleEditUser = () => {
+    router.push('user/edituser');
+  };
 
   return (
     <Fragment>
@@ -23,8 +30,8 @@ export const AdminData: FC = (): ReactElement => {
             <th>Action</th>
           </tr>
           {data?.data?.users
-            .filter((user: any) => user.role.includes('ADMIN'))
-            .map((user: any, i) => (
+            .filter((user: TUsersItem) => user.role.includes('ADMIN'))
+            .map((user: TUsersItem, i) => (
               <tr key={user.id}>
                 <td>{i + 1}</td>
                 <td>{user.full_name}</td>
@@ -32,14 +39,51 @@ export const AdminData: FC = (): ReactElement => {
                 <td>{user.email}</td>
                 <td>
                   <div className="flex justify-center gap-3 mx-6">
-                    <IconEdit />
-                    <IconDelete />
+                    <Button onClick={handleEditUser} type="submit">
+                      <IconEdit />
+                    </Button>
+                    <Button onClick={() => setDeleteStatus(true)} type="submit">
+                      <IconDelete />
+                    </Button>
                   </div>
                 </td>
               </tr>
             ))}
         </Table>
       </div>
+      <PopupModal
+        icon={Junk}
+        lookup={getDeleteStatus}
+        image={Junk as string}
+        popupTitle={'Konfirmasi'}
+        description={'Apakah anda ingin menghapus User ini?'}
+        className={''}
+      >
+        <div className="flex items-center justify-center w-full gap-10">
+          <Button
+            onClick={() => {
+              setDeleteStatus(false);
+            }}
+            type="button"
+            className={
+              'bg-white hover:bg-neutral-100 transition-colors ease-in-out duration-300 py-3 w-72 text-primary-500 font-bold border-2 border-primary-500 rounded-md'
+            }
+          >
+            Ya, Hapus
+          </Button>
+          <Button
+            type="button"
+            className={
+              'text-white hover:bg-primary-600 transition-colors ease-in-out duration-300 py-3 w-72 bg-primary-500 font-bold border-2 border-primary-500 rounded-md'
+            }
+            onClick={() => {
+              setDeleteStatus(false);
+            }}
+          >
+            Tidak
+          </Button>
+        </div>
+      </PopupModal>
     </Fragment>
   );
 };

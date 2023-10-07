@@ -1,4 +1,4 @@
-import { TextInput } from '@/types';
+import { TextInput } from '../../../types';
 import React from 'react';
 
 const InputText = ({ id, placeholder, title, name }: TextInput) => {

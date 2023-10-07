@@ -26,14 +26,14 @@ export const PopupModal: FC<TPopupModalProps> = ({
       hasButton={hasButton}
     >
       <div
-        className={`flex flex-col items-center justify-center w-full py-10 text-center dark:bg-[#222529] ${className}`}
+        className={`flex flex-col items-center justify-center w-full py-10 text-center] ${className}`}
       >
         {icon ? (
           <>
             <Image
               src={icon as StaticImageData}
-              height={55.7}
-              width={55.7}
+              height={35.7}
+              width={35.7}
               alt="Popup-Image"
             />
             {hasImg && (

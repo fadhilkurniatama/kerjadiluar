@@ -29,7 +29,8 @@
     "../../apps/kg/.next/types/**/*.ts",
     "../../dist/apps/kg/.next/types/**/*.ts",
     "next-env.d.ts",
-    "../../apps/kg-admin/.next/types/**/*.ts"
+    "../../apps/kg-admin/.next/types/**/*.ts",
+    "../../dist/apps/kg-admin/.next/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",

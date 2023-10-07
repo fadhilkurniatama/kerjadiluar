@@ -78,7 +78,7 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
   };
 
   return (
-    <section className="flex flex-col border border-neutral-300 w-auto rounded-lg min-h-[450px] h-full bg-white justify-between">
+    <section className="flex flex-col border border-neutral-300 w-auto rounded-lg min-h-[400px] h-full bg-white justify-between">
       <div className="w-full h-full  group">
         <div className="p-4">
           <div className="w-full relative">
@@ -108,13 +108,16 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
         </div>
         <div className="flex flex-col p-[10px] px-4">
           <div className="flex justify-between w-full">
-            <div className="flex gap-1 flex-wrap">
-              {data?.tags?.map((item) => (
+            <div className="flex space-x-2">
+              {data?.tags?.slice(0, 1).map((item) => (
                 <p
                   key={item as any}
-                  className="text-sm bg-[#E3FBDA] font-semibold px-3 rounded-md"
+                  className="text-[12px] bg-[#E3FBDA] font-semibold px-3 rounded-md"
                 >
-                  # {item as any}
+                  #{' '}
+                  {item.toString().length > 15
+                    ? item.toString().substring(0, 15) + '...'
+                    : item.toString()}
                 </p>
               ))}
             </div>
@@ -122,7 +125,7 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
           </div>
           <div>
             <h1 className="text-black font-bold text-[18px] overflow-hidden mt-2">
-              {data?.title}
+            {data.title.length > 50 ? data.title.substring(0, 50)+'...' : data.title}
             </h1>
           </div>
         </div>

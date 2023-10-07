@@ -36,12 +36,9 @@ const InvitationSection: FC = () => {
             width={515}
             height={515}
             alt="Partner Logo"
-            priority
-            className="md:h-[500px] h-[100%] z-10 block md:absolute right-0 top-0 object-cover"
-            style={{
-              width: '515px',
-              height: '515px',
-            }}
+            loading="eager"
+            priority={true}
+            className=" h-[100%] z-10 block md:absolute -right-28  md:top-28 scale-[1.2] object-contain   md:scale-[1.5]"
           />
         </div>
       </main>

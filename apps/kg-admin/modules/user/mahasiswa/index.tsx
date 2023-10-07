@@ -1,12 +1,19 @@
+import { Button } from '@kampus-gratis/components/atoms';
 import { IconDelete } from '../../../components/icons/ic-delete';
 import { IconEdit } from '../../../components/icons/ic-edit';
 import Table from '../../../components/table/Table';
 import { useUser } from '../../../hooks/user/hook';
 import { FC, Fragment, ReactElement } from 'react';
+import { useRouter } from 'next/navigation';
 
 export const MahasiswaData: FC = (): ReactElement => {
+  const router = useRouter();
   const { data } = useUser();
   console.log(data?.data?.users);
+
+  const handleEditButton = () => {
+    router.push('user/edituser');
+  };
   return (
     <Fragment>
       <div className="bg-white rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.12)] p-3">
@@ -34,7 +41,9 @@ export const MahasiswaData: FC = (): ReactElement => {
                 </td>
                 <td>
                   <div className="flex justify-center gap-3 mx-6">
-                    <IconEdit />
+                    <Button type="button" onClick={handleEditButton}>
+                      <IconEdit />
+                    </Button>
                     <IconDelete />
                   </div>
                 </td>

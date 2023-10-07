@@ -52,6 +52,10 @@ const BaseLayout = ({ children }: TBaseLayout) => {
           title: 'Admin',
           path: '/user/admin',
         },
+        {
+          title: 'Dosen',
+          path: '/user/dosen',
+        },
       ],
     },
     {

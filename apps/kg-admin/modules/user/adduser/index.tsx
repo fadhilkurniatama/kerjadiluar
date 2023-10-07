@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { FC, ReactElement } from 'react';
 import { TextField } from '../../../../../libs/components/atoms/src/inputs/text/index';
 import { Button, SelectField } from '@kampus-gratis/components/atoms';
 import { useForm } from 'react-hook-form';
@@ -8,7 +8,7 @@ import { useRouter } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
 import { useAddUser } from '../../../hooks/user/addUser/hook';
 
-const AddUser = () => {
+const AddUser: FC = (): ReactElement => {
   const DummyRole = [
     {
       value: 'ADMIN',
@@ -49,7 +49,7 @@ const AddUser = () => {
     try {
       mutate(data, {
         onSuccess: () => {
-          queryClient.invalidateQueries(['get-all-discussion']);
+          queryClient.invalidateQueries(['get-all-user']);
           // setOptionOpen(false);
           reset();
           console.log(data);

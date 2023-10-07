@@ -108,7 +108,7 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
         </div>
         <div className="flex flex-col p-[10px] px-4">
           <div className="flex justify-between w-full">
-            <div className="flex space-x-2">
+            <div className="flex gap-1 flex-wrap">
               {data?.tags?.map((item) => (
                 <p
                   key={item as any}

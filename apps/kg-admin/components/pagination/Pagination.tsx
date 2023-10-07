@@ -51,7 +51,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange }: TPagination) => {
       >
         <IconArrowLeft />
       </button>
-      <div className='mx-2'>
+      <div className="mx-2">
         {getPageNumbers().map((page, index) => (
           <button
             key={index}

@@ -46,7 +46,6 @@ export const ForgotModule: FC = () => {
         setPopupOtp(true);
       },
       onError: (e) => {
-        console.log(e.response?.data.message);
         // setError(e.response?.data.message as string);
       },
     });

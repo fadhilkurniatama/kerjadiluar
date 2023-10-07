@@ -26,5 +26,11 @@ export const config = {
     '/penugasan/:path*',
     '/acara-kampus',
     '/acara-kampus/:path*',
+    '/studi-ku',
+    '/studi-ku/:path*',
+    '/ruang-diskusi',
+    '/semua-fitur',
+    '/semua-fitur/:path*',
+    '/penyaluran-kerja',
   ],
 };

@@ -3,7 +3,6 @@ import type { FC, ReactElement } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { TCardHistory } from '../../../../types/acarakampus';
-// import { DownloadIcon } from '../../../../assets/icons/ic-download';
 
 export const CardHistory: FC<TCardHistory> = ({
   className,

@@ -52,7 +52,7 @@ export const TestimonySection: FC = (): ReactElement => {
           Kampus Gratis telah mencetak talenta hebat yang berkontribusi untuk
           negeri. Mari kita simak pendapat mereka terhadap kami
         </p>
-        <div className="absolute z-0 right-0 -top-40 md:top-40 lg:top-0 g:pt-[250px]">
+        <div className="absolute z-0 right-0 -top-32 md:top-40 lg:top-0 g:pt-[250px]">
           <Image
             src="/images/testimony-fire.png"
             width={600}

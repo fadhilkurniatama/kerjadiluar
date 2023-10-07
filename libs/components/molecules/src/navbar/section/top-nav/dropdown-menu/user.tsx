@@ -79,9 +79,10 @@ export const NavbarUserMenu: FC<TNavbarUserProps> = ({
               className={
                 'flex gap-3 items-center px-4 py-3 cursor-pointer hover:bg-neutral-200 transition-all duration-300 ease-in-out'
               }
+              onClick={onClick}
             >
               {icon}
-              <button type="button" onClick={onClick}>
+              <button type="button">
                 <h1 className="text-[#171717] font-bold group:hover:text-neutral-100 text-[12px] text-center">
                   {name}
                 </h1>

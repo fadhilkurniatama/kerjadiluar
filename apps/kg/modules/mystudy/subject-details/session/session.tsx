@@ -1,20 +1,24 @@
-import { FC, ReactElement, useState } from "react";
-import Image from "next/image";
-import Link from "next/link";
-import { MdArrowDropDown } from "react-icons/md";
-import { TDataSession } from "../../../../types/subjectDetails";
-import imgModuleIcon from "../../../../public/images/mystudy/subject-details/module-icon.svg";
-import imgQuizIcon from "../../../../public/images/mystudy/subject-details/quiz-icon.svg";
-import imgAssignmentIcon from "../../../../public/images/mystudy/subject-details/assignment-icon.svg";
-import imgDiscussionIcon from "../../../../public/images/mystudy/subject-details/discussion-icon.svg";
-import imgDoneIcon from "../../../../public/images/mystudy/subject-details/done-icon.svg";
-import imgLockIcon from "../../../../public/images/mystudy/subject-details/lock-icon.svg";
+'use client';
+
+import { FC, ReactElement, useState } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { MdArrowDropDown } from 'react-icons/md';
+import { TDataSession } from '../../../../types/subjectDetails';
+import imgModuleIcon from '../../../../public/images/mystudy/subject-details/module-icon.svg';
+import imgQuizIcon from '../../../../public/images/mystudy/subject-details/quiz-icon.svg';
+import imgAssignmentIcon from '../../../../public/images/mystudy/subject-details/assignment-icon.svg';
+import imgDiscussionIcon from '../../../../public/images/mystudy/subject-details/discussion-icon.svg';
+import imgDoneIcon from '../../../../public/images/mystudy/subject-details/done-icon.svg';
+import imgLockIcon from '../../../../public/images/mystudy/subject-details/lock-icon.svg';
+import { usePathname } from 'next/navigation';
 
 export const SessionSection: FC<{ session: TDataSession; index: number }> = ({
   session,
   index,
 }): ReactElement => {
-  const [isOpen, setIsOpen] = useState("");
+  const [isOpen, setIsOpen] = useState('');
+  const pathname = usePathname();
 
   function isProgressFinished(status: string) {
     return session.progress.some((progress) => progress.type === status);
@@ -24,18 +28,28 @@ export const SessionSection: FC<{ session: TDataSession; index: number }> = ({
     <div key={index} className="flex flex-col">
       <button
         onClick={() =>
-          isOpen == "" ? setIsOpen(`Accordion-${session.session_no}`) : setIsOpen("")
+          isOpen == ''
+            ? setIsOpen(`Accordion-${session.session_no}`)
+            : setIsOpen('')
         }
         disabled={session.is_locked}
         className={`px-[30px] py-[14px] flex justify-between items-center rounded-lg text-white cursor-pointer ${
-          !session.is_locked ? "bg-primary-500 hover:opacity-80" : "bg-neutral-500 cursor-auto"
+          !session.is_locked
+            ? 'bg-primary-500 hover:opacity-80'
+            : 'bg-neutral-500 cursor-auto'
         }`}
       >
         <p className="text-lg font-medium">Pertemuan {session.session_no}</p>
         {!session.is_locked ? (
-          <MdArrowDropDown className={`text-3xl relative ${isOpen ? "rotate-180" : ""}`} />
+          <MdArrowDropDown
+            className={`text-3xl relative ${isOpen ? 'rotate-180' : ''}`}
+          />
         ) : (
-          <Image src={imgLockIcon} alt="" className={`relative ${isOpen ? "rotate-180" : ""}`} />
+          <Image
+            src={imgLockIcon}
+            alt=""
+            className={`relative ${isOpen ? 'rotate-180' : ''}`}
+          />
         )}
       </button>
 
@@ -45,66 +59,70 @@ export const SessionSection: FC<{ session: TDataSession; index: number }> = ({
           <div className="h-[60px] items-center flex justify-between border-b border-neutral-300 pl-[21px] pr-[40.5px]">
             <div className="flex gap-x-6">
               <Image src={imgModuleIcon} alt="module" />
-              {/* link not fix */}
               <Link
-                href={`studi-ku/modul-${index + 1}/${session.id}`}
+                href={`${pathname}/modul-${index + 1}/${session.id}`}
                 className="text-base text-neutral-800 hover:underline"
               >
                 Modul
               </Link>
             </div>
             <div>
-              {isProgressFinished("MODULE") && <Image src={imgDoneIcon} alt="done" />}
+              {isProgressFinished('MODULE') && (
+                <Image src={imgDoneIcon} alt="done" />
+              )}
             </div>
           </div>
           <div className="h-[60px] items-center flex justify-between border-b border-neutral-300 pl-[21px] pr-[40.5px]">
             <div className="flex gap-x-6">
               <Image src={imgQuizIcon} alt="quiz" />
-              {/* link not fix */}
               <Link
-                href={`studi-ku/kuis/${session.id}`}
+                href={`${pathname}/kuis/${session.id}`}
                 className="text-base text-neutral-800 hover:underline"
               >
                 Quiz
               </Link>
             </div>
             <div>
-              {isProgressFinished("QUIZ") && <Image src={imgDoneIcon} alt="done" />}
+              {isProgressFinished('QUIZ') && (
+                <Image src={imgDoneIcon} alt="done" />
+              )}
             </div>
           </div>
           <div className="h-[60px] items-center flex justify-between border-b border-neutral-300 pl-[21px] pr-[40.5px]">
             <div className="flex gap-x-6">
               <Image src={imgAssignmentIcon} alt="assignment" />
-              {/* link not fix */}
               <Link
-                href={`studi-ku/tugas/${session.id}`}
+                href={`${pathname}/tugas/${session.id}`}
                 className="text-base text-neutral-800 hover:underline"
               >
                 Tugas
               </Link>
             </div>
             <div>
-              {isProgressFinished("ASSIGNMENT") && <Image src={imgDoneIcon} alt="done" />}
+              {isProgressFinished('ASSIGNMENT') && (
+                <Image src={imgDoneIcon} alt="done" />
+              )}
             </div>
           </div>
           <div className="h-[60px] items-center flex justify-between border-b border-neutral-300 pl-[21px] pr-[40.5px]">
             <div className="flex gap-x-6">
               <Image src={imgDiscussionIcon} alt="discussion" />
-              {/* link not fix */}
               <Link
-                href={`studi-ku/diskusi/${session.id}`}
+                href={`${pathname}/diskusi/${session.id}`}
                 className="text-base text-neutral-800 hover:underline"
               >
                 Diskusi
               </Link>
             </div>
             <div>
-              {isProgressFinished("DISSCUSSION") && <Image src={imgDoneIcon} alt="done" />}
+              {isProgressFinished('DISSCUSSION') && (
+                <Image src={imgDoneIcon} alt="done" />
+              )}
             </div>
           </div>
         </div>
       ) : (
-        ""
+        ''
       )}
     </div>
   );

@@ -1,20 +1,17 @@
 'use client';
 
 import { Button } from '@kampus-gratis/components/atoms';
+import { useQueryClient } from '@tanstack/react-query';
+import { useSession } from 'next-auth/react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { FC, ReactElement, use, useEffect, useState } from 'react';
-import { TArticleItem } from '../../../../types/articles';
+import { usePathname, useRouter } from 'next/navigation';
+import { FC, ReactElement } from 'react';
 import {
   useFavoriteArticle,
   useFavoriteArticleDelete,
 } from '../../../../hooks/article/hook';
-import { usePathname } from 'next/navigation';
-import { useQueryClient } from '@tanstack/react-query';
-import { useSession } from 'next-auth/react';
-import { useRouter } from 'next/navigation';
-import { useRecoilState } from 'recoil';
-import { articleSlugState } from '../../../../recoil/atoms/article';
+import { TArticleItem } from '../../../../types/articles';
 
 interface GlimpseKnowledgeCardProps {
   data: TArticleItem;
@@ -28,8 +25,7 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
   refetch,
 }): ReactElement => {
   const { data: session, status } = useSession();
-  const [articleSlug, setArticleSlug] =
-    useRecoilState<string[]>(articleSlugState);
+  // const [articleSlug, setArticleSlug] = useRecoilState<string[]>(articleSlugState);
   // console.log('session', session, status);
 
   const router = useRouter();
@@ -46,7 +42,7 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
     dateStyle: 'full',
   }).format(Day);
   // console.log(formattedDate);
-  console.log(data);
+  // console.log(data);
 
   const { mutate: mutateFavoritePost } = useFavoriteArticle();
   const { mutate: mutateFavoriteDelete } = useFavoriteArticleDelete();
@@ -91,7 +87,7 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
 
             {/* Gambar thumbnail */}
             <Image
-              src={data.thumbnail}
+              src={data?.thumbnail}
               alt={'image-article'}
               width={282}
               height={208}
@@ -102,9 +98,8 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
 
             <div className="absolute inset-0 flex items-center justify-center w-full h-full mx-auto bg-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
               <Link
-                href={`/sekilas-ilmu/${data.slug}`}
+                href={`/sekilas-ilmu/${data?.slug}`}
                 className="bg-[#FAB317] rounded-md flex items-center justify-center px-6 py-2 text-white font-semibold"
-                onClick={() => setArticleSlug([data.slug])}
               >
                 Lihat
               </Link>
@@ -137,7 +132,7 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
       </div>
       <div className="flex justify-between px-4 pt-4 pb-6">
         <p className="flex text-[12px] text-neutral-500 justify-end items-end">
-          {data.views} views
+          {data?.views} views
         </p>
         {pathname === '/sekilas-ilmu/favorite' && (
           <Button
@@ -157,7 +152,7 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
             />
           </Button>
         )}
-        {data.is_favorite === true && (
+        {data?.is_favorite === true && (
           <Button
             type="button"
             className="bg-[#D3E8F4] p-2 rounded-md"
@@ -175,7 +170,7 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
             />
           </Button>
         )}
-        {data.is_favorite === false && (
+        {data?.is_favorite === false && (
           <Button
             type="button"
             className="bg-gray-100 p-2 rounded-md"

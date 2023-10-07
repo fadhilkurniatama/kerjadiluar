@@ -19,7 +19,7 @@ export const CardList: FC<CardListProps> = ({
       src={image as unknown as string}
       href={'/acara-kampus/detail/' + slug}
       hasImage={true}
-      imgStyle={'w-full h-[200px]'}
+      imgStyle={'w-full h-[200px] rounded'}
       imgheight={100}
       imgwidth={100}
     >

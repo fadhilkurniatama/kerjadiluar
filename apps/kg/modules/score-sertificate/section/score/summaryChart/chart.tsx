@@ -22,7 +22,6 @@ ChartJS.register(
   LineElement,
   Filler
 );
-// import { dataNilai } from '../../../constant';
 
 export const SummaryChart: FC = (): ReactElement => {
   const { data } = useGetAllScore();

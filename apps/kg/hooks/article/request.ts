@@ -20,16 +20,22 @@ export const articleGetRequest = async (
   const { data } = await api.get(
     `${ARTICLE_FILTER}?page=${page}&limit=${limit}&search=${search}&sort_by=TITLE`
   );
-
   return data;
 };
 
 export const articleDetailGetRequest = async (
   slug: string
-): Promise<TDetailArticleResponse> => {
-  const { data } = await api.get(`${ARTICLE}/${slug}`);
-
-  return data;
+): Promise<TDetailArticleResponse | null> => {
+  try {
+    const { data } = await api.get(`${ARTICLE}/${slug}`);
+    if (data) {
+      return data;
+    } else {
+      return null;
+    }
+  } catch (error) {
+    return null;
+  }
 };
 
 export const articleRelatedGetRequest = async (

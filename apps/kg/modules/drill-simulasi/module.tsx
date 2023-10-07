@@ -10,7 +10,7 @@ export const DrillSimulasiModule: FC = (): ReactElement => {
     <Fragment>
       <BaseLayout>
         <BreadCrumb items={drillSimulasionBreadCumbs} bgColor="bg-neutral-50" />
-        <div className="px-6 md:px-8 lg:px-10 w-full w-max-[1440px] mx-auto">
+        <div className="px-6 md:px-8 lg:px-10 w-full max-w-[1440px] mx-auto">
           <HeroSection />
           <ContentSection />
         </div>

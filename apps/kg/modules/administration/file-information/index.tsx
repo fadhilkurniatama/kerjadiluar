@@ -1,18 +1,22 @@
-import { FC, ReactElement, useEffect } from 'react';
+'use client';
+
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
-import {
-  useAdministrationStatus,
-  useFileInformationStatus,
-  usePrivateInformationStatus,
-  useJobInformationStatus,
-  useFileInformation,
-  useGetAllAdministration,
-} from '../../../hooks/administration/hook';
 import { Button, UploadField } from '@kampus-gratis/components/atoms';
 import { Accordion } from '@kampus-gratis/components/molecules';
+import { FC, ReactElement, useEffect } from 'react';
+import { useForm } from 'react-hook-form';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import { z } from 'zod';
 import { validationSchemaFileInformation } from '../../../config/validation/administration';
+import {
+  useAdministrationStatus,
+  useFileInformation,
+  useFileInformationStatus,
+  useGetAllAdministration,
+  useJobInformationStatus,
+  usePrivateInformationStatus,
+} from '../../../hooks/administration/hook';
 
 export const FileInformation: FC = (): ReactElement => {
   const { setAdministrationStatus } = useAdministrationStatus();
@@ -65,6 +69,16 @@ export const FileInformation: FC = (): ReactElement => {
           },
         }
       );
+      toast.success('Berhasil Menyimpan Data', {
+        position: 'top-right',
+        autoClose: 2000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: 'light',
+      });
     } catch (err) {
       setFileStatus(false);
     }
@@ -72,8 +86,6 @@ export const FileInformation: FC = (): ReactElement => {
   useEffect(() => {
     reset(administrationData);
   }, [reset, administrationData]);
-
-  // console.log(watch());
 
   return (
     <>
@@ -162,6 +174,7 @@ export const FileInformation: FC = (): ReactElement => {
             >
               Simpan Informasi Berkas
             </Button>
+            <ToastContainer />
           </div>
         </form>
       </Accordion>

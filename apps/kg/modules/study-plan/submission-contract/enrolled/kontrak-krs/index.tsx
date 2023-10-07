@@ -126,7 +126,6 @@ export const SubmissionContractTable: FC<MoveProps> = ({
                   >
                     <button
                       onClick={() => {
-                        // console.log(x);
                         setSubject(x);
                         setPopupStatus(true);
                       }}

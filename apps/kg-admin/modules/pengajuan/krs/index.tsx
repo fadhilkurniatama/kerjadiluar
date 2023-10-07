@@ -73,8 +73,8 @@ export const PengajuanKRSModule = () => {
   const data = FakeDummyData;
   return (
     <div>
-      <div className="flex justify-between w-full ">
-        <Breadcrumb items={PengajuanKRSBreadCrumb} />
+      <div className="flex justify-between w-full bg-neutral-100 mb-5">
+        <Breadcrumb items={PengajuanKRSBreadCrumb} bgColor="bg-neutral-100" />
         <Searchbar placeholder="search" />
       </div>
       <div className="bg-white p-5 shadow-lg rounded-lg ">

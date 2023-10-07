@@ -1,1 +1,1 @@
-export const NOTIFICATION = '/notification';
+export const NOTIFICATION = '/v1/notification';

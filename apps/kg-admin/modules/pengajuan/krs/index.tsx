@@ -8,8 +8,8 @@ import FakeDummyData from './MOCK_DATA.json';
 import { BsCheckCircleFill, BsFillXCircleFill } from 'react-icons/bs';
 import { Modal } from '../../../../../libs/components/molecules/src/modal';
 import { ModalDetailKRS } from './modalDetail';
-import Pagination from '../../../components/pagination/Pagination';
 import { useRouter } from 'next/navigation';
+import Pagination from 'apps/kg/components/general/pagination';
 
 export const PengajuanKRSModule = () => {
   const PengajuanKRSBreadCrumb = [

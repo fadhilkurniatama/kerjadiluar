@@ -1,7 +1,7 @@
-import type { FC, ReactElement } from "react";
-import { CardProps } from "./type";
-import Link from "next/link";
-import Image from "next/image";
+import type { FC, ReactElement } from 'react';
+import { CardProps } from './type';
+import Link from 'next/link';
+import Image from 'next/image';
 
 export const Card: FC<CardProps> = ({
   className,
@@ -21,7 +21,10 @@ export const Card: FC<CardProps> = ({
     <>
       {href ? (
         <Link href={`${href}`}>
-          <div className={`${className} flex auto p-4 flex-col`} onClick={onClick}>
+          <div
+            className={`${className} flex auto p-4 bg-white border flex-col gap-2`}
+            onClick={onClick}
+          >
             {hasImage && (
               <Image
                 className={`object-cover ${imgStyle}`}
@@ -37,7 +40,10 @@ export const Card: FC<CardProps> = ({
           </div>
         </Link>
       ) : (
-        <div className={`${className} flex auto p-4 flex-col cursor-pointer`} onClick={onClick}>
+        <div
+          className={`${className} flex bg-white shadow-md  auto p-4 flex-col cursor-pointer`}
+          onClick={onClick}
+        >
           {hasImage && (
             <Image
               className={`w-full object-cover ${imgStyle}`}

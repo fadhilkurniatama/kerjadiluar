@@ -9,7 +9,7 @@ export const FavoriteMatkulChart: FC = (): ReactElement => {
     labels: ['Label 1', 'Label 2', 'Label 3', 'Label 4', 'Label 5', 'Label 6'],
     datasets: [
       {
-        data: [80.4, 20, 19.6, 30, 40, 50], // Ganti data dengan 6 nilai yang Anda inginkan
+        data: [5, 15, 13, 27, 20, 30], // Ganti data dengan 6 nilai yang Anda inginkan
         backgroundColor: (context: any) => {
           const index = context.dataIndex;
           const value = context.dataset.data[index];

@@ -46,12 +46,12 @@ export function useDebounce(
 export const DiscussionContent: FC = (): ReactElement => {
   const [isOptionOpen, setOptionOpen] = useRecoilState(isModalOpen);
   const [getSelectedOption, setSelectedOption] = useRecoilState(selectedOption);
-  const [searchQuery, setSearchQuery] = useState<string>('');
+  // const [searchQuery, setSearchQuery] = useState<string>('');
   const pathname = usePathname();
   const router = useRouter();
   const searchParams = useSearchParams();
   const page = searchParams.get('page') || '1';
-  const search = searchParams.get('search') || '';
+  const searchQuery = searchParams.get('search') || '';
 
   const { data: user } = useProfile();
 
@@ -65,7 +65,7 @@ export const DiscussionContent: FC = (): ReactElement => {
   const { data, refetch } = useGetAllDiscussion(
     option.limit,
     option.order,
-    search,
+    searchQuery,
     page
   );
 

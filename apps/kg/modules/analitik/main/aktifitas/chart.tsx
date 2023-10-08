@@ -17,7 +17,7 @@ export const ActivityChart: FC = (): ReactElement => {
         >
           <div className="my-auto flex justify-center gap-[10px] items-center">
             <p className="text-primary-500 text-[14px] dark:text-white">
-              Semester 1
+              Minggu
             </p>
             <MdKeyboardArrowDown className="text-[#9CA3AF] dark:text-white" />
           </div>

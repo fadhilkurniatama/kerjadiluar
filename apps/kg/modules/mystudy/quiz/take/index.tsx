@@ -143,7 +143,9 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
       localStorage.removeItem(`endTime-${id}`);
       mutate(answers, {
         onSuccess: () => {
-          router.push(`${pathname}/nilai-quiz`);
+          router.push(
+            `${pathname}?total_question=${lengthQuestion}/nilai-quiz`
+          );
         },
       });
       setIsAlreadySubmit(true);
@@ -160,7 +162,7 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
 
     mutate(answers, {
       onSuccess: () => {
-        router.push(`${pathname}/nilai-quiz`);
+        router.push(`${pathname}?total_question=${lengthQuestion}/nilai-quiz`);
       },
     });
     setPopUpSubmit(false);

@@ -15,7 +15,7 @@ export const QuizHistoryModule: FC<Props> = ({ id }): ReactElement => {
   const pathname = usePathname();
   const { data } = useGetQuizHistoryById(id);
   const dataQuizHistories = data?.data?.history_data as TQuizHistoryData[];
-  const prevPath = pathname.split('/').slice(0, -2).join('/');
+  const prevPath = pathname.replace('/riwayat-kuis', '');
 
   return (
     <div className="w-[90%] md:w-[85%] min-h-screen mx-auto my-20">

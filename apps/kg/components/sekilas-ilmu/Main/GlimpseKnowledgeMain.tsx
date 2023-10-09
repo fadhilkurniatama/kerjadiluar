@@ -130,7 +130,6 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
         <section className="bg-neutral-100 h-[56px] mb-10 mt-10 w-5/6 mx-auto rounded-md shadow-sm">
           <div className="flex items-center gap-4 px-4 py-4 md:px-6">
             <AiOutlineSearch className="text-xl text-neutral-400" />
-            <AiOutlineSearch className="text-xl text-neutral-400" />
             <input
               type={'text'}
               className="w-full bg-neutral-100 h-full text-sm  text-neutral-700 focus:outline-none"
@@ -249,17 +248,6 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
           {/* <GlimpseKnowledgeCard /> */}
           {/* </SuspenseError> */}
         </section>
-        {Number(favoriteData?.data?.max_page) > 0 &&
-          Number(favoriteData?.data?.max_page) <=
-            Number(favoriteData?.data?.max_page) && (
-            <section>
-              <Pagination
-                onPageChange={handlePageFavoriteChange}
-                totalPages={Number(favoriteData?.data?.max_page)}
-                currentPage={Number(page)}
-              />
-            </section>
-          )}
         {Number(favoriteData?.data?.max_page) > 0 &&
           Number(favoriteData?.data?.max_page) <=
             Number(favoriteData?.data?.max_page) && (

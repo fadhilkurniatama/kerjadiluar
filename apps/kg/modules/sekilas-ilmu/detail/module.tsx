@@ -154,7 +154,7 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
                     />
                   </div>
                   <p
-                    className="py-4 md:text-lg"
+                    className="py-4 md:text-lg break-all"
                     dangerouslySetInnerHTML={{ __html: content }}
                   ></p>
                 </div>

@@ -1,22 +1,20 @@
 import React, { FC, ReactElement } from 'react';
-import { useSession } from 'next-auth/react';
 import {
   usePopupProfilLeaderboard,
   usePopupGetUser,
   useGetLeaderboard,
 } from '../../../hooks/leaderboard/hook';
 import { useProfile } from '../../../hooks/profile/hook';
-import { useFaculty } from '../../../hooks/study-plan/hook';
-import PopupProfil from '../components/popup-profil';
 
 export const SelfRankingSection: FC = (): ReactElement => {
-  const { data: dataProfile } = useProfile();
-  const myId = dataProfile?.data?.user?.id;
   const { setPopupLeaderboardStatus, getPopupLeaderboardStatus } =
     usePopupProfilLeaderboard();
+  const { setPopupUser, getPopupUser } = usePopupGetUser();
+  const { data: dataProfile } = useProfile();
+  const myId = dataProfile?.data?.user?.id;
+
   const { data: dataLeaderboard } = useGetLeaderboard();
   const getRank = dataLeaderboard?.data;
-  const { setPopupUser, getPopupUser } = usePopupGetUser();
 
   // Find the matching rank for the current user
   const matchingRank = getRank?.find((rank: any) => rank.student_id === myId);
@@ -28,7 +26,8 @@ export const SelfRankingSection: FC = (): ReactElement => {
     setPopupUser(matchingRank);
     setPopupLeaderboardStatus(true);
   };
-
+  console.log(matchingRank);
+  console.log(rank);
   return (
     <div className="relative lg:-top-[270px] md:-top-44 -top-36 mt-10">
       {matchingRank ? (

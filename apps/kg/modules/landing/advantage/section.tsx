@@ -7,12 +7,9 @@ const AdvantageSection: FC = () => {
       <div className="w-full lg:w-1/2 lg py-5 md:flex md:justify-center lg:justify-center">
         <Image
           width={500}
-          height={400}
+          height={500}
           src="/images/advantage-image.png"
           alt="advantages images"
-          priority
-          quality={100}
-          style={{ width: '500px', height: '400px' }}
         />
       </div>
       <div className="w-full lg:w-1/2 lg:block md:flex lg:my-auto">

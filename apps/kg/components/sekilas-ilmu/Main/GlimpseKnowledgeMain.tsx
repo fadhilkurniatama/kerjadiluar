@@ -39,7 +39,7 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
 
   // console.log(searchQuery);
 
-  // console.log(getArticleData);
+  console.log(getArticleData);
 
   const searchParams = useSearchParams();
   const page = searchParams.get('page') || '1';
@@ -86,6 +86,7 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
   const handleArticle = (e: any) => {
     setSearchArticle(e.target.value);
     refetchArticle();
+    // router.replace(`/sekilas-ilmu`);
     router.push(`/sekilas-ilmu?page=1`);
   };
 
@@ -177,17 +178,6 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
           {/* <GlimpseKnowledgeCard /> */}
           {/* </SuspenseError> */}
         </section>
-        {Number(articleData?.data?.max_page) > 0 &&
-          Number(articleData?.data?.max_page) <=
-            Number(articleData?.data?.max_page) && (
-            <section>
-              <Pagination
-                onPageChange={handlePageChange}
-                totalPages={Number(articleData?.data?.max_page)}
-                currentPage={Number(page)}
-              />
-            </section>
-          )}
         {Number(articleData?.data?.max_page) > 0 &&
           Number(articleData?.data?.max_page) <=
             Number(articleData?.data?.max_page) && (

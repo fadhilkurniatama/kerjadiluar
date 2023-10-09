@@ -34,7 +34,7 @@ export const EventDetail: FC = (): ReactElement => {
 
   const { id } = params;
 
-  const { data } = useGetEventById(id);
+  const { data } = useGetEventById(id as string);
   const eventData = data?.data;
   console.log(eventData);
 

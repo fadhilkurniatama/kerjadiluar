@@ -10,6 +10,7 @@ import {
 import {
   TQuizDescResponse,
   TQuizHistoryResponse,
+  TQuizQuitPopup,
   TQuizScoreResponse,
   TQuizSubmitPayload,
   TQuizSubmitResponse,
@@ -24,8 +25,7 @@ import {
   quizTakeGetRequest,
 } from './request';
 import { useRecoilState } from 'recoil';
-import { remainingTime } from '../../../recoil/atoms/quiz';
-import { truncate } from 'fs';
+import { quizQuitPopupState, remainingTime } from '../../../recoil/atoms/quiz';
 
 export const useGetQuizDescById = (
   id: string | number
@@ -80,3 +80,11 @@ export const useGetQuizHistoryById = (
     queryKey: ['quiz-history-get', id],
     queryFn: async () => await quizHistoryGetRequest(id),
   });
+
+export const useQuizQuitPopup = () => {
+  const [get, set] = useRecoilState(quizQuitPopupState);
+  return {
+    getQuizQuitPopup: get,
+    setQuizQuitPopup: (val: TQuizQuitPopup) => set(val),
+  };
+};

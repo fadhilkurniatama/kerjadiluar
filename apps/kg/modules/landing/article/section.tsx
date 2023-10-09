@@ -4,9 +4,10 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useGetArticle } from '../../../hooks/article/hook';
 import { GlimpseKnowledgeCard } from '../../../components/sekilas-ilmu/Main/Card/GlimpseKnowledgeCard';
+import { ScrollTopFunction } from '../../../app/utils/scrollTopFunction';
 
 const ArticleSection = () => {
-  const { data } = useGetArticle(2, 4, '');
+  const { data } = useGetArticle(1, 4, '');
   const allArticleData = data?.data;
 
   const router = useRouter();
@@ -29,9 +30,12 @@ const ArticleSection = () => {
           alt={'card-landing'}
           width={131}
           height={131}
-          loading={'lazy'}
-          priority={false}
+          priority
           className="absolute z-0 top-0 right-0 md:right-36 lg:right-80"
+          style={{
+            width: '131px',
+            height: '131px',
+          }}
         />
       </div>
 

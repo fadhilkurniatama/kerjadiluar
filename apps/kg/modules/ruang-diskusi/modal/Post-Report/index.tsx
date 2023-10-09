@@ -132,7 +132,6 @@ export const PostReportModal: FC<TPostReportProps> = ({
     } catch (err) {
       console.log('Gagal Report');
     }
-    // console.log(reportPayload);
   };
 
   return (

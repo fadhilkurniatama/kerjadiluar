@@ -30,8 +30,8 @@ export const HeroSection = (): ReactElement => {
           />
         </div>
       </div>
-      <div className="col-span-1 grid place-content-center  mt-2">
-        <Image src="/images/panduan/HeroGuideBook.svg" width={450} height={300} alt={"buku-panduan"} className={" w-full lg:w-full h-full"} />
+      <div className="col-span-1 grid lg:place-content-end md:place-content-center mb-4 mt-2">
+        <Image src="/images/panduan/HeroGuideBook.svg" width={450} height={300} alt={"buku-panduan"} className={"w-0 md:w-full h-full"} />
       </div>
     </div>
   );

@@ -44,15 +44,15 @@ export const TestimonySection: FC = (): ReactElement => {
     <section className="lg:flex overflow-y-hidden bg-primary-500 rounded-md  h-[580px] lg:h-[544px]  max-w-[1440px] mx-auto justify-start px-8  items-center my-20 relative">
       {/* <div className=""></div> */}
       <div className="flex flex-col text-white text-left w-full lg:w-1/2 py-10 z-10">
-        <p className="text-sm tracking-wide">Testimoni</p>
-        <h1 className="text-2xl lg:text-4xl font-bold font-700 py-5">
+        <p className="text-sm tracking-wide z-10">Testimoni</p>
+        <h1 className="text-2xl lg:text-4xl font-bold font-700 py-5 z-10">
           Apa kata mahasiswa Kampus Gratis?
         </h1>
-        <p className="text-[16px]">
+        <p className="text-[16px] z-10">
           Kampus Gratis telah mencetak talenta hebat yang berkontribusi untuk
           negeri. Mari kita simak pendapat mereka terhadap kami
         </p>
-        <div className="absolute z-0 right-0 -top-40 md:top-40 lg:top-0 g:pt-[250px]">
+        <div className="absolute z-0 right-0 -top-32 md:top-40 lg:top-0 g:pt-[250px]">
           <Image
             src="/images/testimony-fire.png"
             width={600}

@@ -35,10 +35,10 @@ export const MajorSection: FC<TDataMajor> = (dataMajorProps): ReactElement => {
       <div className="py-6 md:py-0 w-full flex flex-col gap-y-6 sm:gap-y-6 lg:justify-between">
         <div className="mx-auto md:mx-0">
           <h2 className="text-sm font-medium">Program Studi</h2>
-          <h1 className="text-[28px] leading-9 font-bold my-1">
+          <h1 className="md:text-2xl text-[28px] leading-9 font-bold my-1">
             {name || 'unknown'}
           </h1>
-          <p className="text-neutral-600 text-sm my-4 text-justify">
+          <p className="text-neutral-600 text-sm md:text-xs lg:text-sm my-4 text-justify">
             {description || 'unknown'}
           </p>
         </div>
@@ -56,14 +56,12 @@ export const MajorSection: FC<TDataMajor> = (dataMajorProps): ReactElement => {
                     alt={`${x.detail}-icon`}
                     className="mr-3"
                   />
-                  <div className="flex flex-row items-center lg:items-start gap-1 lg:flex-col text-neutral-800 justify-center">
-                    <p className="font-bold text-lg lg:text-sm">
-                      {majorDetailsAmount[i] || '-'}
-                    </p>
-                    <p className="text-lg lg:text-sm font-semibold">
-                      {x.detail}
-                    </p>
-                  </div>
+                </div>
+                <div className="flex flex-row items-center lg:items-start gap-1 lg:flex-col text-neutral-800 justify-center">
+                  <p className="font-bold text-lg md:text-sm ">
+                    {majorDetailsAmount[i] || '-'}
+                  </p>
+                  <p className="text-lg md:text-sm font-semibold">{x.detail}</p>
                 </div>
               </div>
             );

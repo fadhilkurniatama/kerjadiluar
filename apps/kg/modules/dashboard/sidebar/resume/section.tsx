@@ -9,7 +9,6 @@ export const ResumeSection: FC = () => {
   const { getDashboardData } = useDashboardData();
 
   const profile = getDashboardData?.profile;
-  //   console.log(getDashboardData);
 
   const ItemAmounts = [
     profile?.finished_subjects,
@@ -37,7 +36,7 @@ export const ResumeSection: FC = () => {
           </div>
           <span className="text-white/75">Pada semester ini</span>
         </div>
-        <div className="absolute -bottom-[216px]  grid grid-cols-2 gap-2 lg:gap-4">
+        <div className="absolute md:right-[10px] lg:right-[50px] -bottom-[216px]  grid grid-cols-2 gap-2 lg:gap-4">
           {resumeItems.map(({ src, title }, index) => {
             return (
               <div

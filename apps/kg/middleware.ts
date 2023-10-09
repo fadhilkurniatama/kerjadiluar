@@ -31,5 +31,6 @@ export const config = {
     '/ruang-diskusi',
     '/semua-fitur',
     '/semua-fitur/:path*',
+    '/penyaluran-kerja',
   ],
 };

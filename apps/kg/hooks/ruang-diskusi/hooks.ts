@@ -35,11 +35,15 @@ import { TMetaErrorResponse, TMetaResponseSingle } from '@kampus-gratis/utils';
 
 export const useGetAllDiscussion = (
   limit: string,
-  order: string
+  order: string,
+  title: string,
+  page: string,
+  session_id?: string
 ): UseQueryResult<TDiscussionResponse> =>
   useQuery({
-    queryKey: ['get-all-discussion', limit, order],
-    queryFn: async () => await getDisscussionRequest(limit, order),
+    queryKey: ['get-all-discussion', limit, order, title, page, session_id],
+    queryFn: async () =>
+      await getDisscussionRequest(limit, order, title, page, session_id),
   });
 
 export const useGetCommentById = (

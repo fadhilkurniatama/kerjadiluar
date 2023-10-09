@@ -1,14 +1,7 @@
 'use client';
 
+import { TMultipleChoiceQuestion } from '../../../../types/quiz';
 import { translateIndex } from '../../../../utils/quizFunction';
-
-type TMultipleChoiceQuestion = {
-  question: string;
-  answers: { id: string; answer: string }[];
-  selectedAnswer: { answer: string | null; status: string };
-  onAnswerClick: (id: string) => void;
-  currentQuestion: number;
-};
 
 const MultipleChoiceQuestion = ({
   question,
@@ -26,7 +19,7 @@ const MultipleChoiceQuestion = ({
         return (
           <label
             key={index}
-            className={`block mb-5 max-w-[550px] w-[80%] py-3 rounded-md font-medium cursor-pointer border-2 tracking-wider ${
+            className={`block mb-5 w-full md:max-w-[550px] md:w-[80%] py-3 rounded-md font-medium cursor-pointer border-2 tracking-wider ${
               selectedAnswer?.answer === answer?.id
                 ? 'bg-primary-500 text-white border-transparent'
                 : 'bg-white text-primary-500 border-primary-500'

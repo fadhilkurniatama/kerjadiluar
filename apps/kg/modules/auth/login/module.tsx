@@ -64,14 +64,12 @@ export const LoginModule: FC = () => {
       }
 
       if (response?.ok) {
-        router.push('./dashboard');
+        router.push('/dashboard');
       } else {
-        console.log(response?.error);
-
         setError(response?.error);
       }
     } catch (e) {
-      console.log(e);
+      // console.log(e);
     }
     setLoading(false);
   });
@@ -81,7 +79,7 @@ export const LoginModule: FC = () => {
       redirect: false,
     });
     if (res?.ok) {
-      router.push('./dashboard');
+      router.push('/dashboard');
     }
   };
 

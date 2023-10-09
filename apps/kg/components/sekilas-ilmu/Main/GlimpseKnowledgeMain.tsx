@@ -21,10 +21,15 @@ import {
 import { AiOutlineSearch } from 'react-icons/ai';
 import { useSession } from 'next-auth/react';
 import { LoadingSpinner } from '@kampus-gratis/components/atoms';
+import { ScrollTopFunction } from '../../../app/utils/scrollTopFunction';
+import { useRecoilState } from 'recoil';
+import { articleSlugState } from '../../../recoil/atoms/article';
+import { TArticleItem } from '../../../types/articles';
+
 export const GlimpseKnowledgeMain: FC = (): ReactElement => {
   // const { data: session, status } = useSession();
   // console.log('session', session, status);
-
+  // const [articleSlug, setArticleSlug] = useRecoilState<string[]>(articleSlugState);
   const router = useRouter();
   const { setArticleData, getArticleData } = useArticleData();
   const [newPage, setNewPage] = useState(1);
@@ -34,18 +39,29 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
 
   // console.log(searchQuery);
 
-  // console.log(getArticleData);
+  console.log(getArticleData);
 
   const searchParams = useSearchParams();
   const page = searchParams.get('page') || '1';
 
   // console.log('page di params', page);
 
-  const { data: articleData, refetch: refetchArticle, isLoading: isLoadingArticle} = useGetArticle(
-    Number(page),
-    5,
-    searchArticle
-  );
+  const {
+    data: articleData,
+    refetch: refetchArticle,
+    isLoading: isLoadingArticle,
+  } = useGetArticle(Number(page), 5, searchArticle);
+
+  // useEffect(() => {
+  //   // Clear the articleSlug before adding new values
+  //   setArticleSlug([]);
+
+  //   articleData?.data?.data?.forEach((element: TArticleItem) => {
+  //     setArticleSlug((prevSlug) => [...prevSlug, element.slug]);
+  //   });
+  // }, [articleData]);
+
+  // console.log(articleSlug)
 
   useEffect(() => {
     setArticleData(articleData as any);
@@ -70,6 +86,7 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
   const handleArticle = (e: any) => {
     setSearchArticle(e.target.value);
     refetchArticle();
+    // router.replace(`/sekilas-ilmu`);
     router.push(`/sekilas-ilmu?page=1`);
   };
 
@@ -100,16 +117,20 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
     router.push(`/sekilas-ilmu/favorite?page=1`);
   };
 
+  ScrollTopFunction();
+
   if (pathname === '/sekilas-ilmu') {
     if (isLoadingArticle) {
       // Data is still loading
-      return <LoadingSpinner/>;
+      return <LoadingSpinner />;
+      return <LoadingSpinner />;
     }
     return (
-      <main className="px-8 pb-20 md:px-14 lg:px-16">
-        <section className="bg-neutral-100 h-[56px] mb-10 mt-10 w-full rounded-md shadow-sm">
+      <main className="pb-20">
+        <section className="bg-neutral-100 h-[56px] mb-10 mt-10 w-5/6 mx-auto rounded-md shadow-sm">
           <div className="flex items-center gap-4 px-4 py-4 md:px-6">
-            <AiOutlineSearch className="text-xl text-neutral-400" />     
+            <AiOutlineSearch className="text-xl text-neutral-400" />
+            <AiOutlineSearch className="text-xl text-neutral-400" />
             <input
               type={'text'}
               className="w-full bg-neutral-100 h-full text-sm  text-neutral-700 focus:outline-none"
@@ -119,21 +140,31 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
             />
           </div>
         </section>
-        <section>
-          <section>
-            <div className="flex gap-x-6">
-              <div>
-                <Link href={'/sekilas-ilmu'} className='text-[#106FA4] text-[16px] font-semibold'>Sekilas Ilmu</Link>
+        <section className="px-6 md:px-14 2xl:px-0">
+          <div className="flex gap-x-6">
+            <div>
+              <Link
+                href={'/sekilas-ilmu'}
+                className="text-[#106FA4] text-[16px] font-semibold"
+                scroll={true}
+              >
+                Sekilas Ilmu
+              </Link>
 
-                <span className="h-[2px] w-full bg-[#106FA4] block rounded-md mt-2 mb-10 mx-auto"></span>
-              </div>
-              <div>
-                <Link href={'/sekilas-ilmu/favorite'} className='text-[#A3A3A3] text-[16px] font-semibold'>Disimpan</Link>
-              </div>
+              <span className="h-[2px] w-full bg-[#106FA4] block rounded-md mt-2 mb-10 mx-auto"></span>
             </div>
-          </section>
+            <div>
+              <Link
+                href={'/sekilas-ilmu/favorite'}
+                className="text-[#A3A3A3] text-[16px] font-semibold"
+                scroll={true}
+              >
+                Disimpan
+              </Link>
+            </div>
+          </div>
         </section>
-        <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 px-6 md:px-14 2xl:px-0">
           {/* <SuspenseError loadingFallback={<CardLoading />}> */}
           {getArticleData?.data?.data?.map((item: any) => (
             <GlimpseKnowledgeCard
@@ -147,30 +178,32 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
           {/* <GlimpseKnowledgeCard /> */}
           {/* </SuspenseError> */}
         </section>
-        {Number(articleData?.data?.max_page) > 0 && Number(articleData?.data?.max_page) <= Number(articleData?.data?.max_page) && (
-          <section>
-            <Pagination
-              onPageChange={handlePageChange}
-              totalPages={Number(articleData?.data?.max_page)}
-              currentPage={Number(page)}
-            />
-          </section>
-        )}
+        {Number(articleData?.data?.max_page) > 0 &&
+          Number(articleData?.data?.max_page) <=
+            Number(articleData?.data?.max_page) && (
+            <section>
+              <Pagination
+                onPageChange={handlePageChange}
+                totalPages={Number(articleData?.data?.max_page)}
+                currentPage={Number(page)}
+              />
+            </section>
+          )}
       </main>
     );
   } else if (pathname === '/sekilas-ilmu/favorite') {
-
     if (favoriteDataisLoading) {
       // Data is still loading
-      return <LoadingSpinner/>;
+      return <LoadingSpinner />;
+      return <LoadingSpinner />;
     }
     // console.log("favorite article", favoriteData);
     return (
-      <main className="px-8 pb-20 md:px-14 lg:px-16">
-        <section className="bg-neutral-100 h-[56px] mb-10 mt-10 w-full rounded-md shadow-sm">
+      <main className="pb-20">
+        <section className="bg-neutral-100 h-[56px] mb-10 mt-10 w-5/6 mx-auto rounded-md shadow-sm">
           <div className="flex items-center gap-4 px-4 py-4 md:px-6">
             <AiOutlineSearch className="text-xl text-neutral-400" />
-          
+
             <input
               type={'text'}
               className="w-full text-sm h-full bg-neutral-100 text-neutral-700 focus:outline-none"
@@ -180,21 +213,28 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
             />
           </div>
         </section>
-        <section>
-        <section>
-            <div className="flex gap-x-6">
-              <div>
-                <Link href={'/sekilas-ilmu'} className='text-[#A3A3A3] text-[16px] font-semibold'>Sekilas Ilmu</Link>
-
-              </div>
-              <div>
-                <Link href={'/sekilas-ilmu/favorite'} className='text-[#106FA4] text-[16px] font-semibold'>Disimpan</Link>
-                <span className="h-[2px] w-full bg-[#106FA4] block rounded-md mt-2 mb-10 mx-auto"></span>
-              </div>
+        <section className="px-6 md:px-14 2xl:px-0">
+          <div className="flex gap-x-6">
+            <div>
+              <Link
+                href={'/sekilas-ilmu'}
+                className="text-[#A3A3A3] text-[16px] font-semibold"
+              >
+                Sekilas Ilmu
+              </Link>
             </div>
-          </section>
+            <div>
+              <Link
+                href={'/sekilas-ilmu/favorite'}
+                className="text-[#106FA4] text-[16px] font-semibold"
+              >
+                Disimpan
+              </Link>
+              <span className="h-[2px] w-full bg-[#106FA4] block rounded-md mt-2 mb-10 mx-auto"></span>
+            </div>
+          </div>
         </section>
-        <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 px-6 md:px-14 2xl:px-0">
           {/* <SuspenseError loadingFallback={<CardLoading />}> */}
           {getArticleFavoriteData?.data?.data?.map((item: any) => {
             // console.log(item.id);
@@ -209,15 +249,28 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
           {/* <GlimpseKnowledgeCard /> */}
           {/* </SuspenseError> */}
         </section>
-        {Number(favoriteData?.data?.max_page) > 0 && Number(favoriteData?.data?.max_page) <= Number(favoriteData?.data?.max_page) &&  (
-        <section>
-          <Pagination
-            onPageChange={handlePageFavoriteChange}
-            totalPages={Number(favoriteData?.data?.max_page)}
-            currentPage={Number(page)}
-          />
-        </section>
-        )}
+        {Number(favoriteData?.data?.max_page) > 0 &&
+          Number(favoriteData?.data?.max_page) <=
+            Number(favoriteData?.data?.max_page) && (
+            <section>
+              <Pagination
+                onPageChange={handlePageFavoriteChange}
+                totalPages={Number(favoriteData?.data?.max_page)}
+                currentPage={Number(page)}
+              />
+            </section>
+          )}
+        {Number(favoriteData?.data?.max_page) > 0 &&
+          Number(favoriteData?.data?.max_page) <=
+            Number(favoriteData?.data?.max_page) && (
+            <section>
+              <Pagination
+                onPageChange={handlePageFavoriteChange}
+                totalPages={Number(favoriteData?.data?.max_page)}
+                currentPage={Number(page)}
+              />
+            </section>
+          )}
       </main>
     );
   } else {

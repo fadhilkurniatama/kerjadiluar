@@ -3,13 +3,7 @@
 import { BsExclamationCircleFill } from 'react-icons/bs';
 import React, { useEffect, useState } from 'react';
 import { useRemainingTimeQuiz } from '../../../../hooks/mystudy/quiz/hook';
-
-type TCountdownTimer = {
-  duration: number;
-  onSubmit: () => void;
-  isAlreadySubmit: boolean;
-  id: string;
-};
+import { TCountdownTimer } from '../../../../types/quiz';
 
 const CountdownTimer: React.FC<TCountdownTimer> = ({
   duration,
@@ -17,7 +11,7 @@ const CountdownTimer: React.FC<TCountdownTimer> = ({
   isAlreadySubmit,
   id,
 }) => {
-  const [remainingTime, setRemainingTime] = useState(0);
+  const [remainingTime, setRemainingTime] = useState(1800);
   const { setRemainingTime: setGlobalRemaingTime } = useRemainingTimeQuiz();
 
   useEffect(() => {
@@ -78,7 +72,7 @@ const CountdownTimer: React.FC<TCountdownTimer> = ({
   };
 
   return (
-    <div>
+    <div className="flex justify-center md:justify-start">
       <div className="text-red-700 bg-red-200 flex gap-2 w-fit py-3 px-5 rounded-lg text-sm items-center">
         <BsExclamationCircleFill className="text-red-700 w-5 h-5" /> Sisa Waktu:{' '}
         {formatTime(remainingTime)}

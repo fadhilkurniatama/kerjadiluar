@@ -10,9 +10,21 @@ export type ReturnTypesPopupGetUser = {
   getPopupUser: TLeaderboard;
 };
 
+export type ReturnTypesFilteredData = {
+  setFilteredData: (val: Filtered) => void;
+  getFilteredData: Filtered;
+};
+
+type Filtered = {
+  code: number;
+  status: string;
+  message: string;
+  data: TLeaderboardItem[];
+};
+
 type TLeaderboardItem = {
   student_id: string;
-  author: AuthorLeaderboard;
+  author: AuthorLeaderboard[];
 };
 
 type AuthorLeaderboard = {

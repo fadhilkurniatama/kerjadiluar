@@ -22,7 +22,7 @@ export const ModuleMyStudyModule: FC<any> = ({ dataParams }): ReactElement => {
     <div className="w-full justify-start md:px-10 lg:px-32 p-2 lg:p-10 mt-4 max-w-[1440px] mx-auto">
       <div className="w-full mb-12">
         <h3 className="text-center text-lg md:text-xl lg:text-[28px] font-extrabold text-neutral-900">
-          {decodeURIComponent(subjectName)}
+          {decodeURIComponent(subjectName as string)}
         </h3>
       </div>
       <div className="flex flex-col gap-y-8">
@@ -42,7 +42,7 @@ export const ModuleMyStudyModule: FC<any> = ({ dataParams }): ReactElement => {
 
               <p className="text-md flex flex-col md:flex-row gap-2 text-gray-600 py-4">
                 Pertemuan {sessionIndex}
-                <span className='max-md:hidden block'>|</span>
+                <span className="max-md:hidden block">|</span>
                 <span className="text-gray-400">{module?.description}</span>
               </p>
               <div className="flex gap-3">

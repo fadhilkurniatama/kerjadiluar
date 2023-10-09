@@ -22,7 +22,6 @@ export const ContentSection = (): ReactElement => {
       <div className="card bg-white  mt-[39px] w-full rounded-[8px] py-10 ">
         <div className="flex justify-between md:px-10 px-5">
           <Filter />
-          <Filter />
         </div>
         <StepRanking />
         <SelfRankingSection />

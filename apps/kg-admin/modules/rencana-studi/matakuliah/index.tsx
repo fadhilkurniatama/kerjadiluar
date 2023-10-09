@@ -9,10 +9,20 @@ import { Button } from '@kampus-gratis/components/atoms';
 import { IconEdit } from "../../../components/icons/ic-edit";
 import { IconDelete } from "../../../components/icons/ic-delete";
 import { IconLock } from "../../../components/icons/ic-lock";
-import { dataMataKuliah } from "./constant";
+import { dataMataKuliah, namaProgramStudi } from "./constant";
+import Dropdown from "apps/kg-admin/components/dropdown/Dropdown";
+import { IconArrowDown } from "apps/kg-admin/components/icons/ic-arrow-down";
+import ButtonPlus from "apps/kg-admin/components/button-plus/ButtonPlus";
+import { useRecoilState } from "recoil";
+import { modalBerhasil, modalOpenState } from "apps/kg-admin/recoil/atoms/rencana-studi";
+import { Modal } from "apps/kg-admin/components/popup/modal";
+import { ModalTambahMatkul } from "./modalTambahMatkul";
+import { ModalPopUpBerhasil } from "../popUpBerhasil";
 
 
 export const MataKuliahSection = () => {
+  const [isModalOpen, setIsModalOpen] = useRecoilState(modalOpenState);
+  const [isModalBerhasilOpen, setIsModalBerhasilOpen] = useRecoilState(modalBerhasil);
 
       const [option, setOption] = useState({
         limit: '5',
@@ -51,7 +61,26 @@ export const MataKuliahSection = () => {
 
     return (
         <div>
-          
+             <div className="flex justify-between w-full bg-neutral-100 mb-5 mt-4">
+        <Dropdown
+          placeholder={namaProgramStudi[0]}
+          dataOptions={namaProgramStudi}
+          reverse={true}
+          textCentre={true}
+          icons={<IconArrowDown />}
+          shadow={false}
+          bold={false}
+        />
+        <div className="flex gap-x-2 justify-end">
+          <ButtonPlus
+            plus={true}
+            title="Mata Kuliah"
+            buttonStyle="px-6 bg-blue-base text-white rounded-md"
+            onClick={() => setIsModalOpen(true)}
+          />
+          <Searchbar placeholder="search" />
+        </div>
+      </div>
       <div className="bg-white p-5 shadow-lg rounded-lg ">
         {' '}
         <ReusableTable
@@ -110,6 +139,18 @@ export const MataKuliahSection = () => {
           currentPage={Number(1)}
         />
       </div>
+      <Modal
+        children={<ModalTambahMatkul/>}
+        lookup={isModalOpen}
+        withClose={true}
+        onClose={() => setIsModalOpen(false)}
+      />
+       <Modal 
+        children={<ModalPopUpBerhasil title="Berhasil Menambahkan Mata Kuliah"/>}
+        lookup={isModalBerhasilOpen}
+        withClose={true}
+        onClose={() => setIsModalBerhasilOpen(false)}
+        />
         </div>
     )
 }

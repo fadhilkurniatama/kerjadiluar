@@ -7,9 +7,19 @@ import { Button } from '@kampus-gratis/components/atoms';
 import { IconEdit } from "../../../components/icons/ic-edit";
 import { IconDelete } from "../../../components/icons/ic-delete";
 import { IconLock } from "../../../components/icons/ic-lock";
+import { ModalDetailKRS } from "../../pengajuan/krs/modalDetail";
+import { Modal } from "apps/kg-admin/components/popup/modal";
+import ButtonPlus from "apps/kg-admin/components/button-plus/ButtonPlus";
+import Searchbar from "apps/kg-admin/components/searchbar/Searchbar";
+import { ModalTambahFakultas } from "./modalTambahFakultas";
+import { ModalPopUpBerhasil } from "../popUpBerhasil";
+import { useRecoilState } from "recoil";
+import { modalBerhasil, modalOpenState } from "apps/kg-admin/recoil/atoms/rencana-studi";
 
 export const FakultasSection = () => {
-   
+  const [isModalOpen, setIsModalOpen] = useRecoilState(modalOpenState);
+  const [isModalBerhasilOpen, setIsModalBerhasilOpen] = useRecoilState(modalBerhasil);
+
       const [option, setOption] = useState({
         limit: '5',
         order: 'LATEST',
@@ -47,7 +57,19 @@ export const FakultasSection = () => {
 
     return (
         <div>
-          
+          <div className="flex justify-between w-full bg-neutral-100 mb-5 ">
+        <h1 className="text-2xl font-bold">Fakultas</h1>
+        <div className="flex gap-x-2">
+          <ButtonPlus
+            plus={true}
+            title="Fakultas"
+            buttonStyle="px-6 bg-blue-base text-white rounded-md"
+            onClick={() => setIsModalOpen(true)}
+          />
+          <Searchbar placeholder="search" />
+        </div>
+       
+      </div>
       <div className="bg-white p-5 shadow-lg rounded-lg ">
         {' '}
         <ReusableTable
@@ -106,6 +128,18 @@ export const FakultasSection = () => {
           currentPage={Number(1)}
         />
       </div>
+      <Modal
+        children={<ModalTambahFakultas/>}
+        lookup={isModalOpen}
+        withClose={true}
+        onClose={() => setIsModalOpen(false)}
+      />
+      <Modal 
+        children={<ModalPopUpBerhasil title="Berhasil Menambahkan Fakultas"/>}
+        lookup={isModalBerhasilOpen}
+        withClose={true}
+        onClose={() => setIsModalBerhasilOpen(false)}
+        />
         </div>
     )
 }

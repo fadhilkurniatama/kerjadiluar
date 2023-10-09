@@ -7,9 +7,22 @@ import { Button } from '@kampus-gratis/components/atoms';
 import { IconEdit } from "../../../components/icons/ic-edit";
 import { IconDelete } from "../../../components/icons/ic-delete";
 import { IconLock } from "../../../components/icons/ic-lock";
-import { dataProgramStudi } from "./constant";
+import { dataProgramStudi, namaFakultas } from "./constant";
+import { ModalTambahProdi } from "./modalTambahProdi";
+import { modalBerhasil, modalOpenState } from "apps/kg-admin/recoil/atoms/rencana-studi";
+import { useRecoilState } from "recoil";
+import { Modal } from "apps/kg-admin/components/popup/modal";
+import Searchbar from "apps/kg-admin/components/searchbar/Searchbar";
+import Dropdown from "apps/kg-admin/components/dropdown/Dropdown";
+import { IconArrowDown } from "apps/kg-admin/components/icons/ic-arrow-down";
+import ButtonPlus from "apps/kg-admin/components/button-plus/ButtonPlus";
+import Popover from "apps/kg-admin/components/popover/Popover";
+import { PopupModal } from "apps/kg-admin/components/popup";
+import { ModalPopUpBerhasil } from "../popUpBerhasil";
 
 export const ProgramStudiSection = () => {
+  const [isModalOpen, setIsModalOpen] = useRecoilState(modalOpenState);
+  const [isModalBerhasilOpen, setIsModalBerhasilOpen] = useRecoilState(modalBerhasil);
 
       const [option, setOption] = useState({
         limit: '5',
@@ -54,7 +67,27 @@ export const ProgramStudiSection = () => {
 
     return (
         <div>
-          
+            
+      <div className="flex justify-between w-full bg-neutral-100 mb-5 mt-4">
+        <Dropdown
+          placeholder={namaFakultas[0]}
+          dataOptions={namaFakultas}
+          reverse={true}
+          textCentre={true}
+          icons={<IconArrowDown />}
+          shadow={false}
+          bold={false}
+        />
+        <div className="flex gap-x-2 justify-end">
+          <ButtonPlus
+            plus={true}
+            title="Prodi"
+            buttonStyle="px-6 bg-blue-base text-white rounded-md"
+            onClick={() => setIsModalOpen(true)}
+          />
+          <Searchbar placeholder="search" />
+        </div>
+      </div>
       <div className="bg-white p-5 shadow-lg rounded-lg ">
         {' '}
         <ReusableTable
@@ -119,6 +152,18 @@ export const ProgramStudiSection = () => {
           currentPage={Number(1)}
         />
       </div>
+      <Modal
+        children={<ModalTambahProdi/>}
+        lookup={isModalOpen}
+        withClose={true}
+        onClose={() => setIsModalOpen(false)}
+      />
+     <Modal 
+        children={<ModalPopUpBerhasil title="Berhasil Menambahkan Program Studi"/>}
+        lookup={isModalBerhasilOpen}
+        withClose={true}
+        onClose={() => setIsModalBerhasilOpen(false)}
+        />
         </div>
     )
 }

@@ -140,7 +140,7 @@ const BaseLayout = ({ children }: TBaseLayout) => {
       </div>
       <section className="bg-neutral-100">
         <div className="absolute right-0 w-[calc(100%-250px)] pl-10  pt-[7%] bg-neutral-100">
-          <div className="max-w-full mt-5 mb-16 pr-10 pl-5 bg-neutral-100">
+          <div className="max-w-full min-h-screen mt-5 mb-16 pr-10 pl-5 bg-neutral-100">
             {children}
           </div>
         </div>

@@ -6,7 +6,7 @@ import { TBreadCrumbProps } from '../../types';
 const Breadcrumb = ({
   items,
   textColor = 'text-[#106FA4]',
-  bgColor = 'bg-white',
+  bgColor = 'bg-neutral-100',
 }: TBreadCrumbProps) => {
   return (
     <div

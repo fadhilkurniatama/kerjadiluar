@@ -12,7 +12,7 @@ const Button = ({ buttonStyle, plus, onClick, children }: TButton) => {
       ) : (
         <span></span>
       )}
-      {title}
+      {children}
     </button>
   );
 };

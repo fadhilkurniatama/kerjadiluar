@@ -24,14 +24,14 @@ export default function TambahArtikelPage() {
             />
             <div className="flex justify-evenly w-full pt-4 space-x-4">
               <div className="inline-block w-full">
-                <InputText placeholder="ex : #tags1" id="tags" title="Tags" />
+                {/* <InputText placeholder="ex : #tags1" id="tags" title="Tags" /> */}
               </div>
               <div className="inline-block w-full">
-                <InputText
+                {/* <InputText
                   placeholder="Masukkan judul artikel"
                   title="Penulis"
                   id="tags"
-                />
+                /> */}
               </div>
             </div>
             <div className="rounded-lg">

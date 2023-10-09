@@ -1,25 +1,15 @@
 "use client"
-import Breadcrumb from "../../../components/breadcrumb/Breadcrumb";
-import Searchbar from "../../../components/searchbar/Searchbar";
 import { ReusableTable } from "apps/kg-admin/components/reusable-table/reusable-table";
 import { dataFakultas } from "./constant";
-import { BsCheckCircleFill, BsFillXCircleFill } from "react-icons/bs";
-import Pagination from "apps/kg/components/general/pagination";
+import Pagination from "../../../../kg/components/general/pagination";
 import { useState } from "react";
 import { Button } from '@kampus-gratis/components/atoms';
-import { IconEdit } from "apps/kg-admin/components/icons/ic-edit";
-import { IconDelete } from "apps/kg-admin/components/icons/ic-delete";
-import { IconLock } from "apps/kg-admin/components/icons/ic-lock";
+import { IconEdit } from "../../../components/icons/ic-edit";
+import { IconDelete } from "../../../components/icons/ic-delete";
+import { IconLock } from "../../../components/icons/ic-lock";
 
 export const FakultasSection = () => {
-    const FakultasBreadCrumb = [
-        {
-          name: 'Rencana Studi',
-          link: '/rencana-studi',
-        },
-        { name: 'Fakultas', link: '/rencana-studi/fakultas' },
-      ];
-
+   
       const [option, setOption] = useState({
         limit: '5',
         order: 'LATEST',

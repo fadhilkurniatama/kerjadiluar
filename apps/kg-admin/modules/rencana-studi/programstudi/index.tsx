@@ -1,14 +1,12 @@
 "use client"
-import Breadcrumb from "../../../components/breadcrumb/Breadcrumb";
-import Searchbar from "../../../components/searchbar/Searchbar";
-import { ReusableTable } from "apps/kg-admin/components/reusable-table/reusable-table";
-import { BsCheckCircleFill, BsFillXCircleFill } from "react-icons/bs";
-import Pagination from "apps/kg/components/general/pagination";
+
+import { ReusableTable } from "../../../components/reusable-table/reusable-table";
+import Pagination from "../../../../kg/components/general/pagination";
 import { useState } from "react";
 import { Button } from '@kampus-gratis/components/atoms';
-import { IconEdit } from "apps/kg-admin/components/icons/ic-edit";
-import { IconDelete } from "apps/kg-admin/components/icons/ic-delete";
-import { IconLock } from "apps/kg-admin/components/icons/ic-lock";
+import { IconEdit } from "../../../components/icons/ic-edit";
+import { IconDelete } from "../../../components/icons/ic-delete";
+import { IconLock } from "../../../components/icons/ic-lock";
 import { dataProgramStudi } from "./constant";
 
 export const ProgramStudiSection = () => {

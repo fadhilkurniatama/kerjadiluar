@@ -104,7 +104,7 @@ export const QuizScoreModule: FC<Props> = ({ id }): ReactElement => {
           </section>
           <section className=" w-full flex justify-center gap-y-5 lg:justify-end mt-10 flex-wrap lg:flex-nowrap gap-x-5 ">
             <div className="w-full lg:w-80 ">
-              <Link href={`${riwayatPath}`}>
+              <Link href={`${riwayatPath}?total_question=${totalQuestion}`}>
                 <button
                   type="button"
                   className="text-primary-500 border-2 border-primary-500 bg-white hover:bg-neutral-50 w-full h-12 rounded-md shadow-sm font-bold transition-colors ease-out duration-300"

@@ -1,4 +1,9 @@
-import { TLoginPayload, TLoginResponse, TRefreshTokenPayload, TRefreshTokenResponse } from '../../types';
+import {
+  TLoginPayload,
+  TLoginResponse,
+  TRefreshTokenPayload,
+  TRefreshTokenResponse,
+} from '../../types';
 import { api } from '../../config/apiConfig';
 
 export const loginRequest = async (
@@ -12,7 +17,7 @@ export const refreshTokenRequest = async (
   payload?: TRefreshTokenPayload
 ): Promise<TRefreshTokenResponse> => {
   const { data } = await api.post<TRefreshTokenResponse>(
-    'v1/auth/refresh',
+    '/auth/refresh',
     payload
   );
   return data;

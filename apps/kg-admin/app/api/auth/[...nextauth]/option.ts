@@ -29,7 +29,7 @@ export const authOptions: NextAuthOptions = {
           const data = await loginRequest({
             email: credentials?.email,
             password: credentials?.password,
-            role: "ADMIN"
+            role: 'ADMIN',
           });
           return data;
         } catch (error: any) {

@@ -1,30 +1,182 @@
-[{"name":"Mariam Rentoll","tanggal_pengajuan":"1/23/2023","email":"mrentoll0@phpbb.com"},
-{"name":"Cherise Sheirlaw","tanggal_pengajuan":"10/12/2022","email":"csheirlaw1@apple.com"},
-{"name":"Ciro Sussex","tanggal_pengajuan":"1/20/2023","email":"csussex2@psu.edu"},
-{"name":"Nickie Lowth","tanggal_pengajuan":"10/10/2022","email":"nlowth3@google.com.br"},
-{"name":"Cherrita Cherrett","tanggal_pengajuan":"4/22/2023","email":"ccherrett4@vimeo.com"},
-{"name":"Oralie MacKartan","tanggal_pengajuan":"6/27/2023","email":"omackartan5@cpanel.net"},
-{"name":"Chadd Hodgen","tanggal_pengajuan":"4/2/2023","email":"chodgen6@ucsd.edu"},
-{"name":"Bert Scales","tanggal_pengajuan":"5/6/2023","email":"bscales7@joomla.org"},
-{"name":"Robin Rowntree","tanggal_pengajuan":"12/29/2022","email":"rrowntree8@ed.gov"},
-{"name":"Man Brill","tanggal_pengajuan":"4/24/2023","email":"mbrill9@icq.com"},
-{"name":"Nesta Menichini","tanggal_pengajuan":"9/8/2023","email":"nmenichinia@netlog.com"},
-{"name":"Constancy Danne","tanggal_pengajuan":"2/19/2023","email":"cdanneb@japanpost.jp"},
-{"name":"Eve Gooda","tanggal_pengajuan":"3/10/2023","email":"egoodac@ucsd.edu"},
-{"name":"Brigitte Sloane","tanggal_pengajuan":"6/13/2023","email":"bsloaned@myspace.com"},
-{"name":"Chris Inggall","tanggal_pengajuan":"7/30/2023","email":"cinggalle@wordpress.org"},
-{"name":"Don Grebner","tanggal_pengajuan":"11/10/2022","email":"dgrebnerf@sciencedaily.com"},
-{"name":"Hendrik Manger","tanggal_pengajuan":"2/27/2023","email":"hmangerg@amazon.de"},
-{"name":"Lydon Harriday","tanggal_pengajuan":"9/18/2023","email":"lharridayh@huffingtonpost.com"},
-{"name":"Tamiko Rumming","tanggal_pengajuan":"4/8/2023","email":"trummingi@wisc.edu"},
-{"name":"Winny Simone","tanggal_pengajuan":"4/30/2023","email":"wsimonej@stanford.edu"},
-{"name":"Bruce Arendt","tanggal_pengajuan":"4/10/2023","email":"barendtk@google.com.br"},
-{"name":"Ddene Breawood","tanggal_pengajuan":"6/9/2023","email":"dbreawoodl@webeden.co.uk"},
-{"name":"Lacie Konke","tanggal_pengajuan":"6/15/2023","email":"lkonkem@123-reg.co.uk"},
-{"name":"Dolorita Sancias","tanggal_pengajuan":"11/22/2022","email":"dsanciasn@privacy.gov.au"},
-{"name":"Allina Yearby","tanggal_pengajuan":"10/27/2022","email":"ayearbyo@constantcontact.com"},
-{"name":"Welbie Bunner","tanggal_pengajuan":"4/21/2023","email":"wbunnerp@sun.com"},
-{"name":"Nero Toolan","tanggal_pengajuan":"3/25/2023","email":"ntoolanq@ovh.net"},
-{"name":"Britt Pitcock","tanggal_pengajuan":"6/7/2023","email":"bpitcockr@hao123.com"},
-{"name":"Christiana Beaument","tanggal_pengajuan":"12/23/2022","email":"cbeauments@domainmarket.com"},
-{"name":"Julius Batrim","tanggal_pengajuan":"11/17/2022","email":"jbatrimt@shareasale.com"}]
+[
+  {
+    "name": "Renato Northern",
+    "program_studi": "porta volutpat",
+    "nim": 985277,
+    "status": "DITOLAK"
+  },
+  {
+    "name": "Dion Jacquemet",
+    "program_studi": "ultrices posuere cubilia",
+    "nim": 398158,
+    "status": "BELUM DISETUJUI"
+  },
+  {
+    "name": "Oberon Hutchinson",
+    "program_studi": "risus",
+    "nim": 791593,
+    "status": "DITOLAK"
+  },
+  {
+    "name": "Neddie Thaine",
+    "program_studi": "lacus at turpis",
+    "nim": 611930,
+    "status": "DITOLAK"
+  },
+  {
+    "name": "Marylynne Maharg",
+    "program_studi": "pede lobortis",
+    "nim": 234806,
+    "status": "DITOLAK"
+  },
+  {
+    "name": "Christabella Wrighton",
+    "program_studi": "cras non",
+    "nim": 573773,
+    "status": "DISETUJUI"
+  },
+  {
+    "name": "Fidelio Guillford",
+    "program_studi": "velit",
+    "nim": 461694,
+    "status": "DITOLAK"
+  },
+  {
+    "name": "Camey Storah",
+    "program_studi": "cum sociis",
+    "nim": 758027,
+    "status": "BELUM DISETUJUI"
+  },
+  {
+    "name": "Vida Bootell",
+    "program_studi": "id lobortis",
+    "nim": 385092,
+    "status": "BELUM DISETUJUI"
+  },
+  {
+    "name": "Nealy Naerup",
+    "program_studi": "magna at nunc",
+    "nim": 652458,
+    "status": "BELUM DISETUJUI"
+  },
+  {
+    "name": "Leandra Thomton",
+    "program_studi": "arcu",
+    "nim": 809229,
+    "status": "BELUM DISETUJUI"
+  },
+  {
+    "name": "Vassily Dartan",
+    "program_studi": "nullam",
+    "nim": 891896,
+    "status": "DISETUJUI"
+  },
+  {
+    "name": "Marga Kleinmintz",
+    "program_studi": "at diam",
+    "nim": 183944,
+    "status": "BELUM DISETUJUI"
+  },
+  {
+    "name": "Lanae Madigan",
+    "program_studi": "ipsum dolor",
+    "nim": 291865,
+    "status": "BELUM DISETUJUI"
+  },
+  {
+    "name": "Gib Kinnett",
+    "program_studi": "risus",
+    "nim": 771363,
+    "status": "DITOLAK"
+  },
+  {
+    "name": "Bond Haddick",
+    "program_studi": "donec dapibus duis",
+    "nim": 750545,
+    "status": "BELUM DISETUJUI"
+  },
+  {
+    "name": "Kirsten Abate",
+    "program_studi": "fusce",
+    "nim": 515954,
+    "status": "DITOLAK"
+  },
+  {
+    "name": "Margalit Weine",
+    "program_studi": "penatibus",
+    "nim": 953308,
+    "status": "BELUM DISETUJUI"
+  },
+  {
+    "name": "Venus Chamberlen",
+    "program_studi": "lobortis convallis tortor",
+    "nim": 729717,
+    "status": "DITOLAK"
+  },
+  {
+    "name": "Louis Smartman",
+    "program_studi": "aliquet massa id",
+    "nim": 687370,
+    "status": "BELUM DISETUJUI"
+  },
+  {
+    "name": "Vasilis Pistol",
+    "program_studi": "nec",
+    "nim": 520395,
+    "status": "DISETUJUI"
+  },
+  {
+    "name": "Enrichetta Pomeroy",
+    "program_studi": "mollis molestie",
+    "nim": 820824,
+    "status": "DISETUJUI"
+  },
+  {
+    "name": "Marcel Westall",
+    "program_studi": "sapien",
+    "nim": 933998,
+    "status": "DITOLAK"
+  },
+  {
+    "name": "Tabbie Kynson",
+    "program_studi": "eget",
+    "nim": 342562,
+    "status": "BELUM DISETUJUI"
+  },
+  {
+    "name": "Odele Fairbridge",
+    "program_studi": "in faucibus",
+    "nim": 587375,
+    "status": "DITOLAK"
+  },
+  {
+    "name": "Armin Fish",
+    "program_studi": "cum sociis",
+    "nim": 292917,
+    "status": "DITOLAK"
+  },
+  {
+    "name": "Alexi Poynter",
+    "program_studi": "quis",
+    "nim": 551370,
+    "status": "DITOLAK"
+  },
+  {
+    "name": "Stanford Rutherfoord",
+    "program_studi": "imperdiet nullam",
+    "nim": 890157,
+    "status": "BELUM DISETUJUI"
+  },
+  {
+    "name": "Madelon Butler-Bowdon",
+    "program_studi": "in sagittis",
+    "nim": 364609,
+    "status": "DITOLAK"
+  },
+  {
+    "name": "Cynthea Bielfeld",
+    "program_studi": "nunc proin",
+    "nim": 117539,
+    "status": "DITOLAK"
+  }
+]

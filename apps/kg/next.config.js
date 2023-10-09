@@ -19,8 +19,10 @@ const nextConfig = {
       'res.cloudinary.com',
       'lh3.googleusercontent.com',
       'picsum.photos',
+      'images.unsplash.com',
     ],
   },
+  reactStrictMode: false,
 };
 
 const plugins = [

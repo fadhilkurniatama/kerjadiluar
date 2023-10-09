@@ -1,3 +1,4 @@
+'use client';
 import BaseLayout from '../../modules/base/BaseLayout';
 import React from 'react';
 

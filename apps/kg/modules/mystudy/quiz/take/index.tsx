@@ -162,7 +162,7 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
 
     mutate(answers, {
       onSuccess: () => {
-        router.push(`${pathname}?total_question=${lengthQuestion}/nilai-quiz`);
+        router.push(`${pathname}/nilai-quiz?total_question=${lengthQuestion}`);
       },
     });
     setPopUpSubmit(false);

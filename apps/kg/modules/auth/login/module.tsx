@@ -64,7 +64,7 @@ export const LoginModule: FC = () => {
       }
 
       if (response?.ok) {
-        router.push('./sekilas-ilmu');
+        router.push('./dashboard');
       } else {
         setError(response?.error);
       }
@@ -79,7 +79,7 @@ export const LoginModule: FC = () => {
       redirect: false,
     });
     if (res?.ok) {
-      router.push('./sekilas-ilmu');
+      router.push('./dashboard');
     }
   };
 

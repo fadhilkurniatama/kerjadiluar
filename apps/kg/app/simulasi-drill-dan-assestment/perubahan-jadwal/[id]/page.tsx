@@ -11,6 +11,7 @@ type Tparams = {
 
 const RescheduleSimulation = ({ params }: Tparams): ReactElement => {
   const { id } = params;
+  // console.log(id)
   return <RescheduleModule />;
 };
 

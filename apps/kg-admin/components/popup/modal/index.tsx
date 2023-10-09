@@ -1,9 +1,7 @@
 /* eslint-disable react/jsx-no-useless-fragment */
 import Image from 'next/image';
 import { FC, Fragment, ReactElement } from 'react';
-import { AiOutlineClose } from 'react-icons/ai';
 import { TModalProps } from '../type';
-import { Button } from '@kampus-gratis/components/atoms';
 
 export const Modal: FC<TModalProps> = ({
   title,
@@ -12,9 +10,7 @@ export const Modal: FC<TModalProps> = ({
   lookup,
   hasButton,
   hasImage,
-  withClose,
   widthModal,
-  onClose,
 }): ReactElement => {
   return (
     <Fragment>
@@ -45,14 +41,6 @@ export const Modal: FC<TModalProps> = ({
                         alt={'Logo kg'}
                         loading="lazy"
                       />
-                    )}
-                    {withClose && (
-                      <Button type="button" onClick={onClose} className="p-2">
-                        <AiOutlineClose
-                          role="button"
-                          className="text-2xl font-bold cursor-pointer text-neutral-400"
-                        />
-                      </Button>
                     )}
                   </div>
                   <div className="mt-3 text-center sm:mt-0 sm:text-left">

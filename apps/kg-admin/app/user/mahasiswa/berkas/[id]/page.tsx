@@ -1,8 +1,8 @@
 'use client';
 import { FC, ReactElement } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
-import BaseLayout from '../../../../modules/base/BaseLayout';
-import Breadcrumb from '../../../../components/breadcrumb/Breadcrumb';
+import BaseLayout from '../../../../../modules/base/BaseLayout';
+import Breadcrumb from '../../../../../components/breadcrumb/Breadcrumb';
 
 const LihatBerkas: FC = (): ReactElement => {
   const userAdminPageBC = [

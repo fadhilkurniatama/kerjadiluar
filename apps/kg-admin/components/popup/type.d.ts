@@ -5,9 +5,7 @@ export type TModalProps = {
   hasButton?: boolean;
   hasImage?: boolean;
   lookup: boolean;
-  withClose?: boolean;
   widthModal?: string;
-  onClose?: MouseEventHandler<HTMLDivElement | HTMLSpanElement | SVGElement>;
 };
 
 export type TPopupModalProps = {

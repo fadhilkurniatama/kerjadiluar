@@ -4,8 +4,8 @@ import Searchbar from "../../../components/searchbar/Searchbar";
 import { ReusableTable } from "../../../components/reusable-table/reusable-table";
 import { BsCheckCircleFill, BsFillXCircleFill } from "react-icons/bs";
 import Pagination from "../../../../kg/components/general/pagination";
-import { useState } from "react";
-import { Button } from '@kampus-gratis/components/atoms';
+import { useEffect, useState } from "react";
+import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { IconEdit } from "../../../components/icons/ic-edit";
 import { IconDelete } from "../../../components/icons/ic-delete";
 import { IconLock } from "../../../components/icons/ic-lock";
@@ -20,6 +20,7 @@ import { ModalTambahMatkul } from "./modalTambahMatkul";
 import { ModalPopUpBerhasil } from "../fakultas/popUp/popUpBerhasil";
 import { ModalPopUpConfirmation } from "./popUp/popUpConfirmation";
 import { ModalPopUpDelete } from "./popUp/popUpDelete";
+import { useGetMajor, useGetSubject, useMajorData, useSubjectData } from "apps/kg-admin/hooks/rencana-studi/hook";
 
 
 export const MataKuliahSection = () => {
@@ -27,6 +28,36 @@ export const MataKuliahSection = () => {
   const [isModalBerhasilOpen, setIsModalBerhasilOpen] = useRecoilState(modalBerhasil);
   const [isModalConfirmOpen, setIsModalConfirmOpen] = useRecoilState(modalConfirmation);
   const [isModalDeleteOpen, setIsModalDeleteOpen] = useRecoilState(modalDelete);
+
+  const defaultPlaceholder = "Major Name";
+const defaultDataOptions = ["Major Name"];
+
+  const { setMajorData, getMajorData } = useMajorData();
+  const { data: majorData, refetch: refecthMajor, isLoading: isLoadingMajor } = useGetMajor();
+
+  useEffect(() => {
+    setMajorData(majorData as any);
+  }, [majorData, setMajorData]);
+
+
+  
+  const { setSubjectData, getSubjectData } = useSubjectData();
+  const { data: subjectData, refetch: refecthSubject, isLoading: isLoadingSubject } = useGetSubject();
+
+  useEffect(() => {
+    setSubjectData(subjectData as any);
+  }, [subjectData, setSubjectData]);
+  // console.log(getMajorData);
+  
+
+
+
+
+
+
+
+  const MajorName = majorData?.data.map(item => item.name)
+
 
       const [option, setOption] = useState({
         limit: '5',
@@ -63,13 +94,19 @@ export const MataKuliahSection = () => {
         // router.push(`/ruang-diskusi?page=${page}`);
       };
 
+      if (isLoadingMajor) {
+        return (
+          <LoadingSpinner/>
+        )
+      }
+
     return (
         <div>
              <div className="flex justify-between w-full bg-neutral-100 mb-5 mt-4">
         <Dropdown
-          placeholder={namaProgramStudi[0]}
-          dataOptions={namaProgramStudi}
-          reverse={true}
+          placeholder={MajorName?.[0] || defaultPlaceholder}
+          dataOptions={MajorName || defaultDataOptions}
+          reverse={false}
           textCentre={true}
           icons={<IconArrowDown />}
           shadow={false}
@@ -94,7 +131,7 @@ export const MataKuliahSection = () => {
           className="rounded-md"
         //   MainTableSort={handleSort}
         >
-          {dataMataKuliah?.map((data, index) => {
+          {getSubjectData?.data?.map((data, index) => {
             return (
               <tr key={index} className="border-b">
                 <td className="text-center">
@@ -104,18 +141,18 @@ export const MataKuliahSection = () => {
                 </td>
                 <td>
                   <div className="flex justify-center items-center py-2">
-                    {data.Kode_Mata_Kuliah}
+                    {data?.subject_code}
                   </div>
                 </td>
                 <td>
                   <div className="flex justify-center items-center py-2">
-                    {data.Nama_Mata_Kuliah}
+                    {data?.name}
                   </div>
                 </td>
                 <td>
                   <div className="flex justify-center items-center py-2 ">
                     {/* {formatTime(data.created_at).formatedDate} */}
-                    {data.Program_Studi}
+                    {/* {data.Program_Studi} */} Nama Prodi
                   </div>
                 </td>
                 <td>

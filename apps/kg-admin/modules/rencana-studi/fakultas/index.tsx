@@ -2,8 +2,8 @@
 import { ReusableTable } from "apps/kg-admin/components/reusable-table/reusable-table";
 import { dataFakultas } from "./constant";
 import Pagination from "../../../../kg/components/general/pagination";
-import { useState } from "react";
-import { Button } from '@kampus-gratis/components/atoms';
+import { useEffect, useState } from "react";
+import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { IconEdit } from "../../../components/icons/ic-edit";
 import { IconDelete } from "../../../components/icons/ic-delete";
 import { IconLock } from "../../../components/icons/ic-lock";
@@ -17,12 +17,21 @@ import { useRecoilState } from "recoil";
 import { modalBerhasil, modalConfirmation, modalDelete, modalOpenState } from "apps/kg-admin/recoil/atoms/rencana-studi";
 import { ModalPopUpConfirmation } from "./popUp/popUpConfirmation";
 import { ModalPopUpDelete } from "./popUp/popUpDelete";
+import { useFacultyData, useGetFaculty } from "apps/kg-admin/hooks/rencana-studi/hook";
 
 export const FakultasSection = () => {
   const [isModalOpen, setIsModalOpen] = useRecoilState(modalOpenState);
   const [isModalBerhasilOpen, setIsModalBerhasilOpen] = useRecoilState(modalBerhasil);
   const [isModalConfirmOpen, setIsModalConfirmOpen] = useRecoilState(modalConfirmation);
   const [isModalDeleteOpen, setIsModalDeleteOpen] = useRecoilState(modalDelete);
+
+  const { setFacultyData, getFacultyData } = useFacultyData();
+  const { data, refetch, isLoading } = useGetFaculty();
+  
+
+  useEffect(() => {
+    setFacultyData(data as any);
+  }, [data, setFacultyData]);
 
       const [option, setOption] = useState({
         limit: '5',
@@ -59,6 +68,12 @@ export const FakultasSection = () => {
         // router.push(`/ruang-diskusi?page=${page}`);
       };
 
+      if (isLoading) {
+        return (
+          <LoadingSpinner/>
+        )
+      }
+
     return (
         <div>
           <div className="flex justify-between w-full bg-neutral-100 mb-5 ">
@@ -83,7 +98,7 @@ export const FakultasSection = () => {
           className="rounded-md"
         //   MainTableSort={handleSort}
         >
-          {dataFakultas?.map((data, index) => {
+          {getFacultyData?.data?.map((data, index) => {
             return (
               <tr key={index} className="border-b">
                 <td className="text-center">
@@ -93,18 +108,18 @@ export const FakultasSection = () => {
                 </td>
                 <td>
                   <div className="flex justify-center items-center py-2">
-                    {data.ID_Fakultas}
+                    {data?.id}
                   </div>
                 </td>
                 <td>
                   <div className="flex justify-center items-center py-2">
-                    {data.Nama_Fakultas}
+                    {data?.name}
                   </div>
                 </td>
                 <td>
                   <div className="flex justify-center items-center py-2 ">
                     {/* {formatTime(data.created_at).formatedDate} */}
-                    {data.Jumlah_Prodi} Prodi
+                    {data?.major_count} Prodi
                   </div>
                 </td>
                 <td>

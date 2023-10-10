@@ -7,8 +7,11 @@ import InputJPG from 'apps/kg-admin/components/input/jpg/InputJPG';
 import { ModalPopUpBerhasil } from '../../fakultas/popUp/popUpBerhasil';
 import { useRecoilState } from 'recoil';
 import { modalBerhasil, modalOpenState } from 'apps/kg-admin/recoil/atoms/rencana-studi';
+import { UploadField } from '@kampus-gratis/components/atoms';
+import { useForm } from 'react-hook-form';
 
 export const ModalTambahProdi = () => {
+  const {control} = useForm();
     const [isModalOpen, setIsModalOpen] = useRecoilState(modalOpenState);
   const [isModalBerhasilOpen, setIsModalBerhasilOpen] = useRecoilState(modalBerhasil);
 
@@ -17,7 +20,7 @@ export const ModalTambahProdi = () => {
       <div className="w-full pb-3 flex flex-col gap-y-4 font">
       <InputText placeholder="Nama Program Studi" id='nama-prodi' name='nama-prodi' title='Nama Program Studi' onChange={(e) => {}}/>
       <InputText placeholder="Nama Kaprodi" id='nama-kaprodi' name='nama-kaprodi' title='Nama Kaprodi' onChange={(e) => {}}/>
-      <InputJPG id='gambar-prodi' title='Gambar Prodi' htmlfor='gambar-prodi'/>
+      <UploadField name='gambar-prodi' variant='md' control={control} accepted='.jpg' label='Gambar' required/>
       </div>
       <div className="w-full">
        

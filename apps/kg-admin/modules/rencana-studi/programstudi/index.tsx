@@ -2,8 +2,8 @@
 
 import { ReusableTable } from "../../../components/reusable-table/reusable-table";
 import Pagination from "../../../../kg/components/general/pagination";
-import { useState } from "react";
-import { Button } from '@kampus-gratis/components/atoms';
+import { useEffect, useState } from "react";
+import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { IconEdit } from "../../../components/icons/ic-edit";
 import { IconDelete } from "../../../components/icons/ic-delete";
 import { IconLock } from "../../../components/icons/ic-lock";
@@ -21,12 +21,48 @@ import { PopupModal } from "apps/kg-admin/components/popup";
 import { ModalPopUpBerhasil } from "../fakultas/popUp/popUpBerhasil";
 import { ModalPopUpConfirmation } from "./popUp/popUpConfirmation";
 import { ModalPopUpDelete } from "./popUp/popUpDelete";
+import { useFacultyData, useGetFaculty, useGetMajor, useMajorData } from "apps/kg-admin/hooks/rencana-studi/hook";
 
 export const ProgramStudiSection = () => {
   const [isModalOpen, setIsModalOpen] = useRecoilState(modalOpenState);
   const [isModalBerhasilOpen, setIsModalBerhasilOpen] = useRecoilState(modalBerhasil);
   const [isModalConfirmOpen, setIsModalConfirmOpen] = useRecoilState(modalConfirmation);
   const [isModalDeleteOpen, setIsModalDeleteOpen] = useRecoilState(modalDelete);
+
+const defaultPlaceholder = "Faculty Name";
+const defaultDataOptions = ["Faculty Name"];
+
+  const { setFacultyData, getFacultyData } = useFacultyData();
+  const { data: facultyData, refetch: refecthFaculty, isLoading: isLoadingFaculty } = useGetFaculty();
+
+  useEffect(() => {
+    setFacultyData(facultyData as any);
+  }, [facultyData, setFacultyData]);
+
+  const { setMajorData, getMajorData } = useMajorData();
+  const { data: majorData, refetch: refecthMajor, isLoading: isLoadingMajor } = useGetMajor();
+
+  useEffect(() => {
+    setMajorData(majorData as any);
+  }, [majorData, setMajorData]);
+
+  // console.log(getMajorData);
+  
+
+
+
+
+
+
+
+  const facultyName = facultyData?.data.map(item => item.name)
+
+  console.log(getFacultyData);
+  
+
+
+  
+
 
       const [option, setOption] = useState({
         limit: '5',
@@ -69,14 +105,20 @@ export const ProgramStudiSection = () => {
         // router.push(`/ruang-diskusi?page=${page}`);
       };
 
+      if (isLoadingFaculty) {
+        return (
+          <LoadingSpinner/>
+        )
+      }
+
     return (
         <div>
             
       <div className="flex justify-between w-full bg-neutral-100 mb-5 mt-4">
         <Dropdown
-          placeholder={namaFakultas[0]}
-          dataOptions={namaFakultas}
-          reverse={true}
+         placeholder={facultyName?.[0] || defaultPlaceholder}
+         dataOptions={facultyName || defaultDataOptions}
+         reverse={false}
           textCentre={true}
           icons={<IconArrowDown />}
           shadow={false}
@@ -101,7 +143,7 @@ export const ProgramStudiSection = () => {
           className="rounded-md"
         //   MainTableSort={handleSort}
         >
-          {dataProgramStudi?.map((data, index) => {
+          {getMajorData?.data?.map((data, index) => {
             return (
               <tr key={index} className="border-b">
                 <td className="text-center">
@@ -111,24 +153,24 @@ export const ProgramStudiSection = () => {
                 </td>
                 <td>
                   <div className="flex justify-center items-center py-2">
-                    {data.ID_Progam_Studi}
+                    {data?.id}
                   </div>
                 </td>
                 <td>
                   <div className="flex justify-center items-center py-2">
-                    {data.Nama_Progam_Studi}
+                    {data.name}
                   </div>
                 </td>
                 <td>
                   <div className="flex justify-center items-center py-2 ">
                     {/* {formatTime(data.created_at).formatedDate} */}
-                    {data.Fakultas}
+                    {data.degree}
                   </div>
                 </td>
                 <td>
                   <div className="flex justify-center items-center py-2 ">
                     {/* {formatTime(data.created_at).formatedDate} */}
-                    {data.Jumlah_Sks} SKS
+                    {data.subject_count} SKS
                   </div>
                 </td>
                 <td>
@@ -157,10 +199,12 @@ export const ProgramStudiSection = () => {
         />
       </div>
       <Modal
-        children={<ModalTambahProdi/>}
+        children={<ModalTambahProdi />}
         lookup={isModalOpen}
         withClose={true}
-        onClose={() => setIsModalOpen(false)}
+        onClose={() => setIsModalOpen(false)
+        
+        }
       />
      <Modal 
         children={<ModalPopUpBerhasil title="Berhasil Menambahkan Program Studi"/>}

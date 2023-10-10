@@ -7,8 +7,11 @@ import InputJPG from 'apps/kg-admin/components/input/jpg/InputJPG';
 import { ModalPopUpBerhasil } from '../../fakultas/popUp/popUpBerhasil';
 import { useRecoilState } from 'recoil';
 import { modalBerhasil, modalOpenState } from 'apps/kg-admin/recoil/atoms/rencana-studi';
+import { UploadField } from '@kampus-gratis/components/atoms';
+import { useForm } from 'react-hook-form';
 
 export const ModalTambahMatkul = () => {
+  const {control} = useForm();
     const [isModalOpen, setIsModalOpen] = useRecoilState(modalOpenState);
   const [isModalBerhasilOpen, setIsModalBerhasilOpen] = useRecoilState(modalBerhasil);
 
@@ -19,7 +22,7 @@ export const ModalTambahMatkul = () => {
       <InputText placeholder="Nama Mata Kuliah" id='nama-matkul' name='nama-matkul' title='Nama Mata Kuliah' onChange={(e) => {}}/>
       <InputText placeholder="Jumlah SKS" id='jumlah-sks' name='jumlah-sks' title='Jumlah SKS' onChange={(e) => {}}/>
       <InputText placeholder="Deskripsi" id='deskripsi' name='deskripsi' title='Deskripsi' onChange={(e) => {}}/>
-      <InputJPG id='gambar-prodi' title='Gambar Prodi' htmlfor='gambar-prodi'/>
+      <UploadField name='gambar-matkul' variant='md' control={control} accepted='.jpg' label='Gambar' required/>
       <InputText placeholder="Indikator" id='indikator' name='indikator' title='Indikator' onChange={(e) => {}}/>
       <InputText placeholder="Pengalaman Pembelajaran" id='pengalaman-pembelajaran' name='pengalaman-pembelajaran' title='Pengalaman Pembelajaran' onChange={(e) => {}}/>
       <InputText placeholder="Materi Ajar" id='materi-ajar' name='materi-ajar' title='Materi Ajar' onChange={(e) => {}}/>

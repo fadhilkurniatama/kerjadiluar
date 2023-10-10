@@ -33,6 +33,8 @@ export const ProgressSection: FC = (): ReactElement => {
             {subjectProgress?.dataSubjects
               ?.slice(0, lengthData)
               ?.map((subject, i) => {
+                const subjectName = subject.name;
+                const subjectId = subject.id;
                 return (
                   <div
                     key={i}
@@ -71,9 +73,12 @@ export const ProgressSection: FC = (): ReactElement => {
                         </div>
                       </div>
                       {subject?.progress_percentage < 100 ? (
-                        <button className="bg-primary-500 w-fit h-fit text-white text-sm font-medium px-5 py-2 hover:bg-primary-600 transition-colors ease-in-out duration-300 rounded-md justify-self-end">
+                        <Link
+                          href={`/studi-ku/${subjectName}/${subjectId}`}
+                          className="bg-primary-500 w-fit h-fit text-white text-sm font-medium px-5 py-2 hover:bg-primary-600 transition-colors ease-in-out duration-300 rounded-md justify-self-end"
+                        >
                           Lanjut Belajar
-                        </button>
+                        </Link>
                       ) : (
                         <button
                           disabled

@@ -3,6 +3,7 @@ import React from 'react';
 import { SectionSertificate } from './section/index';
 import { UploadField } from '@kampus-gratis/components/atoms';
 import { useForm } from 'react-hook-form';
+import { FileUploader } from '../../../components/fileuploader';
 export const SertifikatModule = () => {
   const { control } = useForm();
   const orang = [
@@ -29,15 +30,8 @@ export const SertifikatModule = () => {
   return (
     <div className="flex flex-col bg-white rounded-md py-4 px-5 gap-5">
       <SectionSertificate fakultas={fakultas} prodi={prodi} name={orang} />
-      <div className="w-full">
-        <UploadField
-          variant="md"
-          control={control}
-          required
-          name={'diploma_certificate'}
-          accepted=".pdf"
-          label={'Gambar'}
-        />
+      <div className="w-full gap-5 flex flex-col">
+        <FileUploader accept=".jpg" />
         <div className="flex justify-end items-center gap-3">
           <button className="px-4 font-semibold py-[6px] border-2 rounded-md text-primary-600 border-primary-600">
             Batal

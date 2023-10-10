@@ -98,6 +98,8 @@ export type TDashboardAssignment = {
   progress_type: string;
   progress_timestamp_submitted: string;
   progress_deadline: string;
+  subject_id: string;
+  subject_name: string;
 };
 
 export type TDashboardCalendar = {

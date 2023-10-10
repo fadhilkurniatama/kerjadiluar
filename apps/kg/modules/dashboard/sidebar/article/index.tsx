@@ -56,20 +56,23 @@ export const ArticleSection: FC = (): ReactElement => {
                     {article?.title}
                   </h1>
                   <p className="flex flex-row items-center gap-x-2 font-normal text-[12px] text-neutral-base">
-                    <span className="">Artikel</span>
-                    <svg
-                      width="3"
-                      height="2"
-                      viewBox="0 0 3 2"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <circle cx="1.5" cy="1" r="1" fill="#A3A3A3" />
-                    </svg>
                     {article?.tags?.map((tag, i) => (
-                      <span key={i} className="">
-                        {tag}
-                      </span>
+                      <>
+                        <span key={i} className="">
+                          {tag}
+                        </span>
+                        {article?.tags?.length - 1 !== i && (
+                          <svg
+                            width="3"
+                            height="2"
+                            viewBox="0 0 3 2"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <circle cx="1.5" cy="1" r="1" fill="#A3A3A3" />
+                          </svg>
+                        )}
+                      </>
                     ))}
                   </p>
                   <p className="font-normal text-end text-[12px] text-[#A3A3A3]">

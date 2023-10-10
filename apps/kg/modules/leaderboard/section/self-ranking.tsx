@@ -26,8 +26,7 @@ export const SelfRankingSection: FC = (): ReactElement => {
     setPopupUser(matchingRank);
     setPopupLeaderboardStatus(true);
   };
-  console.log(matchingRank);
-  console.log(rank);
+
   return (
     <div className="relative lg:-top-[270px] md:-top-44 -top-36 mt-10">
       {matchingRank ? (

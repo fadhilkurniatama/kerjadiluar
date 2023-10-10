@@ -12,6 +12,7 @@ import { MdNavigateNext } from 'react-icons/md';
 import Image from 'next/image';
 import '../index.css';
 import { log } from 'console';
+import Link from 'next/link';
 
 export const EventSection: FC = (): ReactElement => {
   const { getDashboardData } = useDashboardData();
@@ -41,6 +42,7 @@ export const EventSection: FC = (): ReactElement => {
             className="mySwiper relative"
           >
             {events?.map((event, index) => {
+              const idEvent = event?.id;
               return (
                 <SwiperSlide key={index}>
                   <div className="h-full flex flex-col justify-between">
@@ -114,9 +116,12 @@ export const EventSection: FC = (): ReactElement => {
                       </section>
                     </section>
                     <section className="flex justify-between items-center">
-                      <button className="text-white w-[95%] lg:w-44 bg-yellow-500 text-sm py-3 px-4 mx-auto md:mx-0 rounded-md hover:bg-yellow-600 transition-colors ease-in-out duration-300">
+                      <Link
+                        href={`/acara-kampus/detail/${idEvent}`}
+                        className="text-center text-white w-[95%] lg:w-44 bg-yellow-500 text-sm py-3 px-4 mx-auto md:mx-0 rounded-md hover:bg-yellow-600 transition-colors ease-in-out duration-300"
+                      >
                         Daftar Sekarang
-                      </button>
+                      </Link>
                     </section>
                   </div>
                 </SwiperSlide>

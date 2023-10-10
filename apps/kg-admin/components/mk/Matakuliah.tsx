@@ -17,7 +17,7 @@ export default function Matakuliah({
         height={500}
         className="w-full"
       />
-      <div className="py-1 px-2 w-max bg-warning-200 rounded-lg">
+      <div className="py-1 px-2 w-max bg-yellow-300 rounded-lg">
         <p className="font-semibold text-xs">{total_student} Mahasiswa</p>
       </div>
       <h1 className="font-bold text-md">{title}</h1>

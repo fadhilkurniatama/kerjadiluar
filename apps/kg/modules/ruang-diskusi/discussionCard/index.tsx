@@ -18,6 +18,7 @@ import {
   useLikeReply,
 } from '../../../hooks/ruang-diskusi/hooks';
 import { CommentInput } from '../commentInput';
+import { ImagePreview } from '../../../components/ruang-diskusi/imagePreview';
 
 export const DiscussionCard: FC<TDiscussinCardProps> = ({
   avatar,
@@ -124,31 +125,47 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
         </div>
         <section className="text-sm text-neutral-900 z-20">
           {hasImage && Array.isArray(imgSource) && (
-            <div className="flex gap-4 my-3">
-              {imgSource.map((image: string, index: number) => (
-                <div
-                  key={index}
-                  className="relative w-40 h-40 overflow-hidden rounded-md shadow-md"
-                >
-                  <Image
-                    src={image}
-                    alt={`imageby${userName}${index}`}
-                    fill={true}
-                    style={{ objectFit: 'cover' }}
-                  />
-                </div>
-              ))}
-            </div>
+            <ImagePreview
+              imgSource={imgSource}
+              alt={`imageby${userName}`}
+              type={type}
+            />
+            // <div className="flex gap-4 my-3">
+            //   {imgSource.map((image: string, index: number) => (
+            //     <ImagePreview
+            //       imgSource={image}
+            //       alt={`imageby${userName}`}
+            //       type={type}
+            //       key={index}
+            //     />
+            //     // <div
+            //     //   key={index}
+            //     //   className="relative w-40 h-40 overflow-hidden rounded-md shadow-md"
+            //     // >
+            //     //   <Image
+            //     //     src={image}
+            //     //     alt={`imageby${userName}${index}`}
+            //     //     fill={true}
+            //     //     style={{ objectFit: 'cover' }}
+            //     //   />
+            //     // </div>
+            //   ))}
+            // </div>
           )}
           {(type === 'comment' || type === 'reply') && hasImage && (
-            <div className="relative w-40 h-40 overflow-hidden rounded-md shadow-md">
-              <Image
-                src={imgSource as string}
-                alt={`imageby${userName}`}
-                fill={true}
-                style={{ objectFit: 'cover' }}
-              />
-            </div>
+            <ImagePreview
+              imgSource={imgSource}
+              alt={`imageby${userName}`}
+              type={type}
+            />
+            // <div className="relative w-40 h-40 overflow-hidden rounded-md shadow-md">
+            //   <Image
+            //     src={imgSource as string}
+            //     alt={`imageby${userName}`}
+            //     fill={true}
+            //     style={{ objectFit: 'cover' }}
+            //   />
+            // </div>
           )}
           {title && (
             <h1 className="mb-3 text-sm font-bold md:text-base">{title}</h1>

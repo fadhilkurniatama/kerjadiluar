@@ -20,7 +20,7 @@ export const Modal: FC<TModalProps> = ({
     <Fragment>
       {lookup && (
         <div
-          className="relative z-50 "
+          className="relative z-[99] "
           aria-labelledby="modal-title"
           role="dialog"
           aria-modal="true"

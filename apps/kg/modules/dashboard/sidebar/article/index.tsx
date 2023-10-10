@@ -38,7 +38,7 @@ export const ArticleSection: FC = (): ReactElement => {
           {articles?.map((article, i) => (
             <SwiperSlide key={i}>
               <Link
-                href={`/sekilas-ilmu/${article.slug}`}
+                href={`/sekilas-ilmu/${article?.slug}`}
                 key={i}
                 className="flex flex-col shadow-md"
               >
@@ -70,14 +70,14 @@ export const ArticleSection: FC = (): ReactElement => {
                     >
                       <circle cx="1.5" cy="1" r="1" fill="#A3A3A3" />
                     </svg>
-                    {article.tags.map((tag, i) => (
+                    {article?.tags?.map((tag, i) => (
                       <span key={i} className="">
                         {tag}
                       </span>
                     ))}
                   </p>
                   <p className="font-normal text-end text-[12px] text-[#A3A3A3]">
-                    {changeFormatByTime(article.created_at)}
+                    {changeFormatByTime(article?.created_at)}
                   </p>
                 </div>
               </Link>

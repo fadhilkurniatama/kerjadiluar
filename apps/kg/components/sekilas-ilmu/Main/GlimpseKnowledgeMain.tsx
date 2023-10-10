@@ -39,7 +39,7 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
 
   // console.log(searchQuery);
 
-  // console.log(getArticleData);
+  console.log(getArticleData);
 
   const searchParams = useSearchParams();
   const page = searchParams.get('page') || '1';
@@ -86,6 +86,7 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
   const handleArticle = (e: any) => {
     setSearchArticle(e.target.value);
     refetchArticle();
+    // router.replace(`/sekilas-ilmu`);
     router.push(`/sekilas-ilmu?page=1`);
   };
 
@@ -128,7 +129,6 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
       <main className="pb-20">
         <section className="bg-neutral-100 h-[56px] mb-10 mt-10 w-5/6 mx-auto rounded-md shadow-sm">
           <div className="flex items-center gap-4 px-4 py-4 md:px-6">
-            <AiOutlineSearch className="text-xl text-neutral-400" />
             <AiOutlineSearch className="text-xl text-neutral-400" />
             <input
               type={'text'}
@@ -177,17 +177,6 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
           {/* <GlimpseKnowledgeCard /> */}
           {/* </SuspenseError> */}
         </section>
-        {Number(articleData?.data?.max_page) > 0 &&
-          Number(articleData?.data?.max_page) <=
-            Number(articleData?.data?.max_page) && (
-            <section>
-              <Pagination
-                onPageChange={handlePageChange}
-                totalPages={Number(articleData?.data?.max_page)}
-                currentPage={Number(page)}
-              />
-            </section>
-          )}
         {Number(articleData?.data?.max_page) > 0 &&
           Number(articleData?.data?.max_page) <=
             Number(articleData?.data?.max_page) && (
@@ -259,17 +248,6 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
           {/* <GlimpseKnowledgeCard /> */}
           {/* </SuspenseError> */}
         </section>
-        {Number(favoriteData?.data?.max_page) > 0 &&
-          Number(favoriteData?.data?.max_page) <=
-            Number(favoriteData?.data?.max_page) && (
-            <section>
-              <Pagination
-                onPageChange={handlePageFavoriteChange}
-                totalPages={Number(favoriteData?.data?.max_page)}
-                currentPage={Number(page)}
-              />
-            </section>
-          )}
         {Number(favoriteData?.data?.max_page) > 0 &&
           Number(favoriteData?.data?.max_page) <=
             Number(favoriteData?.data?.max_page) && (

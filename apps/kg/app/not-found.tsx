@@ -23,7 +23,7 @@ export default function NotFound() {
           </p> */}
           <Link
             href="/"
-            className="px-4 py-2 bg-primary-600 hover:bg-primary-700 text-primary  rounded font-semibold"
+            className="px-4 py-2 text-white bg-primary-600 hover:bg-primary-700 text-primary  rounded font-semibold"
           >
             Kembali ke Beranda
           </Link>

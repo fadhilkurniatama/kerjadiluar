@@ -9,9 +9,7 @@ export const leaderboardGetRequest =
     return data;
   };
 
-export const leaderboardGetFaculty = async (
-  id: string
-): Promise<TFacultyResponse> => {
+export const leaderboardGetFaculty = async (): Promise<TFacultyResponse> => {
   const { data } = await api.get(`${LEADERBOARD_FACULTY}}`);
   return data;
 };

@@ -311,6 +311,19 @@ export const acaraKampusBreadCumbs = [
     link: "/acara-kampus",
   },
 ];
+
+export const kalendarSayaBreadCumbs = [
+  {
+    name: "Home",
+    link: "/",
+  },
+  {
+    name: "Kalender Saya",
+    link: "/kalender-saya",
+  },
+];
+
+
 export const drillSimulation = [
   {
     name: "Home",

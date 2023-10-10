@@ -11,7 +11,7 @@ const CountdownTimer: React.FC<TCountdownTimer> = ({
   isAlreadySubmit,
   id,
 }) => {
-  const [remainingTime, setRemainingTime] = useState(0);
+  const [remainingTime, setRemainingTime] = useState(1800);
   const { setRemainingTime: setGlobalRemaingTime } = useRemainingTimeQuiz();
 
   useEffect(() => {

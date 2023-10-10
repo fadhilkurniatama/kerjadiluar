@@ -105,8 +105,8 @@ export const AnalyticChart: FC = (): ReactElement => {
   };
 
   return (
-    <div className="col-span-3 lg:col-span-2 px-4 relative bg-
-    neutral-100 h-[350px]">
+    <div className="col-span-3 lg:col-span-2 relative bg-
+    neutral-100 h-[350px] md:px-4">
       <LineChart data={dataLine} option={optionsLine} />
     </div>
   );

@@ -78,7 +78,7 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
   };
 
   return (
-    <section className="flex flex-col border border-neutral-300 w-auto rounded-lg min-h-[450px] h-full bg-white justify-between">
+    <section className="flex flex-col border border-neutral-300 w-auto rounded-lg min-h-[400px] h-full bg-white justify-between">
       <div className="w-full h-full  group">
         <div className="p-4">
           <div className="w-full relative">
@@ -87,7 +87,7 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
 
             {/* Gambar thumbnail */}
             <Image
-              src={data.thumbnail}
+              src={data?.thumbnail}
               alt={'image-article'}
               width={282}
               height={208}
@@ -98,7 +98,7 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
 
             <div className="absolute inset-0 flex items-center justify-center w-full h-full mx-auto bg-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
               <Link
-                href={`/sekilas-ilmu/${data.slug}`}
+                href={`/sekilas-ilmu/${data?.slug}`}
                 className="bg-[#FAB317] rounded-md flex items-center justify-center px-6 py-2 text-white font-semibold"
               >
                 Lihat
@@ -109,12 +109,15 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
         <div className="flex flex-col p-[10px] px-4">
           <div className="flex justify-between w-full">
             <div className="flex space-x-2">
-              {data.tags.map((item) => (
+              {data?.tags?.slice(0, 1).map((item) => (
                 <p
                   key={item as any}
-                  className="text-sm bg-[#E3FBDA] font-semibold px-3 rounded-md"
+                  className="text-[12px] bg-[#E3FBDA] font-semibold px-3 rounded-md"
                 >
-                  # {item as any}
+                  #{' '}
+                  {item.toString().length > 15
+                    ? item.toString().substring(0, 15) + '...'
+                    : item.toString()}
                 </p>
               ))}
             </div>
@@ -122,14 +125,14 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
           </div>
           <div>
             <h1 className="text-black font-bold text-[18px] overflow-hidden mt-2">
-              {data.title}
+            {data.title.length > 50 ? data.title.substring(0, 50)+'...' : data.title}
             </h1>
           </div>
         </div>
       </div>
       <div className="flex justify-between px-4 pt-4 pb-6">
         <p className="flex text-[12px] text-neutral-500 justify-end items-end">
-          {data.views} views
+          {data?.views} views
         </p>
         {pathname === '/sekilas-ilmu/favorite' && (
           <Button
@@ -149,7 +152,7 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
             />
           </Button>
         )}
-        {data.is_favorite === true && (
+        {data?.is_favorite === true && (
           <Button
             type="button"
             className="bg-[#D3E8F4] p-2 rounded-md"
@@ -167,7 +170,7 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
             />
           </Button>
         )}
-        {data.is_favorite === false && (
+        {data?.is_favorite === false && (
           <Button
             type="button"
             className="bg-gray-100 p-2 rounded-md"

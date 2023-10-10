@@ -3,7 +3,7 @@
 import { FC, ReactElement } from 'react';
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js';
 import { Doughnut } from 'react-chartjs-2';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { quizTempData, resultQuiz } from '../../../../utils/quizFunction';
 import { TQuizScoreItem } from '../../../../types/quiz';
 import Link from 'next/link';
@@ -23,6 +23,9 @@ export const QuizScoreModule: FC<Props> = ({ id }): ReactElement => {
   const dataQuizScores: TQuizScoreItem = quizScoreData?.data as TQuizScoreItem;
   // const dataQuizScores = resultQuiz as TQuizScoreItem;
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const totalQuestion = searchParams.get('total_question');
   const riwayatPath = pathname.replace('nilai-quiz', 'riwayat-quiz');
   const mulaiPath = pathname.replace('/nilai-quiz', '');
   function convertNumberToTens(num: number): number {
@@ -101,7 +104,7 @@ export const QuizScoreModule: FC<Props> = ({ id }): ReactElement => {
           </section>
           <section className=" w-full flex justify-center gap-y-5 lg:justify-end mt-10 flex-wrap lg:flex-nowrap gap-x-5 ">
             <div className="w-full lg:w-80 ">
-              <Link href={`${riwayatPath}`}>
+              <Link href={`${riwayatPath}?total_question=${totalQuestion}`}>
                 <button
                   type="button"
                   className="text-primary-500 border-2 border-primary-500 bg-white hover:bg-neutral-50 w-full h-12 rounded-md shadow-sm font-bold transition-colors ease-out duration-300"
@@ -111,7 +114,7 @@ export const QuizScoreModule: FC<Props> = ({ id }): ReactElement => {
               </Link>
             </div>
             <div className="w-full lg:w-80 ">
-              <Link href={mulaiPath}>
+              <Link href={`${mulaiPath}?total_question=${totalQuestion}`}>
                 <button
                   type="button"
                   className="bg-primary-500 border-2 border-primary-500 text-white hover:bg-primary-600  w-full h-12 rounded-md shadow-sm font-bold  transition-colors ease-out duration-300"

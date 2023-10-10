@@ -9,19 +9,40 @@ import FakeDummyData from './MOCK_DATA.json';
 import { IconAccept } from '../../../components/icons/ic-accept';
 import { IconReject } from '../../../components/icons/ic-reject';
 import { BsChevronDown } from 'react-icons/bs';
-import Modal from '../../../components/modal/Modal';
 import Image from 'next/image';
+import { Modal } from '@kampus-gratis/components/molecules';
+import { RxCross1 } from 'react-icons/rx';
+
+type CheckboxState = {
+  reason: string;
+};
 
 function PengajuanAdmModule() {
   const data = FakeDummyData;
   const [sortColumn, setSortColumn] = useState<string>('_id');
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
+  
   const [open, setOpen] = useState(false);
+  
   const [filter, setFilter] = useState('SEMUA');
+  
   const [accModal, setAccModal] = useState(false);
   const [rejectModal, setRejectModal] = useState(false);
   const [doneAccModal, setDoneAccModal] = useState(false);
   const [doneRejectModal, setDoneRejectModal] = useState(false);
+  const [checkboxState, setCheckboxState] = useState<CheckboxState>({
+    reason: '',
+  });
+
+  const handleCheckboxChange = (
+    checkboxName: keyof CheckboxState,
+    value: string
+  ) => {
+    setCheckboxState((prevState) => ({
+      ...prevState,
+      [checkboxName]: value,
+    }));
+  };
 
   const columns = [
     { header: 'No', className: 'w-[20px] h-10' },
@@ -132,7 +153,7 @@ function PengajuanAdmModule() {
       <div className="bg-white p-5 shadow-lg rounded-lg mt-5">
         <ReusableTable
           classBody="bg-[#fff] text-neutral-600 font-semibold text-light"
-          classHead="bg-[#F5F8FF] text-neutral-600 border-b"
+          classHead="bg-[#fff] text-neutral-600 border-b border-neutral-600"
           columns={columns}
           MainTableSort={handleSort}
         >
@@ -176,131 +197,176 @@ function PengajuanAdmModule() {
                     >
                       <IconAccept />
                     </span>
-                    <Modal isVisible={accModal}>
-                      <div className="flex flex-col gap-y-4 items-center justify-center">
-                        <Image
-                          src={'/assets/accept.svg'}
-                          alt="accept"
-                          width={50}
-                          height={50}
-                        />
-                        <h1 className="font-bold text-xl">Konfirmasi</h1>
-                        <p className="text-base font-thin">
-                          Apakah anda ingin menyetujui Pengajuan Administrasi
-                          ini?
-                        </p>
-                        <div className="flex gap-3 w-full h-[40px]">
-                          <Button
-                            plus={false}
-                            buttonStyle="flex items-center justify-center bg-transparent border-[3px] border-primary-base w-full px-3 rounded-[8px] text-primary-base"
-                            onClick={() => setAccModal(false)}
-                          >
-                            Batal
-                          </Button>
-                          <Button
-                            plus={false}
-                            buttonStyle="flex items-center justify-center bg-primary-base w-full px-3 rounded-[8px] text-white"
-                            onClick={handleClickDone}
-                          >
-                            Setujui
-                          </Button>
-                        </div>
-                      </div>
-                    </Modal>
                     <span
                       onClick={() => setRejectModal(true)}
                       className="cursor-pointer"
                     >
                       <IconReject />
                     </span>
-                    <Modal isVisible={rejectModal}>
-                      <div className="flex flex-col gap-y-4 items-center justify-center">
-                        <Image
-                          src={'/assets/reject.svg'}
-                          alt="accept"
-                          width={50}
-                          height={50}
-                        />
-                        <h1 className="font-bold text-xl">Konfirmasi</h1>
-                        <p className="text-base font-thin">
-                          Apakah anda ingin menolak Pengajuan Administrasi ini?
-                        </p>
-                        <div className="flex gap-3 w-full h-[40px]">
-                          <Button
-                            plus={false}
-                            buttonStyle="flex items-center justify-center bg-transparent border-[3px] border-primary-base w-full px-3 rounded-[8px] text-primary-base"
-                            onClick={() => setRejectModal(false)}
-                          >
-                            Batal
-                          </Button>
-                          <Button
-                            plus={false}
-                            buttonStyle="flex items-center justify-center bg-primary-base w-full px-3 rounded-[8px] text-white"
-                            onClick={handleClickReject}
-                          >
-                            Tolak
-                          </Button>
-                        </div>
-                      </div>
-                    </Modal>
-                    <Modal isVisible={doneAccModal}>
-                      <div className="flex flex-col gap-y-4 items-center justify-center">
-                        <Image
-                          src={'/assets/accept.svg'}
-                          alt="accept"
-                          width={50}
-                          height={50}
-                        />
-                        <Image
-                          src={'/assets/popup-confirm.svg'}
-                          alt="popup"
-                          width={70}
-                          height={70}
-                        />
-                        <h1 className="font-bold text-xl">
-                          Berhasil Menyutujui Administrasi
-                        </h1>
-                        <Button
-                          plus={false}
-                          buttonStyle="flex items-center justify-center bg-primary-base w-1/2 py-2 px-3 rounded-[8px] text-white"
-                          onClick={() => setDoneAccModal(false)}
-                        >
-                          Back
-                        </Button>
-                      </div>
-                    </Modal>
-                    <Modal isVisible={doneRejectModal}>
-                      <div className="flex flex-col gap-y-4 items-center justify-center">
-                        <Image
-                          src={'/assets/reject.svg'}
-                          alt="reject"
-                          width={50}
-                          height={50}
-                        />
-                        <Image
-                          src={'/assets/popup-confirm.svg'}
-                          alt="popup"
-                          width={70}
-                          height={70}
-                        />
-                        <h1 className="font-bold text-xl">
-                          Berhasil Menolak Administrasi
-                        </h1>
-                        <Button
-                          plus={false}
-                          buttonStyle="flex items-center justify-center bg-primary-base w-1/2 py-2 px-3 rounded-[8px] text-white"
-                          onClick={() => setDoneRejectModal(false)}
-                        >
-                          Back
-                        </Button>
-                      </div>
-                    </Modal>
                   </div>
                 </td>
               </tr>
             );
           })}
         </ReusableTable>
+
+        {/* Modal Accept */}
+        <Modal lookup={accModal}>
+          <div className="flex flex-col gap-y-4 items-center justify-center">
+            <Image
+              src={'/assets/accept.svg'}
+              alt="accept"
+              width={50}
+              height={50}
+            />
+            <h1 className="font-bold text-xl">Konfirmasi</h1>
+            <p className="text-base font-normal">
+              Apakah anda ingin menyetujui Pengajuan Administrasi ini?
+            </p>
+            <div className="flex gap-3 w-full h-[40px]">
+              <Button
+                plus={false}
+                buttonStyle="flex items-center justify-center bg-transparent border-[3px] border-primary-base w-full px-3 rounded-[8px] text-primary-base"
+                onClick={() => setAccModal(false)}
+              >
+                Batal
+              </Button>
+              <Button
+                plus={false}
+                buttonStyle="flex items-center justify-center bg-primary-base w-full px-3 rounded-[8px] text-white"
+                onClick={handleClickDone}
+              >
+                Setujui
+              </Button>
+            </div>
+          </div>
+        </Modal>
+
+        {/* Modal Reject */}
+        <Modal lookup={rejectModal}>
+          <div className="flex flex-col gap-y-4 items-center justify-center mt-3">
+            <div className="flex items-center justify-between gap-5">
+              <h1 className="font-bold text-base">
+                Konfirmasi Penolakan Administrasi
+              </h1>
+              <Button
+                plus={false}
+                buttonStyle=""
+                onClick={() => setRejectModal(false)}
+              >
+                <RxCross1 />
+              </Button>
+            </div>
+            <div className="border border-b w-full px-2 border-neutral-200" />
+            <div className="flex flex-col gap-y-4 items-center justify-center w-full p-3">
+              <div className="flex justify-between items-center w-full">
+                <label>Pemalsuan Informasi</label>
+                <input
+                  type="checkbox"
+                  checked={checkboxState['reason'] === 'Pemalsuan Informasi'}
+                  onChange={() =>
+                    handleCheckboxChange('reason', 'Pemalsuan Informasi')
+                  }
+                />
+              </div>
+              <div className="flex justify-between items-center w-full">
+                <label>Kesalahan Penulisan</label>
+                <input
+                  type="checkbox"
+                  checked={checkboxState['reason'] === 'Kesalahan Penulisan'}
+                  onChange={() =>
+                    handleCheckboxChange('reason', 'Kesalahan Penulisan')
+                  }
+                />
+              </div>
+              <div className="flex justify-between items-center w-full">
+                <label>Pemberkasan Tidak Sesuai</label>
+                <input
+                  type="checkbox"
+                  checked={
+                    checkboxState['reason'] === 'Pemberkasan Tidak Sesuai'
+                  }
+                  onChange={() =>
+                    handleCheckboxChange('reason', 'Pemberkasan Tidak Sesuai')
+                  }
+                />
+              </div>
+              <div className="flex justify-between items-center w-full">
+                <label>Pemberkasan Palsu</label>
+                <input
+                  type="checkbox"
+                  checked={checkboxState['reason'] === 'Pemberkasan Palsu'}
+                  onChange={() =>
+                    handleCheckboxChange('reason', 'Pemberkasan Palsu')
+                  }
+                />
+              </div>
+            </div>
+            <div className="w-full flex justify-end">
+              <Button
+                plus={false}
+                buttonStyle="flex items-center justify-center bg-primary-base w-max h-8 px-3 rounded-[8px] text-white"
+                onClick={handleClickReject}
+              >
+                Kirim
+              </Button>
+            </div>
+          </div>
+        </Modal>
+
+        {/* Modal Done Accept */}
+        <Modal lookup={doneAccModal}>
+          <div className="flex flex-col gap-y-4 items-center justify-center">
+            <Image
+              src={'/assets/accept.svg'}
+              alt="accept"
+              width={50}
+              height={50}
+            />
+            <Image
+              src={'/assets/popup-confirm.svg'}
+              alt="popup"
+              width={150}
+              height={150}
+            />
+            <h1 className="font-bold text-xl">
+              Berhasil Menyutujui Administrasi
+            </h1>
+            <Button
+              plus={false}
+              buttonStyle="flex items-center justify-center bg-primary-base w-1/2 py-2 px-3 rounded-[8px] text-white"
+              onClick={() => setDoneAccModal(false)}
+            >
+              Back
+            </Button>
+          </div>
+        </Modal>
+
+        {/* Modal Done Reject */}
+        <Modal lookup={doneRejectModal}>
+          <div className="flex flex-col gap-y-4 items-center justify-center">
+            <Image
+              src={'/assets/reject.svg'}
+              alt="reject"
+              width={50}
+              height={50}
+            />
+            <Image
+              src={'/assets/popup-confirm.svg'}
+              alt="popup"
+              width={150}
+              height={150}
+            />
+            <h1 className="font-bold text-xl">Berhasil Menolak Administrasi</h1>
+            <Button
+              plus={false}
+              buttonStyle="flex items-center justify-center bg-primary-base w-1/2 py-2 px-3 rounded-[8px] text-white"
+              onClick={() => setDoneRejectModal(false)}
+            >
+              Back
+            </Button>
+          </div>
+        </Modal>
       </div>
     </>
   );

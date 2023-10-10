@@ -479,9 +479,9 @@ export const CalendarSection: FC<CalendarProps> = ({
         </Link>
       </header>
       <div className="flex justify-start items-start">
-        <p className="mb-4 font-bold text-base gap-4 text-yellow-600">
+        <div className="mb-4 font-bold text-base gap-4 text-yellow-600">
           {renderInformationDate()}
-        </p>
+        </div>
       </div>
       <section className="flex justify-center items-center">
         <div className="mb-4 gap-2  w-full overflow-hidden overflow-x-scroll scrollbar-hide md:scrollbar-default  flex ">

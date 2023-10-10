@@ -1,6 +1,7 @@
 import { ReactNode } from 'react';
 import { User } from 'next-auth';
 import { TMetaResponse, TMetaResponseSingle } from './Meta';
+import { StaticImageData } from 'next/image';
 
 type dataSidebar = {
   title: string;
@@ -31,14 +32,33 @@ export type TJadwalMk = {
   position: 'vert' | 'hor';
 };
 
-export type TArticleResponse = {
+export type TArticleItem = {
+  id: string;
   title: string;
   content: string;
   thumbnail: string;
+  slug: string;
+  views: number;
+  is_favorite: boolean;
   category_id: string;
-  tags: string[];
+  author_id: string;
+  created_at: string;
+  tags: Array<{ tag: string }>;
 };
 
+export type TArticleResponse = {
+  code: number;
+  status: string;
+  message: string;
+  data;
+  data: {
+    data: TArticleItem[];
+    page_size: number;
+    total_data: number;
+    current_page: number;
+    max_page: number;
+  };
+};
 export interface TButton {
   title: string;
   buttonStyle: string;

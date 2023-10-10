@@ -1,11 +1,8 @@
 'use client';
 import React from 'react';
 import { SectionSertificate } from './section/index';
-import { UploadField } from '@kampus-gratis/components/atoms';
-import { useForm } from 'react-hook-form';
 import { FileUploader } from '../../../components/fileuploader';
 export const SertifikatModule = () => {
-  const { control } = useForm();
   const orang = [
     { id: 1, name: 'Durward Reynolds', unavailable: false },
     { id: 2, name: 'Kenton Towne', unavailable: false },

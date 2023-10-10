@@ -43,9 +43,7 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
 
   const { data, isLoading } = useGetArticleDetail(slug);
 
-
   const detail = data?.data;
-
 
   const relatedArticleData = useGetArticleRelated(detail?.id as string, 10);
   const relatedArticles = relatedArticleData?.data as any;
@@ -72,7 +70,6 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
 
   const filterDate = detail?.created_at.slice(0, 10);
   const dateStr = filterDate?.replace(/-/g, '/');
-  console.log(dateStr);
 
   if (!detail) {
     return <LoadingSpinner />;
@@ -88,8 +85,6 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
   // const newDay = new Intl.DateTimeFormat('id', {
   //   dateStyle: 'full',
   // }).format(Day);
-
-  console.log(formattedDate);
 
   const content = `${detail?.content}`;
 
@@ -114,7 +109,10 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
                       key={item as any}
                       className="text-[12px] bg-[#E3FBDA] font-semibold px-3 rounded-md"
                     >
-                      # {item.toString().length > 20 ? item.toString().substring(0, 10) + '...' : item.toString()}
+                      #{' '}
+                      {item.toString().length > 20
+                        ? item.toString().substring(0, 10) + '...'
+                        : item.toString()}
                     </p>
                   ))}
                 </div>

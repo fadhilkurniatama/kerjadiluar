@@ -326,7 +326,6 @@ export const CalendarSection: FC<CalendarProps> = ({
 
     const startDayName = dayNames[new Date(selectedEvent.startAt).getDay()];
     const endDayName = dayNames[new Date(selectedEvent.endAt).getDay()];
-    console.log(startDayName);
     if (startDayName === endDayName) {
       return (
         <div className="flex flex-col mt-5 gap-3 justify-start items-start align-start">
@@ -385,8 +384,6 @@ export const CalendarSection: FC<CalendarProps> = ({
             });
     }
 
-    console.log(eventsToRender);
-
     if (eventsToRender.length === 0) {
       return (
         <div className=" mt-4 flex justify-center items-center">
@@ -410,8 +407,6 @@ export const CalendarSection: FC<CalendarProps> = ({
       const endDayName = dayNames[new Date(event.endAt).getDay()];
 
       return startDayName != endDayName;
-      console.log(startDayName);
-      console.log(endDayName);
     };
     return (
       <div className="flex flex-col gap-10 mt-4">
@@ -463,7 +458,6 @@ export const CalendarSection: FC<CalendarProps> = ({
     );
   };
 
-  console.log(dataAllSelect);
   return (
     <section
       className={`${montserrat.className} w-full text-neutral-900 bg-white h-fit px-7 py-12 rounded-md`}

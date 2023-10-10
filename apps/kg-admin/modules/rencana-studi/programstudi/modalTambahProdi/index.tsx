@@ -4,7 +4,7 @@ import { ReusableTable } from '../../../../components/reusable-table/reusable-ta
 import { Button } from '../../../../../../libs/components/atoms/src/button/index';
 import InputText from 'apps/kg-admin/components/input/text/InputText';
 import InputJPG from 'apps/kg-admin/components/input/jpg/InputJPG';
-import { ModalPopUpBerhasil } from '../../popUpBerhasil';
+import { ModalPopUpBerhasil } from '../../fakultas/popUp/popUpBerhasil';
 import { useRecoilState } from 'recoil';
 import { modalBerhasil, modalOpenState } from 'apps/kg-admin/recoil/atoms/rencana-studi';
 

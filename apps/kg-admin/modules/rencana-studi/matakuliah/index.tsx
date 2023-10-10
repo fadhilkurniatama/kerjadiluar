@@ -14,15 +14,19 @@ import Dropdown from "apps/kg-admin/components/dropdown/Dropdown";
 import { IconArrowDown } from "apps/kg-admin/components/icons/ic-arrow-down";
 import ButtonPlus from "apps/kg-admin/components/button-plus/ButtonPlus";
 import { useRecoilState } from "recoil";
-import { modalBerhasil, modalOpenState } from "apps/kg-admin/recoil/atoms/rencana-studi";
+import { modalBerhasil, modalConfirmation, modalDelete, modalOpenState } from "apps/kg-admin/recoil/atoms/rencana-studi";
 import { Modal } from "apps/kg-admin/components/popup/modal";
 import { ModalTambahMatkul } from "./modalTambahMatkul";
-import { ModalPopUpBerhasil } from "../popUpBerhasil";
+import { ModalPopUpBerhasil } from "../fakultas/popUp/popUpBerhasil";
+import { ModalPopUpConfirmation } from "./popUp/popUpConfirmation";
+import { ModalPopUpDelete } from "./popUp/popUpDelete";
 
 
 export const MataKuliahSection = () => {
   const [isModalOpen, setIsModalOpen] = useRecoilState(modalOpenState);
   const [isModalBerhasilOpen, setIsModalBerhasilOpen] = useRecoilState(modalBerhasil);
+  const [isModalConfirmOpen, setIsModalConfirmOpen] = useRecoilState(modalConfirmation);
+  const [isModalDeleteOpen, setIsModalDeleteOpen] = useRecoilState(modalDelete);
 
       const [option, setOption] = useState({
         limit: '5',
@@ -119,10 +123,10 @@ export const MataKuliahSection = () => {
                     <Button type="button">
                       <IconEdit />
                     </Button>
-                    <Button  type="submit">
+                    <Button  type="button" onClick={() => setIsModalDeleteOpen(true)}>
                       <IconDelete />
                     </Button>
-                    <Button  type="submit">
+                    <Button  type="button" onClick={() => setIsModalConfirmOpen(true)}>
                       <IconLock />
                     </Button>
                   </div>
@@ -150,6 +154,18 @@ export const MataKuliahSection = () => {
         lookup={isModalBerhasilOpen}
         withClose={true}
         onClose={() => setIsModalBerhasilOpen(false)}
+        />
+         <Modal 
+        children={<ModalPopUpConfirmation /> }
+        lookup={isModalConfirmOpen}
+        withClose={true}
+        onClose={() => setIsModalConfirmOpen(false)}
+        />
+        <Modal 
+        children={<ModalPopUpDelete jumlahProdi={3} jumlahMatkul={18}  /> }
+        lookup={isModalDeleteOpen}
+        withClose={true}
+        onClose={() => setIsModalDeleteOpen(false)}
         />
         </div>
     )

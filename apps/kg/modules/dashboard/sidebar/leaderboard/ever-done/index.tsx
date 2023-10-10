@@ -55,7 +55,7 @@ export const LeaderboardEverDone: FC = (): ReactElement => {
                     alt="avatar"
                     width={40}
                     height={40}
-                    className="rounded-full"
+                    className="rounded-full object-cover"
                   />
                 </div>
                 <div>

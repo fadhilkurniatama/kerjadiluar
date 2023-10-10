@@ -1,15 +1,34 @@
 'use client';
 
-import { TMetaErrorResponse } from "@kampus-gratis/utils";
-import { useMutation, UseMutationResult, useQuery, UseQueryResult } from "@tanstack/react-query";
-import { TArticleFavoritePayload, TArticleResponse, TuseArticleData, TuseArticleFavortieData } from "../../types/articles";
-import { articleDetailGetRequest, articleFavoriteDeleteRequest, articleFavoriteGetRequest, articleFavoriteRequest, articleGetRequest, articleRelatedGetRequest } from "./request";
-import { useRecoilState } from "recoil";
-import { articleDataState, articleFavoriteDataState } from "../../recoil/atoms/article";
-import { TDetailArticleResponse } from "../../types/articlesDetail";
-import { useRouter } from "next/navigation";
-import { useSession } from "next-auth/react";
-
+import { TMetaErrorResponse } from '@kampus-gratis/utils';
+import {
+  useMutation,
+  UseMutationResult,
+  useQuery,
+  UseQueryResult,
+} from '@tanstack/react-query';
+import {
+  TArticleFavoritePayload,
+  TArticleResponse,
+  TuseArticleData,
+  TuseArticleFavortieData,
+} from '../../types/articles';
+import {
+  articleDetailGetRequest,
+  articleFavoriteDeleteRequest,
+  articleFavoriteGetRequest,
+  articleFavoriteRequest,
+  articleGetRequest,
+  articleRelatedGetRequest,
+} from './request';
+import { useRecoilState } from 'recoil';
+import {
+  articleDataState,
+  articleFavoriteDataState,
+} from '../../recoil/atoms/article';
+import { TDetailArticleResponse } from '../../types/articlesDetail';
+import { useRouter } from 'next/navigation';
+import { useSession } from 'next-auth/react';
 
 export const useGetArticle = (
   page: number,
@@ -32,13 +51,13 @@ export const useArticleData = (): TuseArticleData => {
 export const useGetArticleDetail = (slug: string) => {
   const router = useRouter();
 
-  return useQuery(["article-detail", slug], async () => {
+  return useQuery(['article-detail', slug], async () => {
     try {
       const response = await articleDetailGetRequest(slug);
       if (response) {
         return response; // Return the response data if it exists
       } else {
-         router.push('/sekilas-ilmu');
+        router.push('/sekilas-ilmu');
       }
     } catch (error) {
       router.push('/sekilas-ilmu');
@@ -46,22 +65,23 @@ export const useGetArticleDetail = (slug: string) => {
   });
 };
 
-  
-  export const useGetArticleRelated = (id: string, limit: number): UseQueryResult<TDetailArticleResponse, TMetaErrorResponse> => {
-    return useQuery(["article-related", id, limit], async () => {
-      if (!id) return null;
-      try {
-        const response = await articleRelatedGetRequest(id, limit);
-        console.log(response);
-        return response.data;
-      } catch (error) {
-        return null; // Mengembalikan null jika terjadi kesalahan
-      }
-    });
-  };
+export const useGetArticleRelated = (
+  id: string,
+  limit: number
+): UseQueryResult<TDetailArticleResponse, TMetaErrorResponse> => {
+  return useQuery(['article-related', id, limit], async () => {
+    if (!id) return null;
+    try {
+      const response = await articleRelatedGetRequest(id, limit);
+      // console.log(response);
+      return response.data;
+    } catch (error) {
+      return null; // Mengembalikan null jika terjadi kesalahan
+    }
+  });
+};
 
-
-  export const useFavoriteArticle = (): UseMutationResult<
+export const useFavoriteArticle = (): UseMutationResult<
   TArticleResponse,
   TMetaErrorResponse,
   TArticleFavoritePayload
@@ -79,32 +99,31 @@ export const useFavoriteArticleDelete = (): UseMutationResult<
 > => {
   return useMutation({
     mutationKey: ['article-favorite-delete'],
-    mutationFn: async ({ article_id }) => await articleFavoriteDeleteRequest(String(article_id)),
+    mutationFn: async ({ article_id }) =>
+      await articleFavoriteDeleteRequest(String(article_id)),
   });
 };
-
 
 export const useGetArticleFavorite = (
   page: number,
   limit: number,
-  search: string,
+  search: string
 ): UseQueryResult<TArticleResponse, TMetaErrorResponse> => {
   const { data: session } = useSession();
   return useQuery({
     enabled: !!session,
     queryKey: ['article-get-favorite', page, limit],
     queryFn: async () => {
-        const response = await articleFavoriteGetRequest(page, limit, search);
-        return response;
+      const response = await articleFavoriteGetRequest(page, limit, search);
+      return response;
     },
   });
 };
 
-
-  export const useArticleFavoriteData = (): TuseArticleFavortieData => {
-    const [get, set] = useRecoilState(articleFavoriteDataState);
-    return {
-      getArticleFavoriteData: get,
-      setArticleFavoriteData: (val) => set(val),
-    };
+export const useArticleFavoriteData = (): TuseArticleFavortieData => {
+  const [get, set] = useRecoilState(articleFavoriteDataState);
+  return {
+    getArticleFavoriteData: get,
+    setArticleFavoriteData: (val) => set(val),
   };
+};

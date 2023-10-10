@@ -40,8 +40,6 @@ export const HistorySimulasion: FC = (): ReactElement => {
                   dateStyle: 'full',
                 }).format(date);
                 const time = dateString.slice(11, 16);
-                console.log(formattedDate);
-                console.log(time);
                 return { formattedDate, time };
               };
               const { formattedDate, time } = formatDate(items.picked_schedule);

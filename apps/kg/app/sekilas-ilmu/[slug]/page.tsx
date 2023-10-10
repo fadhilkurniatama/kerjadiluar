@@ -5,7 +5,7 @@ import { DetailSekilasIlmuModule } from '../../../modules/sekilas-ilmu/detail/mo
 import { ReactElement } from 'react';
 import { articleDetailGetRequest } from '../../../hooks/article/request';
 import { ErrorBoundary } from 'react-error-boundary';
-import { ErrorArticle } from 'apps/kg/modules/sekilas-ilmu/detail/error';
+import { ErrorArticle } from '../../../modules/sekilas-ilmu/detail/error';
 
 type Props = {
   params: { slug: string };
@@ -31,10 +31,10 @@ const SekilasIlmuDetails = ({
 
   return (
     <ErrorBoundary fallback={<ErrorArticle />}>
-    <BaseLayout>
-      <DetailSekilasIlmuModule slug={slug} />
-      <FooterCredit />
-    </BaseLayout>
+      <BaseLayout>
+        <DetailSekilasIlmuModule slug={slug} />
+        <FooterCredit />
+      </BaseLayout>
     </ErrorBoundary>
   );
 };

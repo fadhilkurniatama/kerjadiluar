@@ -6,7 +6,6 @@ import { FC, useEffect, useState } from 'react';
 import { Card } from '@kampus-gratis/components/molecules';
 import { MdClose } from 'react-icons/md';
 import { BsExclamationCircleFill } from 'react-icons/bs';
-import { formatString } from '../../../utils/constantStudyPlan';
 import { TMajor } from '../../../types/study-plan';
 
 type StudyProgramProps = {
@@ -110,7 +109,7 @@ export const StudyProgram: FC<StudyProgramProps> = ({ id: id_fakultas }) => {
               <div className="grid grid-cols-1 gap-4 pb-40 lg:grid-cols-4">
                 {studyProgram?.map((x, i) => (
                   <Card
-                    href={`/rencana-studi/${id_fakultas}/${x.id}`}
+                    href={`/rencana-studi/${id_fakultas}/${x.id}?tab=kontrak-krs`}
                     key={i}
                     className="px-3 rounded-lg "
                     hasImage={true}

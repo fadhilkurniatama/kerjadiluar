@@ -313,7 +313,7 @@ export const Status: FC = (): ReactElement => {
             </p>
             <Button
               type={'submit'}
-              className={`mx-auto py-6 lg:py-0 w-full h-[27px] md:w-[160px] md:h-[48px] text-[16px] font-medium  text-white disabled:bg-neutral-300 disabled:text-neutral-300 flex gap-x-2 rounded justify-center items-center hover:opacity-50 transition-opacity duration-300 ${
+              className={`mx-auto py-6 lg:py-0 w-full h-[27px] md:w-[160px] md:h-[48px] text-[16px] font-medium  text-white flex gap-x-2 rounded justify-center items-center hover:opacity-50 ${
                 isLoading
                   ? 'bg-neutral-300 cursor-not-allowed'
                   : 'bg-primary-500 cursor-pointer'

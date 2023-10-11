@@ -1,8 +1,6 @@
-// import { getServerSession } from 'next-auth';
 import { Metadata } from 'next';
 import Provider from '../context/provider';
 import './global.css';
-// import { authOptions } from './api/auth/[...nextauth]/route';
 
 export const metadata: Metadata = {
   title: 'Kampus Gratis',

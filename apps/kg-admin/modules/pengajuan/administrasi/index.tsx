@@ -12,6 +12,7 @@ import { BsChevronDown } from 'react-icons/bs';
 import Image from 'next/image';
 import { Modal } from '@kampus-gratis/components/molecules';
 import { RxCross1 } from 'react-icons/rx';
+import { useRouter } from 'next/navigation';
 
 type CheckboxState = {
   reason: string;
@@ -33,6 +34,7 @@ function PengajuanAdmModule() {
   const [checkboxState, setCheckboxState] = useState<CheckboxState>({
     reason: '',
   });
+  const router = useRouter()
 
   const handleCheckboxChange = (
     checkboxName: keyof CheckboxState,
@@ -144,7 +146,7 @@ function PengajuanAdmModule() {
           <Button
             plus={true}
             buttonStyle="flex items-center justify-center bg-primary-base w-full px-3 rounded-[8px] text-white"
-            onClick={undefined}
+            onClick={() => router.push('/pengajuan/administrasi/tambah-administrasi')}
           >
             Mahasiswa
           </Button>

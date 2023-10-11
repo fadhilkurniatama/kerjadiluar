@@ -1,13 +1,17 @@
-import { FC, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import { SubmissionContractTable } from './kontrak-krs';
 import { BsExclamationCircleFill } from 'react-icons/bs';
 import { MdClose } from 'react-icons/md';
 import { DrafContractModule } from './draft-krs';
 import { PengajuanModule } from './pengajuan';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 type Props = {
   id: string;
 };
 export const Enrolled: FC<Props> = ({ id }) => {
+  const query = useSearchParams();
+  const router = useRouter();
+  const pathName = usePathname();
   const [active, setactive] = useState('kontrak-krs');
   const [isClose, setClose] = useState(false);
   const [desc, setDesc] = useState(
@@ -16,6 +20,7 @@ export const Enrolled: FC<Props> = ({ id }) => {
 
   const moveKRS = (): void => {
     setactive('draft-krs');
+    router.push(`${pathName}?tab=draft-krs`);
   };
   const moveKonversi = (): void => {
     setactive('konversi');
@@ -23,6 +28,17 @@ export const Enrolled: FC<Props> = ({ id }) => {
   const movePengajuan = (): void => {
     setactive('pengajuan');
   };
+
+  useEffect(() => {
+    if (query.get('tab') === 'kontrak-krs') {
+      setactive('kontrak-krs');
+    } else if (query.get('tab') === 'draft-krs') {
+      setactive('draft-krs');
+    } else if (query.get('tab') === 'pengajuan') {
+      setactive('pengajuan');
+    }
+  }, [query, router, active]);
+
   return (
     <div
       className="mx-auto
@@ -67,6 +83,7 @@ export const Enrolled: FC<Props> = ({ id }) => {
                         'KRS yang ditambahkan dapat dilihat pada tab Draf KRS'
                       );
                       setactive('kontrak-krs');
+                      router.push(`${pathName}?tab=kontrak-krs`);
                     }}
                   >
                     Kontrak KRS
@@ -83,10 +100,11 @@ export const Enrolled: FC<Props> = ({ id }) => {
                     }     rounded-t-lg active hover:border-gray-300 dark:hover:text-gray-300  dark:text-white `}
                     aria-current="page"
                     onClick={() => {
-                      setactive('draft-krs');
                       setDesc(
                         'KRS yang ditambahkan dapat dilihat pada tab Draf KRS'
                       );
+                      setactive('draft-krs');
+                      router.push(`${pathName}?tab=draft-krs`);
                     }}
                   >
                     Draft KRS
@@ -103,8 +121,9 @@ export const Enrolled: FC<Props> = ({ id }) => {
                     }     rounded-t-lg active hover:border-gray-300 dark:hover:text-gray-300 dark:text-white `}
                     aria-current="page"
                     onClick={() => {
-                      setactive('pengajuan');
                       setDesc('Estimasi pengajuan adalah maksimal 7 hari');
+                      setactive('pengajuan');
+                      router.push(`${pathName}?tab=pengajuan`);
                     }}
                   >
                     Pengajuan

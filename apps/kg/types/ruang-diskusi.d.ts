@@ -22,7 +22,7 @@ export type TDiscussionPayload = {
 export type TDiscussionUpdatePayload = {
   title: string;
   content?: string;
-  images?: File[];
+  images?: Array<string>;
   imagesToDelete?: string[];
 };
 

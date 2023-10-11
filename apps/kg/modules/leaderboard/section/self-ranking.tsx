@@ -5,6 +5,7 @@ import {
   useGetLeaderboard,
 } from '../../../hooks/leaderboard/hook';
 import { useProfile } from '../../../hooks/profile/hook';
+import Image from 'next/image';
 
 export const SelfRankingSection: FC = (): ReactElement => {
   const { setPopupLeaderboardStatus, getPopupLeaderboardStatus } =
@@ -34,12 +35,12 @@ export const SelfRankingSection: FC = (): ReactElement => {
           <div className="drop-shadow-[0_0_15px_rgba(0,0,0,0.25)] w-full bg-white flex justify-between dark:border-b-[#222529] border-b-[#F5F5F5] border-b-2 px-[20px] rounded-[8px]">
             <div className="flex items-center gap-[30px] p-2">
               <h1 className="font-[400] lg:text-[24px] text-[20px]">{rank}</h1>
-              <img
+              <Image
                 src={matchingRank.author.avatar || 'AvatarFallbackImageURL'}
                 width={30}
                 height={30}
                 alt="avatar"
-                className="w-[56px] h-[56px] rounded-full overflow-hidden cursor-pointer"
+                className="w-[56px] h-[56px] rounded-full overflow-hidden cursor-pointer object-cover"
                 onClick={openUserPopup}
               />
               <div className="flex flex-col">

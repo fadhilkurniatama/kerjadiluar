@@ -71,12 +71,16 @@ export const EditProfileSection = () => {
       full_name,
       phone_number,
     };
-    await mutate(editData);
-    await refetch();
-    await onCancel();
+
+    await mutate(editData, {
+      onSuccess: async () => {
+        await refetch();
+      },
+    });
+
     toast.success('Berhasil Mengubah Data', {
       position: 'top-right',
-      autoClose: 2000,
+      autoClose: 5000,
       hideProgressBar: false,
       closeOnClick: true,
       pauseOnHover: true,
@@ -84,6 +88,8 @@ export const EditProfileSection = () => {
       progress: undefined,
       theme: 'light',
     });
+    // await refetch();
+    await onCancel();
   });
 
   return (
@@ -102,11 +108,12 @@ export const EditProfileSection = () => {
                 alt="Profile"
                 quality={100}
                 style={{
-                  width: 'auto',
-                  height: 'auto',
+                  width: '100%',
+                  height: '140px',
                   borderRadius: '50%',
                   objectFit: 'cover',
                 }}
+                className="min-w-[140px] min-h-[140px] rounded-full object-cover"
                 priority
               />
             ) : (
@@ -207,7 +214,12 @@ export const EditProfileSection = () => {
               type={'submit'}
               loading={isLoading ? 'Sedang Menyimpan' : undefined}
               disabled={!isValid}
-              className="text-white disabled:bg-neutral-400 cursor-pointer font-[700] bg-primary-500 rounded-lg p-3"
+              className={`text-white ${
+                !isValid && 'bg-neutral-400 '
+              } disabled:bg-neutral-400 cursor-pointer font-[700] bg-primary-500 rounded-lg p-3`}
+              // onClick={() => {
+              //   console.log('click me');
+              // }}
             >
               Simpan
             </Button>

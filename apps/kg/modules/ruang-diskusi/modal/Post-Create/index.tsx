@@ -153,7 +153,6 @@ export const PostCreateModal: FC = (): ReactElement => {
                 control={control}
                 status={errors.images ? 'error' : undefined}
                 postType="discussion"
-                // message={errors.images?.message}
               />
             </section>
           </section>

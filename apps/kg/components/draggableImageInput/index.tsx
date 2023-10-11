@@ -74,20 +74,13 @@ export const DraggableImageInput = <T extends FieldValues>(
         </div>
       )} */}
       {files.map((file, index) => (
-        <div key={index} className="relative">
+        <div key={index} className="relative w-full">
           {ACCEPTED_IMAGE_TYPES.includes(file.type) ? (
-            // <Image
-            //   src={URL.createObjectURL(file)}
-            //   width={400}
-            //   height={400}
-            //   alt={'drag'}
-            // />
-            <div key={index} className="relative m-2">
-              <div className="relative w-40 h-40 overflow-hidden rounded-lg">
+            <div key={index} className="m-2 w-full">
+              <div className="relative w-full h-32 overflow-hidden rounded-lg">
                 <Image
                   src={URL.createObjectURL(file)}
                   alt="Preview"
-                  // className="object-cover w-full h-full"
                   fill={true}
                   style={{ objectFit: 'cover' }}
                 />
@@ -140,7 +133,7 @@ export const DraggableImageInput = <T extends FieldValues>(
             }}
             className="hidden"
             type="file"
-            multiple // Enable multiple file selection
+            multiple
           />
         </label>
       )}

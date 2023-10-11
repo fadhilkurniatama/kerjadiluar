@@ -87,7 +87,7 @@ const BaseLayout = ({ children }: TBaseLayout) => {
           path: '/nilai-sertifikat/nilai',
         },
         {
-          title: 'Admin',
+          title: 'Sertifikat',
           path: '/nilai-sertifikat/sertifikat',
         },
       ],

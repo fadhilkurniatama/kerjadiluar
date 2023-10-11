@@ -1,19 +1,30 @@
 // Faculty
 
-import { TMetaResponse } from "./Meta"
+import { TMetaResponse, TMetaResponseSingle } from "./Meta"
 
+export type TFaculty = {
+  id: string
+  name: string
+  thumbnail: File
+  slug: string
+  updated_at: string
+  created_at: string
+  deleted_at: any
+}
 
-export type TFacultyResponse = {
-    code: number
-    status: string
-    message: string
-    data: TFacultyItem[]
-  }
+export type TAddFacultyPayload = {
+  name: string
+  thumbnail: File
+}
+
+export type TDeleteFacultyPayload = {
+  faculty_id: string
+}
   
   export type TFacultyItem = {
     id: string
     name: string
-    thumbnail: string
+    thumbnail: File
     slug: string
     major_count: string
   }
@@ -22,6 +33,20 @@ export type TFacultyResponse = {
     getFacultyData: TFacultyResponse;
     setFacultyData: (val: TFacultyResponse) => void;
   }
+
+  export type TFacultyResponse = TMetaResponse<TFacultyItem>
+  export type TFacultyDetailResponse = TMetaResponseSingle<TFaculty>;
+  export type TFacultyDetailResponse1 = TMetaResponseSingle<TFacultyItem>;
+
+
+  // export type TPayloadItem = {
+  //   id: string
+  //   name: string
+  //   thumbnail: File[],
+  //   slug: string
+  // }
+
+  // export type TAddFacultyPayloadResponse = TMetaResponse<TAddFacultyPayload>
 
 //   End Faculty
 

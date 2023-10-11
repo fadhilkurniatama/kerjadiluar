@@ -1,12 +1,10 @@
+"use client"
+
 import React, { useState } from 'react';
-import { Modal } from "apps/kg-admin/components/popup/modal";
-import { ReusableTable } from '../../../../components/reusable-table/reusable-table';
 import { Button } from '../../../../../../libs/components/atoms/src/button/index';
-import InputText from 'apps/kg-admin/components/input/text/InputText';
-import InputJPG from 'apps/kg-admin/components/input/jpg/InputJPG';
-import { ModalPopUpBerhasil } from '../../fakultas/popUp/popUpBerhasil';
+import InputText from '../../../../components/input/text/InputText';
 import { useRecoilState } from 'recoil';
-import { modalBerhasil, modalOpenState } from 'apps/kg-admin/recoil/atoms/rencana-studi';
+import { modalBerhasil, modalOpenState } from '../../../../recoil/atoms/rencana-studi';
 import { UploadField } from '@kampus-gratis/components/atoms';
 import { useForm } from 'react-hook-form';
 

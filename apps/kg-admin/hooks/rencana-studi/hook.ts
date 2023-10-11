@@ -1,8 +1,9 @@
-import { UseQueryResult, useQuery } from "@tanstack/react-query";
-import { TFacultyResponse, TMajorResponse, TSubjectResponse, TuseFacultyData, TuseMajorData, TuseSubjectData } from "apps/kg-admin/types/rencatastudi";
-import { getFacultyRequest, getMajorRequest, getSubjectRequest } from "./request";
+import { UseMutationResult, UseQueryResult, useMutation, useQuery } from "@tanstack/react-query";
+import { TAddFacultyPayload, TFacultyDetailResponse, TFacultyResponse, TMajorResponse, TSubjectResponse, TuseFacultyData, TuseMajorData, TuseSubjectData } from "../../types/rencatastudi";
+import { deleteFacultyRequest, getFacultyRequest, getMajorRequest, getSubjectRequest, postFacultyRequest } from "./request";
 import { useRecoilState } from "recoil";
-import { facultyDataState, majorDataState, subjectDataState } from "apps/kg-admin/recoil/atoms/rencana-studi";
+import { facultyDataState, majorDataState, subjectDataState } from "../../recoil/atoms/rencana-studi";
+import { TMetaErrorResponse } from "../../types/Meta";
 
 export const useGetFaculty = (): UseQueryResult<
   TFacultyResponse
@@ -20,6 +21,28 @@ export const useFacultyData = (): TuseFacultyData => {
       setFacultyData: (val) => set(val),
     };
   };
+
+  export const usePostFaculty = (): UseMutationResult<TFacultyDetailResponse, TMetaErrorResponse, TAddFacultyPayload, unknown> => {
+    return useMutation({
+      mutationKey: ['post-faculty'],
+      mutationFn: async (payload) => await postFacultyRequest(payload),
+    });
+  }
+
+  // export const usePostFaculty = (): any => {
+  //   return useMutation({
+  //     mutationKey: ['post-faculty'],
+  //     mutationFn: async (payload: TAddFacultyPayload) => await postFacultyRequest(payload),
+  //   });
+  // }
+
+export const useDeleteFaculty = (): any => {
+  return useMutation({
+    mutationKey: ['delete-faculty'],
+    mutationFn: async (faculty_id: string) => await deleteFacultyRequest(faculty_id),
+  });
+}
+
 
   export const useGetMajor = (): UseQueryResult<
   TMajorResponse

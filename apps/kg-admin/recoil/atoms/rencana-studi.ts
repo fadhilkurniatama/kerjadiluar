@@ -1,4 +1,4 @@
-import { TFacultyResponse, TMajorResponse, TSubjectResponse } from 'apps/kg-admin/types/rencatastudi';
+import { TFacultyResponse, TMajorResponse, TSubjectResponse } from '../../types/rencatastudi';
 import { atom } from 'recoil';
 
 export const modalOpenState = atom({
@@ -19,6 +19,11 @@ default: false, // nilai default
 export const modalDelete = atom({
   key: 'modal-delete-state', // unique ID (with respect to other atoms/selectors)
 default: false, // nilai default
+})
+
+export const idFacultyState = atom({
+  key: 'id-faculty',
+  default: '',
 })
 
 

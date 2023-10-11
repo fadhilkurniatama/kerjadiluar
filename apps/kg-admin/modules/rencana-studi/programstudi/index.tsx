@@ -7,21 +7,18 @@ import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { IconEdit } from "../../../components/icons/ic-edit";
 import { IconDelete } from "../../../components/icons/ic-delete";
 import { IconLock } from "../../../components/icons/ic-lock";
-import { dataProgramStudi, namaFakultas } from "./constant";
 import { ModalTambahProdi } from "./modalTambahProdi";
-import { modalBerhasil, modalConfirmation, modalDelete, modalOpenState } from "apps/kg-admin/recoil/atoms/rencana-studi";
+import { modalBerhasil, modalConfirmation, modalDelete, modalOpenState } from "../../../recoil/atoms/rencana-studi";
 import { useRecoilState } from "recoil";
-import { Modal } from "apps/kg-admin/components/popup/modal";
-import Searchbar from "apps/kg-admin/components/searchbar/Searchbar";
-import Dropdown from "apps/kg-admin/components/dropdown/Dropdown";
-import { IconArrowDown } from "apps/kg-admin/components/icons/ic-arrow-down";
-import ButtonPlus from "apps/kg-admin/components/button-plus/ButtonPlus";
-import Popover from "apps/kg-admin/components/popover/Popover";
-import { PopupModal } from "apps/kg-admin/components/popup";
+import { Modal } from "../../../components/popup/modal";
+import Searchbar from "../../../components/searchbar/Searchbar";
+import Dropdown from "../../../components/dropdown/Dropdown";
+import { IconArrowDown } from "../../../components/icons/ic-arrow-down";
+import ButtonPlus from "../../../components/button-plus/ButtonPlus";
 import { ModalPopUpBerhasil } from "../fakultas/popUp/popUpBerhasil";
 import { ModalPopUpConfirmation } from "./popUp/popUpConfirmation";
 import { ModalPopUpDelete } from "./popUp/popUpDelete";
-import { useFacultyData, useGetFaculty, useGetMajor, useMajorData } from "apps/kg-admin/hooks/rencana-studi/hook";
+import { useFacultyData, useGetFaculty, useGetMajor, useMajorData } from "../../../hooks/rencana-studi/hook";
 
 export const ProgramStudiSection = () => {
   const [isModalOpen, setIsModalOpen] = useRecoilState(modalOpenState);
@@ -105,7 +102,7 @@ const defaultDataOptions = ["Faculty Name"];
         // router.push(`/ruang-diskusi?page=${page}`);
       };
 
-      if (isLoadingFaculty) {
+      if (isLoadingFaculty || isLoadingMajor) {
         return (
           <LoadingSpinner/>
         )

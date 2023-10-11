@@ -1,82 +1,91 @@
-"use client"
-import { ReusableTable } from "apps/kg-admin/components/reusable-table/reusable-table";
-import { dataFakultas } from "./constant";
-import Pagination from "../../../../kg/components/general/pagination";
-import { useEffect, useState } from "react";
+'use client';
+import { ReusableTable } from 'apps/kg-admin/components/reusable-table/reusable-table';
+import { dataFakultas } from './constant';
+import Pagination from '../../../../kg/components/general/pagination';
+import { useEffect, useState } from 'react';
 import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
-import { IconEdit } from "../../../components/icons/ic-edit";
-import { IconDelete } from "../../../components/icons/ic-delete";
-import { IconLock } from "../../../components/icons/ic-lock";
-import { ModalDetailKRS } from "../../pengajuan/krs/modalDetail";
-import { Modal } from "apps/kg-admin/components/popup/modal";
-import ButtonPlus from "apps/kg-admin/components/button-plus/ButtonPlus";
-import Searchbar from "apps/kg-admin/components/searchbar/Searchbar";
-import { ModalTambahFakultas } from "./modalTambahFakultas";
-import { ModalPopUpBerhasil } from "./popUp/popUpBerhasil";
-import { useRecoilState } from "recoil";
-import { modalBerhasil, modalConfirmation, modalDelete, modalOpenState } from "apps/kg-admin/recoil/atoms/rencana-studi";
-import { ModalPopUpConfirmation } from "./popUp/popUpConfirmation";
-import { ModalPopUpDelete } from "./popUp/popUpDelete";
-import { useFacultyData, useGetFaculty } from "apps/kg-admin/hooks/rencana-studi/hook";
+import { IconEdit } from '../../../components/icons/ic-edit';
+import { IconDelete } from '../../../components/icons/ic-delete';
+import { IconLock } from '../../../components/icons/ic-lock';
+import { ModalDetailKRS } from '../../pengajuan/krs/modalDetail';
+import { Modal } from 'apps/kg-admin/components/popup/modal';
+import ButtonPlus from 'apps/kg-admin/components/button-plus/ButtonPlus';
+import Searchbar from 'apps/kg-admin/components/searchbar/Searchbar';
+import { ModalTambahFakultas } from './modalTambahFakultas';
+import { ModalPopUpBerhasil } from './popUp/popUpBerhasil';
+import { useRecoilState } from 'recoil';
+import {
+  idFacultyState,
+  modalBerhasil,
+  modalConfirmation,
+  modalDelete,
+  modalOpenState,
+} from 'apps/kg-admin/recoil/atoms/rencana-studi';
+import { ModalPopUpConfirmation } from './popUp/popUpConfirmation';
+import { ModalPopUpDelete } from './popUp/popUpDelete';
+import {
+  useFacultyData,
+  useGetFaculty,
+} from '../../../hooks/rencana-studi/hook';
 
 export const FakultasSection = () => {
   const [isModalOpen, setIsModalOpen] = useRecoilState(modalOpenState);
-  const [isModalBerhasilOpen, setIsModalBerhasilOpen] = useRecoilState(modalBerhasil);
-  const [isModalConfirmOpen, setIsModalConfirmOpen] = useRecoilState(modalConfirmation);
+  const [isModalBerhasilOpen, setIsModalBerhasilOpen] =
+    useRecoilState(modalBerhasil);
+  const [isModalConfirmOpen, setIsModalConfirmOpen] =
+    useRecoilState(modalConfirmation);
   const [isModalDeleteOpen, setIsModalDeleteOpen] = useRecoilState(modalDelete);
+  const [idFaculty, setIdFaculty] = useRecoilState(idFacultyState);
 
   const { setFacultyData, getFacultyData } = useFacultyData();
   const { data, refetch, isLoading } = useGetFaculty();
-  
 
   useEffect(() => {
     setFacultyData(data as any);
   }, [data, setFacultyData]);
 
-      const [option, setOption] = useState({
-        limit: '5',
-        order: 'LATEST',
-        title: '',
-        page: '1',
-      });
+  const [option, setOption] = useState({
+    limit: '5',
+    order: 'LATEST',
+    title: '',
+    page: '1',
+  });
 
-      const columns = [
-        { header: 'No', className: 'w-[20px] h-10 border-b rounded-s-md' },
-        {
-          header: 'ID Fakultas',
-          hasSorting: true,
-          className: 'text-center border-b',
-          sort_by: 'nik',
-        },
-        {
-          header: 'Nama Fakultas',
-          hasSorting: true,
-          sort_by: 'name',
-          className: 'border-b',
-        },
-        {
-          header: 'Jumlah Prodi',
-          hasSorting: true,
-          sort_by: 'created_at',
-          className: 'border-b',
-        },
-        { header: 'Action', className: 'border-b rounded-r-md min-w-[100px]' },
-      ];
+  const columns = [
+    { header: 'No', className: 'w-[20px] h-10 border-b rounded-s-md' },
+    {
+      header: 'ID Fakultas',
+      hasSorting: true,
+      className: 'text-center border-b',
+      sort_by: 'nik',
+    },
+    {
+      header: 'Nama Fakultas',
+      hasSorting: true,
+      sort_by: 'name',
+      className: 'border-b',
+    },
+    {
+      header: 'Jumlah Prodi',
+      hasSorting: true,
+      sort_by: 'created_at',
+      className: 'border-b',
+    },
+    { header: 'Action', className: 'border-b rounded-r-md min-w-[100px]' },
+  ];
 
-      const handlePageChange = async (page: number) => {
-        setOption((prev) => ({ ...prev, page: page.toString() }));
-        // router.push(`/ruang-diskusi?page=${page}`);
-      };
+  const handlePageChange = async (page: number) => {
+    setOption((prev) => ({ ...prev, page: page.toString() }));
+    // router.push(`/ruang-diskusi?page=${page}`);
+  };
 
-      if (isLoading) {
-        return (
-          <LoadingSpinner/>
-        )
-      }
+  if (isLoading) {
+    return <LoadingSpinner />;
+  }
 
-    return (
-        <div>
-          <div className="flex justify-between w-full bg-neutral-100 mb-5 ">
+  return (
+    <div>
+      <div className="flex justify-between w-full bg-neutral-100 mb-5 ">
         <h1 className="text-2xl font-bold">Fakultas</h1>
         <div className="flex gap-x-2">
           <ButtonPlus
@@ -87,7 +96,6 @@ export const FakultasSection = () => {
           />
           <Searchbar placeholder="search" />
         </div>
-       
       </div>
       <div className="bg-white p-5 shadow-lg rounded-lg ">
         {' '}
@@ -96,7 +104,7 @@ export const FakultasSection = () => {
           classHead="bg-[#fff] border-b border-solid"
           columns={columns}
           className="rounded-md"
-        //   MainTableSort={handleSort}
+          //   MainTableSort={handleSort}
         >
           {getFacultyData?.data?.map((data, index) => {
             return (
@@ -127,10 +135,19 @@ export const FakultasSection = () => {
                     <Button type="button">
                       <IconEdit />
                     </Button>
-                    <Button  type="button" onClick={() => setIsModalDeleteOpen(true)}>
+                    <Button
+                      type="button"
+                      onClick={() => {
+                        setIsModalDeleteOpen(true);
+                        setIdFaculty(data?.id);
+                      }}
+                    >
                       <IconDelete />
                     </Button>
-                    <Button  type="button" onClick={() => setIsModalConfirmOpen(true)}>
+                    <Button
+                      type="button"
+                      onClick={() => setIsModalConfirmOpen(true)}
+                    >
                       <IconLock />
                     </Button>
                   </div>
@@ -148,29 +165,29 @@ export const FakultasSection = () => {
         />
       </div>
       <Modal
-        children={<ModalTambahFakultas/>}
+        children={<ModalTambahFakultas />}
         lookup={isModalOpen}
         withClose={true}
         onClose={() => setIsModalOpen(false)}
       />
-      <Modal 
-        children={<ModalPopUpBerhasil title="Berhasil Menambahkan Fakultas"/>}
+      <Modal
+        children={<ModalPopUpBerhasil title="Berhasil Menambahkan Fakultas" />}
         lookup={isModalBerhasilOpen}
         withClose={true}
         onClose={() => setIsModalBerhasilOpen(false)}
-        />
-        <Modal 
-        children={<ModalPopUpConfirmation /> }
+      />
+      <Modal
+        children={<ModalPopUpConfirmation />}
         lookup={isModalConfirmOpen}
         withClose={true}
         onClose={() => setIsModalConfirmOpen(false)}
-        />
-        <Modal 
-        children={<ModalPopUpDelete jumlahProdi={3} jumlahMatkul={18}  /> }
+      />
+      <Modal
+        children={<ModalPopUpDelete jumlahProdi={3} jumlahMatkul={18} faculty_id={idFaculty} />}
         lookup={isModalDeleteOpen}
         withClose={true}
         onClose={() => setIsModalDeleteOpen(false)}
-        />
-        </div>
-    )
-}
+      />
+    </div>
+  );
+};

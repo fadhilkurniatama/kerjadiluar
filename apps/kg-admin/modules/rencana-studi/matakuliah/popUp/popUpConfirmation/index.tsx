@@ -1,7 +1,6 @@
 import React, { FC } from 'react';
 import Image from 'next/image';
 import { Button } from '@kampus-gratis/components/atoms';
-import { IconLock } from 'apps/kg-admin/components/icons/ic-lock';
 
 
 

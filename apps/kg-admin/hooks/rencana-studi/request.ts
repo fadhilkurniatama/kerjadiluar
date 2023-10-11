@@ -1,5 +1,5 @@
-import { api } from "apps/kg-admin/config/apiConfig";
-import { TFacultyResponse, TMajorResponse, TSubjectResponse } from "apps/kg-admin/types/rencatastudi";
+import { api } from "../../config/apiConfig";
+import { TAddFacultyPayload, TFacultyDetailResponse, TFacultyResponse, TMajorResponse, TSubjectResponse } from "../../types/rencatastudi";
 
 
 export const getFacultyRequest = async (): Promise<TFacultyResponse> => {
@@ -7,10 +7,36 @@ export const getFacultyRequest = async (): Promise<TFacultyResponse> => {
   return data;
 };
 
-export const postFacultyRequest = async (): Promise<TFacultyResponse> => {
-  const { data } = await api.post(`v1/faculty`);
+export const postFacultyRequest = async (
+  payload: TAddFacultyPayload
+): Promise<TFacultyDetailResponse> => {
+  const { data } = await api({
+    method: "post",
+    url: "v1/faculty",
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
+    data: payload,
+  })
   return data;
 };
+
+export const deleteFacultyRequest = async (
+  faculty_id: string
+): Promise<TFacultyResponse> => {
+  const { data } = await api({
+    method: "delete",
+    url: `v1/faculty/${faculty_id}`,
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
+  })
+  return data;
+};
+
+//  export const postFacultyRequest = async (payload: TAddFacultyPayload): Promise<TFacultyResponse> => {
+//     const {data} 
+//  }
 
 export const getMajorRequest = async (): Promise<TMajorResponse> => {
     const { data } = await api.get(`v1/major`);
@@ -21,3 +47,5 @@ export const getMajorRequest = async (): Promise<TMajorResponse> => {
     const { data } = await api.get(`v1/subject`);
     return data;
   };
+
+  

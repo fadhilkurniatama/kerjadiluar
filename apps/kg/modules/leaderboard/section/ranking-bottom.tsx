@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Avatar from '../assets/avatar.svg';
-import React, { FC, ReactElement } from 'react';
+import React, { FC, Fragment, ReactElement } from 'react';
 import {
   usePopupProfilLeaderboard,
   usePopupGetUser,
@@ -27,8 +27,8 @@ export const RankingSection: FC = (): ReactElement => {
           .map((x: any, index: any) => {
             return (
               index >= 3 && (
-                <>
-                  <div key={index}>
+                <Fragment key={index}>
+                  <div>
                     <div className="flex flex-column md:flex-row lg:flex-row lg:px-[56px] px-3 mt-[15px] ">
                       <div className="w-full bg-white flex justify-between dark:border-b-[#222529] border-b-[#F5F5F5] border-b-2 px-[20px] rounded-[8px]">
                         <div className="flex items-center md:gap-[30px] gap-5 lg:gap-[30px] p-2">
@@ -41,10 +41,11 @@ export const RankingSection: FC = (): ReactElement => {
                                 ? Avatar
                                 : x?.author?.avatar
                             }
-                            width={30}
-                            height={30}
+                            width={0}
+                            height={0}
+                            sizes={'100vw'}
                             alt="avatar"
-                            className="w-[56px] h-[56px] rounded-full overflow-hidden cursor-pointer"
+                            className="w-[56px] h-[56px] rounded-full overflow-hidden cursor-pointer object-cover"
                             onClick={() => {
                               setPopupUser(x);
                               setPopupLeaderboardStatus(true);
@@ -76,7 +77,7 @@ export const RankingSection: FC = (): ReactElement => {
                     widthModal="!max-w-[748px]"
                     {...getPopupUser}
                   />
-                </>
+                </Fragment>
               )
             );
           })}

@@ -449,9 +449,12 @@ export const CalendarSection: FC<CalendarProps> = ({
               <h1 className="font-bold text-[14px]">{event.summary}</h1>
               <h1 className="text-[14px]">{event.type}</h1>
             </div>
-            <button className="px-2 py-1 bg-gray-400 text-white rounded-md text-md">
+            <Link
+              href={'/kalender-saya'}
+              className="px-2 py-1 bg-gray-400 text-white rounded-md text-md"
+            >
               Lihat
-            </button>
+            </Link>
           </div>
         ))}
       </div>

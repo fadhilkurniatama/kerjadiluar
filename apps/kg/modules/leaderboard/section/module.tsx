@@ -26,9 +26,9 @@ export const ContentSection = (): ReactElement => {
         <StepRanking />
         <SelfRankingSection />
         <RankingSection />
-        <div className="flex justify-center mt-0 ">
+        {/* <div className="flex justify-center mt-0 ">
           <Pagination />
-        </div>
+        </div> */}
       </div>
       <PopupProfil
         onClose={() => {

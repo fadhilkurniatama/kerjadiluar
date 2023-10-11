@@ -1,5 +1,5 @@
 import { api } from "../../config/apiConfig";
-import { TAddFacultyPayload, TFacultyDetailResponse, TFacultyResponse, TMajorResponse, TSubjectResponse } from "../../types/rencatastudi";
+import { TAddFacultyPayload, TFacultyDetailResponse, TFacultyResponse, TMajorResponse, TSubjectResponse, TUpdateFacultyPayload } from "../../types/rencatastudi";
 
 
 export const getFacultyRequest = async (): Promise<TFacultyResponse> => {
@@ -18,6 +18,23 @@ export const postFacultyRequest = async (
     },
     data: payload,
   })
+  return data;
+};
+
+export const putFacultyRequest = async (
+  id: string,
+  payload: TUpdateFacultyPayload
+): Promise<TFacultyDetailResponse> => {
+  const { data } = await api({
+    method: "put",
+    url: `v1/faculty/${id}`,
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
+    data: payload,
+  })
+  console.log(data);
+  
   return data;
 };
 

@@ -19,6 +19,7 @@ import {
   modalBerhasil,
   modalConfirmation,
   modalDelete,
+  modalEdit,
   modalOpenState,
 } from 'apps/kg-admin/recoil/atoms/rencana-studi';
 import { ModalPopUpConfirmation } from './popUp/popUpConfirmation';
@@ -27,6 +28,8 @@ import {
   useFacultyData,
   useGetFaculty,
 } from '../../../hooks/rencana-studi/hook';
+import { ModalPopUpEdit } from './popUp/popUpEdit';
+import { TFacultyItem } from 'apps/kg-admin/types/rencatastudi';
 
 export const FakultasSection = () => {
   const [isModalOpen, setIsModalOpen] = useRecoilState(modalOpenState);
@@ -35,7 +38,16 @@ export const FakultasSection = () => {
   const [isModalConfirmOpen, setIsModalConfirmOpen] =
     useRecoilState(modalConfirmation);
   const [isModalDeleteOpen, setIsModalDeleteOpen] = useRecoilState(modalDelete);
+  const [isModalEditOpen, setIsModalEditOpen] = useRecoilState(modalEdit);
   const [idFaculty, setIdFaculty] = useRecoilState(idFacultyState);
+  const [facultyDataState, setFacultyDataState] = useState<TFacultyItem>({
+    id: "",
+    name: "",
+    thumbnail: null,
+    slug: "",
+    major_count: "",
+  });
+  
 
   const { setFacultyData, getFacultyData } = useFacultyData();
   const { data, refetch, isLoading } = useGetFaculty();
@@ -132,7 +144,8 @@ export const FakultasSection = () => {
                 </td>
                 <td>
                   <div className="flex justify-center gap-3 mx-6">
-                    <Button type="button">
+                    <Button type="button" onClick={() => {setIsModalEditOpen(true)
+                    setFacultyDataState(data)}}>
                       <IconEdit />
                     </Button>
                     <Button
@@ -169,6 +182,12 @@ export const FakultasSection = () => {
         lookup={isModalOpen}
         withClose={true}
         onClose={() => setIsModalOpen(false)}
+      />
+       <Modal
+        children={<ModalPopUpEdit facultyData={facultyDataState}/>}
+        lookup={isModalEditOpen}
+        withClose={true}
+        onClose={() => setIsModalEditOpen(false)}
       />
       <Modal
         children={<ModalPopUpBerhasil title="Berhasil Menambahkan Fakultas" />}

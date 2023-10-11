@@ -17,6 +17,11 @@ export type TAddFacultyPayload = {
   thumbnail: File
 }
 
+export type TUpdateFacultyPayload = {
+  name?: string
+  thumbnail?: File
+}
+
 export type TDeleteFacultyPayload = {
   faculty_id: string
 }
@@ -24,7 +29,7 @@ export type TDeleteFacultyPayload = {
   export type TFacultyItem = {
     id: string
     name: string
-    thumbnail: File
+    thumbnail: File | null
     slug: string
     major_count: string
   }

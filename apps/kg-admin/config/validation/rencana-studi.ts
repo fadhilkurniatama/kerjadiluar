@@ -24,5 +24,5 @@ export const validationAddFaculty = z.object({
     .refine(
       (files: File[]) => ACCEPTED_IMAGE_TYPES.includes(files?.[0].type),
       'hanya menerima .jpg, .jpeg, dan .png.'
-    ),
+    ).optional(),
 });

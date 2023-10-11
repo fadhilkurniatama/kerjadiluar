@@ -1,6 +1,6 @@
 import { UseMutationResult, UseQueryResult, useMutation, useQuery } from "@tanstack/react-query";
-import { TAddFacultyPayload, TFacultyDetailResponse, TFacultyResponse, TMajorResponse, TSubjectResponse, TuseFacultyData, TuseMajorData, TuseSubjectData } from "../../types/rencatastudi";
-import { deleteFacultyRequest, getFacultyRequest, getMajorRequest, getSubjectRequest, postFacultyRequest } from "./request";
+import { TAddFacultyPayload, TFacultyDetailResponse, TFacultyResponse, TMajorResponse, TSubjectResponse, TUpdateFacultyPayload, TuseFacultyData, TuseMajorData, TuseSubjectData } from "../../types/rencatastudi";
+import { deleteFacultyRequest, getFacultyRequest, getMajorRequest, getSubjectRequest, postFacultyRequest, putFacultyRequest } from "./request";
 import { useRecoilState } from "recoil";
 import { facultyDataState, majorDataState, subjectDataState } from "../../recoil/atoms/rencana-studi";
 import { TMetaErrorResponse } from "../../types/Meta";
@@ -27,6 +27,16 @@ export const useFacultyData = (): TuseFacultyData => {
       mutationKey: ['post-faculty'],
       mutationFn: async (payload) => await postFacultyRequest(payload),
     });
+  }
+
+  export const usePutFaculty = (id: string): UseMutationResult<TFacultyDetailResponse, TMetaErrorResponse, TUpdateFacultyPayload, unknown> => {
+    console.log(id);
+    
+    return useMutation({
+      mutationKey: ['put-faculty',id],
+      mutationFn: async (payload) => await putFacultyRequest(id, payload),
+    });
+
   }
 
   // export const usePostFaculty = (): any => {

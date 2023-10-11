@@ -58,7 +58,6 @@ export const Filter: React.FC = () => {
     }
   }, [activeFilter, myId, getRank]);
 
-  console.log(getFilteredData);
   return (
     <button
       className="md:w-[109px] md:h-[40px] w-20 h-8 rounded-[8px] text-center border-[3px] border-[#106FA4] relative mt-[46px]"

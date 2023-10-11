@@ -11,7 +11,7 @@ import { Pagination } from 'swiper/modules';
 import { MdNavigateNext } from 'react-icons/md';
 import Image from 'next/image';
 import '../index.css';
-import { log } from 'console';
+import Link from 'next/link';
 
 export const EventSection: FC = (): ReactElement => {
   const { getDashboardData } = useDashboardData();
@@ -41,6 +41,7 @@ export const EventSection: FC = (): ReactElement => {
             className="mySwiper relative"
           >
             {events?.map((event, index) => {
+              const idEvent = event?.id;
               return (
                 <SwiperSlide key={index}>
                   <div className="h-full flex flex-col justify-between">
@@ -61,6 +62,10 @@ export const EventSection: FC = (): ReactElement => {
                             height={110}
                             className="h-full w-full object-cover rounded-lg"
                             alt="event thumbnail"
+                            style={{
+                              width: '90px',
+                              height: '110px',
+                            }}
                           />
                         </div>
                         <div className="flex flex-col justify-center">
@@ -114,9 +119,12 @@ export const EventSection: FC = (): ReactElement => {
                       </section>
                     </section>
                     <section className="flex justify-between items-center">
-                      <button className="text-white w-[95%] lg:w-44 bg-yellow-500 text-sm py-3 px-4 mx-auto md:mx-0 rounded-md hover:bg-yellow-600 transition-colors ease-in-out duration-300">
+                      <Link
+                        href={`/acara-kampus/detail/${idEvent}`}
+                        className="text-center text-white w-[95%] lg:w-44 bg-yellow-500 text-sm py-3 px-4 mx-auto md:mx-0 rounded-md hover:bg-yellow-600 transition-colors ease-in-out duration-300"
+                      >
                         Daftar Sekarang
-                      </button>
+                      </Link>
                     </section>
                   </div>
                 </SwiperSlide>
@@ -133,6 +141,10 @@ export const EventSection: FC = (): ReactElement => {
                 height={190}
                 src={'/icons/emptyTask.svg'}
                 alt="emptyTask"
+                style={{
+                  width: '200px',
+                  height: '190px',
+                }}
               />
             </div>
             <h1 className="text-sm text-neutral-800 dark:text-white/80 font-medium -mt-5">

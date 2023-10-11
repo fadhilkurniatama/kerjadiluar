@@ -22,7 +22,14 @@ export const MyStudyModule: FC = (): ReactElement => {
         </div>
       ) : (
         <div className="w-fit m-auto">
-          <Image src={OrangBingungIcon} alt="simulasi-null" />
+          <Image
+            src={OrangBingungIcon}
+            alt="simulasi-null"
+            style={{
+              width: 'auto',
+              height: 'auto',
+            }}
+          />
           <h1 className="text-xl font-bold text-center">
             Tidak Ada Data Mata Kuliah
           </h1>

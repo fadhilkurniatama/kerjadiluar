@@ -43,8 +43,6 @@ export const ContentSection: FC = (): ReactElement => {
   // const getOption = useRecoilValue(filterOption(idAvailable as unknown as string));
   const data = getDetailVideoData?.data;
 
-  console.log(console.log(data));
-
   let videoId;
 
   if (data?.url.includes('=')) {

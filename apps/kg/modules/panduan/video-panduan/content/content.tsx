@@ -47,8 +47,6 @@ export const ContentSection = (): ReactElement => {
 
           // setVideoId(item.id);
 
-          console.log(videoId);
-
           return (
             <Link href={`/panduan/video-panduan/${item.id}`} key={i}>
               <Card

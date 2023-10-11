@@ -16,7 +16,7 @@ export const RankingSection: FC = (): ReactElement => {
   const { getFilteredData } = useFilteredData();
 
   const getRank = getFilteredData?.data;
-  console.log(getRank, 'coba');
+
   return (
     <div className="relative lg:-top-56 md:-top-44 -top-36 ">
       {Array.isArray(getRank) &&

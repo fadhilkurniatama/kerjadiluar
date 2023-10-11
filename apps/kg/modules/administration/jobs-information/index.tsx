@@ -89,7 +89,7 @@ export const JobsInformation: FC = (): ReactElement => {
       disabled={getPrivateStatus ? (getJobStatus ? true : false) : true}
     >
       <form className="flex w-full flex-col" onSubmit={onSubmit}>
-        <div className="lg:flex w-full gap-[55px] ">
+        <div className="lg:flex w-full gap-12 items-center">
           <div className="w-full">
             <TextField
               name={'father_name'}
@@ -113,7 +113,7 @@ export const JobsInformation: FC = (): ReactElement => {
               className="outline outline-none focus:outline-none !border-2 !border-grey-200"
             />
           </div>
-          <div className="w-full mt-2">
+          <div className="w-full">
             <SelectField
               variant="md"
               control={control}
@@ -135,7 +135,7 @@ export const JobsInformation: FC = (): ReactElement => {
               placeholder="Pilih pekerjaan ibu"
             />
           </div>
-          <div className="w-full mt-2">
+          <div className="w-full">
             <SelectField
               variant="md"
               control={control}

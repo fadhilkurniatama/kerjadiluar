@@ -30,13 +30,11 @@ const dummyBenefits = [
 export const EventDetail: FC = (): ReactElement => {
   const { getPopupStatus, setPopupStatus } = usePopupEvent();
   const params = useParams();
-  console.log(params);
 
   const { id } = params;
 
   const { data } = useGetEventById(id as string);
   const eventData = data?.data;
-  console.log(eventData);
 
   return (
     <div className="px-10 py-10 lg:px-20  max-w-[1440px] mx-auto">

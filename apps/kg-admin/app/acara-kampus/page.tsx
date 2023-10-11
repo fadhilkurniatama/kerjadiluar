@@ -1,4 +1,5 @@
-import BaseLayout from '@/modules/base/BaseLayout';
+'use client';
+import BaseLayout from '../../modules/base/BaseLayout';
 import React from 'react';
 
 export default function AcaraKampusPage() {

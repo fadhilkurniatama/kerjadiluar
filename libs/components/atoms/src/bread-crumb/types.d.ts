@@ -6,5 +6,6 @@ export type TCrumbItem = {
 export type TBreadCrumbProps = {
   textColor?: string;
   bgColor?: string;
+  style?: React.CSSProperties;
   items: CrumbItem[];
 };

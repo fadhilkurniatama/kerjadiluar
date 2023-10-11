@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import Link from 'next/link';
 import { MdChevronRight } from 'react-icons/md';
-import { TBreadCrumbProps } from '@/types';
+import { TBreadCrumbProps } from '../../types';
 
 const Breadcrumb = ({
   items,

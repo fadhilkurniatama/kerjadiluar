@@ -1,12 +1,15 @@
-import BaseLayout from '@/modules/base/BaseLayout'
-import React from 'react'
+import { FakultasSection } from '../../../modules/rencana-studi/fakultas/index';
+import BaseLayout from '../../../modules/base/BaseLayout';
+import React from 'react';
 
 const FakultasPage = () => {
+  
   return (
     <BaseLayout>
-    FakultasPage
+    
+      <FakultasSection />
     </BaseLayout>
-  )
-}
+  );
+};
 
-export default FakultasPage
+export default FakultasPage;

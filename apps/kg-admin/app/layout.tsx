@@ -1,4 +1,4 @@
-'use client';
+// 'use client';
 
 import './global.css';
 import { Montserrat } from 'next/font/google';

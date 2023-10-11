@@ -21,11 +21,11 @@ function PengajuanAdmModule() {
   const data = FakeDummyData;
   const [sortColumn, setSortColumn] = useState<string>('_id');
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
-  
+
   const [open, setOpen] = useState(false);
-  
+
   const [filter, setFilter] = useState('SEMUA');
-  
+
   const [accModal, setAccModal] = useState(false);
   const [rejectModal, setRejectModal] = useState(false);
   const [doneAccModal, setDoneAccModal] = useState(false);
@@ -45,19 +45,20 @@ function PengajuanAdmModule() {
   };
 
   const columns = [
-    { header: 'No', className: 'w-[20px] h-10' },
+    { header: 'No', className: 'w-[20px] h-10 border-b' },
     {
       header: 'Nama Mahasiswa',
-      className: 'text-center',
+      className: 'text-center border-b',
     },
     {
       header: 'Tanggal Pengajuan',
       hasSorting: true,
       sort_by: 'tanggal_pengajuan',
+      className: 'border-b',
     },
-    { header: 'Email' },
-    { header: 'Berkas' },
-    { header: 'Action' },
+    { header: 'Email', className: 'border-b' },
+    { header: 'Berkas', className: 'border-b' },
+    { header: 'Action', className: 'border-b' },
   ];
 
   const handleSort = (header: string) => {
@@ -151,15 +152,17 @@ function PengajuanAdmModule() {
         </div>
       </div>
       <div className="bg-white p-5 shadow-lg rounded-lg mt-5">
+        {' '}
         <ReusableTable
-          classBody="bg-[#fff] text-neutral-600 font-semibold text-light"
-          classHead="bg-[#fff] text-neutral-600 border-b border-neutral-600"
+          classBody="bg-[#fff] text-neutral-500 font-semibold text-light"
+          classHead="bg-[#fff] text-neutral-600 border-b border-solid"
           columns={columns}
+          className="rounded-md"
           MainTableSort={handleSort}
         >
           {data?.map((data, index) => {
             return (
-              <tr key={index} className="border-b">
+              <tr key={index} className="border-b ">
                 <td className="text-center">
                   <div className="flex justify-center items-center py-2">
                     {index + 1}
@@ -209,7 +212,6 @@ function PengajuanAdmModule() {
             );
           })}
         </ReusableTable>
-
         {/* Modal Accept */}
         <Modal lookup={accModal}>
           <div className="flex flex-col gap-y-4 items-center justify-center">
@@ -241,7 +243,6 @@ function PengajuanAdmModule() {
             </div>
           </div>
         </Modal>
-
         {/* Modal Reject */}
         <Modal lookup={rejectModal}>
           <div className="flex flex-col gap-y-4 items-center justify-center mt-3">
@@ -313,7 +314,6 @@ function PengajuanAdmModule() {
             </div>
           </div>
         </Modal>
-
         {/* Modal Done Accept */}
         <Modal lookup={doneAccModal}>
           <div className="flex flex-col gap-y-4 items-center justify-center">
@@ -341,7 +341,6 @@ function PengajuanAdmModule() {
             </Button>
           </div>
         </Modal>
-
         {/* Modal Done Reject */}
         <Modal lookup={doneRejectModal}>
           <div className="flex flex-col gap-y-4 items-center justify-center">

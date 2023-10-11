@@ -1,4 +1,3 @@
-import { QuizScoreModule } from '../../../../../../../../../modules/mystudy/quiz/score';
 import { BaseLayout } from '../../../../../../../../../components/layouts/base/section';
 import { ReactElement } from 'react';
 import { LayoutScoreQuiz } from '../../../../../../../../../modules/mystudy/quiz/score/Layout';

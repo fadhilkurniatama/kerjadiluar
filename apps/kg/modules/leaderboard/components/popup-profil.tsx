@@ -78,8 +78,9 @@ export const PopupProfil: FC<PopupProfilProps> = ({
               src={
                 props.author?.avatar === null ? Avatar : props.author?.avatar
               }
-              width={24}
-              height={24}
+              width={0}
+              height={0}
+              sizes={'100vw'}
               alt={'avatar'}
               className="w-24 h-24 mt-4"
             />

@@ -28,17 +28,18 @@ export const ViewProfileModule: FC = (): ReactElement => {
           {completeData?.data?.avatar !== null ? (
             <Image
               src={completeData?.data?.avatar || '/default-user.png'}
-              width={120}
-              height={120}
+              width={0}
+              height={0}
               alt="Profile"
               quality={100}
               style={{
-                width: 'auto',
-                height: 'auto',
+                width: '100%',
+                height: '120px',
                 borderRadius: '50%',
                 objectFit: 'cover',
               }}
-              priority
+              sizes="100vw"
+              className="rounded-full object-cover"
             />
           ) : (
             <Avatar

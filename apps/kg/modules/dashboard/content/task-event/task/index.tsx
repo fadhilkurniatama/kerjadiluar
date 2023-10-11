@@ -120,6 +120,10 @@ export const TaskSection: FC = (): ReactElement => {
               height={190}
               src={'/icons/emptyTask.svg'}
               alt="emptyTask"
+              style={{
+                width: '200px',
+                height: '190px',
+              }}
             />
             <h1 className="text-sm text-neutral-800 dark:text-white/80 font-medium -mt-5">
               Belum ada penugasan

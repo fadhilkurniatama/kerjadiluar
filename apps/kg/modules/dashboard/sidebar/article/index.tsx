@@ -49,6 +49,10 @@ export const ArticleSection: FC = (): ReactElement => {
                     src={article?.thumbnail}
                     className="w-full h-full object-cover rounded-t-lg"
                     alt="article-thumbnail"
+                    style={{
+                      width: '340px',
+                      height: '200px',
+                    }}
                   />
                 </div>
                 <div className="bg-white text-start w-full px-7 py-4 mb-10 rounded-lg">

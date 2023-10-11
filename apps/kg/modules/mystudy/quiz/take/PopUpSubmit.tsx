@@ -71,6 +71,7 @@ export const PopUpSubmit: FC<TMyModal> = ({
                   <div className="flex gap-3 justify-center w-full mt-3">
                     <button
                       type="button"
+                      onClick={closeModal}
                       className="w-[250px] text-primary-500 px-5 py-1 bg-white rounded-lg border-2 border-primary-500 border-solid"
                     >
                       Batal

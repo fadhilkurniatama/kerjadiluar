@@ -71,19 +71,22 @@ export const EditProfileSection = () => {
       full_name,
       phone_number,
     };
-    await mutate(editData);
+    await mutate(editData, {
+      onSuccess: () => {
+        toast.success('Berhasil Mengubah Data', {
+          position: 'top-right',
+          autoClose: 2000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          theme: 'light',
+        });
+      },
+    });
     await refetch();
     await onCancel();
-    toast.success('Berhasil Mengubah Data', {
-      position: 'top-right',
-      autoClose: 2000,
-      hideProgressBar: false,
-      closeOnClick: true,
-      pauseOnHover: true,
-      draggable: true,
-      progress: undefined,
-      theme: 'light',
-    });
   });
 
   return (
@@ -102,11 +105,12 @@ export const EditProfileSection = () => {
                 alt="Profile"
                 quality={100}
                 style={{
-                  width: 'auto',
-                  height: 'auto',
+                  width: '100%',
+                  height: '140px',
                   borderRadius: '50%',
                   objectFit: 'cover',
                 }}
+                className="min-w-[140px] min-h-[140px] rounded-full object-cover"
                 priority
               />
             ) : (

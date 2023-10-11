@@ -95,7 +95,9 @@ export const QuizModule: FC<TId> = ({ id }) => {
             )}
 
             {quizDesc?.remaining_attempt < 15 && (
-              <Link href={`/riwayat/${quizDesc?.id}`}>
+              <Link
+                href={`${pathname}/mulai/${quizDesc?.id}/riwayat-quiz?total_question=${quizDesc?.total_questions}`}
+              >
                 <button className="w-full h-[42px] lg:w-[328px] lg:h-[48px] text-[16px] font-medium border-2 border-[#106FA4] text-[#106FA4] flex gap-x-2 rounded justify-center items-center hover:opacity-75 duration-200">
                   Lihat Riwayat
                 </button>

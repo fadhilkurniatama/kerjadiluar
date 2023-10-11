@@ -20,7 +20,7 @@ export const ImagePreview: FC<TImagePreview> = ({ imgSource, alt, type }) => {
   return (
     <div className="cursor-pointer">
       {type === 'comment' || type === 'reply' ? (
-        <div className="relative w-40 h-40 overflow-hidden rounded-md shadow-md">
+        <div className="relative w-1/3 h-40 overflow-hidden rounded-md shadow-md">
           <Image
             src={imgSource as string}
             alt={alt}
@@ -35,7 +35,7 @@ export const ImagePreview: FC<TImagePreview> = ({ imgSource, alt, type }) => {
             {imgSource.map((image: string, index: number) => (
               <div
                 key={index}
-                className="relative w-40 h-40 overflow-hidden rounded-md shadow-md"
+                className="relative w-1/3 h-40 overflow-hidden rounded-md shadow-md"
                 onClick={() => handleImageClick(image)}
               >
                 <Image
@@ -93,7 +93,7 @@ export const ImagePreview: FC<TImagePreview> = ({ imgSource, alt, type }) => {
             ))
           ) : (
             <SwiperSlide key={1} className="w-full ">
-              <div className="flex  flex-col justify-center items-center">
+              <div className="flex flex-col justify-center items-center">
                 <Image
                   src={imgSource}
                   alt={alt}

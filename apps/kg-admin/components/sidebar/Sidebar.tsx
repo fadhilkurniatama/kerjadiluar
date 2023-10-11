@@ -91,13 +91,31 @@ const Sidebar: React.FC<{
   };
 
   return (
-    <div className="flex justify-normal w-full">
+    <div className="flex justify-normal w-full ">
       <aside
         id="separator-sidebar"
-        className="fixed top-0 left-0 z-50 lg:sm:translate-x-0 w-[250px] h-screen transition-transform text-black bg-neutral-100"
+        className="fixed top-0 left-0 z-50 lg:sm:translate-x-0 w-[250px] h-full transition-transform text-black shadow-[0_8px_30px_rgb(0,0,0,0.12)]"
         aria-label="Sidebar"
+        style={{ overflowY: 'auto' }}
       >
-        <div className="h-screen px-3 py-4 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.12)]">
+        <style>
+          {`
+      #separator-sidebar {
+        /* Sembunyikan scrollbar vertikal */
+        scrollbar-width: thin; /* Firefox */
+        scrollbar-color: transparent transparent; /* Firefox */
+      }
+
+      #separator-sidebar::-webkit-scrollbar {
+        width: 0px; /* Atur lebar scrollbar */
+      }
+
+      #separator-sidebar::-webkit-scrollbar-thumb {
+        background-color: transparent; /* Warna thumb scrollbar */
+      }
+    `}
+        </style>
+        <div className="h-max px-3 pt-3 bg-white">
           <div>
             <Image
               src="/assets/ic-logo.svg"

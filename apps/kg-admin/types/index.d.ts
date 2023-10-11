@@ -96,6 +96,7 @@ export type TextInput = {
   id: string;
   title: string;
   name: string;
+  value?: string;
   onChange: (event: string) => void;
 };
 

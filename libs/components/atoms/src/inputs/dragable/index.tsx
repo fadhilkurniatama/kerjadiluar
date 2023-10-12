@@ -72,7 +72,7 @@ export const UploadDragbleField = <T extends FieldValues>(
         type === 'application/pdf' ? (
         <span className="text-black break-all">{getName}</span>
       ) : field.value === null || field.value === undefined ? (
-        <label className="flex flex-col items-center w-full px-4 py-6 bg-[#F5F5F5] dark:bg-transparent rounded-lg cursor-pointer">
+        <div className="flex flex-col items-center w-full px-4 py-6 bg-[#F5F5F5] dark:bg-transparent rounded-lg cursor-pointer">
           <IconFile />
           <span className="mt-2 text-xs md:text-sm lg:text-sm text-center text-black font-semibold dark:text-white">
             Seret, taruh dan <span className="text-blue-base">pilih file</span>{' '}
@@ -91,7 +91,7 @@ export const UploadDragbleField = <T extends FieldValues>(
             className="hidden"
             type="file"
           />
-        </label>
+        </div>
       ) : null}
     </div>
   );

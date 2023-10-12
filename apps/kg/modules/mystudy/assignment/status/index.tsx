@@ -299,7 +299,7 @@ export const Status: FC = (): ReactElement => {
             <UploadDragbleField
               control={control}
               name="files"
-              className="border-dashed border-2 border-neutral-300 mt-[28px]"
+              className="border-dashed border-2 border-neutral-300 mt-7"
               variant={'sm'}
             />
             {errors.files?.message && (

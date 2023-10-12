@@ -4,6 +4,7 @@ import { useProfile } from '../../hooks/profile/hook';
 import Image from 'next/image';
 import React, { useState } from 'react';
 import Avatar from 'react-avatar';
+import { MdLogout } from 'react-icons/md';
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
@@ -38,8 +39,14 @@ const Navbar = () => {
             />
           )}
           {open && (
-            <div className="absolute top-[75px] right-5 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.12)]">
-              <p>asu</p>
+            <div className="absolute top-[80px] right-5 bg-white p-2 rounded-md shadow-[0_8px_30px_rgb(0,0,0,0.12)]">
+              <div className="w-full flex items-center gap-2 group hover:bg-primary-base p-1 rounded-md">
+                <MdLogout
+                  size={20}
+                  className="text-primary-base group-hover:text-white"
+                />
+                <p className="group-hover:text-white">Logout</p>
+              </div>
             </div>
           )}
         </div>

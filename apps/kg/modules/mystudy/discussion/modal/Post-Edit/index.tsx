@@ -59,6 +59,14 @@ export const PostEditModal: FC = (): ReactElement => {
     imagesToDelete: z.any().optional(),
   });
 
+  const handleDeleteImage = (image: string) => {
+    setValue('imagesToDelete', [...getValues('imagesToDelete'), image]);
+
+    const imageIndex = discussionData?.images.indexOf(image);
+    if (imageIndex !== -1) {
+      setDeletedImages([...deletedImages, imageIndex]);
+    }
+  };
   const {
     control,
     handleSubmit,
@@ -72,20 +80,10 @@ export const PostEditModal: FC = (): ReactElement => {
     defaultValues: {
       title: discussionData?.title,
       content: discussionData?.content,
-      images: discussionData?.images,
+      images: [],
       imagesToDelete: [],
     },
   });
-
-  const handleDeleteImage = (imageIndex: number) => {
-    const updatedImages = [...getValues('images')];
-    const deletedImage = updatedImages.splice(imageIndex, 1)[0];
-    const updatedImagesToDelete = [...getValues('imagesToDelete')];
-    updatedImagesToDelete.push(deletedImage);
-    setDeletedImages([...deletedImages, imageIndex]);
-    setValue('images', updatedImages);
-    setValue('imagesToDelete', updatedImagesToDelete);
-  };
 
   const onSubmit = handleSubmit(async (data) => {
     const formData = new FormData();
@@ -98,7 +96,10 @@ export const PostEditModal: FC = (): ReactElement => {
         formData.append(`images`, file);
       });
     }
-    formData.append('imagesToDelete', data.imagesToDelete);
+    data.imagesToDelete &&
+      data.imagesToDelete.map((image: string) => {
+        formData.append('imagesToDelete', image);
+      });
 
     try {
       await mutate(formData as unknown as TDiscussionUpdatePayload, {
@@ -106,6 +107,7 @@ export const PostEditModal: FC = (): ReactElement => {
           queryClient.invalidateQueries(['get-all-discussion']);
           setOptionOpen(false);
           reset(data);
+          console.log(data);
         },
       });
     } catch (err) {
@@ -184,7 +186,7 @@ export const PostEditModal: FC = (): ReactElement => {
                       )}
                       <button
                         type="button"
-                        onClick={() => handleDeleteImage(key)}
+                        onClick={() => handleDeleteImage(image)}
                         className="absolute top-2 right-2 p-1 bg-white rounded-full cursor-pointer"
                       >
                         <AiOutlineCloseCircle color="#e63a3a" size={20} />{' '}
@@ -212,8 +214,8 @@ export const PostEditModal: FC = (): ReactElement => {
 
                       <button
                         type="button"
-                        onClick={() => handleDeleteImage(key)}
                         className="absolute top-2 right-2 p-1 bg-white rounded-full cursor-pointer"
+                        onClick={() => handleDeleteImage(image)}
                       >
                         <AiOutlineCloseCircle color="#e63a3a" size={20} />{' '}
                       </button>

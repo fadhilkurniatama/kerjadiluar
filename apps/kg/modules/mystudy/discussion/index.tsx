@@ -31,6 +31,7 @@ import { PostReportModal } from './modal/Post-Report';
 import { ReportSuccessModal } from './modal/Report-Success';
 import { DeleteConfirmationModal } from './modal/Delete-Confirmation';
 import { LoadingSpinner } from '@kampus-gratis/components/atoms';
+import Pagination from '../../../components/general/pagination';
 
 export function useDebounce(
   effect: VoidFunction,
@@ -54,12 +55,13 @@ export const DiskusiStudikuModule: FC<TDiskusiStudikuProps> = ({
   const [isOptionOpen, setOptionOpen] = useRecoilState(isModalOpen);
   const [getSelectedOption, setSelectedOption] = useRecoilState(selectedOption);
   // const [searchQuery, setSearchQuery] = useState<string>('');
-  const pathname = usePathname();
+  // const pathname = usePathname();
   const router = useRouter();
   const searchParams = useSearchParams();
   const page = searchParams.get('page') || '1';
   const searchQuery = searchParams.get('search') || '';
   const params = useParams();
+  const [pathname, setPathname] = useState(usePathname());
   const { data: user } = useProfile();
   const [selectedPertemuan, setSelectedPertemuan] = useState(params.sessionId);
   const [option, setOption] = useState({
@@ -86,7 +88,7 @@ export const DiskusiStudikuModule: FC<TDiskusiStudikuProps> = ({
   useDebounce(
     () => {
       setOption((prev) => ({ ...prev, title: deb, page: '1' }));
-      //   router.replace(`/ruang-diskusi?page=1&search=${deb}`);
+      router.replace(`${pathname}?page=1&search=${deb}`);
     },
     [deb],
     1000
@@ -103,12 +105,13 @@ export const DiskusiStudikuModule: FC<TDiskusiStudikuProps> = ({
 
   const handlePageChange = async (page: number) => {
     setOption((prev) => ({ ...prev, page: page.toString() }));
-    // router.push(`/ruang-diskusi?page=${page}`);
+    router.push(`${pathname}?page=${page}`);
   };
 
   const handlePertemuanSelect = (sessionID: string) => {
     const currentUrl = pathname;
     const updatedUrl = currentUrl.replace(params.sessionId, sessionID);
+    setPathname(updatedUrl);
     router.push(updatedUrl);
   };
 
@@ -173,6 +176,13 @@ export const DiskusiStudikuModule: FC<TDiskusiStudikuProps> = ({
                 </div>
               );
             })}
+            <section>
+              <Pagination
+                onPageChange={handlePageChange}
+                totalPages={Number(data?.meta?.page_size) || 1}
+                currentPage={Number(data?.meta?.page) || 1}
+              />
+            </section>
           </div>
         ) : isLoading ? (
           <LoadingSpinner />

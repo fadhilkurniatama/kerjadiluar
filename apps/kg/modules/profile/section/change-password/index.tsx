@@ -16,6 +16,7 @@ export const ChangePasswordSection: FC = () => {
   const {
     control,
     handleSubmit,
+    resetField,
     formState: { isValid, errors },
   } = useForm<ValidationSchema>({
     resolver: zodResolver(validationSchemaChangePassword),
@@ -29,7 +30,13 @@ export const ChangePasswordSection: FC = () => {
 
   const onSubmit = handleSubmit((data) => {
     try {
-      mutate(data);
+      mutate(data, {
+        onSuccess: () => {
+          resetField('old_password');
+          resetField('new_password');
+          resetField('new_password_confirmation');
+        },
+      });
       toast.success('Berhasil Mengubah Password', {
         position: 'top-right',
         autoClose: 2000,

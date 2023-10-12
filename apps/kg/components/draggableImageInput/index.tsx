@@ -61,33 +61,14 @@ export const DraggableImageInput = <T extends FieldValues>(
       {...getRootProps(props)}
       className={`flex flex-wrap items-center bg-neutral-100 justify-center relative w-full p-2 border-2 rounded-lg border-neutral-300 hover:text-white ${props.className}`}
     >
-      {/* {files.length > 0 && (
-        <div
-          onClick={() => {
-            setFiles([]);
-            setType('');
-            setNames([]);
-          }}
-          className="absolute right-4 top-4 shadow-md rounded-full bg-white cursor-pointer"
-        >
-          <AiOutlineCloseCircle color="#e63a3a" size={30} />
-        </div>
-      )} */}
       {files.map((file, index) => (
-        <div key={index} className="relative">
+        <div key={index} className="relative w-full">
           {ACCEPTED_IMAGE_TYPES.includes(file.type) ? (
-            // <Image
-            //   src={URL.createObjectURL(file)}
-            //   width={400}
-            //   height={400}
-            //   alt={'drag'}
-            // />
-            <div key={index} className="relative m-2">
-              <div className="relative w-40 h-40 overflow-hidden rounded-lg">
+            <div key={index} className="m-2 w-full">
+              <div className="relative w-full h-32 overflow-hidden rounded-lg">
                 <Image
                   src={URL.createObjectURL(file)}
                   alt="Preview"
-                  // className="object-cover w-full h-full"
                   fill={true}
                   style={{ objectFit: 'cover' }}
                 />
@@ -112,10 +93,14 @@ export const DraggableImageInput = <T extends FieldValues>(
         </div>
       ))}
       {files.length === 0 && (
-        <label
+        <div
           className={`flex flex-col items-center w-full px-4 py-6 bg-[#F5F5F5] dark:bg-transparent rounded-lg hover:text-white ${props.labelStyle}`}
         >
           <IconFile />
+          <span className="mt-2 text-xs md:text-sm lg:text-sm text-center text-black font-semibold dark:text-white">
+            Seret, taruh dan <span className="text-blue-base">pilih file</span>{' '}
+            untuk mengunggah
+          </span>
           <input
             {...getInputProps(props)}
             {...props}
@@ -136,9 +121,9 @@ export const DraggableImageInput = <T extends FieldValues>(
             }}
             className="hidden"
             type="file"
-            multiple // Enable multiple file selection
+            multiple
           />
-        </label>
+        </div>
       )}
     </div>
   );

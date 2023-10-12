@@ -88,6 +88,7 @@ export const PostCreateModal: FC = (): ReactElement => {
         onSuccess: () => {
           queryClient.invalidateQueries(['get-all-discussion']);
           setOptionOpen(false);
+          console.log(formData);
           reset();
         },
       });
@@ -97,7 +98,7 @@ export const PostCreateModal: FC = (): ReactElement => {
   });
 
   return (
-    <section className="bg-neutral-50 min-w-[500px]">
+    <section className="bg-neutral-50 min-w-[200px] max-w-[500px]">
       <header className=" flex justify-center border-b-[0.5px] pt-2 pb-4 border-neutral-300  relative">
         <h1 className="text-lg font-bold text-neutral-900">
           Buat Diskusi Baru
@@ -150,7 +151,6 @@ export const PostCreateModal: FC = (): ReactElement => {
                 control={control}
                 status={errors.images ? 'error' : undefined}
                 postType="discussion"
-                // message={errors.images?.message}
               />
             </section>
           </section>
@@ -161,7 +161,7 @@ export const PostCreateModal: FC = (): ReactElement => {
             <Button
               disabled={!isValid}
               type="submit"
-              className="relative z-10 flex items-center justify-center gap-2 px-4 py-2 text-sm font-bold transition-colors duration-300 ease-in-out border-2 rounded-md border-version2-500 disabled:bg-neutral-300 bg-[#3EB449] text-neutral-100 hover:opacity-75"
+              className="relative z-10 flex items-center justify-center gap-2 px-4 py-2 text-sm font-bold transition-colors duration-300 ease-in-out border-2 rounded-md border-version2-500 disabled:bg-neutral-300 bg-success-500 text-neutral-100 hover:opacity-75"
             >
               <RiSendPlaneFill />
               <h1>{isLoading ? 'Sedang Mengirim' : 'Kirim'} </h1>

@@ -28,6 +28,8 @@ export const ModuleContentModule = ({ dataParams }: any): ReactElement => {
     () => data?.data as TModuleContentItem,
     [data]
   );
+
+  console.log(dataModuleContents);
   const idVideoGroup = useMemo(() => {
     return dataModuleContents?.module_moduleVideos.map((video, i) => {
       return {
@@ -167,9 +169,11 @@ export const ModuleContentModule = ({ dataParams }: any): ReactElement => {
               </section>
               <div className="w-fit lg:mt-16 md:mt-10 mt-7 mb-5 mx-auto">
                 {dataModuleContents?.status === 'FINISHED' ? (
-                  <div className='flex gap-2 items-center'>
-                    <Image src={DoneIcon} alt="done-icon"/>
-                    <h3 className='font-semibold lg:text-lg md:text-base text-sm'>Kamu sudah menyelesaikan modul ini !</h3>
+                  <div className="flex gap-2 items-center">
+                    <Image src={DoneIcon} alt="done-icon" />
+                    <h3 className="font-semibold lg:text-lg md:text-base text-sm">
+                      Kamu sudah menyelesaikan modul ini !
+                    </h3>
                   </div>
                 ) : (
                   <ModuleButton

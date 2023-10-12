@@ -89,11 +89,16 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
             <Image
               src={data?.thumbnail}
               alt={'image-article'}
-              width={282}
-              height={208}
+              width={0}
+              height={0}
+              sizes="50vw"
               loading={'eager'}
               priority={true}
-              className="w-full h-auto rounded-md"
+              style={{
+                height: '208px',
+                width: '100%',
+              }}
+              className="w-full rounded-md object-cover"
             />
 
             <div className="absolute inset-0 flex items-center justify-center w-full h-full mx-auto bg-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
@@ -107,17 +112,17 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
           </div>
         </div>
         <div className="flex flex-col p-[10px] px-4">
-          <div className="flex justify-between w-full">
-            <div className="flex space-x-2">
+          <div className="flex flex-wrap gap-y-3  justify-between w-full">
+            <div className="flex  space-x-2 ">
               {data?.tags?.slice(0, 1).map((item) => (
                 <p
                   key={item as any}
-                  className="text-[12px] bg-[#E3FBDA] font-semibold px-3 rounded-md"
+                  className="text-[12px] bg-[#E3FBDA] font-semibold px-3 rounded-md "
                 >
-                  #{' '}
-                  {item.toString().length > 15
-                    ? item.toString().substring(0, 15) + '...'
-                    : item.toString()}
+                  #{item.toString()}
+                  {/* {item.toString().length > 20
+                    ? item.toString().substring(0, 20) + '...'
+                    : item.toString()} */}
                 </p>
               ))}
             </div>
@@ -125,7 +130,9 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
           </div>
           <div>
             <h1 className="text-black font-bold text-[18px] overflow-hidden mt-2">
-            {data.title.length > 50 ? data.title.substring(0, 50)+'...' : data.title}
+              {data.title.length > 50
+                ? data.title.substring(0, 50) + '...'
+                : data.title}
             </h1>
           </div>
         </div>

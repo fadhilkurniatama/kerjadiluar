@@ -20,7 +20,7 @@ import { useGetAllScore } from '../../../../hooks/score-certificate/hook';
 const ScoreSection: FC = (): ReactElement => {
   const getDetailStatus = useRecoilValue(ShowDetailStatus);
   const { data, isError } = useGetAllScore();
-  
+
   return (
     <>
       {isError || data === undefined ? (

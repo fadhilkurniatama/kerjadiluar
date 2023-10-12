@@ -98,7 +98,7 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
         </div>
         <div className="px-4 md:px-12 lg:px-14 lg:gap-x-24">
           <div className="max-w-[1440px] mx-auto">
-            <main className="grid grid-cols-3 gap-x-8">
+            <main className="grid grid-cols-3 gap-x-10">
               <section className="col-span-3 lg:col-span-2">
                 <h1 className="font-bold text-xl md:text-3xl">
                   {detail?.title}
@@ -152,7 +152,7 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
                     />
                   </div>
                   <p
-                    className="py-4 md:text-lg break-all"
+                    className="py-4 md:text-lg text-justify"
                     dangerouslySetInnerHTML={{ __html: content }}
                   ></p>
                 </div>

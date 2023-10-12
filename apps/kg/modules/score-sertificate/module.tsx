@@ -1,20 +1,35 @@
 'use client';
 import { Tab } from '@headlessui/react';
-import { FC, ReactElement } from 'react';
+import { FC, ReactElement, Suspense, useEffect, useState } from 'react';
 import { useSetRecoilState } from 'recoil';
 
 // import { CertificateSection } from "./section/certificate";
 // import ScoreSection from "./section/score/score";
-import { ShowDetailStatus } from '../../recoil/atoms/score-sertificate';
-import { BreadCrumb } from '../../components/bread-crumb/index';
-import { scoreBreadCumbs } from './constant';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { BaseLayout } from '../../components';
-import ScoreSection from './section/score/score';
+import { BreadCrumb } from '../../components/bread-crumb/index';
 import FooterCredit from '../../components/footer/footer-credit/footer-credit';
+import { ShowDetailStatus } from '../../recoil/atoms/score-sertificate';
+import { scoreBreadCumbs } from './constant';
 import { CertificateSection } from './section/certificate/certificate';
+import ScoreSection from './section/score/score';
 
 export const ScoreModule: FC = (): ReactElement => {
+  const query = useSearchParams();
+  const router = useRouter();
+  const pathName = usePathname();
+  const [active, setactive] = useState('nilai');
   const setDetailStatus = useSetRecoilState(ShowDetailStatus);
+
+  useEffect(() => {
+    if (query.get('tab') === 'nilai') {
+      setactive('nilai');
+      setDetailStatus(false);
+    } else if (query.get('tab') === 'sertifikat') {
+      setactive('sertifikat');
+    }
+  }, [query, router, active, setDetailStatus]);
+
   return (
     <BaseLayout>
       <BreadCrumb items={scoreBreadCumbs} bgColor="bg-gray-50" />
@@ -26,46 +41,42 @@ export const ScoreModule: FC = (): ReactElement => {
               className="flex gap-6 px-2 mb-10 text-lg font-medium border-b-2 text-neutral-400"
             >
               <Tab
+                className={`${
+                  active === 'nilai'
+                    ? 'border-b-2 outline-none  border-primary-500 text-primary-500'
+                    : ''
+                } py-2 px-4 cursor-pointer`}
                 as={'div'}
                 onClick={() => {
                   setDetailStatus(false);
+                  setactive('nilai');
+                  router.push(`${pathName}?tab=nilai`);
                 }}
               >
-                {({ selected }) => (
-                  /* Use the `selected` state to conditionally style the selected tab. */
-                  <div
-                    className={`${
-                      selected
-                        ? 'border-b-2 outline-none  border-primary-500 text-primary-500'
-                        : ''
-                    } py-2 px-4 cursor-pointer`}
-                  >
-                    Nilai
-                  </div>
-                )}
+                Nilai
               </Tab>
-              <Tab as={'div'}>
-                {({ selected }) => (
-                  /* Use the `selected` state to conditionally style the selected tab. */
-                  <div
-                    className={`${
-                      selected
-                        ? 'border-b-2 outline-none  border-primary-500 text-primary-500'
-                        : ''
-                    } py-2 px-4 cursor-pointer`}
-                  >
-                    Sertifikat
-                  </div>
-                )}
+              <Tab
+                className={`${
+                  active === 'sertifikat'
+                    ? 'border-b-2 outline-none  border-primary-500 text-primary-500'
+                    : ''
+                } py-2 px-4 cursor-pointer`}
+                as={'div'}
+                onClick={() => {
+                  setactive('sertifikat');
+                  router.push(`${pathName}?tab=sertifikat`);
+                }}
+              >
+                Sertifikat
               </Tab>
             </Tab.List>
             <Tab.Panels>
-              <Tab.Panel>
-                <ScoreSection />
-              </Tab.Panel>
-              <Tab.Panel>
-                <CertificateSection />
-              </Tab.Panel>
+              <Suspense fallback={'Loading...'}>
+                {active === 'nilai' && <ScoreSection />}
+              </Suspense>
+              <Suspense fallback={'Loading...'}>
+                {active === 'sertifikat' && <CertificateSection />}
+              </Suspense>
             </Tab.Panels>
           </Tab.Group>
         </main>

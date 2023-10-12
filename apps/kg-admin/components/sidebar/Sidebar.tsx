@@ -5,7 +5,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import React, { useState } from 'react';
-import { MdKeyboardArrowRight, MdKeyboardArrowDown } from 'react-icons/md';
+import { logoutRequest } from '../../hooks/auth/request';
+import { useSession } from 'next-auth/react';
+import {
+  MdKeyboardArrowRight,
+  MdKeyboardArrowDown,
+  MdLogout,
+} from 'react-icons/md';
 interface SidebarItem {
   title: string;
   path: string;
@@ -80,6 +86,7 @@ const Sidebar: React.FC<{
   dataSidebar: SidebarItem[];
 }> = ({ children, dataSidebar }) => {
   const pathname = usePathname();
+  const { data } = useSession();
 
   const [openMenus, setOpenMenus] = useState<Record<string, boolean>>({});
 
@@ -125,6 +132,23 @@ const Sidebar: React.FC<{
               height={100}
             />
           </div>
+
+          <div
+            onClick={async () => {
+              await logoutRequest({
+                refresh_token: data?.user?.token?.refresh_token as string,
+              });
+            }}
+            className={`group flex gap-[6px] mb-4 rounded-md cursor-pointer p-[8px] items-center hover:bg-primary-300 hover:text-white text-neutral-600`}
+          >
+            <span className={`p-[8px] text-neutral-600 group-hover:text-white`}>
+              <MdLogout size={20} />
+            </span>
+            <span className="text-md font-medium">Logout</span>
+          </div>
+
+          <div className='border-b border border-neutral-200'></div>
+
           <div className="py-4 font-medium w-full">
             {dataSidebar?.map((item) => (
               <SidebarItem

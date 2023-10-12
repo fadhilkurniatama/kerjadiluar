@@ -1,10 +1,10 @@
 import { TextInput } from '../../../types';
 import React from 'react';
 
-const InputText = ({ id, placeholder, title, name, value }: TextInput) => {
+const InputText = ({ id, placeholder, title, name, value, readonly, hidden }: TextInput) => {
   return (
     <div>
-      <label htmlFor="tags">
+      <label htmlFor="tags" hidden={hidden}>
         {title}
         <span style={{ color: 'red' }}>*</span>
       </label>
@@ -15,6 +15,8 @@ const InputText = ({ id, placeholder, title, name, value }: TextInput) => {
         placeholder={placeholder}
         name={name}
         value={value}
+        readOnly={readonly}
+        hidden={hidden}
       />
     </div>
   );

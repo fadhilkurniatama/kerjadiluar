@@ -40,6 +40,7 @@ export const FakultasSection = () => {
   const [isModalDeleteOpen, setIsModalDeleteOpen] = useRecoilState(modalDelete);
   const [isModalEditOpen, setIsModalEditOpen] = useRecoilState(modalEdit);
   const [idFaculty, setIdFaculty] = useRecoilState(idFacultyState);
+  const [countMajor, setCountMajor] = useState("");
   const [facultyDataState, setFacultyDataState] = useState<TFacultyItem>({
     id: "",
     name: "",
@@ -153,6 +154,7 @@ export const FakultasSection = () => {
                       onClick={() => {
                         setIsModalDeleteOpen(true);
                         setIdFaculty(data?.id);
+                        setCountMajor(data?.major_count);
                       }}
                     >
                       <IconDelete />
@@ -202,7 +204,7 @@ export const FakultasSection = () => {
         onClose={() => setIsModalConfirmOpen(false)}
       />
       <Modal
-        children={<ModalPopUpDelete jumlahProdi={3} jumlahMatkul={18} faculty_id={idFaculty} />}
+        children={<ModalPopUpDelete jumlahProdi={countMajor} jumlahMatkul={18} faculty_id={idFaculty} />}
         lookup={isModalDeleteOpen}
         withClose={true}
         onClose={() => setIsModalDeleteOpen(false)}

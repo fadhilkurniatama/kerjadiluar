@@ -1,13 +1,40 @@
-import { UseMutationResult, UseQueryResult, useMutation, useQuery } from "@tanstack/react-query";
-import { TAddFacultyPayload, TFacultyDetailResponse, TFacultyResponse, TMajorResponse, TSubjectResponse, TUpdateFacultyPayload, TuseFacultyData, TuseMajorData, TuseSubjectData } from "../../types/rencatastudi";
-import { deleteFacultyRequest, getFacultyRequest, getMajorRequest, getSubjectRequest, postFacultyRequest, putFacultyRequest } from "./request";
-import { useRecoilState } from "recoil";
-import { facultyDataState, majorDataState, subjectDataState } from "../../recoil/atoms/rencana-studi";
-import { TMetaErrorResponse } from "../../types/Meta";
+import {
+  UseMutationResult,
+  UseQueryResult,
+  useMutation,
+  useQuery,
+} from '@tanstack/react-query';
+import {
+  TAddFacultyPayload,
+  TAddMajorPayload,
+  TFacultyDetailResponse,
+  TFacultyResponse,
+  TMajorDetailResponse,
+  TMajorResponse,
+  TSubjectResponse,
+  TUpdateFacultyPayload,
+  TuseFacultyData,
+  TuseMajorData,
+  TuseSubjectData,
+} from '../../types/rencatastudi';
+import {
+  deleteFacultyRequest,
+  getFacultyRequest,
+  getMajorRequest,
+  getSubjectRequest,
+  postFacultyRequest,
+  postMajorRequest,
+  putFacultyRequest,
+} from './request';
+import { useRecoilState } from 'recoil';
+import {
+  facultyDataState,
+  majorDataState,
+  subjectDataState,
+} from '../../recoil/atoms/rencana-studi';
+import { TMetaErrorResponse } from '../../types/Meta';
 
-export const useGetFaculty = (): UseQueryResult<
-  TFacultyResponse
-> => {
+export const useGetFaculty = (): UseQueryResult<TFacultyResponse> => {
   return useQuery({
     queryKey: ['get-faculty'],
     queryFn: async () => await getFacultyRequest(),
@@ -15,65 +42,84 @@ export const useGetFaculty = (): UseQueryResult<
 };
 
 export const useFacultyData = (): TuseFacultyData => {
-    const [get, set] = useRecoilState(facultyDataState);
-    return {
-      getFacultyData: get,
-      setFacultyData: (val) => set(val),
-    };
+  const [get, set] = useRecoilState(facultyDataState);
+  return {
+    getFacultyData: get,
+    setFacultyData: (val) => set(val),
   };
+};
 
-  export const usePostFaculty = (): UseMutationResult<TFacultyDetailResponse, TMetaErrorResponse, TAddFacultyPayload, unknown> => {
-    return useMutation({
-      mutationKey: ['post-faculty'],
-      mutationFn: async (payload) => await postFacultyRequest(payload),
-    });
-  }
+export const usePostFaculty = (): UseMutationResult<
+  TFacultyDetailResponse,
+  TMetaErrorResponse,
+  TAddFacultyPayload,
+  unknown
+> => {
+  return useMutation({
+    mutationKey: ['post-faculty'],
+    mutationFn: async (payload) => await postFacultyRequest(payload),
+  });
+};
 
-  export const usePutFaculty = (id: string): UseMutationResult<TFacultyDetailResponse, TMetaErrorResponse, TUpdateFacultyPayload, unknown> => {
-    console.log(id);
-    
-    return useMutation({
-      mutationKey: ['put-faculty',id],
-      mutationFn: async (payload) => await putFacultyRequest(id, payload),
-    });
+export const usePutFaculty = (
+  id: string
+): UseMutationResult<
+  TFacultyDetailResponse,
+  TMetaErrorResponse,
+  TUpdateFacultyPayload,
+  unknown
+> => {
+  console.log(id);
 
-  }
+  return useMutation({
+    mutationKey: ['put-faculty', id],
+    mutationFn: async (payload) => await putFacultyRequest(id, payload),
+  });
+};
 
-  // export const usePostFaculty = (): any => {
-  //   return useMutation({
-  //     mutationKey: ['post-faculty'],
-  //     mutationFn: async (payload: TAddFacultyPayload) => await postFacultyRequest(payload),
-  //   });
-  // }
+// export const usePostFaculty = (): any => {
+//   return useMutation({
+//     mutationKey: ['post-faculty'],
+//     mutationFn: async (payload: TAddFacultyPayload) => await postFacultyRequest(payload),
+//   });
+// }
 
 export const useDeleteFaculty = (): any => {
   return useMutation({
     mutationKey: ['delete-faculty'],
-    mutationFn: async (faculty_id: string) => await deleteFacultyRequest(faculty_id),
+    mutationFn: async (faculty_id: string) =>
+      await deleteFacultyRequest(faculty_id),
   });
-}
+};
 
-
-  export const useGetMajor = (): UseQueryResult<
-  TMajorResponse
-> => {
+export const useGetMajor = (id: string): UseQueryResult<TMajorResponse> => {
   return useQuery({
     queryKey: ['get-major'],
-    queryFn: async () => await getMajorRequest(),
+    queryFn: async () => await getMajorRequest(id),
+  });
+};
+
+export const usePostMajor = (): UseMutationResult<
+  TMajorDetailResponse,
+  TMetaErrorResponse,
+  TAddMajorPayload,
+  unknown
+> => {
+  return useMutation({
+    mutationKey: ['post-major'],
+    mutationFn: async (payload) => await postMajorRequest(payload),
   });
 };
 
 export const useMajorData = (): TuseMajorData => {
-    const [get, set] = useRecoilState(majorDataState);
-    return {
-      getMajorData: get,
-      setMajorData: (val) => set(val),
-    };
+  const [get, set] = useRecoilState(majorDataState);
+  return {
+    getMajorData: get,
+    setMajorData: (val) => set(val),
   };
+};
 
-  export const useGetSubject = (): UseQueryResult<
-  TSubjectResponse
-> => {
+export const useGetSubject = (): UseQueryResult<TSubjectResponse> => {
   return useQuery({
     queryKey: ['get-subject'],
     queryFn: async () => await getSubjectRequest(),
@@ -81,9 +127,9 @@ export const useMajorData = (): TuseMajorData => {
 };
 
 export const useSubjectData = (): TuseSubjectData => {
-    const [get, set] = useRecoilState(subjectDataState);
-    return {
-      getSubjectData: get,
-      setSubjectData: (val) => set(val),
-    };
+  const [get, set] = useRecoilState(subjectDataState);
+  return {
+    getSubjectData: get,
+    setSubjectData: (val) => set(val),
   };
+};

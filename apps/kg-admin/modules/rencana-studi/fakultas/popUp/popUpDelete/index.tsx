@@ -9,7 +9,7 @@ import { useRecoilState } from 'recoil';
 import { modalDelete } from '../../../../../recoil/atoms/rencana-studi';
 
 interface ModalPopUpDeleteProps {
-  jumlahProdi: number;
+  jumlahProdi: string;
   jumlahMatkul: number;
   faculty_id?: string
 }

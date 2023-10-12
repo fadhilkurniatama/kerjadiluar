@@ -7,7 +7,7 @@ import { Button, TextField, UploadField } from "@kampus-gratis/components/atoms"
 import { validationAddFaculty } from "apps/kg-admin/config/validation/rencana-studi";
 import { usePutFaculty } from "apps/kg-admin/hooks/rencana-studi/hook";
 import { modalBerhasil, modalEdit } from "apps/kg-admin/recoil/atoms/rencana-studi";
-import { TAddFacultyPayload, TFacultyItem } from "apps/kg-admin/types/rencatastudi";
+import { TAddFacultyPayload, TFacultyItem, TUpdateFacultyPayload } from "apps/kg-admin/types/rencatastudi";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
@@ -33,29 +33,30 @@ export const ModalPopUpEdit: FC<ModalPopUpEditProps> = ({ facultyData }) => {
   const onSubmit = handleSubmit((data) => {
     const formData = new FormData();
     formData.append('name', data.faculty_name);
-
-    // Check if a new image was provided
+  
     if (data.faculty_image) {
       formData.append('thumbnail', data.faculty_image[0]);
-      setIsModalBerhasilOpen(true);
     }
-
+  
     try {
       mutate(
-        formData as unknown as TAddFacultyPayload,
+        formData as unknown as TUpdateFacultyPayload,
         {
           onSuccess: () => {
             setIsModalEditOpen(false);
-            queryClient.invalidateQueries(['get-faculty']);
             setIsModalBerhasilOpen(true);
+            queryClient.invalidateQueries(['get-faculty']);
           },
         }
       );
-      setIsModalEditOpen(false);
+  
+      // Invalidasi query di luar try-catch
+      queryClient.invalidateQueries(['get-faculty']);
     } catch (err) {
       console.log(err);
     }
   });
+  
 
   return (
     <form action="" onSubmit={onSubmit}>

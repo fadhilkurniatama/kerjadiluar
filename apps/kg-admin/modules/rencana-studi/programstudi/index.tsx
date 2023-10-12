@@ -2,7 +2,7 @@
 
 import { ReusableTable } from "../../../components/reusable-table/reusable-table";
 import Pagination from "../../../../kg/components/general/pagination";
-import { useEffect, useState } from "react";
+import { use, useEffect, useState } from "react";
 import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { IconEdit } from "../../../components/icons/ic-edit";
 import { IconDelete } from "../../../components/icons/ic-delete";
@@ -19,12 +19,20 @@ import { ModalPopUpBerhasil } from "../fakultas/popUp/popUpBerhasil";
 import { ModalPopUpConfirmation } from "./popUp/popUpConfirmation";
 import { ModalPopUpDelete } from "./popUp/popUpDelete";
 import { useFacultyData, useGetFaculty, useGetMajor, useMajorData } from "../../../hooks/rencana-studi/hook";
+import { useUser } from "apps/kg-admin/hooks/user/hook";
+import { user } from "@nextui-org/react";
+import { useRouter } from "next/navigation";
 
 export const ProgramStudiSection = () => {
+  const router = useRouter();
   const [isModalOpen, setIsModalOpen] = useRecoilState(modalOpenState);
   const [isModalBerhasilOpen, setIsModalBerhasilOpen] = useRecoilState(modalBerhasil);
   const [isModalConfirmOpen, setIsModalConfirmOpen] = useRecoilState(modalConfirmation);
   const [isModalDeleteOpen, setIsModalDeleteOpen] = useRecoilState(modalDelete);
+
+
+  
+ 
 
 const defaultPlaceholder = "Faculty Name";
 const defaultDataOptions = ["Faculty Name"];
@@ -32,12 +40,25 @@ const defaultDataOptions = ["Faculty Name"];
   const { setFacultyData, getFacultyData } = useFacultyData();
   const { data: facultyData, refetch: refecthFaculty, isLoading: isLoadingFaculty } = useGetFaculty();
 
+  
+  // const firstFacultyId = facultyData?.data.map((faculty) => faculty.id.toString())[0];
+  
+  const [facultyId, setFacultyId] = useState("");
+  
+  console.log(facultyId);
+  
+
   useEffect(() => {
     setFacultyData(facultyData as any);
   }, [facultyData, setFacultyData]);
 
+  // String(facultyData?.data[0]?.id
+
   const { setMajorData, getMajorData } = useMajorData();
-  const { data: majorData, refetch: refecthMajor, isLoading: isLoadingMajor } = useGetMajor();
+  const { data: majorData, refetch: refecthMajor, isLoading: isLoadingMajor } = useGetMajor(String(facultyId));
+
+  // console.log(majorData);
+  
 
   useEffect(() => {
     setMajorData(majorData as any);
@@ -46,15 +67,19 @@ const defaultDataOptions = ["Faculty Name"];
   // console.log(getMajorData);
   
 
+  const firstFacultyName = facultyData?.data.map((faculty) => faculty.name.toString())[0];
+  console.log(firstFacultyName);
+  
 
 
 
 
 
+ 
+  
+  // const facultyAll = facultyData?.data.map(item => item)
 
-  const facultyName = facultyData?.data.map(item => item.name)
-
-  console.log(getFacultyData);
+  // console.log(getFacultyData);
   
 
 
@@ -97,10 +122,20 @@ const defaultDataOptions = ["Faculty Name"];
         { header: 'Action', className: 'border-b rounded-r-md min-w-[100px]' },
       ];
 
-      const handlePageChange = async (page: number) => {
-        setOption((prev) => ({ ...prev, page: page.toString() }));
-        // router.push(`/ruang-diskusi?page=${page}`);
+      const handleFacultyFilter = async (facultyName: string) => {
+        const selectedFaculty = facultyData?.data.find((faculty) => faculty.name === facultyName);
+        if (selectedFaculty) {
+          setFacultyId(selectedFaculty.id);
+          // handleFacultyFilter(selectedFaculty.id);
+          // router.push(`?faculty_id=${selectedFaculty.id}`);
+          refecthMajor();
+        }
       };
+
+      // const handlePageChange = async (page: number) => {
+      //   setOption((prev) => ({ ...prev, page: page.toString() }));
+      //   router.push(`/ruang-diskusi?page=${page}`);
+      // };
 
       if (isLoadingFaculty || isLoadingMajor) {
         return (
@@ -113,13 +148,14 @@ const defaultDataOptions = ["Faculty Name"];
             
       <div className="flex justify-between w-full bg-neutral-100 mb-5 mt-4">
         <Dropdown
-         placeholder={facultyName?.[0] || defaultPlaceholder}
-         dataOptions={facultyName || defaultDataOptions}
+         placeholder={firstFacultyName || "Fakultas"}
+         dataOptions={facultyData?.data.map((faculty) => faculty.name)}
          reverse={false}
           textCentre={true}
           icons={<IconArrowDown />}
           shadow={false}
           bold={false}
+          onChange={handleFacultyFilter}
         />
         <div className="flex gap-x-2 justify-end">
           <ButtonPlus
@@ -187,18 +223,19 @@ const defaultDataOptions = ["Faculty Name"];
             );
           })}
         </ReusableTable>
-        <Pagination
+        {/* <Pagination
           onPageChange={handlePageChange}
-          // totalPages={Number(data?.meta?.page_size) || 1}
-          // currentPage={Number(data?.meta?.page) || 1}
+          totalPages={Number(data?.meta?.page_size) || 1}
+          currentPage={Number(data?.meta?.page) || 1}
           totalPages={Number(2)}
           currentPage={Number(1)}
-        />
+        /> */}
       </div>
       <Modal
-        children={<ModalTambahProdi />}
+        children={<ModalTambahProdi facultyId={facultyId}/>}
         lookup={isModalOpen}
         withClose={true}
+        
         onClose={() => setIsModalOpen(false)
         
         }

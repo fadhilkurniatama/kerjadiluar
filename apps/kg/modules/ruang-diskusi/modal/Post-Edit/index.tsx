@@ -114,7 +114,7 @@ export const PostEditModal: FC = (): ReactElement => {
   });
 
   return (
-    <section className="bg-neutral-50 min-w-[500px] max-w-[700px]">
+    <section className="bg-neutral-50 min-w-[200px] w-[500px]">
       <header className="flex justify-center border-b-[0.5px] pt-2 pb-4 border-neutral-300  relative">
         <h1 className="text-lg font-bold text-neutral-900">Edit Diskusi</h1>
         <RxCross1
@@ -144,7 +144,7 @@ export const PostEditModal: FC = (): ReactElement => {
           </p>
 
           <h1 className="mb-2 text-sm text-left">Isi Diskusi</h1>
-          <section className="border-[1px] border-[#D4D4D4] rounded-md">
+          <section className="border-[1px] border-neutral-300 rounded-md">
             <TextField
               labelClassName="!text-sm text-left !font-normal"
               type="text"
@@ -245,7 +245,7 @@ export const PostEditModal: FC = (): ReactElement => {
             <Button
               disabled={!isValid}
               type="submit"
-              className="relative z-10 flex items-center justify-center gap-2 px-4 py-2 text-sm font-bold transition-colors duration-300 ease-in-out border-2 rounded-md border-version2-500 disabled:bg-neutral-300 bg-[#3EB449] text-neutral-100 hover:opacity-75"
+              className="relative z-10 flex items-center justify-center gap-2 px-4 py-2 text-sm font-bold transition-colors duration-300 ease-in-out border-2 rounded-md border-version2-500 disabled:bg-neutral-300 bg-success-500 text-neutral-100 hover:opacity-75"
             >
               <RiSendPlaneFill />
               <h1>{isLoading ? 'Sedang Mengirim' : 'Kirim'} </h1>

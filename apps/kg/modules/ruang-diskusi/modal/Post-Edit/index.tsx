@@ -195,11 +195,11 @@ export const PostEditModal: FC = (): ReactElement => {
                   ))}
                 </div>
               ) : isEdit && data?.data?.images ? (
-                <div>
+                <div className="w-full">
                   {data?.data?.images.map((image: string, key: number) => (
-                    <div key={key} className="relative">
+                    <div key={key} className="relative m-2">
                       {deletedImages.includes(key) ? null : (
-                        <div className="relative w-full h-32 my-2 overflow-hidden rounded-lg shadow-md">
+                        <div className="relative w-full h-32 overflow-hidden rounded-lg shadow-md">
                           <Image
                             src={image}
                             alt="image"

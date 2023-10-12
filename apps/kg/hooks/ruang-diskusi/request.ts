@@ -6,6 +6,7 @@ import {
   TDiscussionDetailResponse,
   TDiscussionPayload,
   TDiscussionResponse,
+  TDiscussionUpdatePayload,
   TReportPayload,
 } from '../../types/ruang-diskusi';
 import {
@@ -69,15 +70,15 @@ export const CreateDiscussion = async (
 
 export const UpdateDiscussion = async (
   id: string,
-  payload: TDiscussionPayload
-): Promise<TDiscussionPayload> => {
+  payload: TDiscussionUpdatePayload
+): Promise<TDiscussionUpdatePayload> => {
   const { data } = await api({
     method: 'put',
     url: `${DISCUSSION_FORUM}/${id}`,
     headers: {
       'Content-Type': 'multipart/form-data',
     },
-    data: serialize(payload),
+    data: payload,
   });
   return data;
 };

@@ -1,5 +1,5 @@
 import { FC, ReactElement, useEffect, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, Controller } from 'react-hook-form';
 import { object, z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 
@@ -19,11 +19,18 @@ import {
   useUpdateComment,
 } from '../../../../hooks/ruang-diskusi/hooks';
 import { useQueryClient } from '@tanstack/react-query';
-import { TCommentResponse } from '../../../../types/ruang-diskusi';
+import {
+  TCommentResponse,
+  TDiscussionUpdatePayload,
+} from '../../../../types/ruang-diskusi';
+import { DraggableImageInput } from '../../../../components/draggableImageInput';
+import { IoAddCircleOutline } from 'react-icons/io5';
+import { AiOutlineCloseCircle } from 'react-icons/ai';
 
 export const PostEditModal: FC = (): ReactElement => {
   const getSelectedPostId = useRecoilValue(selectedPostId);
   const queryClient = useQueryClient();
+  const [deletedImages, setDeletedImages] = useState<number[]>([]);
 
   type ValidationSchema = z.infer<typeof validationSchema>;
   const { data } = useGetCommentById(getSelectedPostId as string);
@@ -47,20 +54,9 @@ export const PostEditModal: FC = (): ReactElement => {
       .string()
       .min(5, { message: 'Min. 5 Karakter' })
       .max(250, { message: 'Maks. 250 Karakter' }),
-
     content: z.string().max(1000, { message: 'Isi diskusi melebihi batas' }),
-    images: z.optional(
-      z
-        .any()
-        .refine(
-          (files: File) => files !== undefined && files?.size <= MAX_FILE_SIZE,
-          'Ukuran maksimum adalah 3mb.'
-        )
-        .refine(
-          (files: File) => ACCEPTED_MEDIA_TYPES.includes(files?.type),
-          'hanya menerima .jpg, .jpeg, .png, .webp, dan .mp4.'
-        )
-    ),
+    images: z.any().optional(),
+    imagesToDelete: z.any().optional(),
   });
 
   const {
@@ -68,19 +64,44 @@ export const PostEditModal: FC = (): ReactElement => {
     handleSubmit,
     reset,
     formState: { isValid, errors },
+    getValues,
+    setValue,
   } = useForm<ValidationSchema>({
     resolver: zodResolver(validationSchema),
     mode: 'all',
     defaultValues: {
       title: discussionData?.title,
       content: discussionData?.content,
-      images: discussionData?.images[0],
+      images: discussionData?.images,
+      imagesToDelete: [],
     },
   });
 
+  const handleDeleteImage = (imageIndex: number) => {
+    const updatedImages = [...getValues('images')];
+    const deletedImage = updatedImages.splice(imageIndex, 1)[0];
+    const updatedImagesToDelete = [...getValues('imagesToDelete')];
+    updatedImagesToDelete.push(deletedImage);
+    setDeletedImages([...deletedImages, imageIndex]);
+    setValue('images', updatedImages);
+    setValue('imagesToDelete', updatedImagesToDelete);
+  };
+
   const onSubmit = handleSubmit(async (data) => {
+    const formData = new FormData();
+
+    formData.append('title', data.title);
+    formData.append('content', data.content);
+
+    if (data.images && data.images.length > 0) {
+      data.images.forEach((file: string, index: number) => {
+        formData.append(`images`, file);
+      });
+    }
+    formData.append('imagesToDelete', data.imagesToDelete);
+
     try {
-      mutate(data, {
+      await mutate(formData as unknown as TDiscussionUpdatePayload, {
         onSuccess: () => {
           queryClient.invalidateQueries(['get-all-discussion']);
           setOptionOpen(false);
@@ -94,7 +115,7 @@ export const PostEditModal: FC = (): ReactElement => {
 
   return (
     <section className="bg-neutral-50 min-w-[500px] max-w-[700px]">
-      <header className=" flex justify-center border-b-[0.5px] pt-2 pb-4 border-neutral-300  relative">
+      <header className="flex justify-center border-b-[0.5px] pt-2 pb-4 border-neutral-300  relative">
         <h1 className="text-lg font-bold text-neutral-900">Edit Diskusi</h1>
         <RxCross1
           className="absolute right-0 text-xl cursor-pointer text-neutral-400"
@@ -138,30 +159,76 @@ export const PostEditModal: FC = (): ReactElement => {
             />
             <section className="border-[1px] p-2 -mt-2 border-neutral-300 rounded-md flex flex-col justify-center items-center m-4 gap-2">
               {data?.data?.images && !isEdit ? (
-                <div
-                  className="w-full flex gap-2 flex-wrap min-h-[200px] justify-center"
-                  onClick={() => setIsEdit(true)}
-                >
+                <div className="w-full min-h-[200px] justify-center">
+                  <div
+                    onClick={() => setIsEdit(true)}
+                    className="flex py-2 px-4 border rounded-2xl justify-center items-center"
+                  >
+                    <IoAddCircleOutline size={20} />{' '}
+                    <span>Tambah foto/video</span>
+                  </div>
                   {data?.data?.images.map((image: string, key: number) => (
-                    <Image
-                      key={key}
-                      src={image}
-                      alt="image"
-                      width={0}
-                      height={0}
-                      sizes="100vw"
-                      style={{
-                        marginBottom: '10px',
-
-                        maxWidth: '400px',
-                        width: '45%',
-                        height: 'auto',
-                      }}
-                    />
+                    <div key={key} className="relative">
+                      {deletedImages.includes(key) ? null : (
+                        <div className="relative w-full h-32 my-2 overflow-hidden rounded-lg shadow-md">
+                          <Image
+                            src={image}
+                            alt="image"
+                            width={0}
+                            height={0}
+                            sizes="100vw"
+                            fill={true}
+                            style={{ objectFit: 'cover' }}
+                          />
+                        </div>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteImage(key)}
+                        className="absolute top-2 right-2 p-1 bg-white rounded-full cursor-pointer"
+                      >
+                        <AiOutlineCloseCircle color="#e63a3a" size={20} />{' '}
+                      </button>
+                    </div>
                   ))}
                 </div>
+              ) : isEdit && data?.data?.images ? (
+                <div>
+                  {data?.data?.images.map((image: string, key: number) => (
+                    <div key={key} className="relative">
+                      {deletedImages.includes(key) ? null : (
+                        <div className="relative w-full h-32 my-2 overflow-hidden rounded-lg shadow-md">
+                          <Image
+                            src={image}
+                            alt="image"
+                            width={0}
+                            height={0}
+                            sizes="100vw"
+                            fill={true}
+                            style={{ objectFit: 'cover' }}
+                          />
+                        </div>
+                      )}
+
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteImage(key)}
+                        className="absolute top-2 right-2 p-1 bg-white rounded-full cursor-pointer"
+                      >
+                        <AiOutlineCloseCircle color="#e63a3a" size={20} />{' '}
+                      </button>
+                    </div>
+                  ))}
+                  <DraggableImageInput
+                    className="border-none min-h-[80px]"
+                    name={'images'}
+                    variant={'lg'}
+                    control={control}
+                    status={errors.images ? 'error' : undefined}
+                  />
+                </div>
               ) : (
-                <UploadDragbleField
+                <DraggableImageInput
                   className="border-none min-h-[80px]"
                   name={'images'}
                   variant={'lg'}

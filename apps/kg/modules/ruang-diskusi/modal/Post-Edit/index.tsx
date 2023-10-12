@@ -97,8 +97,8 @@ export const PostEditModal: FC = (): ReactElement => {
       });
     }
     data.imagesToDelete &&
-      data.imagesToDelete.map((image: string) => {
-        formData.append('imagesToDelete', image);
+      data.imagesToDelete.map((image: string, index: number) => {
+        formData.append(`imagesToDelete[${index}]`, image);
       });
 
     try {

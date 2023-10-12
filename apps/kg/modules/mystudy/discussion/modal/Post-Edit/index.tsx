@@ -67,6 +67,7 @@ export const PostEditModal: FC = (): ReactElement => {
       setDeletedImages([...deletedImages, imageIndex]);
     }
   };
+
   const {
     control,
     handleSubmit,
@@ -97,8 +98,8 @@ export const PostEditModal: FC = (): ReactElement => {
       });
     }
     data.imagesToDelete &&
-      data.imagesToDelete.map((image: string) => {
-        formData.append('imagesToDelete', image);
+      data.imagesToDelete.map((image: string, index: number) => {
+        formData.append(`imagesToDelete[${index}]`, image);
       });
 
     try {
@@ -114,7 +115,6 @@ export const PostEditModal: FC = (): ReactElement => {
       console.log('Gagal Mengunggah');
     }
   });
-
   return (
     <section className="bg-neutral-50 min-w-[500px] max-w-[700px]">
       <header className="flex justify-center border-b-[0.5px] pt-2 pb-4 border-neutral-300  relative">

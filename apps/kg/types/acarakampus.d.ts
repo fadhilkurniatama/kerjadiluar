@@ -94,3 +94,7 @@ export interface RegisterEventResponse {
   created_at: string;
 }
 export type TRegisterEventResponse = TMetaResponseSingle<RegisterEventResponse>;
+
+export interface TRegisterEventPayload {
+  event_id: string;
+}

@@ -1,7 +1,7 @@
 import { Tab } from '@headlessui/react';
 
 import Image from 'next/image';
-import { FC, Fragment, ReactElement } from 'react';
+import { FC, Fragment, ReactElement, useState } from 'react';
 import { BsCheckCircleFill } from 'react-icons/bs';
 import { AiFillInfoCircle } from 'react-icons/ai';
 
@@ -13,6 +13,7 @@ import { PopupModal } from '@kampus-gratis/components/molecules';
 import {
   useGetEventById,
   usePopupEvent,
+  useRegisterEvent,
 } from '../../../hooks/acarakampus/detail/hooks';
 import { useParams } from 'next/navigation';
 import { Description } from './description';
@@ -20,6 +21,9 @@ import { Information } from './information';
 import Contact from './contact';
 import CheckList from '../../../assets/icons/ic-checklist.svg';
 import EventSuccess from '../../../assets/icons/ic-event-success.svg';
+import { TRegisterEventPayload } from '../../../types/acarakampus';
+import { toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 const dummyBenefits = [
   'Sertifikat',
@@ -29,12 +33,42 @@ const dummyBenefits = [
 
 export const EventDetail: FC = (): ReactElement => {
   const { getPopupStatus, setPopupStatus } = usePopupEvent();
+  const [popUpError, setPopUpError] = useState(false);
+
   const params = useParams();
 
   const { id } = params;
 
   const { data } = useGetEventById(id as string);
+
+  const { mutate } = useRegisterEvent();
+
   const eventData = data?.data;
+
+  const toastTrigger = (message: string) =>
+    toast.error(message, {
+      position: 'top-right',
+      autoClose: 5000,
+      hideProgressBar: false,
+      closeOnClick: true,
+      pauseOnHover: true,
+      draggable: true,
+      progress: undefined,
+      theme: 'light',
+    });
+
+  const registerEvent = async () => {
+    const payload: TRegisterEventPayload = {
+      event_id: id as string,
+    };
+
+    mutate(payload, {
+      onSuccess: () => setPopupStatus(true),
+      onError: async (error) => {
+        toastTrigger(error?.response?.data?.message as string);
+      },
+    });
+  };
 
   return (
     <div className="px-10 py-10 lg:px-20  max-w-[1440px] mx-auto">
@@ -69,7 +103,7 @@ export const EventDetail: FC = (): ReactElement => {
             Tuesday, {eventData?.date_start.slice(0, 10)}
           </p>
           <Button
-            onClick={() => setPopupStatus(true)}
+            onClick={registerEvent}
             type="submit"
             className="py-3 text-lg text-white transition-colors duration-300 ease-out rounded-lg shadow-md bg-primary-500 px-28 hover:bg-primary-600"
           >

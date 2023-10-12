@@ -2,6 +2,7 @@ import { EVENT, STUDENT_EVENT } from '@kampus-gratis/utils';
 import { api } from '../../../config';
 import {
   TEventResponse,
+  TRegisterEventPayload,
   TRegisterEventResponse,
 } from '../../../types/acarakampus';
 
@@ -12,9 +13,9 @@ export const eventGetByIdRequest = async (
   return data;
 };
 
-export const registerEvent = async (
-  id: string
+export const registerEventRequest = async (
+  payload: TRegisterEventPayload
 ): Promise<TRegisterEventResponse> => {
-  const { data } = await api.post(`${STUDENT_EVENT}`);
+  const { data } = await api.post(`${STUDENT_EVENT}`, payload);
   return data;
 };

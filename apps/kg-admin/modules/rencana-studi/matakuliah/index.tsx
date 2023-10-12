@@ -1,0 +1,209 @@
+"use client"
+import Breadcrumb from "../../../components/breadcrumb/Breadcrumb";
+import Searchbar from "../../../components/searchbar/Searchbar";
+import { ReusableTable } from "../../../components/reusable-table/reusable-table";
+import { BsCheckCircleFill, BsFillXCircleFill } from "react-icons/bs";
+import Pagination from "../../../../kg/components/general/pagination";
+import { useEffect, useState } from "react";
+import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
+import { IconEdit } from "../../../components/icons/ic-edit";
+import { IconDelete } from "../../../components/icons/ic-delete";
+import { IconLock } from "../../../components/icons/ic-lock";
+import { dataMataKuliah, namaProgramStudi } from "./constant";
+import Dropdown from "apps/kg-admin/components/dropdown/Dropdown";
+import { IconArrowDown } from "apps/kg-admin/components/icons/ic-arrow-down";
+import ButtonPlus from "apps/kg-admin/components/button-plus/ButtonPlus";
+import { useRecoilState } from "recoil";
+import { modalBerhasil, modalConfirmation, modalDelete, modalOpenState } from "apps/kg-admin/recoil/atoms/rencana-studi";
+import { Modal } from "apps/kg-admin/components/popup/modal";
+import { ModalTambahMatkul } from "./modalTambahMatkul";
+import { ModalPopUpBerhasil } from "../fakultas/popUp/popUpBerhasil";
+import { ModalPopUpConfirmation } from "./popUp/popUpConfirmation";
+import { ModalPopUpDelete } from "./popUp/popUpDelete";
+import { useGetMajor, useGetSubject, useMajorData, useSubjectData } from "apps/kg-admin/hooks/rencana-studi/hook";
+
+
+export const MataKuliahSection = () => {
+  const [isModalOpen, setIsModalOpen] = useRecoilState(modalOpenState);
+  const [isModalBerhasilOpen, setIsModalBerhasilOpen] = useRecoilState(modalBerhasil);
+  const [isModalConfirmOpen, setIsModalConfirmOpen] = useRecoilState(modalConfirmation);
+  const [isModalDeleteOpen, setIsModalDeleteOpen] = useRecoilState(modalDelete);
+
+  const defaultPlaceholder = "Major Name";
+const defaultDataOptions = ["Major Name"];
+
+  const { setMajorData, getMajorData } = useMajorData();
+  const { data: majorData, refetch: refecthMajor, isLoading: isLoadingMajor } = useGetMajor();
+
+  useEffect(() => {
+    setMajorData(majorData as any);
+  }, [majorData, setMajorData]);
+
+
+  
+  const { setSubjectData, getSubjectData } = useSubjectData();
+  const { data: subjectData, refetch: refecthSubject, isLoading: isLoadingSubject } = useGetSubject();
+
+  useEffect(() => {
+    setSubjectData(subjectData as any);
+  }, [subjectData, setSubjectData]);
+  // console.log(getMajorData);
+  
+
+
+
+
+
+
+
+  const MajorName = majorData?.data.map(item => item.name)
+
+
+      const [option, setOption] = useState({
+        limit: '5',
+        order: 'LATEST',
+        title: '',
+        page: '1',
+      });
+
+      const columns = [
+        { header: 'No', className: 'w-[20px] h-10 border-b rounded-s-md' },
+        {
+          header: 'Kode Mata Kuliah',
+          hasSorting: true,
+          className: 'text-center border-b',
+          sort_by: 'nik',
+        },
+        {
+          header: 'Nama Mata Kuliah',
+          hasSorting: true,
+          sort_by: 'name',
+          className: 'border-b',
+        },
+        {
+          header: 'Prodi',
+          hasSorting: true,
+          sort_by: 'created_at',
+          className: 'border-b',
+        },
+        { header: 'Action', className: 'border-b rounded-r-md min-w-[100px]' },
+      ];
+
+      const handlePageChange = async (page: number) => {
+        setOption((prev) => ({ ...prev, page: page.toString() }));
+        // router.push(`/ruang-diskusi?page=${page}`);
+      };
+
+      if (isLoadingMajor) {
+        return (
+          <LoadingSpinner/>
+        )
+      }
+
+    return (
+        <div>
+             <div className="flex justify-between w-full bg-neutral-100 mb-5 mt-4">
+        <Dropdown
+          placeholder={MajorName?.[0] || defaultPlaceholder}
+          dataOptions={MajorName || defaultDataOptions}
+          reverse={false}
+          textCentre={true}
+          icons={<IconArrowDown />}
+          shadow={false}
+          bold={false}
+        />
+        <div className="flex gap-x-2 justify-end">
+          <ButtonPlus
+            plus={true}
+            title="Mata Kuliah"
+            buttonStyle="px-6 bg-blue-base text-white rounded-md"
+            onClick={() => setIsModalOpen(true)}
+          />
+          <Searchbar placeholder="search" />
+        </div>
+      </div>
+      <div className="bg-white p-5 shadow-lg rounded-lg ">
+        {' '}
+        <ReusableTable
+          classBody=""
+          classHead="bg-[#fff] border-b border-solid"
+          columns={columns}
+          className="rounded-md"
+        //   MainTableSort={handleSort}
+        >
+          {getSubjectData?.data?.map((data, index) => {
+            return (
+              <tr key={index} className="border-b">
+                <td className="text-center">
+                  <div className="flex justify-center items-center py-2">
+                    {index + 1}
+                  </div>
+                </td>
+                <td>
+                  <div className="flex justify-center items-center py-2">
+                    {data?.subject_code}
+                  </div>
+                </td>
+                <td>
+                  <div className="flex justify-center items-center py-2">
+                    {data?.name}
+                  </div>
+                </td>
+                <td>
+                  <div className="flex justify-center items-center py-2 ">
+                    {/* {formatTime(data.created_at).formatedDate} */}
+                    {/* {data.Program_Studi} */} Nama Prodi
+                  </div>
+                </td>
+                <td>
+                  <div className="flex justify-center gap-3 mx-6">
+                    <Button type="button">
+                      <IconEdit />
+                    </Button>
+                    <Button  type="button" onClick={() => setIsModalDeleteOpen(true)}>
+                      <IconDelete />
+                    </Button>
+                    <Button  type="button" onClick={() => setIsModalConfirmOpen(true)}>
+                      <IconLock />
+                    </Button>
+                  </div>
+                </td>
+              </tr>
+            );
+          })}
+        </ReusableTable>
+        <Pagination
+          onPageChange={handlePageChange}
+          // totalPages={Number(data?.meta?.page_size) || 1}
+          // currentPage={Number(data?.meta?.page) || 1}
+          totalPages={Number(2)}
+          currentPage={Number(1)}
+        />
+      </div>
+      <Modal
+        children={<ModalTambahMatkul/>}
+        lookup={isModalOpen}
+        withClose={true}
+        onClose={() => setIsModalOpen(false)}
+      />
+       <Modal 
+        children={<ModalPopUpBerhasil title="Berhasil Menambahkan Mata Kuliah"/>}
+        lookup={isModalBerhasilOpen}
+        withClose={true}
+        onClose={() => setIsModalBerhasilOpen(false)}
+        />
+         <Modal 
+        children={<ModalPopUpConfirmation /> }
+        lookup={isModalConfirmOpen}
+        withClose={true}
+        onClose={() => setIsModalConfirmOpen(false)}
+        />
+        <Modal 
+        children={<ModalPopUpDelete jumlahProdi={3} jumlahMatkul={18}  /> }
+        lookup={isModalDeleteOpen}
+        withClose={true}
+        onClose={() => setIsModalDeleteOpen(false)}
+        />
+        </div>
+    )
+}

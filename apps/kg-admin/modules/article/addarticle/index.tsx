@@ -1,7 +1,7 @@
 'use client';
 import { z } from 'zod';
 import { validationAddArticle } from '../../../config/validation/addarticle';
-import { FC, ReactElement } from 'react';
+import { FC, ReactElement, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
@@ -10,8 +10,14 @@ import {
   UploadField,
 } from '@kampus-gratis/components/atoms';
 import { useRouter } from 'next/navigation';
+import FroalaEditor from 'react-froala-wysiwyg';
+import 'froala-editor/js/froala_editor.pkgd.min.js';
+import 'froala-editor/css/froala_editor.pkgd.min.css';
 
 export const AddArticleModule: FC = (): ReactElement => {
+  const [Model, setModel] = useState('');
+
+  const editorRef = useRef(null);
   const router = useRouter();
   type ValidationSchema = z.infer<typeof validationAddArticle>;
   const {
@@ -31,9 +37,19 @@ export const AddArticleModule: FC = (): ReactElement => {
     },
   });
 
-  // const handleEditArticle = () => {
-  //   router.push('/sekilas-ilmu/editarticle');
-  // };
+  const onSubmit = handleSubmit((data) => {
+    const formData = new FormData();
+
+    formData.append('title', data.title);
+    formData.append('desc', data.desc);
+    formData.append('penulis', data.penulis);
+    formData.append('tags', data.tags);
+    formData.append('blog_image', data.blog_image[0]);
+  });
+
+  const exampleHandleText = () => {
+    console.log(Model);
+  };
 
   return (
     <>
@@ -50,6 +66,8 @@ export const AddArticleModule: FC = (): ReactElement => {
                 required
                 placeholder={'Masukan judul artikel'}
                 className="outline outline-none focus:outline-none !border-2 !border-grey-200"
+                message={errors.title?.message}
+                status={errors.title ? 'error' : 'none'}
               />
               <div className="grid grid-cols-2 gap-5">
                 <TextField
@@ -61,6 +79,8 @@ export const AddArticleModule: FC = (): ReactElement => {
                   required
                   placeholder={'ex : #tags1'}
                   className="outline outline-none focus:outline-none !border-2 !border-grey-200"
+                  message={errors.tags?.message}
+                  status={errors.tags ? 'error' : 'none'}
                 />
                 <TextField
                   name={'penulis'}
@@ -71,6 +91,8 @@ export const AddArticleModule: FC = (): ReactElement => {
                   required
                   placeholder={'Masukan Nama Penulis'}
                   className="outline outline-none focus:outline-none !border-2 !border-grey-200"
+                  message={errors.penulis?.message}
+                  status={errors.penulis ? 'error' : 'none'}
                 />
               </div>
               <UploadField
@@ -80,19 +102,39 @@ export const AddArticleModule: FC = (): ReactElement => {
                 name={'blog_image'}
                 accepted=".jpg, .jpeg,"
                 label={'Blog Image'}
+                message={errors.blog_image?.message?.toString()}
+                status={errors.blog_image ? 'error' : 'none'}
               />
               <p>Desription</p>
+              <div id="editor">
+                <FroalaEditor
+                  config={{
+                    placeholderText: 'Masukkan isi artikel',
+                    charCounterCount: false,
+                  }}
+                  tag="textarea"
+                  model={Model}
+                  onModelChange={(e: string) => setModel(e)}
+                />
+              </div>
+              <div></div>
               <div className="flex flex-row gap-5 place-items-center justify-end m-4">
+                <button type="button" onClick={onSubmit}>
+                  test
+                </button>
                 <Button
                   type="button"
                   className="border rounded-md text-primary-600 px-5 py-2 font-semibold"
                   // onClick={handleEditArticle}
+                  // onClick={onSubmit}
                 >
                   Batal
                 </Button>
                 <Button
                   type="submit"
                   className="bg-primary-600 text-white px-5 py-2 font-semibold rounded-md"
+                  // onClick={onSubmit}
+                  // disabled={!isValid}
                 >
                   Unggah
                 </Button>

@@ -1,0 +1,225 @@
+'use client';
+import { useGetSubjectDetailsById } from '../../../hooks/mystudy/subject-detail/hook';
+import React, {
+  DependencyList,
+  FC,
+  useCallback,
+  useEffect,
+  useState,
+} from 'react';
+import { TDiskusiStudikuProps } from './types';
+import { BiSolidLock } from 'react-icons/bi';
+import { useRecoilState } from 'recoil';
+import { isModalOpen, selectedOption } from './store';
+import {
+  useParams,
+  usePathname,
+  useRouter,
+  useSearchParams,
+} from 'next/navigation';
+import { useProfile } from '../../../hooks/profile/hook';
+import { useGetAllDiscussion } from '../../../hooks/ruang-diskusi/hooks';
+import Image from 'next/image';
+import { DiscussionCard } from './discussionCard';
+import { DiscussionPostOption } from './discussionPostOption';
+import { CommentSection } from './commentSection';
+import { Modal } from '@kampus-gratis/components/molecules';
+import { PostCreateModal } from './modal/Post-Create';
+import { PostEditModal } from './modal/Post-Edit';
+import { PostEditCommentModal } from './modal/Post-Edit-Comment';
+import { PostReportModal } from './modal/Post-Report';
+import { ReportSuccessModal } from './modal/Report-Success';
+import { DeleteConfirmationModal } from './modal/Delete-Confirmation';
+import { LoadingSpinner } from '@kampus-gratis/components/atoms';
+
+export function useDebounce(
+  effect: VoidFunction,
+  dependencies: DependencyList,
+  delay: number
+): void {
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const callback = useCallback(effect, dependencies);
+
+  useEffect(() => {
+    const timeout = setTimeout(callback, delay);
+    return () => clearTimeout(timeout);
+  }, [callback, delay]);
+}
+
+export const DiskusiStudikuModule: FC<TDiskusiStudikuProps> = ({
+  subjectId,
+}) => {
+  const { data: dataSubject } = useGetSubjectDetailsById(subjectId);
+
+  const [isOptionOpen, setOptionOpen] = useRecoilState(isModalOpen);
+  const [getSelectedOption, setSelectedOption] = useRecoilState(selectedOption);
+  // const [searchQuery, setSearchQuery] = useState<string>('');
+  const pathname = usePathname();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const page = searchParams.get('page') || '1';
+  const searchQuery = searchParams.get('search') || '';
+  const params = useParams();
+  const { data: user } = useProfile();
+  const [selectedPertemuan, setSelectedPertemuan] = useState(params.sessionId);
+  const [option, setOption] = useState({
+    limit: '5',
+    order: 'LATEST',
+    title: '',
+    page: '1',
+  });
+  const { data, refetch, isLoading } = useGetAllDiscussion(
+    option.limit,
+    option.order,
+    searchQuery,
+    page,
+    selectedPertemuan
+  );
+
+  const [deb, setDeb] = useState('');
+
+  const listDiscussionData = data?.data;
+  useEffect(() => {
+    setOption(option);
+  }, [option]);
+
+  useDebounce(
+    () => {
+      setOption((prev) => ({ ...prev, title: deb, page: '1' }));
+      //   router.replace(`/ruang-diskusi?page=1&search=${deb}`);
+    },
+    [deb],
+    1000
+  );
+
+  function daysAgo(days: string) {
+    const today = new Date();
+    const msInDay = 24 * 60 * 60 * 1000;
+    const createdOn = new Date(days);
+    createdOn.setHours(0, 0, 0, 0);
+    today.setHours(0, 0, 0, 0);
+    return String((+today - +createdOn) / msInDay);
+  }
+
+  const handlePageChange = async (page: number) => {
+    setOption((prev) => ({ ...prev, page: page.toString() }));
+    // router.push(`/ruang-diskusi?page=${page}`);
+  };
+
+  const handlePertemuanSelect = (sessionID: string) => {
+    const currentUrl = pathname;
+    const updatedUrl = currentUrl.replace(params.sessionId, sessionID);
+    router.push(updatedUrl);
+  };
+
+  return (
+    <div className="mx-auto px-5 my-5 lg:px-16 w-full max-w-[1440px] flex gap-4 bg-neutral-50 min-h-[calc(100vh-192px)]">
+      <div className="flex flex-col gap-3 min-w-[300px] bg-white p-5 h-fit min-h-[50%]">
+        {dataSubject?.data?.dataSessions?.map((session: any, index: number) => (
+          <div
+            key={session.id}
+            className={`px-4 py-3 flex justify-between items-center rounded-md ${
+              session.is_locked === false
+                ? 'bg-neutral-100 hover:bg-neutral-200 cursor-pointer'
+                : 'bg-neutral-50 text-neutral-400 cursor-not-allowed'
+            } ${
+              session.id === selectedPertemuan &&
+              'bg-primary-100 text-primary-500'
+            }`}
+            onClick={() => {
+              handlePertemuanSelect(session.id);
+              setSelectedPertemuan(session.id);
+            }}
+          >
+            <p>Pertemuan {index + 1}</p>
+            {session.is_locked === true && (
+              <BiSolidLock className="text-neutral-400" size={20} />
+            )}
+          </div>
+        ))}
+      </div>
+      <div className="bg-white w-full p-5 rounded-md">
+        {listDiscussionData && listDiscussionData?.length > 0 ? (
+          <div>
+            {listDiscussionData?.map((discussion, index) => {
+              return (
+                <div
+                  key={index}
+                  className="p-2 m-3 border-2 border-gray-200 rounded-lg"
+                >
+                  <DiscussionCard
+                    avatar={discussion.author.avatar}
+                    type="post"
+                    hasImage={discussion.images[0] ? true : false}
+                    imgSource={discussion.images}
+                    countLikes={discussion.likes}
+                    time={discussion.time_elapsed}
+                    // time={`${daysAgo(discussion.created_at)} Hari yang lalu`}
+                    userName={discussion.author.full_name}
+                    title={discussion.title}
+                    text={discussion.content}
+                    id={discussion.id}
+                    session="Pertemuan 1"
+                    option={<div></div>}
+                    isLiked={discussion.isLiked}
+                  >
+                    <section>
+                      <span className="mb-3 text-sm font-bold text-[#106FA4] mx-2">
+                        {discussion?.comments} balasan
+                      </span>
+                      <CommentSection id={discussion.id} key={index} />
+                    </section>
+                  </DiscussionCard>
+                </div>
+              );
+            })}
+          </div>
+        ) : isLoading ? (
+          <LoadingSpinner />
+        ) : (
+          <div className="flex flex-col justify-center items-center h-full w-full">
+            <Image
+              src="/images/dashboard/emptyMatkul.svg"
+              width={280}
+              height={280}
+              alt="Empty"
+            />
+            <p>Belum ada diskusi pada pertemuan ini</p>
+          </div>
+        )}
+      </div>
+
+      <Modal
+        withClose={false}
+        hasImage={false}
+        lookup={isOptionOpen}
+        onClose={() => setOptionOpen(false)}
+      >
+        {getSelectedOption === 'create' && <PostCreateModal />}
+        {getSelectedOption === 'editDiscussion' && <PostEditModal />}
+        {getSelectedOption === 'editComment' && (
+          <PostEditCommentModal type="comment" />
+        )}
+        {getSelectedOption === 'editReply' && (
+          <PostEditCommentModal type="reply" />
+        )}
+        {getSelectedOption === 'reportDiscussion' && (
+          <PostReportModal type="discussion" />
+        )}
+        {getSelectedOption === 'reportComment' && (
+          <PostReportModal type="comment" />
+        )}
+        {getSelectedOption === 'reportSuccess' && <ReportSuccessModal />}
+        {getSelectedOption === 'deleteDiscussion' && (
+          <DeleteConfirmationModal type="discussion" />
+        )}
+        {getSelectedOption === 'deleteComment' && (
+          <DeleteConfirmationModal type="comment" />
+        )}
+        {getSelectedOption === 'deleteReply' && (
+          <DeleteConfirmationModal type="reply" />
+        )}
+      </Modal>
+    </div>
+  );
+};

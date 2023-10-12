@@ -6,6 +6,8 @@ import { PopupModal } from '@kampus-gratis/components/molecules';
 import { ModuleButton } from '../../components/button';
 import { useSubmitModuleResumeById } from '../../../../../hooks/mystudy/module/hook';
 import { TModuleResumePayload } from '../../../../../types/module-content';
+import { toast, ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 export const ModulePopup: FC<{ moduleId: string }> = ({
   moduleId,
@@ -23,6 +25,16 @@ export const ModulePopup: FC<{ moduleId: string }> = ({
     mutate(payload);
     setPopupStatus(false);
     setConfirmModul(true);
+    toast.success('Selamat! Kamu Berhasil Menyelesaikan Modul', {
+      position: 'top-right',
+      autoClose: 5000,
+      hideProgressBar: false,
+      closeOnClick: true,
+      pauseOnHover: true,
+      draggable: true,
+      progress: undefined,
+      theme: 'light',
+    });
   }
 
   return (
@@ -54,6 +66,7 @@ export const ModulePopup: FC<{ moduleId: string }> = ({
           size="base"
           disabled={false}
         />
+        <ToastContainer />
       </div>
     </PopupModal>
   );

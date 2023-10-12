@@ -10,6 +10,7 @@ import {
   TDiscussionDetailResponse,
   TDiscussionPayload,
   TDiscussionResponse,
+  TDiscussionUpdatePayload,
   TReportPayload,
 } from '../../types/ruang-diskusi';
 import {
@@ -71,7 +72,7 @@ export const useUpdateDiscussion = (
 ): UseMutationResult<
   TDiscussionDetailResponse,
   TMetaErrorResponse,
-  TDiscussionPayload
+  TDiscussionUpdatePayload
 > => {
   return useMutation({
     mutationKey: ['update-discussion', id],

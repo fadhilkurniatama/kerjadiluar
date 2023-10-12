@@ -88,6 +88,7 @@ export const PostCreateModal: FC = (): ReactElement => {
         onSuccess: () => {
           queryClient.invalidateQueries(['get-all-discussion']);
           setOptionOpen(false);
+          console.log(formData);
           reset();
         },
       });
@@ -95,6 +96,8 @@ export const PostCreateModal: FC = (): ReactElement => {
       console.log('Gagal Mengunggah');
     }
   });
+
+  console.log(errors);
 
   return (
     <section className="bg-neutral-50 min-w-[500px]">
@@ -150,7 +153,6 @@ export const PostCreateModal: FC = (): ReactElement => {
                 control={control}
                 status={errors.images ? 'error' : undefined}
                 postType="discussion"
-                // message={errors.images?.message}
               />
             </section>
           </section>

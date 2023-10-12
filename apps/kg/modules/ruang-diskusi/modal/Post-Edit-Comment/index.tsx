@@ -28,6 +28,7 @@ import { useQueryClient } from '@tanstack/react-query';
 // import { TPostEditProps } from './type';
 import { TCommentResponse } from '../../../../types/ruang-diskusi';
 import { TPostEditCommentProps } from './types';
+import { DraggableImageInput } from '../../../../components/draggableImageInput';
 
 export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
   type,
@@ -156,9 +157,8 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
               message={errors.content?.message}
             />
             <section className="border-[1px] p-2 -mt-2 border-neutral-300 rounded-md flex flex-col justify-center items-center m-4 gap-2">
-              {type === 'comment' ? (
-                selectedCommentData?.image
-              ) : selectedReplyData?.image && !isEdit ? (
+              {selectedCommentData?.image ||
+              (selectedReplyData?.image && !isEdit) ? (
                 <div
                   className="w-full flex gap-2 flex-wrap min-h-[200px] justify-center"
                   onClick={() => setIsEdit(true)}
@@ -183,7 +183,7 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
                   />
                 </div>
               ) : (
-                <UploadDragbleField
+                <DraggableImageInput
                   className="border-none min-h-[80px]"
                   name={'image'}
                   variant={'lg'}

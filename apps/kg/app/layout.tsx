@@ -1,4 +1,3 @@
-// import { getServerSession } from 'next-auth';
 import { Metadata } from 'next';
 import Provider from '../context/provider';
 import './global.css';

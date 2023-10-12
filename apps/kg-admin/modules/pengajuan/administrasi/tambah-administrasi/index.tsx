@@ -1,5 +1,8 @@
 import React from 'react';
 import Breadcrumb from '../../../../components/breadcrumb/Breadcrumb';
+import PrivateInformation from './private-information';
+import JobInformation from './job-information';
+import FileInformation from './file-information';
 
 const TambahAdministrasiModule = () => {
     const TambahInformasiAdmBreadCrumb = [
@@ -15,6 +18,11 @@ const TambahAdministrasiModule = () => {
         items={TambahInformasiAdmBreadCrumb}
         bgColor="bg-neutral-100"
       />
+      <div className="mt-10 mb-5">
+        <PrivateInformation />
+        <JobInformation />
+        <FileInformation />
+      </div>
     </div>
   );
 };

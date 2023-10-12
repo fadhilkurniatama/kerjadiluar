@@ -9,7 +9,7 @@ import { BsCheckCircleFill, BsFillXCircleFill } from 'react-icons/bs';
 import { Modal } from '../../../../../libs/components/molecules/src/modal';
 import { ModalDetailKRS } from './modalDetail';
 import { useRouter } from 'next/navigation';
-import Pagination from 'apps/kg/components/general/pagination';
+import Pagination from '../../../../kg/components/general/pagination';
 
 export const PengajuanKRSModule = () => {
   const PengajuanKRSBreadCrumb = [

@@ -50,7 +50,6 @@ export type TArticleResponse = {
   code: number;
   status: string;
   message: string;
-  data;
   data: {
     data: TArticleItem[];
     page_size: number;

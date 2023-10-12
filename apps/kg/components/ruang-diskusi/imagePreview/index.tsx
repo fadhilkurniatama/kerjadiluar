@@ -31,11 +31,11 @@ export const ImagePreview: FC<TImagePreview> = ({ imgSource, alt, type }) => {
         </div>
       ) : (
         Array.isArray(imgSource) && (
-          <div className="flex flex-wrap gap-4 my-3">
+          <div className="flex flex-wrap justify-between my-3">
             {imgSource.map((image: string, index: number) => (
               <div
                 key={index}
-                className="relative w-1/3 h-40 overflow-hidden rounded-md shadow-md"
+                className="relative w-[45%] md:w-[20%] my-2 h-40 overflow-hidden rounded-md shadow-md"
                 onClick={() => handleImageClick(image)}
               >
                 <Image

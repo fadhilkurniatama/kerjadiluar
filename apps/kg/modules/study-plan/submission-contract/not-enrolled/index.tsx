@@ -81,17 +81,6 @@ export const NotEnrolled = ({ id }: { id: string }) => {
           </div>
         </div>
       </div>
-      <div className="flex items-center justify-end ">
-        <button className="mx-4 lg:text-center text-start text-md lg:ml-80 w-full h-[42px] lg:w-[328px] lg:h-[56px] text-[16px] font-medium bg-transparent text-[#3EB449] border-[#3EB449] border-2 disabled:text-[#A3A3A3] disabled:border-[#A3A3A3] flex items-center justify-center gap-3 rounded-lg">
-          <Image
-            src={'/icons/rencana-studi/download.svg'}
-            alt="download"
-            width={25}
-            height={16}
-          />
-          Download Silabus{' '}
-        </button>
-      </div>
       <div className="mx-auto md:w-full">
         <div className="flex mx-4 my-6">
           <div className="grid grid-cols-12 overflow-auto whitespace-nowrap mx-auto border border-[#E5E5E5] rounded-lg divide-neutral-400 dark:divide-gray-700 w-full text-[16px]">

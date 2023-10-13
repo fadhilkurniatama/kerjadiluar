@@ -5,6 +5,7 @@ import { MdClose } from 'react-icons/md';
 import { DrafContractModule } from './draft-krs';
 import { PengajuanModule } from './pengajuan';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useDataMajorContract } from '../../../../hooks/study-plan/hook';
 type Props = {
   id: string;
 };
@@ -17,6 +18,10 @@ export const Enrolled: FC<Props> = ({ id }) => {
   const [desc, setDesc] = useState(
     'KRS yang ditambahkan dapat dilihat pada tab Draf KRS'
   );
+
+  const { getMajorContractData } = useDataMajorContract();
+
+  console.log(getMajorContractData);
 
   const moveKRS = (): void => {
     setactive('draft-krs');

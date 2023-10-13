@@ -1,16 +1,9 @@
-import { FC, Fragment, useEffect, useState } from 'react';
+import { FC, Fragment, useState } from 'react';
 import { TDiscussinCardProps } from './types';
 import Image from 'next/image';
 import { AiOutlineLike, AiFillLike } from 'react-icons/ai';
 import { GoCommentDiscussion } from 'react-icons/go';
 import Avatar from 'react-avatar';
-import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
-import {
-  isCommentInputOpen,
-  postState,
-  selectedCommentId,
-  selectedPostId,
-} from '../store';
 import { useQueryClient } from '@tanstack/react-query';
 import {
   useLikeComment,
@@ -44,16 +37,8 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
     useLikeComment(id as string);
   const { mutate: mutateLikeReply, isSuccess: isSuccessLikeReply } =
     useLikeReply(id as string);
-  const [isOptionOpen, setOptionOpen] = useRecoilState(isCommentInputOpen);
-  const setSelectedPosId = useSetRecoilState(selectedPostId);
-  const getSelectedPostId = useRecoilValue(selectedPostId);
-  const getSelectedComment = useRecoilValue(selectedCommentId);
+  const [isCommentOpen, setCommentOpen] = useState(false);
 
-  const setPostState = useSetRecoilState(postState);
-  const getPostState = useRecoilValue(postState);
-
-  // setSelectedPosId(id);
-  // const [isCommentOpen, setCommentOpen] = useRecoilState(isCommentInputOpen);
   const handleSubmit = async () => {
     type === 'post'
       ? await mutate({
@@ -64,27 +49,24 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
       : type === 'comment'
       ? await mutateLikeComment({
           onSuccess: () => {
-            queryClient.invalidateQueries([
-              'comment-get-by-id',
-              getSelectedComment,
-            ]);
+            queryClient.invalidateQueries(['comment-get-by-id', discussionId]);
           },
         })
       : await mutateLikeReply({
           onSuccess: () => {
-            queryClient.invalidateQueries(['get-all-discussion']);
+            queryClient.invalidateQueries(['comment-get-by-id', discussionId]);
           },
         });
   };
 
-  if (isSuccess || isSuccessLikeReply) {
+  if (isSuccess) {
     queryClient.invalidateQueries(['get-all-discussion']);
   }
 
-  if (isSuccessLikeComment) {
-    queryClient.invalidateQueries(['comment-get-by-id', getSelectedComment]);
+  if (isSuccessLikeComment || isSuccessLikeReply) {
+    queryClient.invalidateQueries(['comment-get-by-id', discussionId]);
   }
-  const [isCommentOpen, setCommentOpen] = useState(false);
+
   return (
     <Fragment>
       <div
@@ -171,7 +153,6 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
       </div>
       <section
         className={`w-full mb-1 border-2 rounded-md shadow-sm border-neutral-10 ${
-          // isOptionOpen && getSelectedPostId === id
           isCommentOpen
             ? 'block max-h-[1000px] transition-all duration-500 opacity-100 ease-in-out translate-y-0'
             : 'none  max-h-0 transition-all duration-300 opacity-0 ease-out -translate-y-12 '

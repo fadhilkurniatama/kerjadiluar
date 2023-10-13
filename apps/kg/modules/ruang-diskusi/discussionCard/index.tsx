@@ -1,16 +1,9 @@
-import { FC, Fragment, useEffect, useState } from 'react';
+import { FC, Fragment, useState } from 'react';
 import { TDiscussinCardProps } from './types';
 import Image from 'next/image';
 import { AiOutlineLike, AiFillLike } from 'react-icons/ai';
 import { GoCommentDiscussion } from 'react-icons/go';
 import Avatar from 'react-avatar';
-import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
-import {
-  isCommentInputOpen,
-  postState,
-  selectedCommentId,
-  selectedPostId,
-} from '../store';
 import { useQueryClient } from '@tanstack/react-query';
 import {
   useLikeComment,
@@ -42,46 +35,35 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
     useLikeComment(id as string);
   const { mutate: mutateLikeReply, isSuccess: isSuccessLikeReply } =
     useLikeReply(id as string);
-  const [isOptionOpen, setOptionOpen] = useRecoilState(isCommentInputOpen);
-  const setSelectedPosId = useSetRecoilState(selectedPostId);
-  const getSelectedPostId = useRecoilValue(selectedPostId);
-  const getSelectedComment = useRecoilValue(selectedCommentId);
 
-  const setPostState = useSetRecoilState(postState);
-  const getPostState = useRecoilValue(postState);
-
-  // setSelectedPosId(id);
-  // const [isCommentOpen, setCommentOpen] = useRecoilState(isCommentInputOpen);
   const handleSubmit = async () => {
     type === 'post'
       ? await mutate({
-          onSuccess: () => {
+          onSuccess: async () => {
             queryClient.invalidateQueries(['get-all-discussion']);
           },
         })
       : type === 'comment'
       ? await mutateLikeComment({
-          onSuccess: () => {
-            queryClient.invalidateQueries([
-              'comment-get-by-id',
-              getSelectedComment,
-            ]);
+          onSuccess: async () => {
+            queryClient.invalidateQueries(['comment-get-by-id', discussionId]);
           },
         })
       : await mutateLikeReply({
-          onSuccess: () => {
-            queryClient.invalidateQueries(['get-all-discussion']);
+          onSuccess: async () => {
+            queryClient.invalidateQueries(['comment-get-by-id', discussionId]);
           },
         });
   };
 
-  if (isSuccess || isSuccessLikeReply) {
+  if (isSuccess) {
     queryClient.invalidateQueries(['get-all-discussion']);
   }
 
-  if (isSuccessLikeComment) {
-    queryClient.invalidateQueries(['comment-get-by-id', getSelectedComment]);
+  if (isSuccessLikeComment || isSuccessLikeReply) {
+    queryClient.invalidateQueries(['comment-get-by-id', discussionId]);
   }
+
   const [isCommentOpen, setCommentOpen] = useState(false);
   return (
     <Fragment>
@@ -108,12 +90,6 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
                 size="36"
               />
             )}
-            {/* // <Image
-            //   src={avatar ? avatar : ''}
-            //   height={32}
-            //   width={32}
-            //   alt="userIcon"
-            // /> */}
             <div className="flex flex-col">
               <h1 className="text-xs font-bold text-neutral-800 md:text-sm">
                 {userName}
@@ -130,27 +106,6 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
               alt={`imageby${userName}`}
               type={type}
             />
-            // <div className="flex gap-4 my-3">
-            //   {imgSource.map((image: string, index: number) => (
-            //     <ImagePreview
-            //       imgSource={image}
-            //       alt={`imageby${userName}`}
-            //       type={type}
-            //       key={index}
-            //     />
-            //     // <div
-            //     //   key={index}
-            //     //   className="relative w-40 h-40 overflow-hidden rounded-md shadow-md"
-            //     // >
-            //     //   <Image
-            //     //     src={image}
-            //     //     alt={`imageby${userName}${index}`}
-            //     //     fill={true}
-            //     //     style={{ objectFit: 'cover' }}
-            //     //   />
-            //     // </div>
-            //   ))}
-            // </div>
           )}
           {(type === 'comment' || type === 'reply') && hasImage && (
             <ImagePreview
@@ -158,14 +113,6 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
               alt={`imageby${userName}`}
               type={type}
             />
-            // <div className="relative w-40 h-40 overflow-hidden rounded-md shadow-md">
-            //   <Image
-            //     src={imgSource as string}
-            //     alt={`imageby${userName}`}
-            //     fill={true}
-            //     style={{ objectFit: 'cover' }}
-            //   />
-            // </div>
           )}
           {title && (
             <h1 className="mb-3 text-sm font-bold md:text-base">{title}</h1>
@@ -198,7 +145,6 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
       </div>
       <section
         className={`w-full mb-1 border-2 rounded-md shadow-sm border-neutral-10 ${
-          // isOptionOpen && getSelectedPostId === id
           isCommentOpen
             ? 'block max-h-[1000px] transition-all duration-500 opacity-100 ease-in-out translate-y-0'
             : 'none  max-h-0 transition-all duration-300 opacity-0 ease-out -translate-y-12 '

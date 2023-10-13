@@ -86,7 +86,7 @@ export const SelectField = <T extends FieldValues>({
             )}
           </Listbox.Button>
 
-          <Listbox.Options className="absolute bg-white w-full h-64 overflow-y-auto drop-shadow-xl z-10 rounded mt-2 ">
+          <Listbox.Options className="absolute bg-white w-full overflow-y-auto drop-shadow-xl z-10 rounded mt-2 min-h-[60px] max-h-[300px]">
             {props.options?.map(
               (data: TOption, key: Key | null | undefined) => (
                 <Listbox.Option

@@ -130,7 +130,7 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
   });
 
   return (
-    <section className="bg-neutral-50 min-w-[500px] max-w-[700px]">
+    <section className="bg-neutral-50 min-w-[200px] w-[500px]">
       <header className=" flex justify-center border-b-[0.5px] pt-2 pb-4 border-neutral-300  relative">
         <h1 className="text-lg font-bold text-neutral-900">Edit Komentar</h1>
         <RxCross1

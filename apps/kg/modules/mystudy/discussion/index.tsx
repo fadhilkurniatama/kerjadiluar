@@ -63,7 +63,9 @@ export const DiskusiStudikuModule: FC<TDiskusiStudikuProps> = ({
   const params = useParams();
   const [pathname, setPathname] = useState(usePathname());
   const { data: user } = useProfile();
-  const [selectedPertemuan, setSelectedPertemuan] = useState(params.sessionId);
+  const [selectedPertemuan, setSelectedPertemuan] = useState<string>(
+    params.sessionId as string
+  );
   const [option, setOption] = useState({
     limit: '5',
     order: 'LATEST',
@@ -110,7 +112,10 @@ export const DiskusiStudikuModule: FC<TDiskusiStudikuProps> = ({
 
   const handlePertemuanSelect = (sessionID: string) => {
     const currentUrl = pathname;
-    const updatedUrl = currentUrl.replace(params.sessionId, sessionID);
+    const updatedUrl = currentUrl.replace(
+      params.sessionId as string,
+      sessionID
+    );
     setPathname(updatedUrl);
     router.push(updatedUrl);
   };

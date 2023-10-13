@@ -1,25 +1,34 @@
 import { z } from 'zod';
 
 const MAX_FILE_SIZE = 3000000;
-const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/jpg', 'image/webp'];
+const ACCEPTED_IMAGE_TYPES = [
+  'image/jpeg',
+  'image/jpg',
+  'image/webp',
+  'image/png',
+];
 export const validationAddArticle = z.object({
   title: z.string().min(1, { message: 'Judul Harus Diisi' }),
   tags: z.string().min(1, { message: 'Tag harus diisi' }),
   penulis: z.string().min(1, { message: 'Penulis Harus Diisi' }),
   blog_image: z
     .any()
-    .refine(
-      (files: File[]) => files !== undefined && files?.length >= 1,
-      'Harus ada file yang di upload.'
-    )
+    .refine((files: File[]) => files !== undefined && files?.length >= 1, {
+      message: 'Harus ada file yang di upload.',
+    })
     .refine(
       (files: File[]) =>
         files !== undefined && files?.[0]?.size <= MAX_FILE_SIZE,
-      'Ukuran maksimun adalah 3mb.'
+      { message: 'Ukuran maksimun adalah 3mb.' }
     )
     .refine(
-      (files: File[]) => ACCEPTED_IMAGE_TYPES.includes(files?.[0].type),
-      'hanya menerima .jpg, .jpeg, dan .webp.'
+      (files: File[]) => ACCEPTED_IMAGE_TYPES.includes(files?.[0]?.type),
+      {
+        message: 'hanya menerima .png, .jpg, .jpeg, dan .webp.',
+      }
     ),
-  desc: z.string().min(1, { message: 'Deskripsi Harus Diisi' }),
+  content: z
+    .string()
+    .min(1, { message: 'Isi Artikel Harus Diisi' })
+    .min(5, { message: 'Isi artikel minimal 9 karakter' }),
 });

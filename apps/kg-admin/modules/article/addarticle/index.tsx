@@ -1,7 +1,7 @@
 'use client';
 import { z } from 'zod';
 import { validationAddArticle } from '../../../config/validation/addarticle';
-import { FC, ReactElement, useRef, useState } from 'react';
+import { FC, ReactElement, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
@@ -13,13 +13,17 @@ import { useRouter } from 'next/navigation';
 import FroalaEditor from 'react-froala-wysiwyg';
 import 'froala-editor/js/froala_editor.pkgd.min.js';
 import 'froala-editor/css/froala_editor.pkgd.min.css';
+import { useCreateDiscussion } from '../../../hooks/article/addarticle/hooks';
+import { useQueryClient } from '@tanstack/react-query';
 
 export const AddArticleModule: FC = (): ReactElement => {
-  const [Model, setModel] = useState('');
-
-  const editorRef = useRef(null);
-  const router = useRouter();
+  const [editorValue, setEditorValue] = useState('');
+  console.log(editorValue);
+  const { mutate, isLoading } = useCreateDiscussion();
+  const queryClient = useQueryClient();
   type ValidationSchema = z.infer<typeof validationAddArticle>;
+
+  const router = useRouter();
   const {
     control,
     handleSubmit,
@@ -29,26 +33,40 @@ export const AddArticleModule: FC = (): ReactElement => {
     resolver: zodResolver(validationAddArticle),
     mode: 'all',
     defaultValues: {
-      title: '',
       blog_image: undefined,
-      desc: '',
-      penulis: '',
-      tags: '',
+      title: 'Test Article',
+      tags: '#Test Article',
+      penulis: 'Text Article',
+      content: 'Test Article',
     },
   });
 
-  const onSubmit = handleSubmit((data) => {
+  const onSubmit = handleSubmit(async (data) => {
     const formData = new FormData();
 
     formData.append('title', data.title);
-    formData.append('desc', data.desc);
-    formData.append('penulis', data.penulis);
+    formData.append('blog_image', data.blog_image); // Assuming you have an array of files', data.title);
     formData.append('tags', data.tags);
-    formData.append('blog_image', data.blog_image[0]);
+    formData.append('penulis', data.penulis);
+    formData.append('content', data.content);
+    try {
+      mutate(formData, {
+        onSuccess: () => {
+          console.log(formData);
+          queryClient.invalidateQueries(['Create-Article']);
+          alert('Berhasil Mengunggah');
+          // setOptionOpen(false);
+          router.back();
+          reset();
+        },
+      });
+    } catch (err) {
+      console.log('Gagal Mengunggah');
+    }
   });
 
-  const exampleHandleText = () => {
-    console.log(Model);
+  const handleCancelAddArticle = () => {
+    router.back();
   };
 
   return (
@@ -56,7 +74,7 @@ export const AddArticleModule: FC = (): ReactElement => {
       <div className="flex justify-center place-items-center py-5">
         <div className="bg-white w-full h-full shadow-lg px-3 py-3">
           <div className="px-2 py-2">
-            <form>
+            <form onSubmit={onSubmit}>
               <TextField
                 name={'title'}
                 control={control}
@@ -100,43 +118,41 @@ export const AddArticleModule: FC = (): ReactElement => {
                 control={control}
                 required
                 name={'blog_image'}
-                accepted=".jpg, .jpeg,"
+                accepted=".png, .jpg, .jpeg,"
                 label={'Blog Image'}
                 message={errors.blog_image?.message?.toString()}
                 status={errors.blog_image ? 'error' : 'none'}
               />
               <p>Desription</p>
-              <div id="editor">
-                <FroalaEditor
-                  config={{
-                    placeholderText: 'Masukkan isi artikel',
-                    charCounterCount: false,
-                  }}
-                  tag="textarea"
-                  model={Model}
-                  onModelChange={(e: string) => setModel(e)}
-                />
-              </div>
-              <div></div>
+              <FroalaEditor
+                config={{
+                  placeholderText: 'Masukkan isi artikel',
+                  charCounterCount: false,
+                  heightMin: 200,
+                  control: {
+                    name: 'content',
+                  },
+                }}
+                tag="textarea"
+                model={editorValue}
+                onModelChange={(e: any) => setEditorValue(e)}
+              />
+              {errors?.content && <p>{errors?.content?.message}</p>}
               <div className="flex flex-row gap-5 place-items-center justify-end m-4">
-                <button type="button" onClick={onSubmit}>
-                  test
-                </button>
                 <Button
                   type="button"
                   className="border rounded-md text-primary-600 px-5 py-2 font-semibold"
-                  // onClick={handleEditArticle}
-                  // onClick={onSubmit}
+                  onClick={handleCancelAddArticle}
                 >
                   Batal
                 </Button>
                 <Button
                   type="submit"
                   className="bg-primary-600 text-white px-5 py-2 font-semibold rounded-md"
-                  // onClick={onSubmit}
-                  // disabled={!isValid}
+                  onClick={onSubmit}
+                  disabled={!isValid}
                 >
-                  Unggah
+                  <h1>{isLoading ? 'Sedang Mengunggah' : 'Unggah'}</h1>
                 </Button>
               </div>
             </form>

@@ -1,192 +1,118 @@
 'use client';
 import Image from 'next/image';
+import { FC, ReactElement, useEffect } from 'react';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
 import { Accordion } from '../../../../../components/accordion/index';
+import { Button, UploadField } from '@kampus-gratis/components/atoms';
+import { validationSchemaFileInformation } from '../../../../../config/validation/administrasi';
 
 const FileInformation = () => {
+  type ValidationSchema = z.infer<typeof validationSchemaFileInformation>;
+
+  const {
+    control,
+    handleSubmit,
+    formState: { isValid, errors },
+    watch,
+    reset,
+  } = useForm<ValidationSchema>({
+    mode: 'all',
+    resolver: zodResolver(validationSchemaFileInformation),
+    defaultValues: {
+      id_card: undefined,
+      diploma_certificate: undefined,
+      family_card: undefined,
+      photo: undefined,
+      transcript: undefined,
+      letter_of_recommendation: undefined,
+    },
+  });
   return (
     <div>
       <Accordion idAccordion="file-information" title="Pemberkasan">
         <div className="bg-white shadow-lg rounded-lg mt-5 w-full p-5">
-          <div className="w-full grid grid-cols-2 gap-5">
-            <div className="cols-left">
-              <div className="form-label mb-3">
-                <label className="text-neutral-700 text-[16px] font-semibold">
-                  Kartu Tanda Penduduk (KTP){' '}
-                  <span className="ml-0.5 font-semibold text-error-600">*</span>
-                </label>
-                <div className="flex justify-between items-center px-4 outline outline-none focus:outline-none !border-2 !border-grey-200 bg-grey-200 py-2 w-full rounded-md mt-3 ">
-                  <div className="flex items-center gap-4">
-                    <Image
-                      src={'/assets/pdf.svg'}
-                      alt="pdf"
-                      width={20}
-                      height={20}
-                    />
-                    <p className="text-neutral-700 text-[16px] font-normal">
-                      KTP.pdf{' '}
-                      <span className="ml-0.5 font-semibold text-error-600">
-                        *
-                      </span>
-                    </p>
-                  </div>
-                  <Image
-                    src={'/assets/ic-download.svg'}
-                    alt="pdf"
-                    width={20}
-                    height={20}
-                    className="cursor-pointer"
+          <form>
+            <div className="w-full grid grid-cols-2 gap-5">
+              <div className="cols-left">
+                <div className="form-label mb-3">
+                  <UploadField
+                    control={control}
+                    required
+                    name={'id_card'}
+                    accepted=".jpg, .jpeg, .pdf"
+                    label={'Kartu Tanda Penduduk (KTP)'}
+                    variant={'md'}
+                    message={errors.id_card?.message?.toString()}
+                    status={errors.id_card ? 'error' : 'none'}
+                  />
+                </div>
+                <div className="form-label mb-3">
+                  <UploadField
+                    variant="md"
+                    control={control}
+                    required
+                    name={'diploma_certificate'}
+                    accepted=".pdf"
+                    label={'Ijazah terakhir'}
+                    message={errors.diploma_certificate?.message?.toString()}
+                    status={errors.diploma_certificate ? 'error' : 'none'}
+                  />
+                </div>
+                <div className="form-label mb-3">
+                  <UploadField
+                    variant="md"
+                    control={control}
+                    required
+                    name={'family_card'}
+                    accepted=".jpg, .jpeg, .pdf"
+                    label={'Kartu Keluarga (KK)'}
+                    message={errors.family_card?.message?.toString()}
+                    status={errors.family_card ? 'error' : 'none'}
                   />
                 </div>
               </div>
-              <div className="form-label mb-3">
-                <label className="text-neutral-700 text-[16px] font-semibold">
-                  Ijazah Terakhir{' '}
-                  <span className="ml-0.5 font-semibold text-error-600">*</span>
-                </label>
-                <div className="flex justify-between items-center px-4 outline outline-none focus:outline-none !border-2 !border-grey-200 bg-grey-200 py-2 w-full rounded-md mt-3 ">
-                  <div className="flex items-center gap-4">
-                    <Image
-                      src={'/assets/pdf.svg'}
-                      alt="pdf"
-                      width={20}
-                      height={20}
-                    />
-                    <p className="text-neutral-700 text-[16px] font-normal">
-                      IjazahS1.pdf{' '}
-                      <span className="ml-0.5 font-semibold text-error-600">
-                        *
-                      </span>
-                    </p>
-                  </div>
-                  <Image
-                    src={'/assets/ic-download.svg'}
-                    alt="pdf"
-                    width={20}
-                    height={20}
-                    className="cursor-pointer"
+              <div className="cols-right">
+                <div className="form-label mb-3">
+                  <UploadField
+                    variant="md"
+                    control={control}
+                    required
+                    name={'photo'}
+                    accepted=".jpg, .jpeg, .pdf"
+                    label={'Pas Foto'}
+                    message={errors.photo?.message?.toString()}
+                    status={errors.photo ? 'error' : 'none'}
                   />
                 </div>
-              </div>
-              <div className="form-label mb-3">
-                <label className="text-neutral-700 text-[16px] font-semibold">
-                  Kartu Keluarga (KK){' '}
-                  <span className="ml-0.5 font-semibold text-error-600">*</span>
-                </label>
-                <div className="flex justify-between items-center px-4 outline outline-none focus:outline-none !border-2 !border-grey-200 bg-grey-200 py-2 w-full rounded-md mt-3 ">
-                  <div className="flex items-center gap-4">
-                    <Image
-                      src={'/assets/pdf.svg'}
-                      alt="pdf"
-                      width={20}
-                      height={20}
-                    />
-                    <p className="text-neutral-700 text-[16px] font-normal">
-                      KK.pdf{' '}
-                      <span className="ml-0.5 font-semibold text-error-600">
-                        *
-                      </span>
-                    </p>
-                  </div>
-                  <Image
-                    src={'/assets/ic-download.svg'}
-                    alt="pdf"
-                    width={20}
-                    height={20}
-                    className="cursor-pointer"
+                <div className="form-label mb-3">
+                  <UploadField
+                    variant="md"
+                    control={control}
+                    required
+                    name={'transcript'}
+                    accepted=".pdf"
+                    label={'Transkrip Nilai Terbaru'}
+                    message={errors.transcript?.message?.toString()}
+                    status={errors.transcript ? 'error' : 'none'}
+                  />
+                </div>
+                <div className="form-label mb-3">
+                  <UploadField
+                    variant="md"
+                    control={control}
+                    required
+                    name={'letter_of_recommendation'}
+                    accepted=".pdf"
+                    label={'Surat Rekomendasi'}
+                    message={errors.letter_of_recommendation?.message?.toString()}
+                    status={errors.letter_of_recommendation ? 'error' : 'none'}
                   />
                 </div>
               </div>
             </div>
-            <div className="cols-right">
-              <div className="form-label mb-3">
-                <label className="text-neutral-700 text-[16px] font-semibold">
-                  Pas Foto{' '}
-                  <span className="ml-0.5 font-semibold text-error-600">*</span>
-                </label>
-                <div className="flex justify-between items-center px-4 outline outline-none focus:outline-none !border-2 !border-grey-200 bg-grey-200 py-2 w-full rounded-md mt-3 ">
-                  <div className="flex items-center gap-4">
-                    <Image
-                      src={'/assets/pdf.svg'}
-                      alt="pdf"
-                      width={20}
-                      height={20}
-                    />
-                    <p className="text-neutral-700 text-[16px] font-normal">
-                      PasFoto.pdf{' '}
-                      <span className="ml-0.5 font-semibold text-error-600">
-                        *
-                      </span>
-                    </p>
-                  </div>
-                  <Image
-                    src={'/assets/ic-download.svg'}
-                    alt="pdf"
-                    width={20}
-                    height={20}
-                    className="cursor-pointer"
-                  />
-                </div>
-              </div>
-              <div className="form-label mb-3">
-                <label className="text-neutral-700 text-[16px] font-semibold">
-                  Transkrip Nilai Terbaru{' '}
-                  <span className="ml-0.5 font-semibold text-error-600">*</span>
-                </label>
-                <div className="flex justify-between items-center px-4 outline outline-none focus:outline-none !border-2 !border-grey-200 bg-grey-200 py-2 w-full rounded-md mt-3 ">
-                  <div className="flex items-center gap-4">
-                    <Image
-                      src={'/assets/pdf.svg'}
-                      alt="pdf"
-                      width={20}
-                      height={20}
-                    />
-                    <p className="text-neutral-700 text-[16px] font-normal">
-                      Nilai.pdf{' '}
-                      <span className="ml-0.5 font-semibold text-error-600">
-                        *
-                      </span>
-                    </p>
-                  </div>
-                  <Image
-                    src={'/assets/ic-download.svg'}
-                    alt="pdf"
-                    width={20}
-                    height={20}
-                    className="cursor-pointer"
-                  />
-                </div>
-              </div>
-              <div className="form-label mb-3">
-                <label className="text-neutral-700 text-[16px] font-semibold">
-                  Surat Rekomendasi{' '}
-                  <span className="ml-0.5 font-semibold text-error-600">*</span>
-                </label>
-                <div className="flex justify-between items-center px-4 outline outline-none focus:outline-none !border-2 !border-grey-200 bg-grey-200 py-2 w-full rounded-md mt-3 ">
-                  <div className="flex items-center gap-4">
-                    <Image
-                      src={'/assets/pdf.svg'}
-                      alt="pdf"
-                      width={20}
-                      height={20}
-                    />
-                    <p className="text-neutral-700 text-[16px] font-normal">
-                      SuratRekomendasi.pdf{' '}
-                      <span className="ml-0.5 font-semibold text-error-600">
-                        *
-                      </span>
-                    </p>
-                  </div>
-                  <Image
-                    src={'/assets/ic-download.svg'}
-                    alt="pdf"
-                    width={20}
-                    height={20}
-                    className="cursor-pointer"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
+          </form>
         </div>
       </Accordion>
     </div>

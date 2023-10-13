@@ -13,7 +13,8 @@ export const Enrolled: FC<Props> = ({ id }) => {
   const query = useSearchParams();
   const router = useRouter();
   const pathName = usePathname();
-  const [active, setactive] = useState('kontrak-krs');
+  const tab = query.get('tab');
+  const [active, setactive] = useState(tab || 'kontrak-krs');
   const [isClose, setClose] = useState(false);
   const [desc, setDesc] = useState(
     'KRS yang ditambahkan dapat dilihat pada tab Draf KRS'
@@ -21,11 +22,9 @@ export const Enrolled: FC<Props> = ({ id }) => {
 
   const { getMajorContractData } = useDataMajorContract();
 
-  console.log(getMajorContractData);
-
   const moveKRS = (): void => {
     setactive('draft-krs');
-    router.push(`${pathName}?tab=draft-krs`);
+    router.replace(`${pathName}?tab=draft-krs`);
   };
   const moveKonversi = (): void => {
     setactive('konversi');
@@ -34,26 +33,16 @@ export const Enrolled: FC<Props> = ({ id }) => {
     setactive('pengajuan');
   };
 
-  useEffect(() => {
-    if (query.get('tab') === 'kontrak-krs') {
-      setactive('kontrak-krs');
-    } else if (query.get('tab') === 'draft-krs') {
-      setactive('draft-krs');
-    } else if (query.get('tab') === 'pengajuan') {
-      setactive('pengajuan');
-    }
-  }, [query, router, active]);
-
   return (
     <div
       className="mx-auto
     max-w-[1440px]"
     >
       <div className="flex flex-col  gap-4 ">
-        <h1 className="text-[#737373] text-[18px] text:lg">
-          Teknik Informatika
-        </h1>
-        <p className="text-[20px] font-semibold">Software Engineering</p>
+        <h1 className="text-[#737373] text-[18px] text:lg">Program Studi</h1>
+        <p className="text-[20px] font-semibold">
+          {getMajorContractData?.dataMajor?.name}
+        </p>
       </div>
       <div
         className={`${
@@ -88,7 +77,7 @@ export const Enrolled: FC<Props> = ({ id }) => {
                         'KRS yang ditambahkan dapat dilihat pada tab Draf KRS'
                       );
                       setactive('kontrak-krs');
-                      router.push(`${pathName}?tab=kontrak-krs`);
+                      router.replace(`${pathName}?tab=kontrak-krs`);
                     }}
                   >
                     Kontrak KRS
@@ -109,7 +98,7 @@ export const Enrolled: FC<Props> = ({ id }) => {
                         'KRS yang ditambahkan dapat dilihat pada tab Draf KRS'
                       );
                       setactive('draft-krs');
-                      router.push(`${pathName}?tab=draft-krs`);
+                      router.replace(`${pathName}?tab=draft-krs`);
                     }}
                   >
                     Draft KRS
@@ -128,7 +117,7 @@ export const Enrolled: FC<Props> = ({ id }) => {
                     onClick={() => {
                       setDesc('Estimasi pengajuan adalah maksimal 7 hari');
                       setactive('pengajuan');
-                      router.push(`${pathName}?tab=pengajuan`);
+                      router.replace(`${pathName}?tab=pengajuan`);
                     }}
                   >
                     Pengajuan

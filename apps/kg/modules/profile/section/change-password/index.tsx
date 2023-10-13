@@ -44,7 +44,6 @@ export const ChangePasswordSection: FC = () => {
       return;
     }
     try {
-      console.log(data);
       mutate(data, {
         onSuccess: () => {
           resetField('old_password');

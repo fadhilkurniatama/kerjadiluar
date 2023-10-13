@@ -29,7 +29,6 @@ export const ModuleContentModule = ({ dataParams }: any): ReactElement => {
     [data]
   );
 
-  console.log(dataModuleContents);
   const idVideoGroup = useMemo(() => {
     return dataModuleContents?.module_moduleVideos.map((video, i) => {
       return {

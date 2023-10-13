@@ -107,7 +107,6 @@ export const PostEditModal: FC = (): ReactElement => {
           queryClient.invalidateQueries(['get-all-discussion']);
           setOptionOpen(false);
           reset(data);
-          console.log(data);
         },
       });
     } catch (err) {

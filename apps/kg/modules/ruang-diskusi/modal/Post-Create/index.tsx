@@ -88,7 +88,7 @@ export const PostCreateModal: FC = (): ReactElement => {
         onSuccess: () => {
           queryClient.invalidateQueries(['get-all-discussion']);
           setOptionOpen(false);
-          console.log(formData);
+
           reset();
         },
       });

@@ -35,7 +35,7 @@ export const EditProfileSection = () => {
   const [file, setFile] = useState('');
   const [fileAvatar, setFileAvatar] = useState();
   const [open, setOpen] = useState(false);
-
+  const [isAvatarTriggerVisible, setIsAvatarTriggerVisible] = useState(false);
   const onFinishUpload = () => {
     setOpen(false);
   };
@@ -125,7 +125,17 @@ export const EditProfileSection = () => {
               />
             )}
             <section className="absolute bottom-0 right-2">
-              <div
+              <form action="">
+                <AvatarUploadTrigger
+                  onNewSelectedFile={(file) => {
+                    setFile(file);
+                    setOpen(true);
+                  }}
+                  setEditPhoto={setEditPhoto}
+                  setFileAvatar={setFileAvatar}
+                />
+              </form>
+              {/* <div
                 className="grid bg-yellow-100 rounded-full shadow-md cursor-pointer w-9 h-9 place-items-center"
                 onClick={() => {
                   setEditPhoto(!isEditPhoto);
@@ -155,7 +165,7 @@ export const EditProfileSection = () => {
                   setEditPhoto={setEditPhoto}
                   setFileAvatar={setFileAvatar}
                 />
-              </form>
+              </form> */}
             </section>
           </figure>
         </section>

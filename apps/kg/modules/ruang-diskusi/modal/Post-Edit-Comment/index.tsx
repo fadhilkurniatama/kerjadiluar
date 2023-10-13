@@ -130,7 +130,7 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
   });
 
   return (
-    <section className="bg-neutral-50 min-w-[200px] w-[500px]">
+    <section className="bg-neutral-50 min-w-[200px] w-[500px] p-3 md:p-5">
       <header className=" flex justify-center border-b-[0.5px] pt-2 pb-4 border-neutral-300  relative">
         <h1 className="text-lg font-bold text-neutral-900">Edit Komentar</h1>
         <RxCross1
@@ -156,6 +156,9 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
               status={errors.content ? 'error' : undefined}
               message={errors.content?.message}
             />
+            <p className="mt-2 mb-4 text-xs text-neutral-400 text-left">
+              Maks. 250 karakter
+            </p>
             <section className="border-[1px] p-2 -mt-2 border-neutral-300 rounded-md flex flex-col justify-center items-center m-4 gap-2">
               {selectedCommentData?.image ||
               (selectedReplyData?.image && !isEdit) ? (
@@ -193,8 +196,8 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
               )}
             </section>
           </section>
-          <p className="mt-2 mb-4 text-xs text-neutral-400">
-            Maks. 250 karakter
+          <p className="mt-2 mb-4 text-xs text-neutral-400 text-left">
+            Maks. 1000 karakter
           </p>
           <section className="grid mt-2 place-items-end">
             <Button

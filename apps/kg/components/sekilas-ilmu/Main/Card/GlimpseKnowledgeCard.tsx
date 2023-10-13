@@ -141,7 +141,7 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
         <p className="flex text-[12px] text-neutral-500 justify-end items-end">
           {data?.views} views
         </p>
-        {pathname === '/sekilas-ilmu/favorite' && (
+        {/* {pathname === '/sekilas-ilmu/favorite' && (
           <Button
             type="button"
             className="bg-[#D3E8F4] p-2 rounded-md"
@@ -158,7 +158,7 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
               className="w-auto h-auto"
             />
           </Button>
-        )}
+        )} */}
         {data?.is_favorite === true && (
           <Button
             type="button"

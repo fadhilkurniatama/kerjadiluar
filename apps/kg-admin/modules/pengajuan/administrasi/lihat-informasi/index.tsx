@@ -44,7 +44,7 @@ function LihatInformasiModule() {
       name: 'Pengajuan Administrasi',
       link: '/pengajuan/administrasi',
     },
-    { name: 'Informasi Data Diri', link: 'not-routing' },
+    { name: 'Informasi Data Diri Mahasiswa', link: 'not-routing' },
   ];
   return (
     <div>

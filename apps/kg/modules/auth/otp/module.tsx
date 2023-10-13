@@ -13,6 +13,7 @@ import { FC, useEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
 import { PopupModal } from '@kampus-gratis/components/molecules';
 import OTPInput from 'react-otp-input';
+import { toast } from 'react-toastify';
 
 export const OtpModule: FC<TOTPProps> = (props) => {
   const [isError, setIsError] = useState(false);
@@ -48,6 +49,10 @@ export const OtpModule: FC<TOTPProps> = (props) => {
               setPopupOtp(false);
               push(`/auth/reset-password/${data?.data?.token}`);
             },
+            onError: (error) => {
+              setIsError(true);
+              toast.error(error && 'Kode OTP yang Anda masukkan salah');
+            },
           }
         );
       } else {
@@ -62,8 +67,8 @@ export const OtpModule: FC<TOTPProps> = (props) => {
               push('/auth/verify-success');
             },
             onError: (error) => {
-              setOtp('');
               setIsError(true);
+              toast.error(error && 'Kode OTP yang Anda masukkan salah');
             },
           }
         );

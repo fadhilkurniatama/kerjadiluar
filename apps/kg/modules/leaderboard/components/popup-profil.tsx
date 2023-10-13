@@ -5,10 +5,11 @@ import Chat from '../assets/chat.svg';
 import Clock from '../assets/clock.svg';
 import Circle from '../assets/circle.svg';
 import Building from '../assets/building.svg';
-import Avatar from '../assets/avatar.svg';
+// import Avatar from '../assets/avatar.svg';
 import { Modal } from '../../../components/modal-leaderboard';
 import Image from 'next/image';
 import Link from 'next/link';
+import Avatar from 'react-avatar';
 
 export const PopupProfil: FC<PopupProfilProps> = ({
   lookup,
@@ -74,21 +75,31 @@ export const PopupProfil: FC<PopupProfilProps> = ({
         </h1>
         <div className="flex sm:flex-row flex-col outline sm:justify-between justify-start outline-[#E5E5E5] bg-[#FAFAFA] rounded-[8px] md:px-10 px-0 h-[125px] w-full items-center">
           <div className="flex items-center sm:gap-7 gap-4 sm:-mt-3">
-            <Image
-              src={
-                props.author?.avatar === null ? Avatar : props.author?.avatar
-              }
-              width={0}
-              height={0}
-              sizes={'100vw'}
-              alt={'avatar'}
-              className="w-24 h-24 mt-4"
-            />
+            {props.author?.avatar === null ? (
+              <div className=" w-24 h-24">
+                <Avatar
+                  name={props?.author?.full_name}
+                  color="#F26800"
+                  className="rounded-full object-cover w-full m-0 p-0"
+                  // size="30"
+                />
+              </div>
+            ) : (
+              <Image
+                src={props.author?.avatar}
+                width={0}
+                height={0}
+                sizes={'100vw'}
+                alt={'avatar'}
+                className="w-24 h-24 mt-4 object-cover rounded-full"
+              />
+            )}
+
             <div className="sm:mt-0 -mt-5">
               <p className="text-[#171717] font-[600] sm:text-[24px] text-[20px] text-left">
                 {props?.author?.full_name}
               </p>
-              <div className="flex flex-row text-[#737373] sm:text-[20px] text-[16px] font-[500] gap-2">
+              <div className="flex flex-row  text-[#737373] sm:text-[20px] text-[16px] font-[500] gap-2">
                 <p>{props.author?.major}</p>
                 <Image src={Circle} alt={'circle'} />
                 <p>{props?.author?.semester}</p>

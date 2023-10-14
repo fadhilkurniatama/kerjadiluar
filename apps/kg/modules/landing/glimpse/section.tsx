@@ -45,9 +45,9 @@ const GlimpseSection = () => {
             <Button
               type="button"
               onClick={() => setIsHidden(!isHidden)}
-              className="text-blue-base text-white  bg-transparent py-3 px-12 text-lg rounded-lg"
+              className="text-blue-base text-white  bg-transparent py-3 px-12 text-lg rounded-lg "
             >
-              Lihat Semua
+              {isHidden ? 'Selengkapnya' : 'Sembunyikan'}
             </Button>
           </div>
         </div>

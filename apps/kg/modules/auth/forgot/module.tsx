@@ -15,6 +15,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { PopupModal } from '@kampus-gratis/components/molecules';
 import { Button, TextField } from '@kampus-gratis/components/atoms';
 import Link from 'next/link';
+import { toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 type ValidationSchema = z.infer<typeof validationSchemaForgot>;
 
@@ -45,7 +47,17 @@ export const ForgotModule: FC = () => {
         setPopupStatus(false);
         setPopupOtp(true);
       },
-      onError: (e) => {
+      onError: (error) => {
+        toast.error(error?.response?.data?.message as string, {
+          position: 'top-right',
+          autoClose: 5000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          theme: 'light',
+        });
         // setError(e.response?.data.message as string);
       },
     });

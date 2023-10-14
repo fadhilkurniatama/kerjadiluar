@@ -66,7 +66,7 @@ const ProgramSection = () => {
           ))}
         </Swiper>
       </div>
-      <div className="flex justify-center">
+      {/* <div className="flex justify-center">
         <Button
           type="button"
           className="text-white border-2 border-blue-base bg-blue-base py-3 px-4 font-semibold text-sm rounded-lg flex justify-between items-center"
@@ -80,7 +80,7 @@ const ProgramSection = () => {
             className="pl-2 w-6"
           />{' '}
         </Button>
-      </div>
+      </div> */}
     </section>
   );
 };

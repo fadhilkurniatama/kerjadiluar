@@ -14,6 +14,7 @@ import clsx from 'clsx';
 import { PopupModal } from '@kampus-gratis/components/molecules';
 import OTPInput from 'react-otp-input';
 import { toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 export const OtpModule: FC<TOTPProps> = (props) => {
   const [isError, setIsError] = useState(false);
@@ -25,6 +26,19 @@ export const OtpModule: FC<TOTPProps> = (props) => {
   const { mutate: verifyForgot } = useForgotPasswordVerify();
   const { push } = useRouter();
   const pathname = usePathname();
+
+  const toastNotify = (message: string) => {
+    toast.error(message, {
+      position: 'top-right',
+      autoClose: 5000,
+      hideProgressBar: false,
+      closeOnClick: true,
+      pauseOnHover: true,
+      draggable: true,
+      progress: undefined,
+      theme: 'light',
+    });
+  };
 
   const [timer, setTimer] = useState(60);
 
@@ -67,6 +81,8 @@ export const OtpModule: FC<TOTPProps> = (props) => {
               push('/auth/verify-success');
             },
             onError: (error) => {
+              setOtp('');
+              toastNotify(error?.response?.data?.message as string);
               setIsError(true);
               toast.error(error && 'Kode OTP yang Anda masukkan salah');
             },

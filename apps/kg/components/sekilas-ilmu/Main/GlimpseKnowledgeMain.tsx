@@ -194,7 +194,6 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
     if (favoriteDataisLoading) {
       // Data is still loading
       return <LoadingSpinner />;
-      return <LoadingSpinner />;
     }
     // console.log("favorite article", favoriteData);
     return (

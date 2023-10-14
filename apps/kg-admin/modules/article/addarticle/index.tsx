@@ -12,16 +12,18 @@ import {
 import { useRouter } from 'next/navigation';
 import FroalaEditor from 'react-froala-wysiwyg';
 import 'froala-editor/js/froala_editor.pkgd.min.js';
+import 'froala-editor/css/froala_style.min.css';
 import 'froala-editor/css/froala_editor.pkgd.min.css';
 import { useCreateDiscussion } from '../../../hooks/article/addarticle/hooks';
 import { useQueryClient } from '@tanstack/react-query';
+import FroalaEditorView from 'react-froala-wysiwyg/FroalaEditorView';
+import { Badges } from '../../../components/badge';
 
 export const AddArticleModule: FC = (): ReactElement => {
-  const [editorValue, setEditorValue] = useState('');
-  console.log(editorValue);
   const { mutate, isLoading } = useCreateDiscussion();
   const queryClient = useQueryClient();
   type ValidationSchema = z.infer<typeof validationAddArticle>;
+  const [editorValue, setEditorValue] = useState('');
 
   const router = useRouter();
   const {
@@ -34,10 +36,10 @@ export const AddArticleModule: FC = (): ReactElement => {
     mode: 'all',
     defaultValues: {
       blog_image: undefined,
-      title: 'Test Article',
-      tags: '#Test Article',
-      penulis: 'Text Article',
-      content: 'Test Article',
+      title: '',
+      tags: '',
+      penulis: '',
+      content: editorValue,
     },
   });
 
@@ -67,6 +69,16 @@ export const AddArticleModule: FC = (): ReactElement => {
 
   const handleCancelAddArticle = () => {
     router.back();
+  };
+  const [inputValue, setInputValue] = useState('');
+  const [badges, setBadges] = useState([]);
+  const [updatedBadges, setUpdatedBadges] = useState([]);
+
+  const handleAddBadge = () => {
+    if (inputValue.trim() !== '') {
+      setInputValue('');
+      // setBadges([...badges, inputValue]);
+    }
   };
 
   return (
@@ -100,6 +112,15 @@ export const AddArticleModule: FC = (): ReactElement => {
                   message={errors.tags?.message}
                   status={errors.tags ? 'error' : 'none'}
                 />
+                {/* <Badges
+                  badges={['#tags1', '#tags2', '#tags3']}
+                  inputValue={''}
+                  handleAddBadge={() => {}}
+                  handleRemoveBadge={() => {}}
+                  handleInputChange={() => {}}
+                  setBadges={() => {}}
+
+                /> */}
                 <TextField
                   name={'penulis'}
                   control={control}
@@ -112,6 +133,12 @@ export const AddArticleModule: FC = (): ReactElement => {
                   message={errors.penulis?.message}
                   status={errors.penulis ? 'error' : 'none'}
                 />
+                {/* <input
+                  type="text"
+                  disabled
+                  value={}
+                  className="hidden"
+                /> */}
               </div>
               <UploadField
                 variant="md"
@@ -123,7 +150,9 @@ export const AddArticleModule: FC = (): ReactElement => {
                 message={errors.blog_image?.message?.toString()}
                 status={errors.blog_image ? 'error' : 'none'}
               />
-              <p>Desription</p>
+              <p className="font-bold">
+                Desription <span className="text-warning-700">*</span>
+              </p>
               <FroalaEditor
                 config={{
                   placeholderText: 'Masukkan isi artikel',
@@ -137,7 +166,13 @@ export const AddArticleModule: FC = (): ReactElement => {
                 model={editorValue}
                 onModelChange={(e: any) => setEditorValue(e)}
               />
-              {errors?.content && <p>{errors?.content?.message}</p>}
+              <div className="hidden">
+                <FroalaEditorView
+                  model={editorValue}
+                  onModelChange={(e: string) => setEditorValue(e)}
+                />
+              </div>
+              {/* {errors?.content && <p>{errors?.content?.message}</p>} */}
               <div className="flex flex-row gap-5 place-items-center justify-end m-4">
                 <Button
                   type="button"

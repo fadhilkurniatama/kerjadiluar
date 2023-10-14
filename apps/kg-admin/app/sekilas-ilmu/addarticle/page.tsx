@@ -10,8 +10,8 @@ const addArticle: FC = (): ReactElement => {
       link: 'not-routing',
     },
     {
-      name: 'Admin',
-      link: '/user/admin',
+      name: 'Tambah Artikel',
+      link: '/user/add-article',
     },
   ];
   return (

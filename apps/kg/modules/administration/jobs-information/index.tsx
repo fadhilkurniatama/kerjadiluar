@@ -62,17 +62,29 @@ export const JobsInformation: FC = (): ReactElement => {
       mutate(data, {
         onSuccess: () => {
           setJobStatus(true);
+          toast.success('Berhasil Menyimpan Data', {
+            position: 'top-right',
+            autoClose: 2000,
+            hideProgressBar: false,
+            closeOnClick: true,
+            pauseOnHover: true,
+            draggable: true,
+            progress: undefined,
+            theme: 'light',
+          });
         },
-      });
-      toast.success('Berhasil Menyimpan Data', {
-        position: 'top-right',
-        autoClose: 2000,
-        hideProgressBar: false,
-        closeOnClick: true,
-        pauseOnHover: true,
-        draggable: true,
-        progress: undefined,
-        theme: 'light',
+        onError: (error) => {
+          toast.error(error && 'Gagal Menyimpan Data', {
+            position: 'top-right',
+            autoClose: 2000,
+            hideProgressBar: false,
+            closeOnClick: true,
+            pauseOnHover: true,
+            draggable: true,
+            progress: undefined,
+            theme: 'light',
+          });
+        },
       });
     } catch (err) {
       setJobStatus(false);

@@ -61,7 +61,7 @@ const AddUser: FC = (): ReactElement => {
   });
 
   const handleCancelAddUser = () => {
-    router.push('user/mahasiswa');
+    router.back();
   };
 
   return (

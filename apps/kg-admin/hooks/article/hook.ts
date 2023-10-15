@@ -3,6 +3,7 @@ import { articleDataState } from '../../recoil/atoms/article';
 import { useRecoilState } from 'recoil';
 import { articleRequest } from './request';
 import { TArticleResponse } from '../../../kg-admin/types';
+import { PopupDeleteOpenArticle } from './atom';
 
 export const useArticle = (
   page: number,
@@ -21,5 +22,17 @@ export const useArticleData = () => {
   return {
     getArticleData: get as any,
     setArticleData: (val: any) => set(val),
+  };
+};
+
+type TReturnTypes = {
+  setDeleteStatus: (val: boolean) => void;
+  getDeleteStatus: boolean;
+};
+export const usePopUpDeleteArticle = (): TReturnTypes => {
+  const [get, set] = useRecoilState(PopupDeleteOpenArticle);
+  return {
+    setDeleteStatus: (val) => set(val),
+    getDeleteStatus: get,
   };
 };

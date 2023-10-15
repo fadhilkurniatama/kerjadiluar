@@ -1,17 +1,21 @@
 'use client';
-import { useArticle } from '../../../hooks/article/hook';
-import { FC, ReactElement, useState } from 'react';
+import { useArticle, usePopUpDeleteArticle } from '../../../hooks/article/hook';
+import { FC, Fragment, ReactElement, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-
 import Button from '../../../components/button/Button';
+
+import { PopupModal } from '../../../components/popup';
 import Searchbar from '../../../components/searchbar/Searchbar';
 import { IconEdit } from '../../../components/icons/ic-edit';
+import Junk from '../../../public/assets/ic-junk.svg';
 import { IconDelete } from '../../../components/icons/ic-delete';
 import { ReusableTable } from '../../../components/reusable-table/reusable-table';
 // eslint-disable-next-line @nx/enforce-module-boundaries
 import Pagination from '../../../../kg/components/general/pagination';
+import Link from 'next/link';
 
 export const ArticleModule: FC = (): ReactElement => {
+  const { getDeleteStatus, setDeleteStatus } = usePopUpDeleteArticle();
   const searchParams = useSearchParams();
   const page = searchParams.get('page') || '1';
 
@@ -23,9 +27,10 @@ export const ArticleModule: FC = (): ReactElement => {
 
   const router = useRouter();
 
-  const addArtikel = () => {
+  const HandleaddArtikel = () => {
     return router.push('/sekilas-ilmu/addarticle');
   };
+
   const columns = [
     { header: 'No', className: 'w-[20px] h-10 border-b rounded-s-md' },
     {
@@ -52,7 +57,7 @@ export const ArticleModule: FC = (): ReactElement => {
     router.push(`/sekilas-ilmu?page=${page}`);
   };
   return (
-    <>
+    <Fragment>
       <div className="flex justify-between mb-10">
         <p className="font-bold">Sekilas Ilmu</p>
         <div className="flex">
@@ -60,7 +65,7 @@ export const ArticleModule: FC = (): ReactElement => {
             plus={true}
             title="Artikel"
             buttonStyle="flex items-center justify-center bg-primary-base w-full px-3 rounded text-white"
-            onClick={addArtikel}
+            onClick={HandleaddArtikel}
           />
           <Searchbar placeholder="Cari Mahasiswa" />
         </div>
@@ -103,8 +108,15 @@ export const ArticleModule: FC = (): ReactElement => {
                 </td>
                 <td>
                   <div className="flex justify-center items-center py-2 space-x-3">
-                    <IconEdit />
-                    <IconDelete />
+                    <Link
+                      href={`/sekilas-ilmu/editarticle/${getArticle[index].id}`}
+                    >
+                      <IconEdit />
+                    </Link>
+
+                    <button type="submit" onClick={() => setDeleteStatus(true)}>
+                      <IconDelete />
+                    </button>
                   </div>
                 </td>
               </tr>
@@ -117,6 +129,39 @@ export const ArticleModule: FC = (): ReactElement => {
           onPageChange={handlePageChange}
         />
       </div>
-    </>
+      <PopupModal
+        icon={Junk}
+        lookup={getDeleteStatus}
+        image={Junk as string}
+        popupTitle={'Konfirmasi'}
+        description={'Apakah anda ingin menghapus article ini?'}
+        className={''}
+      >
+        <div className="flex items-center justify-center w-full gap-10">
+          <button
+            onClick={() => {
+              setDeleteStatus(false);
+            }}
+            type="button"
+            className={
+              'bg-white hover:bg-neutral-100 transition-colors ease-in-out duration-300 py-3 w-72 text-primary-500 font-bold border-2 border-primary-500 rounded-md'
+            }
+          >
+            Ya, Hapus
+          </button>
+          <button
+            type="button"
+            className={
+              'text-white hover:bg-primary-600 transition-colors ease-in-out duration-300 py-3 w-72 bg-primary-500 font-bold border-2 border-primary-500 rounded-md'
+            }
+            onClick={() => {
+              setDeleteStatus(false);
+            }}
+          >
+            Tidak
+          </button>
+        </div>
+      </PopupModal>
+    </Fragment>
   );
 };

@@ -17,7 +17,7 @@ export const MahasiswaData: FC = (): ReactElement => {
   const { data } = useUser();
   console.log(data?.data?.users);
   const handleEditButton = () => {
-    router.push('user/edituser');
+    router.push('/user/edituser');
   };
 
   return (

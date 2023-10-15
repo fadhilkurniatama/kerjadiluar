@@ -47,7 +47,7 @@ export const AddArticleModule: FC = (): ReactElement => {
     const formData = new FormData();
 
     formData.append('title', data.title);
-    formData.append('blog_image', data.blog_image); // Assuming you have an array of files', data.title);
+    formData.append('blog_image', data.blog_image);
     formData.append('tags', data.tags);
     formData.append('penulis', data.penulis);
     formData.append('content', data.content);

@@ -58,8 +58,8 @@ export const EditUser: FC = (): ReactElement => {
       console.log('gagal mengedit');
     }
   });
-  const handleCancelAddUser = () => {
-    router.push('user/mahasiswa');
+  const handleCancelEditUser = () => {
+    router.back();
   };
 
   return (
@@ -116,7 +116,7 @@ export const EditUser: FC = (): ReactElement => {
                 <Button
                   type="button"
                   className="border-2 text-primary-500 px-7 py-3 rounded hover:text-primary-600"
-                  onClick={handleCancelAddUser}
+                  onClick={handleCancelEditUser}
                 >
                   Batal
                 </Button>

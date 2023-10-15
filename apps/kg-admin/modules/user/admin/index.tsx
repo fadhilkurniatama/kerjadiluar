@@ -15,7 +15,7 @@ export const AdminData: FC = (): ReactElement => {
   const { getDeleteStatus, setDeleteStatus } = usePopupDelete();
   console.log(data);
   const handleEditUser = () => {
-    router.push('user/edituser');
+    router.push('/user/edituser');
   };
 
   return (

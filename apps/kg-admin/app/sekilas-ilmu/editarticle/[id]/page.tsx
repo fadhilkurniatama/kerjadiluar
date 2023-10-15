@@ -7,12 +7,12 @@ import { EditArticleModule } from '../../../../modules/article/editarticle';
 const EditArticle: FC = (): ReactElement => {
   const EditArticleBC = [
     {
-      name: 'User',
+      name: 'Sekilas Ilmu',
       link: 'not-routing',
     },
     {
-      name: 'Admin',
-      link: '/user/admin',
+      name: 'Edit Artikel',
+      link: '/sekilas-ilmu/editarticle',
     },
   ];
   return (

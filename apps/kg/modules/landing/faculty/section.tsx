@@ -7,7 +7,7 @@ import Image from 'next/image';
 import { useFaculty } from '../../../hooks/study-plan/hook';
 
 const FacultySection: FC = () => {
-  const { data } = useFaculty();
+  const facultyCard = ContentCardFaculty;
 
   const [screenWidth, setScreenWidth] = useState(1);
 
@@ -44,7 +44,7 @@ const FacultySection: FC = () => {
         <Image
           src="/images/faculty-bg-text.svg"
           alt={'card-landing'}
-          width={316}
+          width={0}
           height={43}
           loading={'lazy'}
           priority={false}
@@ -56,7 +56,7 @@ const FacultySection: FC = () => {
         Tersedia 3 fakultas unggulan Kampus Gratis{' '}
       </p>
       <div className="grid md:grid-cols-2 lg:grid-cols-3 md:gap-x-8 grid-rows-1">
-        {data?.data?.slice(0, 3).map((card, key) => (
+        {facultyCard.slice(0, 3).map((card, key) => (
           <ChoiceFacultyCard key={key} {...card} />
         ))}
       </div>

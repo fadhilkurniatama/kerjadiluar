@@ -59,21 +59,12 @@ export const DraggableImageInput = <T extends FieldValues>(
   return (
     <div
       {...getRootProps(props)}
-      className={`flex flex-wrap items-center bg-neutral-100 justify-center relative w-full p-2 border-2 rounded-lg border-neutral-300 hover:text-white ${props.className}`}
+      className={`flex flex-wrap items-center bg-neutral-100 justify-center relative w-full p-2 border-2 rounded-lg border-neutral-300 ${props.className}`}
     >
       {files.map((file, index) => (
         <div key={index} className="relative w-full">
           {ACCEPTED_IMAGE_TYPES.includes(file.type) ? (
             <div key={index} className="m-2 w-full">
-              {/* <div className="relative w-full h-32 overflow-hidden rounded-lg">
-                <Image
-                  src={URL.createObjectURL(file)}
-                  alt="Preview"
-                  fill={true}
-                  style={{ objectFit: 'cover' }}
-                />
-              </div> */}
-
               <div className="relative mx-auto w-full h-32 overflow-hidden rounded-lg shadow-md">
                 <Image
                   src={URL.createObjectURL(file)}
@@ -100,7 +91,17 @@ export const DraggableImageInput = <T extends FieldValues>(
               src={URL.createObjectURL(file)}
             />
           ) : (
-            <span className="text-black">{getNames[index]}</span>
+            <div key={index} className="m-2 w-full">
+              <div className="relative mx-auto w-full p-2 overflow-hidden rounded-lg shadow-md ">
+                <p> {getNames[index]}</p>
+              </div>
+              <div
+                onClick={() => removeFile(index)}
+                className="absolute top-2 right-2 p-1 bg-white rounded-full cursor-pointer"
+              >
+                <AiOutlineCloseCircle color="#e63a3a" size={20} />
+              </div>
+            </div>
           )}
         </div>
       ))}

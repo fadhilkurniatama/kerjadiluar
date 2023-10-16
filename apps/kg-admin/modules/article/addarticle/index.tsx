@@ -6,6 +6,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   Button,
+  SelectField,
   TextField,
   UploadField,
 } from '@kampus-gratis/components/atoms';
@@ -17,7 +18,6 @@ import 'froala-editor/css/froala_editor.pkgd.min.css';
 import { useCreateDiscussion } from '../../../hooks/article/addarticle/hooks';
 import { useQueryClient } from '@tanstack/react-query';
 import FroalaEditorView from 'react-froala-wysiwyg/FroalaEditorView';
-import { Badges } from '../../../components/badge';
 
 export const AddArticleModule: FC = (): ReactElement => {
   const { mutate, isLoading } = useCreateDiscussion();
@@ -26,6 +26,21 @@ export const AddArticleModule: FC = (): ReactElement => {
   const [editorValue, setEditorValue] = useState('');
 
   const router = useRouter();
+  const optionCategory = [
+    {
+      value: 'UMUM',
+      label: 'Umum',
+    },
+    {
+      value: 'TEACHER',
+      label: 'Teacher',
+    },
+    {
+      value: 'SECRET',
+      label: 'Secret',
+    },
+  ];
+
   const {
     control,
     handleSubmit,
@@ -38,7 +53,7 @@ export const AddArticleModule: FC = (): ReactElement => {
       blog_image: undefined,
       title: '',
       tags: '',
-      penulis: '',
+      category: '',
       content: editorValue,
     },
   });
@@ -49,7 +64,7 @@ export const AddArticleModule: FC = (): ReactElement => {
     formData.append('title', data.title);
     formData.append('blog_image', data.blog_image);
     formData.append('tags', data.tags);
-    formData.append('penulis', data.penulis);
+    formData.append('penulis', data.category);
     formData.append('content', data.content);
     try {
       mutate(formData, {
@@ -70,17 +85,6 @@ export const AddArticleModule: FC = (): ReactElement => {
   const handleCancelAddArticle = () => {
     router.back();
   };
-  const [inputValue, setInputValue] = useState('');
-  const [badges, setBadges] = useState([]);
-  const [updatedBadges, setUpdatedBadges] = useState([]);
-
-  const handleAddBadge = () => {
-    if (inputValue.trim() !== '') {
-      setInputValue('');
-      // setBadges([...badges, inputValue]);
-    }
-  };
-
   return (
     <>
       <div className="flex justify-center place-items-center py-5">
@@ -121,24 +125,16 @@ export const AddArticleModule: FC = (): ReactElement => {
                   setBadges={() => {}}
 
                 /> */}
-                <TextField
-                  name={'penulis'}
-                  control={control}
-                  label={'Penulis'}
-                  type={'text'}
+                <SelectField
                   variant="md"
+                  control={control}
+                  options={optionCategory}
+                  name={'category'}
+                  label={'Kategori'}
                   required
-                  placeholder={'Masukan Nama Penulis'}
-                  className="outline outline-none focus:outline-none !border-2 !border-grey-200"
-                  message={errors.penulis?.message}
-                  status={errors.penulis ? 'error' : 'none'}
+                  placeholder="Pilih Kategori"
+                  styleText="!text-black text-[10px]"
                 />
-                {/* <input
-                  type="text"
-                  disabled
-                  value={}
-                  className="hidden"
-                /> */}
               </div>
               <UploadField
                 variant="md"

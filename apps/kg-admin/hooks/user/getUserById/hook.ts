@@ -4,7 +4,7 @@ import { TMetaErrorResponse } from '../../../types/Meta';
 import { userRequestById } from './request';
 
 export const useUserById = (
-  id: string | number
+  id: string | string[]
 ): UseQueryResult<TUserDataById, TMetaErrorResponse> => {
   return useQuery({
     queryKey: ['get-userAdmin-ById', id],

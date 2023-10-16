@@ -1,14 +1,16 @@
+import { useParams } from 'next/navigation';
 import { FC, ReactElement } from 'react';
+import { useUserById } from '../../../../hooks/user/getUserById/hook';
 // import { useParams } from 'next/navigation';
 // import { useUserById } from '../../../../hooks/user/getUserById/hook';
 
 export const SelfInformation: FC = (): ReactElement => {
   const dummyOptionalText = '(optional)';
-  // const params = useParams();
-  // const { id } = params;
-  // const { data } = useUserById(id);
-  // const useDataById = data?.data?.gender;
-  // console.log(useDataById);
+  const params = useParams();
+  const { id } = params;
+  const { data } = useUserById(id);
+  const useDataById = data?.data?.user;
+  console.log(useDataById);
 
   return (
     <div className="bg-white w-full h-full shadow-lg">
@@ -23,7 +25,7 @@ export const SelfInformation: FC = (): ReactElement => {
               name=""
               id=""
               className="w-full py-2 px-2 border-2 rounded"
-              value={'iManuelcio'}
+              value={useDataById?.full_name}
               disabled
             />
           </div>
@@ -36,7 +38,7 @@ export const SelfInformation: FC = (): ReactElement => {
               name=""
               id=""
               className="w-full py-2 px-2 border-2 rounded"
-              value={'iManuelCio009@gmail.com'}
+              value={useDataById?.email}
               disabled
             />
           </div>
@@ -49,7 +51,7 @@ export const SelfInformation: FC = (): ReactElement => {
               name=""
               id=""
               className="w-full py-2 px-2 border-2 rounded"
-              value={'Laki-laki'}
+              value={useDataById?.gender}
               disabled
             />
           </div>
@@ -62,7 +64,7 @@ export const SelfInformation: FC = (): ReactElement => {
               name=""
               id=""
               className="w-full py-2 px-2 border-2 rounded"
-              value={'081237817381'}
+              value={useDataById?.phone_number}
               disabled
             />
           </div>
@@ -81,7 +83,7 @@ export const SelfInformation: FC = (): ReactElement => {
           </div>
           <div>
             <p className="font-semibold">
-              Tanggap Lahir<span className="text-warning-500">*</span>
+              Tanggal Lahir<span className="text-warning-500">*</span>
             </p>
             <input
               type="text"

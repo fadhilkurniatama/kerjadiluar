@@ -99,9 +99,9 @@ export const EditUser: FC = (): ReactElement => {
               <div className="grid grid-cols-2">
                 <div className="py-4 px-4 space-y-3 w-full">
                   <SelectField
-                    placeholder="Pilih pendidikan terakhir"
+                    placeholder="Pilih role"
                     control={control}
-                    label="Pendidikan Terakhir"
+                    label="Role"
                     name="role"
                     required={true}
                     options={DummyRole}

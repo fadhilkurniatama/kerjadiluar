@@ -13,6 +13,8 @@ import {
 } from '../../../../hooks/mystudy/quiz/hook';
 import { PopUpSubmit } from './PopUpSubmit';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 type TId = {
   id: string;
@@ -125,13 +127,29 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
         questions_answers: data?.data?.questions_answers.map(
           (question: TQuizQuestionsAnswers) => ({
             question: question.id,
-            answer: question.answers.find((answer) =>
-              selectedAnswers.some((selected) => selected.answer === answer.id)
-            )?.id,
+            answer:
+              question.answers.find((answer) =>
+                selectedAnswers.some(
+                  (selected) => selected.answer === answer.id
+                )
+              )?.id || '',
           })
         ),
       },
     };
+  };
+
+  const toastNotify = (message: string) => {
+    toast.error(message as string, {
+      position: 'top-right',
+      autoClose: 5000,
+      hideProgressBar: false,
+      closeOnClick: true,
+      pauseOnHover: true,
+      draggable: true,
+      progress: undefined,
+      theme: 'light',
+    });
   };
 
   const handleSubmit = () => {
@@ -146,6 +164,9 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
           router.push(
             `${pathname}/nilai-quiz?total_question=${lengthQuestion}`
           );
+        },
+        onError: (error) => {
+          toastNotify(error?.response?.data?.message as string);
         },
       });
       setIsAlreadySubmit(true);
@@ -163,6 +184,9 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
     mutate(answers, {
       onSuccess: () => {
         router.push(`${pathname}/nilai-quiz?total_question=${lengthQuestion}`);
+      },
+      onError: (error) => {
+        toastNotify(error?.response?.data?.message as string);
       },
     });
     setPopUpSubmit(false);

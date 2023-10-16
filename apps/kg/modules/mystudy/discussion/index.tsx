@@ -121,8 +121,8 @@ export const DiskusiStudikuModule: FC<TDiskusiStudikuProps> = ({
   };
 
   return (
-    <div className="mx-auto px-5 my-5 lg:px-16 w-full max-w-[1440px] flex gap-4 bg-neutral-50 min-h-[calc(100vh-192px)]">
-      <div className="flex flex-col gap-3 min-w-[300px] bg-white p-5 h-fit min-h-[50%]">
+    <div className="mx-auto md:flex-nowrap flex-wrap py-8 lg:py-14 w-full max-w-[1440px] flex  h-full md:min-h-[calc(100vh-192px)] justify-around ">
+      <div className="flex flex-col rounded-md gap-3 min-w-[300px] md:w-[30%] w-full bg-neutral-50 p-5 h-fit md:min-h-[100vh]">
         {dataSubject?.data?.dataSessions?.map((session: any, index: number) => (
           <div
             key={session.id}
@@ -146,9 +146,9 @@ export const DiskusiStudikuModule: FC<TDiskusiStudikuProps> = ({
           </div>
         ))}
       </div>
-      <div className="bg-white w-full p-5 rounded-md">
+      <div className=" flex w-full md:w-[60%] rounded-md">
         {listDiscussionData && listDiscussionData?.length > 0 ? (
-          <div>
+          <div className="w-full bg-neutral-50 px-5">
             {listDiscussionData?.map((discussion, index) => {
               return (
                 <div

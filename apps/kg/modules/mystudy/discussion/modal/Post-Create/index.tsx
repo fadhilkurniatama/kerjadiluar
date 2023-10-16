@@ -98,7 +98,7 @@ export const PostCreateModal: FC = (): ReactElement => {
   });
 
   return (
-    <section className="bg-neutral-50 min-w-[500px]">
+    <section className="bg-neutral-50 min-w-[200px] w-[500px] p-3 md:p-5">
       <header className=" flex justify-center border-b-[0.5px] pt-2 pb-4 border-neutral-300  relative">
         <h1 className="text-lg font-bold text-neutral-900">
           Buat Diskusi Baru
@@ -125,7 +125,7 @@ export const PostCreateModal: FC = (): ReactElement => {
             status={errors.title ? 'error' : undefined}
             message={errors.title?.message}
           />
-          <p className="mb-5 -mt-2 text-xs text-neutral-400">
+          <p className="mb-5 -mt-2 text-xs text-neutral-400 text-left">
             Maks. 250 karakter
           </p>
 
@@ -154,9 +154,13 @@ export const PostCreateModal: FC = (): ReactElement => {
               />
             </section>
           </section>
+          <p className="mb-5 -mt-2 text-xs text-neutral-400 text-left">
+            Maks. 1000 karakter
+          </p>
           <p className="mt-2 mb-4 text-xs text-neutral-400">
             {errors.images && errors.images.message}
           </p>
+
           <section className="grid mt-2 place-items-end">
             <Button
               disabled={!isValid}

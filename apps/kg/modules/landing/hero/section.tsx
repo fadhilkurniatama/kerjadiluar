@@ -6,14 +6,18 @@ import React, { FC } from 'react';
 import { MahasiswaCardHero } from '../../../components/landing-page/card-mahasiswa';
 import { AiOutlineSearch } from 'react-icons/ai';
 import HeroBg from '../../../public/images/hero-background.svg';
+import Link from 'next/link';
 
 const HeroSection: FC = () => {
   return (
     <>
-      <section
-        className="relative"
-      >
-        <Image src={HeroBg} alt={'hero-background'} className='absolute z-0 left-0 top-0 w-full h-full object-cover object-center' priority={true}/>
+      <section className="relative">
+        <Image
+          src={HeroBg}
+          alt={'hero-background'}
+          className="absolute z-0 left-0 top-0 w-full h-full object-cover object-center"
+          priority={true}
+        />
         <div className="max-w-[1440px] mx-auto relative">
           <div className="pt-12 px-6 lg:px-0">
             <div className="flex flex-wrap">
@@ -35,24 +39,24 @@ const HeroSection: FC = () => {
                   >
                     Coba Sekarang - Gratis
                   </Button> */}
-                  <Button
-                    type="button"
+                  <Link
+                    href="/semua-fitur"
                     className="text-white flex justify-center items-center bg-orange-base py-3 px-8  text-lg font-semibold rounded-lg"
                   >
                     Telusuri Program Kami <AiOutlineSearch className="ml-2" />
-                  </Button>
+                  </Link>
                 </div>
               </div>
               <div className="w-full md:w-full md:flex md:justify-center lg:w-1/2">
-              <Image
-                width={0}
-                height={0}
-                src="/images/hero-image-1.png"
-                sizes="100vw"
-                alt="hero section"
-                priority
-                style={{ width: '500px', height: 'auto' }}
-              />
+                <Image
+                  width={0}
+                  height={0}
+                  src="/images/hero-image-1.png"
+                  sizes="100vw"
+                  alt="hero section"
+                  priority
+                  style={{ width: '500px', height: 'auto' }}
+                />
               </div>
             </div>
           </div>

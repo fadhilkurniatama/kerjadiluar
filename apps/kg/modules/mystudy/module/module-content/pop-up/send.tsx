@@ -6,7 +6,7 @@ import { PopupModal } from '@kampus-gratis/components/molecules';
 import { ModuleButton } from '../../components/button';
 import { useSubmitModuleResumeById } from '../../../../../hooks/mystudy/module/hook';
 import { TModuleResumePayload } from '../../../../../types/module-content';
-import { toast, ToastContainer } from 'react-toastify';
+import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
 export const ModulePopup: FC<{ moduleId: string }> = ({
@@ -22,19 +22,34 @@ export const ModulePopup: FC<{ moduleId: string }> = ({
       id: moduleId,
       req: { module_answer: inputRef.current?.value as string },
     };
-    mutate(payload);
+    mutate(payload, {
+      onSuccess: () => {
+        toast.success('Selamat! Kamu Berhasil Menyelesaikan Modul', {
+          position: 'top-right',
+          autoClose: 5000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          theme: 'light',
+        });
+      },
+      onError: (error) => {
+        toast.error(error?.response?.data?.message, {
+          position: 'top-right',
+          autoClose: 5000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          theme: 'light',
+          progress: undefined,
+        });
+      },
+    });
     setPopupStatus(false);
     setConfirmModul(true);
-    toast.success('Selamat! Kamu Berhasil Menyelesaikan Modul', {
-      position: 'top-right',
-      autoClose: 5000,
-      hideProgressBar: false,
-      closeOnClick: true,
-      pauseOnHover: true,
-      draggable: true,
-      progress: undefined,
-      theme: 'light',
-    });
   }
 
   return (
@@ -66,7 +81,6 @@ export const ModulePopup: FC<{ moduleId: string }> = ({
           size="base"
           disabled={false}
         />
-        <ToastContainer />
       </div>
     </PopupModal>
   );

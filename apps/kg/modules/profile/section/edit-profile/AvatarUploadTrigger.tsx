@@ -1,4 +1,5 @@
 import { ChangeEvent } from 'react';
+import { AiFillCamera } from 'react-icons/ai';
 
 type Props = {
   onNewSelectedFile: (imageResult: string) => void;
@@ -24,12 +25,15 @@ function AvatarUploadTrigger({
   return (
     <label
       htmlFor="avatar"
-      className="px-4 py-2 cursor-pointer text-neutral-700 bg-neutral-50 hover:bg-neutral-100"
+      className="cursor-pointer text-neutral-700 bg-transparent"
       onClick={() => {
         setEditPhoto(false);
       }}
     >
-      Unggah Foto
+      <div className="grid bg-yellow-100 hover:bg-yellow-200 rounded-full shadow-md cursor-pointer w-9 h-9 place-items-center">
+        <AiFillCamera className="text-xl text-yellow-500 " />
+      </div>
+
       <input
         type="file"
         accept="image/*"

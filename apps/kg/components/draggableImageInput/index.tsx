@@ -65,10 +65,22 @@ export const DraggableImageInput = <T extends FieldValues>(
         <div key={index} className="relative w-full">
           {ACCEPTED_IMAGE_TYPES.includes(file.type) ? (
             <div key={index} className="m-2 w-full">
-              <div className="relative w-full h-32 overflow-hidden rounded-lg">
+              {/* <div className="relative w-full h-32 overflow-hidden rounded-lg">
                 <Image
                   src={URL.createObjectURL(file)}
                   alt="Preview"
+                  fill={true}
+                  style={{ objectFit: 'cover' }}
+                />
+              </div> */}
+
+              <div className="relative mx-auto w-full h-32 overflow-hidden rounded-lg shadow-md">
+                <Image
+                  src={URL.createObjectURL(file)}
+                  alt="image"
+                  width={0}
+                  height={0}
+                  sizes="100vw"
                   fill={true}
                   style={{ objectFit: 'cover' }}
                 />

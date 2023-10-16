@@ -13,6 +13,8 @@ import Image from 'next/image';
 import { FC, Fragment, MouseEventHandler, useState } from 'react';
 import { MdDelete } from 'react-icons/md';
 import { Subject } from '../../../../../types/study-plan';
+import { toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 export type MoveProps = {
   onClick: MouseEventHandler<HTMLButtonElement>;
@@ -236,6 +238,18 @@ export const DrafContractModule: FC<MoveProps> = ({ onClick, onMove, id }) => {
                     setPopUpSend(false);
                     setPopupSuccess(true);
                   },
+                  onError: (error) => {
+                    toast.error(error?.response?.data?.message as string, {
+                      position: 'top-right',
+                      autoClose: 5000,
+                      hideProgressBar: false,
+                      closeOnClick: true,
+                      pauseOnHover: true,
+                      draggable: true,
+                      progress: undefined,
+                      theme: 'light',
+                    });
+                  },
                 });
               }}
             >
@@ -258,6 +272,7 @@ export const DrafContractModule: FC<MoveProps> = ({ onClick, onMove, id }) => {
               className="w-[230px] h-[56px] border-[#106FA4] border-2 rounded-[8px] text-[#106FA4] "
               onClick={(e) => {
                 setPopupAdd(false);
+                setPopupSuccess(false);
                 onMove(e);
               }}
               type={'button'}

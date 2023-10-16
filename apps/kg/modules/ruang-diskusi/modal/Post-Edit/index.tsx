@@ -97,8 +97,8 @@ export const PostEditModal: FC = (): ReactElement => {
       });
     }
     data.imagesToDelete &&
-      data.imagesToDelete.map((image: string) => {
-        formData.append('imagesToDelete', image);
+      data.imagesToDelete.map((image: string, index: number) => {
+        formData.append(`imagesToDelete[${index}]`, image);
       });
 
     try {
@@ -107,7 +107,6 @@ export const PostEditModal: FC = (): ReactElement => {
           queryClient.invalidateQueries(['get-all-discussion']);
           setOptionOpen(false);
           reset(data);
-          console.log(data);
         },
       });
     } catch (err) {
@@ -116,7 +115,7 @@ export const PostEditModal: FC = (): ReactElement => {
   });
 
   return (
-    <section className="bg-neutral-50 min-w-[200px] w-[500px]">
+    <section className="bg-neutral-50 min-w-[200px] w-[500px] p-3 md:p-5">
       <header className="flex justify-center border-b-[0.5px] pt-2 pb-4 border-neutral-300  relative">
         <h1 className="text-lg font-bold text-neutral-900">Edit Diskusi</h1>
         <RxCross1
@@ -141,7 +140,7 @@ export const PostEditModal: FC = (): ReactElement => {
             status={errors.title ? 'error' : undefined}
             message={errors.title?.message}
           />
-          <p className="mb-5 -mt-2 text-xs text-neutral-400">
+          <p className="mb-5 -mt-2 text-xs text-neutral-400 text-left">
             Maks. 250 karakter
           </p>
 
@@ -195,11 +194,11 @@ export const PostEditModal: FC = (): ReactElement => {
                   ))}
                 </div>
               ) : isEdit && data?.data?.images ? (
-                <div>
+                <div className="w-full">
                   {data?.data?.images.map((image: string, key: number) => (
-                    <div key={key} className="relative">
+                    <div key={key} className="relative m-2">
                       {deletedImages.includes(key) ? null : (
-                        <div className="relative w-full h-32 my-2 overflow-hidden rounded-lg shadow-md">
+                        <div className="relative w-full h-32 overflow-hidden rounded-lg shadow-md">
                           <Image
                             src={image}
                             alt="image"
@@ -240,8 +239,8 @@ export const PostEditModal: FC = (): ReactElement => {
               )}
             </section>
           </section>
-          <p className="mt-2 mb-4 text-xs text-neutral-400">
-            Maks. 250 karakter
+          <p className="mt-2 mb-4 text-xs text-neutral-400 text-left">
+            Maks. 1000 karakter
           </p>
           <section className="grid mt-2 place-items-end">
             <Button

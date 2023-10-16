@@ -100,7 +100,7 @@ export const DiscussionContent: FC = (): ReactElement => {
   };
 
   return (
-    <div className="px-1 py-8 mx-1 my-8 bg-white rounded-md shadow-sm md:mx-14 lg:mx-16 md:px-14 lg:px-16">
+    <div className="max-w-[1200px] px-1 py-8 mx-1 my-8 bg-white rounded-md shadow-sm md:mx-14 lg:mx-auto md:px-16 lg:px-20 ">
       <section className="flex flex-wrap items-center justify-between w-full mb-6 md:flex-nowrap gap-x-2 gap-y-3">
         <label
           htmlFor="searchDiscussion"

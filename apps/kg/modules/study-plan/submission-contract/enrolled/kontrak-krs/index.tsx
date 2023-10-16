@@ -42,6 +42,9 @@ export const SubmissionContractTable: FC<MoveProps> = ({
   const filteredSubjectData = subjectData?.filter(
     (x) => x.status === 'AVAILABLE'
   );
+
+  let totalCredit = 0;
+
   return (
     <>
       <div className="mx-auto md:w-full">
@@ -67,6 +70,7 @@ export const SubmissionContractTable: FC<MoveProps> = ({
               Tindakan
             </div>
             {filteredSubjectData?.map((x, i: number) => {
+              totalCredit += x.credit;
               // let num = 1;
               return (
                 <Fragment key={i}>
@@ -221,7 +225,7 @@ export const SubmissionContractTable: FC<MoveProps> = ({
               className="border-[#E5E5E5] bg-[#F5F5F5]
                    dark:divide-gray-700 col-span-1 lg:text-[16px] md:text-[16px] text-[12px] lg:text-start text-center flex items-center justify-center lg:justify-start"
             >
-              <strong>24 SKS</strong>
+              <strong>{totalCredit} SKS</strong>
             </div>
           </div>
         </div>

@@ -88,7 +88,7 @@ export const PostCreateModal: FC = (): ReactElement => {
         onSuccess: () => {
           queryClient.invalidateQueries(['get-all-discussion']);
           setOptionOpen(false);
-          console.log(formData);
+
           reset();
         },
       });
@@ -98,7 +98,7 @@ export const PostCreateModal: FC = (): ReactElement => {
   });
 
   return (
-    <section className="bg-neutral-50 min-w-[200px] max-w-[500px]">
+    <section className="bg-neutral-50 min-w-[200px] w-[500px] p-3 md:p-5">
       <header className=" flex justify-center border-b-[0.5px] pt-2 pb-4 border-neutral-300  relative">
         <h1 className="text-lg font-bold text-neutral-900">
           Buat Diskusi Baru

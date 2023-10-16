@@ -1,5 +1,6 @@
 import { Button } from '@kampus-gratis/components/atoms';
 import Image from 'next/image';
+import Link from 'next/link';
 import React, { FC } from 'react';
 
 const InvitationSection: FC = () => {
@@ -17,18 +18,18 @@ const InvitationSection: FC = () => {
             professional website, landing page or admin panel for your SaaS.
           </p>
 
-          <Button
-            type="button"
+          <Link
+            href={'/auth/register'}
             className={`text-white my-4 bg-blue-base py-2 px-3 lg:py-3 lg:px-8 font-semibold text-xs rounded-lg mr-2 md:mr-4 lg:mr-6`}
           >
             Daftar Sekarang{' '}
-          </Button>
-          <Button
-            type="button"
+          </Link>
+          <Link
+            href="/semua-fitur"
             className={`text-blue-base my-4 bg-transparent border-2 border-blue-base py-2 px-3 lg:py-3 lg:px-8 font-semibold text-xs rounded-lg`}
           >
             Lihat Detail{' '}
-          </Button>
+          </Link>
         </div>
         <div className="w-full md:w-1/2 flex justify-end">
           <Image

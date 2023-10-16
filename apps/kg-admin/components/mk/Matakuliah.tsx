@@ -15,7 +15,7 @@ export default function Matakuliah({
         alt="pic-mk"
         width={500}
         height={500}
-        className="w-full"
+        className="w-full rounded-lg"
       />
       <div className="py-1 px-2 w-max bg-yellow-300 rounded-lg">
         <p className="font-semibold text-xs">{total_student} Mahasiswa</p>

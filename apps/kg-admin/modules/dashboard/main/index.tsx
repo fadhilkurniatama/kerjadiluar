@@ -1,3 +1,4 @@
+import { useGetLeaderboard } from '../../../hooks/dashboard/leaderboard/hook';
 import { Card } from '../../../components/card/Card';
 import { RequestChart } from '../../../components/chart-user/ChartUser';
 import Dropdown from '../../../components/dropdown/Dropdown';
@@ -10,14 +11,27 @@ import { IconMedalSecond } from '../../../components/icons/ic-medal-2';
 import { IconMedalThird } from '../../../components/icons/ic-medal-3';
 import { IconMultiUser } from '../../../components/icons/ic-multiuser';
 import { IconUser } from '../../../components/icons/ic-user';
-import { JadwalMk } from '../../../components/jadwal-mk/JadwalMk';
 import Matakuliah from '../../../components/mk/Matakuliah';
 import Table from '../../../components/table/Table';
 import Image from 'next/image';
 import Link from 'next/link';
 import React, { Fragment } from 'react';
+import Avatar from 'react-avatar';
+import { TEventItem, TLeaderboardItem } from '../../../types/leaderboard';
+import { useGetSubject } from '../../../hooks/rencana-studi/hook';
+import { TSubjectItem } from '../../../types/rencatastudi';
+import { JadwalMk } from '../../../components/jadwal-mk/JadwalMk';
+import { useGetEvent } from '../../../hooks/dashboard/acara-kampus/hook';
 
 const MainDashboard = () => {
+  const { data: leaderboard } = useGetLeaderboard();
+  const { data: subject } = useGetSubject();
+  const { data: event } = useGetEvent();
+
+  const leaderboardData = leaderboard?.data;
+  const subjectData = subject?.data;
+  const eventData = event?.data.events;
+
   const options1 = [
     'Mahasiswa dengan nilai tugas tertinggi',
     'Mahasiswa dengan poin tertinggi',
@@ -76,68 +90,6 @@ const MainDashboard = () => {
     },
   ];
 
-  const mkData = [
-    {
-      image: '/assets/pic-mk.png',
-      total_student: 322,
-      title: 'Manajemen Keungan',
-      desc: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum maxime atque natus alias necessitatibus ducimus minima architecto mollitia pariatur, sapiente sit. Corporis minima quia aliquam asperiores labore molestias magni, fugit consequatur voluptate?',
-    },
-    {
-      image: '/assets/pic-mk.png',
-      total_student: 322,
-      title: 'Manajemen Keungan',
-      desc: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum maxime atque natus alias necessitatibus ducimus minima architecto mollitia pariatur, sapiente sit. Corporis minima quia aliquam asperiores labore molestias magni, fugit consequatur voluptate?',
-    },
-    {
-      image: '/assets/pic-mk.png',
-      total_student: 322,
-      title: 'Manajemen Keungan',
-      desc: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum maxime atque natus alias necessitatibus ducimus minima architecto mollitia pariatur, sapiente sit. Corporis minima quia aliquam asperiores labore molestias magni, fugit consequatur voluptate?',
-    },
-    {
-      image: '/assets/pic-mk.png',
-      total_student: 322,
-      title: 'Manajemen Keungan',
-      desc: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum maxime atque natus alias necessitatibus ducimus minima architecto mollitia pariatur, sapiente sit. Corporis minima quia aliquam asperiores labore molestias magni, fugit consequatur voluptate?',
-    },
-    {
-      image: '/assets/pic-mk.png',
-      total_student: 322,
-      title: 'Manajemen Keungan',
-      desc: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum maxime atque natus alias necessitatibus ducimus minima architecto mollitia pariatur, sapiente sit. Corporis minima quia aliquam asperiores labore molestias magni, fugit consequatur voluptate?',
-    },
-    {
-      image: '/assets/pic-mk.png',
-      total_student: 322,
-      title: 'Manajemen Keungan',
-      desc: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum maxime atque natus alias necessitatibus ducimus minima architecto mollitia pariatur, sapiente sit. Corporis minima quia aliquam asperiores labore molestias magni, fugit consequatur voluptate?',
-    },
-    {
-      image: '/assets/pic-mk.png',
-      total_student: 322,
-      title: 'Manajemen Keungan',
-      desc: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum maxime atque natus alias necessitatibus ducimus minima architecto mollitia pariatur, sapiente sit. Corporis minima quia aliquam asperiores labore molestias magni, fugit consequatur voluptate?',
-    },
-    {
-      image: '/assets/pic-mk.png',
-      total_student: 322,
-      title: 'Manajemen Keungan',
-      desc: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum maxime atque natus alias necessitatibus ducimus minima architecto mollitia pariatur, sapiente sit. Corporis minima quia aliquam asperiores labore molestias magni, fugit consequatur voluptate?',
-    },
-  ];
-
-  //datadummy for table
-  const generateNumbers = (): number[] => {
-    const numbers: number[] = [];
-    for (let i = 1; i <= 100; i++) {
-      numbers.push(i);
-    }
-    return numbers;
-  };
-
-  const angka = generateNumbers();
-
   return (
     <div>
       <div className="flex justify-between gap-7">
@@ -193,38 +145,55 @@ const MainDashboard = () => {
               />
               <div className="max-h-96 overflow-y-scroll no-scrollbar">
                 <Table>
-                  {angka.map((item) => (
-                    <tr key={item}>
-                      <td>
-                        <div className="w-full px-2 flex justify-between items-center">
-                          <div className="flex items-center gap-4">
-                            <Image
-                              src="/assets/pic-jmk.png"
-                              alt="user"
-                              width={50}
-                              height={50}
-                              className="rounded-full w-10 h-10"
-                            />
-                            <div className="flex flex-col items-start">
-                              <p className="text-sm font-bold">Mknows Jaya!</p>
-                              <p className="text-sm text-primary-base">
-                                7000 Poin
-                              </p>
+                  {leaderboardData?.map(
+                    (item: TLeaderboardItem, index: number) => (
+                      <tr key={index}>
+                        <td>
+                          <div className="w-full px-2 flex justify-between items-center">
+                            <div className="flex items-center gap-4">
+                              {item?.author?.avatar === null ? (
+                                <Fragment>
+                                  <Avatar
+                                    name={item?.author?.full_name}
+                                    color="#F26800"
+                                    className="rounded-full object-cover w-full m-0 p-0"
+                                    size="40"
+                                  />
+                                </Fragment>
+                              ) : (
+                                <Fragment>
+                                  <Image
+                                    src={item?.author?.avatar}
+                                    width={30}
+                                    height={30}
+                                    alt={'avatar'}
+                                    className="rounded-full w-10 h-10 object-cover"
+                                  />
+                                </Fragment>
+                              )}
+                              <div className="flex flex-col items-start">
+                                <p className="text-sm font-bold">
+                                  {item?.author?.full_name}
+                                </p>
+                                <p className="text-sm text-primary-base">
+                                  {item?.author.poin} Poin
+                                </p>
+                              </div>
                             </div>
+                            {index + 1 === 1 ? (
+                              <IconMedalFirst />
+                            ) : index + 1 === 2 ? (
+                              <IconMedalSecond />
+                            ) : index + 1 === 3 ? (
+                              <IconMedalThird />
+                            ) : (
+                              <p className="pr-3">{index + 1}</p>
+                            )}
                           </div>
-                          {item === 1 ? (
-                            <IconMedalFirst />
-                          ) : item === 2 ? (
-                            <IconMedalSecond />
-                          ) : item === 3 ? (
-                            <IconMedalThird />
-                          ) : (
-                            <p className="pr-3">{item}</p>
-                          )}
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
+                        </td>
+                      </tr>
+                    )
+                  )}
                 </Table>
               </div>
             </div>
@@ -241,17 +210,23 @@ const MainDashboard = () => {
           <h1 className="font-bold text-lg mb-3">Jadwal Acara Kampus</h1>
           <div className="relative bg-white h-full rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.12)]">
             <div className="grid grid-cols-1 p-5 gap-5">
-              {acaraKampusData.map((even, i) => (
-                <Fragment key={i}>
-                  <JadwalMk
-                    image={even.image}
-                    title={even.title}
-                    dateEven={even.dateEven}
-                    time={even.time}
-                    position="hor"
-                  />
-                </Fragment>
-              ))}
+              {eventData?.map((event: TEventItem, i: number) => {
+                const Day = new Date(event.date_start.slice(0, 10));
+                const newDay = new Intl.DateTimeFormat('id', {
+                  dateStyle: 'full',
+                }).format(Day);
+                return (
+                  <Fragment key={i}>
+                    <JadwalMk
+                      image={event.thumbnail}
+                      title={event.name}
+                      dateEven={newDay}
+                      time={event.date_end.slice(11, 16)}
+                      position="hor"
+                    />
+                  </Fragment>
+                );
+              })}
             </div>
 
             <div className="absolute bottom-0 right-0 pb-5 pr-8 font-bold">
@@ -266,15 +241,17 @@ const MainDashboard = () => {
           <h1 className="font-bold text-lg mb-3">Mata Kuliah</h1>
           <div className="relative bg-white h-full rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.12)]">
             <div className="flex justify-between p-5 gap-10">
-              {mkData.slice(0, 1).map((mk, i) => (
-                <Matakuliah
-                  key={i}
-                  image={mk.image}
-                  total_student={mk.total_student}
-                  title={mk.title}
-                  desc={mk.desc}
-                />
-              ))}
+              {subjectData
+                ?.slice(0, 1)
+                .map((mk: TSubjectItem, index: number) => (
+                  <Matakuliah
+                    key={index}
+                    image={mk.thumbnail}
+                    total_student={mk.credit}
+                    title={mk.name}
+                    desc={mk.description}
+                  />
+                ))}
             </div>
 
             <div className="absolute bottom-0 right-0 pb-5 pr-8 font-bold">

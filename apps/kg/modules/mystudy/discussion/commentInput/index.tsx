@@ -25,6 +25,10 @@ type TCommentInputProps = {
   discussion_id?: string;
 };
 
+type ImagesError = {
+  message: string;
+}[];
+
 export const CommentInput: FC<TCommentInputProps> = ({
   id,
   type,
@@ -73,48 +77,6 @@ export const CommentInput: FC<TCommentInputProps> = ({
       )
       .optional(),
   });
-
-  // const validationSchema = z.object({
-  //   title: z
-  //     .string()
-  //     .min(5, { message: 'Min. 5 Karakter' })
-  //     .max(250, { message: 'Maks. 250 Karakter' }),
-  //   content: z.string().max(1000, { message: 'Isi diskusi melebihi batas' }),
-  //   image: z
-  //     .any()
-  //     .refine(
-  //       (files: File) => files !== undefined && files?.size <= MAX_FILE_SIZE,
-  //       'Ukuran maksimum adalah 3mb.'
-  //     )
-  //     .refine(
-  //       (files: File) => ACCEPTED_MEDIA_TYPES.includes(files?.type),
-  //       'hanya menerima .jpg, .jpeg, .png, .webp, dan .mp4.'
-  //     )
-  //     .optional(),
-  // });
-
-  // const validationSchema = z.object({
-  //   title: z
-  //     .string()
-  //     .min(5, { message: 'Min. 5 Karakter' })
-  //     .max(250, { message: 'Maks. 250 Karakter' }),
-  //   content: z.string().max(1000, { message: 'Isi diskusi melebihi batas' }),
-  //   image: z
-  //     .any()
-  //     .refine(
-  //       (files: File) => files !== undefined && files !== null,
-  //       'File tidak boleh kosong'
-  //     )
-  //     .refine(
-  //       (files: File) => files !== undefined && files?.size <= MAX_FILE_SIZE,
-  //       'Ukuran maksimum adalah 3mb.'
-  //     )
-  //     .refine(
-  //       (files: File) =>
-  //         files !== undefined && ACCEPTED_MEDIA_TYPES.includes(files?.type),
-  //       'Hanya menerima file dengan tipe .pdf'
-  //     ),
-  // });
 
   const {
     control,
@@ -168,12 +130,19 @@ export const CommentInput: FC<TCommentInputProps> = ({
               name="content"
               control={control}
               render={({ field }) => (
-                <input
-                  {...field}
-                  type="text"
-                  className="w-full px-2 text-xs bg-transparent outline-none bg-neutral-100 text-neutral-700 md:text-sm z-50"
-                  placeholder="Ketikan Balasan Disini"
-                />
+                <div className="w-full px-2 text-xs bg-transparent outline-none bg-neutral-100 text-neutral-700 md:text-sm z-50">
+                  <input
+                    {...field}
+                    type="text"
+                    className="w-full px-2 text-xs bg-transparent outline-none bg-neutral-100 text-neutral-700 md:text-sm z-50"
+                    placeholder="Ketikan Balasan Disini"
+                  />
+                  {errors.content && (
+                    <p className="mt-2  text-xs text-red-500">
+                      {errors.content.message}
+                    </p>
+                  )}
+                </div>
               )}
             />
 
@@ -227,7 +196,14 @@ export const CommentInput: FC<TCommentInputProps> = ({
             labelStyle={isImageOpen ? 'cursor-pointer' : ''}
             // message={errors.images?.message}
           />
-          <p> {errors.image && errors.image.message}</p>
+          {errors.image &&
+            (errors.image as ImagesError).map((error, index) =>
+              error && error.message ? (
+                <p key={index} className="mt-2 mb-4 text-xs text-red-500">
+                  {error.message}
+                </p>
+              ) : null
+            )}
         </section>
       </form>
     </div>

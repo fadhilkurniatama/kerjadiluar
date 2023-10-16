@@ -59,25 +59,6 @@ export const CommentInput: FC<TCommentInputProps> = ({
     'video/mp4',
   ];
 
-  // const validationSchema = z.object({
-  //   content: z.string().max(1000, { message: 'Isi diskusi melebihi batas' }),
-  //   image: z
-  //     .array(
-  //       z
-  //         .any()
-  //         .refine(
-  //           (files: File) =>
-  //             files !== undefined && files?.size <= MAX_FILE_SIZE,
-  //           'Ukuran maksimum adalah 3mb.'
-  //         )
-  //         .refine(
-  //           (files: File) => ACCEPTED_MEDIA_TYPES.includes(files?.type),
-  //           'hanya menerima .jpg, .jpeg, .png, .webp, dan .mp4.'
-  //         )
-  //     )
-  //     .optional(),
-  // });
-
   const validationSchema = z.object({
     content: z
       .string()

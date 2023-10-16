@@ -125,7 +125,6 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
     if (data.image) {
       formData.append(`image`, data.image[0]);
     }
-    console.log(data.image);
     try {
       type === 'comment'
         ? await mutate(formData as unknown as TCommentsPayload, {
@@ -146,8 +145,6 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
       console.log('Gagal Mengunggah');
     }
   });
-
-  console.log(errors);
 
   return (
     <section className="bg-neutral-50 min-w-[200px] w-[500px] p-3 md:p-5">

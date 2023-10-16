@@ -133,7 +133,7 @@ export const AddArticleModule: FC = (): ReactElement => {
                   label={'Kategori'}
                   required
                   placeholder="Pilih Kategori"
-                  styleText="!text-black text-[10px]"
+                  styletext="!text-black text-[10px]"
                 />
               </div>
               <UploadField

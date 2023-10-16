@@ -63,7 +63,7 @@ export const LoginModule: FC = () => {
         setError(response?.error);
       }
 
-      if (response?.ok) {
+      if (response?.ok && response?.url !== null) {
         router.push('/dashboard');
       } else {
         setError(response?.error);

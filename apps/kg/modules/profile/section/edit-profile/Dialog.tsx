@@ -1,6 +1,7 @@
 import { Modal } from '@kampus-gratis/components/molecules';
 import Image from 'next/image';
 import { useProfile, useUpdateAvatar } from '../../../../hooks/profile/hook';
+import { toast } from 'react-toastify';
 
 export const Dialog = ({
   ...props
@@ -18,6 +19,16 @@ export const Dialog = ({
       {
         onSuccess: () => {
           props.setOpen(false);
+          toast.success('Berhasil Mengubah Avatar', {
+            position: 'top-right',
+            autoClose: 5000,
+            hideProgressBar: false,
+            closeOnClick: true,
+            pauseOnHover: true,
+            draggable: true,
+            progress: undefined,
+            theme: 'light',
+          });
           refetch();
         },
       }

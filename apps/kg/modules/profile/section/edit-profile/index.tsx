@@ -3,45 +3,33 @@
 import { useRecoilState } from 'recoil';
 import {
   useProfile,
-  useUpdateAvatar,
   useUpdateUserProfile,
 } from '../../../../hooks/profile/hook';
 import { editPhotoState } from '../../../../recoil/atoms/profile';
-import {
-  validationSchemaEditProfile,
-  validationSchemaUpdatePhoto,
-} from '../../../../config/validation/profile';
+import { validationSchemaEditProfile } from '../../../../config/validation/profile';
 import { z } from 'zod';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import {
-  Button,
-  TextField,
-  UploadField,
-} from '@kampus-gratis/components/atoms';
-import { AiFillCamera } from 'react-icons/ai';
+import { Button, TextField } from '@kampus-gratis/components/atoms';
 import Image from 'next/image';
 import Avatar from 'react-avatar';
 import { useState } from 'react';
 import AvatarUploadTrigger from './AvatarUploadTrigger';
 import { Dialog } from './Dialog';
-import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+import { toast } from 'react-toastify';
+import { useQueryClient } from '@tanstack/react-query';
 
 type ValidationSchema = z.infer<typeof validationSchemaEditProfile>;
-type validationSchemaUpdatePhoto = z.infer<typeof validationSchemaUpdatePhoto>;
+
 export const EditProfileSection = () => {
-  const { data, refetch } = useProfile();
+  const { data } = useProfile();
   const [file, setFile] = useState('');
   const [fileAvatar, setFileAvatar] = useState();
   const [open, setOpen] = useState(false);
-  const [isAvatarTriggerVisible, setIsAvatarTriggerVisible] = useState(false);
-  const onFinishUpload = () => {
-    setOpen(false);
-  };
+
+  const queryClient = useQueryClient();
 
   const { mutate, isLoading } = useUpdateUserProfile();
-  const { mutate: mutatePhoto } = useUpdateAvatar();
 
   const [isEditPhoto, setEditPhoto] = useRecoilState(editPhotoState);
 
@@ -74,23 +62,36 @@ export const EditProfileSection = () => {
     };
 
     await mutate(editData, {
-      onSuccess: async () => {
-        await refetch();
+      onSuccess: () => {
+        toast.success('Berhasil Mengubah Data', {
+          position: 'top-right',
+          autoClose: 5000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          theme: 'light',
+        });
+
+        queryClient.invalidateQueries(['get-user-me']);
+      },
+      onError: (error) => {
+        toast.error(error?.response?.data?.message, {
+          position: 'top-right',
+          autoClose: 5000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          theme: 'light',
+        });
       },
     });
 
-    toast.success('Berhasil Mengubah Data', {
-      position: 'top-right',
-      autoClose: 5000,
-      hideProgressBar: false,
-      closeOnClick: true,
-      pauseOnHover: true,
-      draggable: true,
-      progress: undefined,
-      theme: 'light',
-    });
     // await refetch();
-    await onCancel();
+    // await onCancel();
   });
 
   return (
@@ -215,7 +216,6 @@ export const EditProfileSection = () => {
             >
               Simpan
             </Button>
-            <ToastContainer />
           </section>
         </form>
       </div>

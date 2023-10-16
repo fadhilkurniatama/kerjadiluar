@@ -39,8 +39,6 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
 
   // console.log(searchQuery);
 
-  console.log(getArticleData);
-
   const searchParams = useSearchParams();
   const page = searchParams.get('page') || '1';
 
@@ -122,7 +120,6 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
   if (pathname === '/sekilas-ilmu') {
     if (isLoadingArticle) {
       // Data is still loading
-      return <LoadingSpinner />;
       return <LoadingSpinner />;
     }
     return (

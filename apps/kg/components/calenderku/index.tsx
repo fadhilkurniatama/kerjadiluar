@@ -503,10 +503,12 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
         >
           Jum
         </div>
-        <div className="flex text-gray-400 font-bold justify-center items-center">
+        <div
+          className={` flex mb-4 text-gray-400 font-bold justify-center items-center 
+          }`}
+        >
           Sab
         </div>
-
         {renderMonthView()}
       </div>
     );

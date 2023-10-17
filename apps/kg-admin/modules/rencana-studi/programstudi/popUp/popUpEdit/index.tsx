@@ -60,6 +60,9 @@ export const ModalEditProdi:FC<ModalPopUpEditProps> = ({majorData}) => {
 
   const teacherData = teacherAll || [];
 
+  const thumbnailArray = [majorData.thumbnail];
+  console.log(thumbnailArray);
+  
 
   const {
     control,
@@ -73,12 +76,15 @@ export const ModalEditProdi:FC<ModalPopUpEditProps> = ({majorData}) => {
       name: '',
       degree: '',
       description: '',
-      thumbnail: undefined,
+      thumbnail: thumbnailArray[0],
+      major_head_name: majorData.name,
     },
   });
 
   useEffect(() => {
     reset(majorData);
+    console.log(errors);
+    
   }, [reset, majorData]);
 
 
@@ -94,6 +100,8 @@ export const ModalEditProdi:FC<ModalPopUpEditProps> = ({majorData}) => {
             formData.append('description', data.description);
             if (data.thumbnail) {
               formData.append(`thumbnail`, data.thumbnail[0]);
+            }else {
+              formData.append(`thumbnail`, data.thumbnail);
             }
       }
       try {
@@ -160,31 +168,6 @@ const options = teacherData.map((teacher) => ({
             error={errors.major_head_name?.message}
             />
 
-            {/* <Dropdown
-              dataOptions={teacherData.map((teacher) => teacher.full_name)}
-              placeholder="Nama Kaprodi"
-            //   onChange={handleDropdownChange}
-            onChange={(e) => {
-                
-            }}
-              reverse={false}
-              textCentre={false}
-              icons={<IconArrowDown />}
-              shadow={false}
-              bold={false}
-            /> */}
-            {/* <TextField
-            label="ID Fakultas"
-            name="faculty_id"
-            placeholder={'ID Fakultas'}
-            required
-            variant="md"
-            control={control}
-            defaultValue={facultyId}
-            status={errors.faculty_name ? 'error' : 'none'}
-            message={errors.faculty_name?.message}
-          /> */}
-
           <TextField
             label="Deskripsi"
             name="description"
@@ -196,31 +179,6 @@ const options = teacherData.map((teacher) => ({
             message={errors.description?.message}
             
           />
-          {/* <InputText
-            id="faculty_id"
-            name="faculty_id"
-            placeholder="ID Fakultas"
-            title="ID Fakultas"
- 
-          /> */}
-          {/* <InputText
-            id="teacher_id"
-            name="teacher_id"
-            placeholder="ID Guru"
-            title="ID Guru"
-            
-          /> */}
-          {/* <TextField
-            label="ID Fakultas"
-            name="faculty_id"
-            placeholder={'ID Fakultas'}
-            required
-            variant="md"
-            control={control}
-            defaultValue={facultyId}
-            status={errors.faculty_name ? 'error' : 'none'}
-            message={errors.faculty_name?.message}
-          /> */}
           <UploadField
             name="thumbnail"
             variant="md"

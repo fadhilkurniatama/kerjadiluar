@@ -1,5 +1,5 @@
 import { api } from "../../config/apiConfig";
-import { TAddFacultyPayload, TAddMajorPayload, TFacultyDetailResponse, TFacultyResponse, TMajorDetailResponse, TMajorResponse, TSubjectResponse, TUpdateFacultyPayload, TUpdateMajorPayload } from "../../types/rencatastudi";
+import { TAddFacultyPayload, TAddMajorPayload, TAddSubjectPayload, TFacultyDetailResponse, TFacultyResponse, TMajorDetailResponse, TMajorResponse, TSubjectDetailResponse, TSubjectResponse, TUpdateFacultyPayload, TUpdateMajorPayload } from "../../types/rencatastudi";
 
 
 export const getFacultyRequest = async (): Promise<TFacultyResponse> => {
@@ -60,6 +60,11 @@ export const getMajorRequest = async (id: string): Promise<TMajorResponse> => {
     return data;
   };
 
+  export const getAllMajorRequest = async (): Promise<TMajorResponse> => {
+    const { data } = await api.get(`v1/major`);
+    return data;
+  };
+
   export const postMajorRequest = async (
     payload: TAddMajorPayload
   ): Promise<TMajorDetailResponse> => {
@@ -109,4 +114,16 @@ export const getMajorRequest = async (id: string): Promise<TMajorResponse> => {
     return data;
   };
 
-  
+  export const postSubjectRequest = async (
+    payload: TAddSubjectPayload
+  ): Promise<TSubjectDetailResponse> => {
+    const { data } = await api({
+      method: "post",
+      url: "v1/subject",
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+      data: payload,
+    })
+    return data;
+  };

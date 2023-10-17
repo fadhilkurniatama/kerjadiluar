@@ -20,20 +20,27 @@ import { ModalTambahMatkul } from "./modalTambahMatkul";
 import { ModalPopUpBerhasil } from "../fakultas/popUp/popUpBerhasil";
 import { ModalPopUpConfirmation } from "./popUp/popUpConfirmation";
 import { ModalPopUpDelete } from "./popUp/popUpDelete";
-import { useGetMajor, useGetSubject, useMajorData, useSubjectData } from "apps/kg-admin/hooks/rencana-studi/hook";
+import { useGetAllMajor, useGetMajor, useGetSubject, useMajorData, useSubjectData } from "apps/kg-admin/hooks/rencana-studi/hook";
+import { useRouter } from "next/navigation";
 
 
 export const MataKuliahSection = () => {
+
+  const router = useRouter()
   const [isModalOpen, setIsModalOpen] = useRecoilState(modalOpenState);
   const [isModalBerhasilOpen, setIsModalBerhasilOpen] = useRecoilState(modalBerhasil);
   const [isModalConfirmOpen, setIsModalConfirmOpen] = useRecoilState(modalConfirmation);
   const [isModalDeleteOpen, setIsModalDeleteOpen] = useRecoilState(modalDelete);
+  const [majorId, setMajorId] = useState("");
+  
+  console.log(majorId);
+  
 
   const defaultPlaceholder = "Major Name";
 const defaultDataOptions = ["Major Name"];
 
   const { setMajorData, getMajorData } = useMajorData();
-  const { data: majorData, refetch: refecthMajor, isLoading: isLoadingMajor } = useGetMajor();
+  const { data: majorData, refetch: refecthMajor, isLoading: isLoadingMajor } = useGetAllMajor();
 
   useEffect(() => {
     setMajorData(majorData as any);
@@ -56,7 +63,8 @@ const defaultDataOptions = ["Major Name"];
 
 
 
-  const MajorName = majorData?.data.map(item => item.name)
+  const firstMajorName = majorData?.data.map((major) => major.name.toString())[0];
+  console.log(firstMajorName);
 
 
       const [option, setOption] = useState({
@@ -89,9 +97,19 @@ const defaultDataOptions = ["Major Name"];
         { header: 'Action', className: 'border-b rounded-r-md min-w-[100px]' },
       ];
 
-      const handlePageChange = async (page: number) => {
-        setOption((prev) => ({ ...prev, page: page.toString() }));
-        // router.push(`/ruang-diskusi?page=${page}`);
+      // const handlePageChange = async (page: number) => {
+      //   setOption((prev) => ({ ...prev, page: page.toString() }));
+      //   // router.push(`/ruang-diskusi?page=${page}`);
+      // };
+
+      const handleMajorFilter = async (majorName: string) => {
+        const selectedMajor = majorData?.data.find((major) => major.name === majorName);
+        if (selectedMajor) {
+          setMajorId(selectedMajor.id);
+          // handleFacultyFilter(selectedFaculty.id);
+          router.push(`?major_id=${selectedMajor.id}`);
+          refecthMajor();
+        }
       };
 
       if (isLoadingMajor) {
@@ -104,13 +122,15 @@ const defaultDataOptions = ["Major Name"];
         <div>
              <div className="flex justify-between w-full bg-neutral-100 mb-5 mt-4">
         <Dropdown
-          placeholder={MajorName?.[0] || defaultPlaceholder}
-          dataOptions={MajorName || defaultDataOptions}
+        placeholder={firstMajorName || "Program Studi"}
+        dataOptions={majorData?.data.map((major) => major.name)}
           reverse={false}
           textCentre={true}
           icons={<IconArrowDown />}
           shadow={false}
           bold={false}
+          onChange={handleMajorFilter}
+          
         />
         <div className="flex gap-x-2 justify-end">
           <ButtonPlus
@@ -172,16 +192,16 @@ const defaultDataOptions = ["Major Name"];
             );
           })}
         </ReusableTable>
-        <Pagination
+        {/* <Pagination
           onPageChange={handlePageChange}
           // totalPages={Number(data?.meta?.page_size) || 1}
           // currentPage={Number(data?.meta?.page) || 1}
           totalPages={Number(2)}
           currentPage={Number(1)}
-        />
+        /> */}
       </div>
       <Modal
-        children={<ModalTambahMatkul/>}
+        children={<ModalTambahMatkul majorId={majorId}/>}
         lookup={isModalOpen}
         withClose={true}
         onClose={() => setIsModalOpen(false)}

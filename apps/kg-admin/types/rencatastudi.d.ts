@@ -107,6 +107,32 @@ export type TMajorDetailResponse = TMetaResponseSingle<TMajor>;
 // End Major
 
 // Subject
+
+
+
+export type TSubject = {
+  id: string
+  name: string
+  subject_code: string
+  duration_hours: number
+  level: number
+  teacher_id: string
+  indicator: string
+  study_experience: string
+  teaching_materials: string
+  basic_competencies: string
+  tools_needed: string
+  description: string
+  scoring: string
+  credit: number
+  slug: string
+  thumbnail: File | null
+  updated_at: string
+  created_at: string
+  deleted_at: any
+}
+
+
 export type TSubjectItem = {
   id: string;
   name: string;
@@ -121,12 +147,31 @@ export type TSubjectItem = {
   tools_needed: string;
   scoring: string;
   description: string;
-  thumbnail: string;
+  thumbnail: File | null
   credit: number;
   slug: string;
 };
 
+export type TAddSubjectPayload = {
+  name: string
+  subject_code: string
+  duration_hours: number
+  level: number
+  teacher_id: string
+  indicator: string
+  study_experience: string
+  teaching_materials: string
+  basic_competencies: string
+  tools_needed: string
+  description: string
+  scoring: string
+  credit: number
+  major_id: string;
+  thumbnail: File | null
+}
+
 export type TSubjectResponse = TMetaResponse<TSubjectItem>;
+export type TSubjectDetailResponse = TMetaResponseSingle<TSubject>
 
 export type TuseSubjectData = {
   getSubjectData: TSubjectResponse;

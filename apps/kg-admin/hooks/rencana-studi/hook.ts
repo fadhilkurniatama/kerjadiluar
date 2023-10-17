@@ -7,10 +7,12 @@ import {
 import {
   TAddFacultyPayload,
   TAddMajorPayload,
+  TAddSubjectPayload,
   TFacultyDetailResponse,
   TFacultyResponse,
   TMajorDetailResponse,
   TMajorResponse,
+  TSubjectDetailResponse,
   TSubjectResponse,
   TUpdateFacultyPayload,
   TUpdateMajorPayload,
@@ -21,11 +23,13 @@ import {
 import {
   deleteFacultyRequest,
   deleteMajorRequest,
+  getAllMajorRequest,
   getFacultyRequest,
   getMajorRequest,
   getSubjectRequest,
   postFacultyRequest,
   postMajorRequest,
+  postSubjectRequest,
   putFacultyRequest,
   putMajorRequest,
 } from './request';
@@ -102,6 +106,14 @@ export const useGetMajor = (id: string): UseQueryResult<TMajorResponse> => {
   });
 };
 
+export const useGetAllMajor = (): UseQueryResult<TMajorResponse> => {
+  return useQuery({
+    queryKey: ['get-all-major'],
+    queryFn: async () => await getAllMajorRequest(),
+  });
+}
+
+
 export const usePostMajor = (): UseMutationResult<
   TMajorDetailResponse,
   TMetaErrorResponse,
@@ -158,4 +170,16 @@ export const useSubjectData = (): TuseSubjectData => {
     getSubjectData: get,
     setSubjectData: (val) => set(val),
   };
+};
+
+export const usePostSubject = (): UseMutationResult<
+  TSubjectDetailResponse,
+  TMetaErrorResponse,
+  TAddSubjectPayload,
+  unknown
+> => {
+  return useMutation({
+    mutationKey: ['post-subject'],
+    mutationFn: async (payload) => await postSubjectRequest(payload),
+  });
 };

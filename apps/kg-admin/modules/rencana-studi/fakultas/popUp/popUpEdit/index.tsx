@@ -77,6 +77,8 @@ export const ModalPopUpEdit: FC<ModalPopUpEditProps> = ({ facultyData }) => {
             control={control}
             accepted=".jpg"
             label="Gambar"
+            message={errors?.faculty_image?.message?.toString()}
+            status={errors.faculty_image ? 'error' : 'none'}
           />
         </div>
         <div className="w-full"></div>

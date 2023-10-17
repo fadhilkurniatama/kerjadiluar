@@ -114,7 +114,6 @@ export const ModalTambahProdi = ({ facultyId }: { facultyId: string }) => {
             name="name"
             placeholder={'Nama Program'}
             required
-            value='DASD'
             variant="md"
             control={control}
             status={errors.name ? 'error' : 'none'}
@@ -195,7 +194,7 @@ export const ModalTambahProdi = ({ facultyId }: { facultyId: string }) => {
             status={errors.thumbnail ? 'error' : 'none'}
           />
         </div>
-        <div className="w-full"></div>
+       
         <div className="flex pt-5 w-full justify-center">
           <Button
             type="submit"

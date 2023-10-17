@@ -2,7 +2,6 @@ import { useGetLeaderboard } from '../../../hooks/dashboard/leaderboard/hook';
 import { Card } from '../../../components/card/Card';
 import { RequestChart } from '../../../components/chart-user/ChartUser';
 import Dropdown from '../../../components/dropdown/Dropdown';
-import { IconArrowCircleDown } from '../../../components/icons/ic-arrowcircle-down';
 import { IconBoard } from '../../../components/icons/ic-board';
 import { IconBuilding } from '../../../components/icons/ic-building';
 import { IconFilter } from '../../../components/icons/ic-filter';
@@ -32,40 +31,7 @@ const MainDashboard = () => {
   const subjectData = subject?.data;
   const eventData = event?.data.events;
 
-  const options1 = [
-    'Mahasiswa dengan nilai tugas tertinggi',
-    'Mahasiswa dengan poin tertinggi',
-    'Mahasiswa dengan IPK tertinggi',
-    'Mahasiswa dengan IPS tertinggi',
-  ];
-  const options2 = ['Global', 'Fakultas', 'Prodi', 'Semester'];
-
-  const acaraKampusData = [
-    {
-      image: '/assets/pic-jmk.png',
-      title: 'Webinar Cyber Security',
-      dateEven: 'Selasa, 28 Februari 2023',
-      time: 'Pukul 19:00 WIB',
-    },
-    {
-      image: '/assets/pic-jmk.png',
-      title: 'Webinar Cyber Security',
-      dateEven: 'Selasa, 28 Februari 2023',
-      time: 'Pukul 19:00 WIB',
-    },
-    {
-      image: '/assets/pic-jmk.png',
-      title: 'Webinar Cyber Security',
-      dateEven: 'Selasa, 28 Februari 2023',
-      time: 'Pukul 19:00 WIB',
-    },
-    {
-      image: '/assets/pic-jmk.png',
-      title: 'Webinar Cyber Security',
-      dateEven: 'Selasa, 28 Februari 2023',
-      time: 'Pukul 19:00 WIB',
-    },
-  ];
+  const options = ['Global', 'Fakultas', 'Prodi', 'Semester'];
 
   const cardItems = [
     {
@@ -123,7 +89,7 @@ const MainDashboard = () => {
           <div className="flex justify-between">
             <h1 className="font-bold text-lg mb-3">Papan Skor</h1>
             <Dropdown
-              dataOptions={options2}
+              dataOptions={options}
               placeholder="Filter"
               icons={<IconFilter />}
               reverse={true}
@@ -133,16 +99,7 @@ const MainDashboard = () => {
             />
           </div>
           <div className="relative bg-white h-full rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.12)]">
-            <div className="flex flex-col gap-5 p-5">
-              <Dropdown
-                dataOptions={options1}
-                placeholder="Mahasiwa dengan nilai tugas tertinggi"
-                icons={<IconArrowCircleDown />}
-                reverse={false}
-                textCentre={false}
-                shadow={false}
-                bold={false}
-              />
+            <div className="p-5">
               <div className="max-h-96 overflow-y-scroll no-scrollbar">
                 <Table>
                   {leaderboardData?.map(

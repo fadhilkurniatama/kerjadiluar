@@ -9,8 +9,6 @@ import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 export const RelatedGlimpseKnowledgeCard: FC<any> = ({
   data,
 }): ReactElement => {
-  console.log(data);
-
   const filterDate = data?.created_at.slice(0, 10);
   const dateStr = filterDate?.replace(/-/g, '/');
 

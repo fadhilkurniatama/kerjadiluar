@@ -8,7 +8,7 @@ import { IconEdit } from "../../../components/icons/ic-edit";
 import { IconDelete } from "../../../components/icons/ic-delete";
 import { IconLock } from "../../../components/icons/ic-lock";
 import { ModalTambahProdi } from "./modalTambahProdi";
-import { modalBerhasil, modalConfirmation, modalDelete, modalOpenState } from "../../../recoil/atoms/rencana-studi";
+import { modalBerhasil, modalConfirmation, modalDelete, modalEdit, modalOpenState } from "../../../recoil/atoms/rencana-studi";
 import { useRecoilState } from "recoil";
 import { Modal } from "../../../components/popup/modal";
 import Searchbar from "../../../components/searchbar/Searchbar";
@@ -22,6 +22,8 @@ import { useFacultyData, useGetFaculty, useGetMajor, useMajorData } from "../../
 import { useUser } from "apps/kg-admin/hooks/user/hook";
 import { user } from "@nextui-org/react";
 import { useRouter } from "next/navigation";
+import { ModalEditProdi } from "./popUp/popUpEdit";
+import { TMajorItem } from "apps/kg-admin/types/rencatastudi";
 
 export const ProgramStudiSection = () => {
   const router = useRouter();
@@ -29,6 +31,21 @@ export const ProgramStudiSection = () => {
   const [isModalBerhasilOpen, setIsModalBerhasilOpen] = useRecoilState(modalBerhasil);
   const [isModalConfirmOpen, setIsModalConfirmOpen] = useRecoilState(modalConfirmation);
   const [isModalDeleteOpen, setIsModalDeleteOpen] = useRecoilState(modalDelete);
+  const [isModalEditOpen, setIsModalEditOpen] = useRecoilState(modalEdit);
+  const [majorId, setMajorId] = useState("");
+  const [majorDataState, setMajorDataState] = useState<TMajorItem>({
+    id: "",
+    faculty_id: "",
+  name: "",
+  degree: "",
+  major_head_id: "",
+  description: "",
+  thumbnail: null,
+  slug: "",
+  subject_count: 0,
+  total_credit: 0,
+  });
+  
 
 
   
@@ -208,10 +225,13 @@ const defaultDataOptions = ["Faculty Name"];
                 </td>
                 <td>
                   <div className="flex justify-center gap-3 mx-6">
-                    <Button type="button">
+                    <Button type="button" onClick={() => {setIsModalEditOpen(true)
+                    setMajorDataState(data)
+                    }}>
                       <IconEdit />
                     </Button>
-                    <Button  type="button" onClick={() => setIsModalDeleteOpen(true)}>
+                    <Button  type="button" onClick={() => {setIsModalDeleteOpen(true)
+                    setMajorId(data.id)}}>
                       <IconDelete />
                     </Button>
                     <Button  type="button" onClick={() => setIsModalConfirmOpen(true)}>
@@ -246,6 +266,12 @@ const defaultDataOptions = ["Faculty Name"];
         withClose={true}
         onClose={() => setIsModalBerhasilOpen(false)}
         />
+           <Modal 
+        children={<ModalEditProdi majorData={majorDataState} /> }
+        lookup={isModalEditOpen}
+        withClose={true}
+        onClose={() => setIsModalEditOpen(false)}
+        />
          <Modal 
         children={<ModalPopUpConfirmation /> }
         lookup={isModalConfirmOpen}
@@ -253,11 +279,12 @@ const defaultDataOptions = ["Faculty Name"];
         onClose={() => setIsModalConfirmOpen(false)}
         />
         <Modal 
-        children={<ModalPopUpDelete jumlahProdi={3} jumlahMatkul={18}  /> }
+        children={<ModalPopUpDelete jumlahProdi={3} jumlahMatkul={18} major_id={majorId} /> }
         lookup={isModalDeleteOpen}
         withClose={true}
         onClose={() => setIsModalDeleteOpen(false)}
         />
+       
         </div>
     )
 }

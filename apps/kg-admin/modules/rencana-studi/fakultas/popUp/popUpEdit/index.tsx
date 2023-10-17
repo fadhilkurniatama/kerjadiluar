@@ -85,7 +85,7 @@ export const ModalPopUpEdit: FC<ModalPopUpEditProps> = ({ facultyData }) => {
             type="submit"
             className="py-2.5 px-24 min-w-[122px] text-sm font-bold transition-colors ease-in-out relative z-10 rounded-md duration-300 flex items-center justify-center gap-2 bg-blue-base text-white hover:border-version2-300"
           >
-            Tambah
+            Ubah
           </Button>
         </div>
       </div>

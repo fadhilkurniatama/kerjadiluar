@@ -41,7 +41,7 @@ export const ModalPopUpDelete: FC<ModalPopUpDeleteProps> = ({
         <Image src="/assets/ic-trash.svg" alt="image-popup" width={30} height={30} />
         <p className="font-bold">Peringatan</p>
         <p>Semua item pada fakultas akan terhapus, Apakah anda ingin menghapus item ini?</p>
-        <p>Terdapat <span className='font-bold'>{jumlahProdi}</span> Prodi, <span className='font-bold'>{jumlahMatkul}</span> Mata Kuliah</p>
+        <p>Terdapat <span className='font-bold'>{jumlahProdi}</span> Prodi</p>
       </div>
       <form>
       <div className="flex gap-4 pt-5 w-full justify-center">

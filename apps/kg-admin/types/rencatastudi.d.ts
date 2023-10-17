@@ -18,7 +18,7 @@ export type TAddFacultyPayload = {
 };
 
 export type TUpdateFacultyPayload = {
-  name?: string;
+  name: string;
   thumbnail?: File;
 };
 
@@ -54,7 +54,7 @@ export type TMajor = {
   major_head_id: string;
   faculty_id: string;
   slug: string;
-  thumbnail: string;
+  thumbnail: File | null;
   updated_at: string;
   created_at: string;
   deleted_at: any;
@@ -69,6 +69,19 @@ export type TAddMajorPayload = {
   thumbnail: File;
 };
 
+export type TUpdateMajorPayload = {
+  faculty_id?: string;
+  name?: string;
+  degree?: string;
+  major_head_id?: string;
+  description?: string;
+  thumbnail?: File;
+};
+
+export type TDeleteMajorPayload = {
+  major_id: string;
+};
+
 
 export type TMajorItem = {
   id: string;
@@ -77,7 +90,7 @@ export type TMajorItem = {
   degree: string;
   major_head_id: string;
   description: string;
-  thumbnail: string;
+  thumbnail?: File | null;
   slug: string;
   subject_count: number;
   total_credit: number;
@@ -89,7 +102,7 @@ export type TuseMajorData = {
 };
 
 export type TMajorResponse = TMetaResponse<TMajorItem>;
-export type TMajorDetailResponse = TMetaResponse<TMajor>;
+export type TMajorDetailResponse = TMetaResponseSingle<TMajor>;
 
 // End Major
 

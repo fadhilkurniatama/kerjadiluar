@@ -13,18 +13,21 @@ import {
   TMajorResponse,
   TSubjectResponse,
   TUpdateFacultyPayload,
+  TUpdateMajorPayload,
   TuseFacultyData,
   TuseMajorData,
   TuseSubjectData,
 } from '../../types/rencatastudi';
 import {
   deleteFacultyRequest,
+  deleteMajorRequest,
   getFacultyRequest,
   getMajorRequest,
   getSubjectRequest,
   postFacultyRequest,
   postMajorRequest,
   putFacultyRequest,
+  putMajorRequest,
 } from './request';
 import { useRecoilState } from 'recoil';
 import {
@@ -108,6 +111,29 @@ export const usePostMajor = (): UseMutationResult<
   return useMutation({
     mutationKey: ['post-major'],
     mutationFn: async (payload) => await postMajorRequest(payload),
+  });
+};
+
+export const usePutMajor = (
+  major_id: string
+): UseMutationResult<
+  TMajorDetailResponse,
+  TMetaErrorResponse,
+  TUpdateMajorPayload,
+  unknown
+> => {
+  console.log(major_id);
+  return useMutation({
+    mutationKey: ['put-major', major_id],
+    mutationFn: async (payload) => await putMajorRequest(major_id, payload),
+  });
+};
+
+export const useDeleteMajor = (): any => {
+  return useMutation({
+    mutationKey: ['delete-major'],
+    mutationFn: async (major_id: string) =>
+      await deleteMajorRequest(major_id),
   });
 };
 

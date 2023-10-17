@@ -100,6 +100,7 @@ export type TextInput = {
   value?: string;
   readonly?: boolean;
   hidden?: boolean;
+  required?: boolean;
   onChange?: (event: string) => void;
 };
 

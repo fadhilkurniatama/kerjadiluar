@@ -67,25 +67,27 @@ export const ModalTambahProdi = ({ facultyId }: { facultyId: string }) => {
     resolver: zodResolver(validationAddMajor),
     mode: 'all',
     defaultValues: {
-      major_name: '',
-      degree_name: '',
+      name: '',
+      degree: '',
       description: '',
-      major_image: null,
+      thumbnail: null,
     },
   });
 
   const onSubmit = handleSubmit((data) => {
+    console.log(data);
+    
     const formData = new FormData();
     if (!facultyId) {
       formData.append('faculty_id', firstFacultyId || '');
     } else {
       formData.append('faculty_id', facultyId);
     }
-    formData.append('name', data.major_name);
-    formData.append('degree', data.degree_name);
+    formData.append('name', data.name);
+    formData.append('degree', data.degree);
     formData.append('major_head_id', selectedTeacherId);
     formData.append('description', data.description);
-    formData.append(`thumbnail`, data.major_image[0]);
+    formData.append(`thumbnail`, data.thumbnail[0]);
 
     try {
       mutate(formData as unknown as TAddMajorPayload, {
@@ -109,23 +111,24 @@ export const ModalTambahProdi = ({ facultyId }: { facultyId: string }) => {
         <div className="w-full pb-3 flex flex-col gap-y-4 font">
           <TextField
             label="Nama Program Studi"
-            name="major_name"
+            name="name"
             placeholder={'Nama Program'}
             required
+            value='DASD'
             variant="md"
             control={control}
-            status={errors.major_name ? 'error' : 'none'}
-            message={errors.major_name?.message}
+            status={errors.name ? 'error' : 'none'}
+            message={errors.name?.message}
           />
           <TextField
             label="Degree"
-            name="degree_name"
+            name="degree"
             placeholder={'Degree'}
             required
             variant="md"
             control={control}
-            status={errors.degree_name ? 'error' : 'none'}
-            message={errors.degree_name?.message}
+            status={errors.degree ? 'error' : 'none'}
+            message={errors.degree?.message}
           />
           <div className='flex flex-col gap-y-2'>
           <label
@@ -163,6 +166,9 @@ export const ModalTambahProdi = ({ facultyId }: { facultyId: string }) => {
             name="description"
             placeholder={'Deskripsi'}
             required
+            isTextArea
+            textAreaRow={4}
+            className='p-2 rounded-md'
             variant="md"
             control={control}
             status={errors.description ? 'error' : 'none'}
@@ -180,13 +186,13 @@ export const ModalTambahProdi = ({ facultyId }: { facultyId: string }) => {
             message={errors.faculty_name?.message}
           /> */}
           <UploadField
-            name="major_image"
+            name="thumbnail"
             variant="md"
             control={control}
             accepted=".jpg"
             label="Gambar"
-            message={errors?.major_image?.message?.toString()}
-            status={errors.major_image ? 'error' : 'none'}
+            message={errors?.thumbnail?.message?.toString()}
+            status={errors.thumbnail ? 'error' : 'none'}
           />
         </div>
         <div className="w-full"></div>

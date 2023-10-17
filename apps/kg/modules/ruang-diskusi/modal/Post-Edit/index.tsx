@@ -26,6 +26,9 @@ import {
 import { DraggableImageInput } from '../../../../components/draggableImageInput';
 import { IoAddCircleOutline } from 'react-icons/io5';
 import { AiOutlineCloseCircle } from 'react-icons/ai';
+type ImagesError = {
+  message: string;
+}[];
 
 export const PostEditModal: FC = (): ReactElement => {
   const getSelectedPostId = useRecoilValue(selectedPostId);
@@ -55,7 +58,21 @@ export const PostEditModal: FC = (): ReactElement => {
       .min(5, { message: 'Min. 5 Karakter' })
       .max(250, { message: 'Maks. 250 Karakter' }),
     content: z.string().max(1000, { message: 'Isi diskusi melebihi batas' }),
-    images: z.any().optional(),
+    images: z
+      .array(
+        z
+          .any()
+          .refine(
+            (files: File) =>
+              files !== undefined && files?.size <= MAX_FILE_SIZE,
+            'Ukuran maksimum adalah 3mb.'
+          )
+          .refine(
+            (files: File) => ACCEPTED_MEDIA_TYPES.includes(files?.type),
+            'hanya menerima .jpg, .jpeg, .png, .webp, dan .mp4.'
+          )
+      )
+      .optional(),
     imagesToDelete: z.any().optional(),
   });
 
@@ -237,6 +254,14 @@ export const PostEditModal: FC = (): ReactElement => {
                   status={errors.images ? 'error' : undefined}
                 />
               )}
+              {errors.images &&
+                (errors.images as ImagesError).map((error, index) =>
+                  error && error.message ? (
+                    <p key={index} className="mt-2 mb-4 text-xs text-red-500">
+                      {error.message}
+                    </p>
+                  ) : null
+                )}
             </section>
           </section>
           <p className="mt-2 mb-4 text-xs text-neutral-400 text-left">

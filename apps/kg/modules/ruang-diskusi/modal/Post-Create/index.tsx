@@ -1,4 +1,4 @@
-import { FC, ReactElement } from 'react';
+import { FC, ReactElement, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -16,6 +16,10 @@ import { useCreateDiscussion } from '../../../../hooks/ruang-diskusi/hooks';
 import { TDiscussionPayload } from '../../../../types/ruang-diskusi';
 import { useQueryClient } from '@tanstack/react-query';
 import { DraggableImageInput } from '../../../../components/draggableImageInput';
+
+type ImagesError = {
+  message: string;
+}[];
 
 export const PostCreateModal: FC = (): ReactElement => {
   type ValidationSchema = z.infer<typeof validationSchema>;
@@ -59,6 +63,7 @@ export const PostCreateModal: FC = (): ReactElement => {
     control,
     handleSubmit,
     reset,
+    setValue,
     formState: { isValid, errors },
   } = useForm<ValidationSchema>({
     resolver: zodResolver(validationSchema),
@@ -97,6 +102,7 @@ export const PostCreateModal: FC = (): ReactElement => {
     }
   });
 
+  console.log(errors);
   return (
     <section className="bg-neutral-50 min-w-[200px] w-[500px] p-3 md:p-5">
       <header className=" flex justify-center border-b-[0.5px] pt-2 pb-4 border-neutral-300  relative">
@@ -154,9 +160,15 @@ export const PostCreateModal: FC = (): ReactElement => {
               />
             </section>
           </section>
-          <p className="mt-2 mb-4 text-xs text-neutral-400">
-            {errors.images && errors.images.message}
-          </p>
+          {errors.images &&
+            (errors.images as ImagesError).map((error, index) =>
+              error && error.message ? (
+                <p key={index} className="mt-2 mb-4 text-xs text-red-500">
+                  {error.message}
+                </p>
+              ) : null
+            )}
+
           <section className="grid mt-2 place-items-end">
             <Button
               disabled={!isValid}

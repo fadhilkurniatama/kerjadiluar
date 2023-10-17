@@ -26,9 +26,16 @@ import {
 } from '../../../../hooks/ruang-diskusi/hooks';
 import { useQueryClient } from '@tanstack/react-query';
 // import { TPostEditProps } from './type';
-import { TCommentResponse } from '../../../../types/ruang-diskusi';
+import {
+  TCommentResponse,
+  TCommentsPayload,
+} from '../../../../types/ruang-diskusi';
 import { TPostEditCommentProps } from './types';
 import { DraggableImageInput } from '../../../../components/draggableImageInput';
+
+type ImagesError = {
+  message: string;
+}[];
 
 export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
   type,
@@ -69,28 +76,33 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
   const setOptionOpen = useSetRecoilState(isModalOpen);
 
   const validationSchema = z.object({
-    content: z.string().max(1000, { message: 'Isi diskusi melebihi batas' }),
+    content: z
+      .string()
+      .max(1000, { message: 'Isi diskusi melebihi batas' })
+      .min(1, { message: 'Isi diskusi harus diisi' }),
     image: z
-      .any()
-      .nullable()
-      .refine((files) => {
-        if (files === null || files === undefined) {
-          return true;
-        }
-        if (files.size > MAX_FILE_SIZE) {
-          throw new Error('Ukuran maksimum adalah 3mb.');
-        }
-        if (!ACCEPTED_MEDIA_TYPES.includes(files.type)) {
-          throw new Error('Hanya menerima .jpg, .jpeg, .png, .webp, dan .mp4.');
-        }
-        return true;
-      }),
+      .array(
+        z
+          .any()
+          .refine(
+            (files: File) =>
+              files !== undefined && files?.size <= MAX_FILE_SIZE,
+            'Ukuran maksimum adalah 3mb.'
+          )
+          .refine(
+            (files: File) => ACCEPTED_MEDIA_TYPES.includes(files?.type),
+            'hanya menerima .jpg, .jpeg, .png, .webp, dan .mp4.'
+          )
+      )
+      .optional(),
   });
 
   const {
     control,
     handleSubmit,
     reset,
+    getValues,
+    watch,
     formState: { isValid, errors },
   } = useForm<ValidationSchema>({
     resolver: zodResolver(validationSchema),
@@ -100,24 +112,29 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
         type === 'comment'
           ? selectedCommentData?.content
           : selectedReplyData?.content,
-      image:
-        type === 'comment'
-          ? selectedCommentData?.image
-          : selectedReplyData?.image,
+      image: undefined,
     },
   });
+  const watchImage = watch('image');
 
   const onSubmit = handleSubmit(async (data) => {
+    const formData = new FormData();
+
+    formData.append('content', data.content);
+
+    if (data.image) {
+      formData.append(`image`, data.image[0]);
+    }
     try {
       type === 'comment'
-        ? mutate(data, {
+        ? await mutate(formData as unknown as TCommentsPayload, {
             onSuccess: () => {
               queryClient.invalidateQueries(['comment-get-by-id']);
               setOptionOpen(false);
               reset(data);
             },
           })
-        : mutateReply(data, {
+        : await mutateReply(formData as unknown as TCommentsPayload, {
             onSuccess: () => {
               queryClient.invalidateQueries(['comment-get-by-id']);
               setOptionOpen(false);
@@ -162,39 +179,77 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
             <section className="border-[1px] p-2 -mt-2 border-neutral-300 rounded-md flex flex-col justify-center items-center m-4 gap-2">
               {selectedCommentData?.image ||
               (selectedReplyData?.image && !isEdit) ? (
-                <div
-                  className="w-full flex gap-2 flex-wrap min-h-[200px] justify-center"
-                  onClick={() => setIsEdit(true)}
-                >
-                  <Image
-                    src={
-                      type === 'comment'
-                        ? selectedCommentData?.image
-                        : selectedReplyData?.image
-                    }
-                    alt="image"
-                    width={0}
-                    height={0}
-                    sizes="100vw"
-                    style={{
-                      marginBottom: '10px',
-
-                      maxWidth: '400px',
-                      width: '45%',
-                      height: 'auto',
-                    }}
+                watchImage === undefined || watchImage === null ? (
+                  <div
+                    className="w-full flex gap-2 flex-wrap min-h-[200px] justify-center"
+                    onClick={() => setIsEdit(true)}
+                  >
+                    <div className="relative w-full h-32 my-2 overflow-hidden rounded-lg shadow-md">
+                      <Image
+                        src={
+                          type === 'comment'
+                            ? selectedCommentData?.image
+                            : selectedReplyData?.image
+                        }
+                        alt="image"
+                        width={0}
+                        height={0}
+                        sizes="100vw"
+                        fill={true}
+                        style={{ objectFit: 'cover' }}
+                      />
+                    </div>
+                    <DraggableImageInput
+                      className="border-none min-h-[80px]"
+                      name={'image'}
+                      variant={'lg'}
+                      control={control}
+                      status={errors.image ? 'error' : undefined}
+                    />
+                  </div>
+                ) : errors.image ? (
+                  <DraggableImageInput
+                    className="border-none min-h-[80px]"
+                    name={'image'}
+                    variant={'lg'}
+                    control={control}
+                    status={errors.image ? 'error' : undefined}
+                  />
+                ) : (
+                  <div className="relative w-full h-32 my-2 overflow-hidden rounded-lg shadow-md">
+                    <div className="w-full">
+                      <Image
+                        src={URL.createObjectURL(watchImage[0])}
+                        alt="image"
+                        width={0}
+                        height={0}
+                        sizes="100vw"
+                        fill={true}
+                        style={{ objectFit: 'cover' }}
+                      />
+                    </div>
+                  </div>
+                )
+              ) : (
+                <div>
+                  <DraggableImageInput
+                    className="border-none min-h-[80px]"
+                    name={'image'}
+                    variant={'lg'}
+                    control={control}
+                    status={errors.image ? 'error' : undefined}
                   />
                 </div>
-              ) : (
-                <DraggableImageInput
-                  className="border-none min-h-[80px]"
-                  name={'image'}
-                  variant={'lg'}
-                  control={control}
-                  status={errors.image ? 'error' : undefined}
-                />
               )}
             </section>
+            {errors.image &&
+              (errors.image as ImagesError).map((error, index) =>
+                error && error.message ? (
+                  <p key={index} className="m-4 text-xs text-red-500">
+                    {error.message}
+                  </p>
+                ) : null
+              )}
           </section>
           <p className="mt-2 mb-4 text-xs text-neutral-400 text-left">
             Maks. 1000 karakter

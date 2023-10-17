@@ -149,7 +149,7 @@ export const UpdateComment = async (
     headers: {
       'Content-Type': 'multipart/form-data',
     },
-    data: serialize(payload),
+    data: payload,
   });
   return data;
 };
@@ -218,7 +218,7 @@ export const UpdateReply = async (
     headers: {
       'Content-Type': 'multipart/form-data',
     },
-    data: serialize(payload),
+    data: payload,
   });
   return data;
 };

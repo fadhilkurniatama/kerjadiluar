@@ -1,8 +1,13 @@
+'use client';
 import React from 'react';
 import Breadcrumb from '../../../components/breadcrumb/Breadcrumb';
 import Matakuliah from '../../../components/mk/Matakuliah';
+import { useGetSubject } from '../../../hooks/rencana-studi/hook';
+import { TSubjectItem } from '../../../types/rencatastudi';
 
 const MatakuliahDashboard = () => {
+  const { data: subject } = useGetSubject();
+  const subjectData = subject?.data;
   const mkPageBC = [
     {
       name: 'Dashboard',
@@ -14,70 +19,20 @@ const MatakuliahDashboard = () => {
     },
   ];
 
-  const mkData = [
-    {
-      image: '/assets/pic-mk.png',
-      total_student: 322,
-      title: 'Manajemen Keungan',
-      desc: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum maxime atque natus alias necessitatibus ducimus minima architecto mollitia pariatur, sapiente sit. Corporis minima quia aliquam asperiores labore molestias magni, fugit consequatur voluptate?',
-    },
-    {
-      image: '/assets/pic-mk.png',
-      total_student: 322,
-      title: 'Manajemen Keungan',
-      desc: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum maxime atque natus alias necessitatibus ducimus minima architecto mollitia pariatur, sapiente sit. Corporis minima quia aliquam asperiores labore molestias magni, fugit consequatur voluptate?',
-    },
-    {
-      image: '/assets/pic-mk.png',
-      total_student: 322,
-      title: 'Manajemen Keungan',
-      desc: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum maxime atque natus alias necessitatibus ducimus minima architecto mollitia pariatur, sapiente sit. Corporis minima quia aliquam asperiores labore molestias magni, fugit consequatur voluptate?',
-    },
-    {
-      image: '/assets/pic-mk.png',
-      total_student: 322,
-      title: 'Manajemen Keungan',
-      desc: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum maxime atque natus alias necessitatibus ducimus minima architecto mollitia pariatur, sapiente sit. Corporis minima quia aliquam asperiores labore molestias magni, fugit consequatur voluptate?',
-    },
-    {
-      image: '/assets/pic-mk.png',
-      total_student: 322,
-      title: 'Manajemen Keungan',
-      desc: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum maxime atque natus alias necessitatibus ducimus minima architecto mollitia pariatur, sapiente sit. Corporis minima quia aliquam asperiores labore molestias magni, fugit consequatur voluptate?',
-    },
-    {
-      image: '/assets/pic-mk.png',
-      total_student: 322,
-      title: 'Manajemen Keungan',
-      desc: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum maxime atque natus alias necessitatibus ducimus minima architecto mollitia pariatur, sapiente sit. Corporis minima quia aliquam asperiores labore molestias magni, fugit consequatur voluptate?',
-    },
-    {
-      image: '/assets/pic-mk.png',
-      total_student: 322,
-      title: 'Manajemen Keungan',
-      desc: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum maxime atque natus alias necessitatibus ducimus minima architecto mollitia pariatur, sapiente sit. Corporis minima quia aliquam asperiores labore molestias magni, fugit consequatur voluptate?',
-    },
-    {
-      image: '/assets/pic-mk.png',
-      total_student: 322,
-      title: 'Manajemen Keungan',
-      desc: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum maxime atque natus alias necessitatibus ducimus minima architecto mollitia pariatur, sapiente sit. Corporis minima quia aliquam asperiores labore molestias magni, fugit consequatur voluptate?',
-    },
-  ];
   return (
     <div>
       <Breadcrumb items={mkPageBC} />
       <div className="grid grid-cols-3 gap-10 mt-12">
-        {mkData.map((mk, i) => (
+        {subjectData?.map((mk: TSubjectItem, i: number) => (
           <div
             key={i}
             className="bg-white p-4 rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.12)]"
           >
             <Matakuliah
-              image={mk.image}
-              total_student={mk.total_student}
-              title={mk.title}
-              desc={mk.desc}
+              image={mk.thumbnail}
+              total_student={mk.credit}
+              title={mk.name}
+              desc={mk.description}
             />
           </div>
         ))}

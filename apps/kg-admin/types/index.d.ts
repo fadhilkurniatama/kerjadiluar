@@ -1,7 +1,6 @@
 import { ReactNode } from 'react';
 import { User } from 'next-auth';
 import { TMetaResponse, TMetaResponseSingle } from './Meta';
-import { StaticImageData } from 'next/image';
 
 type dataSidebar = {
   title: string;
@@ -30,6 +29,14 @@ export type TJadwalMk = {
   dateEven: string;
   time: string;
   position: 'vert' | 'hor';
+};
+
+export type TArticleItem = {
+  id: string;
+  title: string;
+  content: string;
+  category_id: string;
+  tags: Array<{ tag: string }>;
 };
 
 export type TArticleItem = {

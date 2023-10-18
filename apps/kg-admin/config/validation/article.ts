@@ -7,7 +7,7 @@ const ACCEPTED_IMAGE_TYPES = [
   'image/webp',
   'image/png',
 ];
-export const validationAddArticle = z.object({
+export const validationArticle = z.object({
   title: z.string().min(1, { message: 'Judul Harus Diisi' }),
   tags: z.string().min(1, { message: 'Tag harus diisi' }),
   category: z.string().min(1, { message: 'Penulis Harus Diisi' }),

@@ -1,6 +1,6 @@
 'use client';
 import { z } from 'zod';
-import { validationAddArticle } from '../../../config/validation/addarticle';
+import { validationArticle } from '../../../config/validation/article';
 import { FC, ReactElement, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -23,8 +23,9 @@ import InputBadge from '../../../components/badge';
 export const AddArticleModule: FC = (): ReactElement => {
   const { mutate, isLoading } = useCreateDiscussion();
   const queryClient = useQueryClient();
-  type ValidationSchema = z.infer<typeof validationAddArticle>;
+  type ValidationSchema = z.infer<typeof validationArticle>;
   const [editorValue, setEditorValue] = useState('');
+  console.log(editorValue);
 
   const router = useRouter();
   const optionCategory = [
@@ -48,14 +49,14 @@ export const AddArticleModule: FC = (): ReactElement => {
     formState: { isValid, errors },
     reset,
   } = useForm<ValidationSchema>({
-    resolver: zodResolver(validationAddArticle),
+    resolver: zodResolver(validationArticle),
     mode: 'all',
     defaultValues: {
       blog_image: undefined,
       title: '',
       tags: '',
       category: '',
-      content: editorValue,
+      content: '',
     },
   });
 
@@ -66,7 +67,7 @@ export const AddArticleModule: FC = (): ReactElement => {
     formData.append('blog_image', data.blog_image);
     formData.append('tags', data.tags);
     formData.append('penulis', data.category);
-    formData.append('content', data.content);
+    formData.append('content', editorValue);
     try {
       mutate(formData, {
         onSuccess: () => {

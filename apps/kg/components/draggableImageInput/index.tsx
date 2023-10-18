@@ -12,6 +12,7 @@ export const DraggableImageInput = <T extends FieldValues>(
   props: TDraggableImageInputProps<T>
 ): ReactElement => {
   const { field } = useController(props);
+  console.log('field', field);
   const [files, setFiles] = useState<Array<File>>([]);
   const [type, setType] = useState<string>('');
   const [getNames, setNames] = useState<Array<string>>([]);
@@ -63,7 +64,8 @@ export const DraggableImageInput = <T extends FieldValues>(
     >
       {files.map((file, index) => (
         <div key={index} className="relative w-full">
-          {ACCEPTED_IMAGE_TYPES.includes(file.type) ? (
+          {ACCEPTED_IMAGE_TYPES.includes(file.type) &&
+          field.value !== undefined ? (
             <div key={index} className="m-2 w-full">
               <div className="relative mx-auto w-full h-32 overflow-hidden rounded-lg shadow-md">
                 <Image
@@ -90,7 +92,7 @@ export const DraggableImageInput = <T extends FieldValues>(
               height={400}
               src={URL.createObjectURL(file)}
             />
-          ) : (
+          ) : field.value !== undefined ? (
             <div key={index} className="m-2 w-full">
               <div className="relative mx-auto w-full p-2 overflow-hidden rounded-lg shadow-md ">
                 <p> {getNames[index]}</p>
@@ -102,10 +104,10 @@ export const DraggableImageInput = <T extends FieldValues>(
                 <AiOutlineCloseCircle color="#e63a3a" size={20} />
               </div>
             </div>
-          )}
+          ) : null}
         </div>
       ))}
-      {files.length === 0 && (
+      {field.value === undefined && (
         <div
           className={`flex flex-col items-center w-full px-4 py-6 bg-[#F5F5F5] dark:bg-transparent rounded-lg hover:text-white ${props.labelStyle}`}
         >

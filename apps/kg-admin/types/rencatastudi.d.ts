@@ -170,6 +170,10 @@ export type TAddSubjectPayload = {
   thumbnail: File | null
 }
 
+export type TDeleteSubjectPayload = {
+  subject_id: string;
+};
+
 export type TSubjectResponse = TMetaResponse<TSubjectItem>;
 export type TSubjectDetailResponse = TMetaResponseSingle<TSubject>
 

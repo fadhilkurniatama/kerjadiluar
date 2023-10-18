@@ -56,7 +56,7 @@ export const deleteFacultyRequest = async (
 //  }
 
 export const getMajorRequest = async (id: string): Promise<TMajorResponse> => {
-    const { data } = await api.get(`v1/major?faculty_id=${id}`);
+    const { data } = await api.get(`v1/major/${id}`);
     return data;
   };
 
@@ -124,6 +124,19 @@ export const getMajorRequest = async (id: string): Promise<TMajorResponse> => {
         "Content-Type": "multipart/form-data",
       },
       data: payload,
+    })
+    return data;
+  };
+
+  export const deleteSubjectRequest = async (
+    subject_id: string
+  ): Promise<TMajorResponse> => {
+    const { data } = await api({
+      method: "delete",
+      url: `v1/subject/${subject_id}`,
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
     })
     return data;
   };

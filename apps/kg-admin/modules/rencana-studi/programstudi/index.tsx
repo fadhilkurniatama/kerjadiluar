@@ -34,8 +34,8 @@ export const ProgramStudiSection = () => {
   const [isModalEditOpen, setIsModalEditOpen] = useRecoilState(modalEdit);
   const [majorId, setMajorId] = useState("");
   const [majorDataState, setMajorDataState] = useState<TMajorItem>({
-    id: "",
-    faculty_id: "",
+  id: "",
+  faculty_id: "",
   name: "",
   degree: "",
   major_head_id: "",
@@ -144,7 +144,7 @@ const defaultDataOptions = ["Faculty Name"];
         if (selectedFaculty) {
           setFacultyId(selectedFaculty.id);
           // handleFacultyFilter(selectedFaculty.id);
-          // router.push(`?faculty_id=${selectedFaculty.id}`);
+          // router.push(`/rencana-studi/major/${selectedFaculty.id}`);
           refecthMajor();
         }
       };

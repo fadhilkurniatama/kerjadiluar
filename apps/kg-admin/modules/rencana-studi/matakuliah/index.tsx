@@ -32,6 +32,7 @@ export const MataKuliahSection = () => {
   const [isModalConfirmOpen, setIsModalConfirmOpen] = useRecoilState(modalConfirmation);
   const [isModalDeleteOpen, setIsModalDeleteOpen] = useRecoilState(modalDelete);
   const [majorId, setMajorId] = useState("");
+  const [subjectId, setSubjectId] = useState("");
   
   console.log(majorId);
   
@@ -180,7 +181,9 @@ const defaultDataOptions = ["Major Name"];
                     <Button type="button">
                       <IconEdit />
                     </Button>
-                    <Button  type="button" onClick={() => setIsModalDeleteOpen(true)}>
+                    <Button  type="button" onClick={() => {setIsModalDeleteOpen(true)
+                    setSubjectId(data.id)
+                    }}>
                       <IconDelete />
                     </Button>
                     <Button  type="button" onClick={() => setIsModalConfirmOpen(true)}>
@@ -219,7 +222,7 @@ const defaultDataOptions = ["Major Name"];
         onClose={() => setIsModalConfirmOpen(false)}
         />
         <Modal 
-        children={<ModalPopUpDelete jumlahProdi={3} jumlahMatkul={18}  /> }
+        children={<ModalPopUpDelete jumlahProdi={3} jumlahMatkul={18} subjectId={subjectId} /> }
         lookup={isModalDeleteOpen}
         withClose={true}
         onClose={() => setIsModalDeleteOpen(false)}

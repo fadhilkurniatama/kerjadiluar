@@ -23,6 +23,7 @@ import {
 import {
   deleteFacultyRequest,
   deleteMajorRequest,
+  deleteSubjectRequest,
   getAllMajorRequest,
   getFacultyRequest,
   getMajorRequest,
@@ -101,7 +102,7 @@ export const useDeleteFaculty = (): any => {
 
 export const useGetMajor = (id: string): UseQueryResult<TMajorResponse> => {
   return useQuery({
-    queryKey: ['get-major'],
+    queryKey: ['get-major', id],
     queryFn: async () => await getMajorRequest(id),
   });
 };
@@ -181,5 +182,13 @@ export const usePostSubject = (): UseMutationResult<
   return useMutation({
     mutationKey: ['post-subject'],
     mutationFn: async (payload) => await postSubjectRequest(payload),
+  });
+};
+
+export const useDeleteSubject = (): any => {
+  return useMutation({
+    mutationKey: ['delete-subject'],
+    mutationFn: async (subject_id: string) =>
+      await deleteSubjectRequest(subject_id),
   });
 };

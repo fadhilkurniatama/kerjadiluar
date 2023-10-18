@@ -44,7 +44,7 @@ const CountdownTimer: React.FC<TCountdownTimer> = ({
     return () => {
       clearInterval(timerInterval);
     };
-  }, [remainingTime, setGlobalRemaingTime]);
+  }, [remainingTime]);
 
   return (
     <div className="flex justify-center md:justify-start">

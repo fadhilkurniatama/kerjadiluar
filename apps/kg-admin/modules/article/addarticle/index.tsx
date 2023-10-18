@@ -18,6 +18,7 @@ import 'froala-editor/css/froala_editor.pkgd.min.css';
 import { useCreateDiscussion } from '../../../hooks/article/addarticle/hooks';
 import { useQueryClient } from '@tanstack/react-query';
 import FroalaEditorView from 'react-froala-wysiwyg/FroalaEditorView';
+import InputBadge from '../../../components/badge';
 
 export const AddArticleModule: FC = (): ReactElement => {
   const { mutate, isLoading } = useCreateDiscussion();
@@ -115,7 +116,9 @@ export const AddArticleModule: FC = (): ReactElement => {
                   className="outline outline-none focus:outline-none !border-2 !border-grey-200"
                   message={errors.tags?.message}
                   status={errors.tags ? 'error' : 'none'}
+                  value="test"
                 />
+                {/* <InputBadge>Test</InputBadge> */}
                 {/* <Badges
                   badges={['#tags1', '#tags2', '#tags3']}
                   inputValue={''}

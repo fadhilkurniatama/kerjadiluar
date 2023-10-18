@@ -1,55 +1,51 @@
-import { ChangeEvent, FC, ReactElement } from 'react';
+'use client';
+import { FC, ReactElement, useState } from 'react';
 
-type BadgesProps = {
-  badges: string[];
-  inputValue: string;
-  handleAddBadge: () => void;
-  handleRemoveBadge: (index: number) => void;
-  handleInputChange: (e: ChangeEvent<HTMLInputElement>) => void;
-  setBadges: (value: string[]) => void;
+type TInputBagde = {
+  children?: React.ReactNode;
 };
 
-export const Badges: FC<BadgesProps> = ({
-  badges,
-  inputValue,
-  handleAddBadge,
-  handleRemoveBadge,
-  handleInputChange,
-}: BadgesProps): ReactElement => {
-  return (
-    <div className="space-y-4">
-      <div className="flex">
-        <input
-          type="text"
-          value={inputValue}
-          onChange={handleInputChange}
-          className="w-64 p-2 border border-gray-300"
-          placeholder="Type and press Enter"
-        />
-        <button
-          onClick={handleAddBadge}
-          className="ml-2 p-2 bg-blue-500 text-white"
-        >
-          Add Badge
-        </button>
-      </div>
+const InputBadge: FC<TInputBagde> = ({ children }): ReactElement => {
+  const [inputText, setInputText] = useState('');
+  const [items, setItems] = useState<any>([]);
 
-      <div className="flex flex-wrap space-x-2">
-        {badges.map((badge, index) => (
-          <div
-            key={index}
-            className="bg-gray-200 p-2 rounded-lg flex items-center space-x-2"
-          >
-            {badge}
-            <button
-              onClick={() => handleRemoveBadge(index)}
-              className="text-red-600"
-            >
-              Remove
-            </button>
+  const handleInputChange = (e: any) => {
+    setInputText(e.target.value);
+  };
+
+  const handleInputKeyDown = (e: any) => {
+    if (e.key === 'Enter' && inputText.trim() !== '') {
+      setItems([...items, inputText]);
+      setInputText('');
+    }
+  };
+
+  return (
+    <div className="w-screen h-[80px] flex bg-white justify-center items-center">
+      {items.length > 0 && (
+        <>
+          <div className="flex index-50 gap-5 text-black">
+            {items.map((item: any, index: number) => (
+              <div
+                className={items[index] === 0 ? 'bg-[#8d8d8d]' : 'bg-'}
+                key={index}
+              >
+                {item}
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
+        </>
+      )}
+      {children}
+      <input
+        className="w-full opacity-100% h-[80px] text-black"
+        type="text"
+        value={inputText}
+        onChange={handleInputChange}
+        onKeyDown={handleInputKeyDown}
+      />
     </div>
   );
 };
+
+export default InputBadge;

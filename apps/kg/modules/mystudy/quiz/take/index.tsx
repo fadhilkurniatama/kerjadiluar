@@ -26,8 +26,11 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
   const pathname = usePathname();
 
   const lengthQuestion = searchParams.get('total_question');
-  const { data } = useGetQuizTakeById(id);
+  // const { data } = useGetQuizTakeById(id);
+  const data = quizTempData;
   const { mutate } = useSubmitQuiz();
+
+  console.log(data);
 
   const [isFirstRender, setIsFirstRender] = useState(false);
   const [currentQuestion, setCurrentQuestion] = useState(0);
@@ -156,6 +159,7 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
     // submit when time is up
     if (!isAlreadySubmit) {
       const answers = answerPayload();
+      console.log('hitme');
 
       localStorage.removeItem(`selectedAnswers-${id}`);
       localStorage.removeItem(`endTime-${id}`);

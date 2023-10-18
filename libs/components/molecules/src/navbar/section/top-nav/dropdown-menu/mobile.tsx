@@ -69,7 +69,7 @@ export const NavbarMobileMenu: FC<TMobileMenuProps> = ({
               alt={'user avatar'}
               width={36}
               height={36}
-              className="bg-white  flex text-neutral-600 items-center justify-center font-[700]"
+              className="bg-white  flex text-neutral-600 items-center justify-center font-[700] w-9 h-9 object-cover bg-center rounded-md"
             />
           ) : (
             <Avatar

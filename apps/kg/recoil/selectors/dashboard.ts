@@ -1,8 +1,37 @@
 'use client';
 
-import { TFilteredCalendar } from '../../types';
-import { selector } from 'recoil';
+import { TDashboardCalendar, TFilteredCalendar } from '../../types';
+import { atom, selector } from 'recoil';
 import { dashboardDataState } from '../atoms/dashboard';
+
+export const days: string[] = [
+  'Sunday',
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+];
+export const months: string[] = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
+
+export const dashboardMatchedCalendarState = atom<Array<TDashboardCalendar>>({
+  key: 'current-date-and-given-date-matched-state',
+  default: [],
+});
 
 export const limitedCalendarState = selector<Array<Date>>({
   key: 'three-week-limit',

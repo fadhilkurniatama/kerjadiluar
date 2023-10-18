@@ -1,15 +1,14 @@
 'use client';
-import BaseLayout from '@/modules/base/BaseLayout';
+import BaseLayout from '../../modules/base/BaseLayout';
 import { useRouter, useSearchParams } from 'next/navigation';
-import Pagination from '@/components/pagination/Pagination';
-import Table from '@/components/table/Table';
-import { useEffect, useState } from 'react';
-import { IconEdit } from '@/components/icons/ic-edit';
-import { IconDelete } from '@/components/icons/ic-delete';
-import Button from '@/components/button/Button';
-import Link from 'next/link';
-import Searchbar from '@/components/searchbar/Searchbar';
-import { useArticle, useArticleData } from 'hooks/article/hook';
+import Table from '../../components/table/Table';
+import { useEffect } from 'react';
+import { IconEdit } from '../../components/icons/ic-edit';
+import { IconDelete } from '../../components/icons/ic-delete';
+import Button from '../../components/button/Button';
+import Searchbar from '../../components/searchbar/Searchbar';
+import { useArticle, useArticleData } from '../../hooks/article/hook';
+import { Pagination } from '../../../../libs/components/molecules/src';
 
 export default function SekilasIlmuPage() {
   // const router = useRouter();
@@ -19,9 +18,6 @@ export default function SekilasIlmuPage() {
   const router = useRouter();
 
   const page = searchParams.get('page') || '1';
-
-  console.log(page);
-
   const { data, refetch } = useArticle(page);
 
   useEffect(() => {
@@ -31,7 +27,7 @@ export default function SekilasIlmuPage() {
   const handlePageChange = async (page: number) => {
     window.scrollTo(0, 0);
     const { data } = await refetch();
-    console.log(data);
+    // console.log(data);
 
     router.push(`/sekilas-ilmu?page=${page}`);
   };
@@ -80,11 +76,11 @@ export default function SekilasIlmuPage() {
             </tr>
           ))}
         </Table>
-        <Pagination
-          onPageChange={handlePageChange}
+        {/* <Pagination
+          // onPageChange={handlePageChange}
           totalPages={Number(getArticleData?.data?.max_page)}
           currentPage={Number(page)}
-        />
+        /> */}
       </div>
     </BaseLayout>
   );

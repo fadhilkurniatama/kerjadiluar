@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { TTable } from '@/types';
+import { TTable } from '../../types';
 
 const Table = ({ children }: TTable) => {
   return (

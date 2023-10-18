@@ -1,1 +1,1 @@
-export const FACULTY = '/faculty';
+export const FACULTY = '/v1/faculty';

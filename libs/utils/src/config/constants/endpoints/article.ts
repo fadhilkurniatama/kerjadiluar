@@ -1,4 +1,4 @@
-export const ARTICLE_FILTER = '/article/filter';
-export const ARTICLE_RELATED = '/article/related';
-export const ARTICLE = '/article';
-export const ARTICLE_FAVORITE = '/article/favorite';
+export const ARTICLE_FILTER = '/v1/article/filter';
+export const ARTICLE_RELATED = '/v1/article/related';
+export const ARTICLE = '/v1/article';
+export const ARTICLE_FAVORITE = '/v1/article/favorite';

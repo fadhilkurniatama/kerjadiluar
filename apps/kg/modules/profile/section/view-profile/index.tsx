@@ -31,6 +31,7 @@ export const ViewProfileModule: FC = (): ReactElement => {
               width={120}
               height={120}
               alt="Profile"
+              className="w-[120px] h-[120px] rounded-full object-cover bg-center"
             />
           ) : (
             <Avatar
@@ -58,11 +59,11 @@ export const ViewProfileModule: FC = (): ReactElement => {
           <BsDot className="text-2xl text-version2-400" />
           <h1 className="text-sm text-neutral-500">Semester 1</h1>
         </main>
-        <footer className="flex items-center w-full gap-0">
+        <footer className="flex flex-col sm:flex-row sm:items-center w-full gap-0">
           <h1 className="text-base text-neutral-600">
             FK. Teknologi Ekonomi Digital
           </h1>
-          <BsDot className="text-2xl text-version2-400" />
+          <BsDot className="hidden sm:block text-2xl text-version2-400" />
           <h1 className="text-base text-neutral-600">
             {completeData?.data?.major === 'UNENROLLED'
               ? 'xxxxxxx xxxx'

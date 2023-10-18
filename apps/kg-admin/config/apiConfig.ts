@@ -1,5 +1,5 @@
 import axios, { AxiosRequestConfig } from 'axios';
-import { refreshTokenRequest } from 'hooks/auth/request';
+import { refreshTokenRequest } from '../hooks/auth/request';
 import { getSession } from 'next-auth/react';
 
 type Session = {

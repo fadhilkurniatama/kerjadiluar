@@ -1,5 +1,5 @@
 import { UseQueryResult, useQuery } from '@tanstack/react-query';
-import { articleDataState } from 'recoil/atoms/article';
+import { articleDataState } from '../../recoil/atoms/article';
 import { useRecoilState } from 'recoil';
 import { articleRequest } from './request';
 

@@ -61,8 +61,10 @@ export const LoginModule: FC = () => {
         redirect: false,
       });
       if (response?.ok) {
-        router.push('/dashboard');
+        router.push('./dashboard');
       } else {
+        console.log(response?.error);
+
         setError(response?.error);
       }
     } catch (e) {

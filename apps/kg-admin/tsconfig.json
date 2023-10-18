@@ -16,22 +16,21 @@
         "name": "next"
       }
     ],
-    "baseUrl": "./",
-    "paths": {
-      "@/components/*": ["./components/*"],
-      "@/modules/*": ["./modules/*"],
-      "@/types": ["./types"]
-    },
-    "types": ["jest", "node"]
+    "types": [
+      "jest",
+      "node"
+    ]
   },
   "include": [
     "**/*.ts",
     "**/*.tsx",
     "**/*.js",
     "**/*.jsx",
+    "../../apps/kg/.next/types/**/*.ts",
+    "../../dist/apps/kg/.next/types/**/*.ts",
+    "next-env.d.ts",
     "../../apps/kg-admin/.next/types/**/*.ts",
-    "../../dist/apps/kg-admin/.next/types/**/*.ts",
-    "next-env.d.ts"
+    "../../dist/apps/kg-admin/.next/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",

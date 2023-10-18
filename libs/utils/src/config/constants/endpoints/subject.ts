@@ -1,1 +1,1 @@
-export const SUBJECT = '/subject';
+export const SUBJECT = '/v1/subject';

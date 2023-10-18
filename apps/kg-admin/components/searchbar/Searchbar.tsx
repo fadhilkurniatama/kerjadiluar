@@ -1,4 +1,4 @@
-import { TSearchbar } from '@/types';
+import { TSearchbar } from '../../types';
 import Image from 'next/image';
 import React from 'react';
 

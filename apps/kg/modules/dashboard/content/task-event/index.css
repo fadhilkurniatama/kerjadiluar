@@ -1,0 +1,6 @@
+.swiper-pagination {
+  /* position: absolute !important; */
+  top: 0 !important;
+  text-align: end !important;
+  z-index: 0 !important;
+}

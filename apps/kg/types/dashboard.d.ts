@@ -167,6 +167,7 @@ export type TProgressReturnTypes = {
 };
 
 type TCalendarItems = {
+  type: string;
   id: string;
   startAt: string;
   endAt: string;

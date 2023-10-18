@@ -29,7 +29,7 @@ import {
   PopupModalForgotPass,
   PopupOtp,
   forgotPasswordState,
-} from '../../recoil';
+} from '../../recoil/atoms/auth';
 
 export const useRegister = (): UseMutationResult<
   TMetaItem,

@@ -1,4 +1,9 @@
-import { USER_PROFILE_COMPLETE } from '@kampus-gratis/utils';
+import {
+  CHANGE_PASSWORD,
+  USER_PROFILE_COMPLETE,
+  USER_PROFILE_ME,
+  USER_PROFILE_ME_AVATAR,
+} from '@kampus-gratis/utils';
 import { api } from '../../config/api/apiConfig';
 import {
   TAvatarPayload,
@@ -9,9 +14,10 @@ import {
   TPasswordResponse,
   TPasswordPayload,
 } from '../../types/profile';
+import { serialize } from 'object-to-formdata';
 
 export const profileRequest = async (): Promise<TUserDetailResponse> => {
-  const { data } = await api.get('/user/profile/me');
+  const { data } = await api.get(USER_PROFILE_ME);
   return data;
 };
 
@@ -24,20 +30,27 @@ export const profileCompleteRequest =
 export const UpdateUserProfile = async (
   payload: TProfilePayload
 ): Promise<TUserDetailResponse> => {
-  const { data } = await api.put('/user/profile/me', payload);
+  const { data } = await api.put(USER_PROFILE_ME, payload);
   return data;
 };
 
 export const UpdateAvatarProfile = async (
   payload: TAvatarPayload
 ): Promise<TAvatarResponse> => {
-  const { data } = await api.post('/user/profile/avatar', payload);
+  const { data } = await api({
+    method: 'put',
+    url: USER_PROFILE_ME_AVATAR,
+    headers: {
+      'Content-Type': 'multipart/form-data',
+    },
+    data: serialize(payload),
+  });
   return data;
 };
 
 export const UpdatePassword = async (
   payload: TPasswordPayload
 ): Promise<TPasswordResponse> => {
-  const { data } = await api.put('/auth/change-password', payload);
+  const { data } = await api.put(CHANGE_PASSWORD, payload);
   return data;
 };

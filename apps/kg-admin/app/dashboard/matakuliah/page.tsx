@@ -1,6 +1,6 @@
-import Breadcrumb from '@/components/breadcrumb/Breadcrumb';
-import Matakuliah from '@/components/mk/Matakuliah';
-import BaseLayout from '@/modules/base/BaseLayout';
+import Breadcrumb from '../../../components/breadcrumb/Breadcrumb';
+import Matakuliah from '../../../components/mk/Matakuliah';
+import BaseLayout from '../../../modules/base/BaseLayout';
 import React from 'react';
 
 function MatakuliahPage() {

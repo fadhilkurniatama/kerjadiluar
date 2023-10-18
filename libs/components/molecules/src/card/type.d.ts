@@ -1,5 +1,5 @@
-import { StaticImageData } from "next/image";
-import { Control } from "react-hook-form";
+import { StaticImageData } from 'next/image';
+import { Control } from 'react-hook-form';
 import {
   ChangeEventHandler,
   HTMLInputTypeAttribute,
@@ -8,7 +8,7 @@ import {
   ButtonHTMLAttributes,
   MouseEventHandler,
   Ref,
-} from "react";
+} from 'react';
 
 export interface CardProps {
   className?: string;

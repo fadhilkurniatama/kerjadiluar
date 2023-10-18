@@ -1,4 +1,4 @@
-import { TJadwalMk} from '@/types';
+import { TJadwalMk } from '../../types';
 import Image from 'next/image';
 import React, { Fragment } from 'react';
 
@@ -7,7 +7,7 @@ export const JadwalMk = ({
   title,
   dateEven,
   time,
-  position
+  position,
 }: TJadwalMk) => {
   let content = null;
 

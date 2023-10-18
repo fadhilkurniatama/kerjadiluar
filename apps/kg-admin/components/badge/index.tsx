@@ -21,7 +21,7 @@ const InputBadge: FC<TInputBagde> = ({ children }): ReactElement => {
   };
 
   return (
-    <div className="w-screen h-[80px] flex bg-white justify-center items-center">
+    <div className="w-full h-[80px] flex bg-white justify-center items-center">
       {items.length > 0 && (
         <>
           <div className="flex index-50 gap-5 text-black">

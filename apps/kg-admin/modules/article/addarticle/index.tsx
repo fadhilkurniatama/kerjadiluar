@@ -73,7 +73,7 @@ export const AddArticleModule: FC = (): ReactElement => {
         onSuccess: () => {
           console.log(formData);
           queryClient.invalidateQueries(['Create-Article']);
-          alert('Berhasil Mengunggah');
+          console.log('Berhasil Mengunggah');
           // setOptionOpen(false);
           router.back();
           reset();

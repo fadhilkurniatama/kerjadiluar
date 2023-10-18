@@ -134,7 +134,7 @@ export const EditArticleModule: FC = (): ReactElement => {
                 }}
                 tag="textarea"
                 model={editorValue}
-                onModelChange={(e: any) => setEditorValue(e)}
+                onModelChange={(e: string) => setEditorValue(e)}
               />
               <div className="hidden">
                 <FroalaEditorView

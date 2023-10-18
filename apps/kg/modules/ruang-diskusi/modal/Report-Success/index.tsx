@@ -1,11 +1,8 @@
-import { FC, ReactElement } from 'react';
-import { useRecoilValue, useSetRecoilState } from 'recoil';
-import { BsCheckCircleFill } from 'react-icons/bs';
-import { isModalOpen, selectedPostId } from '../../store';
 import { Button } from '@kampus-gratis/components/atoms';
-import { useForm } from 'react-hook-form';
-import { useDeleteDiscussion } from '../../../../hooks/ruang-diskusi/hooks';
-import { useQueryClient } from '@tanstack/react-query';
+import { FC, ReactElement } from 'react';
+import { BsCheckCircleFill } from 'react-icons/bs';
+import { useSetRecoilState } from 'recoil';
+import { isModalOpen } from '../../store';
 
 export const ReportSuccessModal: FC = (): ReactElement => {
   const setOptionOpen = useSetRecoilState(isModalOpen);

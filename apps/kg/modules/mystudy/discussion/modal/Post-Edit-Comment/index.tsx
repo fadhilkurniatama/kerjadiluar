@@ -1,37 +1,33 @@
-import { FC, ReactElement, useEffect, useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { object, z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { FC, ReactElement, useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
 
-import {
-  Button,
-  TextField,
-  UploadDragbleField,
-} from '@kampus-gratis/components/atoms';
-import { RxCross1 } from 'react-icons/rx';
+import { Button, TextField } from '@kampus-gratis/components/atoms';
+import { useQueryClient } from '@tanstack/react-query';
+import Image from 'next/image';
 import { RiSendPlaneFill } from 'react-icons/ri';
+import { RxCross1 } from 'react-icons/rx';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
+import {
+  useGetCommentById,
+  useUpdateComment,
+  useUpdateReply,
+} from '../../../../../hooks/ruang-diskusi/hooks';
 import {
   isModalOpen,
   selectedCommentId,
   selectedPostId,
   selectedReplyId,
 } from '../../store';
-import Image from 'next/image';
-import {
-  useUpdateDiscussion,
-  useGetCommentById,
-  useUpdateComment,
-  useUpdateReply,
-} from '../../../../../hooks/ruang-diskusi/hooks';
-import { useQueryClient } from '@tanstack/react-query';
 // import { TPostEditProps } from './type';
+import { DraggableImageInput } from '../../../../../components/draggableImageInput';
 import {
   TCommentResponse,
   TCommentsPayload,
 } from '../../../../../types/ruang-diskusi';
 import { TPostEditCommentProps } from './types';
-import { DraggableImageInput } from '../../../../../components/draggableImageInput';
+import { toast } from 'react-toastify';
 
 type ImagesError = {
   message: string;
@@ -129,6 +125,7 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
               queryClient.invalidateQueries(['comment-get-by-id']);
               setOptionOpen(false);
               reset(data);
+              toast.success('Berhasil Mengedit Komentar');
             },
           })
         : await mutateReply(formData as unknown as TCommentsPayload, {
@@ -136,6 +133,7 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
               queryClient.invalidateQueries(['comment-get-by-id']);
               setOptionOpen(false);
               reset(data);
+              toast.success('Berhasil Mengedit Komentar');
             },
           });
     } catch (err) {

@@ -1,21 +1,18 @@
+import { zodResolver } from '@hookform/resolvers/zod';
 import { FC, ReactElement } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { zodResolver } from '@hookform/resolvers/zod';
 
-import {
-  Button,
-  TextField,
-  UploadDragbleField,
-} from '@kampus-gratis/components/atoms';
-import { RxCross1 } from 'react-icons/rx';
+import { Button, TextField } from '@kampus-gratis/components/atoms';
+import { useQueryClient } from '@tanstack/react-query';
 import { RiSendPlaneFill } from 'react-icons/ri';
+import { RxCross1 } from 'react-icons/rx';
 import { useSetRecoilState } from 'recoil';
-import { isModalOpen } from '../../store';
+import { DraggableImageInput } from '../../../../../components/draggableImageInput';
 import { useCreateDiscussion } from '../../../../../hooks/ruang-diskusi/hooks';
 import { TDiscussionPayload } from '../../../../../types/ruang-diskusi';
-import { useQueryClient } from '@tanstack/react-query';
-import { DraggableImageInput } from '../../../../../components/draggableImageInput';
+import { isModalOpen } from '../../store';
+import { toast } from 'react-toastify';
 
 export const PostCreateModal: FC = (): ReactElement => {
   type ValidationSchema = z.infer<typeof validationSchema>;
@@ -88,7 +85,7 @@ export const PostCreateModal: FC = (): ReactElement => {
         onSuccess: () => {
           queryClient.invalidateQueries(['get-all-discussion']);
           setOptionOpen(false);
-
+          toast.success('Berhasil Membuat Diskusi');
           reset();
         },
       });

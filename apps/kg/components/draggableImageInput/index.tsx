@@ -12,7 +12,6 @@ export const DraggableImageInput = <T extends FieldValues>(
   props: TDraggableImageInputProps<T>
 ): ReactElement => {
   const { field } = useController(props);
-  console.log('field', field);
   const [files, setFiles] = useState<Array<File>>([]);
   const [type, setType] = useState<string>('');
   const [getNames, setNames] = useState<Array<string>>([]);

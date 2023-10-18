@@ -1,0 +1,175 @@
+'use client';
+import Breadcrumb from '../../../components/breadcrumb/Breadcrumb';
+import { ReusableTable } from '../../../components/reusable-table/reusable-table';
+import Searchbar from '../../../components/searchbar/Searchbar';
+import Link from 'next/link';
+import React, { useState } from 'react';
+import FakeDummyData from './MOCK_DATA.json';
+import { BsCheckCircleFill, BsFillXCircleFill } from 'react-icons/bs';
+import { Modal } from '../../../../../libs/components/molecules/src/modal';
+import { ModalDetailKRS } from './modalDetail';
+import { useRouter } from 'next/navigation';
+import Pagination from 'apps/kg/components/general/pagination';
+
+export const PengajuanKRSModule = () => {
+  const PengajuanKRSBreadCrumb = [
+    {
+      name: 'Pengajuan',
+      link: '/pengajuan',
+    },
+    { name: 'Pengajuan KRS', link: '/pengajuan/krs' },
+  ];
+  const router = useRouter();
+  const [sortColumn, setSortColumn] = useState<string>('_id');
+  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
+  const [option, setOption] = useState({
+    limit: '5',
+    order: 'LATEST',
+    title: '',
+    page: '1',
+  });
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  //   const [userData, setUserData] = useState<TUserDataItem[]>([]);
+
+  const columns = [
+    { header: 'No', className: 'w-[20px] h-10 border-b rounded-s-md' },
+    {
+      header: 'Nama Mahasiswa',
+      hasSorting: true,
+      className: 'text-center border-b',
+      sort_by: 'nik',
+    },
+    {
+      header: 'Program Studi',
+      hasSorting: true,
+      sort_by: 'name',
+      className: 'border-b',
+    },
+    {
+      header: 'NIM',
+      hasSorting: true,
+      sort_by: 'created_at',
+      className: 'border-b',
+    },
+    { header: 'Status KRS', className: 'border-b' },
+    { header: 'Action', className: 'border-b rounded-r-md min-w-[100px]' },
+  ];
+
+  const handleSort = (header: string) => {
+    if (sortColumn === header) {
+      // If the same column is clicked, toggle the sorting order
+      setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+    } else {
+      // If a different column is clicked, set it as the new sorting column and default to ascending order
+      setSortColumn(header);
+      setSortOrder('asc');
+    }
+  };
+
+  const handlePageChange = async (page: number) => {
+    setOption((prev) => ({ ...prev, page: page.toString() }));
+    // router.push(`/ruang-diskusi?page=${page}`);
+  };
+  const data = FakeDummyData;
+  return (
+    <div>
+      <div className="flex justify-between w-full bg-neutral-100 mb-5">
+        <Breadcrumb items={PengajuanKRSBreadCrumb} bgColor="bg-neutral-100" />
+        <Searchbar placeholder="search" />
+      </div>
+      <div className="bg-white p-5 shadow-lg rounded-lg ">
+        {' '}
+        <ReusableTable
+          classBody=""
+          classHead="bg-[#fff] border-b border-solid"
+          columns={columns}
+          className="rounded-md"
+          MainTableSort={handleSort}
+        >
+          {data?.map((data, index) => {
+            return (
+              <tr key={index} className="border-b">
+                <td className="text-center">
+                  <div className="flex justify-center items-center py-2">
+                    {index + 1}
+                  </div>
+                </td>
+                <td>
+                  <div className="flex justify-center items-center py-2">
+                    {data.name}
+                  </div>
+                </td>
+                <td>
+                  <div className="flex justify-center items-center py-2">
+                    {data.program_studi}
+                  </div>
+                </td>
+                <td>
+                  <div className="flex justify-center items-center py-2 ">
+                    {/* {formatTime(data.created_at).formatedDate} */}
+                    {data.nim}
+                  </div>
+                </td>
+                <td>
+                  <div className="flex justify-center items-center py-2">
+                    <div
+                      className={`rounded-lg p-1 text-center w-full ${
+                        data.status === 'DISETUJUI'
+                          ? 'bg-green-100 text-green-600'
+                          : data.status === 'DITOLAK'
+                          ? 'bg-red-100 text-red-600'
+                          : 'bg-yellow-100 text-yellow-600'
+                      }`}
+                    >
+                      {data.status}
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <div className="flex justify-around items-center w-full py-2 ">
+                    <div
+                      className="relative group"
+                      onClick={() => setIsModalOpen(true)}
+                    >
+                      <BsCheckCircleFill
+                        size={20}
+                        color="#3EB449"
+                        className="hover:fill-green-400 cursor-pointer"
+                      />
+                      <div className="opacity-0 group-hover:opacity-100 absolute top-6 left-1/2 transform -translate-x-1/2 bg-white  text-gray-600 border border-neutral-300 py-1 px-2 rounded-md text-xs transition-opacity duration-300">
+                        Setujui
+                      </div>
+                    </div>
+                    <div className="relative group">
+                      <BsFillXCircleFill
+                        size={20}
+                        color="#EE2D24"
+                        className="hover:fill-red-400 cursor-pointer"
+                      />
+                      <div className="opacity-0 group-hover:opacity-100 absolute top-6 left-1/2 transform -translate-x-1/2 bg-white text-gray-600 border border-neutral-300 py-1 px-2 rounded-md text-xs transition-opacity duration-300">
+                        Tolak
+                      </div>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            );
+          })}
+        </ReusableTable>
+        <Pagination
+          onPageChange={handlePageChange}
+          // totalPages={Number(data?.meta?.page_size) || 1}
+          // currentPage={Number(data?.meta?.page) || 1}
+          totalPages={Number(2)}
+          currentPage={Number(1)}
+        />
+      </div>
+      <Modal
+        children={<ModalDetailKRS />}
+        lookup={isModalOpen}
+        withClose={true}
+        onClose={() => setIsModalOpen(false)}
+      />
+    </div>
+  );
+};

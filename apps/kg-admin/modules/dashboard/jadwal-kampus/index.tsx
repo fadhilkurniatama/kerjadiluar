@@ -1,9 +1,14 @@
+'use client';
 import React from 'react';
 import Breadcrumb from '../../../components/breadcrumb/Breadcrumb';
 import { JadwalMk } from '../../../components/jadwal-mk/JadwalMk';
-import { Fragment } from 'react';
+import { useGetEvent } from '../../../hooks/dashboard/acara-kampus/hook';
+import { TEventItem } from '../../../types/leaderboard';
 
 const JadwalKampusDashboard = () => {
+  const { data: event } = useGetEvent();
+  const eventData = event?.data.events;
+
   const acaraKampusPageBC = [
     {
       name: 'Dashboard',
@@ -14,102 +19,31 @@ const JadwalKampusDashboard = () => {
       link: '/dashboard/jadwal-acara-kampus',
     },
   ];
-
-  const acaraKampusData = [
-    {
-      date: 'Selasa, 28 Februari 2023',
-      items: [
-        {
-          image: '/assets/pic-jmk.png',
-          title: 'Webinar Cyber Security',
-          dateEven: 'Selasa, 28 Februari 2023',
-          time: 'Pukul 19:00 WIB',
-        },
-        {
-          image: '/assets/pic-jmk.png',
-          title: 'Webinar Cyber Security',
-          dateEven: 'Selasa, 28 Februari 2023',
-          time: 'Pukul 19:00 WIB',
-        },
-        {
-          image: '/assets/pic-jmk.png',
-          title: 'Webinar Cyber Security',
-          dateEven: 'Selasa, 28 Februari 2023',
-          time: 'Pukul 19:00 WIB',
-        },
-      ],
-    },
-    {
-      date: 'Rabu, 29 Februari 2023',
-      items: [
-        {
-          image: '/assets/pic-jmk.png',
-          title: 'Webinar Cyber Security',
-          dateEven: 'Rabu, 29 Februari 2023',
-          time: 'Pukul 19:00 WIB',
-        },
-        {
-          image: '/assets/pic-jmk.png',
-          title: 'Webinar Cyber Security',
-          dateEven: 'Rabu, 29 Februari 2023',
-          time: 'Pukul 19:00 WIB',
-        },
-        {
-          image: '/assets/pic-jmk.png',
-          title: 'Webinar Cyber Security',
-          dateEven: 'Rabu, 29 Februari 2023',
-          time: 'Pukul 19:00 WIB',
-        },
-      ],
-    },
-    {
-      date: 'Kamis, 30 Februari 2023',
-      items: [
-        {
-          image: '/assets/pic-jmk.png',
-          title: 'Webinar Cyber Security',
-          dateEven: 'Kamis, 30 Februari 2023',
-          time: 'Pukul 19:00 WIB',
-        },
-        {
-          image: '/assets/pic-jmk.png',
-          title: 'Webinar Cyber Security',
-          dateEven: 'Kamis, 30 Februari 2023',
-          time: 'Pukul 19:00 WIB',
-        },
-        {
-          image: '/assets/pic-jmk.png',
-          title: 'Webinar Cyber Security',
-          dateEven: 'Kamis, 30 Februari 2023',
-          time: 'Pukul 19:00 WIB',
-        },
-      ],
-    },
-  ];
   return (
     <div>
       <Breadcrumb items={acaraKampusPageBC} />
-      {acaraKampusData.map((even, i) => (
-        <Fragment key={i}>
-          <h2 className="font-semibold mt-14 mb-9">{even.date}</h2>
-          <div className="grid grid-cols-3 gap-10">
-            {even.items.map((item, i) => (
-              <div
-                key={i}
-                className="bg-white p-4 rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.12)]"
-              >
-                <JadwalMk
-                  image={item.image}
-                  title={item.title}
-                  dateEven={item.dateEven}
-                  time={item.time}
-                  position="vert"
-                />
-              </div>
-            ))}
-          </div>
-        </Fragment>
-      ))}
+      <div className="w-full grid grid-cols-3 gap-10 mt-12">
+        {eventData?.map((event: TEventItem, i: number) => {
+          const Day = new Date(event.date_start.slice(0, 10));
+          const newDay = new Intl.DateTimeFormat('id', {
+            dateStyle: 'full',
+          }).format(Day);
+          return (
+            <div
+              key={i}
+              className="bg-white p-4 rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.12)]"
+            >
+              <JadwalMk
+                image={event.thumbnail}
+                title={event.name}
+                dateEven={newDay}
+                time={event.date_end.slice(11, 16)}
+                position="vert"
+              />
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 };

@@ -34,12 +34,12 @@ export const JadwalMk = ({
     content = (
       <div className="flex flex-col gap-4">
         <div className="flex justify-center">
-          <Image src={image} alt="pic-jmk" width={320} height={280} />
+          <Image src={image} alt="pic-jmk" width={50} height={50} className='object-cover w-full h-44 rounded-lg'/>
         </div>
         <div className="flex flex-col items-center justify-center">
           <h1 className="font-bold text-lg">{title}</h1>
           <p className="text-md">{dateEven}</p>
-          <p className="text-md">{time}</p>
+          <p className="text-md">Pukul {time} WIB</p>
         </div>
       </div>
     );

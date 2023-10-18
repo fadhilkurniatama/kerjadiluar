@@ -1,31 +1,25 @@
-import { FC, ReactElement, useEffect, useState } from 'react';
-import { useForm, Controller } from 'react-hook-form';
-import { object, z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { FC, ReactElement, useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
 
-import {
-  Button,
-  TextField,
-  UploadDragbleField,
-} from '@kampus-gratis/components/atoms';
-import { RxCross1 } from 'react-icons/rx';
-import { RiSendPlaneFill } from 'react-icons/ri';
-import { useRecoilValue, useSetRecoilState } from 'recoil';
-import { isModalOpen, selectedCommentId, selectedPostId } from '../../store';
+import { Button, TextField } from '@kampus-gratis/components/atoms';
+import { useQueryClient } from '@tanstack/react-query';
 import Image from 'next/image';
+import { AiOutlineCloseCircle } from 'react-icons/ai';
+import { IoAddCircleOutline } from 'react-icons/io5';
+import { RiSendPlaneFill } from 'react-icons/ri';
+import { RxCross1 } from 'react-icons/rx';
+import { useRecoilValue, useSetRecoilState } from 'recoil';
+import { DraggableImageInput } from '../../../../../components/draggableImageInput';
 import {
-  useUpdateDiscussion,
   useGetCommentById,
   useUpdateComment,
+  useUpdateDiscussion,
 } from '../../../../../hooks/ruang-diskusi/hooks';
-import { useQueryClient } from '@tanstack/react-query';
-import {
-  TCommentResponse,
-  TDiscussionUpdatePayload,
-} from '../../../../../types/ruang-diskusi';
-import { DraggableImageInput } from '../../../../../components/draggableImageInput';
-import { IoAddCircleOutline } from 'react-icons/io5';
-import { AiOutlineCloseCircle } from 'react-icons/ai';
+import { TDiscussionUpdatePayload } from '../../../../../types/ruang-diskusi';
+import { isModalOpen, selectedPostId } from '../../store';
+import { toast } from 'react-toastify';
 
 export const PostEditModal: FC = (): ReactElement => {
   const getSelectedPostId = useRecoilValue(selectedPostId);
@@ -108,12 +102,14 @@ export const PostEditModal: FC = (): ReactElement => {
           queryClient.invalidateQueries(['get-all-discussion']);
           setOptionOpen(false);
           reset(data);
+          toast.success('Berhasil Mengedit Diskusi');
         },
       });
     } catch (err) {
       console.log('Gagal Mengunggah');
     }
   });
+
   return (
     <section className="bg-neutral-50 min-w-[200px] w-[500px] p-3 md:p-5">
       <header className="flex justify-center border-b-[0.5px] pt-2 pb-4 border-neutral-300  relative">

@@ -105,29 +105,16 @@ export const AddArticleModule: FC = (): ReactElement => {
                 status={errors.title ? 'error' : 'none'}
               />
               <div className="grid grid-cols-2 gap-5">
-                <TextField
-                  name={'tags'}
+                <InputBadge
+                  label="Tags"
                   control={control}
-                  label={'Tags'}
-                  type={'text'}
-                  variant="md"
+                  name={'tags'}
                   required
-                  placeholder={'ex : #tags1'}
-                  className="outline outline-none focus:outline-none !border-2 !border-grey-200"
-                  message={errors.tags?.message}
+                  placeholder="ex: #tags"
                   status={errors.tags ? 'error' : 'none'}
-                  value="test"
+                  message={errors.tags?.message?.toString()}
                 />
-                {/* <InputBadge>Test</InputBadge> */}
-                {/* <Badges
-                  badges={['#tags1', '#tags2', '#tags3']}
-                  inputValue={''}
-                  handleAddBadge={() => {}}
-                  handleRemoveBadge={() => {}}
-                  handleInputChange={() => {}}
-                  setBadges={() => {}}
 
-                /> */}
                 <SelectField
                   variant="md"
                   control={control}

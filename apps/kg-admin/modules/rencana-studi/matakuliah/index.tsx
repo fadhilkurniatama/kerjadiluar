@@ -174,6 +174,7 @@ const defaultDataOptions = ["Major Name"];
         //   MainTableSort={handleSort}
         >
           {getSubjectData?.data?.map((data, index) => {
+            // const matchingFaculty = majorData?.data.find(major => major.id === data.major_id);
             return (
               <tr key={index} className="border-b">
                 <td className="text-center">

@@ -24,6 +24,7 @@ import { user } from "@nextui-org/react";
 import { useRouter } from "next/navigation";
 import { ModalEditProdi } from "./popUp/popUpEdit";
 import { TMajorItem } from "apps/kg-admin/types/rencatastudi";
+import { useQueryClient } from "@tanstack/react-query";
 
 export const ProgramStudiSection = () => {
   const router = useRouter();
@@ -33,6 +34,7 @@ export const ProgramStudiSection = () => {
   const [isModalDeleteOpen, setIsModalDeleteOpen] = useRecoilState(modalDelete);
   const [isModalEditOpen, setIsModalEditOpen] = useRecoilState(modalEdit);
   const [majorId, setMajorId] = useState("");
+  const [selectedFaculty, setSelectedFaculty] = useState("");
   const [majorDataState, setMajorDataState] = useState<TMajorItem>({
   id: "",
   faculty_id: "",
@@ -49,7 +51,7 @@ export const ProgramStudiSection = () => {
 
 
   
- 
+  const queryClient = useQueryClient();
 
 const defaultPlaceholder = "Faculty Name";
 const defaultDataOptions = ["Faculty Name"];
@@ -57,10 +59,16 @@ const defaultDataOptions = ["Faculty Name"];
   const { setFacultyData, getFacultyData } = useFacultyData();
   const { data: facultyData, refetch: refecthFaculty, isLoading: isLoadingFaculty } = useGetFaculty();
 
+  const firstFacultyId = facultyData?.data.map((faculty) => faculty.id.toString())[0];
+const [facultyId, setFacultyId] = useState(""); // Atur nilai awal sebagai string kosong
+
+// useEffect(() => {
+//   if (firstFacultyId !== undefined) {
+//     setFacultyId(firstFacultyId);
+//   }
+// }, [firstFacultyId]);
   
-  // const firstFacultyId = facultyData?.data.map((faculty) => faculty.id.toString())[0];
-  
-  const [facultyId, setFacultyId] = useState("");
+ 
   
   console.log(facultyId);
   
@@ -70,6 +78,8 @@ const defaultDataOptions = ["Faculty Name"];
   }, [facultyData, setFacultyData]);
 
   // String(facultyData?.data[0]?.id
+    const firstFacultyName = facultyData?.data.map((faculty) => faculty.name.toString())[0];
+  console.log(firstFacultyName);
 
   const { setMajorData, getMajorData } = useMajorData();
   const { data: majorData, refetch: refecthMajor, isLoading: isLoadingMajor } = useGetMajor(String(facultyId));
@@ -84,8 +94,7 @@ const defaultDataOptions = ["Faculty Name"];
   // console.log(getMajorData);
   
 
-  const firstFacultyName = facultyData?.data.map((faculty) => faculty.name.toString())[0];
-  console.log(firstFacultyName);
+
   
 
 
@@ -139,13 +148,15 @@ const defaultDataOptions = ["Faculty Name"];
         { header: 'Action', className: 'border-b rounded-r-md min-w-[100px]' },
       ];
 
-      const handleFacultyFilter = async (facultyName: string) => {
-        const selectedFaculty = facultyData?.data.find((faculty) => faculty.name === facultyName);
+      const handleFacultyFilter = async (selectedFacultyName: string) => {
+        const selectedFaculty = facultyData?.data.find((faculty) => faculty.name === selectedFacultyName);
         if (selectedFaculty) {
           setFacultyId(selectedFaculty.id);
+          setSelectedFaculty(selectedFacultyName);
+          // queryClient.invalidateQueries(['get-major']);
           // handleFacultyFilter(selectedFaculty.id);
           // router.push(`/rencana-studi/major/${selectedFaculty.id}`);
-          refecthMajor();
+          // refetchMajor();
         }
       };
 
@@ -165,7 +176,7 @@ const defaultDataOptions = ["Faculty Name"];
             
       <div className="flex justify-between w-full bg-neutral-100 mb-5 mt-4">
         <Dropdown
-         placeholder={firstFacultyName || "Fakultas"}
+         placeholder={selectedFaculty || "Pilih Fakultas"}
          dataOptions={facultyData?.data.map((faculty) => faculty.name)}
          reverse={false}
           textCentre={true}
@@ -194,6 +205,7 @@ const defaultDataOptions = ["Faculty Name"];
         //   MainTableSort={handleSort}
         >
           {getMajorData?.data?.map((data, index) => {
+          const matchingFaculty = facultyData?.data.find(faculty => faculty.id === data.faculty_id);
             return (
               <tr key={index} className="border-b">
                 <td className="text-center">
@@ -214,7 +226,7 @@ const defaultDataOptions = ["Faculty Name"];
                 <td>
                   <div className="flex justify-center items-center py-2 ">
                     {/* {formatTime(data.created_at).formatedDate} */}
-                    {data.degree}
+                    {matchingFaculty?.name}
                   </div>
                 </td>
                 <td>

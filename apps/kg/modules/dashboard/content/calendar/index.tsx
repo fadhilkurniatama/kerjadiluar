@@ -16,7 +16,6 @@ export const CalendarSection: FC<CalendarProps> = ({
   events,
 }): ReactElement => {
   const [currentDate, setCurrentDate] = useState(new Date());
-  const [viewMode, setViewMode] = useState<'month' | 'week' | 'day'>('month');
   const [selectedDay, setSelectedDay] = useState<number>(0);
   const [dataAllSelect, setDataAllSelect] = useState<TCalendarItems[] | any>(
     []
@@ -58,17 +57,8 @@ export const CalendarSection: FC<CalendarProps> = ({
     }
   };
 
-  const getMonthName = (date: Date) => {
-    return date.toLocaleString('id-ID', { month: 'long' });
-  };
-
   const getDayName = (date: Date) => {
     return date.toLocaleString('id-ID', { weekday: 'long' });
-  };
-
-  const getDayNumber = (date: Date) => {
-    const dayNumber = date.getDay();
-    return dayNumber;
   };
 
   const getFirstDayOfMonth = (date: Date) => {
@@ -99,53 +89,7 @@ export const CalendarSection: FC<CalendarProps> = ({
 
     return date >= startDate && date <= endDate;
   };
-  const PrevYear = () => {
-    const prevYearDate = new Date(currentDate);
-    prevYearDate.setFullYear(prevYearDate.getFullYear() - 1);
-    setCurrentDate(prevYearDate);
-  };
 
-  const NextYear = () => {
-    const nextYearDate = new Date(currentDate);
-    nextYearDate.setFullYear(nextYearDate.getFullYear() + 1);
-    setCurrentDate(nextYearDate);
-  };
-
-  const prevMonth = () => {
-    const prevMonthDate = new Date(currentDate);
-    prevMonthDate.setMonth(prevMonthDate.getMonth() - 1);
-    setCurrentDate(prevMonthDate);
-  };
-
-  const nextMonth = () => {
-    const nextMonthDate = new Date(currentDate);
-    nextMonthDate.setMonth(nextMonthDate.getMonth() + 1);
-    setCurrentDate(nextMonthDate);
-  };
-
-  const prevWeek = () => {
-    const prevWeekDate = new Date(currentDate);
-    prevWeekDate.setDate(prevWeekDate.getDate() - 7);
-    setCurrentDate(prevWeekDate);
-  };
-
-  const nextWeek = () => {
-    const nextWeekDate = new Date(currentDate);
-    nextWeekDate.setDate(nextWeekDate.getDate() + 7);
-    setCurrentDate(nextWeekDate);
-  };
-
-  const prevDay = () => {
-    const prevDayDate = new Date(currentDate);
-    prevDayDate.setDate(prevDayDate.getDate() - 1);
-    setCurrentDate(prevDayDate);
-  };
-
-  const nextDay = () => {
-    const nextDayDate = new Date(currentDate);
-    nextDayDate.setDate(nextDayDate.getDate() + 1);
-    setCurrentDate(nextDayDate);
-  };
   const renderMonthView = () => {
     const daysCount = daysInMonth(currentDate);
     const firstDayOfMonth = getFirstDayOfMonth(currentDate);
@@ -279,12 +223,6 @@ export const CalendarSection: FC<CalendarProps> = ({
   };
 
   const renderInformationDate = () => {
-    const startDateComponents = selectedEvent?.startAt.split(' ');
-    const endDateComponents = selectedEvent?.endAt.split(' ');
-
-    const startDate = startDateComponents; // Tanggal Start Date
-    const endDate = endDateComponents; // Tanggal End Date
-
     const currentMonth = currentDate.getMonth(); // Bulan saat ini
 
     const monthNames = [

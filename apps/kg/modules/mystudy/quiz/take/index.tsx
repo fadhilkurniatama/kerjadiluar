@@ -1,6 +1,5 @@
 'use client';
 
-import { TQuizQuestionsAnswers, TQuizTakeItem } from '../../../../types/quiz';
 import { FC, useEffect, useState } from 'react';
 import MultipleChoiceQuestion from './MultipleChoiceQuestion';
 import QuestionNavigation from './QuestionNavigation';
@@ -27,6 +26,7 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
 
   const lengthQuestion = searchParams.get('total_question');
   const { data } = useGetQuizTakeById(id);
+  // const data = quizTempData;
   const { mutate } = useSubmitQuiz();
 
   const [isFirstRender, setIsFirstRender] = useState(false);
@@ -120,24 +120,30 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
   };
 
   // payload for submit quiz
-  const answerPayload = () => {
-    return {
+  function createResult() {
+    // Create an array to store the question and answer pairs
+    const questionAnswerPairs: { question: string; answer: string }[] = [];
+
+    // Iterate through the selected_answer array and filter out only the answered questions
+    selectedAnswers.forEach((selected, index) => {
+      if (selected.status === 'answered') {
+        const idQuestion = data.data.questions_answers[index].id;
+        const idAnswer = selected.answer;
+
+        questionAnswerPairs.push({ question: idQuestion, answer: idAnswer });
+      }
+    });
+
+    // Construct the result object
+    const result = {
       id: id,
       req: {
-        questions_answers: data?.data?.questions_answers.map(
-          (question: TQuizQuestionsAnswers) => ({
-            question: question.id,
-            answer:
-              question.answers.find((answer) =>
-                selectedAnswers.some(
-                  (selected) => selected.answer === answer.id
-                )
-              )?.id || '',
-          })
-        ),
+        questions_answers: questionAnswerPairs,
       },
     };
-  };
+
+    return result;
+  }
 
   const toastNotify = (message: string) => {
     toast.error(message as string, {
@@ -155,7 +161,7 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
   const handleSubmit = () => {
     // submit when time is up
     if (!isAlreadySubmit) {
-      const answers = answerPayload();
+      const answers = createResult();
 
       localStorage.removeItem(`selectedAnswers-${id}`);
       localStorage.removeItem(`endTime-${id}`);
@@ -179,7 +185,7 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
 
   const handleClickSubmit = () => {
     // submit when click kirim button
-    const answers = answerPayload();
+    const answers = createResult();
 
     mutate(answers, {
       onSuccess: () => {

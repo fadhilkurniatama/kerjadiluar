@@ -1,22 +1,27 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useState, useEffect, Fragment } from 'react';
 import { MdOutlineKeyboardArrowRight } from 'react-icons/md';
 import { MdOutlineKeyboardArrowLeft } from 'react-icons/md';
 import { TCalendarItems } from '../../types';
 import { RiFlag2Fill } from 'react-icons/ri';
-
+import { DayView } from './dayView';
+import { WeekView } from './weekView';
+import './stylescroll.css';
 interface CalendarProps {
   events: TCalendarItems[];
 }
 
 export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
-  const [currentDate, setCurrentDate] = useState(new Date());
+  const [currentDate, setCurrentDate] = useState<Date>(new Date());
   const [viewMode, setViewMode] = useState<'month' | 'week' | 'day'>('month');
   const [selectedDay, setSelectedDay] = useState<number>(0);
-  const [dataAllSelect, setDataAllSelect] = useState<TCalendarItems[]>([]);
+  const [dataAllSelect, setDataAllSelect] = useState<TCalendarItems[] | any>(
+    []
+  );
   const [selectedEvent, setSelectedEvent] = useState<TCalendarItems | null>(
     null
   );
+  const [selectedIndex, setSelectedIndex] = useState<any>(null);
 
   const daysOfWeek = [
     'Minggu',
@@ -31,16 +36,49 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
 
   const handleEventClick = (event: TCalendarItems | undefined) => {
     if (event) {
-      // Filter semua acara yang cocok dengan tanggal yang sama
       const selectedEvents = events
-        ? events.filter((e) => e.startAt === event.startAt)
+        ? events.filter(
+            (e) => e.startAt === event.startAt && e.summary === event.summary
+          )
+        : [];
+      setDataAllSelect(selectedEvents);
+      setSelectedEvent(event);
+    }
+  };
+
+  const handleEventClickMonth = (event: TCalendarItems | any, Tanggal: any) => {
+    if (event) {
+      const currentClick = new Date(
+        currentDate.getFullYear(),
+        currentDate.getMonth(),
+        Tanggal
+      );
+
+      const selectedEvents = events
+        ? events.filter((e) => {
+            const startEventDate = new Date(e.startAt);
+            const endEventDate = new Date(e.endAt);
+
+            // Jika event berlangsung selama satu hari
+            if (startEventDate.toDateString() === endEventDate.toDateString()) {
+              return (
+                currentClick.toDateString() === startEventDate.toDateString()
+              );
+            }
+
+            // Jika event memiliki rentang waktu
+            return (
+              currentClick >= startEventDate && currentClick <= endEventDate
+            );
+          })
         : [];
 
-      // Assuming you have state variables like 'setDataAllSelect' and 'setSelectedEvent'
       setDataAllSelect(selectedEvents); // Set selectedEvents to state
       setSelectedEvent(event); // Set the clicked event to state
     }
   };
+
+  console.log(dataAllSelect, 'dataAllSelect');
 
   const daysInMonth = (date: Date) => {
     const year = date.getFullYear();
@@ -59,20 +97,10 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
             {getDayName(new Date())}
           </span>
         </div>
-      ); // Pastikan ada event yang terpilih
-
-    const startDateComponents = selectedEvent.startAt.split(' ');
-    const endDateComponents = selectedEvent.endAt.split(' ');
-
-    const startDate = startDateComponents; // Tanggal Start Date
-    const endDate = endDateComponents; // Tanggal End Date
-
-    const startYear = new Date(selectedEvent.startAt).getFullYear();
-    const endYear = new Date(selectedEvent.endAt).getFullYear();
+      );
 
     const startMonth = new Date(selectedEvent.startAt).getMonth();
     const endMonth = new Date(selectedEvent.endAt).getMonth();
-
     const startDay = new Date(selectedEvent.startAt).getDate();
     const endDay = new Date(selectedEvent.endAt).getDate();
 
@@ -106,7 +134,9 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
 
     const startDayName = dayNames[new Date(selectedEvent.startAt).getDay()];
     const endDayName = dayNames[new Date(selectedEvent.endAt).getDay()];
-    if (startDayName === endDayName) {
+    console.log(startDayName);
+
+    if (selectedEvent.startAt === selectedEvent.endAt && startDay === endDay) {
       return (
         <div className="flex flex-col justify-center items-center align-center lg:justify-end lg:items-end lg:align-end">
           <span className="text-[25px] lg:text-[35px] ">
@@ -216,14 +246,30 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
 
   const renderDays = () => {
     if (viewMode === 'month') {
-      return renderMonthView();
+      return MonthView();
     } else if (viewMode === 'week') {
-      return renderWeekView();
+      return (
+        <>
+          <WeekView
+            onClick={(events: TCalendarItems | undefined) =>
+              handleEventClick(events)
+            }
+            currentDate={currentDate}
+            data={events}
+          />
+        </>
+      );
     } else {
       return (
         <>
-          <div className="flex overflow-x-auto col-span-7">
-            {renderDayView(selectedDay)}
+          <div className="flex overflow-auto h-[300px] col-span-7">
+            <DayView
+              onClick={(events: TCalendarItems | undefined) =>
+                handleEventClick(events)
+              }
+              currentDate={currentDate}
+              data={events}
+            />
           </div>
         </>
       );
@@ -267,13 +313,20 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
         <div
           key={i}
           className={`flex justify-center items-center w-[100%] h-[60px] flex-col relative `}
-          onClick={() => handleEventClick(eventsForDay[0])} // Add onClick handler
+          onClick={() => {
+            handleEventClickMonth(
+              typeof eventsForDay[0] === 'undefined'
+                ? setDataAllSelect(null)
+                : eventsForDay[0],
+              i
+            );
+          }}
         >
           <div className="flex justify-center items-center order-last lg:order-first">
             <div
               className={` text-md ${
                 isTodayDate
-                  ? 'text-white px-2 py-1 bg-blue-600 rounded-full '
+                  ? 'text-white px-3 py-2 bg-blue-600 rounded-full '
                   : ''
               }`}
             >
@@ -285,9 +338,9 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
               className={`${
                 eventsForDay[0].type === 'QUIZ'
                   ? 'bg-[#2D9A41]'
-                  : eventsForDay[0].type === 'MEETING'
+                  : eventsForDay[0].type === 'ASSIGNMENT'
                   ? 'bg-[#0B568D]'
-                  : 'bg-[#D63649]'
+                  : 'bg-[#D79210]'
               }  p-[8px] lg:p-2 absolute -top-[2px] lg:top-[43px] rounded-full`}
             ></button>
           )}
@@ -321,171 +374,12 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
     return days;
   };
 
-  const renderWeekView = () => {
-    const firstDayOfWeek = new Date(currentDate);
-    firstDayOfWeek.setDate(currentDate.getDate() - currentDate.getDay());
-    const lastDayOfWeek = new Date(firstDayOfWeek);
-    lastDayOfWeek.setDate(firstDayOfWeek.getDate() + 6);
-
-    const days = [];
-    for (let i = 0; i < 7; i++) {
-      const currentDayDate = new Date(firstDayOfWeek);
-      currentDayDate.setDate(firstDayOfWeek.getDate() + i);
-      const eventsForDay = events
-        ? events.filter((event) => isEventInRange(currentDayDate, event))
-        : [];
-
-      const isTodayDate = isToday(currentDayDate);
-
-      // Check if the currentDayDate is from a different month
-      const isDifferentMonth =
-        currentDayDate.getMonth() !== currentDate.getMonth();
-
-      days.push(
-        <div
-          key={i}
-          className={`flex flex-col lg:p-2 pt-10 h-[300px] lg:h-[420px] justify-center items-center ${
-            i === 6 ? '' : 'border-r-2'
-          } }`}
-        >
-          <div className="justify-center items-center flex">
-            <div
-              className={`text-md ${
-                isTodayDate ? '' : isDifferentMonth ? 'text-gray-400' : ''
-              }`}
-            >
-              {currentDayDate.getDate()}
-            </div>
-          </div>
-          {eventsForDay.length > 0 ? (
-            <div
-              className={`${isTodayDate ? 'bg-blue-500' : ''} ${
-                eventsForDay[0].type === 'QUIZ'
-                  ? 'bg-[#2D9A41]'
-                  : eventsForDay[0].type === 'MEETING'
-                  ? 'bg-[#0B568D]'
-                  : 'bg-[#D63649]'
-              } h-full w-full text-[14px] font-normal break-words py-3   text-white  text-center rounded-md `}
-              onClick={() => handleEventClick(eventsForDay[0])}
-            >
-              {eventsForDay[0].summary}
-            </div>
-          ) : (
-            <div className={` h-full w-full event-title text-center`}></div>
-          )}
-        </div>
-      );
-    }
-
-    return days;
-  };
-
-  const renderDayView = (selectedDay: any) => {
-    const currentDayDate = new Date(currentDate);
-    currentDayDate.setDate(currentDate.getDate() + selectedDay);
-
-    const timeSlots = [];
-
-    // Create an array to represent time slots for the day
-    const timeSlotStarts = [
-      '00:00',
-      '01:00',
-      '02:00',
-      '03:00',
-      '04:00',
-      '05:00',
-      '06:00',
-      '07:00',
-      '08:00',
-      '09:00',
-      '10:00',
-      '11:00',
-      '12:00',
-      '13:00',
-      '14:00',
-      '15:00',
-      '16:00',
-      '17:00',
-      '18:00',
-      '19:00',
-      '20:00',
-      '21:00',
-      '22:00',
-      '23:00',
-    ];
-
-    for (let i = 0; i < timeSlotStarts.length; i++) {
-      const startTime = new Date(currentDayDate);
-      const endTime = new Date(currentDayDate);
-
-      // Set the start and end times for the time slot
-      const [startHour, startMinute] = timeSlotStarts[i].split(':');
-      startTime.setHours(parseInt(startHour), parseInt(startMinute), 0, 0);
-      endTime.setHours(
-        parseInt(startHour),
-        parseInt(startMinute) + 59,
-        59,
-        999
-      );
-
-      // Filter events that fall within the current time slot
-      const eventsForTimeSlot = events
-        ? events.filter(
-            (event) =>
-              new Date(event.startAt) <= endTime &&
-              new Date(event.endAt) >= startTime
-          )
-        : [];
-
-      const isTodayDate = isToday(currentDayDate);
-      const isEventTime = eventsForTimeSlot.length > 0;
-
-      timeSlots.push(
-        <div
-          key={i}
-          className={`day p-2 ${
-            i === 23 ? '' : 'border-r-2'
-          } border-gray-200 h-[350px]  relative `}
-          onClick={() => handleEventClick(eventsForTimeSlot[0])}
-        >
-          <div className="day-header">
-            <div
-              className={`day-number text-lg ${
-                isTodayDate ? 'text-white' : ''
-              }`}
-            >
-              {timeSlotStarts[i]}
-            </div>
-          </div>
-          {isEventTime && (
-            <div
-              className={`
-            ${isTodayDate ? 'bg-blue-500' : ''} ${
-                eventsForTimeSlot[0].type === 'QUIZ'
-                  ? 'bg-[#2D9A41]'
-                  : eventsForTimeSlot[0].type === 'MEETING'
-                  ? 'bg-[#0B568D]'
-                  : 'bg-[#D63649]'
-              } 
-            event-title text-center text-white absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2`}
-            >
-              <div>{eventsForTimeSlot[0].summary}</div>
-            </div>
-          )}
-        </div>
-      );
-    }
-
-    return timeSlots;
-  };
-
   const firstDayOfWeek = new Date(currentDate);
   firstDayOfWeek.setDate(currentDate.getDate() - currentDate.getDay());
   const lastDayOfWeek = new Date(firstDayOfWeek);
   lastDayOfWeek.setDate(firstDayOfWeek.getDate() + 6);
 
   const RenderedCardEvent = () => {
-    // Dapatkan tanggal hari ini dalam format yang sesuai dengan format tanggal event
     const today = new Date().toLocaleDateString('id-ID', {
       year: 'numeric',
       month: 'numeric',
@@ -499,14 +393,11 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
     };
 
     let eventsToRender: any[] = [];
-
-    // Pastikan events dan dataAllSelect terinisialisasi dan memiliki data
     if (events && dataAllSelect) {
       eventsToRender =
         dataAllSelect.length > 0
           ? dataAllSelect
           : events.filter((event) => {
-              // Ubah format tanggal event sesuai dengan format today
               const eventStartDate = new Date(event.startAt).toLocaleDateString(
                 'id-ID',
                 {
@@ -518,42 +409,110 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
               return eventStartDate === today;
             });
     }
-
     if (eventsToRender.length === 0) {
       return (
-        <div className=" mt-4 flex justify-center items-center">
+        <div className="mt-4 flex justify-center items-center">
           Tidak ada acara hari ini.
         </div>
       );
     }
-
     return (
       <div className="flex flex-col gap-1 mt-4">
-        {eventsToRender.map((event: any, i: any) => (
-          <div
-            key={i}
-            className={` py-4 px-6 text-white rounded-md flex flex-col gap-2
-              ${
-                event.type === 'QUIZ'
-                  ? 'bg-[#2D9A41]'
-                  : event.type === 'MEETING'
-                  ? 'bg-[#0B568D]'
-                  : 'bg-[#D63649]'
-              }
-            `}
-          >
-            <span className="text-[14px]">
-              {getTimeString(new Date(event.startAt))}-
-              {getTimeString(new Date(event.endAt))}
-            </span>
-            <h1 className="font-bold text-[14px]">{event.summary}</h1>
-            <h1 className="text-[14px]">{event.type}</h1>
-          </div>
-        ))}
+        {eventsToRender &&
+          eventsToRender.map((event: any, i: any) => (
+            <div
+              key={i}
+              className={`py-4 px-6 text-white rounded-md flex flex-col gap-2
+            ${
+              event.type === 'QUIZ'
+                ? 'bg-[#2D9A41]'
+                : event.type === 'ASSIGNMENT'
+                ? 'bg-[#0B568D]'
+                : 'bg-[#D79210]'
+            }`}
+            >
+              <span className="text-[14px]">
+                {getTimeString(new Date(event.startAt))}-
+                {getTimeString(new Date(event.endAt))}
+              </span>
+              <h1 className="font-bold text-[14px]">{event.summary}</h1>
+              <div className="flex gap-2 justify-start items-center align-middle">
+                {event.type === 'ASSIGNMENT' && event.speaker !== null ? (
+                  <Fragment>
+                    <h1 className="text-[14px]">Pemateri :</h1>
+                    <h1 className="font-semibold text-[14px]">
+                      {event.speaker}
+                    </h1>
+                    <span className="text-[14px]">|</span>
+                    <h1 className="text-[14px]">{event.place}</h1>
+                  </Fragment>
+                ) : (
+                  <Fragment>
+                    <h1 className="text-[14px] font-semibold">{event.type}</h1>
+                    <span className="text-[14px]">|</span>
+                    <h1 className="text-[14px]">{event.place}</h1>
+                  </Fragment>
+                )}
+              </div>
+            </div>
+          ))}
       </div>
     );
   };
 
+  const MonthView = () => {
+    return (
+      <div
+        className={`grid grid-cols-7 text-[18px] font-bold ${
+          viewMode === 'month' ? 'px-5  lg:px-16 ' : ''
+        }`}
+      >
+        <div
+          className={` flex mb-4 text-gray-400 font-bold justify-center items-center 
+          }`}
+        >
+          Min
+        </div>
+        <div
+          className={` flex mb-4 text-gray-400 font-bold justify-center items-center 
+          }`}
+        >
+          Sen
+        </div>
+        <div
+          className={` flex mb-4 text-gray-400 font-bold justify-center items-center 
+          }`}
+        >
+          Sel
+        </div>
+        <div
+          className={` flex mb-4 text-gray-400 font-bold justify-center items-center 
+          }`}
+        >
+          Rab
+        </div>
+        <div
+          className={` flex mb-4 text-gray-400 font-bold justify-center items-center 
+          }`}
+        >
+          Kam
+        </div>
+        <div
+          className={` flex mb-4 text-gray-400 font-bold justify-center items-center 
+          }`}
+        >
+          Jum
+        </div>
+        <div
+          className={` flex mb-4 text-gray-400 font-bold justify-center items-center 
+          }`}
+        >
+          Sab
+        </div>
+        {renderMonthView()}
+      </div>
+    );
+  };
   return (
     <div className="mt-[40px] w-full lg:px-[170px]  md:px-[20px] px-3  mb-10">
       <div className="flex flex-col gap-2 lg:gap-8">
@@ -565,7 +524,7 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
         </h1>
       </div>
       <div className="card bg-white flex lg:flex-col flex-col md:flex-col h-auto mt-[39px] w-full rounded-[8px]  overflow-hidden  grid grid-cols-3">
-        <div className="col-span-3 lg:py-14 justify-center lg:col-span-2 md:col-span-2 flex-col gap-8 flex border-r-2  border-gray-200 lg:px-5">
+        <div className="col-span-3 lg:pt-10 lg:pb-10 justify-center lg:col-span-2 md:col-span-2 flex-col gap-8 flex border-r-2  border-gray-200 lg:px-5">
           <div className="mt-5 flex justify-between items-center px-4">
             <div className="flex">
               <button
@@ -734,61 +693,10 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
             </div>
           </div>
           <div
-            className={`grid grid-cols-7 text-[18px] font-bold ${
+            className={` text-[18px] font-bold ${
               viewMode === 'month' ? 'px-5  lg:px-16 ' : ''
             }`}
           >
-            {viewMode === 'day' ||
-              ('week' && (
-                <>
-                  <div
-                    className={` flex  text-gray-400 font-bold justify-center items-center ${
-                      viewMode == 'month' ? 'mb-4' : 'border-r-2'
-                    }`}
-                  >
-                    Min
-                  </div>
-                  <div
-                    className={` flex  text-gray-400 font-bold justify-center items-center ${
-                      viewMode == 'month' ? 'mb-4' : 'border-r-2'
-                    }`}
-                  >
-                    Sen
-                  </div>
-                  <div
-                    className={` flex  text-gray-400 font-bold justify-center items-center ${
-                      viewMode == 'month' ? 'mb-4' : 'border-r-2'
-                    }`}
-                  >
-                    Sel
-                  </div>
-                  <div
-                    className={` flex  text-gray-400 font-bold justify-center items-center ${
-                      viewMode == 'month' ? 'mb-4' : 'border-r-2'
-                    }`}
-                  >
-                    Rab
-                  </div>
-                  <div
-                    className={` flex  text-gray-400 font-bold justify-center items-center ${
-                      viewMode == 'month' ? 'mb-4' : 'border-r-2'
-                    }`}
-                  >
-                    Kam
-                  </div>
-                  <div
-                    className={` flex  text-gray-400 font-bold justify-center items-center ${
-                      viewMode == 'month' ? 'mb-4' : 'border-r-2'
-                    }`}
-                  >
-                    Jum
-                  </div>
-                  <div className="flex text-gray-400 font-bold justify-center items-center">
-                    Sab
-                  </div>
-                </>
-              ))}
-
             {renderDays()}
           </div>
         </div>
@@ -797,8 +705,9 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
             {renderInformationDate()}
           </div>
           <div
-            className={`${dataAllSelect.length < 3 ? 'overflow-y-auto' : ''}
-          `}
+            className={`h-[410px] ${
+              dataAllSelect && dataAllSelect.length > 3 ? 'overflow-y-auto' : ''
+            }`}
           >
             {RenderedCardEvent()}
           </div>

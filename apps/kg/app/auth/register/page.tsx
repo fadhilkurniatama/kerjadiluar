@@ -14,7 +14,7 @@ const RegisterPages: NextPage = async () => {
   const session = await getServerSession(authOptions);
 
   if (session) {
-    redirect('/dashboard');
+    redirect('/beranda');
   }
   return <RegisterModule />;
 };

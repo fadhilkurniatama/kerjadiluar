@@ -15,7 +15,7 @@ const DiskusiStudikuPage = ({
   const DiskusiStudikuBreadcrumb = [
     {
       name: 'Beranda',
-      link: '/dashboard',
+      link: '/beranda',
     },
     {
       name: 'Studi-ku',

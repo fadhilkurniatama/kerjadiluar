@@ -49,7 +49,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
   const _pop_up_menu = [
     {
       name: 'Beranda',
-      onClick: () => router.push('/dashboard'),
+      onClick: () => router.push('/beranda'),
       icon: <MdDashboard size={20} className="text-primary-base" />,
     },
     {
@@ -78,7 +78,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
   const _bottom_nav_items = [
     {
       name: 'Beranda',
-      link: '/dashboard',
+      link: '/beranda',
     },
     {
       name: 'Studi Ku',
@@ -122,7 +122,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
   ];
 
   const _nav_rules = [
-    '/dashboard',
+    '/beranda',
     '/studi-ku',
     '/penugasan',
     '/rencana-studi',

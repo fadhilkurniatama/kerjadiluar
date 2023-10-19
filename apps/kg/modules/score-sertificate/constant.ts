@@ -1,7 +1,7 @@
 export const scoreBreadCumbs = [
   {
     name: 'Beranda',
-    link: '/dashboard',
+    link: '/beranda',
   },
   {
     name: 'Nilai & Sertfikat',

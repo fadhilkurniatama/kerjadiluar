@@ -18,7 +18,7 @@ const MyStudyModulePage = ({ params }: Tparams): ReactElement => {
   const myStudyModuleBreadcrumb = [
     {
       name: 'Beranda',
-      link: '/dashboard',
+      link: '/beranda',
     },
     {
       name: 'Studi-ku',

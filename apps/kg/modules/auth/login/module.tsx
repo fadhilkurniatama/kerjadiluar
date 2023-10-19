@@ -64,7 +64,7 @@ export const LoginModule: FC = () => {
       }
 
       if (response?.ok && response?.url !== null) {
-        router.push('/dashboard');
+        router.push('/beranda');
       } else {
         setError(response?.error);
       }
@@ -79,7 +79,7 @@ export const LoginModule: FC = () => {
       redirect: false,
     });
     if (res?.ok) {
-      router.push('/dashboard');
+      router.push('/beranda');
     }
   };
 

@@ -96,8 +96,8 @@ export const discussionRoomBreadCumbs = [
 
 export const myStudyBreadCumbs = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/dashboard',
   },
   {
     name: 'Studi-ku',
@@ -107,8 +107,8 @@ export const myStudyBreadCumbs = [
 
 export const studyPlanBreadCumbs = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/dashboard',
   },
   {
     name: 'Fakultas',
@@ -118,8 +118,8 @@ export const studyPlanBreadCumbs = [
 
 export const studyProgramBreadcumbs = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/dashboard',
   },
   {
     name: 'Fakultas',
@@ -250,8 +250,8 @@ export const contentModulBreadCumbs = [
 
 export const studyProgramBreadCumbs = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/dashboard',
   },
   {
     name: 'Fakultas',

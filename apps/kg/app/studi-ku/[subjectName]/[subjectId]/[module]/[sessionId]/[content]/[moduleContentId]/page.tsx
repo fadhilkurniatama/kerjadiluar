@@ -26,7 +26,7 @@ const MyStudyModulePage = ({ params }: Tparams): ReactElement => {
   const dataParams = { content, moduleContentId };
   const moduleContentBreadcrumb = [
     {
-      name: 'Dashboard',
+      name: 'Beranda',
       link: '/dashboard',
     },
     {
@@ -38,7 +38,10 @@ const MyStudyModulePage = ({ params }: Tparams): ReactElement => {
       link: `/studi-ku/${subjectName}/${subjectId}`,
     },
     {
-      name: `${module.split('-').join(' ').replace(/^\w/, (c) => c.toUpperCase())}`,
+      name: `${module
+        .split('-')
+        .join(' ')
+        .replace(/^\w/, (c) => c.toUpperCase())}`,
       link: `/studi-ku/${subjectName}/${subjectId}/${module}/${sessionId}`,
     },
     {

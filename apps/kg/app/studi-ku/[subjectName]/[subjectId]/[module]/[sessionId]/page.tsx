@@ -8,7 +8,7 @@ type Tparams = {
     module: string;
     sessionId: string;
     subjectName: string;
-    subjectId: string
+    subjectId: string;
   };
 };
 
@@ -17,7 +17,7 @@ const MyStudyModulePage = ({ params }: Tparams): ReactElement => {
   const dataParams = { module, sessionId };
   const myStudyModuleBreadcrumb = [
     {
-      name: 'Dashboard',
+      name: 'Beranda',
       link: '/dashboard',
     },
     {
@@ -29,7 +29,10 @@ const MyStudyModulePage = ({ params }: Tparams): ReactElement => {
       link: `/studi-ku/${subjectName}/${subjectId}`,
     },
     {
-      name: `${module.split('-').join(' ').replace(/^\w/, (c) => c.toUpperCase())}`,
+      name: `${module
+        .split('-')
+        .join(' ')
+        .replace(/^\w/, (c) => c.toUpperCase())}`,
       link: `/studi-ku/${subjectName}/${subjectId}/${module}/${sessionId}`,
     },
   ];

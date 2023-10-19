@@ -14,7 +14,7 @@ const MyStudyPage = ({ params }: Tparams): ReactElement => {
 
   const studyBreadcrumb = [
     {
-      name: 'Dashboard',
+      name: 'Beranda',
       link: '/dashboard',
     },
     {

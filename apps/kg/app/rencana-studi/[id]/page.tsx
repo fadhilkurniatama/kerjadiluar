@@ -1,8 +1,7 @@
-import { StudyProgram } from '../../../modules/study-plan/study-program';
-import { BaseLayout } from '../../../components/layouts/base/section';
-import { NextPage } from 'next';
-import { ReactElement } from 'react';
 import { BreadCrumb } from '@kampus-gratis/components/atoms';
+import { ReactElement } from 'react';
+import { BaseLayout } from '../../../components/layouts/base/section';
+import { StudyProgram } from '../../../modules/study-plan/study-program';
 import { studyProgramBreadCumbs } from '../../../utils/constantAdministrations';
 
 const FacultyPage = ({ params }: { params: { id: string } }): ReactElement => {

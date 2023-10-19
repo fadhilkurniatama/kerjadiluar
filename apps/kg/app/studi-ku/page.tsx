@@ -7,7 +7,7 @@ import { BaseLayout } from '../../components';
 const MyStudyPage: NextPage = (): ReactElement => {
   const studyBreadcrumb = [
     {
-      name: 'Dashboard',
+      name: 'Beranda',
       link: '/dashboard',
     },
     {

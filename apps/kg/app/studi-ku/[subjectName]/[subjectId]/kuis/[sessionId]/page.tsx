@@ -24,7 +24,7 @@ const QuizPage = ({ params }: TParams): ReactElement => {
   const quizBreadCumbs = [
     {
       name: 'Beranda',
-      link: '/',
+      link: '/dashboard',
     },
     {
       name: 'Studi-ku',

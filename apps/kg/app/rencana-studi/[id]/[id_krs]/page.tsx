@@ -11,8 +11,8 @@ const SubmissionContractPage = ({
 
   const studyContractBreadCumbs = [
     {
-      name: 'Home',
-      link: '/',
+      name: 'Beranda',
+      link: '/dashboard',
     },
     {
       name: 'Fakultas',

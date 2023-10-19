@@ -14,7 +14,7 @@ const DiskusiStudikuPage = ({
   const { subjectName, subjectId } = params;
   const DiskusiStudikuBreadcrumb = [
     {
-      name: 'Dashboard',
+      name: 'Beranda',
       link: '/dashboard',
     },
     {

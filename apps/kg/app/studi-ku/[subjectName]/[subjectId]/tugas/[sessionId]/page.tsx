@@ -14,7 +14,7 @@ const StudyPlanAssigmentPage = ({
   const { subjectName, subjectId } = params;
   const studyAssigmentBreadcrumb = [
     {
-      name: 'Dashboard',
+      name: 'Beranda',
       link: '/dashboard',
     },
     {

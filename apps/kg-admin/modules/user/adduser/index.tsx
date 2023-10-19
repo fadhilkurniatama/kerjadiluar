@@ -136,7 +136,7 @@ const AddUser: FC = (): ReactElement => {
                   options={DummyRole}
                   variant={'md'}
                   error={errors.role?.message}
-                  styleText="!text-black text-[10px]"
+                  styletext="!text-black text-[10px]"
                 />
               </div>
             </div>

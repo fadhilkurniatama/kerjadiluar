@@ -15,7 +15,7 @@ type TReturnPopupJobLetter = {
 };
 
 export const useGetJobById = (
-  id: number | string
+  id: string[] | string
 ): UseQueryResult<TPenyaluranKerjaDataById, TMetaErrorResponse> =>
   useQuery({
     queryKey: ['job-get-by-id', id],

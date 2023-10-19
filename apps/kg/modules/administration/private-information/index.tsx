@@ -109,7 +109,7 @@ export const PrivateInformation: FC = (): ReactElement => {
                 options={optionsGender}
                 variant={'md'}
                 error={errors.gender?.message}
-                styleText="!text-black text-[10px]"
+                styletext="!text-black text-[10px]"
               />
             </div>
             <div className="form-label mb-3">
@@ -217,7 +217,7 @@ export const PrivateInformation: FC = (): ReactElement => {
                 options={optionsLastEducation}
                 variant={'md'}
                 error={errors.last_education?.message}
-                styleText="!text-black text-[10px]"
+                styletext="!text-black text-[10px]"
               />
             </div>
             <div className="form-label mb-3">

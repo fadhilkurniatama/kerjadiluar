@@ -170,6 +170,24 @@ export type TAddSubjectPayload = {
   thumbnail: File | null
 }
 
+export type TUpdateSubjectPayload = {
+  name: string
+  subject_code: string
+  duration_hours: number
+  level: number
+  teacher_id: string
+  indicator: string
+  study_experience: string
+  teaching_materials: string
+  basic_competencies: string
+  tools_needed: string
+  description: string
+  scoring: string
+  credit: number
+  major_id: string;
+  thumbnail?: File | null
+}
+
 export type TDeleteSubjectPayload = {
   subject_id: string;
 };

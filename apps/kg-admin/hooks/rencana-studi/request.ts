@@ -1,5 +1,5 @@
 import { api } from "../../config/apiConfig";
-import { TAddFacultyPayload, TAddMajorPayload, TAddSubjectPayload, TFacultyDetailResponse, TFacultyResponse, TMajorDetailResponse, TMajorResponse, TSubjectDetailResponse, TSubjectResponse, TUpdateFacultyPayload, TUpdateMajorPayload } from "../../types/rencatastudi";
+import { TAddFacultyPayload, TAddMajorPayload, TAddSubjectPayload, TFacultyDetailResponse, TFacultyResponse, TMajorDetailResponse, TMajorResponse, TSubjectDetailResponse, TSubjectResponse, TUpdateFacultyPayload, TUpdateMajorPayload, TUpdateSubjectPayload } from "../../types/rencatastudi";
 
 
 export const getFacultyRequest = async (): Promise<TFacultyResponse> => {
@@ -137,6 +137,21 @@ export const getMajorRequest = async (id: string): Promise<TMajorResponse> => {
       headers: {
         "Content-Type": "multipart/form-data",
       },
+    })
+    return data;
+  };
+
+  export const putSubjectRequest = async (
+    major_id: string,
+    payload: TUpdateSubjectPayload
+  ): Promise<TSubjectDetailResponse> => {
+    const { data } = await api({
+      method: "put",
+      url: `v1/subject/${major_id}`,
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+      data: payload,
     })
     return data;
   };

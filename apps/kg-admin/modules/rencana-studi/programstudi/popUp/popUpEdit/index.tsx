@@ -77,7 +77,7 @@ export const ModalEditProdi:FC<ModalPopUpEditProps> = ({majorData}) => {
       degree: '',
       description: '',
       thumbnail: thumbnailArray[0],
-      major_head_name: majorData.name,
+      major_head_name: '',
     },
   });
 

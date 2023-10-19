@@ -24,7 +24,7 @@ export const ModalPopUpDelete: FC<ModalPopUpDeleteProps> = ({
   const handleSubmitDelete = async () => {
     console.log(subjectId);
     
-    await mutate(subjectId, {
+    await mutate(subjectId, {       
       onSuccess: () => {
         queryClient.invalidateQueries(['get-subject'])
         setIsModalDeleteOpen(false);

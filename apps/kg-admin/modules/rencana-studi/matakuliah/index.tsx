@@ -14,7 +14,7 @@ import Dropdown from "apps/kg-admin/components/dropdown/Dropdown";
 import { IconArrowDown } from "apps/kg-admin/components/icons/ic-arrow-down";
 import ButtonPlus from "apps/kg-admin/components/button-plus/ButtonPlus";
 import { useRecoilState } from "recoil";
-import { modalBerhasil, modalConfirmation, modalDelete, modalOpenState } from "apps/kg-admin/recoil/atoms/rencana-studi";
+import { modalBerhasil, modalConfirmation, modalDelete, modalEdit, modalOpenState } from "apps/kg-admin/recoil/atoms/rencana-studi";
 import { Modal } from "apps/kg-admin/components/popup/modal";
 import { ModalTambahMatkul } from "./modalTambahMatkul";
 import { ModalPopUpBerhasil } from "../fakultas/popUp/popUpBerhasil";
@@ -22,6 +22,8 @@ import { ModalPopUpConfirmation } from "./popUp/popUpConfirmation";
 import { ModalPopUpDelete } from "./popUp/popUpDelete";
 import { useGetAllMajor, useGetMajor, useGetSubject, useMajorData, useSubjectData } from "apps/kg-admin/hooks/rencana-studi/hook";
 import { useRouter } from "next/navigation";
+import { TSubjectItem } from "apps/kg-admin/types/rencatastudi";
+import { ModalEditMatkul } from "./popUp/popUpEdit";
 
 
 export const MataKuliahSection = () => {
@@ -33,6 +35,25 @@ export const MataKuliahSection = () => {
   const [isModalDeleteOpen, setIsModalDeleteOpen] = useRecoilState(modalDelete);
   const [majorId, setMajorId] = useState("");
   const [subjectId, setSubjectId] = useState("");
+  const [isModalEditOpen, setIsModalEditOpen] = useRecoilState(modalEdit);
+  const [subjectDataState, setSubjectDataState] = useState<TSubjectItem>({
+    id: "",
+  name: "",
+  subject_code: "",
+  duration_hours: 0,
+  level: 0,
+  teacher_id: "",
+  indicator: "",
+  study_experience: "",
+  teaching_materials: "",
+  basic_competencies: "",
+  tools_needed: "",
+  scoring: "",
+  description: "",
+  thumbnail: null,
+  credit: 0,
+  slug: "",
+    });
   
   console.log(majorId);
   
@@ -178,7 +199,8 @@ const defaultDataOptions = ["Major Name"];
                 </td>
                 <td>
                   <div className="flex justify-center gap-3 mx-6">
-                    <Button type="button">
+                    <Button type="button" onClick={() => {setIsModalEditOpen(true)
+                    setSubjectDataState(data)}}>
                       <IconEdit />
                     </Button>
                     <Button  type="button" onClick={() => {setIsModalDeleteOpen(true)
@@ -209,6 +231,12 @@ const defaultDataOptions = ["Major Name"];
         withClose={true}
         onClose={() => setIsModalOpen(false)}
       />
+         <Modal 
+        children={<ModalEditMatkul subjectData={subjectDataState} /> }
+        lookup={isModalEditOpen}
+        withClose={true}
+        onClose={() => setIsModalEditOpen(false)}
+        />
        <Modal 
         children={<ModalPopUpBerhasil title="Berhasil Menambahkan Mata Kuliah"/>}
         lookup={isModalBerhasilOpen}

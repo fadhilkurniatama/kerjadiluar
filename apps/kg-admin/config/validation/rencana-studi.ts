@@ -98,3 +98,44 @@ export const validationAddSubject = z.object({
     ),
   credit: z.string().min(1, { message: 'Deskripsi Harus Diisi' }),
 });
+
+
+export const validationUpdateSubject = z.object({
+  name: z.string().min(1, { message: 'Nama Mata Kuliah Harus Diisi' }),
+  subject_code: z.string().min(1, { message: 'Nama Gelar Harus Diisi' }),
+  duration_hours: z.any().refine(
+    (duration_hours: number) => duration_hours >= 1,
+    'Jumlah Waktu Tidak Boleh Kurang Dari 1'
+  ),
+  level: z.any().refine(
+    (level: number) => level >= 1,
+    'Jumlah Level Tidak Boleh Kurang Dari 1'
+  ),
+  indicator: z.string().min(1, { message: 'Deskripsi Harus Diisi' }),
+  study_experience: z.string().min(1, { message: 'Deskripsi Harus Diisi' }),
+  teaching_materials: z.string().min(1, { message: 'Deskripsi Harus Diisi' }),
+  basic_competencies: z.string().min(1, { message: 'Deskripsi Harus Diisi' }),
+  tools_needed: z.string().min(1, { message: 'Deskripsi Harus Diisi' }),
+  description: z.string().min(1, { message: 'Deskripsi Harus Diisi' }),
+  scoring: z.string().min(1, { message: 'Deskripsi Harus Diisi' }),
+  teacher_id: z.any(),
+  teacher_name:z.any(),
+  thumbnail: z.any()
+    .refine(
+      (files: File[]) => files !== undefined && files?.length >= 1,
+      'Harus ada file yang di upload.'
+    )
+    .refine(
+      (files: File[]) =>
+        files !== undefined && files?.[0]?.size <= MAX_FILE_SIZE,
+      'Ukuran maksimun adalah 2mb.'
+    )
+    .refine(
+      (files: File[]) => ACCEPTED_IMAGE_TYPES.includes(files?.[0].type),
+      'hanya menerima .jpg, .jpeg, dan .png.'
+    ).optional(),
+  credit: z.any().refine(
+    (credit: number) => credit >= 1,
+    'Jumlah SKS Tidak Boleh Kurang Dari 1'
+  ),
+});

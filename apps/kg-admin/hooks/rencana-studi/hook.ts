@@ -16,6 +16,7 @@ import {
   TSubjectResponse,
   TUpdateFacultyPayload,
   TUpdateMajorPayload,
+  TUpdateSubjectPayload,
   TuseFacultyData,
   TuseMajorData,
   TuseSubjectData,
@@ -33,6 +34,7 @@ import {
   postSubjectRequest,
   putFacultyRequest,
   putMajorRequest,
+  putSubjectRequest,
 } from './request';
 import { useRecoilState } from 'recoil';
 import {
@@ -182,6 +184,20 @@ export const usePostSubject = (): UseMutationResult<
   return useMutation({
     mutationKey: ['post-subject'],
     mutationFn: async (payload) => await postSubjectRequest(payload),
+  });
+};
+
+export const usePutSubject = (
+  major_id: string
+): UseMutationResult<
+  TSubjectDetailResponse,
+  TMetaErrorResponse,
+  TUpdateSubjectPayload,
+  unknown
+> => {
+  return useMutation({
+    mutationKey: ['put-subject', major_id],
+    mutationFn: async (payload) => await putSubjectRequest(major_id,payload),
   });
 };
 

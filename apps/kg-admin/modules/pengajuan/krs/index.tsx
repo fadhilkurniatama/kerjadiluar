@@ -9,6 +9,8 @@ import { BsCheckCircleFill, BsFillXCircleFill } from 'react-icons/bs';
 import { Modal } from '../../../../../libs/components/molecules/src/modal';
 import { ModalDetailKRS } from './modalDetail';
 import { useRouter } from 'next/navigation';
+import { set } from 'zod';
+import { ModalPenolakan } from './modalPenolakan';
 import Pagination from 'apps/kg/components/general/pagination';
 
 export const PengajuanKRSModule = () => {
@@ -29,6 +31,8 @@ export const PengajuanKRSModule = () => {
     page: '1',
   });
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isReject, setIsReject] = useState(false);
+  const [isAccept, setIsAccept] = useState(false);
   //   const [userData, setUserData] = useState<TUserDataItem[]>([]);
 
   const columns = [
@@ -71,6 +75,23 @@ export const PengajuanKRSModule = () => {
     // router.push(`/ruang-diskusi?page=${page}`);
   };
   const data = FakeDummyData;
+
+  const handleReject = () => {
+    setIsModalOpen(true);
+    setIsReject(true);
+    setIsAccept(false);
+  };
+
+  const handleAccept = () => {
+    setIsModalOpen(true);
+    setIsAccept(true);
+    setIsReject(false);
+  };
+
+  const handleClosePopUpSubmit = () => {
+    setIsModalOpen(false);
+  };
+
   return (
     <div>
       <div className="flex justify-between w-full bg-neutral-100 mb-5">
@@ -129,7 +150,8 @@ export const PengajuanKRSModule = () => {
                   <div className="flex justify-around items-center w-full py-2 ">
                     <div
                       className="relative group"
-                      onClick={() => setIsModalOpen(true)}
+                      onClick={() => handleAccept()}
+                      // onClick={() => setIsModalOpen(true)}
                     >
                       <BsCheckCircleFill
                         size={20}
@@ -140,7 +162,10 @@ export const PengajuanKRSModule = () => {
                         Setujui
                       </div>
                     </div>
-                    <div className="relative group">
+                    <div
+                      className="relative group"
+                      onClick={() => handleReject()}
+                    >
                       <BsFillXCircleFill
                         size={20}
                         color="#EE2D24"
@@ -164,12 +189,17 @@ export const PengajuanKRSModule = () => {
           currentPage={Number(1)}
         />
       </div>
-      <Modal
-        children={<ModalDetailKRS />}
-        lookup={isModalOpen}
-        withClose={true}
-        onClose={() => setIsModalOpen(false)}
-      />
+      {isAccept ? (
+        <ModalDetailKRS
+          isOpen={isModalOpen}
+          closeModal={handleClosePopUpSubmit}
+        />
+      ) : (
+        <ModalPenolakan
+          isOpen={isModalOpen}
+          closeModal={handleClosePopUpSubmit}
+        />
+      )}
     </div>
   );
 };

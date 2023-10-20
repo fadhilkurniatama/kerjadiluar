@@ -2,8 +2,10 @@
 import { z } from 'zod';
 import { validationArticle } from '../../../config/validation/article';
 import { FC, ReactElement, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import Checklist from '../../../public/assets/ic-checklist.svg';
+import { PopupModal } from '../../../components/popup';
 import {
   Button,
   SelectField,
@@ -14,14 +16,18 @@ import { useRouter } from 'next/navigation';
 import FroalaEditor from 'react-froala-wysiwyg';
 import 'froala-editor/css/froala_style.min.css';
 import 'froala-editor/css/froala_editor.pkgd.min.css';
-import { useCreateDiscussion } from '../../../hooks/article/addarticle/hooks';
+import {
+  useCreateArticle,
+  usePopUpSuccesAddArticle,
+} from '../../../hooks/article/addarticle/hooks';
 import { useQueryClient } from '@tanstack/react-query';
 import FroalaEditorView from 'react-froala-wysiwyg/FroalaEditorView';
 import InputBadge from '../../../components/badge';
 import { useCategories } from '../../../hooks/article/categories/hook';
 
 export const AddArticleModule: FC = (): ReactElement => {
-  const { mutate, isLoading } = useCreateDiscussion();
+  const { getSuccesStatus, setSuccesStatus } = usePopUpSuccesAddArticle();
+  const { mutate, isLoading } = useCreateArticle();
   const queryClient = useQueryClient();
   type ValidationSchema = z.infer<typeof validationArticle>;
   const [editorValue, setEditorValue] = useState('');
@@ -36,20 +42,6 @@ export const AddArticleModule: FC = (): ReactElement => {
   console.log(getNameCategories);
 
   const router = useRouter();
-  const optionCategory = [
-    {
-      value: 'UMUM',
-      label: 'Umum',
-    },
-    {
-      value: 'TEACHER',
-      label: 'Teacher',
-    },
-    {
-      value: 'SECRET',
-      label: 'Secret',
-    },
-  ];
 
   const {
     control,
@@ -62,9 +54,9 @@ export const AddArticleModule: FC = (): ReactElement => {
     defaultValues: {
       blog_image: undefined,
       title: '',
-      tags: '',
+      tags: [],
       category: '',
-      content: editorValue,
+      content: '',
     },
   });
 
@@ -73,7 +65,7 @@ export const AddArticleModule: FC = (): ReactElement => {
 
     formData.append('title', data.title);
     formData.append('blog_image', data.blog_image);
-    formData.append('tags', data.tags);
+    // formData.append('tags', data.tags);
     formData.append('penulis', data.category);
     formData.append('content', editorValue);
     try {
@@ -82,7 +74,7 @@ export const AddArticleModule: FC = (): ReactElement => {
           console.log(formData);
           queryClient.invalidateQueries(['Create-Article']);
           console.log('Berhasil Mengunggah');
-          // setOptionOpen(false);
+          setSuccesStatus(true);
           router.back();
           reset();
         },
@@ -148,19 +140,24 @@ export const AddArticleModule: FC = (): ReactElement => {
               <p className="font-bold">
                 Desription <span className="text-warning-700">*</span>
               </p>
-              <FroalaEditor
-                config={{
-                  placeholderText: 'Masukkan isi artikel',
-                  charCounterCount: false,
-                  heightMin: 200,
-                  control: {
-                    name: 'content',
-                  },
-                }}
-                tag="textarea"
-                model={editorValue}
-                onModelChange={(e: any) => setEditorValue(e)}
+              <Controller
+                name="content"
+                control={control}
+                render={({ field }) => (
+                  <FroalaEditor
+                    model={field.value}
+                    onModelChange={field.onChange}
+                    config={{
+                      placeholderText: 'Masukkan isi artikel',
+                      charCounterCount: false,
+                      heightMin: 200,
+                    }}
+                  />
+                )}
               />
+              {errors?.content && (
+                <p className="text-error-500">{errors?.content?.message}</p>
+              )}
               <div className="hidden">
                 <FroalaEditorView
                   model={editorValue}
@@ -189,6 +186,35 @@ export const AddArticleModule: FC = (): ReactElement => {
           </div>
         </div>
       </div>
+      <button
+        type="button"
+        onClick={() => {
+          setSuccesStatus(true);
+        }}
+      >
+        test
+      </button>
+      <PopupModal
+        icon={Checklist}
+        lookup={getSuccesStatus}
+        image={Checklist as string}
+        popupTitle={'Sukes Menambah Artikel'}
+        className={''}
+      >
+        <div className="flex items-center justify-center w-full gap-10">
+          <Button
+            type="button"
+            className={
+              'text-white hover:bg-primary-600 transition-colors ease-in-out duration-300 py-3 w-72 bg-primary-500 font-bold border-2 border-primary-500 rounded-md'
+            }
+            onClick={() => {
+              setSuccesStatus(false);
+            }}
+          >
+            Tutup
+          </Button>
+        </div>
+      </PopupModal>
     </>
   );
 };

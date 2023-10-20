@@ -1,5 +1,5 @@
 'use client';
-import { FC, Fragment, ReactElement, useState, useRef } from 'react';
+import { ReactElement, useState, useRef } from 'react';
 import clsx from 'clsx';
 import {
   FieldValues,
@@ -91,7 +91,7 @@ const InputBadge = <T extends FieldValues>({
         {items.length > 0 && (
           <>
             <div className="flex gap-1 text-black px-2 ">
-              {items.map((item: any, index: number) => (
+              {items.map((item: Array<string>, index: number) => (
                 <div
                   className={
                     index % 2 === 0
@@ -106,7 +106,7 @@ const InputBadge = <T extends FieldValues>({
                       onClick={() => {
                         deleteItem(index);
                       }}
-                      className="font-bold"
+                      className="font-bold hover:text-white"
                       type="button"
                     >
                       x

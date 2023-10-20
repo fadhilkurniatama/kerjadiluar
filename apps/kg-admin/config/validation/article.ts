@@ -9,8 +9,13 @@ const ACCEPTED_IMAGE_TYPES = [
 ];
 export const validationArticle = z.object({
   title: z.string().min(1, { message: 'Judul Harus Diisi' }),
-  tags: z.string().min(1, { message: 'Tag harus diisi' }),
-  category: z.string().min(1, { message: 'Penulis Harus Diisi' }),
+  tags: z
+    .string()
+    .array()
+    .refine((items: Array<string>) => items?.length >= 1, {
+      message: 'Tag harus diisi minimal 1',
+    }),
+  category: z.string().min(1, { message: 'Kategori Harus Dipilih' }),
   blog_image: z
     .any()
     .refine((files: File[]) => files !== undefined && files?.length >= 1, {
@@ -29,6 +34,5 @@ export const validationArticle = z.object({
     ),
   content: z
     .string()
-    .min(1, { message: 'Isi Artikel Harus Diisi' })
-    .min(5, { message: 'Isi artikel minimal 9 karakter' }),
+    .min(20, { message: 'Isi Artikel Harus Lebih Dari 20 Karakter' }),
 });

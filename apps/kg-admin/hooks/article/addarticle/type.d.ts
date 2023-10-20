@@ -16,10 +16,12 @@ export interface TArticle {
   content?: string;
   thumbnail?: string;
   slug?: string;
-  author_id?: string;
-  category_id?: string;
+  views?: number;
+  author?: string;
+  category?: string;
   updated_at?: string;
   created_at?: string;
+  tags: Array<{ tag: string }>;
 }
 
 export type TArticleResponse = TMetaResponseSingle<TArticle>;

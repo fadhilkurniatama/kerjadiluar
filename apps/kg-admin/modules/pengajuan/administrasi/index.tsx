@@ -228,7 +228,14 @@ function PengajuanAdmModule() {
                     </div>
                   </td>
                   <td>
-                    <div className="flex justify-center items-center py-2 gap-2">
+                    <div
+                      className={`${
+                        data?.status === 'ACCEPTED' ||
+                        data?.status === 'REJECTED'
+                          ? 'hidden'
+                          : 'flex justify-center items-center py-2 gap-2'
+                      }`}
+                    >
                       <span
                         onClick={() => {
                           setAccModal(true);

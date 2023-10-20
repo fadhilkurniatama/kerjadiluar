@@ -6,12 +6,12 @@ import { AddArticleModule } from '../../../modules/article/addarticle';
 const addArticle: FC = (): ReactElement => {
   const addArticleBC = [
     {
-      name: 'User',
-      link: 'not-routing',
+      name: 'Sekilas Ilmu',
+      link: '/sekilas-ilmu',
     },
     {
       name: 'Tambah Artikel',
-      link: '/user/add-article',
+      link: '/add-article',
     },
   ];
   return (

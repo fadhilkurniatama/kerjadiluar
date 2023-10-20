@@ -103,7 +103,7 @@ const InputBadge = <T extends FieldValues>({
                   key={index}
                 >
                   <div className="flex gap-2">
-                    <span>#{item}</span>
+                    <span>{item}</span>
                     <button
                       onClick={() => {
                         deleteItem(index);
@@ -121,10 +121,10 @@ const InputBadge = <T extends FieldValues>({
         )}
         {children}
         <input
-          {...{ ...props, ...field }}
+          {...{ ...field, ...props }}
           className="w-full opacity-100% h-full focus:outline-none text-black px-2 py-2"
           type="text"
-          // value={inputText}
+          value={inputText}
           onChange={handleInputChange}
           onKeyDown={handleInputKeyDown}
           placeholder={placeholder}

@@ -8,7 +8,7 @@ const EditArticle: FC = (): ReactElement => {
   const EditArticleBC = [
     {
       name: 'Sekilas Ilmu',
-      link: 'not-routing',
+      link: '/sekilas-ilmu',
     },
     {
       name: 'Edit Artikel',

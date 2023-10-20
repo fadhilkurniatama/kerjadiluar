@@ -233,7 +233,7 @@ function PengajuanAdmModule() {
                         data?.status === 'ACCEPTED' ||
                         data?.status === 'REJECTED'
                           ? 'hidden'
-                          : 'flex justify-center items-center py-2 gap-2'
+                          : 'flex justify-center items-center gap-2'
                       }`}
                     >
                       <span

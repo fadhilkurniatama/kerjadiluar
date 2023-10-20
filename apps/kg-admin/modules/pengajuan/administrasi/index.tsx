@@ -5,7 +5,6 @@ import Button from '../../../components/button/Button';
 import Searchbar from '../../../components/searchbar/Searchbar';
 import { ReusableTable } from '../../../components/reusable-table/reusable-table';
 import Link from 'next/link';
-import FakeDummyData from './MOCK_DATA.json';
 import { IconAccept } from '../../../components/icons/ic-accept';
 import { IconReject } from '../../../components/icons/ic-reject';
 import { BsChevronDown } from 'react-icons/bs';
@@ -13,13 +12,22 @@ import Image from 'next/image';
 import { Modal } from '@kampus-gratis/components/molecules';
 import { RxCross1 } from 'react-icons/rx';
 import { useRouter } from 'next/navigation';
+import {
+  useAccPengajuanAdm,
+  useGetPengjuanAdm,
+} from '../../../hooks/pengajuan/administrasi/hook';
+import { TPengajuanAdm } from '../../../types/pengajuan/administrasi/type';
 
 type CheckboxState = {
   reason: string;
 };
 
 function PengajuanAdmModule() {
-  const data = FakeDummyData;
+  const { data: pengajuan } = useGetPengjuanAdm();
+
+  const dataPengajuan = pengajuan?.data;
+
+  const { mutate } = useAccPengajuanAdm();
   const [sortColumn, setSortColumn] = useState<string>('_id');
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
 
@@ -27,6 +35,7 @@ function PengajuanAdmModule() {
 
   const [filter, setFilter] = useState('SEMUA');
 
+  const [id, setId] = useState('');
   const [accModal, setAccModal] = useState(false);
   const [rejectModal, setRejectModal] = useState(false);
   const [doneAccModal, setDoneAccModal] = useState(false);
@@ -34,7 +43,7 @@ function PengajuanAdmModule() {
   const [checkboxState, setCheckboxState] = useState<CheckboxState>({
     reason: '',
   });
-  const router = useRouter()
+  const router = useRouter();
 
   const handleCheckboxChange = (
     checkboxName: keyof CheckboxState,
@@ -60,6 +69,7 @@ function PengajuanAdmModule() {
     },
     { header: 'Email', className: 'border-b' },
     { header: 'Berkas', className: 'border-b' },
+    { header: 'Status', className: 'border-b' },
     { header: 'Action', className: 'border-b' },
   ];
 
@@ -73,8 +83,15 @@ function PengajuanAdmModule() {
   };
 
   const handleClickDone = () => {
-    setAccModal(false);
-    setDoneAccModal(true);
+    mutate(id, {
+      onSuccess: () => {
+        setAccModal(false);
+        setDoneAccModal(true);
+      },
+      onError: (error: any) => {
+        console.error('Error:', error);
+      },
+    });
   };
 
   const handleClickReject = () => {
@@ -146,7 +163,9 @@ function PengajuanAdmModule() {
           <Button
             plus={true}
             buttonStyle="flex items-center justify-center bg-primary-base w-full px-3 rounded-[8px] text-white"
-            onClick={() => router.push('/pengajuan/administrasi/tambah-administrasi')}
+            onClick={() =>
+              router.push('/pengajuan/administrasi/tambah-administrasi')
+            }
           >
             Mahasiswa
           </Button>
@@ -162,55 +181,73 @@ function PengajuanAdmModule() {
           className="rounded-md"
           MainTableSort={handleSort}
         >
-          {data?.map((data, index) => {
+          {dataPengajuan?.map((data: TPengajuanAdm, index: number) => {
             return (
-              <tr key={index} className="border-b ">
-                <td className="text-center">
-                  <div className="flex justify-center items-center py-2">
-                    {index + 1}
-                  </div>
-                </td>
-                <td>
-                  <div className="flex justify-center items-center py-2">
-                    {data.name}
-                  </div>
-                </td>
-                <td>
-                  <div className="flex justify-center items-center py-2">
-                    {data.tanggal_pengajuan}
-                  </div>
-                </td>
-                <td>
-                  <div className="flex justify-center items-center py-2">
-                    {data.email}
-                  </div>
-                </td>
-                <td>
-                  <div className="flex justify-center items-center py-2 text-secondary-600 hover:underline">
-                    <Link
-                      href={`/pengajuan/administrasi/informasi-diri/${index}`}
+              <>
+                <tr key={index} className="border-b ">
+                  <td className="text-center">
+                    <div className="flex justify-center items-center py-2">
+                      {index + 1}
+                    </div>
+                  </td>
+                  <td>
+                    <div className="flex justify-center items-center py-2">
+                      {data?.user_administration?.full_name}
+                    </div>
+                  </td>
+                  <td>
+                    <div className="flex justify-center items-center py-2">
+                      {data?.user_administration?.created_at.slice(0, 10)}
+                    </div>
+                  </td>
+                  <td>
+                    <div className="flex justify-center items-center py-2">
+                      {data?.user_administration?.email}
+                    </div>
+                  </td>
+                  <td>
+                    <div className="flex justify-center items-center py-2 text-secondary-600 hover:underline">
+                      <Link
+                        href={`/pengajuan/administrasi/informasi-diri/${data?.id}`}
+                      >
+                        <h3 className="text-primary-base">Lihat Berkas</h3>
+                      </Link>
+                    </div>
+                  </td>
+                  <td>
+                    <div
+                      className={`rounded-lg p-1 text-center w-full ${
+                        data.status === 'ACCEPTED'
+                          ? 'bg-green-100 text-green-600'
+                          : data.status === 'REJECTED'
+                          ? 'bg-red-100 text-red-600'
+                          : 'bg-yellow-100 text-yellow-600'
+                      }`}
                     >
-                      <h3 className="text-primary-base">Lihat Berkas</h3>
-                    </Link>
-                  </div>
-                </td>
-                <td>
-                  <div className="flex justify-center items-center py-2 gap-2">
-                    <span
-                      onClick={() => setAccModal(true)}
-                      className="cursor-pointer"
-                    >
-                      <IconAccept />
-                    </span>
-                    <span
-                      onClick={() => setRejectModal(true)}
-                      className="cursor-pointer"
-                    >
-                      <IconReject />
-                    </span>
-                  </div>
-                </td>
-              </tr>
+                      {data.status}
+                    </div>
+                  </td>
+                  <td>
+                    <div className="flex justify-center items-center py-2 gap-2">
+                      <span
+                        onClick={() => {
+                          setAccModal(true);
+                          setId(data?.user_administration.id);
+                        }}
+                        className="cursor-pointer"
+                      >
+                        <IconAccept />
+                      </span>
+                      <span
+                        onClick={() => setRejectModal(true)}
+                        className="cursor-pointer"
+                      >
+                        <IconReject />
+                      </span>
+                    </div>
+                  </td>
+                </tr>
+              </>
             );
           })}
         </ReusableTable>
@@ -337,7 +374,10 @@ function PengajuanAdmModule() {
             <Button
               plus={false}
               buttonStyle="flex items-center justify-center bg-primary-base w-1/2 py-2 px-3 rounded-[8px] text-white"
-              onClick={() => setDoneAccModal(false)}
+              onClick={() => {
+                setDoneAccModal(false);
+                window.location.reload();
+              }}
             >
               Back
             </Button>

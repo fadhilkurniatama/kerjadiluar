@@ -13,6 +13,9 @@ import { useGetAllMajor, usePostSubject, usePutSubject } from 'apps/kg-admin/hoo
 import { TAddSubjectPayload, TSubjectItem } from 'apps/kg-admin/types/rencatastudi';
 import { useQueryClient } from '@tanstack/react-query';
 import { modalBerhasil, modalEdit, modalOpenState } from 'apps/kg-admin/recoil/atoms/rencana-studi';
+import { RiCloseLine } from 'react-icons/ri';
+import { MdOutlineZoomInMap } from 'react-icons/md';
+import { MdOutlineZoomOutMap } from 'react-icons/md';
 
 
 interface ModalPopUpEditProps {
@@ -22,11 +25,30 @@ interface ModalPopUpEditProps {
 
 export const ModalEditMatkul:FC<ModalPopUpEditProps> = ({subjectData}) => {
   console.log(subjectData);
+  const [selectedFile, setSelectedFile] = useState<string | null>(String(subjectData.thumbnail));
+  const [filePreview, setFilePreview] = useState<string | null>(String(subjectData.thumbnail));
+  const [fullSize, setFullSize] = useState<boolean>(false);
   type ValidationSchema = z.infer<typeof validationUpdateSubject>;
   const queryClient = useQueryClient();
   const [isModalEditOpen, setIsModalEditOpen] = useRecoilState(modalEdit);
   const [isModalBerhasilOpen, setIsModalBerhasilOpen] =
-    useRecoilState(modalBerhasil);
+  useRecoilState(modalBerhasil);
+  const [thumbnailUpdate, setThumbnailUpdate] = useState<File | undefined>();
+
+  useEffect(() => {
+    if (subjectData?.thumbnail) {
+      const fetchBlob = async () => {
+        const blob = await fetch(String(subjectData.thumbnail)).then((response) => response.blob());
+        const file = new File([blob], "thumbnail.jpg", { type: blob.type });
+        // console.log(file);
+        
+        setThumbnailUpdate(file);
+      };
+  
+      fetchBlob();
+    }
+  }, []);
+    
     const { data: userData } = useUser();
      const { data: majorData, refetch: refecthMajor, isLoading: isLoadingMajor } = useGetAllMajor();
      const { mutate } = usePutSubject(subjectData.id);
@@ -50,19 +72,19 @@ export const ModalEditMatkul:FC<ModalPopUpEditProps> = ({subjectData}) => {
     resolver: zodResolver(validationUpdateSubject),
     mode: 'all',
     defaultValues: {
-      name: '',
-      subject_code: '',
-      duration_hours: '',
-      level: '',
-      indicator: '',
-      study_experience: '',
-      teaching_materials: '',
-      basic_competencies: '',
-      tools_needed: '',
-      description: '',
-      scoring: '',
-      thumbnail: undefined,
-      credit: '',
+      name: subjectData.name,
+      subject_code: subjectData.subject_code,
+      duration_hours: subjectData.duration_hours,
+      level: subjectData.level,
+      indicator: subjectData.indicator,
+      study_experience: subjectData.study_experience,
+      teaching_materials: subjectData.teaching_materials,
+      basic_competencies: subjectData.basic_competencies,
+      tools_needed: subjectData.tools_needed,
+      description: subjectData.description,
+      scoring: subjectData.scoring,
+      thumbnail: thumbnailUpdate,
+      credit: subjectData.credit,
       teacher_id: subjectData.teacher_id,
     },
   });
@@ -73,14 +95,16 @@ export const ModalEditMatkul:FC<ModalPopUpEditProps> = ({subjectData}) => {
   }, [errors])
   
 
-  useEffect(() => {
-    reset(subjectData as any);
-    console.log(errors);
+  // useEffect(() => {
+  //   reset(subjectData as any);
+  //   console.log(errors);
     
-  }, [reset, subjectData]);
+  // }, [reset, subjectData]);
   
 
   const onSubmit = handleSubmit((data) => {
+    console.log(data);
+    
     const formData = new FormData();
     const selectedTeacher = teacherData.find((teacher) => teacher.full_name === data.teacher_name);
     if (selectedTeacher) {
@@ -98,11 +122,14 @@ export const ModalEditMatkul:FC<ModalPopUpEditProps> = ({subjectData}) => {
         formData.append('tools_needed', data.tools_needed);
         formData.append('description', data.description);
         formData.append('scoring', data.scoring);
-        formData.append(`thumbnail`, data.thumbnail[0]);
+        if (data.thumbnail) {
+          formData.append(`thumbnail`, data.thumbnail[0]);
+        }
+        // formData.append(`thumbnail`, data.thumbnail[0]);
         formData.append('credit', data.credit);
         
     }
-    formData.append('teacher_id', subjectData.teacher_id);
+    formData.append('teacher_id', subjectData.teacher_id);  
         // formData.append('major_id', subjectData.major);
         formData.append('name', data.name);
         formData.append('subject_code', data.subject_code);
@@ -115,7 +142,9 @@ export const ModalEditMatkul:FC<ModalPopUpEditProps> = ({subjectData}) => {
         formData.append('tools_needed', data.tools_needed);
         formData.append('description', data.description);
         formData.append('scoring', data.scoring);
-        formData.append(`thumbnail`, data.thumbnail[0]);
+        if (data.thumbnail) {
+          formData.append(`thumbnail`, data.thumbnail[0]);
+        }
         formData.append('credit', data.credit);
     try {
       console.log(data);
@@ -141,10 +170,20 @@ export const ModalEditMatkul:FC<ModalPopUpEditProps> = ({subjectData}) => {
     value: teacher.full_name,
     label: teacher.full_name,
   }));
+
+  const handleRemoveFile = () => {
+    setSelectedFile(null);
+    setFilePreview(null);
+  };
+
+  const handleFullSize = (event:any) => {
+    event.preventDefault()
+    setFullSize(!fullSize);
+  };
   
   return (
     <div className="flex flex-col items-center justify-center pb-4 px-4  w-[500px]">
-      <form action="" onSubmit={onSubmit}>
+      <form action="" onSubmit={onSubmit} className='w-full'>
         <div className="w-full pb-3 flex flex-col gap-y-4">
           <TextField
             label="Nama Mata Kuliah"
@@ -279,15 +318,64 @@ export const ModalEditMatkul:FC<ModalPopUpEditProps> = ({subjectData}) => {
             required={false}
             error={errors.teacher_name?.message?.toString()}
             />
-            <UploadField
-            name="thumbnail"
-            variant="md"
-            control={control}
-            accepted=".jpg"
-            label="Gambar"
-            message={errors?.thumbnail?.message?.toString()}
-            status={errors.thumbnail ? 'error' : 'none'}
-          />
+            {!selectedFile  ? (
+                 <UploadField
+                 name="thumbnail"
+                 variant="md"
+                 control={control}
+                 accepted=".jpg"
+                 label="Gambar"
+                 message={errors?.thumbnail?.message?.toString()}
+                 status={errors.thumbnail ? 'error' : 'none'}
+               />
+            ):(
+              <div className="w-full relative" style={{ height: '100%' }}>
+            {filePreview && (
+              <div className="w-full h-full overflow-hidden rounded-md">
+                <img
+                  src={filePreview}
+                  alt="Pratinjau"
+                  className={`w-full ${
+                    fullSize ? 'h-[100%]' : 'h-[100px]'
+                  }  object-cover `}
+                />
+              </div>
+            )}
+    
+            <div className="absolute top-[18px] right-16 ">
+              <button
+                className="rounded-full p-2 bg-neutral-300"
+                onClick={handleRemoveFile}
+              >
+                <RiCloseLine color="white" size={20} />
+              </button>
+            </div>
+            {/* <div className="absolute top-5 left-5 ">
+              <div className="bg-neutral-300 text-white rounded-md px-4 py-3">
+                {originalFileName}
+              </div>
+            </div> */}
+            <div className="absolute top-5 right-5">
+              {fullSize ? (
+                <button
+                  className="rounded-md p-2 bg-neutral-300 "
+                  onClick={handleFullSize}
+                >
+                  <MdOutlineZoomInMap size={15} color="white" />
+                </button>
+              ) : (
+                <button
+                  className="rounded-md p-2 bg-neutral-300"
+                  onClick={handleFullSize}
+                >
+                  {' '}
+                  <MdOutlineZoomOutMap color="white" size={15} />
+                </button>
+              )}
+            </div>
+          </div>
+            )}
+         
         </div>
 
         <div className="flex pt-5 w-full justify-center">

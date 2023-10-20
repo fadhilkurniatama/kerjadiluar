@@ -112,6 +112,7 @@ export type TMajorDetailResponse = TMetaResponseSingle<TMajor>;
 
 export type TSubject = {
   id: string
+  major_id: string
   name: string
   subject_code: string
   duration_hours: number
@@ -135,6 +136,7 @@ export type TSubject = {
 
 export type TSubjectItem = {
   id: string;
+  major_id: string
   name: string;
   subject_code: string;
   duration_hours: number;

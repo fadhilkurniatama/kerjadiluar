@@ -31,6 +31,10 @@ import {
   modalOpenState,
 } from 'apps/kg-admin/recoil/atoms/rencana-studi';
 import InputText from 'apps/kg-admin/components/input/text/InputText';
+import { RiCloseLine } from 'react-icons/ri';
+import { MdOutlineZoomInMap } from 'react-icons/md';
+import { MdOutlineZoomOutMap } from 'react-icons/md';
+
 
 interface ModalPopUpEditProps {
     majorData: TMajorItem;
@@ -39,7 +43,9 @@ interface ModalPopUpEditProps {
 export const ModalEditProdi:FC<ModalPopUpEditProps> = ({majorData}) => {
 
   console.log(majorData);
-
+  const [selectedFile, setSelectedFile] = useState<string | null>(String(majorData.thumbnail));
+  const [filePreview, setFilePreview] = useState<string | null>(String(majorData.thumbnail));
+  const [fullSize, setFullSize] = useState<boolean>(false);
 
   const queryClient = useQueryClient();
 
@@ -130,9 +136,20 @@ const options = teacherData.map((teacher) => ({
     label: teacher.full_name,
   }));
 
+  
+  const handleRemoveFile = () => {
+    setSelectedFile(null);
+    setFilePreview(null);
+  };
+
+  const handleFullSize = (event:any) => {
+    event.preventDefault()
+    setFullSize(!fullSize);
+  };
+
   return (
     <div className="flex flex-col items-center justify-center pb-4 px-4  w-[500px]">
-      <form action="" onSubmit={onSubmit}>
+      <form action="" onSubmit={onSubmit} className='w-full'>
         <div className="w-full pb-3 flex flex-col gap-y-4 font">
           <TextField
             label="Nama Program Studi"
@@ -179,16 +196,65 @@ const options = teacherData.map((teacher) => ({
             message={errors.description?.message}
             
           />
-          <UploadField
-            name="thumbnail"
-            variant="md"
-            control={control}
-            accepted=".jpg"
-            label="Gambar"
-            required={false}
-            message={errors?.thumbnail?.message?.toString()}
-            status={errors.thumbnail ? 'error' : 'none'}
-          />
+          {!selectedFile ? (
+             <UploadField
+             name="thumbnail"
+             variant="md"
+             control={control}
+             accepted=".jpg"
+             label="Gambar"
+             required={false}
+             message={errors?.thumbnail?.message?.toString()}
+             status={errors.thumbnail ? 'error' : 'none'}
+           />
+          ): (
+            <div className="w-full relative" style={{ height: '100%' }}>
+            {filePreview && (
+              <div className="w-full h-full overflow-hidden rounded-md">
+                <img
+                  src={filePreview}
+                  alt="Pratinjau"
+                  className={`w-full ${
+                    fullSize ? 'h-[100%]' : 'h-[100px]'
+                  }  object-cover `}
+                />
+              </div>
+            )}
+    
+            <div className="absolute top-[18px] right-16 ">
+              <button
+                className="rounded-full p-2 bg-neutral-300"
+                onClick={handleRemoveFile}
+              >
+                <RiCloseLine color="white" size={20} />
+              </button>
+            </div>
+            {/* <div className="absolute top-5 left-5 ">
+              <div className="bg-neutral-300 text-white rounded-md px-4 py-3">
+                {originalFileName}
+              </div>
+            </div> */}
+            <div className="absolute top-5 right-5">
+              {fullSize ? (
+                <button
+                  className="rounded-md p-2 bg-neutral-300 "
+                  onClick={handleFullSize}
+                >
+                  <MdOutlineZoomInMap size={15} color="white" />
+                </button>
+              ) : (
+                <button
+                  className="rounded-md p-2 bg-neutral-300"
+                  onClick={handleFullSize}
+                >
+                  {' '}
+                  <MdOutlineZoomOutMap color="white" size={15} />
+                </button>
+              )}
+            </div>
+          </div>
+          )}
+         
         </div>
         <div className="w-full"></div>
         <div className="flex pt-5 w-full justify-center">

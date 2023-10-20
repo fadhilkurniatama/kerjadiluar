@@ -1,4 +1,4 @@
-import React from "react";
+import React,{useState} from "react";
 import { FC } from "react";
 import { useRecoilState } from "recoil";
 import { useQueryClient } from "@tanstack/react-query";
@@ -10,18 +10,25 @@ import { modalBerhasil, modalEdit } from "apps/kg-admin/recoil/atoms/rencana-stu
 import { TAddFacultyPayload, TFacultyItem, TUpdateFacultyPayload } from "apps/kg-admin/types/rencatastudi";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
+import { RiCloseLine } from 'react-icons/ri';
+import { MdOutlineZoomInMap } from 'react-icons/md';
+import { MdOutlineZoomOutMap } from 'react-icons/md';
+
 
 interface ModalPopUpEditProps {
   facultyData: TFacultyItem;
 }
 
 export const ModalPopUpEdit: FC<ModalPopUpEditProps> = ({ facultyData }) => {
+  console.log(facultyData);
+  const [selectedFile, setSelectedFile] = useState<string | null>(String(facultyData.thumbnail));
+  const [filePreview, setFilePreview] = useState<string | null>(String(facultyData.thumbnail));
+  const [fullSize, setFullSize] = useState<boolean>(false);
   const queryClient = useQueryClient();
   const [isModalEditOpen, setIsModalEditOpen] = useRecoilState(modalEdit);
   const [isModalBerhasilOpen, setIsModalBerhasilOpen] = useRecoilState(modalBerhasil);
   const { mutate } = usePutFaculty(String(facultyData.id));
-
-  const { control, handleSubmit, formState: { isValid, errors }, reset } = useForm({
+const { control, handleSubmit, formState: { isValid, errors }, reset } = useForm({
     resolver: zodResolver(validationAddFaculty),
     mode: "all",
     defaultValues: {
@@ -31,6 +38,7 @@ export const ModalPopUpEdit: FC<ModalPopUpEditProps> = ({ facultyData }) => {
   });
 
   const onSubmit = handleSubmit((data) => {
+    
     const formData = new FormData();
     formData.append('name', data.faculty_name);
   
@@ -56,10 +64,22 @@ export const ModalPopUpEdit: FC<ModalPopUpEditProps> = ({ facultyData }) => {
       console.log(err);
     }
   });
+
+  const handleRemoveFile = () => {
+    setSelectedFile(null);
+    setFilePreview(null);
+  };
+
+  const handleFullSize = (event:any) => {
+    event.preventDefault()
+    setFullSize(!fullSize);
+  };
   
 
   return (
-    <form action="" onSubmit={onSubmit}>
+    <>
+   
+      <form action="" onSubmit={onSubmit}>
       <div className="flex flex-col items-center justify-center pb-4 px-4  w-[500px]">
         <div className="w-full pb-3 flex flex-col gap-y-4 font">
           <TextField
@@ -71,6 +91,7 @@ export const ModalPopUpEdit: FC<ModalPopUpEditProps> = ({ facultyData }) => {
             control={control}
             defaultValue={facultyData.name}
           />
+ {!selectedFile ? (
           <UploadField
             name="faculty_image"
             variant="md"
@@ -80,6 +101,53 @@ export const ModalPopUpEdit: FC<ModalPopUpEditProps> = ({ facultyData }) => {
             message={errors?.faculty_image?.message?.toString()}
             status={errors.faculty_image ? 'error' : 'none'}
           />
+          ):(
+            <div className="w-full relative" style={{ height: '100%' }}>
+              {filePreview && (
+                <div className="w-full h-full overflow-hidden rounded-md">
+                  <img
+                    src={filePreview}
+                    alt="Pratinjau"
+                    className={`w-full ${
+                      fullSize ? 'h-[100%]' : 'h-[100px]'
+                    }  object-cover `}
+                  />
+                </div>
+              )}
+      
+              <div className="absolute top-[18px] right-16 ">
+                <button
+                  className="rounded-full p-2 bg-neutral-300"
+                  onClick={handleRemoveFile}
+                >
+                  <RiCloseLine color="white" size={20} />
+                </button>
+              </div>
+              {/* <div className="absolute top-5 left-5 ">
+                <div className="bg-neutral-300 text-white rounded-md px-4 py-3">
+                  {originalFileName}
+                </div>
+              </div> */}
+              <div className="absolute top-5 right-5">
+                {fullSize ? (
+                  <button
+                    className="rounded-md p-2 bg-neutral-300 "
+                    onClick={handleFullSize}
+                  >
+                    <MdOutlineZoomInMap size={15} color="white" />
+                  </button>
+                ) : (
+                  <button
+                    className="rounded-md p-2 bg-neutral-300"
+                    onClick={handleFullSize}
+                  >
+                    {' '}
+                    <MdOutlineZoomOutMap color="white" size={15} />
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
         </div>
         <div className="w-full"></div>
         <div className="flex pt-5 w-full justify-center">
@@ -92,5 +160,9 @@ export const ModalPopUpEdit: FC<ModalPopUpEditProps> = ({ facultyData }) => {
         </div>
       </div>
     </form>
+    
+ 
+    </>
+    
   );
 };

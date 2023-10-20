@@ -38,6 +38,7 @@ export const MataKuliahSection = () => {
   const [isModalEditOpen, setIsModalEditOpen] = useRecoilState(modalEdit);
   const [subjectDataState, setSubjectDataState] = useState<TSubjectItem>({
     id: "",
+  major_id: "",
   name: "",
   subject_code: "",
   duration_hours: 0,
@@ -174,7 +175,7 @@ const defaultDataOptions = ["Major Name"];
         //   MainTableSort={handleSort}
         >
           {getSubjectData?.data?.map((data, index) => {
-            // const matchingFaculty = majorData?.data.find(major => major.id === data.major_id);
+            const matchingMajor = majorData?.data.find(major => major.id === data.major_id);
             return (
               <tr key={index} className="border-b">
                 <td className="text-center">
@@ -195,7 +196,7 @@ const defaultDataOptions = ["Major Name"];
                 <td>
                   <div className="flex justify-center items-center py-2 ">
                     {/* {formatTime(data.created_at).formatedDate} */}
-                    {/* {data.Program_Studi} */} Nama Prodi
+                    {matchingMajor?.name}
                   </div>
                 </td>
                 <td>

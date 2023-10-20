@@ -1,5 +1,5 @@
 'use client';
-import { FC, Fragment, ReactElement, useState } from 'react';
+import { FC, Fragment, ReactElement, useState, useRef } from 'react';
 import clsx from 'clsx';
 import {
   FieldValues,
@@ -26,25 +26,25 @@ const InputBadge = <T extends FieldValues>({
 }: TInputBagde<T>): ReactElement => {
   const [inputText, setInputText] = useState('');
   const [items, setItems] = useState<any>([]);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const handleInputChange = (e: any) => {
     setInputText(e.target.value);
   };
 
-  const handleInputKeyDown = (e: any) => {
-    if (e.key === 'Enter' && inputText.trim() !== '') {
-      setItems([...items, inputText]);
-      setInputText('');
-    } else if (
-      (e.key === 'Delete' || e.key === 'Backspace') &&
-      items.length > 0
-    ) {
-      // Menghapus item terakhir jika Delete atau Backspace ditekan
-      const newItems = [...items];
-      newItems.pop();
-      setItems(newItems);
+  const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    // Cek apakah input aktif
+    const isInputActive = document.activeElement === inputRef.current;
+
+    if (e.key === 'Enter' && !isInputActive) {
+      if (inputText.trim() !== '') {
+        setItems([...items, inputText]);
+        setInputText('');
+      }
+      e.preventDefault();
     }
   };
+
   const messageStatus = clsx({
     'text-error-base': status === 'error',
     'text-warning-base': status === 'warning',
@@ -68,6 +68,17 @@ const InputBadge = <T extends FieldValues>({
     },
   });
 
+  const deleteItem = (index: number) => {
+    // Duplikat array items ke dalam newItems
+    const newItems = [...items];
+
+    // Gunakan metode splice untuk menghapus elemen pada indeks tertentu
+    newItems.splice(index, 1);
+
+    // Atur state items dengan array yang telah dimodifikasi
+    setItems(newItems);
+  };
+
   return (
     <section className="space-y-3">
       <h1 className="font-bold">
@@ -89,7 +100,18 @@ const InputBadge = <T extends FieldValues>({
                   }
                   key={index}
                 >
-                  <span>#{item}</span>
+                  <div className="flex gap-2">
+                    <span>#{item}</span>
+                    <button
+                      onClick={() => {
+                        deleteItem(index);
+                      }}
+                      className="font-bold"
+                      type="button"
+                    >
+                      x
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>

@@ -18,6 +18,7 @@ import { useCreateDiscussion } from '../../../hooks/article/addarticle/hooks';
 import { useQueryClient } from '@tanstack/react-query';
 import FroalaEditorView from 'react-froala-wysiwyg/FroalaEditorView';
 import InputBadge from '../../../components/badge';
+import { useCategories } from '../../../hooks/article/categories/hook';
 
 export const AddArticleModule: FC = (): ReactElement => {
   const { mutate, isLoading } = useCreateDiscussion();
@@ -25,6 +26,14 @@ export const AddArticleModule: FC = (): ReactElement => {
   type ValidationSchema = z.infer<typeof validationArticle>;
   const [editorValue, setEditorValue] = useState('');
   console.log(editorValue);
+  const { data } = useCategories();
+  const getNameCategories = data?.data.map((item: any) => {
+    return {
+      value: item.id,
+      label: item.name,
+    };
+  });
+  console.log(getNameCategories);
 
   const router = useRouter();
   const optionCategory = [
@@ -55,7 +64,7 @@ export const AddArticleModule: FC = (): ReactElement => {
       title: '',
       tags: '',
       category: '',
-      content: '',
+      content: editorValue,
     },
   });
 
@@ -114,16 +123,16 @@ export const AddArticleModule: FC = (): ReactElement => {
                   status={errors.tags ? 'error' : 'none'}
                   message={errors.tags?.message?.toString()}
                 />
-
                 <SelectField
                   variant="md"
                   control={control}
-                  options={optionCategory}
+                  options={getNameCategories}
                   name={'category'}
                   label={'Kategori'}
                   required
                   placeholder="Pilih Kategori"
                   styletext="!text-black text-[10px]"
+                  error={errors.category?.message}
                 />
               </div>
               <UploadField

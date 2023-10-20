@@ -53,6 +53,25 @@ export type TArticleItem = {
   tags: Array<{ tag: string }>;
 };
 
+type CategoriesItem = {
+  [];
+  id: string;
+  name: string;
+  created_at: string;
+  updated_at: string;
+};
+
+export type TCategoriesResponse = {
+  code: number;
+  status: string;
+  message: string;
+  data: CategoriesItem[{
+    id: string;
+    name: string;
+    created_at: string;
+    updated_at: string;
+  }];
+};
 export type TArticleResponse = {
   code: number;
   status: string;

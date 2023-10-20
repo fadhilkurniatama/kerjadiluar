@@ -79,6 +79,8 @@ const InputBadge = <T extends FieldValues>({
     setItems(newItems);
   };
 
+  console.log(items);
+
   return (
     <section className="space-y-3">
       <h1 className="font-bold">
@@ -119,10 +121,10 @@ const InputBadge = <T extends FieldValues>({
         )}
         {children}
         <input
-          {...{ ...field, ...props }}
+          {...{ ...props, ...field }}
           className="w-full opacity-100% h-full focus:outline-none text-black px-2 py-2"
           type="text"
-          value={inputText}
+          // value={inputText}
           onChange={handleInputChange}
           onKeyDown={handleInputKeyDown}
           placeholder={placeholder}

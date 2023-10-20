@@ -54,7 +54,7 @@ export const AddArticleModule: FC = (): ReactElement => {
     defaultValues: {
       blog_image: undefined,
       title: '',
-      tags: [],
+      tags: '',
       category: '',
       content: '',
     },
@@ -65,7 +65,7 @@ export const AddArticleModule: FC = (): ReactElement => {
 
     formData.append('title', data.title);
     formData.append('blog_image', data.blog_image);
-    // formData.append('tags', data.tags);
+    formData.append('tags', data.tags[0]);
     formData.append('penulis', data.category);
     formData.append('content', editorValue);
     try {
@@ -87,6 +87,7 @@ export const AddArticleModule: FC = (): ReactElement => {
   const handleCancelAddArticle = () => {
     router.back();
   };
+
   return (
     <>
       <div className="flex justify-center place-items-center py-5">
@@ -102,7 +103,7 @@ export const AddArticleModule: FC = (): ReactElement => {
                 required
                 placeholder={'Masukan judul artikel'}
                 className="outline outline-none focus:outline-none !border-2 !border-grey-200"
-                message={errors.title?.message}
+                message={errors.title?.message?.toString()}
                 status={errors.title ? 'error' : 'none'}
               />
               <div className="grid grid-cols-2 gap-5">
@@ -186,14 +187,6 @@ export const AddArticleModule: FC = (): ReactElement => {
           </div>
         </div>
       </div>
-      <button
-        type="button"
-        onClick={() => {
-          setSuccesStatus(true);
-        }}
-      >
-        test
-      </button>
       <PopupModal
         icon={Checklist}
         lookup={getSuccesStatus}

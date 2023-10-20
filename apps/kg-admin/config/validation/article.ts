@@ -9,12 +9,8 @@ const ACCEPTED_IMAGE_TYPES = [
 ];
 export const validationArticle = z.object({
   title: z.string().min(1, { message: 'Judul Harus Diisi' }),
-  tags: z
-    .string()
-    .array()
-    .refine((items: Array<string>) => items?.length >= 1, {
-      message: 'Tag harus diisi minimal 1',
-    }),
+  tags: z.string().min(1, { message: 'Tag Harus Diisi' }),
+
   category: z.string().min(1, { message: 'Kategori Harus Dipilih' }),
   blog_image: z
     .any()

@@ -51,3 +51,62 @@ export interface TAccPengajuanAdm {
 }
 
 export type TAccPengajuanAdmResponse = TMetaResponseSingle<TAccPengajuanAdm>;
+
+export interface TPengajuanDataDiriAdm {
+  id: string
+  status: string
+  type: string
+  reason: string
+  action_by: string
+  user_administration: TUserAdministration
+  biodata: TBiodata
+  familial: TFamilial
+  file: any
+}
+
+export interface TUserAdministration {
+  id: string
+  email: string
+  full_name: string
+  user_name: string
+  avatar: string
+  gender: string
+  phone_number: string
+  email_verified_at: string
+  created_at: string
+  updated_at: string
+  deleted_at: string
+}
+
+export interface TBiodata {
+  id: string
+  administration_id: string
+  full_name: string
+  gender: string
+  phone_number: string
+  birthdate: string
+  birthplace: string
+  address: string
+  last_education: string
+  nim: string
+  university: string
+  major: string
+  semester: number
+}
+
+export interface TFamilial {
+  id: string
+  administration_id: string
+  father_name: string
+  father_occupation: string
+  father_salary: string
+  mother_name: string
+  mother_occupation: string
+  mother_salary: string
+  self_salary: string
+  self_occupation: string
+  live_with: string
+  tuition_payer: string
+}
+
+export type TPengajuanDataDiriAdmResponse = TMetaResponseSingle<TPengajuanDataDiriAdm>;

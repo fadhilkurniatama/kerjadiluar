@@ -1,5 +1,4 @@
-// import { TLeaderboardResponse } from '../../../types/leaderboard';
-import { TAccPengajuanAdmResponse, TPengajuanAdmResponse } from '../../../types/pengajuan/administrasi/type';
+import { TAccPengajuanAdmResponse, TPengajuanAdmResponse, TPengajuanDataDiriAdmResponse } from '../../../types/pengajuan/administrasi/type';
 import { api } from '../../../config/apiConfig';
 
 export const pengajuanAdmGetRequest =
@@ -15,3 +14,9 @@ export const pengajuanAdmGetRequest =
   console.log(data)
   return data;
 };
+
+export const pengajuanAdmDataDiriGetRequest =
+  async (id: string): Promise<TPengajuanDataDiriAdmResponse> => {
+    const { data } = await api.get(`v1/admin/administrations/${id}`);
+    return data;
+  };

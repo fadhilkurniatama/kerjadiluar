@@ -8,12 +8,29 @@ import Button from '../../../../components/button/Button';
 import Image from 'next/image';
 import { Modal } from '@kampus-gratis/components/molecules';
 import { RxCross1 } from 'react-icons/rx';
+import {
+  useAccPengajuanAdm,
+  useGetPengjuanAdmDataDiri,
+} from '../../../../hooks/pengajuan/administrasi/hook';
 
 type CheckboxState = {
   reason: string;
 };
 
-function LihatInformasiModule() {
+type TId = {
+  id: string;
+};
+
+function LihatInformasiModule({ id }: TId) {
+  const { data } = useGetPengjuanAdmDataDiri(id);
+  const { mutate } = useAccPengajuanAdm();
+
+  const dataPribadi = data?.data?.biodata;
+  const dataPekerjaan = data?.data?.familial;
+  const dataFile = data?.data?.file;
+  const dataAdm = data?.data?.user_administration;
+
+  const [idUser, setIdUser] = useState('');
   const [accModal, setAccModal] = useState(false);
   const [rejectModal, setRejectModal] = useState(false);
   const [doneAccModal, setDoneAccModal] = useState(false);
@@ -31,8 +48,15 @@ function LihatInformasiModule() {
     }));
   };
   const handleClickDone = () => {
-    setAccModal(false);
-    setDoneAccModal(true);
+    mutate(idUser, {
+      onSuccess: () => {
+        setAccModal(false);
+        setDoneAccModal(true);
+      },
+      onError: (error: any) => {
+        console.error('Error:', error);
+      },
+    });
   };
 
   const handleClickReject = () => {
@@ -53,11 +77,17 @@ function LihatInformasiModule() {
         bgColor="bg-neutral-100"
       />
       <div className="mt-10 mb-5">
-        <PrivateInformation />
-        <JobInformation />
-        <FileInformation />
+        <PrivateInformation dataPribadi={dataPribadi} dataAdm={dataAdm} />
+        <JobInformation dataPekerjaan={dataPekerjaan} />
+        <FileInformation dataFile={dataFile} />
       </div>
-      <div className="flex justify-end w-full items-center">
+      <div
+        className={`${
+          data?.data?.status === 'ACCEPTED' || data?.data?.status === 'REJECTED'
+            ? 'hidden'
+            : 'flex justify-end w-full items-center'
+        }`}
+      >
         <div className="flex gap-3 h-10">
           <Button
             onClick={() => setAccModal(true)}
@@ -92,7 +122,12 @@ function LihatInformasiModule() {
             <Button
               plus={false}
               buttonStyle="flex items-center justify-center bg-transparent border-[3px] border-primary-base w-full px-3 rounded-[8px] text-primary-base"
-              onClick={() => setAccModal(false)}
+              onClick={() => {
+                setAccModal(false);
+                if (dataAdm?.id !== undefined) {
+                  setIdUser(dataAdm.id);
+                }
+              }}
             >
               Batal
             </Button>
@@ -198,7 +233,10 @@ function LihatInformasiModule() {
           <Button
             plus={false}
             buttonStyle="flex items-center justify-center bg-primary-base w-1/2 py-2 px-3 rounded-[8px] text-white"
-            onClick={() => setDoneAccModal(false)}
+            onClick={() => {
+              setDoneAccModal(false);
+              window.location.reload();
+            }}
           >
             Back
           </Button>

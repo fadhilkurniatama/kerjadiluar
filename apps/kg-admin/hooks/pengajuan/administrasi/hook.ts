@@ -1,10 +1,18 @@
 import { UseQueryResult, useMutation, useQuery } from '@tanstack/react-query';
-import { accPengjuanAdm, pengajuanAdmGetRequest } from './request';
-import { TPengajuanAdmResponse } from '../../../types/pengajuan/administrasi/type';
+import {
+  accPengjuanAdm,
+  pengajuanAdmDataDiriGetRequest,
+  pengajuanAdmGetRequest,
+} from './request';
+import {
+  TPengajuanAdmResponse,
+  TPengajuanDataDiriAdmResponse,
+} from '../../../types/pengajuan/administrasi/type';
+import { TMetaErrorResponse } from '@kampus-gratis/utils';
 
 export const useGetPengjuanAdm = (): UseQueryResult<TPengajuanAdmResponse> =>
   useQuery({
-    queryKey: ['get-leaderboard-user'],
+    queryKey: ['get-pengajuan-adm-user'],
     queryFn: async () => await pengajuanAdmGetRequest(),
   });
 
@@ -14,3 +22,11 @@ export const useAccPengajuanAdm = (): any => {
     mutationFn: async (id: string | number) => await accPengjuanAdm(id),
   });
 };
+
+export const useGetPengjuanAdmDataDiri = (
+  id: string
+): UseQueryResult<TPengajuanDataDiriAdmResponse, TMetaErrorResponse> =>
+  useQuery({
+    queryKey: ['get-pengajuan-adm-data-diri-user', id],
+    queryFn: async () => await pengajuanAdmDataDiriGetRequest(id),
+  });

@@ -18,6 +18,7 @@ import {
   useRejectKrs,
 } from '../../../hooks/pengajuan/krs/hooks';
 import { TKRSRequest } from 'apps/kg-admin/types/pengajuan/krs/types';
+import { ModalAcc } from './modalAcc';
 
 export const PengajuanKRSModule = () => {
   const PengajuanKRSBreadCrumb = [
@@ -30,9 +31,8 @@ export const PengajuanKRSModule = () => {
   const router = useRouter();
   const [sortColumn, setSortColumn] = useState<string>('_id');
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
-
-  const { mutate: mutateAcc } = useAccKrs();
-  const { mutate: mutateReject } = useRejectKrs();
+  const [selecteSubjectId, setSelectedSubjectId] = useState<string>('');
+  const [selectedStudentId, setSelectedStudentId] = useState<string>('');
 
   const [option, setOption] = useState({
     limit: '5',
@@ -46,8 +46,6 @@ export const PengajuanKRSModule = () => {
   //   const [userData, setUserData] = useState<TUserDataItem[]>([]);
   const { data } = useGetStudyPlanRequest();
 
-  console.log(data);
-
   const columns = [
     { header: 'No', className: 'w-[20px] h-10 border-b rounded-s-md' },
     {
@@ -57,7 +55,7 @@ export const PengajuanKRSModule = () => {
       sort_by: 'nik',
     },
     {
-      header: 'Program Studi',
+      header: 'Mata Kuliah',
       hasSorting: true,
       sort_by: 'name',
       className: 'border-b',
@@ -89,28 +87,26 @@ export const PengajuanKRSModule = () => {
   };
   // const data = FakeDummyData;
 
-  const handleReject = () => {
+  const handleReject = (student_id: string, subject_id: string) => {
     setIsModalOpen(true);
     setIsReject(true);
     setIsAccept(false);
+    setSelectedStudentId(student_id);
+    setSelectedSubjectId(subject_id);
   };
 
-  const handleConfirmAccept = () => {
-    const payload = {
-      student_id: '',
-      subject_id: '',
-    };
-    mutateAcc(payload);
-  };
-
-  const handleAccept = () => {
+  const handleAccept = (student_id: string, subject_id: string) => {
     setIsModalOpen(true);
     setIsAccept(true);
     setIsReject(false);
+    setSelectedStudentId(student_id);
+    setSelectedSubjectId(subject_id);
   };
 
   const handleClosePopUpSubmit = () => {
     setIsModalOpen(false);
+    setSelectedStudentId('');
+    setSelectedSubjectId('');
   };
 
   return (
@@ -149,7 +145,7 @@ export const PengajuanKRSModule = () => {
                 <td>
                   <div className="flex justify-center items-center py-2 ">
                     {/* {formatTime(data.created_at).formatedDate} */}
-                    {data.id}
+                    {data.national_student_number}
                   </div>
                 </td>
                 <td>
@@ -171,7 +167,9 @@ export const PengajuanKRSModule = () => {
                   <div className="flex justify-around items-center w-full py-2 ">
                     <div
                       className="relative group"
-                      onClick={() => handleAccept()}
+                      onClick={() =>
+                        handleAccept(data.student_id, data.subject_id)
+                      }
                       // onClick={() => setIsModalOpen(true)}
                     >
                       <BsCheckCircleFill
@@ -185,7 +183,9 @@ export const PengajuanKRSModule = () => {
                     </div>
                     <div
                       className="relative group"
-                      onClick={() => handleReject()}
+                      onClick={() =>
+                        handleReject(data.student_id, data.subject_id)
+                      }
                     >
                       <BsFillXCircleFill
                         size={20}
@@ -211,14 +211,18 @@ export const PengajuanKRSModule = () => {
         />
       </div>
       {isAccept ? (
-        <ModalDetailKRS
+        <ModalAcc
           isOpen={isModalOpen}
           closeModal={handleClosePopUpSubmit}
+          student_id={selectedStudentId}
+          subject_id={selecteSubjectId}
         />
       ) : (
         <ModalPenolakan
           isOpen={isModalOpen}
           closeModal={handleClosePopUpSubmit}
+          student_id={selectedStudentId}
+          subject_id={selecteSubjectId}
         />
       )}
     </div>

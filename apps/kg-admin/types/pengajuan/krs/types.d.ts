@@ -31,14 +31,16 @@ export type TPengajuanKrsData = {
 
 export type TKRSRequest = {
   id: string;
+  student_id: string;
   student_name: string;
   subject_id: string;
   subject_name: string;
+  subject_semester: number;
   status: string;
   national_student_number: string;
   teacher_name: string;
-  created_at: Date;
-  updated_at: Date;
+  created_at: string;
+  updated_at: string;
 };
 
 export type TAllStudyplanRequestResponse = TMetaResponse<TKRSRequest>;

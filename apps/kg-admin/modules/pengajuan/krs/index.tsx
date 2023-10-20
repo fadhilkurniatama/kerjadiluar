@@ -12,6 +12,12 @@ import { useRouter } from 'next/navigation';
 import { set } from 'zod';
 import { ModalPenolakan } from './modalPenolakan';
 import Pagination from 'apps/kg/components/general/pagination';
+import {
+  useAccKrs,
+  useGetStudyPlanRequest,
+  useRejectKrs,
+} from '../../../hooks/pengajuan/krs/hooks';
+import { TKRSRequest } from 'apps/kg-admin/types/pengajuan/krs/types';
 
 export const PengajuanKRSModule = () => {
   const PengajuanKRSBreadCrumb = [
@@ -24,6 +30,10 @@ export const PengajuanKRSModule = () => {
   const router = useRouter();
   const [sortColumn, setSortColumn] = useState<string>('_id');
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
+
+  const { mutate: mutateAcc } = useAccKrs();
+  const { mutate: mutateReject } = useRejectKrs();
+
   const [option, setOption] = useState({
     limit: '5',
     order: 'LATEST',
@@ -34,6 +44,9 @@ export const PengajuanKRSModule = () => {
   const [isReject, setIsReject] = useState(false);
   const [isAccept, setIsAccept] = useState(false);
   //   const [userData, setUserData] = useState<TUserDataItem[]>([]);
+  const { data } = useGetStudyPlanRequest();
+
+  console.log(data);
 
   const columns = [
     { header: 'No', className: 'w-[20px] h-10 border-b rounded-s-md' },
@@ -74,12 +87,20 @@ export const PengajuanKRSModule = () => {
     setOption((prev) => ({ ...prev, page: page.toString() }));
     // router.push(`/ruang-diskusi?page=${page}`);
   };
-  const data = FakeDummyData;
+  // const data = FakeDummyData;
 
   const handleReject = () => {
     setIsModalOpen(true);
     setIsReject(true);
     setIsAccept(false);
+  };
+
+  const handleConfirmAccept = () => {
+    const payload = {
+      student_id: '',
+      subject_id: '',
+    };
+    mutateAcc(payload);
   };
 
   const handleAccept = () => {
@@ -107,7 +128,7 @@ export const PengajuanKRSModule = () => {
           className="rounded-md"
           MainTableSort={handleSort}
         >
-          {data?.map((data, index) => {
+          {data?.data?.map((data: TKRSRequest, index: number) => {
             return (
               <tr key={index} className="border-b">
                 <td className="text-center">
@@ -117,18 +138,18 @@ export const PengajuanKRSModule = () => {
                 </td>
                 <td>
                   <div className="flex justify-center items-center py-2">
-                    {data.name}
+                    {data.student_name}
                   </div>
                 </td>
                 <td>
                   <div className="flex justify-center items-center py-2">
-                    {data.program_studi}
+                    {data.subject_name}
                   </div>
                 </td>
                 <td>
                   <div className="flex justify-center items-center py-2 ">
                     {/* {formatTime(data.created_at).formatedDate} */}
-                    {data.nim}
+                    {data.id}
                   </div>
                 </td>
                 <td>

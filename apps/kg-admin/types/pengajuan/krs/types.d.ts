@@ -1,4 +1,7 @@
-import { TMetaResponseSingle } from '../../../../../libs/utils/src/types';
+import {
+  TMetaResponseSingle,
+  TMetaResponse,
+} from '../../../../../libs/utils/src/types';
 
 export type TAccRejectPayload = {
   student_id: string;
@@ -26,4 +29,17 @@ export type TPengajuanKrsData = {
   total_plan_credit: number;
 };
 
+export type TKRSRequest = {
+  id: string;
+  student_name: string;
+  subject_id: string;
+  subject_name: string;
+  status: string;
+  national_student_number: string;
+  teacher_name: string;
+  created_at: Date;
+  updated_at: Date;
+};
+
+export type TAllStudyplanRequestResponse = TMetaResponse<TKRSRequest>;
 export type TPengajuanKrsResponse = TMetaResponseSingle<TPengajuanKrsData>;

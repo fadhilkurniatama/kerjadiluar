@@ -18,7 +18,7 @@ const FileInformation = ({ dataFile }: any) => {
                       *
                     </span>
                   </label>
-                  <Link href={dataFile.id_card}>
+                  <Link href={dataFile.id_card} target="_blank">
                     <div className="cursor-pointer flex justify-between items-center px-4 outline outline-none focus:outline-none !border-2 !border-grey-200 bg-grey-200 hover:bg-grey-300 py-2 w-full rounded-md mt-3 ">
                       <div className="flex items-center gap-4">
                         <p className="text-neutral-700 text-[16px] font-normal">
@@ -42,7 +42,7 @@ const FileInformation = ({ dataFile }: any) => {
                       *
                     </span>
                   </label>
-                  <Link href={dataFile.diploma_certificate}>
+                  <Link href={dataFile.diploma_certificate} target="_blank">
                     <div className="cursor-pointer flex justify-between items-center px-4 outline outline-none focus:outline-none !border-2 !border-grey-200 bg-grey-200 hover:bg-grey-300  py-2 w-full rounded-md mt-3 ">
                       <div className="flex items-center gap-4">
                         <p className="text-neutral-700 text-[16px] font-normal">
@@ -66,7 +66,7 @@ const FileInformation = ({ dataFile }: any) => {
                       *
                     </span>
                   </label>
-                  <Link href={dataFile.family_card}>
+                  <Link href={dataFile.family_card} target="_blank">
                     <div className="cursor-pointer flex justify-between items-center px-4 outline outline-none focus:outline-none !border-2 !border-grey-200 bg-grey-200 hover:bg-grey-300  py-2 w-full rounded-md mt-3 ">
                       <div className="flex items-center gap-4">
                         <p className="text-neutral-700 text-[16px] font-normal">
@@ -92,7 +92,7 @@ const FileInformation = ({ dataFile }: any) => {
                       *
                     </span>
                   </label>
-                  <Link href={dataFile.photo}>
+                  <Link href={dataFile.photo} target="_blank">
                     <div className="cursor-pointer flex justify-between items-center px-4 outline outline-none focus:outline-none !border-2 !border-grey-200 bg-grey-200 hover:bg-grey-300  py-2 w-full rounded-md mt-3 ">
                       <div className="flex items-center gap-4">
                         <p className="text-neutral-700 text-[16px] font-normal">
@@ -116,7 +116,7 @@ const FileInformation = ({ dataFile }: any) => {
                       *
                     </span>
                   </label>
-                  <Link href={dataFile.transcript}>
+                  <Link href={dataFile.transcript} target="_blank">
                     <div className="cursor-pointer flex justify-between items-center px-4 outline outline-none focus:outline-none !border-2 !border-grey-200 bg-grey-200 hover:bg-grey-300  py-2 w-full rounded-md mt-3 ">
                       <div className="flex items-center gap-4">
                         <p className="text-neutral-700 text-[16px] font-normal">
@@ -140,7 +140,10 @@ const FileInformation = ({ dataFile }: any) => {
                       *
                     </span>
                   </label>
-                  <Link href={dataFile.letter_of_recommendation}>
+                  <Link
+                    href={dataFile.letter_of_recommendation}
+                    target="_blank"
+                  >
                     <div className="cursor-pointer flex justify-between items-center px-4 outline outline-none focus:outline-none !border-2 !border-grey-200 bg-grey-200 hover:bg-grey-300  py-2 w-full rounded-md mt-3 ">
                       <div className="flex items-center gap-4">
                         <p className="text-neutral-700 text-[16px] font-normal">
@@ -161,7 +164,12 @@ const FileInformation = ({ dataFile }: any) => {
             </div>
           ) : (
             <div className="grid place-content-center">
-              <Image src='/assets/ic-data-null.svg' alt="image-null" width={300} height={300}/>
+              <Image
+                src="/assets/ic-data-null.svg"
+                alt="image-null"
+                width={300}
+                height={300}
+              />
               <p className="text-center text-neutral-900 text-[18px] font-[500]">
                 Tidak Ada Data
               </p>

@@ -3,6 +3,7 @@ import {
   accPengjuanAdm,
   pengajuanAdmDataDiriGetRequest,
   pengajuanAdmGetRequest,
+  rejectPengjuanAdm,
 } from './request';
 import {
   TPengajuanAdmResponse,
@@ -19,7 +20,7 @@ export const useGetPengjuanAdm = (): UseQueryResult<TPengajuanAdmResponse> =>
 export const useAccPengajuanAdm = (): any => {
   return useMutation({
     mutationKey: ['acc-pengajuan-adm'],
-    mutationFn: async (id: string | number) => await accPengjuanAdm(id),
+    mutationFn: async (id: string) => await accPengjuanAdm(id),
   });
 };
 
@@ -30,3 +31,10 @@ export const useGetPengjuanAdmDataDiri = (
     queryKey: ['get-pengajuan-adm-data-diri-user', id],
     queryFn: async () => await pengajuanAdmDataDiriGetRequest(id),
   });
+
+  export const useRejectPengajuanAdm = (id : string, role : string): any => {
+    return useMutation({
+      mutationKey: ['acc-pengajuan-adm'],
+      mutationFn: async (payload) => await rejectPengjuanAdm(id, role, payload),
+    });
+  };

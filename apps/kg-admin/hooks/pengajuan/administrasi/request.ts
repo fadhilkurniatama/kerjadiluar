@@ -1,4 +1,4 @@
-import { TAccPengajuanAdmResponse, TPengajuanAdmResponse, TPengajuanDataDiriAdmResponse } from '../../../types/pengajuan/administrasi/type';
+import { TAccPengajuanAdmResponse, TPengajuanAdmResponse, TPengajuanDataDiriAdmResponse, TRejectPengajuanAdmResponse } from '../../../types/pengajuan/administrasi/type';
 import { api } from '../../../config/apiConfig';
 
 export const pengajuanAdmGetRequest =
@@ -8,7 +8,7 @@ export const pengajuanAdmGetRequest =
   };
 
   export const accPengjuanAdm = async (
-  id : string | number
+  id : string
 ): Promise<TAccPengajuanAdmResponse> => {
   const { data } = await api.put(`v1/admin/acc-student/${id}`);
   console.log(data)
@@ -20,3 +20,18 @@ export const pengajuanAdmDataDiriGetRequest =
     const { data } = await api.get(`v1/admin/administrations/${id}`);
     return data;
   };
+
+  export const rejectPengjuanAdm = async (
+    id : string, role: string, payload : any
+  ): Promise<TRejectPengajuanAdmResponse> => {
+    const { data } = await api({
+      method: "put",
+      url: `v1/admin/reject/${id}?role=${role}`,
+      headers: {
+        "Content-Type": "application/json",
+      },
+      data: payload,
+    })
+    return data;
+  };
+

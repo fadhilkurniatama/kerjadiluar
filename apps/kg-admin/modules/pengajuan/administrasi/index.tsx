@@ -15,6 +15,7 @@ import { useRouter } from 'next/navigation';
 import {
   useAccPengajuanAdm,
   useGetPengjuanAdm,
+  useRejectPengajuanAdm,
 } from '../../../hooks/pengajuan/administrasi/hook';
 import { TPengajuanAdm } from '../../../types/pengajuan/administrasi/type';
 
@@ -27,7 +28,6 @@ function PengajuanAdmModule() {
 
   const dataPengajuan = pengajuan?.data;
 
-  const { mutate } = useAccPengajuanAdm();
   const [sortColumn, setSortColumn] = useState<string>('_id');
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
 
@@ -36,6 +36,7 @@ function PengajuanAdmModule() {
   const [filter, setFilter] = useState('SEMUA');
 
   const [id, setId] = useState('');
+  const [role, setRole] = useState('');
   const [accModal, setAccModal] = useState(false);
   const [rejectModal, setRejectModal] = useState(false);
   const [doneAccModal, setDoneAccModal] = useState(false);
@@ -44,6 +45,9 @@ function PengajuanAdmModule() {
     reason: '',
   });
   const router = useRouter();
+
+  const { mutate: mutateAcc } = useAccPengajuanAdm();
+  const { mutate: mutateReject } = useRejectPengajuanAdm(id, role);
 
   const handleCheckboxChange = (
     checkboxName: keyof CheckboxState,
@@ -83,7 +87,7 @@ function PengajuanAdmModule() {
   };
 
   const handleClickDone = () => {
-    mutate(id, {
+    mutateAcc(id, {
       onSuccess: () => {
         setAccModal(false);
         setDoneAccModal(true);
@@ -95,8 +99,15 @@ function PengajuanAdmModule() {
   };
 
   const handleClickReject = () => {
-    setRejectModal(false);
-    setDoneRejectModal(true);
+    mutateReject(checkboxState, {
+      onSuccess: () => {
+        setRejectModal(false);
+        setDoneRejectModal(true);
+      },
+      onError: (error: any) => {
+        console.error('Error:', error);
+      },
+    });
   };
 
   return (
@@ -246,7 +257,11 @@ function PengajuanAdmModule() {
                         <IconAccept />
                       </span>
                       <span
-                        onClick={() => setRejectModal(true)}
+                        onClick={() => {
+                          setRejectModal(true);
+                          setId(data?.user_administration.id);
+                          setRole(data?.type);
+                        }}
                         className="cursor-pointer"
                       >
                         <IconReject />

@@ -1,16 +1,16 @@
 'use client';
 
-import BaseLayout from '@/modules/base/BaseLayout';
+import BaseLayout from '../../modules/base/BaseLayout';
 import React, { useEffect, useState } from 'react';
 import Table from '../../components/table/Table';
-import Button from '@/components/button/Button';
-import Searchbar from '@/components/searchbar/Searchbar';
+import Button from '../../components/button/Button';
+import Searchbar from '../../components/searchbar/Searchbar';
 import axios from 'axios';
-import Modal from '@/components/modal/Modal';
+import Modal from '../../components/modal/Modal';
 import Image from 'next/image';
-import Pagination from '@/components/pagination/Pagination';
-import { IconAccept } from '@/components/icons/ic-accept';
-import { IconReject } from '@/components/icons/ic-reject';
+import { IconAccept } from '../../components/icons/ic-accept';
+import { IconReject } from '../../components/icons/ic-reject';
+
 
 export default function PengajuanPage() {
   const [showModal, setShowModal] = useState(false);
@@ -113,11 +113,11 @@ export default function PengajuanPage() {
               ))}
             </Table>
           </div>
-          <Pagination
+          {/* <Pagination
             currentPage={currentPage}
             onPageChange={onPageChange}
             totalPages={pageSize}
-          />
+          /> */}
         </div>
       </div>
     </BaseLayout>

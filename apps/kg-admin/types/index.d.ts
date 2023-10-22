@@ -85,7 +85,7 @@ export type TArticleResponse = {
   };
 };
 export interface TButton {
-  title: string;
+  children: ReactNode;
   buttonStyle: string;
   plus: boolean;
   onClick?: () => void;
@@ -112,6 +112,7 @@ export interface TDropdown {
   textCentre: boolean;
   shadow: boolean;
   bold: boolean;
+  onChange: (value: string) => void;
 }
 
 export interface TPagination {
@@ -142,7 +143,10 @@ export type TextInput = {
   title: string;
   name: string;
   value?: string;
-  onChange: (event: string) => void;
+  readonly?: boolean;
+  hidden?: boolean;
+  required?: boolean;
+  onChange?: (event: string) => void;
 };
 
 export type JPGInput = {

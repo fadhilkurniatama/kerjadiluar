@@ -25,7 +25,7 @@ interface ModalPopUpEditProps {
 
 
 export const ModalEditMatkul:FC<ModalPopUpEditProps> = ({subjectData}) => {
-  console.log(subjectData);
+  // console.log(subjectData);
   const [selectedFile, setSelectedFile] = useState<string | null>(String(subjectData.thumbnail));
   const [filePreview, setFilePreview] = useState<string | null>(String(subjectData.thumbnail));
   const [fullSize, setFullSize] = useState<boolean>(false);
@@ -93,10 +93,10 @@ export const ModalEditMatkul:FC<ModalPopUpEditProps> = ({subjectData}) => {
     },
   });
 
-  useEffect(() => {
-    console.log(errors);
+  // useEffect(() => {
+  //   console.log(errors);
     
-  }, [errors])
+  // }, [errors])
   
 
   // useEffect(() => {
@@ -107,7 +107,7 @@ export const ModalEditMatkul:FC<ModalPopUpEditProps> = ({subjectData}) => {
   
 
   const onSubmit = handleSubmit((data) => {
-    console.log(data);
+    // console.log(data);
     
     const formData = new FormData();
     const selectedTeacher = teacherData.find((teacher) => teacher.full_name === data.teacher_name);
@@ -153,7 +153,7 @@ export const ModalEditMatkul:FC<ModalPopUpEditProps> = ({subjectData}) => {
     }
    
     try {
-      console.log(data);
+      // console.log(data);
       
       mutate(
         formData as unknown as TAddSubjectPayload,

@@ -24,7 +24,7 @@ export const ModalTambahProdi = ({ facultyId }: { facultyId: string }) => {
    const { data: facultyData, refetch: refecthFaculty, isLoading: isLoadingFaculty } = useGetFaculty();
   
    const firstFacultyId = facultyData?.data.map((faculty) => faculty.id.toString())[0];
-  console.log(facultyId);
+  // console.log(facultyId);
   const queryClient = useQueryClient();
 
   const defaultPlaceholder = 'Nama Kaprodi';
@@ -75,7 +75,7 @@ export const ModalTambahProdi = ({ facultyId }: { facultyId: string }) => {
   });
 
   const onSubmit = handleSubmit((data) => {
-    console.log(data);
+    // console.log(data);
     
     const formData = new FormData();
     if (!facultyId) {

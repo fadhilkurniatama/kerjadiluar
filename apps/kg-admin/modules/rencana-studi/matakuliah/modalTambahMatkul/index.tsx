@@ -17,7 +17,7 @@ import { TAddSubjectPayload } from '../../../../types/rencatastudi';
 import { useQueryClient } from '@tanstack/react-query';
 
 export const ModalTambahMatkul = ({majorId}: {majorId : string}) => {
-  console.log(majorId);
+  // console.log(majorId);
   type ValidationSchema = z.infer<typeof validationAddSubject>;
   const queryClient = useQueryClient();
   const [isModalOpen, setIsModalOpen] = useRecoilState(modalOpenState);
@@ -28,7 +28,7 @@ export const ModalTambahMatkul = ({majorId}: {majorId : string}) => {
      const { mutate } = usePostSubject();
 
     const firstMajorId = majorData?.data.map((major) => major.id.toString())[0];
-    console.log(majorId);
+    // console.log(majorId);
     
     const teacherAll = userData?.data?.users
     ?.filter((item) => item.role.toLowerCase() === 'teacher') // Filter hanya role teacher
@@ -62,10 +62,10 @@ export const ModalTambahMatkul = ({majorId}: {majorId : string}) => {
     },
   });
 
-  useEffect(() => {
-    console.log(errors);
+  // useEffect(() => {
+  //   console.log(errors);
     
-  }, [errors])
+  // }, [errors])
   
 
   const onSubmit = handleSubmit((data) => {
@@ -95,7 +95,7 @@ export const ModalTambahMatkul = ({majorId}: {majorId : string}) => {
         
     }
     try {
-      console.log(data);
+      // console.log(data);
       
       mutate(
         formData as unknown as TAddSubjectPayload,

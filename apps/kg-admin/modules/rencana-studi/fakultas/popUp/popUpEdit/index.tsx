@@ -1,3 +1,5 @@
+"use client"
+
 import React,{useState} from "react";
 import { FC } from "react";
 import { useRecoilState } from "recoil";
@@ -20,7 +22,7 @@ interface ModalPopUpEditProps {
 }
 
 export const ModalPopUpEdit: FC<ModalPopUpEditProps> = ({ facultyData }) => {
-  console.log(facultyData);
+  // console.log(facultyData);
   const [selectedFile, setSelectedFile] = useState<string | null>(String(facultyData.thumbnail));
   const [filePreview, setFilePreview] = useState<string | null>(String(facultyData.thumbnail));
   const [fullSize, setFullSize] = useState<boolean>(false);

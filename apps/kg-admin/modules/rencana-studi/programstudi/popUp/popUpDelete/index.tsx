@@ -27,7 +27,7 @@ export const ModalPopUpDelete: FC<ModalPopUpDeleteProps> = ({
   const {mutate} = useDeleteMajor();
 
   const handleSubmitDelete = async () => {
-    console.log(major_id);
+    // console.log(major_id);
     
     await mutate(major_id, {
       onSuccess: () => {
@@ -38,7 +38,7 @@ export const ModalPopUpDelete: FC<ModalPopUpDeleteProps> = ({
     });
   };
 
-  console.log(major_id);
+  // console.log(major_id);
   return (
     <div className="flex flex-col items-center justify-center pb-4 px-4 w-[500px]">
       <div className="w-full pb-3 flex flex-col gap-y-2 justify-center items-center text-center">

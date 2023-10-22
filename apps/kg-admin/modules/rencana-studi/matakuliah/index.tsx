@@ -59,7 +59,7 @@ export const MataKuliahSection = () => {
   slug: "",
     });
   
-  console.log(majorId);
+  // console.log(majorId);
   
 
   const defaultPlaceholder = "Major Name";
@@ -90,7 +90,7 @@ const defaultDataOptions = ["Major Name"];
 
 
   const firstMajorName = majorData?.data.map((major) => major.name.toString())[0];
-  console.log(firstMajorName);
+  // console.log(firstMajorName);
 
 
       const [option, setOption] = useState({

@@ -38,7 +38,7 @@ interface ModalPopUpEditProps {
 }
 
 export const ModalEditProdi: FC<ModalPopUpEditProps> = ({ majorData }) => {
-  console.log(majorData);
+  // console.log(majorData);
   const [selectedFile, setSelectedFile] = useState<string | null>(
     String(majorData.thumbnail)
   );
@@ -120,7 +120,7 @@ export const ModalEditProdi: FC<ModalPopUpEditProps> = ({ majorData }) => {
       }
     }
     try {
-      console.log(data);
+      // console.log(data);
 
       mutate(formData as unknown as TUpdateMajorPayload, {
         onSuccess: () => {

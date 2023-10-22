@@ -1,3 +1,5 @@
+"use client"
+
 import React, { FC } from 'react';
 import Image from 'next/image';
 import { Button } from '@kampus-gratis/components/atoms';
@@ -24,7 +26,7 @@ export const ModalPopUpDelete: FC<ModalPopUpDeleteProps> = ({
   const {mutate} = useDeleteSubject();
 
   const handleSubmitDelete = async () => {
-    console.log(subjectId);
+    // console.log(subjectId);
     
     await mutate(subjectId, {       
       onSuccess: () => {

@@ -1,16 +1,14 @@
 'use client';
-import { ReusableTable } from 'apps/kg-admin/components/reusable-table/reusable-table';
-import { dataFakultas } from './constant';
+import { ReusableTable } from '../../../components/reusable-table/reusable-table';
 import Pagination from '../../../../kg/components/general/pagination';
 import { useEffect, useState } from 'react';
 import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { IconEdit } from '../../../components/icons/ic-edit';
 import { IconDelete } from '../../../components/icons/ic-delete';
 import { IconLock } from '../../../components/icons/ic-lock';
-import { ModalDetailKRS } from '../../pengajuan/krs/modalDetail';
-import { Modal } from 'apps/kg-admin/components/popup/modal';
-import ButtonPlus from 'apps/kg-admin/components/button-plus/ButtonPlus';
-import Searchbar from 'apps/kg-admin/components/searchbar/Searchbar';
+import { Modal } from '../../../components/popup/modal';
+import ButtonPlus from '../../../components/button-plus/ButtonPlus';
+import Searchbar from '../../../components/searchbar/Searchbar';
 import { ModalTambahFakultas } from './modalTambahFakultas';
 import { ModalPopUpBerhasil } from './popUp/popUpBerhasil';
 import { useRecoilState } from 'recoil';
@@ -19,14 +17,21 @@ import {
   modalBerhasil,
   modalConfirmation,
   modalDelete,
+  modalDeleteSuccess,
+  modalEdit,
+  modalEditSuccess,
   modalOpenState,
-} from 'apps/kg-admin/recoil/atoms/rencana-studi';
+} from '../../../recoil/atoms/rencana-studi';
 import { ModalPopUpConfirmation } from './popUp/popUpConfirmation';
 import { ModalPopUpDelete } from './popUp/popUpDelete';
 import {
   useFacultyData,
   useGetFaculty,
 } from '../../../hooks/rencana-studi/hook';
+import { ModalPopUpEdit } from './popUp/popUpEdit';
+import { TFacultyItem } from '../../../types/rencatastudi';
+import { ModalDeleteSuccess } from './popUp/popUpDeleteSuccess';
+import { ModalEditSuccess } from './popUp/popUpEditSuccess';
 
 export const FakultasSection = () => {
   const [isModalOpen, setIsModalOpen] = useRecoilState(modalOpenState);
@@ -35,7 +40,21 @@ export const FakultasSection = () => {
   const [isModalConfirmOpen, setIsModalConfirmOpen] =
     useRecoilState(modalConfirmation);
   const [isModalDeleteOpen, setIsModalDeleteOpen] = useRecoilState(modalDelete);
+  const [isModalEditOpen, setIsModalEditOpen] = useRecoilState(modalEdit);
+  const [isModalDeleteSuccessOpen, setIsModalDeleteSuccessOpen] =
+  useRecoilState(modalDeleteSuccess);
+  const [isModalEditSuccessOpen, setIsModalEditSuccessOpen] =
+  useRecoilState(modalEditSuccess);
   const [idFaculty, setIdFaculty] = useRecoilState(idFacultyState);
+  const [countMajor, setCountMajor] = useState("");
+  const [facultyDataState, setFacultyDataState] = useState<TFacultyItem>({
+    id: "",
+    name: "",
+    thumbnail: null,
+    slug: "",
+    major_count: "",
+  });
+  
 
   const { setFacultyData, getFacultyData } = useFacultyData();
   const { data, refetch, isLoading } = useGetFaculty();
@@ -132,7 +151,8 @@ export const FakultasSection = () => {
                 </td>
                 <td>
                   <div className="flex justify-center gap-3 mx-6">
-                    <Button type="button">
+                    <Button type="button" onClick={() => {setIsModalEditOpen(true)
+                    setFacultyDataState(data)}}>
                       <IconEdit />
                     </Button>
                     <Button
@@ -140,6 +160,7 @@ export const FakultasSection = () => {
                       onClick={() => {
                         setIsModalDeleteOpen(true);
                         setIdFaculty(data?.id);
+                        setCountMajor(data?.major_count);
                       }}
                     >
                       <IconDelete />
@@ -156,13 +177,13 @@ export const FakultasSection = () => {
             );
           })}
         </ReusableTable>
-        <Pagination
+        {/* <Pagination
           onPageChange={handlePageChange}
-          // totalPages={Number(data?.meta?.page_size) || 1}
-          // currentPage={Number(data?.meta?.page) || 1}
+          totalPages={Number(data?.meta?.page_size) || 1}
+          currentPage={Number(data?.meta?.page) || 1}
           totalPages={Number(2)}
           currentPage={Number(1)}
-        />
+        /> */}
       </div>
       <Modal
         children={<ModalTambahFakultas />}
@@ -170,11 +191,29 @@ export const FakultasSection = () => {
         withClose={true}
         onClose={() => setIsModalOpen(false)}
       />
+       <Modal
+        children={<ModalPopUpEdit facultyData={facultyDataState}/>}
+        lookup={isModalEditOpen}
+        withClose={true}
+        onClose={() => setIsModalEditOpen(false)}
+      />
       <Modal
         children={<ModalPopUpBerhasil title="Berhasil Menambahkan Fakultas" />}
         lookup={isModalBerhasilOpen}
         withClose={true}
         onClose={() => setIsModalBerhasilOpen(false)}
+      />
+       <Modal
+        children={<ModalDeleteSuccess title="Berhasil Menghapus Fakultas" />}
+        lookup={isModalDeleteSuccessOpen}
+        withClose={true}
+        onClose={() => setIsModalDeleteSuccessOpen(false)}
+      />
+         <Modal
+        children={<ModalEditSuccess title="Berhasil Mengubah Fakultas" />}
+        lookup={isModalEditSuccessOpen}
+        withClose={true}
+        onClose={() => setIsModalEditSuccessOpen(false)}
       />
       <Modal
         children={<ModalPopUpConfirmation />}
@@ -183,7 +222,7 @@ export const FakultasSection = () => {
         onClose={() => setIsModalConfirmOpen(false)}
       />
       <Modal
-        children={<ModalPopUpDelete jumlahProdi={3} jumlahMatkul={18} faculty_id={idFaculty} />}
+        children={<ModalPopUpDelete jumlahProdi={countMajor} jumlahMatkul={18} faculty_id={idFaculty} />}
         lookup={isModalDeleteOpen}
         withClose={true}
         onClose={() => setIsModalDeleteOpen(false)}

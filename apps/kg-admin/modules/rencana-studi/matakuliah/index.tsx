@@ -1,39 +1,72 @@
 "use client"
-import Breadcrumb from "../../../components/breadcrumb/Breadcrumb";
 import Searchbar from "../../../components/searchbar/Searchbar";
 import { ReusableTable } from "../../../components/reusable-table/reusable-table";
-import { BsCheckCircleFill, BsFillXCircleFill } from "react-icons/bs";
 import Pagination from "../../../../kg/components/general/pagination";
 import { useEffect, useState } from "react";
 import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { IconEdit } from "../../../components/icons/ic-edit";
 import { IconDelete } from "../../../components/icons/ic-delete";
 import { IconLock } from "../../../components/icons/ic-lock";
-import { dataMataKuliah, namaProgramStudi } from "./constant";
-import Dropdown from "apps/kg-admin/components/dropdown/Dropdown";
-import { IconArrowDown } from "apps/kg-admin/components/icons/ic-arrow-down";
-import ButtonPlus from "apps/kg-admin/components/button-plus/ButtonPlus";
+import Dropdown from "../../../components/dropdown/Dropdown";
+import { IconArrowDown } from "../../../components/icons/ic-arrow-down";
+import ButtonPlus from "../../../components/button-plus/ButtonPlus";
 import { useRecoilState } from "recoil";
-import { modalBerhasil, modalConfirmation, modalDelete, modalOpenState } from "apps/kg-admin/recoil/atoms/rencana-studi";
-import { Modal } from "apps/kg-admin/components/popup/modal";
+import { modalBerhasil, modalConfirmation, modalDelete, modalDeleteSuccess, modalEdit, modalEditSuccess, modalOpenState } from "../../../recoil/atoms/rencana-studi";
+import { Modal } from "../../../components/popup/modal";
 import { ModalTambahMatkul } from "./modalTambahMatkul";
 import { ModalPopUpBerhasil } from "../fakultas/popUp/popUpBerhasil";
 import { ModalPopUpConfirmation } from "./popUp/popUpConfirmation";
 import { ModalPopUpDelete } from "./popUp/popUpDelete";
-import { useGetMajor, useGetSubject, useMajorData, useSubjectData } from "apps/kg-admin/hooks/rencana-studi/hook";
+import { useGetAllMajor, useGetMajor, useGetSubject, useMajorData, useSubjectData } from "../../../hooks/rencana-studi/hook";
+import { useRouter } from "next/navigation";
+import { TSubjectItem } from "../../../types/rencatastudi";
+import { ModalEditMatkul } from "./popUp/popUpEdit";
+import { ModalEditSuccess } from "./popUp/popUpEditSuccess";
+import { ModalDeleteSuccess } from "./popUp/popUpDeleteSuccess";
 
 
 export const MataKuliahSection = () => {
+
+  const router = useRouter()
   const [isModalOpen, setIsModalOpen] = useRecoilState(modalOpenState);
   const [isModalBerhasilOpen, setIsModalBerhasilOpen] = useRecoilState(modalBerhasil);
   const [isModalConfirmOpen, setIsModalConfirmOpen] = useRecoilState(modalConfirmation);
   const [isModalDeleteOpen, setIsModalDeleteOpen] = useRecoilState(modalDelete);
+  const [majorId, setMajorId] = useState("");
+  const [subjectId, setSubjectId] = useState("");
+  const [isModalEditOpen, setIsModalEditOpen] = useRecoilState(modalEdit);
+  const [isModalEditSuccessOpen, setIsModalEditSuccessOpen] =
+  useRecoilState(modalEditSuccess);
+  const [isModalDeleteSuccessOpen, setIsModalDeleteSuccessOpen] =
+  useRecoilState(modalDeleteSuccess);
+  const [subjectDataState, setSubjectDataState] = useState<TSubjectItem>({
+    id: "",
+  major_id: "",
+  name: "",
+  subject_code: "",
+  duration_hours: 0,
+  level: 0,
+  teacher_id: "",
+  indicator: "",
+  study_experience: "",
+  teaching_materials: "",
+  basic_competencies: "",
+  tools_needed: "",
+  scoring: "",
+  description: "",
+  thumbnail: null,
+  credit: 0,
+  slug: "",
+    });
+  
+  // console.log(majorId);
+  
 
   const defaultPlaceholder = "Major Name";
 const defaultDataOptions = ["Major Name"];
 
   const { setMajorData, getMajorData } = useMajorData();
-  const { data: majorData, refetch: refecthMajor, isLoading: isLoadingMajor } = useGetMajor();
+  const { data: majorData, refetch: refecthMajor, isLoading: isLoadingMajor } = useGetAllMajor();
 
   useEffect(() => {
     setMajorData(majorData as any);
@@ -56,7 +89,8 @@ const defaultDataOptions = ["Major Name"];
 
 
 
-  const MajorName = majorData?.data.map(item => item.name)
+  const firstMajorName = majorData?.data.map((major) => major.name.toString())[0];
+  // console.log(firstMajorName);
 
 
       const [option, setOption] = useState({
@@ -89,9 +123,19 @@ const defaultDataOptions = ["Major Name"];
         { header: 'Action', className: 'border-b rounded-r-md min-w-[100px]' },
       ];
 
-      const handlePageChange = async (page: number) => {
-        setOption((prev) => ({ ...prev, page: page.toString() }));
-        // router.push(`/ruang-diskusi?page=${page}`);
+      // const handlePageChange = async (page: number) => {
+      //   setOption((prev) => ({ ...prev, page: page.toString() }));
+      //   // router.push(`/ruang-diskusi?page=${page}`);
+      // };
+
+      const handleMajorFilter = async (majorName: string) => {
+        const selectedMajor = majorData?.data.find((major) => major.name === majorName);
+        if (selectedMajor) {
+          setMajorId(selectedMajor.id);
+          // handleFacultyFilter(selectedFaculty.id);
+          router.push(`?major_id=${selectedMajor.id}`);
+          refecthMajor();
+        }
       };
 
       if (isLoadingMajor) {
@@ -104,13 +148,15 @@ const defaultDataOptions = ["Major Name"];
         <div>
              <div className="flex justify-between w-full bg-neutral-100 mb-5 mt-4">
         <Dropdown
-          placeholder={MajorName?.[0] || defaultPlaceholder}
-          dataOptions={MajorName || defaultDataOptions}
+        placeholder={firstMajorName || "Program Studi"}
+        dataOptions={majorData?.data.map((major) => major.name)}
           reverse={false}
           textCentre={true}
           icons={<IconArrowDown />}
           shadow={false}
           bold={false}
+          onChange={handleMajorFilter}
+          
         />
         <div className="flex gap-x-2 justify-end">
           <ButtonPlus
@@ -132,6 +178,7 @@ const defaultDataOptions = ["Major Name"];
         //   MainTableSort={handleSort}
         >
           {getSubjectData?.data?.map((data, index) => {
+            const matchingMajor = majorData?.data.find(major => major.id === data.major_id);
             return (
               <tr key={index} className="border-b">
                 <td className="text-center">
@@ -152,15 +199,18 @@ const defaultDataOptions = ["Major Name"];
                 <td>
                   <div className="flex justify-center items-center py-2 ">
                     {/* {formatTime(data.created_at).formatedDate} */}
-                    {/* {data.Program_Studi} */} Nama Prodi
+                    {matchingMajor?.name}
                   </div>
                 </td>
                 <td>
                   <div className="flex justify-center gap-3 mx-6">
-                    <Button type="button">
+                    <Button type="button" onClick={() => {setIsModalEditOpen(true)
+                    setSubjectDataState(data)}}>
                       <IconEdit />
                     </Button>
-                    <Button  type="button" onClick={() => setIsModalDeleteOpen(true)}>
+                    <Button  type="button" onClick={() => {setIsModalDeleteOpen(true)
+                    setSubjectId(data.id)
+                    }}>
                       <IconDelete />
                     </Button>
                     <Button  type="button" onClick={() => setIsModalConfirmOpen(true)}>
@@ -172,26 +222,44 @@ const defaultDataOptions = ["Major Name"];
             );
           })}
         </ReusableTable>
-        <Pagination
+        {/* <Pagination
           onPageChange={handlePageChange}
           // totalPages={Number(data?.meta?.page_size) || 1}
           // currentPage={Number(data?.meta?.page) || 1}
           totalPages={Number(2)}
           currentPage={Number(1)}
-        />
+        /> */}
       </div>
       <Modal
-        children={<ModalTambahMatkul/>}
+        children={<ModalTambahMatkul majorId={majorId}/>}
         lookup={isModalOpen}
         withClose={true}
         onClose={() => setIsModalOpen(false)}
       />
+         <Modal 
+        children={<ModalEditMatkul subjectData={subjectDataState} /> }
+        lookup={isModalEditOpen}
+        withClose={true}
+        onClose={() => setIsModalEditOpen(false)}
+        />
        <Modal 
         children={<ModalPopUpBerhasil title="Berhasil Menambahkan Mata Kuliah"/>}
         lookup={isModalBerhasilOpen}
         withClose={true}
         onClose={() => setIsModalBerhasilOpen(false)}
         />
+        <Modal
+        children={<ModalDeleteSuccess title="Berhasil Menghapus Mata Kuliah" />}
+        lookup={isModalDeleteSuccessOpen}
+        withClose={true}
+        onClose={() => setIsModalDeleteSuccessOpen(false)}
+      />
+        <Modal
+        children={<ModalEditSuccess title="Berhasil Mengubah Mata Kuliah" />}
+        lookup={isModalEditSuccessOpen}
+        withClose={true}
+        onClose={() => setIsModalEditSuccessOpen(false)}
+      />
          <Modal 
         children={<ModalPopUpConfirmation /> }
         lookup={isModalConfirmOpen}
@@ -199,7 +267,7 @@ const defaultDataOptions = ["Major Name"];
         onClose={() => setIsModalConfirmOpen(false)}
         />
         <Modal 
-        children={<ModalPopUpDelete jumlahProdi={3} jumlahMatkul={18}  /> }
+        children={<ModalPopUpDelete jumlahProdi={3} jumlahMatkul={18} subjectId={subjectId} /> }
         lookup={isModalDeleteOpen}
         withClose={true}
         onClose={() => setIsModalDeleteOpen(false)}

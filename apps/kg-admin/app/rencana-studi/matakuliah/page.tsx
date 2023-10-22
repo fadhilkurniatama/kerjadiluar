@@ -1,10 +1,6 @@
 import BaseLayout from '../../../modules/base/BaseLayout';
 import React from 'react';
 import Breadcrumb from '../../../components/breadcrumb/Breadcrumb';
-import Button from '../../../components/button/Button';
-import Searchbar from '../../../components/searchbar/Searchbar';
-import Dropdown from '../../../components/dropdown/Dropdown';
-import { IconArrowDown } from '../../../components/icons/ic-arrow-down';
 import { MataKuliahSection } from '../../../modules/rencana-studi/matakuliah';
 
 const MataKuliahPage = () => {

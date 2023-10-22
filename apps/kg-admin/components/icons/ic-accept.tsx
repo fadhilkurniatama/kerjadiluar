@@ -8,6 +8,7 @@ export const IconAccept: FC = (): ReactElement => {
       viewBox="0 0 44 44"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
+      className='w-100 h-100'
     >
       <rect width="44" height="44" rx="22" fill="#FAFAFA" />
       <path

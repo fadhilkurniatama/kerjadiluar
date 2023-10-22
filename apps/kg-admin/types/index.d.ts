@@ -35,14 +35,6 @@ export type TArticleItem = {
   id: string;
   title: string;
   content: string;
-  category_id: string;
-  tags: Array<{ tag: string }>;
-};
-
-export type TArticleItem = {
-  id: string;
-  title: string;
-  content: string;
   thumbnail: string;
   slug: string;
   views: number;

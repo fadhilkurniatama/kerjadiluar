@@ -8,3 +8,10 @@ export const EditArticleRequest = async (
 
   return data;
 };
+export const getArticleBySlug = async (
+  slug: string | number
+): Promise<TArticleResponse> => {
+  const { data } = await api.get(`v1/article/${slug}`);
+
+  return data;
+};

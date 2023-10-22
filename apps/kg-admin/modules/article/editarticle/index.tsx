@@ -2,7 +2,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { validationArticle } from '../../../config/validation/article';
 import { FC, Fragment, ReactElement, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { z } from 'zod';
 import 'froala-editor/js/froala_editor.pkgd.min.js';
 import 'froala-editor/css/froala_style.min.css';
@@ -13,15 +13,16 @@ import {
   TextField,
   UploadField,
 } from '@kampus-gratis/components/atoms';
-import FroalaEditorView from 'react-froala-wysiwyg/FroalaEditorView';
 import FroalaEditor from 'react-froala-wysiwyg';
 import { usePopUpEditArticle } from '../../../hooks/article/editarticle/hooks';
 import { useRouter } from 'next/navigation';
 
 export const EditArticleModule: FC = (): ReactElement => {
   type ValidationSchema = z.infer<typeof validationArticle>;
+
   const { getEditStatus, setEditStatus } = usePopUpEditArticle();
   const [editorValue, setEditorValue] = useState('');
+
   const router = useRouter();
 
   const {
@@ -33,10 +34,10 @@ export const EditArticleModule: FC = (): ReactElement => {
     resolver: zodResolver(validationArticle),
     mode: 'all',
     defaultValues: {
-      blog_image: undefined,
+      thumbnail: undefined,
       title: '',
       tags: '',
-      category: '',
+      category_id: '',
       content: '',
     },
   });
@@ -89,21 +90,11 @@ export const EditArticleModule: FC = (): ReactElement => {
                   status={errors.tags ? 'error' : 'none'}
                   value="test"
                 />
-                {/* <InputBadge>Test</InputBadge> */}
-                {/* <Badges
-                  badges={['#tags1', '#tags2', '#tags3']}
-                  inputValue={''}
-                  handleAddBadge={() => {}}
-                  handleRemoveBadge={() => {}}
-                  handleInputChange={() => {}}
-                  setBadges={() => {}}
-
-                /> */}
                 <SelectField
                   variant="md"
                   control={control}
                   options={optionCategory}
-                  name={'category'}
+                  name={'category_id'}
                   label={'Kategori'}
                   required
                   placeholder="Pilih Kategori"
@@ -114,34 +105,30 @@ export const EditArticleModule: FC = (): ReactElement => {
                 variant="md"
                 control={control}
                 required
-                name={'blog_image'}
+                name={'thumbnail'}
                 accepted=".png, .jpg, .jpeg,"
                 label={'Blog Image'}
-                message={errors.blog_image?.message?.toString()}
-                status={errors.blog_image ? 'error' : 'none'}
+                message={errors.thumbnail?.message?.toString()}
+                status={errors.thumbnail ? 'error' : 'none'}
               />
               <p className="font-bold">
                 Desription <span className="text-warning-700">*</span>
               </p>
-              <FroalaEditor
-                config={{
-                  placeholderText: 'Masukkan isi artikel',
-                  charCounterCount: false,
-                  heightMin: 200,
-                  control: {
-                    name: 'content',
-                  },
-                }}
-                tag="textarea"
-                model={editorValue}
-                onModelChange={(e: string) => setEditorValue(e)}
+              <Controller
+                name={'content'}
+                control={control}
+                render={({ field }) => (
+                  <FroalaEditor
+                    model={field.value}
+                    onModelChange={field.onChange}
+                    config={{
+                      placeholderText: 'Masukkan isi artikel',
+                      charCounterCount: false,
+                      heightMin: 200,
+                    }}
+                  />
+                )}
               />
-              <div className="hidden">
-                <FroalaEditorView
-                  model={editorValue}
-                  onModelChange={(e: string) => setEditorValue(e)}
-                />
-              </div>
               {/* {errors?.content && <p>{errors?.content?.message}</p>} */}
               <div className="flex flex-row gap-5 place-items-center justify-end m-4">
                 <Button

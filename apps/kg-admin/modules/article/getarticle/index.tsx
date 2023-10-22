@@ -109,7 +109,7 @@ export const ArticleModule: FC = (): ReactElement => {
                 <td>
                   <div className="flex justify-center items-center py-2 space-x-3">
                     <Link
-                      href={`/sekilas-ilmu/editarticle/${getArticle[index].id}`}
+                      href={`/sekilas-ilmu/editarticle/${getArticle[index].slug}`}
                     >
                       <IconEdit />
                     </Link>

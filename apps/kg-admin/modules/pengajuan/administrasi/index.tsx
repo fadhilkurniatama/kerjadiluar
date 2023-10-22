@@ -192,86 +192,173 @@ function PengajuanAdmModule() {
           className="rounded-md"
           MainTableSort={handleSort}
         >
-          {dataPengajuan?.map((data: TPengajuanAdm, index: number) => {
-            return (
-              <>
-                <tr key={index} className="border-b ">
-                  <td className="text-center">
-                    <div className="flex justify-center items-center py-2">
-                      {index + 1}
-                    </div>
-                  </td>
-                  <td>
-                    <div className="flex justify-center items-center py-2">
-                      {data?.user_administration?.full_name}
-                    </div>
-                  </td>
-                  <td>
-                    <div className="flex justify-center items-center py-2">
-                      {data?.user_administration?.created_at.slice(0, 10)}
-                    </div>
-                  </td>
-                  <td>
-                    <div className="flex justify-center items-center py-2">
-                      {data?.user_administration?.email}
-                    </div>
-                  </td>
-                  <td>
-                    <div className="flex justify-center items-center py-2 text-secondary-600 hover:underline">
-                      <Link
-                        href={`/pengajuan/administrasi/informasi-diri/${data?.id}`}
-                      >
-                        <h3 className="text-primary-base">Lihat Berkas</h3>
-                      </Link>
-                    </div>
-                  </td>
-                  <td>
-                    <div
-                      className={`rounded-lg p-1 text-center w-full ${
-                        data.status === 'ACCEPTED'
-                          ? 'bg-green-100 text-green-600'
-                          : data.status === 'REJECTED'
-                          ? 'bg-red-100 text-red-600'
-                          : 'bg-yellow-100 text-yellow-600'
-                      }`}
-                    >
-                      {data.status}
-                    </div>
-                  </td>
-                  <td>
-                    <div
-                      className={`${
-                        data?.status === 'ACCEPTED' ||
-                        data?.status === 'REJECTED'
-                          ? 'hidden'
-                          : 'flex justify-center items-center gap-2'
-                      }`}
-                    >
-                      <span
-                        onClick={() => {
-                          setAccModal(true);
-                          setId(data?.user_administration.id);
-                        }}
-                        className="cursor-pointer"
-                      >
-                        <IconAccept />
-                      </span>
-                      <span
-                        onClick={() => {
-                          setRejectModal(true);
-                          setId(data?.user_administration.id);
-                          setRole(data?.type);
-                        }}
-                        className="cursor-pointer"
-                      >
-                        <IconReject />
-                      </span>
-                    </div>
-                  </td>
-                </tr>
-              </>
-            );
-          })}
+          {filter === 'SEMUA'
+            ? dataPengajuan?.map((data: TPengajuanAdm, index: number) => {
+                return (
+                  <>
+                    <tr key={index} className="border-b ">
+                      <td className="text-center">
+                        <div className="flex justify-center items-center py-2">
+                          {index + 1}
+                        </div>
+                      </td>
+                      <td>
+                        <div className="flex justify-center items-center py-2">
+                          {data?.user_administration?.full_name}
+                        </div>
+                      </td>
+                      <td>
+                        <div className="flex justify-center items-center py-2">
+                          {data?.user_administration?.created_at.slice(0, 10)}
+                        </div>
+                      </td>
+                      <td>
+                        <div className="flex justify-center items-center py-2">
+                          {data?.user_administration?.email}
+                        </div>
+                      </td>
+                      <td>
+                        <div className="flex justify-center items-center py-2 text-secondary-600 hover:underline">
+                          <Link
+                            href={`/pengajuan/administrasi/informasi-diri/${data?.id}`}
+                          >
+                            <h3 className="text-primary-base">Lihat Berkas</h3>
+                          </Link>
+                        </div>
+                      </td>
+                      <td>
+                        <div
+                          className={`rounded-lg p-1 text-center w-full ${
+                            data.status === 'ACCEPTED'
+                              ? 'bg-green-100 text-green-600'
+                              : data.status === 'REJECTED'
+                              ? 'bg-red-100 text-red-600'
+                              : 'bg-yellow-100 text-yellow-600'
+                          }`}
+                        >
+                          {data.status}
+                        </div>
+                      </td>
+                      <td>
+                        <div
+                          className={`${
+                            data?.status === 'ACCEPTED' ||
+                            data?.status === 'REJECTED'
+                              ? 'hidden'
+                              : 'flex justify-center items-center gap-2'
+                          }`}
+                        >
+                          <span
+                            onClick={() => {
+                              setAccModal(true);
+                              setId(data?.user_administration.id);
+                            }}
+                            className="cursor-pointer"
+                          >
+                            <IconAccept />
+                          </span>
+                          <span
+                            onClick={() => {
+                              setRejectModal(true);
+                              setId(data?.user_administration.id);
+                              setRole(data?.type);
+                            }}
+                            className="cursor-pointer"
+                          >
+                            <IconReject />
+                          </span>
+                        </div>
+                      </td>
+                    </tr>
+                  </>
+                );
+              })
+            : dataPengajuan
+                ?.filter((data: TPengajuanAdm) =>
+                  data?.status?.includes(filter)
+                )
+                .map((data: TPengajuanAdm, index: number) => {
+                  return (
+                    <>
+                      <tr key={index} className="border-b ">
+                        <td className="text-center">
+                          <div className="flex justify-center items-center py-2">
+                            {index + 1}
+                          </div>
+                        </td>
+                        <td>
+                          <div className="flex justify-center items-center py-2">
+                            {data?.user_administration?.full_name}
+                          </div>
+                        </td>
+                        <td>
+                          <div className="flex justify-center items-center py-2">
+                            {data?.user_administration?.created_at.slice(0, 10)}
+                          </div>
+                        </td>
+                        <td>
+                          <div className="flex justify-center items-center py-2">
+                            {data?.user_administration?.email}
+                          </div>
+                        </td>
+                        <td>
+                          <div className="flex justify-center items-center py-2 text-secondary-600 hover:underline">
+                            <Link
+                              href={`/pengajuan/administrasi/informasi-diri/${data?.id}`}
+                            >
+                              <h3 className="text-primary-base">
+                                Lihat Berkas
+                              </h3>
+                            </Link>
+                          </div>
+                        </td>
+                        <td>
+                          <div
+                            className={`rounded-lg p-1 text-center w-full ${
+                              data.status === 'ACCEPTED'
+                                ? 'bg-green-100 text-green-600'
+                                : data.status === 'REJECTED'
+                                ? 'bg-red-100 text-red-600'
+                                : 'bg-yellow-100 text-yellow-600'
+                            }`}
+                          >
+                            {data.status}
+                          </div>
+                        </td>
+                        <td>
+                          <div
+                            className={`${
+                              data?.status === 'ACCEPTED' ||
+                              data?.status === 'REJECTED'
+                                ? 'hidden'
+                                : 'flex justify-center items-center gap-2'
+                            }`}
+                          >
+                            <span
+                              onClick={() => {
+                                setAccModal(true);
+                                setId(data?.user_administration.id);
+                              }}
+                              className="cursor-pointer"
+                            >
+                              <IconAccept />
+                            </span>
+                            <span
+                              onClick={() => {
+                                setRejectModal(true);
+                                setId(data?.user_administration.id);
+                                setRole(data?.type);
+                              }}
+                              className="cursor-pointer"
+                            >
+                              <IconReject />
+                            </span>
+                          </div>
+                        </td>
+                      </tr>
+                    </>
+                  );
+                })}
         </ReusableTable>
         {/* Modal Accept */}
         <Modal lookup={accModal}>

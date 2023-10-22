@@ -108,7 +108,7 @@ export const JobsInformation: FC = (): ReactElement => {
               label={'Pekerjaan Ayah'}
               required
               placeholder="Pilih pekerjaan ayah"
-              styleText="!text-black text-[10px]"
+              styletext="!text-black text-[10px]"
             />
 
             <SelectField
@@ -140,7 +140,7 @@ export const JobsInformation: FC = (): ReactElement => {
               label={'Penghasilan Ibu'}
               required
               placeholder="Pilih penghasilan ibu"
-              styleText="!text-black text-[10px]"
+              styletext="!text-black text-[10px]"
             />
           </div>
         </div>
@@ -155,7 +155,7 @@ export const JobsInformation: FC = (): ReactElement => {
               label={'Pekerjaan Sendiri'}
               required
               placeholder="Pilih pekerjaan sendiri"
-              styleText="!text-black text-[10px]"
+              styletext="!text-black text-[10px]"
             />
             <SelectField
               variant="md"
@@ -165,7 +165,7 @@ export const JobsInformation: FC = (): ReactElement => {
               label={'Tinggal Dengan'}
               required
               placeholder="Pilih tinggal dengan"
-              styleText="!text-black text-[10px]"
+              styletext="!text-black text-[10px]"
             />
           </div>
           <div className="w-full">
@@ -177,7 +177,7 @@ export const JobsInformation: FC = (): ReactElement => {
               label={'Biaya Kuliah Ditanggung Oleh'}
               required
               placeholder="Masukan biaya kuliah ditanggung oleh"
-              styleText="!text-black text-[10px]"
+              styletext="!text-black text-[10px]"
             />
             <SelectField
               variant="md"
@@ -187,7 +187,7 @@ export const JobsInformation: FC = (): ReactElement => {
               label={'Penghasilan Sendiri'}
               required
               placeholder="Masukan biaya kuliah ditanggung oleh"
-              styleText="!text-black text-[10px]"
+              styletext="!text-black text-[10px]"
             />
             <div className="flex w-full my-8 justify-end">
               <Button

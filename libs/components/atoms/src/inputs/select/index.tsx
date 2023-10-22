@@ -67,7 +67,7 @@ export const SelectField = <T extends FieldValues>({
             {(data) => (
               <div className="flex justify-between items-center">
                 <span
-                  className={`${props.styleText} text-neutral-600 
+                  className={`${props.styletext} text-neutral-600 
                        ${
                          variant === 'lg'
                            ? 'text-[18px]'

@@ -18,7 +18,7 @@ export const usePopupEvent = (): TReturnTypes => {
 };
 
 export const useGetEventById = (
-  id: number | string
+  id: string | string[]
 ): UseQueryResult<TEventResponse, TMetaErrorResponse> =>
   useQuery({
     queryKey: ['event-get-by-id', id],

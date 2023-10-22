@@ -11,6 +11,7 @@ const Dropdown = ({
   textCentre,
   shadow,
   bold,
+  onChange,
 }: TDropdown) => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState(placeholder);
@@ -18,6 +19,9 @@ const Dropdown = ({
   const handleOptionSelect = (dataOptions: string) => {
     setSelectedOption(dataOptions);
     setIsOpen(false);
+    if (onChange) {
+      onChange(dataOptions);
+    }
   };
 
   return (

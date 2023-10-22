@@ -5,26 +5,27 @@ import { Dialog, Transition } from '@headlessui/react';
 import { FC, Fragment } from 'react';
 import { BsExclamationCircleFill, BsFillXCircleFill } from 'react-icons/bs';
 import { TMyModal } from '../../krs/types';
+import { useRejectKrs } from '../../../../hooks/pengajuan/krs/hooks';
 
 export const ModalPenolakan: FC<TMyModal> = ({
   isOpen,
   closeModal,
-  //   handleClickSubmit,
+  student_id,
+  subject_id,
 }) => {
-  //   const { getRemainingTime } = useRemainingTimeQuiz();
+  const { mutate: mutateReject } = useRejectKrs();
 
-  const formatTime = (seconds: number) => {
-    const hours = Math.floor(seconds / 3600);
-    const minutes = Math.floor(seconds / 60);
-    const secondsLeft = seconds % 60;
-    if (seconds <= 0) {
-      return '00:00:00';
-    }
-    return `${hours}:${minutes}:${
-      secondsLeft < 10 ? `0${secondsLeft}` : secondsLeft
-    }`;
+  const handleConfirmReject = (student_id: string, subject_id: string) => {
+    const payload = {
+      student_id: student_id,
+      subject_id: subject_id,
+    };
+    mutateReject(payload, {
+      onSuccess: () => {
+        closeModal();
+      },
+    });
   };
-
   return (
     <>
       <Transition appear show={isOpen} as={Fragment}>
@@ -68,6 +69,9 @@ export const ModalPenolakan: FC<TMyModal> = ({
                     <button
                       type="button"
                       className="w-[250px] text-primary-500 px-5 py-2 bg-white rounded-lg border-2 border-primary-500 border-solid"
+                      onClick={() =>
+                        handleConfirmReject(student_id, subject_id)
+                      }
                     >
                       Tolak
                     </button>

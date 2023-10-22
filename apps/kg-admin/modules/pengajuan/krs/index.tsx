@@ -12,6 +12,13 @@ import { useRouter } from 'next/navigation';
 import { set } from 'zod';
 import { ModalPenolakan } from './modalPenolakan';
 import Pagination from 'apps/kg/components/general/pagination';
+import {
+  useAccKrs,
+  useGetStudyPlanRequest,
+  useRejectKrs,
+} from '../../../hooks/pengajuan/krs/hooks';
+import { TKRSRequest } from 'apps/kg-admin/types/pengajuan/krs/types';
+import { ModalAcc } from './modalAcc';
 
 export const PengajuanKRSModule = () => {
   const PengajuanKRSBreadCrumb = [
@@ -24,6 +31,9 @@ export const PengajuanKRSModule = () => {
   const router = useRouter();
   const [sortColumn, setSortColumn] = useState<string>('_id');
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
+  const [selecteSubjectId, setSelectedSubjectId] = useState<string>('');
+  const [selectedStudentId, setSelectedStudentId] = useState<string>('');
+
   const [option, setOption] = useState({
     limit: '5',
     order: 'LATEST',
@@ -34,6 +44,7 @@ export const PengajuanKRSModule = () => {
   const [isReject, setIsReject] = useState(false);
   const [isAccept, setIsAccept] = useState(false);
   //   const [userData, setUserData] = useState<TUserDataItem[]>([]);
+  const { data } = useGetStudyPlanRequest();
 
   const columns = [
     { header: 'No', className: 'w-[20px] h-10 border-b rounded-s-md' },
@@ -44,7 +55,7 @@ export const PengajuanKRSModule = () => {
       sort_by: 'nik',
     },
     {
-      header: 'Program Studi',
+      header: 'Mata Kuliah',
       hasSorting: true,
       sort_by: 'name',
       className: 'border-b',
@@ -74,22 +85,28 @@ export const PengajuanKRSModule = () => {
     setOption((prev) => ({ ...prev, page: page.toString() }));
     // router.push(`/ruang-diskusi?page=${page}`);
   };
-  const data = FakeDummyData;
+  // const data = FakeDummyData;
 
-  const handleReject = () => {
+  const handleReject = (student_id: string, subject_id: string) => {
     setIsModalOpen(true);
     setIsReject(true);
     setIsAccept(false);
+    setSelectedStudentId(student_id);
+    setSelectedSubjectId(subject_id);
   };
 
-  const handleAccept = () => {
+  const handleAccept = (student_id: string, subject_id: string) => {
     setIsModalOpen(true);
     setIsAccept(true);
     setIsReject(false);
+    setSelectedStudentId(student_id);
+    setSelectedSubjectId(subject_id);
   };
 
   const handleClosePopUpSubmit = () => {
     setIsModalOpen(false);
+    setSelectedStudentId('');
+    setSelectedSubjectId('');
   };
 
   return (
@@ -107,7 +124,7 @@ export const PengajuanKRSModule = () => {
           className="rounded-md"
           MainTableSort={handleSort}
         >
-          {data?.map((data, index) => {
+          {data?.data?.map((data: TKRSRequest, index: number) => {
             return (
               <tr key={index} className="border-b">
                 <td className="text-center">
@@ -117,18 +134,18 @@ export const PengajuanKRSModule = () => {
                 </td>
                 <td>
                   <div className="flex justify-center items-center py-2">
-                    {data.name}
+                    {data.student_name}
                   </div>
                 </td>
                 <td>
                   <div className="flex justify-center items-center py-2">
-                    {data.program_studi}
+                    {data.subject_name}
                   </div>
                 </td>
                 <td>
                   <div className="flex justify-center items-center py-2 ">
                     {/* {formatTime(data.created_at).formatedDate} */}
-                    {data.nim}
+                    {data.national_student_number}
                   </div>
                 </td>
                 <td>
@@ -150,7 +167,9 @@ export const PengajuanKRSModule = () => {
                   <div className="flex justify-around items-center w-full py-2 ">
                     <div
                       className="relative group"
-                      onClick={() => handleAccept()}
+                      onClick={() =>
+                        handleAccept(data.student_id, data.subject_id)
+                      }
                       // onClick={() => setIsModalOpen(true)}
                     >
                       <BsCheckCircleFill
@@ -164,7 +183,9 @@ export const PengajuanKRSModule = () => {
                     </div>
                     <div
                       className="relative group"
-                      onClick={() => handleReject()}
+                      onClick={() =>
+                        handleReject(data.student_id, data.subject_id)
+                      }
                     >
                       <BsFillXCircleFill
                         size={20}
@@ -190,14 +211,18 @@ export const PengajuanKRSModule = () => {
         />
       </div>
       {isAccept ? (
-        <ModalDetailKRS
+        <ModalAcc
           isOpen={isModalOpen}
           closeModal={handleClosePopUpSubmit}
+          student_id={selectedStudentId}
+          subject_id={selecteSubjectId}
         />
       ) : (
         <ModalPenolakan
           isOpen={isModalOpen}
           closeModal={handleClosePopUpSubmit}
+          student_id={selectedStudentId}
+          subject_id={selecteSubjectId}
         />
       )}
     </div>

@@ -16,7 +16,8 @@
           "outputPath": "apps/kg-admin"
         },
         "production": {}
-      }
+      },
+      "dependsOn": []
     },
     "serve": {
       "executor": "@nx/next:server",

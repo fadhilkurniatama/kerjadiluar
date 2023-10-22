@@ -1,10 +1,27 @@
-import { UseMutationResult, useMutation } from '@tanstack/react-query';
+import {
+  UseMutationResult,
+  UseQueryResult,
+  useMutation,
+  useQuery,
+} from '@tanstack/react-query';
 import { TMetaErrorResponse } from '../../../../../libs/utils/src/types';
 import {
   TAccRejectPayload,
+  TAllStudyplanRequestResponse,
   TPengajuanKrsResponse,
-} from 'types/pengajuan/krs/types';
-import { AcceptKrsRequest, RejectKrsRequest } from './request';
+} from '../../../types/pengajuan/krs/types';
+import {
+  AcceptKrsRequest,
+  GetStudyPlanRequest,
+  RejectKrsRequest,
+} from './request';
+
+export const useGetStudyPlanRequest =
+  (): UseQueryResult<TAllStudyplanRequestResponse> =>
+    useQuery({
+      queryKey: ['get-study-plan-request'],
+      queryFn: async () => await GetStudyPlanRequest(),
+    });
 
 export const useAccKrs = (): UseMutationResult<
   TPengajuanKrsResponse,

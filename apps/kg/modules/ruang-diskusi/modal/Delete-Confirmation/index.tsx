@@ -1,15 +1,15 @@
-import { FC, ReactElement } from 'react';
-import { useRecoilValue, useSetRecoilState } from 'recoil';
-import { FaTrash } from 'react-icons/fa';
-import { isModalOpen, selectedDiscussionId, selectedPostId } from '../../store';
 import { Button } from '@kampus-gratis/components/atoms';
-import { useForm } from 'react-hook-form';
+import { useQueryClient } from '@tanstack/react-query';
+import { FC, ReactElement } from 'react';
+import { FaTrash } from 'react-icons/fa';
+import { toast } from 'react-toastify';
+import { useRecoilValue, useSetRecoilState } from 'recoil';
 import {
   useDeleteComment,
   useDeleteDiscussion,
   useDeleteReply,
 } from '../../../../hooks/ruang-diskusi/hooks';
-import { useQueryClient } from '@tanstack/react-query';
+import { isModalOpen, selectedDiscussionId, selectedPostId } from '../../store';
 import { TDeleteConfirmationProps } from './types';
 
 export const DeleteConfirmationModal: FC<TDeleteConfirmationProps> = ({
@@ -38,6 +38,7 @@ export const DeleteConfirmationModal: FC<TDeleteConfirmationProps> = ({
       onSuccess: () => {
         queryClient.invalidateQueries(['get-all-discussion']);
         setOptionOpen(false);
+        toast.success('Diskusi Berhasil Dihapus');
       },
     });
   };
@@ -50,6 +51,7 @@ export const DeleteConfirmationModal: FC<TDeleteConfirmationProps> = ({
           getSeletedDiscussionId,
         ]);
         setOptionOpen(false);
+        toast.success('Komentar Berhasil Dihapus');
       },
     });
   };
@@ -62,6 +64,7 @@ export const DeleteConfirmationModal: FC<TDeleteConfirmationProps> = ({
           getSeletedDiscussionId,
         ]);
         setOptionOpen(false);
+        toast.success('Komentar Berhasil Dihapus');
       },
     });
   };

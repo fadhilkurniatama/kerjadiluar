@@ -1,21 +1,18 @@
-import { FC, ReactElement, useEffect } from 'react';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { FC, ReactElement } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { zodResolver } from '@hookform/resolvers/zod';
 
-import {
-  Button,
-  TextField,
-  UploadDragbleField,
-} from '@kampus-gratis/components/atoms';
-import { RxCross1 } from 'react-icons/rx';
+import { Button, TextField } from '@kampus-gratis/components/atoms';
+import { useQueryClient } from '@tanstack/react-query';
 import { RiSendPlaneFill } from 'react-icons/ri';
+import { RxCross1 } from 'react-icons/rx';
+import { toast } from 'react-toastify';
 import { useSetRecoilState } from 'recoil';
-import { isModalOpen } from '../../store';
+import { DraggableImageInput } from '../../../../components/draggableImageInput';
 import { useCreateDiscussion } from '../../../../hooks/ruang-diskusi/hooks';
 import { TDiscussionPayload } from '../../../../types/ruang-diskusi';
-import { useQueryClient } from '@tanstack/react-query';
-import { DraggableImageInput } from '../../../../components/draggableImageInput';
+import { isModalOpen } from '../../store';
 
 type ImagesError = {
   message: string;
@@ -93,8 +90,8 @@ export const PostCreateModal: FC = (): ReactElement => {
         onSuccess: () => {
           queryClient.invalidateQueries(['get-all-discussion']);
           setOptionOpen(false);
-
           reset();
+          toast.success('Berhasil Membuat Diskusi');
         },
       });
     } catch (err) {
@@ -102,7 +99,6 @@ export const PostCreateModal: FC = (): ReactElement => {
     }
   });
 
-  console.log(errors);
   return (
     <section className="bg-neutral-50 min-w-[200px] w-[500px] p-3 md:p-5">
       <header className=" flex justify-center border-b-[0.5px] pt-2 pb-4 border-neutral-300  relative">

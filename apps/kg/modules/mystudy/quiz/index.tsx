@@ -54,7 +54,7 @@ export const QuizModule: FC<TId> = ({ id }) => {
               Syarat Nilai Kelulusan : {quizDesc?.kkm} Poin
             </p>
             <p className="font-bold">
-              Durasi Ujian : {quizDesc?.duration} menit
+              Durasi Ujian : {quizDesc?.duration / 60} menit
             </p>
             <p>
               Setelah dimulai, quiz tidak dapat dihentikan, anda harus

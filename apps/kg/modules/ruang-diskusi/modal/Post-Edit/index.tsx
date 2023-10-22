@@ -26,6 +26,7 @@ import {
 import { DraggableImageInput } from '../../../../components/draggableImageInput';
 import { IoAddCircleOutline } from 'react-icons/io5';
 import { AiOutlineCloseCircle } from 'react-icons/ai';
+import { toast } from 'react-toastify';
 type ImagesError = {
   message: string;
 }[];
@@ -124,6 +125,7 @@ export const PostEditModal: FC = (): ReactElement => {
           queryClient.invalidateQueries(['get-all-discussion']);
           setOptionOpen(false);
           reset(data);
+          toast.success('Berhasil Mengubah Diskusi');
         },
       });
     } catch (err) {

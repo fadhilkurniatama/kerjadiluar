@@ -1,24 +1,37 @@
-import { ReactElement } from 'react';
-import { ModuleMyStudyModule } from '../../../../../../modules/mystudy/module';
-import { BaseLayout } from '../../../../../../components/layouts/base/section';
 import { BreadCrumb } from '@kampus-gratis/components/atoms';
+import { Metadata } from 'next';
+import { ReactElement } from 'react';
+import { BaseLayout } from '../../../../../../components/layouts/base/section';
+import { ModuleMyStudyModule } from '../../../../../../modules/mystudy/module';
 
 type Tparams = {
   params: {
     module: string;
     sessionId: string;
     subjectName: string;
-    subjectId: string
+    subjectId: string;
   };
 };
+
+export async function generateMetadata({ params }: Tparams): Promise<Metadata> {
+  const { subjectName } = params;
+
+  return {
+    title: `Kampus Gratis - Studi Ku - ${decodeURIComponent(
+      subjectName.replace(/\+/g, ' ')
+    )} - Modul`,
+    description:
+      'Platform belajar gratis pertama di Indonesia, belajar mudah dengan kampus gratis bisa diakses siapapun khususnya kaum marginal',
+  };
+}
 
 const MyStudyModulePage = ({ params }: Tparams): ReactElement => {
   const { module, sessionId, subjectName, subjectId } = params;
   const dataParams = { module, sessionId };
   const myStudyModuleBreadcrumb = [
     {
-      name: 'Dashboard',
-      link: '/dashboard',
+      name: 'Beranda',
+      link: '/beranda',
     },
     {
       name: 'Studi-ku',
@@ -29,7 +42,10 @@ const MyStudyModulePage = ({ params }: Tparams): ReactElement => {
       link: `/studi-ku/${subjectName}/${subjectId}`,
     },
     {
-      name: `${module.split('-').join(' ').replace(/^\w/, (c) => c.toUpperCase())}`,
+      name: `${module
+        .split('-')
+        .join(' ')
+        .replace(/^\w/, (c) => c.toUpperCase())}`,
       link: `/studi-ku/${subjectName}/${subjectId}/${module}/${sessionId}`,
     },
   ];

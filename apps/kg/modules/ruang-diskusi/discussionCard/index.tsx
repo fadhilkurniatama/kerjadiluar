@@ -123,7 +123,7 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
           </p>
           <div className="flex items-center gap-6">
             <div
-              className="flex items-center gap-2 text-[#106FA4] cursor-pointer z-50"
+              className="flex items-center gap-2 text-[#106FA4] cursor-pointer z-40"
               onClick={handleSubmit}
             >
               {isLiked ? <AiFillLike /> : <AiOutlineLike />}
@@ -131,7 +131,7 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
             </div>
             {type !== 'reply' && (
               <div
-                className="flex items-center gap-2 text-[#106FA4] cursor-pointer z-50"
+                className="flex items-center gap-2 text-[#106FA4] cursor-pointer z-40"
                 onClick={() => {
                   setCommentOpen(!isCommentOpen);
                 }}

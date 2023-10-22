@@ -1,23 +1,19 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Button } from '@kampus-gratis/components/atoms';
 import { useQueryClient } from '@tanstack/react-query';
+import { FC, useState } from 'react';
+import { Controller, useForm } from 'react-hook-form';
+import { FaTelegramPlane } from 'react-icons/fa';
+import { MdCameraAlt } from 'react-icons/md';
+import { toast } from 'react-toastify';
+import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
+import { z } from 'zod';
+import { DraggableImageInput } from '../../../components/draggableImageInput';
 import {
   useCreateComment,
   useCreateReply,
 } from '../../../hooks/ruang-diskusi/hooks';
-import React, { ChangeEvent, FC, useState } from 'react';
-import { FaTelegramPlane } from 'react-icons/fa';
-import { MdCameraAlt } from 'react-icons/md';
-import { z } from 'zod';
-import { Controller, useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import {
-  Button,
-  TextField,
-  UploadDragbleField,
-} from '@kampus-gratis/components/atoms';
-import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
 import { isImageInputOpen, selectedPostId } from '../store';
-import { type } from 'os';
-import { DraggableImageInput } from '../../../components/draggableImageInput';
 
 type TCommentInputProps = {
   id: string;
@@ -85,7 +81,7 @@ export const CommentInput: FC<TCommentInputProps> = ({
     control,
     handleSubmit,
     reset,
-    register,
+
     formState: { isValid, errors },
   } = useForm<ValidationSchema>({
     resolver: zodResolver(validationSchema),
@@ -106,25 +102,29 @@ export const CommentInput: FC<TCommentInputProps> = ({
       type === 'comment'
         ? mutate(tempData, {
             onSuccess: () => {
-              reset();
               queryClient.invalidateQueries(['comment-get-by-id', id]);
+              toast.success('Berhasil Membuat Komentar');
+              reset({ content: '', image: undefined });
+              reset();
+              console.log('data', data);
+              setIsImageOpen(false);
             },
           })
         : mutateReply(tempData, {
             onSuccess: () => {
-              reset();
               queryClient.invalidateQueries([
                 'comment-get-by-id',
                 discussion_id,
               ]);
+              toast.success('Berhasil Membuat Komentar');
+              reset({ content: '', image: undefined });
+              setIsImageOpen(false);
             },
           });
     } catch (err) {
       console.log('Gagal Create Comment');
     }
   });
-
-  // console.log(errors);
 
   return (
     <div className="h-fit">

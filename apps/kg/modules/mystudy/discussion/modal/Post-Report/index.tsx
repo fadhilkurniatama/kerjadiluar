@@ -1,9 +1,16 @@
-import { RxCross1 } from 'react-icons/rx';
-import { MdOutlineNavigateNext } from 'react-icons/md';
+import { Button } from '@kampus-gratis/components/atoms';
+import { useQueryClient } from '@tanstack/react-query';
+import { FC, ReactElement, useState } from 'react';
 import { BiArrowBack } from 'react-icons/bi';
 import { FaFlag } from 'react-icons/fa6';
-import { FC, ReactElement, useState } from 'react';
+import { MdOutlineNavigateNext } from 'react-icons/md';
+import { RxCross1 } from 'react-icons/rx';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
+import {
+  useReportComment,
+  useReportDiscussion,
+  useReportReply,
+} from '../../../../../hooks/ruang-diskusi/hooks';
 import {
   isModalOpen,
   reportDetailTitle,
@@ -11,13 +18,6 @@ import {
   selectedOption,
   selectedPostId,
 } from '../../store';
-import { Button, TextField } from '@kampus-gratis/components/atoms';
-import {
-  useReportComment,
-  useReportDiscussion,
-  useReportReply,
-} from '../../../../../hooks/ruang-diskusi/hooks';
-import { useQueryClient } from '@tanstack/react-query';
 import { TPostReportProps } from './types';
 
 export const PostReportModal: FC<TPostReportProps> = ({

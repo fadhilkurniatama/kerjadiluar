@@ -15,7 +15,7 @@ export default withAuth(
 
 export const config = {
   matcher: [
-    '/dashboard',
+    '/beranda',
     '/profile',
     '/profile/:path*',
     '/administrasi',

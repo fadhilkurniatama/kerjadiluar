@@ -32,6 +32,7 @@ import {
 } from '../../../../types/ruang-diskusi';
 import { TPostEditCommentProps } from './types';
 import { DraggableImageInput } from '../../../../components/draggableImageInput';
+import { toast } from 'react-toastify';
 
 type ImagesError = {
   message: string;
@@ -132,6 +133,7 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
               queryClient.invalidateQueries(['comment-get-by-id']);
               setOptionOpen(false);
               reset(data);
+              toast.success('Berhasil mengubah komentar');
             },
           })
         : await mutateReply(formData as unknown as TCommentsPayload, {
@@ -139,6 +141,7 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
               queryClient.invalidateQueries(['comment-get-by-id']);
               setOptionOpen(false);
               reset(data);
+              toast.success('Berhasil mengubah komentar');
             },
           });
     } catch (err) {

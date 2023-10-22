@@ -1,7 +1,8 @@
-import { ModuleContentModule } from '../../../../../../../../modules/mystudy/module/module-content/module';
+import { BreadCrumb } from '@kampus-gratis/components/atoms';
+import { Metadata } from 'next';
 import { ReactElement } from 'react';
 import { BaseLayout } from '../../../../../../../../components/layouts/base/section';
-import { BreadCrumb } from '@kampus-gratis/components/atoms';
+import { ModuleContentModule } from '../../../../../../../../modules/mystudy/module/module-content/module';
 
 type Tparams = {
   params: {
@@ -13,6 +14,18 @@ type Tparams = {
     moduleContentId: string;
   };
 };
+
+export async function generateMetadata({ params }: Tparams): Promise<Metadata> {
+  const { subjectName } = params;
+
+  return {
+    title: `Kampus Gratis - Studi Ku - ${decodeURIComponent(
+      subjectName.replace(/\+/g, ' ')
+    )} - Modul`,
+    description:
+      'Platform belajar gratis pertama di Indonesia, belajar mudah dengan kampus gratis bisa diakses siapapun khususnya kaum marginal',
+  };
+}
 
 const MyStudyModulePage = ({ params }: Tparams): ReactElement => {
   const {

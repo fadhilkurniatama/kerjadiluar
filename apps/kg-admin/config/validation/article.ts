@@ -10,8 +10,8 @@ const ACCEPTED_IMAGE_TYPES = [
 export const validationArticle = z.object({
   title: z.string().min(1, { message: 'Judul Harus Diisi' }),
   tags: z.string().min(1, { message: 'Tag Harus Diisi' }),
-  category: z.string().min(1, { message: 'Kategori Harus Dipilih' }),
-  blog_image: z
+  category_id: z.string().min(1, { message: 'Kategori Harus Dipilih' }),
+  thumbnail: z
     .any()
     .refine((files: File[]) => files !== undefined && files?.length >= 1, {
       message: 'Harus ada file yang di upload.',

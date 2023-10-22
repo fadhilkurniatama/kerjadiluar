@@ -4,7 +4,7 @@ import { StaticImageData } from '../../../types/acarakampus';
 export type TCreateArticlePayload = {
   title?: string;
   content?: string;
-  category?: string;
+  category_id?: string;
   thumbnail?: string | StaticImageData;
   tags?: string;
   thumbnail?: string;
@@ -18,7 +18,7 @@ export interface TArticle {
   slug?: string;
   views?: number;
   author?: string;
-  category?: string;
+  category_id?: string;
   updated_at?: string;
   created_at?: string;
   tags: Array<{ tag: string }>;

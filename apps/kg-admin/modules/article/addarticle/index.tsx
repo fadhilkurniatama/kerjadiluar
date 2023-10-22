@@ -21,7 +21,6 @@ import {
   usePopUpSuccesAddArticle,
 } from '../../../hooks/article/addarticle/hooks';
 import { useQueryClient } from '@tanstack/react-query';
-import FroalaEditorView from 'react-froala-wysiwyg/FroalaEditorView';
 import InputBadge from '../../../components/badge';
 import { useCategories } from '../../../hooks/article/categories/hook';
 
@@ -52,22 +51,23 @@ export const AddArticleModule: FC = (): ReactElement => {
     resolver: zodResolver(validationArticle),
     mode: 'all',
     defaultValues: {
-      blog_image: undefined,
+      thumbnail: undefined,
       title: '',
       tags: '',
-      category: '',
+      category_id: '',
       content: '',
     },
   });
 
   const onSubmit = handleSubmit(async (data) => {
     const formData = new FormData();
+    console.log(data);
 
     formData.append('title', data.title);
-    formData.append('blog_image', data.blog_image);
-    formData.append('tags', data.tags[0]);
-    formData.append('penulis', data.category);
-    formData.append('content', editorValue);
+    formData.append('content', data.content.toString());
+    formData.append('category_id', data.category_id);
+    formData.append('tags', data.tags.toLowerCase());
+    formData.append('thumbnail', data.thumbnail[0]);
     try {
       mutate(formData, {
         onSuccess: () => {
@@ -75,7 +75,6 @@ export const AddArticleModule: FC = (): ReactElement => {
           queryClient.invalidateQueries(['Create-Article']);
           console.log('Berhasil Mengunggah');
           setSuccesStatus(true);
-          router.back();
           reset();
         },
       });
@@ -120,29 +119,29 @@ export const AddArticleModule: FC = (): ReactElement => {
                   variant="md"
                   control={control}
                   options={getNameCategories}
-                  name={'category'}
+                  name={'category_id'}
                   label={'Kategori'}
                   required
                   placeholder="Pilih Kategori"
                   styletext="!text-black text-[10px]"
-                  error={errors.category?.message}
+                  error={errors.category_id?.message}
                 />
               </div>
               <UploadField
                 variant="md"
                 control={control}
                 required
-                name={'blog_image'}
+                name={'thumbnail'}
                 accepted=".png, .jpg, .jpeg,"
                 label={'Blog Image'}
-                message={errors.blog_image?.message?.toString()}
-                status={errors.blog_image ? 'error' : 'none'}
+                message={errors.thumbnail?.message?.toString()}
+                status={errors.thumbnail ? 'error' : 'none'}
               />
               <p className="font-bold">
                 Desription <span className="text-warning-700">*</span>
               </p>
               <Controller
-                name="content"
+                name={'content'}
                 control={control}
                 render={({ field }) => (
                   <FroalaEditor
@@ -156,15 +155,11 @@ export const AddArticleModule: FC = (): ReactElement => {
                   />
                 )}
               />
+
               {errors?.content && (
                 <p className="text-error-500">{errors?.content?.message}</p>
               )}
-              <div className="hidden">
-                <FroalaEditorView
-                  model={editorValue}
-                  onModelChange={(e: string) => setEditorValue(e)}
-                />
-              </div>
+
               {/* {errors?.content && <p>{errors?.content?.message}</p>} */}
               <div className="flex flex-row gap-5 place-items-center justify-end m-4">
                 <Button

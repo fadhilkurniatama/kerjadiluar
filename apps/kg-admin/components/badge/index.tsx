@@ -2,6 +2,7 @@
 import { ReactElement, useState, useRef } from 'react';
 import clsx from 'clsx';
 import {
+  Controller,
   FieldValues,
   UseControllerProps,
   useController,
@@ -39,6 +40,7 @@ const InputBadge = <T extends FieldValues>({
     if (e.key === 'Enter' && !isInputActive) {
       if (inputText.trim() !== '') {
         setItems([...items, inputText]);
+
         setInputText('');
       }
       e.preventDefault();
@@ -79,57 +81,78 @@ const InputBadge = <T extends FieldValues>({
     setItems(newItems);
   };
 
-  console.log(items);
-
   return (
     <section className="space-y-3">
       <h1 className="font-bold">
         {label}
         <span className="text-warning-700">*</span>
       </h1>
-      <div
-        className={`overflow-y-clip w-full border-1 h-[40px] rounded-lg flex bg-white justify-center items-center border-[0.5px] border-neutral-400${inputStatus}`}
-      >
-        {items.length > 0 && (
-          <>
-            <div className="flex gap-1 text-black px-2 ">
-              {items.map((item: Array<string>, index: number) => (
-                <div
-                  className={
-                    index % 2 === 0
-                      ? 'bg-primary-400 rounded px-1 py-1 text-sm'
-                      : 'bg-yellow-400 rounded px-1 py-1 text-sm'
-                  }
-                  key={index}
-                >
-                  <div className="flex gap-2">
-                    <span>{item}</span>
-                    <button
-                      onClick={() => {
-                        deleteItem(index);
-                      }}
-                      className="font-bold hover:text-white"
-                      type="button"
+      <Controller
+        // {...{ ...field, ...props }}
+        name={props.name}
+        control={props.control}
+        rules={{ required: props.required }}
+        render={({ field }) => (
+          <div
+            className={`overflow-y-clip w-full border-1 h-[40px] rounded-lg flex bg-white justify-center items-center border-[0.5px] border-neutral-400${inputStatus}`}
+          >
+            {items.length > 0 && (
+              <>
+                <div className="flex gap-1 text-black px-2 ">
+                  {items.map((item: Array<string>, index: number) => (
+                    <div
+                      className={
+                        index % 2 === 0
+                          ? 'bg-primary-400 rounded px-1 py-1 text-sm'
+                          : 'bg-yellow-400 rounded px-1 py-1 text-sm'
+                      }
+                      key={index}
                     >
-                      x
-                    </button>
-                  </div>
+                      <div className="flex gap-2">
+                        <span>{item}</span>
+                        <button
+                          onClick={() => {
+                            deleteItem(index);
+                          }}
+                          className="font-bold hover:text-white"
+                          type="button"
+                        >
+                          x
+                        </button>
+                      </div>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
-          </>
+              </>
+            )}
+            {children}
+            <input
+              {...field}
+              className="w-full opacity-100% h-full focus:outline-none text-black px-2 py-2"
+              type="text"
+              value={inputText}
+              onChange={handleInputChange}
+              onKeyDown={(e) => {
+                // Cek apakah input aktif
+                const isInputActive =
+                  document.activeElement === inputRef.current;
+
+                if (e.key === 'Enter' && !isInputActive) {
+                  if (inputText.trim() !== '') {
+                    setItems([...items, inputText]);
+
+                    field.onChange([...items, inputText].toString());
+                    setInputText('');
+                  }
+                  e.preventDefault();
+                }
+              }}
+              placeholder={placeholder}
+            />
+          </div>
         )}
-        {children}
-        <input
-          {...{ ...field, ...props }}
-          className="w-full opacity-100% h-full focus:outline-none text-black px-2 py-2"
-          type="text"
-          value={inputText}
-          onChange={handleInputChange}
-          onKeyDown={handleInputKeyDown}
-          placeholder={placeholder}
-        />
-      </div>
+      />
+
       <span className={`${messageStatus} text-xs`}>{props.message}</span>
     </section>
   );

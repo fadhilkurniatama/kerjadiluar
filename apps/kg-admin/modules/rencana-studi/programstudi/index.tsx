@@ -8,7 +8,7 @@ import { IconEdit } from "../../../components/icons/ic-edit";
 import { IconDelete } from "../../../components/icons/ic-delete";
 import { IconLock } from "../../../components/icons/ic-lock";
 import { ModalTambahProdi } from "./modalTambahProdi";
-import { modalBerhasil, modalConfirmation, modalDelete, modalEdit, modalOpenState } from "../../../recoil/atoms/rencana-studi";
+import { modalBerhasil, modalConfirmation, modalDelete, modalDeleteSuccess, modalEdit, modalEditSuccess, modalOpenState } from "../../../recoil/atoms/rencana-studi";
 import { useRecoilState } from "recoil";
 import { Modal } from "../../../components/popup/modal";
 import Searchbar from "../../../components/searchbar/Searchbar";
@@ -19,12 +19,12 @@ import { ModalPopUpBerhasil } from "../fakultas/popUp/popUpBerhasil";
 import { ModalPopUpConfirmation } from "./popUp/popUpConfirmation";
 import { ModalPopUpDelete } from "./popUp/popUpDelete";
 import { useFacultyData, useGetFaculty, useGetMajor, useMajorData } from "../../../hooks/rencana-studi/hook";
-import { useUser } from "apps/kg-admin/hooks/user/hook";
-import { user } from "@nextui-org/react";
 import { useRouter } from "next/navigation";
 import { ModalEditProdi } from "./popUp/popUpEdit";
-import { TMajorItem } from "apps/kg-admin/types/rencatastudi";
+import { TMajorItem } from "../../../types/rencatastudi";
 import { useQueryClient } from "@tanstack/react-query";
+import { ModalEditSuccess } from "./popUp/popUpEditSuccess";
+import { ModalDeleteSuccess } from "./popUp/popUpDeleteSuccess";
 
 export const ProgramStudiSection = () => {
   const router = useRouter();
@@ -33,8 +33,13 @@ export const ProgramStudiSection = () => {
   const [isModalConfirmOpen, setIsModalConfirmOpen] = useRecoilState(modalConfirmation);
   const [isModalDeleteOpen, setIsModalDeleteOpen] = useRecoilState(modalDelete);
   const [isModalEditOpen, setIsModalEditOpen] = useRecoilState(modalEdit);
+  const [isModalDeleteSuccessOpen, setIsModalDeleteSuccessOpen] =
+  useRecoilState(modalDeleteSuccess);
+  const [isModalEditSuccessOpen, setIsModalEditSuccessOpen] =
+  useRecoilState(modalEditSuccess);
   const [majorId, setMajorId] = useState("");
   const [selectedFaculty, setSelectedFaculty] = useState("");
+  const [countSubject, setCountSubject] = useState(0);
   const [majorDataState, setMajorDataState] = useState<TMajorItem>({
   id: "",
   faculty_id: "",
@@ -70,7 +75,7 @@ const [facultyId, setFacultyId] = useState(""); // Atur nilai awal sebagai strin
   
  
   
-  console.log(facultyId);
+  // console.log(facultyId);
   
 
   useEffect(() => {
@@ -79,7 +84,7 @@ const [facultyId, setFacultyId] = useState(""); // Atur nilai awal sebagai strin
 
   // String(facultyData?.data[0]?.id
     const firstFacultyName = facultyData?.data.map((faculty) => faculty.name.toString())[0];
-  console.log(firstFacultyName);
+  // console.log(firstFacultyName);
 
   const { setMajorData, getMajorData } = useMajorData();
   const { data: majorData, refetch: refecthMajor, isLoading: isLoadingMajor } = useGetMajor(String(facultyId));
@@ -243,7 +248,9 @@ const [facultyId, setFacultyId] = useState(""); // Atur nilai awal sebagai strin
                       <IconEdit />
                     </Button>
                     <Button  type="button" onClick={() => {setIsModalDeleteOpen(true)
-                    setMajorId(data.id)}}>
+                    setMajorId(data.id)
+                    setCountSubject(data?.subject_count);
+                    }}>
                       <IconDelete />
                     </Button>
                     <Button  type="button" onClick={() => setIsModalConfirmOpen(true)}>
@@ -278,6 +285,19 @@ const [facultyId, setFacultyId] = useState(""); // Atur nilai awal sebagai strin
         withClose={true}
         onClose={() => setIsModalBerhasilOpen(false)}
         />
+
+           <Modal
+        children={<ModalEditSuccess title="Berhasil Mengubah Program Studi" />}
+        lookup={isModalEditSuccessOpen}
+        withClose={true}
+        onClose={() => setIsModalEditSuccessOpen(false)}
+      />
+       <Modal
+        children={<ModalDeleteSuccess title="Berhasil Menghapus Program Studi" />}
+        lookup={isModalDeleteSuccessOpen}
+        withClose={true}
+        onClose={() => setIsModalDeleteSuccessOpen(false)}
+      />
            <Modal 
         children={<ModalEditProdi majorData={majorDataState} /> }
         lookup={isModalEditOpen}
@@ -291,7 +311,7 @@ const [facultyId, setFacultyId] = useState(""); // Atur nilai awal sebagai strin
         onClose={() => setIsModalConfirmOpen(false)}
         />
         <Modal 
-        children={<ModalPopUpDelete jumlahProdi={3} jumlahMatkul={18} major_id={majorId} /> }
+        children={<ModalPopUpDelete jumlahProdi={3} jumlahMatkul={countSubject} major_id={majorId} /> }
         lookup={isModalDeleteOpen}
         withClose={true}
         onClose={() => setIsModalDeleteOpen(false)}

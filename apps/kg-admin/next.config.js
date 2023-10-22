@@ -12,6 +12,16 @@ const nextConfig = {
     // See: https://github.com/gregberge/svgr
     svgr: true,
   },
+  images: {
+    domains: [
+      'avatars.githubusercontent.com',
+      'www.gravatar.com',
+      'res.cloudinary.com',
+      'lh3.googleusercontent.com',
+      'picsum.photos',
+      'images.unsplash.com',
+    ],
+  },
 };
 
 const plugins = [

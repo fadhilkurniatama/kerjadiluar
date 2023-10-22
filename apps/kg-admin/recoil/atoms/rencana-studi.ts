@@ -26,6 +26,16 @@ export const modalDelete = atom({
 default: false, // nilai default
 })
 
+export const modalDeleteSuccess = atom({
+  key: 'modal-delete-success-state', // unique ID (with respect to other atoms/selectors)
+default: false, // nilai default
+})
+
+export const modalEditSuccess = atom({
+  key: 'modal-edit-success-state', // unique ID (with respect to other atoms/selectors)
+default: false, // nilai default
+})
+
 export const idFacultyState = atom({
   key: 'id-faculty',
   default: '',

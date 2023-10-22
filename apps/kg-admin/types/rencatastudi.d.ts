@@ -85,6 +85,7 @@ export type TDeleteMajorPayload = {
 
 export type TMajorItem = {
   id: string;
+  major_head_id: string;
   faculty_id: string;
   name: string;
   degree: string;

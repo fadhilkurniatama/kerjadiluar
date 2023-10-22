@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import InputText from '../../../../components/input/text/InputText';
 import { useRecoilState } from 'recoil';
 import {
   modalBerhasil,
@@ -9,12 +8,12 @@ import {
 } from '../../../../recoil/atoms/rencana-studi';
 import { Button, SelectField, TextField, UploadField } from '@kampus-gratis/components/atoms';
 import { useForm } from 'react-hook-form';
-import { validationAddSubject } from 'apps/kg-admin/config/validation/rencana-studi';
+import { validationAddSubject } from '../../../../config/validation/rencana-studi';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useUser } from 'apps/kg-admin/hooks/user/hook';
-import { useGetAllMajor, usePostSubject } from 'apps/kg-admin/hooks/rencana-studi/hook';
-import { TAddSubjectPayload } from 'apps/kg-admin/types/rencatastudi';
+import { useUser } from '../../../../hooks/user/hook';
+import { useGetAllMajor, usePostSubject } from '../../../../hooks/rencana-studi/hook';
+import { TAddSubjectPayload } from '../../../../types/rencatastudi';
 import { useQueryClient } from '@tanstack/react-query';
 
 export const ModalTambahMatkul = ({majorId}: {majorId : string}) => {

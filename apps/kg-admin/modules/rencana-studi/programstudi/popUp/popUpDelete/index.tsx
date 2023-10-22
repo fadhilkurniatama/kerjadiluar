@@ -1,9 +1,11 @@
+"use client"
+
 import React, { FC } from 'react';
 import Image from 'next/image';
 import { Button } from '@kampus-gratis/components/atoms';
 import { useQueryClient } from '@tanstack/react-query';
 import { useRecoilState } from 'recoil';
-import { modalDelete } from 'apps/kg-admin/recoil/atoms/rencana-studi';
+import { modalDelete, modalDeleteSuccess } from 'apps/kg-admin/recoil/atoms/rencana-studi';
 import { useDeleteMajor } from 'apps/kg-admin/hooks/rencana-studi/hook';
 
 interface ModalPopUpDeleteProps {
@@ -20,6 +22,8 @@ export const ModalPopUpDelete: FC<ModalPopUpDeleteProps> = ({
 
   const queryClient = useQueryClient();
   const [isModalDeleteOpen, setIsModalDeleteOpen] = useRecoilState(modalDelete);
+  const [isModalDeleteSuccessOpen, setIsModalDeleteSuccessOpen] =
+  useRecoilState(modalDeleteSuccess);
   const {mutate} = useDeleteMajor();
 
   const handleSubmitDelete = async () => {
@@ -27,8 +31,9 @@ export const ModalPopUpDelete: FC<ModalPopUpDeleteProps> = ({
     
     await mutate(major_id, {
       onSuccess: () => {
-        queryClient.invalidateQueries(['get-major'])
         setIsModalDeleteOpen(false);
+        queryClient.invalidateQueries(['get-major'])
+        setIsModalDeleteSuccessOpen(true);
       },
     });
   };

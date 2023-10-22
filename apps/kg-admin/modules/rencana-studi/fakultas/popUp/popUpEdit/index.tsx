@@ -4,10 +4,10 @@ import { useRecoilState } from "recoil";
 import { useQueryClient } from "@tanstack/react-query";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button, TextField, UploadField } from "@kampus-gratis/components/atoms";
-import { validationAddFaculty } from "apps/kg-admin/config/validation/rencana-studi";
-import { usePutFaculty } from "apps/kg-admin/hooks/rencana-studi/hook";
-import { modalBerhasil, modalEdit } from "apps/kg-admin/recoil/atoms/rencana-studi";
-import { TAddFacultyPayload, TFacultyItem, TUpdateFacultyPayload } from "apps/kg-admin/types/rencatastudi";
+import { validationAddFaculty } from "../../../../../config/validation/rencana-studi";
+import { usePutFaculty } from "../../../../../hooks/rencana-studi/hook";
+import { modalBerhasil, modalEdit, modalEditSuccess } from "../../../../../recoil/atoms/rencana-studi";
+import { TAddFacultyPayload, TFacultyItem, TUpdateFacultyPayload } from "../../../../../types/rencatastudi";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { RiCloseLine } from 'react-icons/ri';
@@ -27,6 +27,8 @@ export const ModalPopUpEdit: FC<ModalPopUpEditProps> = ({ facultyData }) => {
   const queryClient = useQueryClient();
   const [isModalEditOpen, setIsModalEditOpen] = useRecoilState(modalEdit);
   const [isModalBerhasilOpen, setIsModalBerhasilOpen] = useRecoilState(modalBerhasil);
+  const [isModalEditSuccessOpen, setIsModalEditSuccessOpen] =
+  useRecoilState(modalEditSuccess);
   const { mutate } = usePutFaculty(String(facultyData.id));
 const { control, handleSubmit, formState: { isValid, errors }, reset } = useForm({
     resolver: zodResolver(validationAddFaculty),
@@ -52,8 +54,8 @@ const { control, handleSubmit, formState: { isValid, errors }, reset } = useForm
         {
           onSuccess: () => {
             setIsModalEditOpen(false);
-            setIsModalBerhasilOpen(true);
             queryClient.invalidateQueries(['get-faculty']);
+            setIsModalEditSuccessOpen(true);
           },
         }
       );

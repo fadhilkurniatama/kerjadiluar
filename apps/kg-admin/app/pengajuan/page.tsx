@@ -11,6 +11,7 @@ import Image from 'next/image';
 import { IconAccept } from '../../components/icons/ic-accept';
 import { IconReject } from '../../components/icons/ic-reject';
 
+
 export default function PengajuanPage() {
   const [showModal, setShowModal] = useState(false);
   const [users, setUsers] = useState([

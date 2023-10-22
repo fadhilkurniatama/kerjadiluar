@@ -10,13 +10,13 @@ import {
 } from '../../../../recoil/atoms/rencana-studi';
 import { LoadingSpinner, TextField, UploadField } from '@kampus-gratis/components/atoms';
 import { useForm } from 'react-hook-form';
-import Dropdown from 'apps/kg-admin/components/dropdown/Dropdown';
-import { useUser } from 'apps/kg-admin/hooks/user/hook';
-import { IconArrowDown } from 'apps/kg-admin/components/icons/ic-arrow-down';
-import { useGetFaculty, usePostMajor } from 'apps/kg-admin/hooks/rencana-studi/hook';
+import Dropdown from '../../../../components/dropdown/Dropdown';
+import { useUser } from '../../../../hooks/user/hook';
+import { IconArrowDown } from '../../../../components/icons/ic-arrow-down';
+import { useGetFaculty, usePostMajor } from '../../../../hooks/rencana-studi/hook';
 import { useQueryClient } from '@tanstack/react-query';
-import { TAddMajorPayload } from 'apps/kg-admin/types/rencatastudi';
-import { validationAddMajor } from 'apps/kg-admin/config/validation/rencana-studi';
+import { TAddMajorPayload } from '../../../../types/rencatastudi';
+import { validationAddMajor } from '../../../../config/validation/rencana-studi';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 

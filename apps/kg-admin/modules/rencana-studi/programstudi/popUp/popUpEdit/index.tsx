@@ -12,39 +12,39 @@ import {
   UploadField,
 } from '@kampus-gratis/components/atoms';
 import { useForm } from 'react-hook-form';
-import Dropdown from 'apps/kg-admin/components/dropdown/Dropdown';
-import { useUser } from 'apps/kg-admin/hooks/user/hook';
-import { IconArrowDown } from 'apps/kg-admin/components/icons/ic-arrow-down';
-import {
-  useGetFaculty,
-  usePostMajor,
-  usePutMajor,
-} from 'apps/kg-admin/hooks/rencana-studi/hook';
+import { useUser } from '../../../../../hooks/user/hook';
+import { usePutMajor } from '../../../../../hooks/rencana-studi/hook';
 import { useQueryClient } from '@tanstack/react-query';
-import { TAddMajorPayload, TMajorItem, TUpdateMajorPayload } from 'apps/kg-admin/types/rencatastudi';
-import { validationUpdateMajor } from 'apps/kg-admin/config/validation/rencana-studi';
+import {
+  TAddMajorPayload,
+  TMajorItem,
+  TUpdateMajorPayload,
+} from '../../../../../types/rencatastudi';
+import { validationUpdateMajor } from '../../../../../config/validation/rencana-studi';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   modalBerhasil,
   modalEdit,
+  modalEditSuccess,
   modalOpenState,
-} from 'apps/kg-admin/recoil/atoms/rencana-studi';
-import InputText from 'apps/kg-admin/components/input/text/InputText';
+} from '../../../../../recoil/atoms/rencana-studi';
 import { RiCloseLine } from 'react-icons/ri';
 import { MdOutlineZoomInMap } from 'react-icons/md';
 import { MdOutlineZoomOutMap } from 'react-icons/md';
 
-
 interface ModalPopUpEditProps {
-    majorData: TMajorItem;
-  }
+  majorData: TMajorItem;
+}
 
-export const ModalEditProdi:FC<ModalPopUpEditProps> = ({majorData}) => {
-
+export const ModalEditProdi: FC<ModalPopUpEditProps> = ({ majorData }) => {
   console.log(majorData);
-  const [selectedFile, setSelectedFile] = useState<string | null>(String(majorData.thumbnail));
-  const [filePreview, setFilePreview] = useState<string | null>(String(majorData.thumbnail));
+  const [selectedFile, setSelectedFile] = useState<string | null>(
+    String(majorData.thumbnail)
+  );
+  const [filePreview, setFilePreview] = useState<string | null>(
+    String(majorData.thumbnail)
+  );
   const [fullSize, setFullSize] = useState<boolean>(false);
 
   const queryClient = useQueryClient();
@@ -56,6 +56,8 @@ export const ModalEditProdi:FC<ModalPopUpEditProps> = ({majorData}) => {
   const [isModalBerhasilOpen, setIsModalBerhasilOpen] =
     useRecoilState(modalBerhasil);
   const [isModalEditOpen, setIsModalEditOpen] = useRecoilState(modalEdit);
+  const [isModalEditSuccessOpen, setIsModalEditSuccessOpen] =
+    useRecoilState(modalEditSuccess);
   const { data: userData } = useUser();
   const { mutate } = usePutMajor(majorData.id);
   type ValidationSchema = z.infer<typeof validationUpdateMajor>;
@@ -66,9 +68,8 @@ export const ModalEditProdi:FC<ModalPopUpEditProps> = ({majorData}) => {
 
   const teacherData = teacherAll || [];
 
-  const thumbnailArray = [majorData.thumbnail];
-  console.log(thumbnailArray);
-  
+  // const thumbnailArray = [majorData.thumbnail];
+  // console.log(thumbnailArray);
 
   const {
     control,
@@ -79,77 +80,81 @@ export const ModalEditProdi:FC<ModalPopUpEditProps> = ({majorData}) => {
     resolver: zodResolver(validationUpdateMajor),
     mode: 'all',
     defaultValues: {
-      name: '',
-      degree: '',
-      description: '',
-      thumbnail: thumbnailArray[0],
+      name: majorData.name,
+      degree: majorData.degree,
+      description: majorData.description,
+      thumbnail: undefined,
       major_head_name: '',
     },
   });
 
-  useEffect(() => {
-    reset(majorData);
-    console.log(errors);
-    
-  }, [reset, majorData]);
+  // useEffect(() => {
+  //   reset(majorData);
+  //   console.log(errors);
 
+  // }, [reset, majorData]);
 
   const onSubmit = handleSubmit((data) => {
     const formData = new FormData();
-    const selectedTeacher = teacherData.find((teacher) => teacher.full_name === data.major_head_name);
+    const selectedTeacher = teacherData.find(
+      (teacher) => teacher.full_name === data.major_head_name
+    );
     if (selectedTeacher) {
-        const teacherId = selectedTeacher.id;
-        formData.append('faculty_id', majorData.faculty_id);
-        formData.append('name', data.name);
-            formData.append('degree', data.degree);
-            formData.append('major_head_id', teacherId.toString());
-            formData.append('description', data.description);
-            if (data.thumbnail) {
-              formData.append(`thumbnail`, data.thumbnail[0]);
-            }else {
-              formData.append(`thumbnail`, data.thumbnail);
-            }
+      const teacherId = selectedTeacher.id;
+      formData.append('faculty_id', majorData.faculty_id);
+      formData.append('name', data.name);
+      formData.append('degree', data.degree);
+      formData.append('major_head_id', teacherId.toString());
+      formData.append('description', data.description);
+      if (data.thumbnail) {
+        formData.append(`thumbnail`, data.thumbnail[0]);
       }
-      try {
-        console.log(data);
-        
-        mutate(
-          formData as unknown as TUpdateMajorPayload,
-          {
-            onSuccess: () => {
-              setIsModalEditOpen(false);
-              setIsModalBerhasilOpen(true);
-              queryClient.invalidateQueries(['get-major']);
-            },
-          }
-        );
-    
-        // Invalidasi query di luar try-catch
-        queryClient.invalidateQueries(['get-major']);
-      } catch (err) {
-        console.log(err);
+    } else {
+      formData.append('faculty_id', majorData.faculty_id);
+      formData.append('name', data.name);
+      formData.append('degree', data.degree);
+      formData.append('major_head_id', majorData.major_head_id);
+      formData.append('description', data.description);
+      if (data.thumbnail) {
+        formData.append(`thumbnail`, data.thumbnail[0]);
       }
-  })
+    }
+    try {
+      console.log(data);
 
-const options = teacherData.map((teacher) => ({
+      mutate(formData as unknown as TUpdateMajorPayload, {
+        onSuccess: () => {
+          setIsModalEditOpen(false);
+          queryClient.invalidateQueries(['get-major']);
+          setIsModalEditSuccessOpen(true);
+        },
+      });
+
+      // Invalidasi query di luar try-catch
+      queryClient.invalidateQueries(['get-major']);
+    } catch (err) {
+      console.log(err);
+    }
+  });
+
+  const options = teacherData.map((teacher) => ({
     value: teacher.full_name,
     label: teacher.full_name,
   }));
 
-  
   const handleRemoveFile = () => {
     setSelectedFile(null);
     setFilePreview(null);
   };
 
-  const handleFullSize = (event:any) => {
-    event.preventDefault()
+  const handleFullSize = (event: any) => {
+    event.preventDefault();
     setFullSize(!fullSize);
   };
 
   return (
     <div className="flex flex-col items-center justify-center pb-4 px-4  w-[500px]">
-      <form action="" onSubmit={onSubmit} className='w-full'>
+      <form action="" onSubmit={onSubmit} className="w-full">
         <div className="w-full pb-3 flex flex-col gap-y-4 font">
           <TextField
             label="Nama Program Studi"
@@ -157,7 +162,6 @@ const options = teacherData.map((teacher) => ({
             placeholder={'Nama Program'}
             required
             variant="md"
-      
             control={control}
             status={errors.name ? 'error' : 'none'}
             message={errors.name?.message}
@@ -168,22 +172,21 @@ const options = teacherData.map((teacher) => ({
             placeholder={'Degree'}
             required
             variant="md"
-       
             control={control}
             status={errors.degree ? 'error' : 'none'}
             message={errors.degree?.message}
           />
 
-            <SelectField
-            name='major_head_name'
-            label='Nama Kaprodi'
-            placeholder={"Nama Kaprodi"}
+          <SelectField
+            name="major_head_name"
+            label="Nama Kaprodi"
+            placeholder={'Nama Kaprodi'}
             options={options}
-            variant='md'
+            variant="md"
             control={control}
             required={true}
-            error={errors.major_head_name?.message}
-            />
+            error={errors.major_head_name?.message?.toString()}
+          />
 
           <TextField
             label="Deskripsi"
@@ -194,67 +197,65 @@ const options = teacherData.map((teacher) => ({
             control={control}
             status={errors.description ? 'error' : 'none'}
             message={errors.description?.message}
-            
           />
           {!selectedFile ? (
-             <UploadField
-             name="thumbnail"
-             variant="md"
-             control={control}
-             accepted=".jpg"
-             label="Gambar"
-             required={false}
-             message={errors?.thumbnail?.message?.toString()}
-             status={errors.thumbnail ? 'error' : 'none'}
-           />
-          ): (
+            <UploadField
+              name="thumbnail"
+              variant="md"
+              control={control}
+              accepted=".jpg"
+              label="Gambar"
+              required={false}
+              message={errors?.thumbnail?.message?.toString()}
+              status={errors.thumbnail ? 'error' : 'none'}
+            />
+          ) : (
             <div className="w-full relative" style={{ height: '100%' }}>
-            {filePreview && (
-              <div className="w-full h-full overflow-hidden rounded-md">
-                <img
-                  src={filePreview}
-                  alt="Pratinjau"
-                  className={`w-full ${
-                    fullSize ? 'h-[100%]' : 'h-[100px]'
-                  }  object-cover `}
-                />
+              {filePreview && (
+                <div className="w-full h-full overflow-hidden rounded-md">
+                  <img
+                    src={filePreview}
+                    alt="Pratinjau"
+                    className={`w-full ${
+                      fullSize ? 'h-[100%]' : 'h-[100px]'
+                    }  object-cover `}
+                  />
+                </div>
+              )}
+
+              <div className="absolute top-[18px] right-16 ">
+                <button
+                  className="rounded-full p-2 bg-neutral-300"
+                  onClick={handleRemoveFile}
+                >
+                  <RiCloseLine color="white" size={20} />
+                </button>
               </div>
-            )}
-    
-            <div className="absolute top-[18px] right-16 ">
-              <button
-                className="rounded-full p-2 bg-neutral-300"
-                onClick={handleRemoveFile}
-              >
-                <RiCloseLine color="white" size={20} />
-              </button>
-            </div>
-            {/* <div className="absolute top-5 left-5 ">
+              {/* <div className="absolute top-5 left-5 ">
               <div className="bg-neutral-300 text-white rounded-md px-4 py-3">
                 {originalFileName}
               </div>
             </div> */}
-            <div className="absolute top-5 right-5">
-              {fullSize ? (
-                <button
-                  className="rounded-md p-2 bg-neutral-300 "
-                  onClick={handleFullSize}
-                >
-                  <MdOutlineZoomInMap size={15} color="white" />
-                </button>
-              ) : (
-                <button
-                  className="rounded-md p-2 bg-neutral-300"
-                  onClick={handleFullSize}
-                >
-                  {' '}
-                  <MdOutlineZoomOutMap color="white" size={15} />
-                </button>
-              )}
+              <div className="absolute top-5 right-5">
+                {fullSize ? (
+                  <button
+                    className="rounded-md p-2 bg-neutral-300 "
+                    onClick={handleFullSize}
+                  >
+                    <MdOutlineZoomInMap size={15} color="white" />
+                  </button>
+                ) : (
+                  <button
+                    className="rounded-md p-2 bg-neutral-300"
+                    onClick={handleFullSize}
+                  >
+                    {' '}
+                    <MdOutlineZoomOutMap color="white" size={15} />
+                  </button>
+                )}
+              </div>
             </div>
-          </div>
           )}
-         
         </div>
         <div className="w-full"></div>
         <div className="flex pt-5 w-full justify-center">
@@ -266,7 +267,7 @@ const options = teacherData.map((teacher) => ({
             //   setIsModalBerhasilOpen(true);
             // }}
           >
-            Tambah
+            Ubah
           </Button>
         </div>
       </form>

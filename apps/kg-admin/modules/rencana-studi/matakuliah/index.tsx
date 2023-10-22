@@ -1,29 +1,28 @@
 "use client"
-import Breadcrumb from "../../../components/breadcrumb/Breadcrumb";
 import Searchbar from "../../../components/searchbar/Searchbar";
 import { ReusableTable } from "../../../components/reusable-table/reusable-table";
-import { BsCheckCircleFill, BsFillXCircleFill } from "react-icons/bs";
 import Pagination from "../../../../kg/components/general/pagination";
 import { useEffect, useState } from "react";
 import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { IconEdit } from "../../../components/icons/ic-edit";
 import { IconDelete } from "../../../components/icons/ic-delete";
 import { IconLock } from "../../../components/icons/ic-lock";
-import { dataMataKuliah, namaProgramStudi } from "./constant";
-import Dropdown from "apps/kg-admin/components/dropdown/Dropdown";
-import { IconArrowDown } from "apps/kg-admin/components/icons/ic-arrow-down";
-import ButtonPlus from "apps/kg-admin/components/button-plus/ButtonPlus";
+import Dropdown from "../../../components/dropdown/Dropdown";
+import { IconArrowDown } from "../../../components/icons/ic-arrow-down";
+import ButtonPlus from "../../../components/button-plus/ButtonPlus";
 import { useRecoilState } from "recoil";
-import { modalBerhasil, modalConfirmation, modalDelete, modalEdit, modalOpenState } from "apps/kg-admin/recoil/atoms/rencana-studi";
-import { Modal } from "apps/kg-admin/components/popup/modal";
+import { modalBerhasil, modalConfirmation, modalDelete, modalDeleteSuccess, modalEdit, modalEditSuccess, modalOpenState } from "../../../recoil/atoms/rencana-studi";
+import { Modal } from "../../../components/popup/modal";
 import { ModalTambahMatkul } from "./modalTambahMatkul";
 import { ModalPopUpBerhasil } from "../fakultas/popUp/popUpBerhasil";
 import { ModalPopUpConfirmation } from "./popUp/popUpConfirmation";
 import { ModalPopUpDelete } from "./popUp/popUpDelete";
-import { useGetAllMajor, useGetMajor, useGetSubject, useMajorData, useSubjectData } from "apps/kg-admin/hooks/rencana-studi/hook";
+import { useGetAllMajor, useGetMajor, useGetSubject, useMajorData, useSubjectData } from "../../../hooks/rencana-studi/hook";
 import { useRouter } from "next/navigation";
-import { TSubjectItem } from "apps/kg-admin/types/rencatastudi";
+import { TSubjectItem } from "../../../types/rencatastudi";
 import { ModalEditMatkul } from "./popUp/popUpEdit";
+import { ModalEditSuccess } from "./popUp/popUpEditSuccess";
+import { ModalDeleteSuccess } from "./popUp/popUpDeleteSuccess";
 
 
 export const MataKuliahSection = () => {
@@ -36,6 +35,10 @@ export const MataKuliahSection = () => {
   const [majorId, setMajorId] = useState("");
   const [subjectId, setSubjectId] = useState("");
   const [isModalEditOpen, setIsModalEditOpen] = useRecoilState(modalEdit);
+  const [isModalEditSuccessOpen, setIsModalEditSuccessOpen] =
+  useRecoilState(modalEditSuccess);
+  const [isModalDeleteSuccessOpen, setIsModalDeleteSuccessOpen] =
+  useRecoilState(modalDeleteSuccess);
   const [subjectDataState, setSubjectDataState] = useState<TSubjectItem>({
     id: "",
   major_id: "",
@@ -245,6 +248,18 @@ const defaultDataOptions = ["Major Name"];
         withClose={true}
         onClose={() => setIsModalBerhasilOpen(false)}
         />
+        <Modal
+        children={<ModalDeleteSuccess title="Berhasil Menghapus Mata Kuliah" />}
+        lookup={isModalDeleteSuccessOpen}
+        withClose={true}
+        onClose={() => setIsModalDeleteSuccessOpen(false)}
+      />
+        <Modal
+        children={<ModalEditSuccess title="Berhasil Mengubah Mata Kuliah" />}
+        lookup={isModalEditSuccessOpen}
+        withClose={true}
+        onClose={() => setIsModalEditSuccessOpen(false)}
+      />
          <Modal 
         children={<ModalPopUpConfirmation /> }
         lookup={isModalConfirmOpen}

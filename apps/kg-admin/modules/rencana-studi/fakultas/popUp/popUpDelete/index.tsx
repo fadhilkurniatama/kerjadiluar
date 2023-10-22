@@ -6,7 +6,7 @@ import { Button } from '@kampus-gratis/components/atoms';
 import { useQueryClient } from '@tanstack/react-query';
 import { useDeleteFaculty } from '../../../../../hooks/rencana-studi/hook';
 import { useRecoilState } from 'recoil';
-import { modalDelete } from '../../../../../recoil/atoms/rencana-studi';
+import { modalDelete, modalDeleteSuccess } from '../../../../../recoil/atoms/rencana-studi';
 
 interface ModalPopUpDeleteProps {
   jumlahProdi: string;
@@ -22,18 +22,21 @@ export const ModalPopUpDelete: FC<ModalPopUpDeleteProps> = ({
 
   const queryClient = useQueryClient();
   const [isModalDeleteOpen, setIsModalDeleteOpen] = useRecoilState(modalDelete);
+   const [isDeleteSuccessOpen, setIsDeleteSuccessOpen] =
+    useRecoilState(modalDeleteSuccess);
   const {mutate} = useDeleteFaculty();
 
   const handleSubmitDelete = async () => {
     await mutate(faculty_id, {
       onSuccess: () => {
-        queryClient.invalidateQueries(['get-faculty'])
         setIsModalDeleteOpen(false);
+        queryClient.invalidateQueries(['get-faculty'])
+        setIsDeleteSuccessOpen(true);
       },
     });
   };
 
-  console.log(faculty_id);
+  // console.log(faculty_id);
   
   return (
     <div className="flex flex-col items-center justify-center pb-4 px-4 w-[500px]">

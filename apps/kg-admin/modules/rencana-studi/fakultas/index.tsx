@@ -1,16 +1,14 @@
 'use client';
-import { ReusableTable } from 'apps/kg-admin/components/reusable-table/reusable-table';
-import { dataFakultas } from './constant';
+import { ReusableTable } from '../../../components/reusable-table/reusable-table';
 import Pagination from '../../../../kg/components/general/pagination';
 import { useEffect, useState } from 'react';
 import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { IconEdit } from '../../../components/icons/ic-edit';
 import { IconDelete } from '../../../components/icons/ic-delete';
 import { IconLock } from '../../../components/icons/ic-lock';
-import { ModalDetailKRS } from '../../pengajuan/krs/modalDetail';
-import { Modal } from 'apps/kg-admin/components/popup/modal';
-import ButtonPlus from 'apps/kg-admin/components/button-plus/ButtonPlus';
-import Searchbar from 'apps/kg-admin/components/searchbar/Searchbar';
+import { Modal } from '../../../components/popup/modal';
+import ButtonPlus from '../../../components/button-plus/ButtonPlus';
+import Searchbar from '../../../components/searchbar/Searchbar';
 import { ModalTambahFakultas } from './modalTambahFakultas';
 import { ModalPopUpBerhasil } from './popUp/popUpBerhasil';
 import { useRecoilState } from 'recoil';
@@ -19,9 +17,11 @@ import {
   modalBerhasil,
   modalConfirmation,
   modalDelete,
+  modalDeleteSuccess,
   modalEdit,
+  modalEditSuccess,
   modalOpenState,
-} from 'apps/kg-admin/recoil/atoms/rencana-studi';
+} from '../../../recoil/atoms/rencana-studi';
 import { ModalPopUpConfirmation } from './popUp/popUpConfirmation';
 import { ModalPopUpDelete } from './popUp/popUpDelete';
 import {
@@ -29,7 +29,9 @@ import {
   useGetFaculty,
 } from '../../../hooks/rencana-studi/hook';
 import { ModalPopUpEdit } from './popUp/popUpEdit';
-import { TFacultyItem } from 'apps/kg-admin/types/rencatastudi';
+import { TFacultyItem } from '../../../types/rencatastudi';
+import { ModalDeleteSuccess } from './popUp/popUpDeleteSuccess';
+import { ModalEditSuccess } from './popUp/popUpEditSuccess';
 
 export const FakultasSection = () => {
   const [isModalOpen, setIsModalOpen] = useRecoilState(modalOpenState);
@@ -39,6 +41,10 @@ export const FakultasSection = () => {
     useRecoilState(modalConfirmation);
   const [isModalDeleteOpen, setIsModalDeleteOpen] = useRecoilState(modalDelete);
   const [isModalEditOpen, setIsModalEditOpen] = useRecoilState(modalEdit);
+  const [isModalDeleteSuccessOpen, setIsModalDeleteSuccessOpen] =
+  useRecoilState(modalDeleteSuccess);
+  const [isModalEditSuccessOpen, setIsModalEditSuccessOpen] =
+  useRecoilState(modalEditSuccess);
   const [idFaculty, setIdFaculty] = useRecoilState(idFacultyState);
   const [countMajor, setCountMajor] = useState("");
   const [facultyDataState, setFacultyDataState] = useState<TFacultyItem>({
@@ -171,13 +177,13 @@ export const FakultasSection = () => {
             );
           })}
         </ReusableTable>
-        <Pagination
+        {/* <Pagination
           onPageChange={handlePageChange}
-          // totalPages={Number(data?.meta?.page_size) || 1}
-          // currentPage={Number(data?.meta?.page) || 1}
+          totalPages={Number(data?.meta?.page_size) || 1}
+          currentPage={Number(data?.meta?.page) || 1}
           totalPages={Number(2)}
           currentPage={Number(1)}
-        />
+        /> */}
       </div>
       <Modal
         children={<ModalTambahFakultas />}
@@ -196,6 +202,18 @@ export const FakultasSection = () => {
         lookup={isModalBerhasilOpen}
         withClose={true}
         onClose={() => setIsModalBerhasilOpen(false)}
+      />
+       <Modal
+        children={<ModalDeleteSuccess title="Berhasil Menghapus Fakultas" />}
+        lookup={isModalDeleteSuccessOpen}
+        withClose={true}
+        onClose={() => setIsModalDeleteSuccessOpen(false)}
+      />
+         <Modal
+        children={<ModalEditSuccess title="Berhasil Mengubah Fakultas" />}
+        lookup={isModalEditSuccessOpen}
+        withClose={true}
+        onClose={() => setIsModalEditSuccessOpen(false)}
       />
       <Modal
         children={<ModalPopUpConfirmation />}

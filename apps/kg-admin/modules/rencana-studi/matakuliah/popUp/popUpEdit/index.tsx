@@ -5,17 +5,18 @@ import React, { FC, useEffect, useState } from 'react';
 import { useRecoilState } from 'recoil';
 import { Button, SelectField, TextField, UploadField } from '@kampus-gratis/components/atoms';
 import { useForm } from 'react-hook-form';
-import { validationAddSubject, validationUpdateSubject } from 'apps/kg-admin/config/validation/rencana-studi';
+import { validationAddSubject, validationUpdateSubject } from '../../../../../config/validation/rencana-studi';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useUser } from 'apps/kg-admin/hooks/user/hook';
-import { useGetAllMajor, usePostSubject, usePutSubject } from 'apps/kg-admin/hooks/rencana-studi/hook';
-import { TAddSubjectPayload, TSubjectItem } from 'apps/kg-admin/types/rencatastudi';
+import { useUser } from '../../../../../hooks/user/hook';
+import { useGetAllMajor, usePostSubject, usePutSubject } from '../../../../../hooks/rencana-studi/hook';
+import { TAddSubjectPayload, TSubjectItem } from '../../../../../types/rencatastudi';
 import { useQueryClient } from '@tanstack/react-query';
-import { modalBerhasil, modalEdit, modalOpenState } from 'apps/kg-admin/recoil/atoms/rencana-studi';
+import { modalBerhasil, modalEdit, modalEditSuccess, modalOpenState } from '../../../../../recoil/atoms/rencana-studi';
 import { RiCloseLine } from 'react-icons/ri';
 import { MdOutlineZoomInMap } from 'react-icons/md';
 import { MdOutlineZoomOutMap } from 'react-icons/md';
+import Image from 'next/image';
 
 
 interface ModalPopUpEditProps {
@@ -33,21 +34,23 @@ export const ModalEditMatkul:FC<ModalPopUpEditProps> = ({subjectData}) => {
   const [isModalEditOpen, setIsModalEditOpen] = useRecoilState(modalEdit);
   const [isModalBerhasilOpen, setIsModalBerhasilOpen] =
   useRecoilState(modalBerhasil);
-  const [thumbnailUpdate, setThumbnailUpdate] = useState<File | undefined>();
+  const [isModalEditSuccessOpen, setIsModalEditSuccessOpen] =
+  useRecoilState(modalEditSuccess);
+  // const [thumbnailUpdate, setThumbnailUpdate] = useState<File | undefined>();
 
-  useEffect(() => {
-    if (subjectData?.thumbnail) {
-      const fetchBlob = async () => {
-        const blob = await fetch(String(subjectData.thumbnail)).then((response) => response.blob());
-        const file = new File([blob], "thumbnail.jpg", { type: blob.type });
-        // console.log(file);
+  // useEffect(() => {
+  //   if (subjectData?.thumbnail) {
+  //     const fetchBlob = async () => {
+  //       const blob = await fetch(String(subjectData.thumbnail)).then((response) => response.blob());
+  //       const file = new File([blob], "thumbnail.jpg", { type: blob.type });
+  //       // console.log(file);
         
-        setThumbnailUpdate(file);
-      };
+  //       setThumbnailUpdate(file);
+  //     }
   
-      fetchBlob();
-    }
-  }, []);
+  //     fetchBlob();
+  //   }
+  // }, []);
     
     const { data: userData } = useUser();
      const { data: majorData, refetch: refecthMajor, isLoading: isLoadingMajor } = useGetAllMajor();
@@ -83,8 +86,9 @@ export const ModalEditMatkul:FC<ModalPopUpEditProps> = ({subjectData}) => {
       tools_needed: subjectData.tools_needed,
       description: subjectData.description,
       scoring: subjectData.scoring,
-      thumbnail: thumbnailUpdate,
+      thumbnail: undefined,
       credit: subjectData.credit,
+      teacher_name: '',
       teacher_id: subjectData.teacher_id,
     },
   });
@@ -128,24 +132,26 @@ export const ModalEditMatkul:FC<ModalPopUpEditProps> = ({subjectData}) => {
         // formData.append(`thumbnail`, data.thumbnail[0]);
         formData.append('credit', data.credit);
         
+    }else {
+      formData.append('teacher_id', subjectData.teacher_id);  
+      // formData.append('major_id', subjectData.major);
+      formData.append('name', data.name);
+      formData.append('subject_code', data.subject_code);
+      formData.append('duration_hours', data.duration_hours);
+      formData.append('level', data.level);
+      formData.append('indicator', data.indicator);
+      formData.append('study_experience', data.study_experience);
+      formData.append('teaching_materials', data.teaching_materials);
+      formData.append('basic_competencies', data.basic_competencies);
+      formData.append('tools_needed', data.tools_needed);
+      formData.append('description', data.description);
+      formData.append('scoring', data.scoring);
+      if (data.thumbnail) {
+        formData.append(`thumbnail`, data.thumbnail[0]);
+      }
+      formData.append('credit', data.credit);
     }
-    formData.append('teacher_id', subjectData.teacher_id);  
-        // formData.append('major_id', subjectData.major);
-        formData.append('name', data.name);
-        formData.append('subject_code', data.subject_code);
-        formData.append('duration_hours', data.duration_hours);
-        formData.append('level', data.level);
-        formData.append('indicator', data.indicator);
-        formData.append('study_experience', data.study_experience);
-        formData.append('teaching_materials', data.teaching_materials);
-        formData.append('basic_competencies', data.basic_competencies);
-        formData.append('tools_needed', data.tools_needed);
-        formData.append('description', data.description);
-        formData.append('scoring', data.scoring);
-        if (data.thumbnail) {
-          formData.append(`thumbnail`, data.thumbnail[0]);
-        }
-        formData.append('credit', data.credit);
+   
     try {
       console.log(data);
       
@@ -154,8 +160,8 @@ export const ModalEditMatkul:FC<ModalPopUpEditProps> = ({subjectData}) => {
         {
           onSuccess: () => {
             setIsModalEditOpen(false);
-            setIsModalBerhasilOpen(true);
             queryClient.invalidateQueries(['get-subject']);
+            setIsModalEditSuccessOpen(true);
           },
         }
       );
@@ -332,9 +338,12 @@ export const ModalEditMatkul:FC<ModalPopUpEditProps> = ({subjectData}) => {
               <div className="w-full relative" style={{ height: '100%' }}>
             {filePreview && (
               <div className="w-full h-full overflow-hidden rounded-md">
-                <img
+                <Image
                   src={filePreview}
+                  width={200}
+                  height={200}
                   alt="Pratinjau"
+                  sizes='100vw'
                   className={`w-full ${
                     fullSize ? 'h-[100%]' : 'h-[100px]'
                   }  object-cover `}

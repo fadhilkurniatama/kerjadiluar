@@ -40,6 +40,7 @@ export const ModalTambahFakultas = () => {
       const formData = new FormData();
     formData.append('name', data.faculty_name);
     formData.append(`thumbnail`, data.faculty_image[0]);
+
       try {
         mutate(
           formData as unknown as TAddFacultyPayload,

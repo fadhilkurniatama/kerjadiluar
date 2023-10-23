@@ -1,5 +1,5 @@
 import { api } from '../../../config/apiConfig';
-import { TArticleResponse } from '../../../types';
+import { TArticleResponse, articleSlugResponse } from '../../../types';
 
 export const EditArticleRequest = async (
   id: string | number
@@ -9,8 +9,8 @@ export const EditArticleRequest = async (
   return data;
 };
 export const getArticleBySlug = async (
-  slug: string | number
-): Promise<TArticleResponse> => {
+  slug: string | string[]
+): Promise<articleSlugResponse> => {
   const { data } = await api.get(`v1/article/${slug}`);
 
   return data;

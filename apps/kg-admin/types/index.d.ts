@@ -64,6 +64,31 @@ export type TCategoriesResponse = {
     updated_at: string;
   }];
 };
+
+export interface articleSlugResponse {
+  code: number;
+  status: string;
+  message: string;
+  data: articleDataBySlug;
+}
+
+export interface articleDataBySlug {
+  id: string;
+  title: string;
+  content: string;
+  thumbnail: string;
+  slug: string;
+  views: number;
+  created_at: string;
+  author: Author;
+  category: string;
+  tags: string | undefined;
+}
+
+interface Author {
+  full_name: string;
+}
+
 export type TArticleResponse = {
   code: number;
   status: string;

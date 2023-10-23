@@ -3,7 +3,10 @@ import {
   EditArticleRequest,
   getArticleBySlug,
 } from '../../article/editarticle/request';
-import { TArticleResponse } from '../../../../kg-admin/types';
+import {
+  TArticleResponse,
+  articleSlugResponse,
+} from '../../../../kg-admin/types';
 import { useRecoilState } from 'recoil';
 import { PopupDeleteEditArticle } from './atom';
 
@@ -16,11 +19,12 @@ export const useEditArticle = (
   });
 };
 export const useGetArticleBySlug = (
-  slug: string | number
-): UseQueryResult<TArticleResponse> => {
+  slug: string | string[]
+): UseQueryResult<articleSlugResponse> => {
   return useQuery({
     queryKey: ['get-article', slug],
     queryFn: async () => await getArticleBySlug(slug),
+    staleTime: Infinity,
   });
 };
 

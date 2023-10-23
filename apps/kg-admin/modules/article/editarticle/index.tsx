@@ -14,16 +14,32 @@ import {
   UploadField,
 } from '@kampus-gratis/components/atoms';
 import FroalaEditor from 'react-froala-wysiwyg';
-import { usePopUpEditArticle } from '../../../hooks/article/editarticle/hooks';
-import { useRouter } from 'next/navigation';
+import {
+  useGetArticleBySlug,
+  usePopUpEditArticle,
+} from '../../../hooks/article/editarticle/hooks';
+import { useParams, useRouter } from 'next/navigation';
+import InputBadge from '../../../components/badge';
+import { useCategories } from '../../../hooks/article/categories/hook';
 
 export const EditArticleModule: FC = (): ReactElement => {
   type ValidationSchema = z.infer<typeof validationArticle>;
+  const { data } = useCategories();
+  const getNameCategories = data?.data.map((item: any) => {
+    return {
+      value: item.id,
+      label: item.name,
+    };
+  });
 
   const { getEditStatus, setEditStatus } = usePopUpEditArticle();
-  const [editorValue, setEditorValue] = useState('');
 
   const router = useRouter();
+  const params = useParams();
+  const { slug } = params;
+  const { data: article } = useGetArticleBySlug(slug);
+  const useArticle = article?.data;
+  console.log(useArticle);
 
   const {
     control,
@@ -34,27 +50,13 @@ export const EditArticleModule: FC = (): ReactElement => {
     resolver: zodResolver(validationArticle),
     mode: 'all',
     defaultValues: {
-      thumbnail: undefined,
-      title: '',
-      tags: '',
-      category_id: '',
-      content: '',
+      title: useArticle?.title,
+      tags: useArticle?.tags,
+      category_id: useArticle?.category,
+      thumbnail: useArticle?.thumbnail,
+      content: useArticle?.content,
     },
   });
-  const optionCategory = [
-    {
-      value: 'UMUM',
-      label: 'Umum',
-    },
-    {
-      value: 'TEACHER',
-      label: 'Teacher',
-    },
-    {
-      value: 'SECRET',
-      label: 'Secret',
-    },
-  ];
   const handleCancelEditArticle = () => {
     router.back();
   };
@@ -77,23 +79,19 @@ export const EditArticleModule: FC = (): ReactElement => {
                 status={errors.title ? 'error' : 'none'}
               />
               <div className="grid grid-cols-2 gap-5">
-                <TextField
-                  name={'tags'}
+                <InputBadge
+                  label="Tags"
                   control={control}
-                  label={'Tags'}
-                  type={'text'}
-                  variant="md"
+                  name={'tags'}
                   required
-                  placeholder={'ex : #tags1'}
-                  className="outline outline-none focus:outline-none !border-2 !border-grey-200"
-                  message={errors.tags?.message}
+                  placeholder="ex: #tags"
                   status={errors.tags ? 'error' : 'none'}
-                  value="test"
+                  message={errors.tags?.message?.toString()}
                 />
                 <SelectField
                   variant="md"
                   control={control}
-                  options={optionCategory}
+                  options={getNameCategories}
                   name={'category_id'}
                   label={'Kategori'}
                   required

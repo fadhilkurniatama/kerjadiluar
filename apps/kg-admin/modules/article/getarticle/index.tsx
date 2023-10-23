@@ -18,7 +18,6 @@ export const ArticleModule: FC = (): ReactElement => {
   const { getDeleteStatus, setDeleteStatus } = usePopUpDeleteArticle();
   const searchParams = useSearchParams();
   const page = searchParams.get('page') || '1';
-
   const [searchQuery, setSearchQuery] = useState<string>('');
   const { data, refetch } = useArticle(Number(page), 10, searchQuery);
 

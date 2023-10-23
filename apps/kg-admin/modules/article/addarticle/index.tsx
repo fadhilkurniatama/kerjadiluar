@@ -1,7 +1,7 @@
 'use client';
 import { z } from 'zod';
 import { validationArticle } from '../../../config/validation/article';
-import { FC, ReactElement, useState } from 'react';
+import { FC, ReactElement } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import Checklist from '../../../public/assets/ic-checklist.svg';
@@ -29,8 +29,6 @@ export const AddArticleModule: FC = (): ReactElement => {
   const { mutate, isLoading } = useCreateArticle();
   const queryClient = useQueryClient();
   type ValidationSchema = z.infer<typeof validationArticle>;
-  const [editorValue, setEditorValue] = useState('');
-  console.log(editorValue);
   const { data } = useCategories();
   const getNameCategories = data?.data.map((item: any) => {
     return {

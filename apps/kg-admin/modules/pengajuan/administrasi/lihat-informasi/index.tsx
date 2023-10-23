@@ -11,6 +11,7 @@ import { RxCross1 } from 'react-icons/rx';
 import {
   useAccPengajuanAdm,
   useGetPengjuanAdmDataDiri,
+  useRejectPengajuanAdm,
 } from '../../../../hooks/pengajuan/administrasi/hook';
 
 type CheckboxState = {
@@ -23,7 +24,6 @@ type TId = {
 
 function LihatInformasiModule({ id }: TId) {
   const { data } = useGetPengjuanAdmDataDiri(id);
-  const { mutate } = useAccPengajuanAdm();
 
   const dataPribadi = data?.data?.biodata;
   const dataPekerjaan = data?.data?.familial;
@@ -31,6 +31,7 @@ function LihatInformasiModule({ id }: TId) {
   const dataAdm = data?.data?.user_administration;
 
   const [idUser, setIdUser] = useState('');
+  const [role, setRole] = useState('');
   const [accModal, setAccModal] = useState(false);
   const [rejectModal, setRejectModal] = useState(false);
   const [doneAccModal, setDoneAccModal] = useState(false);
@@ -38,6 +39,10 @@ function LihatInformasiModule({ id }: TId) {
   const [checkboxState, setCheckboxState] = useState<CheckboxState>({
     reason: '',
   });
+
+  const { mutate: mutateAcc } = useAccPengajuanAdm();
+  const { mutate: mutateReject } = useRejectPengajuanAdm(idUser, role);
+
   const handleCheckboxChange = (
     checkboxName: keyof CheckboxState,
     value: string
@@ -48,7 +53,7 @@ function LihatInformasiModule({ id }: TId) {
     }));
   };
   const handleClickDone = () => {
-    mutate(idUser, {
+    mutateAcc(idUser, {
       onSuccess: () => {
         setAccModal(false);
         setDoneAccModal(true);
@@ -60,8 +65,15 @@ function LihatInformasiModule({ id }: TId) {
   };
 
   const handleClickReject = () => {
-    setRejectModal(false);
-    setDoneRejectModal(true);
+    mutateReject(checkboxState, {
+      onSuccess: () => {
+        setRejectModal(false);
+        setDoneRejectModal(true);
+      },
+      onError: (error: any) => {
+        console.error('Error:', error);
+      },
+    });
   };
   const LihatInformasiAdmBreadCrumb = [
     {
@@ -90,14 +102,21 @@ function LihatInformasiModule({ id }: TId) {
       >
         <div className="flex gap-3 h-10">
           <Button
-            onClick={() => setAccModal(true)}
+            onClick={() => {
+              setAccModal(true);
+              setIdUser(dataAdm?.id as string);
+            }}
             plus={false}
             buttonStyle="flex items-center justify-center bg-success-500 w-full px-5 rounded-[8px] text-white"
           >
             Setujui
           </Button>
           <Button
-            onClick={() => setRejectModal(true)}
+            onClick={() => {
+              setRejectModal(true);
+              setIdUser(dataAdm?.id as string);
+              setRole(data?.data?.type as string)
+            }}
             plus={false}
             buttonStyle="flex items-center justify-center bg-warning-500 w-full px-3 rounded-[8px] text-white"
           >
@@ -124,9 +143,6 @@ function LihatInformasiModule({ id }: TId) {
               buttonStyle="flex items-center justify-center bg-transparent border-[3px] border-primary-base w-full px-3 rounded-[8px] text-primary-base"
               onClick={() => {
                 setAccModal(false);
-                if (dataAdm?.id !== undefined) {
-                  setIdUser(dataAdm.id);
-                }
               }}
             >
               Batal

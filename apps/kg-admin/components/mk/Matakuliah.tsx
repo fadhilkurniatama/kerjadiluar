@@ -10,9 +10,9 @@ export default function Matakuliah({
 }: TMatakuliah) {
   return (
     <div className="w-full flex flex-col justify-start gap-4">
-      {image === '' || image === null ? (
+      {image || image === null ? (
         <Image
-          src='/assets/android-chrome-192x192.png'
+          src="/assets/android-chrome-192x192.png"
           alt="pic-mk"
           width={200}
           height={200}
@@ -32,7 +32,9 @@ export default function Matakuliah({
         <p className="font-semibold text-xs">{total_student} Mahasiswa</p>
       </div>
       <h1 className="font-bold text-md">{title}</h1>
-      <p className="text-md">{desc === "" || desc === null ? `This is ${title}` : desc}</p>
+      <p className="text-md">
+        {desc === '' || desc === null ? `This is ${title}` : desc}
+      </p>
     </div>
   );
 }

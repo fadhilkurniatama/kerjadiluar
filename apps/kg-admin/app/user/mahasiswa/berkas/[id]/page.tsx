@@ -26,10 +26,11 @@ const LihatBerkas: FC = (): ReactElement => {
           <Breadcrumb items={userBerkasPageBC} />
           <Button
             plus={true}
-            title="Pengguna"
             buttonStyle="flex items-center hover:bg-primary-600 justify-center bg-primary-base w-[200px] h-10 px-3 rounded text-white"
             onClick={() => router.push('/user/tambah-user')}
-          />
+          >
+            Berkas
+          </Button>
         </div>
         <LihatBerkasModule />
       </BaseLayout>

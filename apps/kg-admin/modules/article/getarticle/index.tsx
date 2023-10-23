@@ -13,6 +13,7 @@ import { ReusableTable } from '../../../components/reusable-table/reusable-table
 // eslint-disable-next-line @nx/enforce-module-boundaries
 import Pagination from '../../../../kg/components/general/pagination';
 import Link from 'next/link';
+import { type } from 'os';
 
 export const ArticleModule: FC = (): ReactElement => {
   const { getDeleteStatus, setDeleteStatus } = usePopUpDeleteArticle();
@@ -52,8 +53,6 @@ export const ArticleModule: FC = (): ReactElement => {
     },
   ];
   const handlePageChange = async (page: number) => {
-    window.scrollTo(0, 0);
-
     router.push(`/sekilas-ilmu?page=${page}`);
   };
   return (
@@ -63,10 +62,12 @@ export const ArticleModule: FC = (): ReactElement => {
         <div className="flex">
           <Button
             plus={true}
-            title="Artikel"
+            // title="Artikel"
             buttonStyle="flex items-center justify-center bg-primary-base w-full px-3 rounded text-white"
             onClick={HandleaddArtikel}
-          />
+          >
+            Artikel
+          </Button>
           <Searchbar placeholder="Cari Mahasiswa" />
         </div>
       </div>

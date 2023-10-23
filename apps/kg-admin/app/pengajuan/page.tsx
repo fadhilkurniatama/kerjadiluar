@@ -11,7 +11,6 @@ import Image from 'next/image';
 import { IconAccept } from '../../components/icons/ic-accept';
 import { IconReject } from '../../components/icons/ic-reject';
 
-
 export default function PengajuanPage() {
   const [showModal, setShowModal] = useState(false);
   const [users, setUsers] = useState([
@@ -51,10 +50,11 @@ export default function PengajuanPage() {
             <div className="flex">
               <Button
                 plus={true}
-                title="Mahasiswa"
                 buttonStyle="flex items-center justify-center bg-primary  w-[200px] rounded text-white"
                 onClick={() => setShowModal(true)}
-              />
+              >
+                Mahasiswa
+              </Button>
               <Searchbar placeholder="Cari Mahasiswa" />
             </div>
             <Modal isVisible={showModal}>
@@ -71,17 +71,19 @@ export default function PengajuanPage() {
                 </p>
                 <div className="w-full flex flex-between gap-5">
                   <Button
-                    title="Ya, Hapus"
                     plus={true}
                     buttonStyle="flex items-center justify-center border-2 bg-transparent border-primary-base w-full h-[40px] rounded text-primary-base"
                     onClick={() => setShowModal(false)}
-                  />
+                  >
+                    Ya Hapus
+                  </Button>
                   <Button
-                    title="Tidak, Terimakasih"
                     plus={true}
                     buttonStyle="flex items-center justify-center bg-primary-base w-full h-[40px] rounded text-white"
                     onClick={() => setShowModal(false)}
-                  />
+                  >
+                    Tidak Terima Kasih
+                  </Button>
                 </div>
               </div>
             </Modal>

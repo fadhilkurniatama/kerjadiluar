@@ -67,7 +67,7 @@ export const SelectField = <T extends FieldValues>({
             {(data) => (
               <div className="flex justify-between items-center">
                 <span
-                  className={`${props.styleText} text-neutral-600 
+                  className={`${props.styletext} text-neutral-600 
                        ${
                          variant === 'lg'
                            ? 'text-[18px]'
@@ -86,7 +86,7 @@ export const SelectField = <T extends FieldValues>({
             )}
           </Listbox.Button>
 
-          <Listbox.Options className="absolute bg-white w-full overflow-y-auto drop-shadow-xl z-10 rounded mt-2 min-h-[60px] max-h-[300px]">
+          <Listbox.Options className="absolute bg-white w-full drop-shadow-xl z-10 rounded mt-2 ">
             {props.options?.map(
               (data: TOption, key: Key | null | undefined) => (
                 <Listbox.Option

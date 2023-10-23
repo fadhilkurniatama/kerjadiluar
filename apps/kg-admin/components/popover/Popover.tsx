@@ -1,4 +1,4 @@
-import { TPopover } from '@/types';
+import { TPopover } from '../../types';
 import Link from 'next/link';
 import React from 'react';
 

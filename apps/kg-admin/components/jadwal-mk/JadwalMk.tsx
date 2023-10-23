@@ -1,4 +1,4 @@
-import { TJadwalMk} from '@/types';
+import { TJadwalMk } from '../../types';
 import Image from 'next/image';
 import React, { Fragment } from 'react';
 
@@ -7,7 +7,7 @@ export const JadwalMk = ({
   title,
   dateEven,
   time,
-  position
+  position,
 }: TJadwalMk) => {
   let content = null;
 
@@ -15,16 +15,17 @@ export const JadwalMk = ({
     content = (
       <div className="flex justify-start">
         <Image
-          src="/assets/pic-jmk.png"
+          src={image}
           alt="pic-jmk"
           width={134}
           height={134}
+          className='object-cover w-32 h-32 rounded-lg'
         />
         <div className="flex items-center ml-4">
           <div className="flex flex-col gap-1">
-            <h1 className="font-bold text-md">Webinar Cyber Security</h1>
-            <p className="text-sm">Selasa, 28 Februari 2023</p>
-            <p className="text-sm">Pukul 19:00 WIB</p>
+            <h1 className="font-bold text-md">{title}</h1>
+            <p className="text-sm">{dateEven}</p>
+            <p className="text-sm">Pukul {time} WIB</p>
           </div>
         </div>
       </div>
@@ -33,12 +34,12 @@ export const JadwalMk = ({
     content = (
       <div className="flex flex-col gap-4">
         <div className="flex justify-center">
-          <Image src={image} alt="pic-jmk" width={320} height={280} />
+          <Image src={image} alt="pic-jmk" width={50} height={50} className='object-cover w-full h-44 rounded-lg'/>
         </div>
         <div className="flex flex-col items-center justify-center">
           <h1 className="font-bold text-lg">{title}</h1>
           <p className="text-md">{dateEven}</p>
-          <p className="text-md">{time}</p>
+          <p className="text-md">Pukul {time} WIB</p>
         </div>
       </div>
     );

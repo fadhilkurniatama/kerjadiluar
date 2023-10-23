@@ -1,4 +1,6 @@
 import Image from 'next/image';
+import ArrowLeft from '../icon/arrow-left.svg';
+import ArrowRight from '../icon/arrow-right.svg';
 
 type Tpagination = {
   currentPage: number;
@@ -52,12 +54,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange }: Tpagination) => {
         onClick={handlePrevClick}
         disabled={currentPage === 1}
       >
-        <Image
-          src={'/icons/sekilas-ilmu-arrow-left.svg'}
-          alt="Article Icon"
-          width={7}
-          height={7}
-        />
+        <Image src={ArrowLeft} alt="Article Icon" width={7} height={7} />
       </button>
       <div className="mx-2">
         {getPageNumbers().map((page, index) => (
@@ -84,12 +81,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange }: Tpagination) => {
         onClick={handleNextClick}
         disabled={currentPage === totalPages}
       >
-        <Image
-          src={'/icons/sekilas-ilmu-arrow-right.svg'}
-          alt="Article Icon"
-          width={7}
-          height={7}
-        />
+        <Image src={ArrowRight} alt="Article Icon" width={7} height={7} />
       </button>
     </div>
   );

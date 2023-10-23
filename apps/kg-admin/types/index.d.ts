@@ -81,10 +81,11 @@ export interface articleDataBySlug {
   views: number;
   created_at: string;
   author: Author;
-  category: string;
-  tags: string | undefined;
+  category_id: string;
+  tags: string | string[] | undefined;
 }
 
+export type TArticleSlugResponse = TMetaResponseSingle<articleDataBySlug>;
 interface Author {
   full_name: string;
 }

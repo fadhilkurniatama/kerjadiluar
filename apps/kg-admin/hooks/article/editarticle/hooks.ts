@@ -5,13 +5,15 @@ import {
 } from '../../article/editarticle/request';
 import {
   TArticleResponse,
+  TArticleSlugResponse,
   articleSlugResponse,
 } from '../../../../kg-admin/types';
 import { useRecoilState } from 'recoil';
 import { PopupDeleteEditArticle } from './atom';
+import { TEditArticlePayload } from './type';
 
 export const useEditArticle = (
-  id: string | number
+  id: string | string[]
 ): UseQueryResult<TArticleResponse> => {
   return useQuery({
     queryKey: ['get-article', id],
@@ -20,7 +22,7 @@ export const useEditArticle = (
 };
 export const useGetArticleBySlug = (
   slug: string | string[]
-): UseQueryResult<articleSlugResponse> => {
+): UseQueryResult<articleSlugResponse, TArticleSlugResponse> => {
   return useQuery({
     queryKey: ['get-article', slug],
     queryFn: async () => await getArticleBySlug(slug),

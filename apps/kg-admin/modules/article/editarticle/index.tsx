@@ -1,12 +1,17 @@
 'use client';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { validationArticle } from '../../../config/validation/article';
-import { FC, Fragment, ReactElement, useState } from 'react';
+import {
+  validationArticle,
+  validationEditArticle,
+} from '../../../config/validation/article';
+import { FC, Fragment, ReactElement } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { z } from 'zod';
 import 'froala-editor/js/froala_editor.pkgd.min.js';
 import 'froala-editor/css/froala_style.min.css';
 import 'froala-editor/css/froala_editor.pkgd.min.css';
+import { PopupModal } from '../../../components/popup';
+import Checklist from '../../../public/assets/ic-checklist.svg';
 import {
   Button,
   SelectField,
@@ -22,10 +27,14 @@ import { useParams, useRouter } from 'next/navigation';
 import InputBadge from '../../../components/badge';
 import { useCategories } from '../../../hooks/article/categories/hook';
 
+type TCategories = {
+  id: string | string[];
+  name: string;
+};
 export const EditArticleModule: FC = (): ReactElement => {
-  type ValidationSchema = z.infer<typeof validationArticle>;
-  const { data } = useCategories();
-  const getNameCategories = data?.data.map((item: any) => {
+  type ValidationSchema = z.infer<typeof validationEditArticle>;
+  const { data: categories } = useCategories();
+  const getNameCategories = categories?.data.map((item: TCategories) => {
     return {
       value: item.id,
       label: item.name,
@@ -37,8 +46,9 @@ export const EditArticleModule: FC = (): ReactElement => {
   const router = useRouter();
   const params = useParams();
   const { slug } = params;
-  const { data: article } = useGetArticleBySlug(slug);
-  const useArticle = article?.data;
+
+  const { data } = useGetArticleBySlug(slug);
+  const useArticle = data?.data;
   console.log(useArticle);
 
   const {
@@ -47,15 +57,24 @@ export const EditArticleModule: FC = (): ReactElement => {
     formState: { isValid, errors },
     reset,
   } = useForm<ValidationSchema>({
-    resolver: zodResolver(validationArticle),
+    resolver: zodResolver(validationEditArticle),
     mode: 'all',
     defaultValues: {
-      title: useArticle?.title,
-      tags: useArticle?.tags,
-      category_id: useArticle?.category,
-      thumbnail: useArticle?.thumbnail,
-      content: useArticle?.content,
+      title: data?.data?.title,
+      tags: '',
+      category_id: '',
+      thumbnail: undefined,
+      content: ``,
     },
+  });
+
+  const onSubmit = handleSubmit(async (data) => {
+    const formData = new FormData();
+    formData.append('title', data.title);
+    formData.append('tags', data.tags);
+    formData.append('category_id', data.category_id);
+    formData.append('thumbnail', data.thumbnail[0]);
+    formData.append('content', data.content);
   });
   const handleCancelEditArticle = () => {
     router.back();
@@ -65,7 +84,7 @@ export const EditArticleModule: FC = (): ReactElement => {
       <div className="flex justify-center place-items-center py-5">
         <div className="bg-white w-full h-full shadow-lg px-3 py-3">
           <div className="px-2 py-2">
-            <form>
+            <form onSubmit={onSubmit}>
               <TextField
                 name={'title'}
                 control={control}
@@ -139,15 +158,46 @@ export const EditArticleModule: FC = (): ReactElement => {
                 <Button
                   type="submit"
                   className="bg-primary-600 text-white px-5 py-2 font-semibold rounded-md"
+                  onClick={onSubmit}
                   disabled={!isValid}
                 >
-                  Unggah
+                  Edit Article
+                  {/* <h1>{isLoading ? 'Sedang Mengunggah' : 'Unggah'}</h1> */}
                 </Button>
               </div>
             </form>
           </div>
         </div>
       </div>
+      <button
+        type="button"
+        onClick={() => {
+          setEditStatus(true);
+        }}
+      >
+        test
+      </button>
+      <PopupModal
+        icon={Checklist}
+        lookup={getEditStatus}
+        image={Checklist as string}
+        popupTitle={'Sukes Mengedit Artikel'}
+        className={''}
+      >
+        <div className="flex items-center justify-center w-full gap-10">
+          <Button
+            type="button"
+            className={
+              'text-white hover:bg-primary-600 transition-colors ease-in-out duration-300 py-3 w-72 bg-primary-500 font-bold border-2 border-primary-500 rounded-md'
+            }
+            onClick={() => {
+              setEditStatus(false);
+            }}
+          >
+            Tutup
+          </Button>
+        </div>
+      </PopupModal>
     </Fragment>
   );
 };

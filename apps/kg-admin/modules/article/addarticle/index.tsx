@@ -23,6 +23,7 @@ import {
 import { useQueryClient } from '@tanstack/react-query';
 import InputBadge from '../../../components/badge';
 import { useCategories } from '../../../hooks/article/categories/hook';
+import { useEditArticle } from '../../../hooks/article/editarticle/hooks';
 
 export const AddArticleModule: FC = (): ReactElement => {
   const { getSuccesStatus, setSuccesStatus } = usePopUpSuccesAddArticle();
@@ -71,7 +72,6 @@ export const AddArticleModule: FC = (): ReactElement => {
         onSuccess: () => {
           console.log(formData);
           queryClient.invalidateQueries(['Create-Article']);
-          console.log('Berhasil Mengunggah');
           setSuccesStatus(true);
           reset();
         },

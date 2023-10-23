@@ -4,7 +4,7 @@ import {
   validationArticle,
   validationEditArticle,
 } from '../../../config/validation/article';
-import { FC, Fragment, ReactElement } from 'react';
+import { FC, Fragment, ReactElement, useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { z } from 'zod';
 import 'froala-editor/js/froala_editor.pkgd.min.js';
@@ -60,14 +60,25 @@ export const EditArticleModule: FC = (): ReactElement => {
     resolver: zodResolver(validationEditArticle),
     mode: 'all',
     defaultValues: {
-      title: data?.data?.title,
+      title: '',
       tags: '',
       category_id: '',
       thumbnail: undefined,
-      content: ``,
+      content: '',
     },
   });
-
+  useEffect(() => {
+    if (useArticle) {
+      const defaultValues = {
+        title: useArticle.title || '',
+        tags: useArticle.tags[0] || '',
+        category_id: useArticle.category_id || '',
+        thumbnail: useArticle.thumbnail || undefined,
+        content: useArticle.content || '',
+      };
+      reset(defaultValues);
+    }
+  }, [useArticle, reset]);
   const onSubmit = handleSubmit(async (data) => {
     const formData = new FormData();
     formData.append('title', data.title);
@@ -85,6 +96,7 @@ export const EditArticleModule: FC = (): ReactElement => {
         <div className="bg-white w-full h-full shadow-lg px-3 py-3">
           <div className="px-2 py-2">
             <form onSubmit={onSubmit}>
+              {/* <input type="text" name="" id="" value={useArticle?.title} /> */}
               <TextField
                 name={'title'}
                 control={control}
@@ -169,14 +181,6 @@ export const EditArticleModule: FC = (): ReactElement => {
           </div>
         </div>
       </div>
-      <button
-        type="button"
-        onClick={() => {
-          setEditStatus(true);
-        }}
-      >
-        test
-      </button>
       <PopupModal
         icon={Checklist}
         lookup={getEditStatus}

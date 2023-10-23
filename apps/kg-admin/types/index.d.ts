@@ -82,7 +82,7 @@ export interface articleDataBySlug {
   created_at: string;
   author: Author;
   category_id: string;
-  tags: string | string[] | undefined;
+  tags: string | string[];
 }
 
 export type TArticleSlugResponse = TMetaResponseSingle<articleDataBySlug>;

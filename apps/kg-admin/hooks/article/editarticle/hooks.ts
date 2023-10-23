@@ -6,11 +6,13 @@ import {
 import {
   TArticleResponse,
   TArticleSlugResponse,
+  articleDataBySlug,
   articleSlugResponse,
 } from '../../../../kg-admin/types';
 import { useRecoilState } from 'recoil';
 import { PopupDeleteEditArticle } from './atom';
 import { TEditArticlePayload } from './type';
+import { TMetaErrorResponse } from '@kampus-gratis/utils';
 
 export const useEditArticle = (
   id: string | string[]
@@ -22,7 +24,7 @@ export const useEditArticle = (
 };
 export const useGetArticleBySlug = (
   slug: string | string[]
-): UseQueryResult<articleSlugResponse, TArticleSlugResponse> => {
+): UseQueryResult<TArticleSlugResponse, TMetaErrorResponse> => {
   return useQuery({
     queryKey: ['get-article', slug],
     queryFn: async () => await getArticleBySlug(slug),

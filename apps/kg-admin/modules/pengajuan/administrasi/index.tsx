@@ -171,15 +171,6 @@ function PengajuanAdmModule() {
               </div>
             )}
           </button>
-          <Button
-            plus={true}
-            buttonStyle="flex items-center justify-center bg-primary-base w-full px-3 rounded-[8px] text-white"
-            onClick={() =>
-              router.push('/pengajuan/administrasi/tambah-administrasi')
-            }
-          >
-            Mahasiswa
-          </Button>
           <Searchbar placeholder="search" />
         </div>
       </div>

@@ -13,7 +13,7 @@ type TParams = {
 };
 
 export const metadata: Metadata = {
-  title: 'Kampus Gratis - Quiz',
+  title: 'Kampus Gratis - Kuiz',
   description:
     'Platform belajar gratis pertama di Indonesia, belajar mudah dengan kampus gratis bisa diakses siapapun khususnya kaum marginal',
 };

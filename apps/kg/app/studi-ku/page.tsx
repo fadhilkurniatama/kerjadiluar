@@ -1,8 +1,14 @@
-import { NextPage } from 'next';
-import { ReactElement } from 'react';
-import { MyStudyModule } from '../../modules/mystudy/mystudy-module/module';
 import { BreadCrumb } from '@kampus-gratis/components/atoms';
+import { Metadata, NextPage } from 'next';
+import { ReactElement } from 'react';
 import { BaseLayout } from '../../components';
+import { MyStudyModule } from '../../modules/mystudy/mystudy-module/module';
+
+export const metadata: Metadata = {
+  title: 'Kampus Gratis - Studi Ku',
+  description:
+    'Platform belajar gratis pertama di Indonesia, belajar mudah dengan kampus gratis bisa diakses siapapun khususnya kaum marginal',
+};
 
 const MyStudyPage: NextPage = (): ReactElement => {
   const studyBreadcrumb = [

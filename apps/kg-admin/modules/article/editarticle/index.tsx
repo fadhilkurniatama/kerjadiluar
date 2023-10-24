@@ -1,9 +1,6 @@
 'use client';
 import { zodResolver } from '@hookform/resolvers/zod';
-import {
-  validationArticle,
-  validationEditArticle,
-} from '../../../config/validation/article';
+import { validationEditArticle } from '../../../config/validation/article';
 import { FC, Fragment, ReactElement, useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -96,7 +93,6 @@ export const EditArticleModule: FC = (): ReactElement => {
         <div className="bg-white w-full h-full shadow-lg px-3 py-3">
           <div className="px-2 py-2">
             <form onSubmit={onSubmit}>
-              {/* <input type="text" name="" id="" value={useArticle?.title} /> */}
               <TextField
                 name={'title'}
                 control={control}
@@ -109,6 +105,7 @@ export const EditArticleModule: FC = (): ReactElement => {
                 message={errors.title?.message}
                 status={errors.title ? 'error' : 'none'}
               />
+              <div>{useArticle?.tags}</div>
               <div className="grid grid-cols-2 gap-5">
                 <InputBadge
                   label="Tags"
@@ -118,6 +115,7 @@ export const EditArticleModule: FC = (): ReactElement => {
                   placeholder="ex: #tags"
                   status={errors.tags ? 'error' : 'none'}
                   message={errors.tags?.message?.toString()}
+                  defaultValue={useArticle?.tags}
                 />
                 <SelectField
                   variant="md"
@@ -128,6 +126,7 @@ export const EditArticleModule: FC = (): ReactElement => {
                   required
                   placeholder="Pilih Kategori"
                   styletext="!text-black text-[10px]"
+                  error={errors.category_id?.message}
                 />
               </div>
               <UploadField

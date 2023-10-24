@@ -16,16 +16,18 @@ type TInputBagde<T extends FieldValues> = UseControllerProps<T> & {
   name: string;
   message?: string;
   placeholder?: string;
+  defaultValue?: string | string[];
 };
 
 const InputBadge = <T extends FieldValues>({
   children,
   label,
   status = 'none',
+  defaultValue,
   placeholder,
   ...props
 }: TInputBagde<T>): ReactElement => {
-  const [inputText, setInputText] = useState('');
+  const [inputText, setInputText] = useState('' + defaultValue);
   const [items, setItems] = useState<any>([]);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -33,19 +35,19 @@ const InputBadge = <T extends FieldValues>({
     setInputText(e.target.value);
   };
 
-  const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    // Cek apakah input aktif
-    const isInputActive = document.activeElement === inputRef.current;
+  // const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+  //   // Cek apakah input aktif
+  //   const isInputActive = document.activeElement === inputRef.current;
 
-    if (e.key === 'Enter' && !isInputActive) {
-      if (inputText.trim() !== '') {
-        setItems([...items, inputText]);
+  //   if (e.key === 'Enter' && !isInputActive) {
+  //     if (inputText.trim() !== '') {
+  //       setItems([...items, inputText]);
 
-        setInputText('');
-      }
-      e.preventDefault();
-    }
-  };
+  //       setInputText('');
+  //     }
+  //     e.preventDefault();
+  //   }
+  // };
 
   const messageStatus = clsx({
     'text-error-base': status === 'error',
@@ -103,13 +105,26 @@ const InputBadge = <T extends FieldValues>({
                     <div
                       className={
                         index % 2 === 0
-                          ? 'bg-primary-400 rounded px-1 py-1 text-sm'
-                          : 'bg-yellow-400 rounded px-1 py-1 text-sm'
+                          ? 'bg-primary-100 text-primary-600 rounded px-1 py-1 text-sm'
+                          : 'bg-yellow-100 text-yellow-700 rounded px-1 py-1 text-sm'
                       }
                       key={index}
                     >
                       <div className="flex gap-2">
-                        <span>{item}</span>
+                        <span>
+                          {item}
+                          {defaultValue && (
+                            <span
+                              className={
+                                index % 2 === 0
+                                  ? 'bg-primary-100 text-primary-600 rounded px-1 py-1 text-sm'
+                                  : 'bg-yellow-100 text-yellow-700 rounded px-1 py-1 text-sm'
+                              }
+                            >
+                              {defaultValue}
+                            </span>
+                          )}
+                        </span>
                         <button
                           onClick={() => {
                             deleteItem(index);

@@ -106,6 +106,7 @@ export interface TButton {
   children: ReactNode;
   buttonStyle: string;
   plus: boolean;
+  title?: string;
   onClick?: () => void;
 }
 

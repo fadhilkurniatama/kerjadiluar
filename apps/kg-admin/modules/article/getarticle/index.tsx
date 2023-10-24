@@ -63,9 +63,11 @@ export const ArticleModule: FC = (): ReactElement => {
           <Button
             plus={true}
             title="Artikel"
-            buttonStyle="flex items-center justify-center bg-primary-base w-full px-3 rounded text-white"
+            buttonStyle="flex items-center justify-center bg-primary-base w-full px-3 rounded text-white hover:bg-primary-600"
             onClick={HandleaddArtikel}
-          />
+          >
+            Artikel
+          </Button>
           <Searchbar placeholder="Cari Mahasiswa" />
         </div>
       </div>

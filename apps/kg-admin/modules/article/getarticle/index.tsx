@@ -3,7 +3,7 @@ import { useArticle, usePopUpDeleteArticle } from '../../../hooks/article/hook';
 import { FC, Fragment, ReactElement, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Button from '../../../components/button/Button';
-
+import { toast } from 'react-toastify';
 import { PopupModal } from '../../../components/popup';
 import Searchbar from '../../../components/searchbar/Searchbar';
 import { IconEdit } from '../../../components/icons/ic-edit';
@@ -14,6 +14,9 @@ import { ReusableTable } from '../../../components/reusable-table/reusable-table
 import Pagination from '../../../../kg/components/general/pagination';
 import Link from 'next/link';
 import { useDeleteArticle } from '../../../hooks/article/deletearticle/hooks';
+import { useQueryClient } from '@tanstack/react-query';
+import { useRecoilValue } from 'recoil';
+import { selectedArticleId } from '../../../hooks/article/deletearticle/atom';
 
 export const ArticleModule: FC = (): ReactElement => {
   const { getDeleteStatus, setDeleteStatus } = usePopUpDeleteArticle();
@@ -22,6 +25,20 @@ export const ArticleModule: FC = (): ReactElement => {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const { data, refetch } = useArticle(Number(page), 10, searchQuery);
   const { mutate: deleteArticle, isLoading, isSuccess } = useDeleteArticle();
+  const queryClient = useQueryClient();
+  const getArticleById = useRecoilValue(selectedArticleId);
+  console.log(getArticleById);
+
+  const handleDeleteArticle = async () => {
+    await deleteArticle(getArticleById, {
+      onSuccess: () => {
+        queryClient.invalidateQueries(['delete-article']);
+        console.log('berhasil menghapus article');
+        toast.success('Berhasil menghapus article');
+        setDeleteStatus(false);
+      },
+    });
+  };
 
   const getArticle = data?.data?.data;
   console.log(getArticle);
@@ -142,15 +159,13 @@ export const ArticleModule: FC = (): ReactElement => {
       >
         <div className="flex items-center justify-center w-full gap-10">
           <button
-            onClick={() => {
-              setDeleteStatus(false);
-            }}
+            onClick={handleDeleteArticle}
             type="button"
             className={
               'bg-white hover:bg-neutral-100 transition-colors ease-in-out duration-300 py-3 w-72 text-primary-500 font-bold border-2 border-primary-500 rounded-md'
             }
           >
-            Ya, Hapus
+            <h1>{isLoading ? 'Sedang menghapus...' : 'Ya, Hapus'}</h1>
           </button>
           <button
             type="button"

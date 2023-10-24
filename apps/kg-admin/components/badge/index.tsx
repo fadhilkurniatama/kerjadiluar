@@ -27,7 +27,7 @@ const InputBadge = <T extends FieldValues>({
   placeholder,
   ...props
 }: TInputBagde<T>): ReactElement => {
-  const [inputText, setInputText] = useState('' + defaultValue);
+  const [inputText, setInputText] = useState('');
   const [items, setItems] = useState<any>([]);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -111,20 +111,7 @@ const InputBadge = <T extends FieldValues>({
                       key={index}
                     >
                       <div className="flex gap-2">
-                        <span>
-                          {item}
-                          {defaultValue && (
-                            <span
-                              className={
-                                index % 2 === 0
-                                  ? 'bg-primary-100 text-primary-600 rounded px-1 py-1 text-sm'
-                                  : 'bg-yellow-100 text-yellow-700 rounded px-1 py-1 text-sm'
-                              }
-                            >
-                              {defaultValue}
-                            </span>
-                          )}
-                        </span>
+                        <span>{item}</span>
                         <button
                           onClick={() => {
                             deleteItem(index);

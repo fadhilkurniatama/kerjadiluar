@@ -37,6 +37,7 @@ export const EditArticleModule: FC = (): ReactElement => {
       label: item.name,
     };
   });
+  // console.log(getNameCategories);
 
   const { getEditStatus, setEditStatus } = usePopUpEditArticle();
 
@@ -46,7 +47,10 @@ export const EditArticleModule: FC = (): ReactElement => {
 
   const { data } = useGetArticleBySlug(slug);
   const useArticle = data?.data;
-  console.log(useArticle);
+  // console.log(useArticle);
+
+  const currentCategory = useArticle?.category_id;
+  console.log(currentCategory);
 
   const {
     control,

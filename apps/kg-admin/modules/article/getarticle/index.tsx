@@ -13,6 +13,7 @@ import { ReusableTable } from '../../../components/reusable-table/reusable-table
 // eslint-disable-next-line @nx/enforce-module-boundaries
 import Pagination from '../../../../kg/components/general/pagination';
 import Link from 'next/link';
+import { useDeleteArticle } from '../../../hooks/article/deletearticle/hooks';
 
 export const ArticleModule: FC = (): ReactElement => {
   const { getDeleteStatus, setDeleteStatus } = usePopUpDeleteArticle();
@@ -20,6 +21,7 @@ export const ArticleModule: FC = (): ReactElement => {
   const page = searchParams.get('page') || '1';
   const [searchQuery, setSearchQuery] = useState<string>('');
   const { data, refetch } = useArticle(Number(page), 10, searchQuery);
+  const { mutate: deleteArticle, isLoading, isSuccess } = useDeleteArticle();
 
   const getArticle = data?.data?.data;
   console.log(getArticle);
@@ -103,8 +105,8 @@ export const ArticleModule: FC = (): ReactElement => {
                   </div>
                 </td>
                 <td>
-                  <div className="flex justify-center items-center py-2">
-                    <p>#{data.tags[0]}</p>
+                  <div className="flex flex-col justify-center items-center py-2">
+                    <p>{data.tags?.[0]}</p>
                   </div>
                 </td>
                 <td>

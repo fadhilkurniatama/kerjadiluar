@@ -32,7 +32,7 @@ export type TJadwalMk = {
 };
 
 export type TArticleItem = {
-  id: string;
+  id: string | string[];
   title: string;
   content: string;
   thumbnail: string;
@@ -103,8 +103,10 @@ export type TArticleResponse = {
   };
 };
 export interface TButton {
+  type?: string;
   children: ReactNode;
   buttonStyle: string;
+  className?: string;
   plus: boolean;
   title?: string;
   onClick?: () => void;

@@ -3,13 +3,14 @@ import { useArticle, usePopUpDeleteArticle } from '../../../hooks/article/hook';
 import { FC, Fragment, ReactElement, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Button from '../../../components/button/Button';
-import { toast } from 'react-toastify';
+
 import { PopupModal } from '../../../components/popup';
 import Searchbar from '../../../components/searchbar/Searchbar';
 import { IconEdit } from '../../../components/icons/ic-edit';
 import Junk from '../../../public/assets/ic-junk.svg';
 import { IconDelete } from '../../../components/icons/ic-delete';
 import { ReusableTable } from '../../../components/reusable-table/reusable-table';
+import { toast } from 'react-toastify';
 // eslint-disable-next-line @nx/enforce-module-boundaries
 import Pagination from '../../../../kg/components/general/pagination';
 import Link from 'next/link';
@@ -24,29 +25,37 @@ export const ArticleModule: FC = (): ReactElement => {
   const page = searchParams.get('page') || '1';
   const [searchQuery, setSearchQuery] = useState<string>('');
   const { data, refetch } = useArticle(Number(page), 10, searchQuery);
-  const { mutate: deleteArticle, isLoading, isSuccess } = useDeleteArticle();
+  const { mutate, isLoading, isSuccess } = useDeleteArticle();
   const queryClient = useQueryClient();
   const getArticleById = useRecoilValue(selectedArticleId);
-  console.log(getArticleById);
+  // console.log(getArticleById);
 
   const handleDeleteArticle = async () => {
-    await deleteArticle(getArticleById, {
-      onSuccess: () => {
-        queryClient.invalidateQueries(['delete-article']);
-        console.log('berhasil menghapus article');
-        toast.success('Berhasil menghapus article');
-        setDeleteStatus(false);
-      },
-    });
+    try {
+      mutate(getArticleById, {
+        onSuccess: () => {
+          queryClient.invalidateQueries(['delete-article']);
+          setDeleteStatus(false);
+          toast.success('Berhasil menghapus Artikel');
+        },
+      });
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   const getArticle = data?.data?.data;
+  // const articleID = getArticle.id
   console.log(getArticle);
 
   const router = useRouter();
 
   const HandleaddArtikel = () => {
     return router.push('/sekilas-ilmu/addarticle');
+  };
+
+  const handleCancelAddArticle = () => {
+    setDeleteStatus(true);
   };
 
   const columns = [
@@ -134,7 +143,7 @@ export const ArticleModule: FC = (): ReactElement => {
                       <IconEdit />
                     </Link>
 
-                    <button type="submit" onClick={() => setDeleteStatus(true)}>
+                    <button type="submit" onClick={handleCancelAddArticle}>
                       <IconDelete />
                     </button>
                   </div>

@@ -1,6 +1,6 @@
 import { atom } from 'recoil';
 
 export const selectedArticleId = atom({
-  key: 'post-id-studiku',
+  key: 'get-id-article',
   default: '',
 });

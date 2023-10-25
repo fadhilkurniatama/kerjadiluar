@@ -3,23 +3,32 @@ import { IconDelete } from '../../../components/icons/ic-delete';
 import { IconEdit } from '../../../components/icons/ic-edit';
 import Table from '../../../components/table/Table';
 import { useUser } from '../../../hooks/user/hook';
-import { FC, Fragment, ReactElement } from 'react';
-import { useRouter } from 'next/navigation';
+import { FC, Fragment, ReactElement, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { PopupModal } from '../../../components/popup';
 import { usePopupDelete } from '../../../hooks/user/deleteuser/hook';
 import Junk from '../../../public/assets/ic-junk.svg';
 import Link from 'next/link';
 import { TUsersItem } from '../type';
-
+// eslint-disable-next-line @nx/enforce-module-boundaries
+import Pagination from '../../../../kg/components/general/pagination';
 export const MahasiswaData: FC = (): ReactElement => {
   const { getDeleteStatus, setDeleteStatus } = usePopupDelete();
   const router = useRouter();
-  const { data } = useUser();
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const searchParams = useSearchParams();
+  const page = searchParams.get('page') || 1;
+  const { data } = useUser(Number(page), 10, searchQuery);
   console.log(data?.data);
+
   const handleEditButton = () => {
     router.push('/user/edituser');
   };
+  const handlePageChange = async (page: number) => {
+    window.scrollTo(0, 0);
 
+    router.push(`/user/mahasiswa?page=${page}`);
+  };
   return (
     <Fragment>
       <div className="bg-white rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.12)] p-3">
@@ -33,10 +42,10 @@ export const MahasiswaData: FC = (): ReactElement => {
             <th>Action</th>
           </tr>
           {data?.data
-            ?.filter((user: TUsersItem) => user.role.includes('STUDENT'))
-            .map((user: TUsersItem, index: number) => (
+            // ?.filter((user: any) => user.role.includes('STUDENT'))
+            .map((user: any, index: number) => (
               <tr key={index}>
-                <td>{index + 1}</td>
+                <td>{index + 1 + (Number(page) - 1) * 10}</td>
                 <td>{user.full_name}</td>
                 <td>{user.role.toLowerCase()}</td>
                 <td>{user.email}</td>
@@ -60,6 +69,11 @@ export const MahasiswaData: FC = (): ReactElement => {
               </tr>
             ))}
         </Table>
+        <Pagination
+          currentPage={Number(page)}
+          totalPages={Number(data?.meta?.max_page)}
+          onPageChange={handlePageChange}
+        />
       </div>
       <PopupModal
         icon={Junk}

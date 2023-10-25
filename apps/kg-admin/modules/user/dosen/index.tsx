@@ -1,9 +1,9 @@
 import { IconEdit } from '../../../components/icons/ic-edit';
 import Table from '../../../components/table/Table';
-import { FC, Fragment, ReactElement } from 'react';
+import { FC, Fragment, ReactElement, useState } from 'react';
 import { IconDelete } from '../../../components/icons/ic-delete';
 import { useUser } from '../../../hooks/user/hook';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { Button } from '@kampus-gratis/components/atoms';
 import { usePopupDelete } from '../../../hooks/user/deleteuser/hook';
 import Junk from '../../../public/assets/ic-junk.svg';
@@ -13,7 +13,10 @@ import { TUsersItem } from '../type';
 export const DosenData: FC = (): ReactElement => {
   const { getDeleteStatus, setDeleteStatus } = usePopupDelete();
   const router = useRouter();
-  const { data } = useUser();
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const searchParams = useSearchParams();
+  const page = searchParams.get('page') || '1';
+  const { data } = useUser(Number(page), 10, searchQuery);
   console.log(data);
 
   const handleEdituser = () => {
@@ -31,8 +34,8 @@ export const DosenData: FC = (): ReactElement => {
             <th>Action</th>
           </tr>
           {data?.data
-            ?.filter((user: TUsersItem) => user.role.includes('TEACHER'))
-            .map((user: TUsersItem, i: number) => (
+            ?.filter((user: any) => user.role.includes('TEACHER'))
+            .map((user: any, i: number) => (
               <tr key={user.id}>
                 <td>{i + 1}</td>
                 <td>{user.full_name}</td>

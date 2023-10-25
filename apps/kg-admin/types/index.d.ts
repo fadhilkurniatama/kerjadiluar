@@ -225,6 +225,34 @@ type RoleAdmin = {
 
 export type TUserAdminDataResponse = TMetaResponse<TUserAdminData>;
 
+export interface TUserDataResponse {
+  code: number;
+  status: string;
+  message: string;
+  data: TUsersItem[];
+  meta: Meta;
+}
+
+export interface TUsersItem {
+  id: string;
+  full_name: string;
+  user_name?: string;
+  email: string;
+  email_verified_at?: string;
+  avatar?: string;
+  gender: any;
+  phone_number: any;
+  role: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface Meta {
+  page_size: number;
+  total_data: number;
+  current_page: number;
+  max_page: number;
+}
 type TUsersResponses = {
   id: string | number;
   email: string;
@@ -238,20 +266,22 @@ type TUsersResponses = {
   created_at: string;
   updated_at: string;
   filter: any;
-} & TMetaItem;
+};
 
 type TMetaItem = {
-  page_size: number;
-  total_data: number;
-  current_page: number;
-  max_page: number;
+  meta: {
+    page_size: number;
+    total_data: number;
+    current_page: number;
+    max_page: number;
+  };
 };
 
 // export type TUserData = {
 //   users: Users[];
 // };
 
-export type TUserDataResponse = TMetaResponseSingle<TUsersResponses>;
+// export type TUserDataResponse = TMetaResponseSingle<TUsersResponses>;
 
 // type User = {
 //   id: string | number;

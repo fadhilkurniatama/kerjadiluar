@@ -225,7 +225,7 @@ type RoleAdmin = {
 
 export type TUserAdminDataResponse = TMetaResponse<TUserAdminData>;
 
-type Users = {
+type TUsersResponses = {
   id: string | number;
   email: string;
   full_name: string;
@@ -237,13 +237,21 @@ type Users = {
   role: string;
   created_at: string;
   updated_at: string;
+  filter: any;
+} & TMetaItem;
+
+type TMetaItem = {
+  page_size: number;
+  total_data: number;
+  current_page: number;
+  max_page: number;
 };
 
-export type TUserData = {
-  users: Users[];
-};
+// export type TUserData = {
+//   users: Users[];
+// };
 
-export type TUserDataResponse = TMetaResponseSingle<TUserData>;
+export type TUserDataResponse = TMetaResponseSingle<TUsersResponses>;
 
 // type User = {
 //   id: string | number;

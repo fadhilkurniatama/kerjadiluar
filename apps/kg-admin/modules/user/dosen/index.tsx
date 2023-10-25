@@ -30,9 +30,9 @@ export const DosenData: FC = (): ReactElement => {
             <th>Email</th>
             <th>Action</th>
           </tr>
-          {data?.data?.users
-            .filter((user: TUsersItem) => user.role.includes('TEACHER'))
-            .map((user: TUsersItem, i) => (
+          {data?.data
+            ?.filter((user: TUsersItem) => user.role.includes('TEACHER'))
+            .map((user: TUsersItem, i: number) => (
               <tr key={user.id}>
                 <td>{i + 1}</td>
                 <td>{user.full_name}</td>

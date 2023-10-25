@@ -15,7 +15,7 @@ export const MahasiswaData: FC = (): ReactElement => {
   const { getDeleteStatus, setDeleteStatus } = usePopupDelete();
   const router = useRouter();
   const { data } = useUser();
-  console.log(data?.data?.users);
+  console.log(data?.data);
   const handleEditButton = () => {
     router.push('/user/edituser');
   };
@@ -32,9 +32,9 @@ export const MahasiswaData: FC = (): ReactElement => {
             <th>Berkas</th>
             <th>Action</th>
           </tr>
-          {data?.data?.users
-            .filter((user: TUsersItem) => user.role.includes('STUDENT'))
-            .map((user: TUsersItem, index) => (
+          {data?.data
+            ?.filter((user: TUsersItem) => user.role.includes('STUDENT'))
+            .map((user: TUsersItem, index: number) => (
               <tr key={index}>
                 <td>{index + 1}</td>
                 <td>{user.full_name}</td>

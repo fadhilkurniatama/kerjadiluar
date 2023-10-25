@@ -7,9 +7,7 @@ export const userRequest = async (
   search: string
 ): Promise<TUserDataResponse> => {
   const { data } = await api.get(
-    `v1/admin/users?page=${page}&limit=${limit}&search=${
-      search ? search : 'STUDENT'
-    }`
+    `v1/admin/users?page=${page}&limit=${limit}&search=${search}`
   );
 
   return data;

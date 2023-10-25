@@ -240,8 +240,8 @@ export interface TUsersItem {
   email: string;
   email_verified_at?: string;
   avatar?: string;
-  gender: any;
-  phone_number: any;
+  gender: string | null;
+  phone_number: string | null;
   role: string;
   created_at: string;
   updated_at: string;

@@ -16,7 +16,7 @@ export const DosenData: FC = (): ReactElement => {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const searchParams = useSearchParams();
   const page = searchParams.get('page') || '1';
-  const { data } = useUser(Number(page), 10, searchQuery);
+  const { data } = useUser(Number(page), 5, searchQuery);
   console.log(data);
 
   const handleEdituser = () => {

@@ -18,7 +18,7 @@ export const MahasiswaData: FC = (): ReactElement => {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const searchParams = useSearchParams();
   const page = searchParams.get('page') || 1;
-  const { data } = useUser(Number(page), 10, searchQuery);
+  const { data } = useUser(Number(page), 100, searchQuery);
   console.log(data?.data);
 
   const handleEditButton = () => {
@@ -42,7 +42,7 @@ export const MahasiswaData: FC = (): ReactElement => {
             <th>Action</th>
           </tr>
           {data?.data
-            // ?.filter((user: any) => user.role.includes('STUDENT'))
+            ?.filter((user: any) => user.role.includes('STUDENT'))
             .map((user: any, index: number) => (
               <tr key={index}>
                 <td>{index + 1 + (Number(page) - 1) * 10}</td>

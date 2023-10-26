@@ -1,9 +1,15 @@
 import { BaseLayout } from '../../components/layouts/base';
 import { RuangDiskusiModule } from '../../modules/ruang-diskusi/module';
-import { NextPage } from 'next';
+import { Metadata, NextPage } from 'next';
 import { ReactElement } from 'react';
 import { BreadCrumb } from '@kampus-gratis/components/atoms';
 import { discussionRoomBreadCumbs } from '../../utils/constantAdministrations';
+
+export const metadata: Metadata = {
+  title: 'Kampus Gratis - Ruang Diskusi',
+  description:
+    'Platform belajar gratis pertama di Indonesia, belajar mudah dengan kampus gratis bisa diakses siapapun khususnya kaum marginal',
+};
 
 const RuangDiskusiPage: NextPage = (): ReactElement => {
   return (

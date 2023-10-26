@@ -8,7 +8,7 @@ import FakeDummyData from './MOCK_DATA.json';
 import { BsCheckCircleFill, BsFillXCircleFill } from 'react-icons/bs';
 import { Modal } from '../../../../../libs/components/molecules/src/modal';
 import { ModalDetailKRS } from './modalDetail';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { set } from 'zod';
 import { ModalPenolakan } from './modalPenolakan';
 import Pagination from 'apps/kg/components/general/pagination';
@@ -33,19 +33,27 @@ export const PengajuanKRSModule = () => {
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
   const [selecteSubjectId, setSelectedSubjectId] = useState<string>('');
   const [selectedStudentId, setSelectedStudentId] = useState<string>('');
+  const searchParams = useSearchParams();
+  const page = Number(searchParams.get('page')) || 1;
+  const searchQuery = searchParams.get('search') || '';
 
   const [option, setOption] = useState({
-    limit: '5',
-    order: 'LATEST',
-    title: '',
-    page: '1',
+    page: 1,
+    search: '',
+    limit: 10,
+    sort_by: '',
   });
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isReject, setIsReject] = useState(false);
   const [isAccept, setIsAccept] = useState(false);
   //   const [userData, setUserData] = useState<TUserDataItem[]>([]);
-  const { data } = useGetStudyPlanRequest();
-
+  const { data } = useGetStudyPlanRequest(
+    page,
+    searchQuery,
+    option.limit,
+    option.sort_by
+  );
+  console.log(data);
   const columns = [
     { header: 'No', className: 'w-[20px] h-10 border-b rounded-s-md' },
     {
@@ -82,8 +90,8 @@ export const PengajuanKRSModule = () => {
   };
 
   const handlePageChange = async (page: number) => {
-    setOption((prev) => ({ ...prev, page: page.toString() }));
-    // router.push(`/ruang-diskusi?page=${page}`);
+    setOption((prev) => ({ ...prev, page: page }));
+    router.push(`/pengajuan/krs?page=${page}`);
   };
   // const data = FakeDummyData;
 
@@ -116,7 +124,6 @@ export const PengajuanKRSModule = () => {
         <Searchbar placeholder="search" />
       </div>
       <div className="bg-white p-5 shadow-lg rounded-lg ">
-        {' '}
         <ReusableTable
           classBody=""
           classHead="bg-[#fff] border-b border-solid"
@@ -204,10 +211,8 @@ export const PengajuanKRSModule = () => {
         </ReusableTable>
         <Pagination
           onPageChange={handlePageChange}
-          // totalPages={Number(data?.meta?.page_size) || 1}
-          // currentPage={Number(data?.meta?.page) || 1}
-          totalPages={Number(2)}
-          currentPage={Number(1)}
+          totalPages={data?.meta?.max_page || 1}
+          currentPage={data?.meta?.current_page || 1}
         />
       </div>
       {isAccept ? (

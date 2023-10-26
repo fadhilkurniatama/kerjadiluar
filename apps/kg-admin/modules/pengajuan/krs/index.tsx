@@ -165,48 +165,47 @@ export const PengajuanKRSModule = () => {
           className="rounded-md"
           MainTableSort={handleSort}
         >
-          {data?.data
-            ?.filter((data: TKRSRequest) => data.status === 'PENDING')
-            .map((data: TKRSRequest, index: number) => {
-              return (
-                <tr key={index} className="border-b">
-                  <td className="text-center">
-                    <div className="flex justify-center items-center py-2">
-                      {index + 1}
+          {data?.data?.map((data: TKRSRequest, index: number) => {
+            return (
+              <tr key={index} className="border-b">
+                <td className="text-center">
+                  <div className="flex justify-center items-center py-2">
+                    {index + 1}
+                  </div>
+                </td>
+                <td>
+                  <div className="flex justify-center items-center py-2">
+                    {data.student_name}
+                  </div>
+                </td>
+                <td>
+                  <div className="flex justify-center items-center py-2">
+                    {data.subject_name}
+                  </div>
+                </td>
+                <td>
+                  <div className="flex justify-center items-center py-2 ">
+                    {/* {formatTime(data.created_at).formatedDate} */}
+                    {data.national_student_number}
+                  </div>
+                </td>
+                <td>
+                  <div className="flex justify-center items-center py-2">
+                    <div
+                      className={`rounded-lg p-1 text-center w-full ${
+                        data.status === 'DISETUJUI'
+                          ? 'bg-green-100 text-green-600'
+                          : data.status === 'DITOLAK'
+                          ? 'bg-red-100 text-red-600'
+                          : 'bg-yellow-100 text-yellow-600'
+                      }`}
+                    >
+                      {data.status}
                     </div>
-                  </td>
-                  <td>
-                    <div className="flex justify-center items-center py-2">
-                      {data.student_name}
-                    </div>
-                  </td>
-                  <td>
-                    <div className="flex justify-center items-center py-2">
-                      {data.subject_name}
-                    </div>
-                  </td>
-                  <td>
-                    <div className="flex justify-center items-center py-2 ">
-                      {/* {formatTime(data.created_at).formatedDate} */}
-                      {data.national_student_number}
-                    </div>
-                  </td>
-                  <td>
-                    <div className="flex justify-center items-center py-2">
-                      <div
-                        className={`rounded-lg p-1 text-center w-full ${
-                          data.status === 'DISETUJUI'
-                            ? 'bg-green-100 text-green-600'
-                            : data.status === 'DITOLAK'
-                            ? 'bg-red-100 text-red-600'
-                            : 'bg-yellow-100 text-yellow-600'
-                        }`}
-                      >
-                        {data.status}
-                      </div>
-                    </div>
-                  </td>
-                  <td>
+                  </div>
+                </td>
+                <td>
+                  {data.status === 'PENDING' ? (
                     <div className="flex justify-around items-center w-full py-2 ">
                       <div
                         className="relative group"
@@ -240,10 +239,13 @@ export const PengajuanKRSModule = () => {
                         </div>
                       </div>
                     </div>
-                  </td>
-                </tr>
-              );
-            })}
+                  ) : (
+                    '-'
+                  )}
+                </td>
+              </tr>
+            );
+          })}
         </ReusableTable>
         <Pagination
           onPageChange={handlePageChange}

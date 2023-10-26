@@ -106,7 +106,7 @@ export const EditArticleModule: FC = (): ReactElement => {
                 required
                 placeholder={'Masukan judul artikel'}
                 className="outline outline-none focus:outline-none !border-2 !border-grey-200"
-                message={errors.title?.message}
+                message={errors.title?.message as string}
                 status={errors.title ? 'error' : 'none'}
               />
               <div>{useArticle?.tags}</div>
@@ -116,7 +116,8 @@ export const EditArticleModule: FC = (): ReactElement => {
                   control={control}
                   name={'tags'}
                   required
-                  placeholder="ex: #tags"
+                  placeholder={'ex : #tags1'}
+                  className="outline outline-none focus:outline-none !border-2 !border-grey-200"
                   status={errors.tags ? 'error' : 'none'}
                   message={errors.tags?.message?.toString()}
                   defaultValue={useArticle?.tags}

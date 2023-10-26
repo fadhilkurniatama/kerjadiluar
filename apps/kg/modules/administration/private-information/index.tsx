@@ -1,22 +1,26 @@
-import { FC, ReactElement, useEffect } from 'react';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
+'use client';
+
 import { zodResolver } from '@hookform/resolvers/zod';
-import { optionsGender, optionsLastEducation } from '../constant';
 import {
-  useAdministrationStatus,
-  usePrivateInformation,
-  useGetAllAdministration,
-  usePrivateInformationStatus,
-} from '../../../hooks/administration/hook';
-import { Accordion } from '@kampus-gratis/components/molecules';
-import {
+  Button,
   SelectField,
   TextField,
-  Button,
 } from '@kampus-gratis/components/atoms';
-import { useProfile } from '../../../hooks/profile/hook';
+import { Accordion } from '@kampus-gratis/components/molecules';
+import { FC, ReactElement, useEffect } from 'react';
+import { useForm } from 'react-hook-form';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import { z } from 'zod';
 import { validationSchemaPrivateInformation } from '../../../config/validation/administration';
+import {
+  useAdministrationStatus,
+  useGetAllAdministration,
+  usePrivateInformation,
+  usePrivateInformationStatus,
+} from '../../../hooks/administration/hook';
+import { useProfile } from '../../../hooks/profile/hook';
+import { optionsGender, optionsLastEducation } from '../constant';
 
 export const PrivateInformation: FC = (): ReactElement => {
   type ValidationSchema = z.infer<typeof validationSchemaPrivateInformation>;
@@ -63,6 +67,28 @@ export const PrivateInformation: FC = (): ReactElement => {
           onSuccess: () => {
             setPrivateStatus(true);
             setAdministrationStatus('onProgress');
+            toast.success('Berhasil Menyimpan Data', {
+              position: 'top-right',
+              autoClose: 2000,
+              hideProgressBar: false,
+              closeOnClick: true,
+              pauseOnHover: true,
+              draggable: true,
+              progress: undefined,
+              theme: 'light',
+            });
+          },
+          onError: (error) => {
+            toast.error(error && 'Gagal Menyimpan Data', {
+              position: 'top-right',
+              autoClose: 2000,
+              hideProgressBar: false,
+              closeOnClick: true,
+              pauseOnHover: true,
+              draggable: true,
+              progress: undefined,
+              theme: 'light',
+            });
           },
         }
       );
@@ -254,6 +280,7 @@ export const PrivateInformation: FC = (): ReactElement => {
               >
                 Simpan Informasi Pribadi
               </Button>
+              <ToastContainer />
             </div>
           </div>
         </div>

@@ -1,6 +1,12 @@
 import { BaseLayout } from '../../../components/layouts/base/section';
 import { ProfileModule } from '../../../modules/profile/module';
-import { NextPage } from 'next';
+import { Metadata, NextPage } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Kampus Gratis - Edit Profil',
+  description:
+    'Platform belajar gratis pertama di Indonesia, belajar mudah dengan kampus gratis bisa diakses siapapun khususnya kaum marginal',
+};
 
 const ProfileEditPage: NextPage = () => {
   return (

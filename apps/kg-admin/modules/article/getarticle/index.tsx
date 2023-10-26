@@ -78,8 +78,6 @@ export const ArticleModule: FC = (): ReactElement => {
     },
   ];
   const handlePageChange = async (page: number) => {
-    window.scrollTo(0, 0);
-
     router.push(`/sekilas-ilmu?page=${page}`);
   };
   return (

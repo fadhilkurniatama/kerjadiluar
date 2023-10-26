@@ -1,3 +1,5 @@
+'use client';
+
 import { JPGInput } from '../../../types';
 import React, { useState } from 'react';
 

@@ -1,7 +1,7 @@
-import { FC, ReactElement } from "react";
-import Image, { StaticImageData } from "next/image";
-import { Modal } from "../modal";
-import { TPopupModalProps } from "./types";
+import { FC, ReactElement } from 'react';
+import Image, { StaticImageData } from 'next/image';
+import { Modal } from '../modal';
+import { TPopupModalProps } from './types';
 
 export const PopupModal: FC<TPopupModalProps> = ({
   popupTitle,
@@ -30,10 +30,15 @@ export const PopupModal: FC<TPopupModalProps> = ({
       >
         {icon ? (
           <>
-            <Image src={icon as StaticImageData} height={55.7} width={55.7} alt="Popup-Image" />
+            <Image
+              src={icon as any}
+              height={55.7}
+              width={55.7}
+              alt="Popup-Image"
+            />
             {hasImg && (
               <Image
-                src={image as StaticImageData}
+                src={image as any}
                 height={280.75}
                 width={280.75}
                 alt="Popup-Image"
@@ -45,8 +50,8 @@ export const PopupModal: FC<TPopupModalProps> = ({
           <>
             {hasImg && (
               <Image
-                src={image as StaticImageData}
-                className={"w-full"}
+                src={image as any}
+                className={'w-full'}
                 height={280.75}
                 width={280.75}
                 alt="Popup-Image"
@@ -54,8 +59,12 @@ export const PopupModal: FC<TPopupModalProps> = ({
             )}
           </>
         )}
-        <h1 className={`font-bold text-[23.4px] ${stylePopup}`}>{popupTitle}</h1>
-        <h5 className="font-medium text-[16px] text-[#A3A3A3] px-10 mb-4">{description}</h5>
+        <h1 className={`font-bold text-[23.4px] ${stylePopup}`}>
+          {popupTitle}
+        </h1>
+        <h5 className="font-medium text-[16px] text-[#A3A3A3] px-10 mb-4">
+          {description}
+        </h5>
         <div className="flex w-full flex-col justify-center">{children}</div>
       </div>
     </Modal>

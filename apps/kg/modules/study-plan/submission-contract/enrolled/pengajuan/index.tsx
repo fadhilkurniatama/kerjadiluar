@@ -29,19 +29,17 @@ export const PengajuanModule: FC<MoveProps> = ({ onClick, onMove, id }) => {
   return (
     <>
       <div className="mx-auto md:w-full">
-        <div className="flex my-6">
+        <div className="flex my-6 overflow-auto">
           {/* thead⬇️⬇️⬇️⬇️ */}
-          <div className="grid grid-cols-12 overflow-auto whitespace-nowrap mx-auto border border-[#E5E5E5] rounded-lg divide-neutral-400 dark:divide-gray-700 w-full text-[16px]">
+          <div className="min-w-[800px] grid grid-cols-12 overflow-auto whitespace-nowrap mx-auto border border-[#E5E5E5] rounded-lg divide-neutral-400 dark:divide-gray-700 w-full text-[16px]">
             <div className="bg-gray-100 text-center md:text-[16px] rounded-md p-3 font-semibold col-span-1 lg:text-[16px] text-[12px] dark:bg-transparent">
               No.
             </div>
-            <div className="lg:flex md:flex md:gap-[4px] md:text-[16px] lg:gap-[4px] bg-gray-100 lg:text-start text-center py-3 font-semibold col-span-4 lg:text-[16px] text-[12px] dark:bg-transparent">
-              <p>Mata</p>
-              <p> Kuliah</p>
+            <div className="lg:flex md:flex md:gap-[4px] md:text-[16px] lg:gap-[4px] bg-gray-100 lg:text-start text-center py-3 font-semibold col-span-3 lg:text-[16px] text-[12px] dark:bg-transparent">
+              Mata Kuliah
             </div>
             <div className="lg:flex md:flex md:gap-[4px] md:text-[16px] lg:gap-[4px] bg-gray-100 lg:text-start text-center py-3 font-semibold col-span-1 lg:text-[16px] text-[12px] dark:bg-transparent">
-              <p>Kode </p>
-              <p>Matkul</p>
+              Kode Matkul
             </div>
             <div className="bg-gray-100 lg:text-start text-center py-3 font-semibold col-span-1 lg:text-[16px] text-[12px] dark:bg-transparent">
               SKS
@@ -55,11 +53,10 @@ export const PengajuanModule: FC<MoveProps> = ({ onClick, onMove, id }) => {
             <div className="lg:flex md:flex md:gap-[4px] lg:gap-[4px] bg-gray-100 lg:text-start text-center py-3 font-semibold col-span-1 md:text-[16px] lg:text-[16px] text-[12px] dark:bg-transparent">
               Status
             </div>
-            <div className="lg:flex md:flex md:gap-[4px] lg:gap-[4px] bg-gray-100 lg:text-start text-center py-3 font-semibold col-span-1 md:text-[16px] lg:text-[16px] text-[12px] dark:bg-transparent">
+            <div className="lg:flex md:flex md:gap-[4px] lg:gap-[4px] bg-gray-100 lg:text-start text-center py-3 font-semibold col-span-2 md:text-[16px] lg:text-[16px] text-[12px] dark:bg-transparent">
               Waktu Selesai
             </div>
             {filteredData?.map((x, i: number) => {
-              // console.log(i);
               totalCredit += x.credit;
               // let num = 1;
               return (
@@ -75,7 +72,7 @@ export const PengajuanModule: FC<MoveProps> = ({ onClick, onMove, id }) => {
                   <div
                     className={`border-t border-[#E5E5E5] ${
                       i % 2 != 0 && 'bg-[#F5F5F5]'
-                    } dark:divide-gray-700 col-span-4 lg:text-[16px] md:text-[16px] text-[12px] flex items-center justify-center`}
+                    } dark:divide-gray-700 col-span-3 lg:text-[16px] md:text-[16px] text-[12px] flex items-center justify-center`}
                   >
                     <div className="w-full p-4 flex flex-col lg:flex-row  lg:justify-center items-center lg:gap-4">
                       <Image
@@ -84,7 +81,7 @@ export const PengajuanModule: FC<MoveProps> = ({ onClick, onMove, id }) => {
                         width={60}
                         height={60}
                       />
-                      <div className="flex flex-col w-full truncate text-ellipsis">
+                      <div className="flex flex-col w-full truncate whitespace-normal">
                         <h1 className="font-bold text-start ">{x.name}</h1>
                       </div>
                     </div>
@@ -136,7 +133,7 @@ export const PengajuanModule: FC<MoveProps> = ({ onClick, onMove, id }) => {
                   <div
                     className={`border-t border-[#E5E5E5] ${
                       i % 2 != 0 && 'bg-[#F5F5F5]'
-                    } dark:divide-gray-700 col-span-1 lg:text-[16px] md:text-[16px] text-[12px] lg:text-start text-center flex items-center justify-center lg:justify-start`}
+                    } dark:divide-gray-700 col-span-2 lg:text-[16px] md:text-[16px] text-[12px] lg:text-start text-center flex items-center justify-center lg:justify-start`}
                   >
                     {x.date_finished
                       ? formatDate(new Date(x.date_finished))
@@ -145,15 +142,16 @@ export const PengajuanModule: FC<MoveProps> = ({ onClick, onMove, id }) => {
                 </Fragment>
               );
             })}
-
-            <div className="bg-gray-100 text-center md:text-[16px] rounded-md p-3 font-semibold col-span-6 lg:text-[16px] text-[12px] dark:bg-transparent">
-              <strong>Total SKS</strong>
-            </div>
-            <div
-              className="border-[#E5E5E5] bg-gray-100
+            <div className="bg-[#F5F5F5] col-span-12 grid grid-cols-12">
+              <div className="bg-gray-100 text-center md:text-[16px] rounded-md p-3 font-semibold col-span-5 lg:text-[16px] text-[12px] dark:bg-transparent">
+                <strong>Total SKS</strong>
+              </div>
+              <div
+                className="border-[#E5E5E5] bg-gray-100
                    dark:divide-gray-700 col-span-1 lg:text-[16px] md:text-[16px] text-[12px] lg:text-start text-center flex items-center justify-center lg:justify-start"
-            >
-              <strong>{totalCredit} SKS</strong>
+              >
+                <strong>{totalCredit} SKS</strong>
+              </div>
             </div>
           </div>
         </div>

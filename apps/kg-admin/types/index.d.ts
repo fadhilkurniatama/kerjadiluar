@@ -126,7 +126,7 @@ export interface TModal {
 }
 
 export interface TDropdown {
-  dataOptions?: string[];
+  dataOptions?: string[] | undefined;
   placeholder: string;
   icons: React.ReactElement;
   reverse: boolean;
@@ -176,7 +176,7 @@ export type JPGInput = {
   htmlfor: string;
 };
 export type TMatakuliah = {
-  image: string;
+  image: File;
   total_student: number;
   title: string;
   desc: string;

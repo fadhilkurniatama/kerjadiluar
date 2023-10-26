@@ -1,3 +1,4 @@
+'use client';
 import { FC, ReactElement, useState } from "react";
 import accordionIcon from "./assets/ic-accordion.svg";
 import Image from "next/image";

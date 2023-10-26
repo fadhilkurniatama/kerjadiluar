@@ -1,45 +1,403 @@
 import { days, months } from '../../../../recoil/selectors/dashboard';
-import {
-  useFilteredCalendar,
-  useMatchCalendarByDate,
-} from '../../../../hooks/dashboard/hook';
 import { Montserrat } from 'next/font/google';
-import { FC, ReactElement } from 'react';
-import { useRecoilState } from 'recoil';
-import { TDashboardCalendar } from '../../../../types/dashboard';
+import React, { FC, ReactElement, useState } from 'react';
 import Link from 'next/link';
-import { selectedDate } from '../../../../recoil/atoms/dashboard';
-
 const montserrat = Montserrat({
   subsets: ['latin'],
   weight: '500',
 });
+import { TCalendarItems } from '../../../../types/calendar';
 
-export const CalendarSection: FC = (): ReactElement => {
-  const { getMatchedCalendar, setMatchedCalendar } = useMatchCalendarByDate();
-  const { getFilteredCalendar } = useFilteredCalendar();
-  const [selectDate, setSelectDate] = useRecoilState(selectedDate);
+interface CalendarProps {
+  events: TCalendarItems[];
+}
 
-  const now = new Date();
-  const month = now.getMonth() + 1;
+export const CalendarSection: FC<CalendarProps> = ({
+  events,
+}): ReactElement => {
+  const [currentDate, setCurrentDate] = useState(new Date());
+  const [selectedDay, setSelectedDay] = useState<number>(0);
+  const [dataAllSelect, setDataAllSelect] = useState<TCalendarItems[] | any>(
+    []
+  );
+  const [selectedEvent, setSelectedEvent] = useState<TCalendarItems | any>(
+    null
+  );
+  const [selectedIndex, setSelectedIndex] = useState<any>(null); // State untuk melacak indeks yang ditekan
+  const handleEventClick = (event: TCalendarItems | any, Tanggal: any) => {
+    if (event) {
+      const currentClick = new Date(
+        currentDate.getFullYear(),
+        currentDate.getMonth(),
+        Tanggal
+      );
 
-  function formatDateToHoursMinute(iso: string): string {
-    const time = new Date(iso);
-    const hour = String(time.getHours()).padStart(2, '0');
-    const minute = String(time.getMinutes()).padStart(2, '0');
-    return `${hour}:${minute}`;
-  }
-  function removeSameType(items: Array<TDashboardCalendar>) {
-    const newItems = [];
-    for (let i = 0; i < items.length - 1; i++) {
-      let temp = null;
-      if (items[i].type !== items[i + 1].type) {
-        temp = items[i];
-      }
-      newItems.push(temp);
+      const selectedEvents = events
+        ? events.filter((e) => {
+            const startEventDate = new Date(e.startAt);
+            const endEventDate = new Date(e.endAt);
+
+            // Jika event berlangsung selama satu hari
+            if (startEventDate.toDateString() === endEventDate.toDateString()) {
+              return (
+                currentClick.toDateString() === startEventDate.toDateString()
+              );
+            }
+
+            // Jika event memiliki rentang waktu
+            return (
+              currentClick >= startEventDate && currentClick <= endEventDate
+            );
+          })
+        : [];
+
+      setDataAllSelect(selectedEvents); // Set selectedEvents to state
+      setSelectedEvent(event); // Set the clicked event to state
+      setSelectedDay(Tanggal); // Set the clicked day to state
     }
-    return newItems.filter((el) => el !== null);
-  }
+  };
+
+  const getDayName = (date: Date) => {
+    return date.toLocaleString('id-ID', { weekday: 'long' });
+  };
+
+  const getFirstDayOfMonth = (date: Date) => {
+    return new Date(date.getFullYear(), date.getMonth(), 1).getDay();
+  };
+
+  const isToday = (date: Date) => {
+    const today = new Date();
+    return (
+      date.getDate() === today.getDate() &&
+      date.getMonth() === today.getMonth() &&
+      date.getFullYear() === today.getFullYear()
+    );
+  };
+  const daysInMonth = (date: Date) => {
+    const year = date.getFullYear();
+    const month = date.getMonth();
+    return new Date(year, month + 1, 0).getDate();
+  };
+
+  const isEventInRange = (date: Date, event: TCalendarItems) => {
+    const startDate = new Date(event.startAt);
+    const endDate = new Date(event.endAt);
+
+    // Set time to 00:00:00 for startDate and 23:59:59 for endDate
+    startDate.setHours(0, 0, 0, 0);
+    endDate.setHours(23, 59, 59, 999);
+
+    return date >= startDate && date <= endDate;
+  };
+
+  const renderMonthView = () => {
+    const daysCount = daysInMonth(currentDate);
+    const firstDayOfMonth = getFirstDayOfMonth(currentDate);
+    const dayNames = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+    const days = [];
+
+    // Add day names at the top
+    for (let i = 0; i < firstDayOfMonth; i++) {
+      const prevMonthDate = new Date(
+        currentDate.getMonth() - 1,
+        daysInMonth(currentDate) - (firstDayOfMonth - i) + 2
+      );
+
+      days.push(
+        <div
+          key={`empty-next-${i}`}
+          className={`flex flex-col  justify-center rounded-md items-center relative w-full h-full `}
+        >
+          <div className="flex flex-col justify-center items-center mx-3 my-4">
+            <div
+              className={`flex text-neutral-400  justify-center order-first items-center align-center lg:justify-end lg:items-end lg:align-end`}
+            >
+              {dayNames[prevMonthDate.getDay()]}
+            </div>
+            <div className="flex justify-center items-center text-neutral-400 order-last lg:order-first">
+              {prevMonthDate.getDate()}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    for (let i = 1; i <= daysCount; i++) {
+      const currentDayDate = new Date(
+        currentDate.getFullYear(),
+        currentDate.getMonth(),
+        i
+      );
+      const eventsForDay = events
+        ? events.filter((event) => isEventInRange(currentDayDate, event))
+        : [];
+      const isTodayDate = isToday(currentDayDate);
+      days.push(
+        <button
+          key={i}
+          className={`flex flex-col ${
+            (isTodayDate && selectedIndex === null) || selectedIndex === i
+              ? ' bg-primary-500 text-white'
+              : ''
+          } justify-center rounded-md items-center px-5  pb-4 relative `}
+          onClick={() => {
+            handleEventClick(
+              typeof eventsForDay[0] === 'undefined'
+                ? setDataAllSelect(null)
+                : eventsForDay[0],
+              i
+            );
+            setSelectedIndex(i);
+          }}
+        >
+          <div className="flex flex-col gap-1 my-4 justify-center items-center">
+            <div
+              className={`flex flex-col  ${
+                (isTodayDate && selectedIndex === null) || selectedIndex === i
+                  ? ' bg-primary-500 text-white'
+                  : 'text-neutral-600'
+              } justify-center order-first  items-center align-center lg:justify-end lg:items-end lg:align-end`}
+            >
+              {dayNames[currentDayDate.getDay()]}
+            </div>
+            <div
+              className={` ${
+                (isTodayDate && selectedIndex === null) || selectedIndex === i
+                  ? ' bg-primary-500 text-white'
+                  : 'text-dark'
+              } flex justify-center  items-center text-dark order-last lg:order-first`}
+            >
+              <div className="text-md">{i}</div>
+            </div>
+          </div>
+          {eventsForDay.length > 0 && (
+            <button
+              className={`${
+                eventsForDay[0].type === 'QUIZ'
+                  ? 'bg-[#2D9A41]'
+                  : eventsForDay[0].type === 'MEETING'
+                  ? 'bg-[#0B568D]'
+                  : 'bg-[#D63649]'
+              } p-[8px] bottom-4 lg:p-2 absolute  rounded-full`}
+            ></button>
+          )}
+        </button>
+      );
+    }
+
+    const nextMonthDaysToAdd =
+      6 -
+      new Date(
+        currentDate.getFullYear(),
+        currentDate.getMonth(),
+        daysCount
+      ).getDay();
+
+    for (let i = 1; i <= nextMonthDaysToAdd; i++) {
+      const nextMonthDate = new Date(
+        currentDate.getFullYear(),
+        currentDate.getMonth() + 1,
+        i
+      );
+
+      days.push(
+        <div
+          key={`empty-next-${i}`}
+          className={`flex flex-col  justify-center rounded-md items-center relative w-full h-full `}
+        >
+          <div className="flex flex-col justify-center items-center mx-3 my-4">
+            <div
+              className={`flex text-neutral-400  justify-center order-first items-center align-center lg:justify-end lg:items-end lg:align-end`}
+            >
+              {dayNames[nextMonthDate.getDay()]}
+            </div>
+            <div className="flex justify-center items-center text-neutral-400 order-last lg:order-first">
+              {nextMonthDate.getDate()}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    return days;
+  };
+
+  const renderInformationDate = () => {
+    const currentMonth = currentDate.getMonth(); // Bulan saat ini
+
+    const monthNames = [
+      'Januari',
+      'Februari',
+      'Maret',
+      'April',
+      'Mei',
+      'Juni',
+      'Juli',
+      'Agustus',
+      'September',
+      'Oktober',
+      'November',
+      'Desember',
+    ];
+
+    const dayNames = [
+      'Minggu',
+      'Senin',
+      'Selasa',
+      'Rabu',
+      'Kamis',
+      'Jumat',
+      'Sabtu',
+    ];
+
+    const currentMonthName = monthNames[currentMonth];
+
+    if (!selectedEvent)
+      return (
+        <div className="flex flex-col mt-5 gap-5 justify-start items-start align-start">
+          <span className="text-[25px] lg:text-[35px] ">
+            {currentDate.getFullYear()}
+          </span>
+          <span className="text-[20px] lg:text-[27px]">{currentMonthName}</span>
+        </div>
+      ); // Pastikan ada event yang terpilih
+
+    const startDayName = dayNames[new Date(selectedEvent.startAt).getDay()];
+    const endDayName = dayNames[new Date(selectedEvent.endAt).getDay()];
+    if (startDayName === endDayName) {
+      return (
+        <div className="flex flex-col mt-5 gap-3 justify-start items-start align-start">
+          <span className="text-[25px] lg:text-[35px] ">
+            {currentDate.getFullYear()}
+          </span>
+          <span className="text-[20px] lg:text-[27px]">{currentMonthName}</span>
+        </div>
+      );
+    } else {
+      return (
+        <div className="flex flex-col mt-5 gap-5 justify-start items-start align-start">
+          <span className="text-[25px] lg:text-[35px] ">
+            {currentDate.getFullYear()}
+          </span>
+          <span className="text-[25px] lg:text-[35px] ">
+            {currentMonthName}
+          </span>
+        </div>
+      );
+    }
+  };
+
+  const RenderedCardEvent = () => {
+    // Dapatkan tanggal hari ini dalam format yang sesuai dengan format tanggal event
+    const today = new Date().toLocaleDateString('id-ID', {
+      year: 'numeric',
+      month: 'numeric',
+      day: 'numeric',
+    });
+
+    const getTimeString = (date: any) => {
+      const hours = date.getHours().toString().padStart(2, '0');
+      const minutes = date.getMinutes().toString().padStart(2, '0');
+      return `${hours}.${minutes}`;
+    };
+
+    let eventsToRender: any[] = [];
+
+    // Pastikan events dan dataAllSelect terinisialisasi dan memiliki data
+    if (events && dataAllSelect) {
+      eventsToRender =
+        dataAllSelect.length > 0
+          ? dataAllSelect
+          : events.filter((event) => {
+              // Ubah format tanggal event sesuai dengan format today
+              const eventStartDate = new Date(event.startAt).toLocaleDateString(
+                'id-ID',
+                {
+                  year: 'numeric',
+                  month: 'numeric',
+                  day: 'numeric',
+                }
+              );
+              return eventStartDate === today;
+            });
+    }
+
+    if (eventsToRender.length === 0) {
+      return (
+        <div className=" mt-4 flex justify-center items-center">
+          Tidak ada acara hari ini.
+        </div>
+      );
+    }
+
+    const dayNames = [
+      'Minggu',
+      'Senin',
+      'Selasa',
+      'Rabu',
+      'Kamis',
+      'Jumat',
+      'Sabtu',
+    ];
+
+    const getCondisional = (event: any) => {
+      const startDayName = dayNames[new Date(event.startAt).getDay()];
+      const endDayName = dayNames[new Date(event.endAt).getDay()];
+
+      return startDayName != endDayName;
+    };
+    return (
+      <div className="flex flex-col gap-10 mt-4">
+        {eventsToRender.map((event: any, i: any) => (
+          <div
+            key={i}
+            className={` py-4 px-6  rounded-md flex justify-between items-center gap-2
+              ${
+                event.type === 'QUIZ'
+                  ? 'border-l-8 border-[#2D9A41]'
+                  : event.type === 'MEETING'
+                  ? ' border-l-8 border-[#0B568D]'
+                  : ' border-l-8 border-[#D63649]'
+              }
+            `}
+          >
+            <div className="flex flex-col gap-2 justify-start items-start align-start">
+              {getCondisional(event) ? (
+                <div className="flex gap-4">
+                  <span className="text-[14px]">
+                    {getDayName(new Date(event.startAt))} -{' '}
+                    {getDayName(new Date(event.endAt))}{' '}
+                  </span>
+                  <span className="text-[14px]">
+                    {getTimeString(new Date(event.startAt))} -{' '}
+                    {getTimeString(new Date(event.endAt))}
+                  </span>
+                </div>
+              ) : (
+                <div className="flex gap-4">
+                  <span className="text-[14px]">
+                    {getDayName(new Date(event.startAt))},
+                  </span>
+                  <span className="text-[14px]">
+                    {getTimeString(new Date(event.startAt))} -{' '}
+                    {getTimeString(new Date(event.endAt))}
+                  </span>
+                </div>
+              )}
+              <h1 className="font-bold text-[14px]">{event.summary}</h1>
+              <h1 className="text-[14px]">{event.type}</h1>
+            </div>
+            <Link
+              href={'/kalender-saya'}
+              className="px-2 py-1 bg-gray-400 text-white rounded-md text-md"
+            >
+              Lihat
+            </Link>
+          </div>
+        ))}
+      </div>
+    );
+  };
 
   return (
     <section
@@ -49,104 +407,23 @@ export const CalendarSection: FC = (): ReactElement => {
         <h1 className="text-lg font-bold text-neutral-900 ">Kalender Saya</h1>
         <Link
           passHref
-          href={'/'}
+          href={'/kalender-saya'}
           className="text-primary-500 text-sm font-bold hover:underline hover:underline-offset-2 hover:text-blue-600 transition-colors ease-in-out duration-300"
         >
           Lihat Detail
         </Link>
       </header>
-      <p className="mb-4 font-bold text-base text-yellow-600">
-        {months[month - 1]}
-      </p>
+      <div className="flex justify-start items-start">
+        <div className="mb-4 font-bold text-base gap-4 text-yellow-600">
+          {renderInformationDate()}
+        </div>
+      </div>
       <section className="flex justify-center items-center">
         <div className="mb-4 gap-2  w-full overflow-hidden overflow-x-scroll scrollbar-hide md:scrollbar-default  flex ">
-          {getFilteredCalendar.map(({ date, items }, index) => {
-            return (
-              <section
-                onClick={() => {
-                  setMatchedCalendar(date);
-                  setSelectDate(date);
-                }}
-                key={index}
-                className={`${
-                  date.getDate() == selectDate.getDate()
-                    ? 'bg-primary-500 text-white'
-                    : ''
-                } text-sm text-center cursor-pointer border-2 border-white hover:border-yellow-500 group px-3 py-3 transition-colors ease-in-out duration-300 rounded-md w-fit relative`}
-              >
-                <p
-                  className={`${
-                    date.getDate() === selectDate.getDate()
-                      ? 'text-white'
-                      : 'text-neutral-500'
-                  }   text-xs`}
-                >
-                  {days[date.getDay()].substring(0, 2)}
-                </p>
-                <p
-                  className={`${
-                    date.getDate() === selectDate.getDate()
-                      ? 'text-white'
-                      : 'text-neutral-500'
-                  }  text-neutral-800 font-bold`}
-                >
-                  {date.getDate()}
-                </p>
-                {items && items?.length > 0 && (
-                  <div className="absolute flex w-fit bottom-1 left-1/2 -translate-x-1/2">
-                    {removeSameType(items)?.map((calendar, index) => {
-                      return (
-                        <span
-                          key={index}
-                          className={`block w-2 h-2 rounded-full 
-                          ${calendar?.type === 'ASSIGNMENT' && 'bg-warning-500'}
-                          ${calendar?.type === 'MIDTERM' && 'bg-primary-500'}
-                          ${calendar?.type === 'QUIZ' && 'bg-yellow-700'}
-                          ${calendar?.type === 'FINAL' && 'bg-neutral-500'}
-                          ${calendar?.type === 'MEETING' && 'bg-success-500'}
-                          ${calendar?.type === 'EVENT' && 'bg-yellow-500'}
-                          `}
-                        />
-                      );
-                    })}
-                  </div>
-                )}
-              </section>
-            );
-          })}
+          {renderMonthView()}
         </div>
       </section>
-      {getMatchedCalendar?.length > 0 && (
-        <section className="text-sm">
-          {getMatchedCalendar?.map((calendar, index) => {
-            const startAt = formatDateToHoursMinute(calendar?.startAt);
-            const endAt = formatDateToHoursMinute(calendar?.endAt);
-            return (
-              <div
-                key={index}
-                className={`border-l-4  cursor-pointer hover:border-opacity-50 transition-all ease-in-out duration-500 group py-3 hover:shadow-lg px-3 rounded-md mb-4
-                  ${calendar?.type === 'ASSIGNMENT' && 'border-warning-500'}
-                  ${calendar?.type === 'MIDTERM' && 'border-primary-500'}
-                  ${calendar?.type === 'QUIZ' && 'border-yellow-700'}
-                  ${calendar?.type === 'FINAL' && 'border-neutral-500'}
-                  ${calendar?.type === 'MEETING' && 'border-success-500'}
-                  ${calendar?.type === 'EVENT' && 'border-yellow-500'}
-                `}
-              >
-                <p className="mb-1 text-neutral-800 dark:text-white text-xs md:text-sm">
-                  {startAt}-{endAt}
-                </p>
-                <p className="font-bold text-neutral-800 text-xs md:text-sm">
-                  {calendar?.type}
-                </p>
-                <p className="text-neutral-500 text-xs md:text-sm">
-                  {calendar?.summary}
-                </p>
-              </div>
-            );
-          })}
-        </section>
-      )}
+      {RenderedCardEvent()}
     </section>
   );
 };

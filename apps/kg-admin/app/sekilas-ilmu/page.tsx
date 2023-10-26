@@ -1,4 +1,3 @@
-'use client';
 import { ArticleModule } from '../../modules/article/getarticle';
 import BaseLayout from '../../modules/base/BaseLayout';
 

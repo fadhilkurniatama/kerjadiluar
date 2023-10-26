@@ -1,3 +1,5 @@
+import { TMetaResponseSingle } from '@kampus-gratis/utils';
+
 export interface SideBarProps {
   active?: 'EventList' | 'RegisteredEvent' | 'EventHistory';
 }
@@ -81,4 +83,18 @@ export interface TCardHistory {
   href?: string;
   imgStyle?: string;
   onClick?: MouseEventHandler<HTMLDivElement>;
+}
+
+export interface RegisterEventResponse {
+  id: string;
+  student_id: string;
+  event_id: string;
+  status: string;
+  updated_at: string;
+  created_at: string;
+}
+export type TRegisterEventResponse = TMetaResponseSingle<RegisterEventResponse>;
+
+export interface TRegisterEventPayload {
+  event_id: string;
 }

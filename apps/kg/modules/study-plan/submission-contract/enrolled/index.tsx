@@ -1,21 +1,30 @@
-import { FC, useState } from 'react';
+import { FC, useEffect, useState } from 'react';
 import { SubmissionContractTable } from './kontrak-krs';
 import { BsExclamationCircleFill } from 'react-icons/bs';
 import { MdClose } from 'react-icons/md';
 import { DrafContractModule } from './draft-krs';
 import { PengajuanModule } from './pengajuan';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useDataMajorContract } from '../../../../hooks/study-plan/hook';
 type Props = {
   id: string;
 };
 export const Enrolled: FC<Props> = ({ id }) => {
-  const [active, setactive] = useState('kontrak-krs');
+  const query = useSearchParams();
+  const router = useRouter();
+  const pathName = usePathname();
+  const tab = query.get('tab');
+  const [active, setactive] = useState(tab || 'kontrak-krs');
   const [isClose, setClose] = useState(false);
   const [desc, setDesc] = useState(
     'KRS yang ditambahkan dapat dilihat pada tab Draf KRS'
   );
 
+  const { getMajorContractData } = useDataMajorContract();
+
   const moveKRS = (): void => {
     setactive('draft-krs');
+    router.replace(`${pathName}?tab=draft-krs`);
   };
   const moveKonversi = (): void => {
     setactive('konversi');
@@ -23,16 +32,17 @@ export const Enrolled: FC<Props> = ({ id }) => {
   const movePengajuan = (): void => {
     setactive('pengajuan');
   };
+
   return (
     <div
       className="mx-auto
     max-w-[1440px]"
     >
       <div className="flex flex-col  gap-4 ">
-        <h1 className="text-[#737373] text-[18px] text:lg">
-          Teknik Informatika
-        </h1>
-        <p className="text-[20px] font-semibold">Software Engineering</p>
+        <h1 className="text-[#737373] text-[18px] text:lg">Program Studi</h1>
+        <p className="text-[20px] font-semibold">
+          {getMajorContractData?.dataMajor?.name}
+        </p>
       </div>
       <div
         className={`${
@@ -67,6 +77,7 @@ export const Enrolled: FC<Props> = ({ id }) => {
                         'KRS yang ditambahkan dapat dilihat pada tab Draf KRS'
                       );
                       setactive('kontrak-krs');
+                      router.replace(`${pathName}?tab=kontrak-krs`);
                     }}
                   >
                     Kontrak KRS
@@ -83,10 +94,11 @@ export const Enrolled: FC<Props> = ({ id }) => {
                     }     rounded-t-lg active hover:border-gray-300 dark:hover:text-gray-300  dark:text-white `}
                     aria-current="page"
                     onClick={() => {
-                      setactive('draft-krs');
                       setDesc(
                         'KRS yang ditambahkan dapat dilihat pada tab Draf KRS'
                       );
+                      setactive('draft-krs');
+                      router.replace(`${pathName}?tab=draft-krs`);
                     }}
                   >
                     Draft KRS
@@ -103,8 +115,9 @@ export const Enrolled: FC<Props> = ({ id }) => {
                     }     rounded-t-lg active hover:border-gray-300 dark:hover:text-gray-300 dark:text-white `}
                     aria-current="page"
                     onClick={() => {
-                      setactive('pengajuan');
                       setDesc('Estimasi pengajuan adalah maksimal 7 hari');
+                      setactive('pengajuan');
+                      router.replace(`${pathName}?tab=pengajuan`);
                     }}
                   >
                     Pengajuan

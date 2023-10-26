@@ -29,7 +29,7 @@ const MatakuliahDashboard = () => {
             className="bg-white p-4 rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.12)]"
           >
             <Matakuliah
-              image={mk.thumbnail}
+              image={mk.thumbnail as File}
               total_student={mk.credit}
               title={mk.name}
               desc={mk.description}

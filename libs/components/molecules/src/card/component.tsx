@@ -1,5 +1,5 @@
 import { FC, Fragment, ReactElement } from "react";
-import { TCardProps } from "./types";
+import { TCardProps } from "./type";
 import Link from "next/link";
 import Image from "next/image";
 

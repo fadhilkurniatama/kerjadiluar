@@ -43,7 +43,7 @@ const ProgramSection = () => {
   }, []);
 
   return (
-    <section className="lg:flex flex-col pt-20 px-8 w-full max-w-[1440px] mx-auto">
+    <section className="lg:flex flex-col pt-20 px-8 w-full max-w-[1440px] mx-auto shadow-lg pb-8">
       <h1 className="text-blue-base font-bold text-[36px] leading-none lg:w-[329px]">
         Program Kami <span className="text-orange-base ">yang tersedia</span>
       </h1>
@@ -66,7 +66,7 @@ const ProgramSection = () => {
           ))}
         </Swiper>
       </div>
-      <div className="flex justify-center">
+      {/* <div className="flex justify-center">
         <Button
           type="button"
           className="text-white border-2 border-blue-base bg-blue-base py-3 px-4 font-semibold text-sm rounded-lg flex justify-between items-center"
@@ -80,7 +80,7 @@ const ProgramSection = () => {
             className="pl-2 w-6"
           />{' '}
         </Button>
-      </div>
+      </div> */}
     </section>
   );
 };

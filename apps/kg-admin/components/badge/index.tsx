@@ -17,6 +17,7 @@ type TInputBagde<T extends FieldValues> = UseControllerProps<T> & {
   message?: string;
   placeholder?: string;
   defaultValue?: string | string[];
+  className?: string;
 };
 
 const InputBadge = <T extends FieldValues>({
@@ -25,6 +26,7 @@ const InputBadge = <T extends FieldValues>({
   status = 'none',
   defaultValue,
   placeholder,
+  className,
   ...props
 }: TInputBagde<T>): ReactElement => {
   const [inputText, setInputText] = useState('');

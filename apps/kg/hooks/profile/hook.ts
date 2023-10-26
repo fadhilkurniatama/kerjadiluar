@@ -34,7 +34,6 @@ export const useProfile = (): UseQueryResult<
   //   const sessionTemp = await getSession();
   //   return sessionTemp;
   // };
-  // console.log(session);
 
   return useQuery({
     enabled: !!session,

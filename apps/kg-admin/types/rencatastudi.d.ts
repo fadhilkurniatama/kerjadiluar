@@ -1,6 +1,6 @@
 // Faculty
 
-import { TMetaResponse, TMetaResponseSingle } from './Meta';
+import { TMetaResponse, TMetaResponseSingle, TMetaResponseWithPagination } from './Meta';
 
 export type TFaculty = {
   id: string;
@@ -39,7 +39,7 @@ export type TuseFacultyData = {
   setFacultyData: (val: TFacultyResponse) => void;
 };
 
-export type TFacultyResponse = TMetaResponse<TFacultyItem>;
+export type TFacultyResponse = TMetaResponseWithPagination<TFacultyItem>;
 export type TFacultyDetailResponse = TMetaResponseSingle<TFaculty>;
 
 //   End Faculty

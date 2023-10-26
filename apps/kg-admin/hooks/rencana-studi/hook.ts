@@ -44,10 +44,14 @@ import {
 } from '../../recoil/atoms/rencana-studi';
 import { TMetaErrorResponse } from '../../types/Meta';
 
-export const useGetFaculty = (): UseQueryResult<TFacultyResponse> => {
+export const useGetFaculty = (
+  page:number,
+  limit: number,
+  search: string
+): UseQueryResult<TFacultyResponse> => {
   return useQuery({
-    queryKey: ['get-faculty'],
-    queryFn: async () => await getFacultyRequest(),
+    queryKey: ['get-faculty', page, limit, search],
+    queryFn: async () => await getFacultyRequest(page, limit, search),
   });
 };
 

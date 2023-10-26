@@ -2,10 +2,10 @@ import { TSearchbar } from '../../types';
 import Image from 'next/image';
 import React from 'react';
 
-const Searchbar = ({ placeholder }: TSearchbar) => {
+const Searchbar = ({ placeholder, onChange, value }: TSearchbar) => {
   return (
     <>
-      <form>
+      {/* <form> */}
         <label
           htmlFor="default-search"
           className="mb-2 text-sm font-medium text-gray-900 sr-only"
@@ -26,10 +26,12 @@ const Searchbar = ({ placeholder }: TSearchbar) => {
             id="default-search"
             className="ml-4 w-[300px] h-[40px] p-4 pl-10 text-sm text-gray-900 shadow-[0_8px_30px_rgb(0,0,0,0.12)] rounded-lg"
             placeholder={placeholder}
+            onChange={onChange}
+            value={value}
             required
           />
         </div>
-      </form>
+      {/* </form> */}
     </>
   );
 };

@@ -2,8 +2,10 @@ import { api } from "../../config/apiConfig";
 import { TAddFacultyPayload, TAddMajorPayload, TAddSubjectPayload, TFacultyDetailResponse, TFacultyResponse, TMajorDetailResponse, TMajorResponse, TSubjectDetailResponse, TSubjectResponse, TUpdateFacultyPayload, TUpdateMajorPayload, TUpdateSubjectPayload } from "../../types/rencatastudi";
 
 
-export const getFacultyRequest = async (): Promise<TFacultyResponse> => {
-  const { data } = await api.get(`v1/faculty`);
+export const getFacultyRequest = async (page:number,limit:number, search:string, ): Promise<TFacultyResponse> => {
+  const { data } = await api.get(`v1/faculties?page=${page}&limit=${limit}&search=${search}`);
+  console.log(data);
+  
   return data;
 };
 

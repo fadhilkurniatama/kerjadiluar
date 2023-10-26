@@ -49,6 +49,12 @@ export const facultyDataState  = atom<TFacultyResponse>({
     status: '',
     message: '',
     data: [],
+    meta: {
+      page_size: 0,
+      total_data: 0,
+      current_page: 0,
+      max_page: 0
+    },
     }
   },
 );

@@ -18,6 +18,7 @@ import {
   useRejectPengajuanAdm,
 } from '../../../hooks/pengajuan/administrasi/hook';
 import { TPengajuanAdm } from '../../../types/pengajuan/administrasi/type';
+import Pagination from '../../../components/pagination';
 
 type CheckboxState = {
   reason: string;
@@ -27,6 +28,7 @@ function PengajuanAdmModule() {
   const { data: pengajuan } = useGetPengjuanAdm();
 
   const dataPengajuan = pengajuan?.data;
+  const dataMeta = pengajuan?.meta;
 
   const [sortColumn, setSortColumn] = useState<string>('_id');
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
@@ -44,7 +46,7 @@ function PengajuanAdmModule() {
   const [checkboxState, setCheckboxState] = useState<CheckboxState>({
     reason: '',
   });
-  const router = useRouter();
+  // const router = useRouter();
 
   const { mutate: mutateAcc } = useAccPengajuanAdm();
   const { mutate: mutateReject } = useRejectPengajuanAdm(id, role);
@@ -508,6 +510,11 @@ function PengajuanAdmModule() {
             </Button>
           </div>
         </Modal>
+        <Pagination
+          currentPage={Number(dataMeta?.current_page)}
+          totalPages={Number(dataMeta?.max_page)}
+          onPageChange={() => {''}}
+        />
       </div>
     </>
   );

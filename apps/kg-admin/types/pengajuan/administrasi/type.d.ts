@@ -1,4 +1,4 @@
-import { TMetaResponse, TMetaResponseSingle } from '@kampus-gratis/utils';
+import { TMetaResponseWithPagination, TMetaResponseSingle } from '../../Meta';
 
 export interface TPengajuanAdm {
   id: string;
@@ -40,9 +40,9 @@ export interface Biodata {
   semester?: number;
 }
 
-export type TPengajuanAdmResponse = TMetaResponse<TPengajuanAdm>;
+export type TPengajuanAdmResponse = TMetaResponseWithPagination<TPengajuanAdm>;
 
-export interface TPengajuanAdm {
+export interface TConfirmPengajuanAdm {
   user_id?: string;
   status?: string;
   admin_id?: string;
@@ -50,8 +50,8 @@ export interface TPengajuanAdm {
   reason?: string;
 }
 
-export type TAccPengajuanAdmResponse = TMetaResponseSingle<TPengajuanAdm>;
-export type TRejectPengajuanAdmResponse = TMetaResponseSingle<TPengajuanAdm>;
+export type TAccPengajuanAdmResponse = TMetaResponseSingle<TConfirmPengajuanAdm>;
+export type TRejectPengajuanAdmResponse = TMetaResponseSingle<TConfirmPengajuanAdm>;
 
 export interface TPengajuanDataDiriAdm {
   id?: string

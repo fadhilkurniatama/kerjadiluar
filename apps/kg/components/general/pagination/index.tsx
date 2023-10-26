@@ -17,7 +17,6 @@ const Pagination = ({ currentPage, totalPages, onPageChange }: Tpagination) => {
 
   const handleNextClick = () => {
     if (currentPage < totalPages) {
-      // console.log(currentPage + 1)
       onPageChange(currentPage + 1);
     }
   };

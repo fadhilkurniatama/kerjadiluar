@@ -33,10 +33,10 @@ export const EditArticleModule: FC = (): ReactElement => {
     resolver: zodResolver(validationArticle),
     mode: 'all',
     defaultValues: {
-      blog_image: undefined,
+      thumbnail: undefined,
       title: '',
       tags: '',
-      category: '',
+      category_id: '',
       content: '',
     },
   });
@@ -72,7 +72,7 @@ export const EditArticleModule: FC = (): ReactElement => {
                 required
                 placeholder={'Masukan judul artikel'}
                 className="outline outline-none focus:outline-none !border-2 !border-grey-200"
-                message={errors.title?.message}
+                message={errors.title?.message as string}
                 status={errors.title ? 'error' : 'none'}
               />
               <div className="grid grid-cols-2 gap-5">
@@ -85,7 +85,7 @@ export const EditArticleModule: FC = (): ReactElement => {
                   required
                   placeholder={'ex : #tags1'}
                   className="outline outline-none focus:outline-none !border-2 !border-grey-200"
-                  message={errors.tags?.message}
+                  message={errors.tags?.message as string}
                   status={errors.tags ? 'error' : 'none'}
                   value="test"
                 />
@@ -103,7 +103,7 @@ export const EditArticleModule: FC = (): ReactElement => {
                   variant="md"
                   control={control}
                   options={optionCategory}
-                  name={'category'}
+                  name={'category_id'}
                   label={'Kategori'}
                   required
                   placeholder="Pilih Kategori"
@@ -114,11 +114,11 @@ export const EditArticleModule: FC = (): ReactElement => {
                 variant="md"
                 control={control}
                 required
-                name={'blog_image'}
+                name={'thumbnail'}
                 accepted=".png, .jpg, .jpeg,"
                 label={'Blog Image'}
-                message={errors.blog_image?.message?.toString()}
-                status={errors.blog_image ? 'error' : 'none'}
+                message={errors.thumbnail?.message?.toString()}
+                status={errors.thumbnail ? 'error' : 'none'}
               />
               <p className="font-bold">
                 Desription <span className="text-warning-700">*</span>

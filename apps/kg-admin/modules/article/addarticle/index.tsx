@@ -13,7 +13,8 @@ import {
   UploadField,
 } from '@kampus-gratis/components/atoms';
 import { useRouter } from 'next/navigation';
-import FroalaEditor from 'react-froala-wysiwyg';
+
+// import FroalaEditor from 'react-froala-wysiwyg';
 import 'froala-editor/css/froala_style.min.css';
 import 'froala-editor/css/froala_editor.pkgd.min.css';
 import {
@@ -23,7 +24,10 @@ import {
 import { useQueryClient } from '@tanstack/react-query';
 import InputBadge from '../../../components/badge';
 import { useCategories } from '../../../hooks/article/categories/hook';
-
+import dynamic from 'next/dynamic';
+const FroalaEditor = dynamic(() => import('react-froala-wysiwyg'), {
+  ssr: false,
+});
 export const AddArticleModule: FC = (): ReactElement => {
   const { getSuccesStatus, setSuccesStatus } = usePopUpSuccesAddArticle();
   const { mutate, isLoading } = useCreateArticle();
@@ -144,15 +148,17 @@ export const AddArticleModule: FC = (): ReactElement => {
                 name={'content'}
                 control={control}
                 render={({ field }) => (
-                  <FroalaEditor
-                    model={field.value}
-                    onModelChange={field.onChange}
-                    config={{
-                      placeholderText: 'Masukkan isi artikel',
-                      charCounterCount: false,
-                      heightMin: 200,
-                    }}
-                  />
+                  <>
+                    <FroalaEditor
+                      model={field.value}
+                      onModelChange={field.onChange}
+                      config={{
+                        placeholderText: 'Masukkan isi artikel',
+                        charCounterCount: false,
+                        heightMin: 200,
+                      }}
+                    />
+                  </>
                 )}
               />
 

@@ -13,7 +13,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { signIn } from 'next-auth/react';
 import { lazily } from 'react-lazily';
 import { ErrorBoundary } from 'react-error-boundary';
@@ -21,7 +21,6 @@ import { validationSchemaLogin } from '../../../config';
 import {
   usePopupForgotPass,
   usePopupForgotPassword,
-  usePopupOtp,
 } from '../../../hooks/authentications/hook';
 import { ForgotModule } from '../forgot';
 import { OtpModule } from '../otp';
@@ -36,7 +35,6 @@ export const LoginModule: FC = () => {
   const { getPopupForgotPassword } = usePopupForgotPassword();
   const { setPopupStatus } = usePopupForgotPass();
   const [getError, setError] = useState<string | undefined | null>(undefined);
-  const searchParams = useSearchParams();
 
   const {
     control,
@@ -60,15 +58,18 @@ export const LoginModule: FC = () => {
         password: data.password,
         redirect: false,
       });
-      if (response?.ok) {
-        router.push('./dashboard');
-      } else {
-        console.log(response?.error);
 
+      if (response?.url === null) {
+        setError(response?.error);
+      }
+
+      if (response?.ok && response?.url !== null) {
+        router.push('/beranda');
+      } else {
         setError(response?.error);
       }
     } catch (e) {
-      console.log(e);
+      // console.log(e);
     }
     setLoading(false);
   });
@@ -78,7 +79,7 @@ export const LoginModule: FC = () => {
       redirect: false,
     });
     if (res?.ok) {
-      router.push('./dashboard');
+      router.push('/beranda');
     }
   };
 

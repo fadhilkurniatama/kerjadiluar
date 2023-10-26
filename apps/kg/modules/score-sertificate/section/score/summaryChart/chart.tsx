@@ -1,6 +1,6 @@
 import { useGetAllScore } from '../../../../../hooks/score-certificate/hook';
-import { FC, ReactElement } from "react";
-import { Line } from "react-chartjs-2";
+import { FC, ReactElement } from 'react';
+import { Line } from 'react-chartjs-2';
 import {
   Chart as ChartJS,
   ArcElement,
@@ -11,7 +11,7 @@ import {
   PointElement,
   LineElement,
   Filler,
-} from "chart.js";
+} from 'chart.js';
 ChartJS.register(
   ArcElement,
   Tooltip,
@@ -20,54 +20,53 @@ ChartJS.register(
   LinearScale,
   PointElement,
   LineElement,
-  Filler,
+  Filler
 );
-// import { dataNilai } from '../../../constant';
-
-
 
 export const SummaryChart: FC = (): ReactElement => {
   const { data } = useGetAllScore();
   const labels = [
-    "Semester 1",
-    "Semester 2",
-    "Semester 3",
-    "Semester 4",
-    "Semester 5",
-    "Semester 6",
-    "Semester 7",
-    "Semester 8",
+    'Semester 1',
+    'Semester 2',
+    'Semester 3',
+    'Semester 4',
+    'Semester 5',
+    'Semester 6',
+    'Semester 7',
+    'Semester 8',
   ];
-  
-  const dataScore = data?.data?.semestrial_average.semester_grades.map((item: any) => item.gpa)
-  
+
+  const dataScore = data?.data?.semestrial_average?.semester_grades?.map(
+    (item: any) => item.gpa
+  );
+
   const dataLine = {
     labels: labels,
     datasets: [
       {
-        label: "IPK",
+        label: 'IPK',
         data: dataScore,
-        borderColor: "white",
+        borderColor: 'white',
         tension: 0.1,
         fill: true,
         backgroundColor: (context: any) => {
           const ctx = context.chart.ctx;
           const gradient = ctx.createLinearGradient(0, 0, 0, 200);
-          gradient.addColorStop(0, "#1070a4cd");
-          gradient.addColorStop(1, "#1070a423");
+          gradient.addColorStop(0, '#1070a4cd');
+          gradient.addColorStop(1, '#1070a423');
           return gradient;
         },
-        hoverBackgroundColor: "#3b83f67e",
-        hoverBorderColor: "#3b83f652",
+        hoverBackgroundColor: '#3b83f67e',
+        hoverBorderColor: '#3b83f652',
         pointRadius: 6,
         pointHoverRadius: 20,
-        pointStyle: "circle",
-        pointBackgroundColor: "#737373",
+        pointStyle: 'circle',
+        pointBackgroundColor: '#737373',
         borderWidth: 2,
       },
     ],
   };
-  
+
   const optionsLine = {
     scales: {
       y: {
@@ -78,7 +77,7 @@ export const SummaryChart: FC = (): ReactElement => {
           max: 4,
           callback: function (value: any) {
             if (value === 4.5) {
-              return "";
+              return '';
             } else {
               return value;
             }
@@ -102,9 +101,9 @@ export const SummaryChart: FC = (): ReactElement => {
       line: {
         tension: 0,
         borderwidth: 2,
-        borderColor: "rgba (47, 97, 68, 1) ",
-        fill: "start",
-        backgroundColor: "rgba (47, 97, 68, 0.3) ",
+        borderColor: 'rgba (47, 97, 68, 1) ',
+        fill: 'start',
+        backgroundColor: 'rgba (47, 97, 68, 0.3) ',
       },
       point: {
         radius: 0,

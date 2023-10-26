@@ -18,26 +18,29 @@
 //   data: TArticleItem;
 //   refetch?: () => void;
 //   session?: any;
+//   router?: any;
 // }
 
-// export const FavoriteCard: FC<GlimpseKnowledgeCardProps> = ({
+// export const GlimpseKnowledgeCardFavorite: FC<GlimpseKnowledgeCardProps> = ({
 //   data,
 //   refetch,
 // }): ReactElement => {
-//     console.log(data);
-    
 //   const { data: session, status } = useSession();
 //   // console.log('session', session, status);
 
 //   const router = useRouter();
 
 //   const queryClient = useQueryClient();
-//   const date = new Date(data.created_at);
 //   const pathname = usePathname();
 
 //   // Options for formatting
 
-//   const formattedDate = date.toLocaleString('en-ID');
+//   const filterDate = data?.created_at?.slice(0, 10)
+
+//   const Day = new Date(filterDate as string);
+//             const newDay = new Intl.DateTimeFormat('id', {
+//               dateStyle: 'full',
+//             }).format(Day);
 //   // console.log(formattedDate);
 //   // console.log(data);
 
@@ -76,53 +79,53 @@
 //   };
 
 //   return (
-//     <section className="flex flex-col border border-neutral-300 w-auto rounded-lg h-[450px] bg-white justify-between">
-     
-//   <div className="relative group">
+//     <section className="flex flex-col border border-neutral-300 w-auto rounded-lg min-h-[450px] h-full bg-white justify-between">
+      
+//      <div className="w-full h-full  group">
+//       <div className='p-4'>
+//       <div className='w-full relative'>
+//   {/* Efek gelap saat hover */}
+//   <div className="absolute inset-0 w-full h-full bg-black opacity-0 group-hover:opacity-50 transition-opacity duration-300 rounded-md"></div>
 
-//     {/* Gambar thumbnail */}
-//     <Image
-//       src={data.thumbnail}
-//       alt={'card-landing'}
-//       width={282}
-//       height={208}
-//       loading={'eager'}
-//       priority={true}
-//       className="w-full h-auto p-4"
-//     />
+//   {/* Gambar thumbnail */}
+//   <Image
+//     src={data.thumbnail}
+//     alt={'image-article'}
+//     width={282}
+//     height={208}
+//     loading={'eager'}
+//     priority={true}
+//     className="w-full h-auto rounded-md"
+//   />
 
-//     <div className="absolute mx-auto mt-2 inset-0 bg-gray-200 opacity-0 group-hover:opacity-100 flex items-center justify-center w-[282px] h-[208px] transition-opacity duration-300">
-
-//     <Link href={`/sekilas-ilmu/${data.slug}`} className=" inset-0 bg-[#FAB317] flex p-4">
+//   <div className="absolute inset-0 flex items-center justify-center w-full h-full mx-auto bg-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+//     <Link href={`/sekilas-ilmu/${data.slug}`} className="bg-[#FAB317] rounded-md flex items-center justify-center px-6 py-2 text-white font-semibold">
 //       Lihat
 //     </Link>
-//     </div>
-    
-//     <div className="flex flex-col p-[10px] px-4">
-//       <div className="flex flex-col justify-between gap-y-6">
-//         <div className="flex justify-between w-full">
-
+//   </div>
+//   </div>
+//   </div>
+//   <div className="flex flex-col p-[10px] px-4">
+//     <div className="flex justify-between w-full">
+//       <div className="flex space-x-2">
 //         {data.tags.map((tagObject, index) => (
-//   <p
-//     key={index} // Use a unique key for each tag
-//     className="text-sm bg-[#E3FBDA] font-semibold px-3 w-auto rounded-md"
-//   >
-//     #{tagObject.tag}
-//   </p>
-// ))}
-         
-//           <p className="flex text-[12px] text-neutral-500 justify-center items-center">
-//             {formattedDate}
+//           <p
+//             key={index}
+//             className="text-sm bg-[#E3FBDA] font-semibold px-3 rounded-md"
+//           >
+//             # {tagObject.tag}
 //           </p>
-//         </div>
-//         <div>
-//           <h1 className="text-black font-bold text-[18px] overflow-hidden">
-//             {data.title}
-//           </h1>
-//         </div>
+//         ))}
 //       </div>
+//       <p className="text-[12px] text-neutral-500">{newDay}</p>
+//     </div>
+//     <div>
+//       <h1 className="text-black font-bold text-[18px] overflow-hidden mt-2">
+//         {data.title}
+//       </h1>
 //     </div>
 //   </div>
+// </div>
 //       <div className="flex justify-between px-4 pt-4 pb-6">
 //         <p className="flex text-[12px] text-neutral-500 justify-end items-end">
 //           {data.views} views
@@ -136,7 +139,7 @@
 //             {' '}
 //             <Image
 //               src="/icons/article-saved.svg"
-//               alt={'card-landing'}
+//               alt={'icon-favorite'}
 //               width={30}
 //               height={30}
 //               loading={'lazy'}
@@ -154,7 +157,7 @@
 //             {' '}
 //             <Image
 //               src="/icons/article-saved.svg"
-//               alt={'card-landing'}
+//               alt={'icon-favorite'}
 //               width={30}
 //               height={30}
 //               loading={'lazy'}
@@ -172,7 +175,7 @@
 //             {' '}
 //             <Image
 //               src="/icons/article-unsave.svg"
-//               alt={'card-landing'}
+//               alt={'icon-favorite'}
 //               width={30}
 //               height={30}
 //               loading={'lazy'}

@@ -27,11 +27,19 @@ export const ViewProfileModule: FC = (): ReactElement => {
         <figure className="w-[120px] h-[120px] rounded-full bg-neutral-300 border-4 border-neutral-50 absolute -bottom-12 left-0">
           {completeData?.data?.avatar !== null ? (
             <Image
-              src={completeData?.data?.avatar as string}
-              width={120}
-              height={120}
+              src={completeData?.data?.avatar || '/default-user.png'}
+              width={0}
+              height={0}
               alt="Profile"
-              className="w-[120px] h-[120px] rounded-full object-cover bg-center"
+              quality={100}
+              style={{
+                width: '100%',
+                height: '120px',
+                borderRadius: '50%',
+                objectFit: 'cover',
+              }}
+              sizes="100vw"
+              className="rounded-full object-cover"
             />
           ) : (
             <Avatar

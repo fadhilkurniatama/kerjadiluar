@@ -42,13 +42,14 @@ const PapanSkorDashboard = () => {
           textCentre={false}
           shadow={true}
           bold={true}
+          onChange={() => ''}
         />
       </div>
       <div className="mt-5">
         <div className="max-h-[28rem] overflow-y-scroll no-scrollbar">
           <Table>
             {leaderboardData?.map((item: TLeaderboardItem, index: number) => (
-              <tr key={index} className='bg-white'>
+              <tr key={index} className="bg-white">
                 <td>
                   <div className="w-full px-2 flex justify-between items-center">
                     <div className="flex items-center gap-4">

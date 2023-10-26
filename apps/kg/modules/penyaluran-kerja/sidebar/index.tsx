@@ -7,7 +7,7 @@ type blabla = {
 
 export const JobSibeBar: FC = ({ onclick }: blabla): ReactElement => {
   const { data } = useJobConstants();
-  console.log(data);
+
   const useConstantsType = data?.data?.type?.values;
   const useConstantsExperience = data?.data?.experience?.values;
   const useConstantsLocation = data?.data?.location?.values;

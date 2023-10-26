@@ -20,6 +20,12 @@ export type TMajor = {
   slug: string;
   subject_count: number;
   total_credit: number;
+  faculty: {
+    id: string;
+    name: string;
+    thumbnail: string;
+    slug: string;
+  };
 };
 
 export type TMajorResponse = TMetaResponse<TMajor>;

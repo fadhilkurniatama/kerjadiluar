@@ -1,6 +1,5 @@
-import { refreshTokenRequest } from '../../hooks/authentications/request';
 import axios, { AxiosRequestConfig } from 'axios';
-import { getSession } from 'next-auth/react';
+import { getSession, signOut } from 'next-auth/react';
 
 type Session = {
   user?: {
@@ -32,6 +31,41 @@ api.interceptors.request.use(
     return config;
   },
   (error) => Promise.reject(error)
+);
+
+api.interceptors.response.use(
+  (response) => {
+    return response;
+  },
+  async (error) => {
+    const originalRequest = error.config;
+
+    if (error.response.status === 401 && !originalRequest._retry) {
+      // redirect to login page with signout
+      signOut({ callbackUrl: '/auth/login' });
+
+      // window.location.href = '/auth/login';
+
+      // originalRequest._retry = true;
+
+      // const session: Session = (await getSession()) as Session;
+
+      // const refreshToken = session?.user?.token?.refresh_token as string;
+
+      // const { data } = await refreshTokenRequest({
+      //   refresh_token: refreshToken,
+      // });
+
+      // const token = data?.access_token as string;
+
+      // api.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+
+      // originalRequest.headers['Authorization'] = `Bearer ${token}`;
+
+      // return api(originalRequest);
+    }
+    return Promise.reject(error);
+  }
 );
 
 export { api };

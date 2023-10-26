@@ -22,7 +22,7 @@ export const ScoreDetail: FC = (): ReactElement => {
         <MdChevronLeft />
         Kembali
       </button>
-      {data?.data?.semestrial_reports.semestrial_grades.map((score : any, i) => (
+      {data?.data?.semestrial_report?.semestrial_grades?.map((score : any, i) => (
         <div key={i} className="my-6">
           <section className="flex gap-x-2 items-center mb-4">
             <div className="h-2 w-2 rounded bg-yellow-500"></div>

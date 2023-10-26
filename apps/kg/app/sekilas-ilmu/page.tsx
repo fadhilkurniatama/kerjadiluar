@@ -1,10 +1,12 @@
-'use client';
-
 import { GlimpseKnowledgeModule } from '../../modules/sekilas-ilmu/module';
-import { NextPage } from 'next';
+import { Metadata, NextPage } from 'next';
 import { ReactElement } from 'react';
-import { authOptions } from '../api/auth/[...nextauth]/options';
-import { getServerSession } from 'next-auth';
+
+export const metadata: Metadata = {
+  title: 'Kampus Gratis - Sekilas Ilmu',
+  description:
+    'Platform belajar gratis pertama di Indonesia, belajar mudah dengan kampus gratis bisa diakses siapapun khususnya kaum marginal',
+};
 
 const GlimpseOfKnowledgePage: NextPage = (): ReactElement => {
   return <GlimpseKnowledgeModule />;

@@ -19,7 +19,7 @@ import { ModalPopUpConfirmation } from "./popUp/popUpConfirmation";
 import { ModalPopUpDelete } from "./popUp/popUpDelete";
 import { useGetAllMajor, useGetMajor, useGetSubject, useMajorData, useSubjectData } from "../../../hooks/rencana-studi/hook";
 import { useRouter } from "next/navigation";
-import { TSubjectItem } from "../../../types/rencatastudi";
+import { TMajorResponse, TSubjectItem } from "../../../types/rencatastudi";
 import { ModalEditMatkul } from "./popUp/popUpEdit";
 import { ModalEditSuccess } from "./popUp/popUpEditSuccess";
 import { ModalDeleteSuccess } from "./popUp/popUpDeleteSuccess";
@@ -32,7 +32,8 @@ export const MataKuliahSection = () => {
   const [isModalBerhasilOpen, setIsModalBerhasilOpen] = useRecoilState(modalBerhasil);
   const [isModalConfirmOpen, setIsModalConfirmOpen] = useRecoilState(modalConfirmation);
   const [isModalDeleteOpen, setIsModalDeleteOpen] = useRecoilState(modalDelete);
-  const [majorId, setMajorId] = useState("");
+
+  const [filterData,setFilterData]=useState<TSubjectItem[]>([])
   const [subjectId, setSubjectId] = useState("");
   const [isModalEditOpen, setIsModalEditOpen] = useRecoilState(modalEdit);
   const [isModalEditSuccessOpen, setIsModalEditSuccessOpen] =
@@ -67,11 +68,14 @@ const defaultDataOptions = ["Major Name"];
 
   const { setMajorData, getMajorData } = useMajorData();
   const { data: majorData, refetch: refecthMajor, isLoading: isLoadingMajor } = useGetAllMajor();
-
+  const defaultId = majorData?.data[0].id
+  const [majorId, setMajorId] = useState<any>(defaultId);
+  console.log(defaultId)
   useEffect(() => {
     setMajorData(majorData as any);
   }, [majorData, setMajorData]);
 
+  
 
   
   const { setSubjectData, getSubjectData } = useSubjectData();
@@ -129,15 +133,21 @@ const defaultDataOptions = ["Major Name"];
       // };
 
       const handleMajorFilter = async (majorName: string) => {
+        // Cari major yang dipilih berdasarkan nama
         const selectedMajor = majorData?.data.find((major) => major.name === majorName);
+      
         if (selectedMajor) {
           setMajorId(selectedMajor.id);
-          // handleFacultyFilter(selectedFaculty.id);
+          const filteredSubjects = getSubjectData?.data.filter((subject) => {
+            return subject.major_id === selectedMajor.id;
+          });
+          setFilterData(filteredSubjects)
           router.push(`?major_id=${selectedMajor.id}`);
-          refecthMajor();
+
         }
       };
-
+      
+console.log(getSubjectData)
       if (isLoadingMajor) {
         return (
           <LoadingSpinner/>
@@ -177,7 +187,7 @@ const defaultDataOptions = ["Major Name"];
           className="rounded-md"
         //   MainTableSort={handleSort}
         >
-          {getSubjectData?.data?.map((data, index) => {
+          {filterData.map((data, index) => {
             const matchingMajor = majorData?.data.find(major => major.id === data.major_id);
             return (
               <tr key={index} className="border-b">

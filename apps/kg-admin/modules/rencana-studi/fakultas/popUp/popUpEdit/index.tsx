@@ -93,7 +93,6 @@ const { control, handleSubmit, formState: { isValid, errors }, reset } = useForm
             required
             variant="md"
             control={control}
-            defaultValue={facultyData.name}
           />
  {!selectedFile ? (
           <UploadField

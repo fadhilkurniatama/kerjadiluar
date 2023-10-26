@@ -69,6 +69,8 @@ export const ModalTambahMatkul = ({majorId}: {majorId : string}) => {
   
 
   const onSubmit = handleSubmit((data) => {
+    console.log(data);
+    
     const formData = new FormData();
     const selectedTeacher = teacherData.find((teacher) => teacher.full_name === data.teacher_name);
     if (selectedTeacher) {
@@ -116,9 +118,10 @@ export const ModalTambahMatkul = ({majorId}: {majorId : string}) => {
   })
 
   const options = teacherData.map((teacher) => ({
-    value: teacher.full_name,
-    label: teacher.full_name,
+    value: teacher.full_name || "Tidak Ada Dosen",
+    label: teacher.full_name || "Tidak Ada Dosen",
   }));
+
   
   return (
     <div className="flex flex-col items-center justify-center pb-4 px-4  w-[500px]">

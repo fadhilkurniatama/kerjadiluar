@@ -10,13 +10,14 @@ import { usePopupDelete } from '../../../hooks/user/deleteuser/hook';
 import Junk from '../../../public/assets/ic-junk.svg';
 import Link from 'next/link';
 import { TUsersItem } from '../type';
+
 export const MahasiswaData: FC = (): ReactElement => {
   const { getDeleteStatus, setDeleteStatus } = usePopupDelete();
   const router = useRouter();
   const { data } = useUser();
   console.log(data?.data?.users);
   const handleEditButton = () => {
-    router.push('user/edituser');
+    router.push('/user/edituser');
   };
 
   return (
@@ -33,15 +34,15 @@ export const MahasiswaData: FC = (): ReactElement => {
           </tr>
           {data?.data?.users
             .filter((user: TUsersItem) => user.role.includes('STUDENT'))
-            .map((user: TUsersItem, i) => (
-              <tr key={user.id}>
-                <td>{i + 1}</td>
+            .map((user: TUsersItem, index) => (
+              <tr key={index}>
+                <td>{index + 1}</td>
                 <td>{user.full_name}</td>
                 <td>{user.role.toLowerCase()}</td>
                 <td>{user.email}</td>
                 <td>
-                  <Link href={`/user/berkas/${user.id}`}>
-                    <span className="text-primary-base font-semibold">
+                  <Link href={`/user/mahasiswa/berkas/${user.id}`}>
+                    <span className="text-primary-base hover:text-primary-500 font-semibold">
                       Lihat Berkas
                     </span>
                   </Link>

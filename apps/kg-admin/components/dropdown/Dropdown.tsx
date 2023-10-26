@@ -19,7 +19,7 @@ const Dropdown = ({
   const handleOptionSelect = (dataOptions: string) => {
     setSelectedOption(dataOptions);
     setIsOpen(false);
-    if (onChange){
+    if (onChange) {
       onChange(dataOptions);
     }
   };

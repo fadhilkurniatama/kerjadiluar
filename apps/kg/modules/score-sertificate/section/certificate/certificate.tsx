@@ -10,12 +10,10 @@ import {
   useGetAllCertificate,
   usePopupCertificate,
 } from '../../../../hooks/score-certificate/hook';
-// import { dataCertif } from '../../constant';
 
 export const CertificateSection = (): ReactElement => {
   const { data } = useGetAllCertificate();
   const dataCertif = data?.data;
-  // console.log(data);
   const [open, setOpen] = useState(false);
   const [filter, setFilter] = useState('SEMUA');
   const { setPopupStatus, getPopupStatus } = usePopupCertificate();
@@ -81,10 +79,14 @@ export const CertificateSection = (): ReactElement => {
         </button>
       </div>
 
-      <div className={'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-[36px] relative mt-4'}>
+      <div
+        className={
+          'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-[36px] relative mt-4 mx-auto'
+        }
+      >
         {filter === 'SEMUA' ? (
-          dataCertif?.length !== 0 && dataCertif !== undefined  ? (
-            dataCertif.map((item: TItemCertificate) => {
+          Array.isArray(dataCertif) && dataCertif.length !== 0 ? (
+            dataCertif?.map((item: TItemCertificate) => {
               return (
                 <div className="lg:col-span-4 w-full h-full" key={item?.id}>
                   <Card
@@ -144,7 +146,7 @@ export const CertificateSection = (): ReactElement => {
               );
             })
           ) : (
-            <div className=" col-span-12 grid place-content-center  ">
+            <div className="md:col-span-12 grid place-content-center  ">
               <Image src={ImageNull} alt="image-null" />
               <p className="text-center text-neutral-900 text-[18px] font-[500] dark:text-white">
                 Kamu belum mempunyai sertifikat
@@ -152,8 +154,10 @@ export const CertificateSection = (): ReactElement => {
             </div>
           )
         ) : dataCertif?.filter((x: any) => x?.type.includes(filter)).length ===
-          0 || dataCertif?.filter((x: any) => x?.type.includes(filter)) === undefined ? (
-          <div className=" col-span-12 grid place-content-center  ">
+            0 ||
+          dataCertif?.filter((x: any) => x?.type.includes(filter)) ===
+            undefined ? (
+          <div className=" md:col-span-12 grid place-content-center  ">
             <Image src={ImageNull} alt="image-null" />
             {filter === 'SUBJECT' ? (
               <p className="text-center text-neutral-900 text-[18px] font-[500] dark:text-white">

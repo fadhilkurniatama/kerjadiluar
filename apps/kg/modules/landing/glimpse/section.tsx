@@ -45,19 +45,20 @@ const GlimpseSection = () => {
             <Button
               type="button"
               onClick={() => setIsHidden(!isHidden)}
-              className="text-white bg-transparent py-3 px-12 text-lg rounded-lg"
+              className="text-blue-base text-white  bg-transparent py-3 px-12 text-lg rounded-lg "
             >
-              Lihat Semua
+              {isHidden ? 'Selengkapnya' : 'Sembunyikan'}
             </Button>
           </div>
         </div>
         <div className="w-full lg:w-1/2 flex justify-center items-center ">
           <Image
-            width={500}
-            height={540}
+            width={0}
+            height={0}
             src="/images/glimpse-image.png"
             alt=""
-            className="lg:w-[500px] lg:h-[540px]"
+            sizes="100vw"
+            style={{ width: '500px', height: 'auto' }}
           />
         </div>
       </div>

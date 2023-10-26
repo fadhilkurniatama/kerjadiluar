@@ -58,8 +58,8 @@ export const EditUser: FC = (): ReactElement => {
       console.log('gagal mengedit');
     }
   });
-  const handleCancelAddUser = () => {
-    router.push('user/mahasiswa');
+  const handleCancelEditUser = () => {
+    router.back();
   };
 
   return (
@@ -99,15 +99,15 @@ export const EditUser: FC = (): ReactElement => {
               <div className="grid grid-cols-2">
                 <div className="py-4 px-4 space-y-3 w-full">
                   <SelectField
-                    placeholder="Pilih pendidikan terakhir"
+                    placeholder="Pilih role"
                     control={control}
-                    label="Pendidikan Terakhir"
+                    label="Role"
                     name="role"
                     required={true}
                     options={DummyRole}
                     variant={'md'}
                     error={errors.role?.message}
-                    styleText="!text-black text-[10px]"
+                    styletext="!text-black text-[10px]"
                   />
                 </div>
               </div>
@@ -116,7 +116,7 @@ export const EditUser: FC = (): ReactElement => {
                 <Button
                   type="button"
                   className="border-2 text-primary-500 px-7 py-3 rounded hover:text-primary-600"
-                  onClick={handleCancelAddUser}
+                  onClick={handleCancelEditUser}
                 >
                   Batal
                 </Button>

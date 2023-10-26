@@ -5,6 +5,8 @@ import { validationSchemaChangePassword } from '../../../../config/validation/pr
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button, TextField } from '@kampus-gratis/components/atoms';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 export const ChangePasswordSection: FC = () => {
   const { mutate, isLoading } = useUpdatePassword();
@@ -14,6 +16,7 @@ export const ChangePasswordSection: FC = () => {
   const {
     control,
     handleSubmit,
+    resetField,
     formState: { isValid, errors },
   } = useForm<ValidationSchema>({
     resolver: zodResolver(validationSchemaChangePassword),
@@ -26,8 +29,50 @@ export const ChangePasswordSection: FC = () => {
   });
 
   const onSubmit = handleSubmit((data) => {
+    const { new_password, old_password } = data;
+    if (new_password === old_password) {
+      toast.error('Password Baru Tidak Boleh Sama', {
+        position: 'top-right',
+        autoClose: 2000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        theme: 'light',
+        progress: undefined,
+      });
+      return;
+    }
     try {
-      mutate(data);
+      mutate(data, {
+        onSuccess: () => {
+          resetField('old_password');
+          resetField('new_password');
+          resetField('new_password_confirmation');
+          toast.success('Berhasil Mengubah Password', {
+            position: 'top-right',
+            autoClose: 2000,
+            hideProgressBar: false,
+            closeOnClick: true,
+            pauseOnHover: true,
+            draggable: true,
+            progress: undefined,
+            theme: 'light',
+          });
+        },
+        onError: (error) => {
+          toast.error(error && 'Kata Sandi Lama Salah', {
+            position: 'top-right',
+            autoClose: 2000,
+            hideProgressBar: false,
+            closeOnClick: true,
+            pauseOnHover: true,
+            draggable: true,
+            theme: 'light',
+            progress: undefined,
+          });
+        },
+      });
     } catch (err) {
       // throw handleError(err);
     }
@@ -84,6 +129,7 @@ export const ChangePasswordSection: FC = () => {
           >
             {isLoading ? 'Loading' : 'Reset Password'}
           </Button>
+          <ToastContainer />
         </section>
       </form>
     </main>

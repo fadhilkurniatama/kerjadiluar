@@ -27,13 +27,12 @@ import { zodResolver } from '@hookform/resolvers/zod';
 
 export const JobDetailModule: FC = (): ReactElement => {
   const params = useParams();
-  console.log(params);
+
   const { id } = params;
-  const { data } = useGetJobById(id);
+  const { data } = useGetJobById(id as string);
 
   const jobDataDetail = data?.data;
 
-  console.log(jobDataDetail);
   const { getPopupStatus, setPopupStatus } = usePopUpJob();
   const { getPopupLetter, setPopupLetter } = usePopUpJobLetter();
 

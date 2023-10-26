@@ -10,5 +10,6 @@ export const useUser = (): UseQueryResult<
   return useQuery({
     queryKey: ['get-userAdmin'],
     queryFn: async () => await userRequest(),
+    staleTime: Infinity,
   });
 };

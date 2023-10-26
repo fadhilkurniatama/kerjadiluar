@@ -13,70 +13,57 @@ export type TChoiceArticleCardProps = {
 
 export type TMetaResponse<T> = {
   meta: {
-      // Define your metadata properties here
-      // For example: totalItems, currentPage, totalPages, etc.
+    // Define your metadata properties here
+    // For example: totalItems, currentPage, totalPages, etc.
   };
   data: T[]; // This is where your array of TArticleItem objects will go
 };
 
-
-
 export type TArticleItem = {
-     
-        id: string;
-        title: string;
-        content: string;
-        thumbnail: string;
-        slug: string;
-        views: number;
-        is_favorite: boolean;
-        category_id: string;
-        author_id: string;
-        created_at: string;
-        tags: Array<{ tag: string }>;
-      
-
+  id: string;
+  title: string;
+  content: string;
+  thumbnail: string;
+  slug: string;
+  views: number;
+  is_favorite: boolean;
+  category_id: string;
+  author_id: string;
+  created_at: string;
+  tags: Array<{ tag: string }>;
 };
 
 export type TArticleResponse = {
   code: number;
   status: string;
   message: string;
-  data,
+  data;
   data: {
-      data: TArticleItem[];
-      page_size: number;
-      total_data: number;
-      current_page: number;
-      max_page: number;
+    data: TArticleItem[];
+    page_size: number;
+    total_data: number;
+    current_page: number;
+    max_page: number;
   };
 };
 
 export type TuseArticleData = {
   getArticleData: TArticleResponse;
   setArticleData: (val: TArticleResponse) => void;
-}
+};
 
 export type TuseArticleFavortieData = {
   getArticleFavoriteData: TArticleResponse;
   setArticleFavoriteData: (val: TArticleResponse) => void;
-}
+};
 
 export type TArticleFavoritePayload = {
-
   article_id: string;
-}
+};
 
 export type TArticleFavoriteResponse = {
-  code: number
-  status: string
-  message: string
-  data:any
-}
-
-
-
-
-
-
-
+  code: number;
+  status: string;
+  message: string;
+  data: any;
+};

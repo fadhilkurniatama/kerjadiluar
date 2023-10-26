@@ -29,10 +29,9 @@ const UserMahasiswaPage = () => {
         <div className="flex">
           <Button
             plus={true}
-            title="Pengguna"
             buttonStyle="flex items-center justify-center bg-primary-base w-full px-3 rounded text-white"
             onClick={() => router.push('/user/tambah-user')}
-          />
+          >Pengguna</Button>
           <Searchbar placeholder="Cari Pengguna" />
         </div>
       </div>

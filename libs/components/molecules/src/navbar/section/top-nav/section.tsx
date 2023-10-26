@@ -50,6 +50,16 @@ export const TopNav: FC<TNavbarProps> = ({
             priority
           />
         </Link>
+        {/* <div className="pl-8">
+          <ul className="hidden lg:flex gap-x-6 text-[#545559] font-[500]">
+            <li>
+              <Link href={"#"}>Beranda</Link>
+            </li>
+            <li>Tentang</li>
+            <li>Program</li>
+            <li>Layanan</li>
+          </ul>
+        </div> */}
         {session && props?.bottomNavRules?.includes(pathname) && (
           <NavMenuDropDown
             bottomNavItems={props.bottomNavItems}
@@ -72,18 +82,18 @@ export const TopNav: FC<TNavbarProps> = ({
             })}
           </div>
         ) : null}
-        {withSearch ? (
+        {/* {withSearch ? (
           <SearchInput
             value={getSearchingKeyword}
             onChange={(e) => {
               setSearchingKeyword(e.target.value);
             }}
           />
-        ) : null}
+        ) : null} */}
         <NavbarFeatureMenu features={props.features} />
         {session ? (
           <>
-            <NavbarNotification />
+            {/* <NavbarNotification /> */}
             <NavbarUserMenu
               userData={{
                 full_name: userData?.full_name,

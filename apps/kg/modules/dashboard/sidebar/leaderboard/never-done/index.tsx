@@ -11,6 +11,10 @@ export const LeaderboardNeverDone: FC = (): ReactElement => {
           height={200}
           alt="leaderBoard"
           className="mx-auto"
+          style={{
+            width: '200px',
+            height: '200px',
+          }}
         />
         <p className="text-center text-neutral-900 text-sm my-3 px-10 lg:px-20">
           Opps.. Kamu <span className="font-bold underline">belum pernah</span>{' '}

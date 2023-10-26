@@ -1,7 +1,7 @@
 import { TButton } from '../../types';
 import React from 'react';
 
-const Button = ({ title, buttonStyle, plus, onClick }: TButton) => {
+const Button = ({ buttonStyle, plus, onClick, children }: TButton) => {
   return (
     <button
       className={`${buttonStyle} flex ${plus ? 'gap-2 items-center' : 'gap-0'}`}
@@ -12,7 +12,7 @@ const Button = ({ title, buttonStyle, plus, onClick }: TButton) => {
       ) : (
         <span></span>
       )}
-      {title}
+      {children}
     </button>
   );
 };

@@ -1,3 +1,5 @@
+'use client';
+
 import { FC, ReactElement, useEffect } from 'react';
 import {
   usePrivateInformationStatus,
@@ -13,9 +15,8 @@ export const Stepper: FC = (): ReactElement => {
   const { getFileStatus, setFileStatus } = useFileInformationStatus();
   const { data } = useGetAllAdministration();
   const getAll = data?.data;
-  // console.log('cek all adm: ', getAll);
   useEffect(() => {
-    if (getAll?.status === 'PENDING') {
+    if (getAll?.status === 'PENDING' || getAll?.status === 'ACCEPTED') {
       setPrivateStatus(true);
       setJobStatus(true);
       setFileStatus(true);

@@ -8,7 +8,6 @@ import { Card } from '@kampus-gratis/components/molecules';
 export const ChoiceFaculty: FC = () => {
   const { data } = useFaculty();
   const facultyData = data?.data;
-  // console.log(facultyData);
 
   return (
     <main className="py-2 px-6 md:px-14 lg:px-16 bg-neutral-50 min-h-[220vh] w-full overflow-hidden">
@@ -33,7 +32,7 @@ export const ChoiceFaculty: FC = () => {
                 {facultyData?.map((x, i) => (
                   <Card
                     key={i}
-                    href={`/rencana-studi/${x.slug}/${x.id}`}
+                    href={`/rencana-studi/${x.id}`}
                     className="px-3 rounded-lg "
                     imgStyle="rounded-lg"
                     hasImage={true}

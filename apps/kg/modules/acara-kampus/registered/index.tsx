@@ -11,7 +11,6 @@ import ImageEventList from '../../../assets/icons/ic-img-eventlist.svg';
 export const RegisteredEvent: FC = (): ReactElement => {
   const { data } = useGetEventRegistered();
   const eventListData = data?.data;
-  console.log(eventListData);
 
   return (
     <Fragment>

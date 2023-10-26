@@ -13,7 +13,6 @@ import { DiscussionRoomIcon } from './assets/icons/ic-disccussion-room';
 import { CareerPlanIcon } from './assets/icons/ic-career-plan';
 import { ConsultationIcon } from './assets/icons/ic-consultation';
 import { WorkOpportunityIcon } from './assets/icons/ic-work';
-import Logo from './logo.svg';
 
 import { TbCategory2 } from 'react-icons/tb';
 import { Navbar } from '@kampus-gratis/components/molecules';
@@ -49,8 +48,8 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
 
   const _pop_up_menu = [
     {
-      name: 'Dashboard',
-      onClick: () => router.push('/dashboard'),
+      name: 'Beranda',
+      onClick: () => router.push('/beranda'),
       icon: <MdDashboard size={20} className="text-primary-base" />,
     },
     {
@@ -78,8 +77,8 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
 
   const _bottom_nav_items = [
     {
-      name: 'Dashboard',
-      link: '/dashboard',
+      name: 'Beranda',
+      link: '/beranda',
     },
     {
       name: 'Studi Ku',
@@ -123,7 +122,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
   ];
 
   const _nav_rules = [
-    '/dashboard',
+    '/beranda',
     '/studi-ku',
     '/penugasan',
     '/rencana-studi',
@@ -154,7 +153,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         mobileMenuItems={_mobile_menu_item}
         items={_pop_up_menu}
         features={_features}
-        logo={Logo}
+        logo={'/images/logo-kg-new.svg'}
         logoStyle="w-auto h-auto"
         userData={_profile_user}
         bottomNavItems={_bottom_nav_items}

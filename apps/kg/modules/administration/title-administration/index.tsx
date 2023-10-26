@@ -1,3 +1,5 @@
+'use client';
+
 import { useGetAllAdministration } from '../../../hooks/administration/hook';
 import React, { FC, ReactElement } from 'react';
 import { RiErrorWarningFill } from 'react-icons/ri';
@@ -18,7 +20,12 @@ export const TitleAdministration: FC = (): ReactElement => {
             getAdministrationStatus?.status ===
             AdministrationStatus.NotSubmitted
               ? 'bg-yellow-100'
-              : 'bg-primary-100'
+              : getAdministrationStatus?.status === AdministrationStatus.Pending
+              ? 'bg-primary-100'
+              : getAdministrationStatus?.status ===
+                AdministrationStatus.Accepted
+              ? 'bg-success-100'
+              : 'bg-yellow-100'
           } w-full flex items-center gap-x-4 px-4 py-2.5 rounded-lg`}
         >
           <RiErrorWarningFill
@@ -26,7 +33,13 @@ export const TitleAdministration: FC = (): ReactElement => {
               getAdministrationStatus?.status ===
               AdministrationStatus.NotSubmitted
                 ? 'text-yellow-500'
-                : 'text-primary-500'
+                : getAdministrationStatus?.status ===
+                  AdministrationStatus.Pending
+                ? 'text-primary-500'
+                : getAdministrationStatus?.status ===
+                  AdministrationStatus.Accepted
+                ? 'text-success-500'
+                : 'text-red-500'
             } `}
           />
           <p
@@ -34,11 +47,23 @@ export const TitleAdministration: FC = (): ReactElement => {
               getAdministrationStatus?.status ===
               AdministrationStatus.NotSubmitted
                 ? 'text-yellow-500'
-                : 'text-primary-500'
+                : getAdministrationStatus?.status ===
+                  AdministrationStatus.Pending
+                ? 'text-primary-500'
+                : getAdministrationStatus?.status ===
+                  AdministrationStatus.Accepted
+                ? 'text-success-500'
+                : 'text-red-500'
             } `}
           >
-            {getAdministrationStatus?.status === AdministrationStatus.Pending
+            {getAdministrationStatus?.status ===
+            AdministrationStatus.NotSubmitted
+              ? 'Kamu harus mengisi administrasi untuk bisa mengambil rencana studi.'
+              : getAdministrationStatus?.status === AdministrationStatus.Pending
               ? 'Menunggu Persetujuan Approve'
+              : getAdministrationStatus?.status ===
+                AdministrationStatus.Accepted
+              ? 'Kamu sudah bisa mengambil rencana studi.'
               : 'Kamu harus mengisi administrasi untuk bisa mengambil rencana studi.'}
           </p>
         </div>

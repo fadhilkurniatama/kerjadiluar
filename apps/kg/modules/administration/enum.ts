@@ -1,5 +1,5 @@
 export enum AdministrationStatus {
-    "NotSubmitted" = "NOT-SUBMITTED",
-    "Pending" = "PENDING",
-  }
-  
+  'NotSubmitted' = 'NOT-SUBMITTED',
+  'Pending' = 'PENDING',
+  'Accepted' = 'ACCEPTED',
+}

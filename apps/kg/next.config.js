@@ -7,6 +7,7 @@ const { composePlugins, withNx } = require('@nx/next');
  * @type {import('@nx/next/plugins/with-nx').WithNxOptions}
  **/
 const nextConfig = {
+  reactStrictMode: false,
   nx: {
     // Set this to true if you would like to use SVGR
     // See: https://github.com/gregberge/svgr
@@ -20,9 +21,9 @@ const nextConfig = {
       'lh3.googleusercontent.com',
       'picsum.photos',
       'images.unsplash.com',
+      'i.ytimg.com',
     ],
   },
-  reactStrictMode: false,
 };
 
 const plugins = [

@@ -1,5 +1,11 @@
-import { TButton } from '../../types';
 import React from 'react';
+
+type TButton = {
+  title: string;
+  buttonStyle: string;
+  plus?: boolean;
+  onClick?: () => void;
+};
 
 const ButtonPlus = ({ title, buttonStyle, plus, onClick }: TButton) => {
   return (

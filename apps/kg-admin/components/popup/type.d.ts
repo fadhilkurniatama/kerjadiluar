@@ -1,3 +1,5 @@
+import { MouseEventHandler } from 'react';
+
 export type TModalProps = {
   title?: string;
   children: ReactNode;
@@ -5,9 +7,9 @@ export type TModalProps = {
   hasButton?: boolean;
   hasImage?: boolean;
   lookup: boolean;
-  withClose?: boolean;
   widthModal?: string;
-  onClose?: MouseEventHandler<HTMLDivElement | HTMLSpanElement | SVGElement>;
+  onClose?: MouseEventHandler<HTMLDivElement | HTMLSpanElement>;
+  withClose?: boolean;
 };
 
 export type TPopupModalProps = {

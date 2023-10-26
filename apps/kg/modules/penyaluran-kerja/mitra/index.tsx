@@ -12,7 +12,6 @@ export const MitraPenyaluranKerja: FC = (): ReactElement => {
   const page = searchParams.get('page') || '1';
   const { data } = useGetJob(page);
   const jobListData = data?.data;
-  console.log(jobListData);
 
   const router = useRouter();
   useEffect(() => {

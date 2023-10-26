@@ -98,6 +98,8 @@ export type TDashboardAssignment = {
   progress_type: string;
   progress_timestamp_submitted: string;
   progress_deadline: string;
+  subject_id: string;
+  subject_name: string;
 };
 
 export type TDashboardCalendar = {
@@ -165,25 +167,6 @@ export type TProgressReturnTypes = {
   setProgress: (val: Array<Progress>) => void;
   getProgress: Array<Progress>;
 };
-
-type TCalendarItems = {
-  type: string;
-  id: string;
-  startAt: string;
-  endAt: string;
-  summary: string;
-  color: string;
-  allDay: boolean;
-};
-
-type TCalendar = {
-  code: number;
-  status: string;
-  message: string;
-  data: TCalendarItems[];
-};
-
-export type TCalendarResponse = TMetaResponse<TCalendar>;
 
 export type TFilteredCalendar = {
   date: Date;

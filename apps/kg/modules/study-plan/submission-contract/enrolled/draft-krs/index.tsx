@@ -13,6 +13,8 @@ import Image from 'next/image';
 import { FC, Fragment, MouseEventHandler, useState } from 'react';
 import { MdDelete } from 'react-icons/md';
 import { Subject } from '../../../../../types/study-plan';
+import { toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 export type MoveProps = {
   onClick: MouseEventHandler<HTMLButtonElement>;
@@ -39,16 +41,15 @@ export const DrafContractModule: FC<MoveProps> = ({ onClick, onMove, id }) => {
 
   let totalCredit = 0;
   let totalSubject = 0;
-  // console.log(subjectData);
 
   const filteredSubjectData = subjectData?.filter((x) => x.status === 'DRAFT');
 
   return (
     <>
       <div className="mx-auto md:w-full">
-        <div className="flex  my-6">
+        <div className="flex  my-6 overflow-auto">
           {/* thead⬇️⬇️⬇️⬇️ */}
-          <div className="grid grid-cols-12 overflow-auto whitespace-nowrap mx-auto border border-[#E5E5E5] rounded-lg divide-neutral-400 dark:divide-gray-700 w-full text-[16px]">
+          <div className="min-w-[800px] grid grid-cols-12 overflow-auto whitespace-nowrap mx-auto border border-[#E5E5E5] rounded-lg divide-neutral-400 dark:divide-gray-700 w-full text-[16px]">
             <div className="bg-gray-100 text-center md:text-[16px] rounded-md p-3 font-semibold col-span-1 lg:text-[16px] text-[12px] dark:bg-transparent">
               No.
             </div>
@@ -70,9 +71,6 @@ export const DrafContractModule: FC<MoveProps> = ({ onClick, onMove, id }) => {
               Tindakan
             </div>
             {filteredSubjectData?.map((x, i: number) => {
-              // let num = 1;
-              console.log(x);
-
               totalCredit += x.credit;
               totalSubject += 1;
               return (
@@ -97,7 +95,7 @@ export const DrafContractModule: FC<MoveProps> = ({ onClick, onMove, id }) => {
                         width={60}
                         height={60}
                       />
-                      <div className="flex flex-col w-full truncate text-ellipsis">
+                      <div className="flex flex-col w-full truncate whitespace-normal">
                         <h1 className="font-bold text-start ">{x.name}</h1>
                         <p className="text-gray-400 text-start">
                           {x.enrolled_count} Mahasiswa terdaftar
@@ -164,7 +162,6 @@ export const DrafContractModule: FC<MoveProps> = ({ onClick, onMove, id }) => {
                                 setPopupStatus(false);
                               },
                             });
-                            // console.log(subject);
                           }}
                           type={'button'}
                         >
@@ -241,8 +238,19 @@ export const DrafContractModule: FC<MoveProps> = ({ onClick, onMove, id }) => {
                     setPopUpSend(false);
                     setPopupSuccess(true);
                   },
+                  onError: (error) => {
+                    toast.error(error?.response?.data?.message as string, {
+                      position: 'top-right',
+                      autoClose: 5000,
+                      hideProgressBar: false,
+                      closeOnClick: true,
+                      pauseOnHover: true,
+                      draggable: true,
+                      progress: undefined,
+                      theme: 'light',
+                    });
+                  },
                 });
-                // console.log(subject);
               }}
             >
               Lanjut
@@ -264,6 +272,7 @@ export const DrafContractModule: FC<MoveProps> = ({ onClick, onMove, id }) => {
               className="w-[230px] h-[56px] border-[#106FA4] border-2 rounded-[8px] text-[#106FA4] "
               onClick={(e) => {
                 setPopupAdd(false);
+                setPopupSuccess(false);
                 onMove(e);
               }}
               type={'button'}

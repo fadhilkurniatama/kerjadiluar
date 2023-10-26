@@ -39,11 +39,11 @@ export const validationSchemaJobsInformation = z.object({
     .min(1, { message: 'Pekerjaan sendiri harus diisi' }),
 });
 
-const MAX_FILE_SIZE = 3000000;
+const MAX_FILE_SIZE = 2000000;
 const ACCEPTED_IMAGE_TYPES = [
   'image/jpeg',
   'image/jpg',
-  'image/webp',
+  'image/png',
   'application/pdf',
 ];
 const ACCEPTED_PDF_TYPES = ['application/pdf'];
@@ -58,11 +58,11 @@ export const validationSchemaFileInformation = z.object({
     .refine(
       (files: File[]) =>
         files !== undefined && files?.[0]?.size <= MAX_FILE_SIZE,
-      'Ukuran maksimun adalah 3mb.'
+      'Ukuran maksimun adalah 2mb.'
     )
     .refine(
       (files: File[]) => ACCEPTED_IMAGE_TYPES.includes(files?.[0].type),
-      'hanya menerima .jpg, .jpeg, dan .webp.'
+      'hanya menerima .jpg, .jpeg, dan .png.'
     ),
   diploma_certificate: z
     .any()
@@ -73,7 +73,7 @@ export const validationSchemaFileInformation = z.object({
     .refine(
       (files: File[]) =>
         files !== undefined && files?.[0]?.size <= MAX_FILE_SIZE,
-      'Ukuran maksimun adalah 3mb.'
+      'Ukuran maksimun adalah 2mb.'
     )
     .refine(
       (files: File[]) => ACCEPTED_PDF_TYPES.includes(files?.[0].type),
@@ -88,11 +88,11 @@ export const validationSchemaFileInformation = z.object({
     .refine(
       (files: File[]) =>
         files !== undefined && files?.[0]?.size <= MAX_FILE_SIZE,
-      'Ukuran maksimun adalah 3mb.'
+      'Ukuran maksimun adalah 2mb.'
     )
     .refine(
       (files: File[]) => ACCEPTED_IMAGE_TYPES.includes(files?.[0].type),
-      'hanya menerima .jpg, .jpeg, dan .webp.'
+      'hanya menerima .jpg, .jpeg, dan .png.'
     ),
   photo: z
     .any()
@@ -103,11 +103,11 @@ export const validationSchemaFileInformation = z.object({
     .refine(
       (files: File[]) =>
         files !== undefined && files?.[0]?.size <= MAX_FILE_SIZE,
-      'Ukuran maksimun adalah 3mb.'
+      'Ukuran maksimun adalah 2mb.'
     )
     .refine(
       (files: File[]) => ACCEPTED_IMAGE_TYPES.includes(files?.[0].type),
-      'hanya menerima .jpg, .jpeg, dan .webp.'
+      'hanya menerima .jpg, .jpeg, dan .png.'
     ),
   transcript: z
     .any()
@@ -118,7 +118,7 @@ export const validationSchemaFileInformation = z.object({
     .refine(
       (files: File[]) =>
         files !== undefined && files?.[0]?.size <= MAX_FILE_SIZE,
-      'Ukuran maksimun adalah 3mb.'
+      'Ukuran maksimun adalah 2mb.'
     )
     .refine(
       (files: File[]) => ACCEPTED_PDF_TYPES.includes(files?.[0].type),
@@ -133,7 +133,7 @@ export const validationSchemaFileInformation = z.object({
     .refine(
       (files: File[]) =>
         files !== undefined && files?.[0]?.size <= MAX_FILE_SIZE,
-      'Ukuran maksimun adalah 3mb.'
+      'Ukuran maksimun adalah 2mb.'
     )
     .refine(
       (files: File[]) => ACCEPTED_PDF_TYPES.includes(files?.[0].type),

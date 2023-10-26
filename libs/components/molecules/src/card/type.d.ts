@@ -10,7 +10,7 @@ import {
   Ref,
 } from 'react';
 
-export interface CardProps {
+export interface TCardProps {
   className?: string;
   title?: string;
   icon?: ReactNode;

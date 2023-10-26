@@ -61,7 +61,7 @@ const AddUser: FC = (): ReactElement => {
   });
 
   const handleCancelAddUser = () => {
-    router.push('user/mahasiswa');
+    router.back();
   };
 
   return (
@@ -92,6 +92,8 @@ const AddUser: FC = (): ReactElement => {
                 label={'Email'}
                 name="email"
                 placeholder={'Masukkan Email'}
+                status={errors.email ? 'error' : undefined}
+                message={errors.email?.message}
                 required
               />
             </div>
@@ -105,6 +107,8 @@ const AddUser: FC = (): ReactElement => {
                   label={'Password'}
                   name="password"
                   placeholder={'Masukkan Password'}
+                  status={errors.password ? 'error' : undefined}
+                  message={errors.password?.message}
                   required
                 />
               </div>
@@ -117,6 +121,8 @@ const AddUser: FC = (): ReactElement => {
                   label={'Password'}
                   name="password_confirmation"
                   placeholder={'Masukkan Password'}
+                  status={errors.password_confirmation ? 'error' : undefined}
+                  message={errors.password_confirmation?.message}
                   required
                 />
               </div>
@@ -130,7 +136,7 @@ const AddUser: FC = (): ReactElement => {
                   options={DummyRole}
                   variant={'md'}
                   error={errors.role?.message}
-                  styleText="!text-black text-[10px]"
+                  styletext="!text-black text-[10px]"
                 />
               </div>
             </div>

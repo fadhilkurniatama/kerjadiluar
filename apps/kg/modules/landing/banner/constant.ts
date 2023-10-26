@@ -13,10 +13,10 @@ export const ContentCardBanner: Array<TChoiceBannerCardProps> = [
   },
   {
     title: 'Dapatkan Sertifikat Gratis!',
-    desc: 'Sertifikat Sertifikat Sertifikat Sertifikat Sertifikat',
-    bg: 'bg-blue-base',
+    desc: 'Dapatkan Sertifikat Gratis dan Raih Karir Impianmu',
     color: 'text-white',
-    hidden: '',
+    bg: 'bg-primary-500',
+    hidden: 'hidden',
     src: Card2,
   },
 ];

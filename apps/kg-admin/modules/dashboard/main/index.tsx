@@ -96,6 +96,7 @@ const MainDashboard = () => {
               textCentre={false}
               shadow={true}
               bold={true}
+              onChange={() => ''}
             />
           </div>
           <div className="relative bg-white h-full rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.12)]">
@@ -203,7 +204,7 @@ const MainDashboard = () => {
                 .map((mk: TSubjectItem, index: number) => (
                   <Matakuliah
                     key={index}
-                    image={mk.thumbnail}
+                    image={mk.thumbnail as File}
                     total_student={mk.credit}
                     title={mk.name}
                     desc={mk.description}

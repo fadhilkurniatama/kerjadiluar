@@ -42,22 +42,23 @@ export const SubmissionContractTable: FC<MoveProps> = ({
   const filteredSubjectData = subjectData?.filter(
     (x) => x.status === 'AVAILABLE'
   );
+
+  let totalCredit = 0;
+
   return (
     <>
       <div className="mx-auto md:w-full">
-        <div className="flex my-6">
+        <div className="flex my-6 overflow-auto">
           {/* thead⬇️⬇️⬇️⬇️ */}
-          <div className="grid grid-cols-12 overflow-auto whitespace-nowrap mx-auto border border-[#E5E5E5] rounded-lg divide-neutral-400 dark:divide-gray-700 w-full text-[16px]">
+          <div className="min-w-[800px] grid grid-cols-12 overflow-auto whitespace-nowrap mx-auto border border-[#E5E5E5] rounded-lg divide-neutral-400 dark:divide-gray-700 w-full text-[16px]">
             <div className="bg-gray-100 text-center md:text-[16px] rounded-md p-3 font-semibold col-span-1 lg:text-[16px] text-[12px] dark:bg-transparent">
               No.
             </div>
             <div className="lg:flex md:flex md:gap-[4px] md:text-[16px] lg:gap-[4px] bg-gray-100 lg:text-start text-center py-3 font-semibold col-span-6 lg:text-[16px] text-[12px] dark:bg-transparent">
-              <p>Mata</p>
-              <p> Kuliah</p>
+              Mata Kuliah
             </div>
             <div className="lg:flex md:flex md:gap-[4px] md:text-[16px] lg:gap-[4px] bg-gray-100 lg:text-start text-center py-3 font-semibold col-span-1 lg:text-[16px] text-[12px] dark:bg-transparent">
-              <p>Kode </p>
-              <p>Matkul</p>
+              Kode Matkul
             </div>
             <div className="bg-gray-100 lg:text-start text-center py-3 font-semibold col-span-1 lg:text-[16px] text-[12px] dark:bg-transparent">
               SKS
@@ -69,6 +70,7 @@ export const SubmissionContractTable: FC<MoveProps> = ({
               Tindakan
             </div>
             {filteredSubjectData?.map((x, i: number) => {
+              totalCredit += x.credit;
               // let num = 1;
               return (
                 <Fragment key={i}>
@@ -83,7 +85,7 @@ export const SubmissionContractTable: FC<MoveProps> = ({
                   <div
                     className={`border-t border-[#E5E5E5] ${
                       i % 2 != 0 && 'bg-[#F5F5F5]'
-                    } dark:divide-gray-700 col-span-6 lg:text-[16px] md:text-[16px] text-[12px] flex items-center justify-center`}
+                    } dark:divide-gray-700 col-span-6 lg:text-[16px] md:text-[16px] text-[12px] flex items-center justify-center whitespace-normal`}
                   >
                     <div className="w-full p-4 flex flex-col lg:flex-row  lg:justify-center lg:gap-4">
                       <Image
@@ -92,7 +94,7 @@ export const SubmissionContractTable: FC<MoveProps> = ({
                         width={60}
                         height={60}
                       />
-                      <div className="flex flex-col w-full truncate text-ellipsis">
+                      <div className="flex flex-col w-full truncate whitespace-normal">
                         <h1 className="font-bold text-start ">{x.name}</h1>
                         <p className="text-gray-400 text-start">
                           {x.enrolled_count} Mahasiswa terdaftar
@@ -128,7 +130,6 @@ export const SubmissionContractTable: FC<MoveProps> = ({
                   >
                     <button
                       onClick={() => {
-                        // console.log(x);
                         setSubject(x);
                         setPopupStatus(true);
                       }}
@@ -224,7 +225,7 @@ export const SubmissionContractTable: FC<MoveProps> = ({
               className="border-[#E5E5E5] bg-[#F5F5F5]
                    dark:divide-gray-700 col-span-1 lg:text-[16px] md:text-[16px] text-[12px] lg:text-start text-center flex items-center justify-center lg:justify-start"
             >
-              <strong>24 SKS</strong>
+              <strong>{totalCredit} SKS</strong>
             </div>
           </div>
         </div>

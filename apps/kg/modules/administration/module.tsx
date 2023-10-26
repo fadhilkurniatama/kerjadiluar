@@ -1,3 +1,4 @@
+'use client';
 import { FC, ReactElement } from 'react';
 import { administrationBreadCumbs } from './constant';
 import { BreadCrumb } from '../../components/bread-crumb';

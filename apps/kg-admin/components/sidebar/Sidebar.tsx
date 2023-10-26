@@ -125,7 +125,7 @@ const Sidebar: React.FC<{
         <div className="h-max px-3 pt-3 bg-white">
           <div>
             <Image
-              src="/assets/ic-logo.svg"
+              src="/images/dashboard/logo-tap.png"
               alt="logo"
               className="m-6"
               width={100}

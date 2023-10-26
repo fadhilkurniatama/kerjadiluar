@@ -1,6 +1,8 @@
 import './global.css';
 import { Montserrat } from 'next/font/google';
 import { Provider } from './utils/Provider';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 export const metadata = {
   title: 'Welcome to kg-admin',
@@ -19,7 +21,9 @@ export default function RootLayout({
   return (
     <Provider>
       <html lang="en" className={Monst.className}>
-        <body>{children}</body>
+        <body>
+          {children} <ToastContainer />
+        </body>
       </html>
     </Provider>
   );

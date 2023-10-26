@@ -10,6 +10,8 @@ import { ReusableTable } from '../../../components/reusable-table/reusable-table
 import { useGetStudyPlanRequest } from '../../../hooks/pengajuan/krs/hooks';
 import { ModalAcc } from './modalAcc';
 import { ModalPenolakan } from './modalPenolakan';
+import { useRecoilState } from 'recoil';
+import { isSuccessAcc } from '../../../recoil/atoms/pengajuan-krs';
 
 export function useDebounce(
   effect: VoidFunction,
@@ -34,7 +36,6 @@ export const PengajuanKRSModule = () => {
     { name: 'Pengajuan KRS', link: '/pengajuan/krs' },
   ];
   const router = useRouter();
-  const [sortColumn, setSortColumn] = useState<string>('_id');
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
   const [selecteSubjectId, setSelectedSubjectId] = useState<string>('');
   const [selectedStudentId, setSelectedStudentId] = useState<string>('');
@@ -43,6 +44,7 @@ export const PengajuanKRSModule = () => {
   const searchQuery = searchParams.get('search') || '';
   const [sortBy, setSortBy] = useState<string>('');
 
+  const [isAccSuccess, setIsAccSuccess] = useRecoilState(isSuccessAcc);
   const [option, setOption] = useState({
     page: 1,
     search: '',
@@ -52,7 +54,7 @@ export const PengajuanKRSModule = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isReject, setIsReject] = useState(false);
   const [isAccept, setIsAccept] = useState(false);
-  //   const [userData, setUserData] = useState<TUserDataItem[]>([]);
+
   const [deb, setDeb] = useState('');
   useEffect(() => {
     setOption(option);

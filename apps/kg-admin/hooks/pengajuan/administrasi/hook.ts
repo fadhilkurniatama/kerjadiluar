@@ -11,10 +11,13 @@ import {
 } from '../../../types/pengajuan/administrasi/type';
 import { TMetaErrorResponse } from '@kampus-gratis/utils';
 
-export const useGetPengjuanAdm = (): UseQueryResult<TPengajuanAdmResponse> =>
+export const useGetPengjuanAdm = (page: number,
+  search: string,
+  limit: number,
+  sort_by: string): UseQueryResult<TPengajuanAdmResponse> =>
   useQuery({
-    queryKey: ['get-pengajuan-adm-user'],
-    queryFn: async () => await pengajuanAdmGetRequest(),
+    queryKey: ['get-pengajuan-adm-user', page, limit, sort_by],
+    queryFn: async () => await pengajuanAdmGetRequest(page, search, limit, sort_by),
   });
 
 export const useAccPengajuanAdm = (): any => {

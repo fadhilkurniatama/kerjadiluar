@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { DependencyList, useCallback, useEffect, useState } from 'react';
 import Button from '../../../components/button/Button';
 import Searchbar from '../../../components/searchbar/Searchbar';
 import { ReusableTable } from '../../../components/reusable-table/reusable-table';
@@ -11,7 +11,7 @@ import { BsChevronDown } from 'react-icons/bs';
 import Image from 'next/image';
 import { Modal } from '@kampus-gratis/components/molecules';
 import { RxCross1 } from 'react-icons/rx';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import {
   useAccPengajuanAdm,
   useGetPengjuanAdm,
@@ -19,23 +19,38 @@ import {
 } from '../../../hooks/pengajuan/administrasi/hook';
 import { TPengajuanAdm } from '../../../types/pengajuan/administrasi/type';
 import Pagination from '../../../components/pagination';
+import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 
 type CheckboxState = {
   reason: string;
 };
 
-function PengajuanAdmModule() {
-  const { data: pengajuan } = useGetPengjuanAdm();
+export function useDebounce(
+  effect: VoidFunction,
+  dependencies: DependencyList,
+  delay: number
+): void {
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const callback = useCallback(effect, dependencies);
 
-  const dataPengajuan = pengajuan?.data;
-  const dataMeta = pengajuan?.meta;
+  useEffect(() => {
+    const timeout = setTimeout(callback, delay);
+    return () => clearTimeout(timeout);
+  }, [callback, delay]);
+}
+
+function PengajuanAdmModule() {
+  const params = useSearchParams();
+
+  const page = Number(params.get('page')) || 1;
+  const searchQuery = params.get('search') || '';
 
   const [sortColumn, setSortColumn] = useState<string>('_id');
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
 
   const [open, setOpen] = useState(false);
 
-  const [filter, setFilter] = useState('SEMUA');
+  const [filter, setFilter] = useState('');
 
   const [id, setId] = useState('');
   const [role, setRole] = useState('');
@@ -46,7 +61,41 @@ function PengajuanAdmModule() {
   const [checkboxState, setCheckboxState] = useState<CheckboxState>({
     reason: '',
   });
-  // const router = useRouter();
+  const [option, setOption] = useState({
+    page: 1,
+    search: '',
+    limit: 10,
+    filter: '',
+  });
+  const [deb, setDeb] = useState(searchQuery);
+  const router = useRouter();
+
+  const {
+    data: pengajuan,
+    refetch: refetchPengajuan,
+    isLoading,
+  } = useGetPengjuanAdm(
+    option.page,
+    option.search,
+    option.limit,
+    filter
+  );
+
+  const dataPengajuan = pengajuan?.data;
+  const dataMeta = pengajuan?.meta;
+
+  useEffect(() => {
+    setOption(option);
+  }, [option]);
+
+  useDebounce(
+    () => {
+      setOption((prev) => ({ ...prev, search: deb, page: 1 }));
+      router.replace(`/pengajuan/administrasi?page=1&search=${deb}`);
+    },
+    [deb],
+    700
+  );
 
   const { mutate: mutateAcc } = useAccPengajuanAdm();
   const { mutate: mutateReject } = useRejectPengajuanAdm(id, role);
@@ -112,6 +161,16 @@ function PengajuanAdmModule() {
     });
   };
 
+  const handlePageChange = async (page: number) => {
+    window.scrollTo(0, 0);
+    refetchPengajuan();
+    router.push(`/pengajuan/administrasi?page=${page}`);
+  };
+
+  if (isLoading) {
+    return <LoadingSpinner />;
+  }
+
   return (
     <>
       <div className="flex justify-between w-full pt-3">
@@ -128,15 +187,19 @@ function PengajuanAdmModule() {
               <BsChevronDown className="text-primary-base" />
             </div>
             {open && (
-              <div className="flex justify-end container mt-[10px] z-[9000] absolute w-[150px] left-0 -bottom-32 ease-in-out ">
-                <div className="w-[160px] h-[114px] rounded-[8px] text-center overflow-hidden shadow-2xl">
+              <div className="flex justify-end container mt-[10px] z-[9000] absolute w-[150px] left-0 -bottom-[10rem] ease-in-out ">
+                <div className="w-[160px] h-[150px] rounded-[8px] text-center overflow-hidden shadow-2xl">
                   <button
+                    onClick={() => {
+                      setFilter('');
+                      refetchPengajuan();
+                      router.push(`/pengajuan/administrasi?page=1`);
+                    }}
                     className="flex justify-start h-[38px] relative hover:bg-neutral-100 w-full bg-white "
-                    onClick={() => setFilter('SEMUA')}
                   >
                     <div
                       className={`h-full w-[5px] ${
-                        filter == 'SEMUA' ? 'bg-primary-base' : 'bg-white'
+                        filter == '' ? 'bg-primary-base' : 'bg-white'
                       } absolute left-0 overflow-hidden hover:bg-neutral-100`}
                     ></div>
                     <p className="text-[#262626] text-[14px] my-auto ml-3">
@@ -145,11 +208,32 @@ function PengajuanAdmModule() {
                   </button>
                   <button
                     className="flex justify-start h-[38px] relative hover:bg-neutral-100 w-full bg-white "
-                    onClick={() => setFilter('ACCEPT')}
+                    onClick={() => {
+                      setFilter('PENDING');
+                      refetchPengajuan();
+                      router.push(`/pengajuan/administrasi?page=1`);
+                    }}
                   >
                     <div
                       className={`h-full w-[5px] ${
-                        filter == 'ACCEPT' ? 'bg-primary-base' : 'bg-white'
+                        filter == 'PENDING' ? 'bg-primary-base' : 'bg-white'
+                      } absolute left-0 overflow-hidden hover:bg-neutral-100`}
+                    ></div>
+                    <p className="text-[#262626] text-[14px] my-auto ml-3">
+                      Belum Di Submit
+                    </p>
+                  </button>
+                  <button
+                    className="flex justify-start h-[38px] relative hover:bg-neutral-100 w-full bg-white "
+                    onClick={() => {
+                      setFilter('ACCEPTED');
+                      refetchPengajuan();
+                      router.push(`/pengajuan/administrasi?page=1`);
+                    }}
+                  >
+                    <div
+                      className={`h-full w-[5px] ${
+                        filter == 'ACCEPTED' ? 'bg-primary-base' : 'bg-white'
                       } absolute left-0 overflow-hidden hover:bg-neutral-100`}
                     ></div>
                     <p className="text-[#262626] text-[14px] my-auto ml-3">
@@ -158,11 +242,15 @@ function PengajuanAdmModule() {
                   </button>
                   <button
                     className="flex justify-start h-[38px] relative hover:bg-neutral-100 w-full bg-white "
-                    onClick={() => setFilter('REJECT')}
+                    onClick={() => {
+                      setFilter('REJECTED');
+                      refetchPengajuan();
+                      router.push(`/pengajuan/administrasi?page=1`);
+                    }}
                   >
                     <div
                       className={`h-full w-[5px] ${
-                        filter == 'REJECT' ? 'bg-primary-base' : 'bg-white'
+                        filter == 'REJECTED' ? 'bg-primary-base' : 'bg-white'
                       } absolute left-0 overflow-hidden`}
                     ></div>
                     <p className="text-[#262626] text-[14px] my-auto ml-3">
@@ -173,7 +261,11 @@ function PengajuanAdmModule() {
               </div>
             )}
           </button>
-          <Searchbar placeholder="search" />
+          <Searchbar
+            placeholder="Cari"
+            value={deb}
+            onChange={(e) => setDeb(e.target.value)}
+          />
         </div>
       </div>
       <div className="bg-white p-5 shadow-lg rounded-lg mt-5">
@@ -185,173 +277,86 @@ function PengajuanAdmModule() {
           className="rounded-md"
           MainTableSort={handleSort}
         >
-          {filter === 'SEMUA'
-            ? dataPengajuan?.map((data: TPengajuanAdm, index: number) => {
-                return (
-                  <>
-                    <tr key={index} className="border-b ">
-                      <td className="text-center">
-                        <div className="flex justify-center items-center py-2">
-                          {index + 1}
-                        </div>
-                      </td>
-                      <td>
-                        <div className="flex justify-center items-center py-2">
-                          {data?.user_administration?.full_name}
-                        </div>
-                      </td>
-                      <td>
-                        <div className="flex justify-center items-center py-2">
-                          {data?.user_administration?.created_at.slice(0, 10)}
-                        </div>
-                      </td>
-                      <td>
-                        <div className="flex justify-center items-center py-2">
-                          {data?.user_administration?.email}
-                        </div>
-                      </td>
-                      <td>
-                        <div className="flex justify-center items-center py-2 text-secondary-600 hover:underline">
-                          <Link
-                            href={`/pengajuan/administrasi/informasi-diri/${data?.id}`}
-                          >
-                            <h3 className="text-primary-base">Lihat Berkas</h3>
-                          </Link>
-                        </div>
-                      </td>
-                      <td>
-                        <div
-                          className={`rounded-lg p-1 text-center w-full ${
-                            data.status === 'ACCEPTED'
-                              ? 'bg-green-100 text-green-600'
-                              : data.status === 'REJECTED'
-                              ? 'bg-red-100 text-red-600'
-                              : 'bg-yellow-100 text-yellow-600'
-                          }`}
-                        >
-                          {data.status}
-                        </div>
-                      </td>
-                      <td>
-                        <div
-                          className={`${
-                            data?.status === 'ACCEPTED' ||
-                            data?.status === 'REJECTED'
-                              ? 'hidden'
-                              : 'flex justify-center items-center gap-2'
-                          }`}
-                        >
-                          <span
-                            onClick={() => {
-                              setAccModal(true);
-                              setId(data?.user_administration.id);
-                            }}
-                            className="cursor-pointer"
-                          >
-                            <IconAccept />
-                          </span>
-                          <span
-                            onClick={() => {
-                              setRejectModal(true);
-                              setId(data?.user_administration.id);
-                              setRole(data?.type);
-                            }}
-                            className="cursor-pointer"
-                          >
-                            <IconReject />
-                          </span>
-                        </div>
-                      </td>
-                    </tr>
-                  </>
-                );
-              })
-            : dataPengajuan
-                ?.filter((data: TPengajuanAdm) =>
-                  data?.status?.includes(filter)
-                )
-                .map((data: TPengajuanAdm, index: number) => {
-                  return (
-                    <>
-                      <tr key={index} className="border-b ">
-                        <td className="text-center">
-                          <div className="flex justify-center items-center py-2">
-                            {index + 1}
-                          </div>
-                        </td>
-                        <td>
-                          <div className="flex justify-center items-center py-2">
-                            {data?.user_administration?.full_name}
-                          </div>
-                        </td>
-                        <td>
-                          <div className="flex justify-center items-center py-2">
-                            {data?.user_administration?.created_at.slice(0, 10)}
-                          </div>
-                        </td>
-                        <td>
-                          <div className="flex justify-center items-center py-2">
-                            {data?.user_administration?.email}
-                          </div>
-                        </td>
-                        <td>
-                          <div className="flex justify-center items-center py-2 text-secondary-600 hover:underline">
-                            <Link
-                              href={`/pengajuan/administrasi/informasi-diri/${data?.id}`}
-                            >
-                              <h3 className="text-primary-base">
-                                Lihat Berkas
-                              </h3>
-                            </Link>
-                          </div>
-                        </td>
-                        <td>
-                          <div
-                            className={`rounded-lg p-1 text-center w-full ${
-                              data.status === 'ACCEPTED'
-                                ? 'bg-green-100 text-green-600'
-                                : data.status === 'REJECTED'
-                                ? 'bg-red-100 text-red-600'
-                                : 'bg-yellow-100 text-yellow-600'
-                            }`}
-                          >
-                            {data.status}
-                          </div>
-                        </td>
-                        <td>
-                          <div
-                            className={`${
-                              data?.status === 'ACCEPTED' ||
-                              data?.status === 'REJECTED'
-                                ? 'hidden'
-                                : 'flex justify-center items-center gap-2'
-                            }`}
-                          >
-                            <span
-                              onClick={() => {
-                                setAccModal(true);
-                                setId(data?.user_administration.id);
-                              }}
-                              className="cursor-pointer"
-                            >
-                              <IconAccept />
-                            </span>
-                            <span
-                              onClick={() => {
-                                setRejectModal(true);
-                                setId(data?.user_administration.id);
-                                setRole(data?.type);
-                              }}
-                              className="cursor-pointer"
-                            >
-                              <IconReject />
-                            </span>
-                          </div>
-                        </td>
-                      </tr>
-                    </>
-                  );
-                })}
+          {dataPengajuan?.map((data: TPengajuanAdm, index: number) => {
+            return (
+              <>
+                <tr key={index} className="border-b ">
+                  <td className="text-center">
+                    <div className="flex justify-center items-center py-2">
+                      {index + 1}
+                    </div>
+                  </td>
+                  <td>
+                    <div className="flex justify-center items-center py-2">
+                      {data?.user_administration?.full_name}
+                    </div>
+                  </td>
+                  <td>
+                    <div className="flex justify-center items-center py-2">
+                      {data?.user_administration?.created_at.slice(0, 10)}
+                    </div>
+                  </td>
+                  <td>
+                    <div className="flex justify-center items-center py-2">
+                      {data?.user_administration?.email}
+                    </div>
+                  </td>
+                  <td>
+                    <div className="flex justify-center items-center py-2 text-secondary-600 hover:underline">
+                      <Link
+                        href={`/pengajuan/administrasi/informasi-diri/${data?.id}`}
+                      >
+                        <h3 className="text-primary-base">Lihat Berkas</h3>
+                      </Link>
+                    </div>
+                  </td>
+                  <td>
+                    <div
+                      className={`rounded-lg p-1 text-center w-full ${
+                        data.status === 'ACCEPTED'
+                          ? 'bg-green-100 text-green-600'
+                          : data.status === 'REJECTED'
+                          ? 'bg-red-100 text-red-600'
+                          : 'bg-yellow-100 text-yellow-600'
+                      }`}
+                    >
+                      {data.status}
+                    </div>
+                  </td>
+                  <td>
+                    <div
+                      className={`${
+                        data?.status === 'ACCEPTED' ||
+                        data?.status === 'REJECTED'
+                          ? 'hidden'
+                          : 'flex justify-center items-center gap-2'
+                      }`}
+                    >
+                      <span
+                        onClick={() => {
+                          setAccModal(true);
+                          setId(data?.user_administration.id);
+                        }}
+                        className="cursor-pointer"
+                      >
+                        <IconAccept />
+                      </span>
+                      <span
+                        onClick={() => {
+                          setRejectModal(true);
+                          setId(data?.user_administration.id);
+                          setRole(data?.type);
+                        }}
+                        className="cursor-pointer"
+                      >
+                        <IconReject />
+                      </span>
+                    </div>
+                  </td>
+                </tr>
+              </>
+            );
+          })}
         </ReusableTable>
         {/* Modal Accept */}
         <Modal lookup={accModal}>
@@ -511,9 +516,9 @@ function PengajuanAdmModule() {
           </div>
         </Modal>
         <Pagination
-          currentPage={Number(dataMeta?.current_page)}
+          currentPage={Number(page)}
           totalPages={Number(dataMeta?.max_page)}
-          onPageChange={() => {''}}
+          onPageChange={handlePageChange}
         />
       </div>
     </>

@@ -1,12 +1,12 @@
 import { Fragment } from 'react';
 import Link from 'next/link';
 import { MdChevronRight } from 'react-icons/md';
-import { TBreadCrumbProps } from '@/types';
+import { TBreadCrumbProps } from '../../types';
 
 const Breadcrumb = ({
   items,
   textColor = 'text-[#106FA4]',
-  bgColor = 'bg-white',
+  bgColor = 'bg-neutral-100',
 }: TBreadCrumbProps) => {
   return (
     <div

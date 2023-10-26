@@ -1,4 +1,6 @@
-import { JPGInput } from '@/types';
+'use client';
+
+import { JPGInput } from '../../../types';
 import React, { useState } from 'react';
 
 const InputJPG = ({ id, title, htmlfor }: JPGInput) => {

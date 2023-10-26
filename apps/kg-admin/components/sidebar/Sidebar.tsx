@@ -1,37 +1,128 @@
 'use client';
 
-import { TSidebarProp } from '@/types';
+import { TSidebarProp } from '../../types';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import React, { useState } from 'react';
-import Popover from '@/components/popover/Popover';
+import { logoutRequest } from '../../hooks/auth/request';
+import { useSession } from 'next-auth/react';
+import {
+  MdKeyboardArrowRight,
+  MdKeyboardArrowDown,
+  MdLogout,
+} from 'react-icons/md';
+interface SidebarItem {
+  title: string;
+  path: string;
+  icon?: React.ReactNode;
+  children?: SidebarItem[];
+}
+const SidebarItem: React.FC<{
+  item: SidebarItem;
+  pathname: string;
+  isOpen: boolean;
+  toggleMenu: (path: string) => void;
+}> = ({ item, pathname, isOpen, toggleMenu }) => {
+  const handleClick = () => {
+    toggleMenu(item.path);
+  };
 
-const Sidebar = ({ children, dataSidebar }: TSidebarProp) => {
-  const pathname = usePathname();
-  const [openUser, setOpenUser] = useState(false);
-  const [openPengajuan, setOpenPengajuan] = useState(false);
-  const [openRencanaStudi, setOpenRencanaStudi] = useState(false);
-  const [openNilaiSertif, setOpenNilaiSertif] = useState(false);
-  const [openKonsulLayanan, setOpenKonsulLayanan] = useState(false);
+  const isActive =
+    pathname === item.path || pathname.startsWith(`${item.path}/`);
 
-  const menuUserPopover = ['Mahasiswa', 'Admin'];
-  const menuPengajuanPopover = ['Administrasi', 'KRS', 'Konversi'];
-  const menuRencanaStudiPopover = ['Fakultas', 'Program Studi', 'Mata Kuliah'];
-  const menuNilaiSertifPopover = ['Nilai', 'Sertifikat'];
-  const menuKonsulLayananPopover = ['Konsultasi', 'Layanan'];
-  const activeLink =
-    'flex rounded-md cursor-pointer gap-2 p-2 items-center bg-white text-neutral-600 shadow-[0_8px_30px_rgb(0,0,0,0.12)]';
-  const normalLink =
-    'group flex gap-[6px] rounded-md cursor-pointer p-[8px] items-center text-sm text-neutral-600 hover:bg-primary-base hover:text-white';
+  const itemIsOpen = isActive || (item.children && isOpen);
+
   return (
-    <div className="flex justify-normal w-full">
+    <div key={item.title} className="relative my-1" onClick={handleClick}>
+      {item.children && item.children.length > 0 ? (
+        <div
+          className={`group flex gap-[6px] rounded-md cursor-pointer p-[8px] items-center text-sm ${
+            isActive && 'bg-primary-base text-white'
+          } hover:bg-primary-base hover:text-white text-neutral-600`}
+        >
+          <span className={`p-1 ${isActive ? '!text-white' : ''}`}>
+            {item.icon}
+          </span>
+          <span className="text-md">{item.title}</span>
+          <span className="ml-auto">
+            {itemIsOpen ? <MdKeyboardArrowDown /> : <MdKeyboardArrowRight />}
+          </span>
+        </div>
+      ) : (
+        <Link
+          className={`group flex gap-[6px] rounded-md cursor-pointer p-[8px] items-center text-sm ${
+            isActive
+              ? 'bg-primary-base text-white'
+              : 'hover:bg-primary-base hover:text-white text-neutral-600'
+          }`}
+          href={item.path}
+        >
+          <span className={`p-1 ${isActive ? '!text-white' : ''}`}>
+            {item.icon}
+          </span>
+          <span className="text-md">{item.title}</span>
+        </Link>
+      )}
+      {itemIsOpen && item.children && item.children.length > 0 && (
+        <div className="ml-4">
+          {item.children.map((child) => (
+            <SidebarItem
+              key={child.title}
+              item={child}
+              pathname={pathname}
+              isOpen={isOpen}
+              toggleMenu={toggleMenu}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
+const Sidebar: React.FC<{
+  children: React.ReactNode;
+  dataSidebar: SidebarItem[];
+}> = ({ children, dataSidebar }) => {
+  const pathname = usePathname();
+  const { data } = useSession();
+
+  const [openMenus, setOpenMenus] = useState<Record<string, boolean>>({});
+
+  const toggleMenu = (path: string) => {
+    setOpenMenus((prevState) => ({
+      ...prevState,
+      [path]: !prevState[path],
+    }));
+  };
+
+  return (
+    <div className="flex justify-normal w-full ">
       <aside
         id="separator-sidebar"
-        className="fixed top-0 left-0 z-50 lg:sm:translate-x-0 w-[250px] h-screen transition-transform text-black"
+        className="fixed top-0 left-0 z-50 lg:sm:translate-x-0 w-[250px] h-full transition-transform text-black shadow-[0_8px_30px_rgb(0,0,0,0.12)]"
         aria-label="Sidebar"
+        style={{ overflowY: 'auto' }}
       >
-        <div className="h-screen px-3 py-4 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.12)]">
+        <style>
+          {`
+      #separator-sidebar {
+        /* Sembunyikan scrollbar vertikal */
+        scrollbar-width: thin; /* Firefox */
+        scrollbar-color: transparent transparent; /* Firefox */
+      }
+
+      #separator-sidebar::-webkit-scrollbar {
+        width: 0px; /* Atur lebar scrollbar */
+      }
+
+      #separator-sidebar::-webkit-scrollbar-thumb {
+        background-color: transparent; /* Warna thumb scrollbar */
+      }
+    `}
+        </style>
+        <div className="h-max px-3 pt-3 bg-white">
           <div>
             <Image
               src="/images/dashboard/logo-tap.png"
@@ -41,115 +132,37 @@ const Sidebar = ({ children, dataSidebar }: TSidebarProp) => {
               height={100}
             />
           </div>
+
+          <div
+            onClick={async () => {
+              await logoutRequest({
+                refresh_token: data?.user?.token?.refresh_token as string,
+              });
+            }}
+            className={`group flex gap-[6px] mb-4 rounded-md cursor-pointer p-[8px] items-center hover:bg-primary-300 hover:text-white text-neutral-600`}
+          >
+            <span className={`p-[8px] text-neutral-600 group-hover:text-white`}>
+              <MdLogout size={20} />
+            </span>
+            <span className="text-md font-medium">Logout</span>
+          </div>
+
+          <div className='border-b border border-neutral-200'></div>
+
           <div className="py-4 font-medium w-full">
-            {dataSidebar?.map((x, i) => {
-              const isActive =
-                pathname === x.path || pathname.startsWith(`${x.path}/`);
-              const handleClick = () => {
-                if (x.path === '/user') {
-                  setOpenUser(!openUser);
-                  setOpenPengajuan(false);
-                  setOpenRencanaStudi(false);
-                  setOpenNilaiSertif(false);
-                  setOpenKonsulLayanan(false);
-                } else if (x.path == '/pengajuan') {
-                  setOpenUser(false);
-                  setOpenPengajuan(!openPengajuan);
-                  setOpenRencanaStudi(false);
-                  setOpenNilaiSertif(false);
-                  setOpenKonsulLayanan(false);
-                } else if (x.path === '/rencana-studi') {
-                  setOpenRencanaStudi(!openRencanaStudi);
-                  setOpenUser(false);
-                  setOpenPengajuan(false);
-                  setOpenNilaiSertif(false);
-                  setOpenKonsulLayanan(false);
-                } else if (x.path === '/nilai-sertifikat') {
-                  setOpenNilaiSertif(!openNilaiSertif);
-                  setOpenRencanaStudi(false);
-                  setOpenUser(false);
-                  setOpenPengajuan(false);
-                  setOpenKonsulLayanan(false);
-                } else if (x.path === '/konsultasi-layanan') {
-                  setOpenKonsulLayanan(!openKonsulLayanan);
-                  setOpenRencanaStudi(false);
-                  setOpenNilaiSertif(false);
-                  setOpenUser(false);
-                  setOpenPengajuan(false);
-                }
-              };
-              return (
-                <div key={i} className="relative my-[0.5px]">
-                  {x.title?.includes('User') && (
-                    <>
-                      {openUser && (
-                        <Popover title="User" menus={menuUserPopover} />
-                      )}
-                    </>
-                  )}
-                  {x.title?.includes('Pengajuan') && (
-                    <>
-                      {openPengajuan && (
-                        <Popover
-                          title="Pengajuan"
-                          menus={menuPengajuanPopover}
-                        />
-                      )}
-                    </>
-                  )}
-                  {x.title?.includes('Rencana Studi') && (
-                    <>
-                      {openRencanaStudi && (
-                        <Popover
-                          title="Rencana Studi"
-                          menus={menuRencanaStudiPopover}
-                        />
-                      )}
-                    </>
-                  )}
-                  {x.title?.includes('Nilai dan Sertifikat') && (
-                    <>
-                      {openNilaiSertif && (
-                        <Popover
-                          title="Nilai & Sertifikat"
-                          menus={menuNilaiSertifPopover}
-                        />
-                      )}
-                    </>
-                  )}
-                  {x.title?.includes('Konsultasi & Layanan') && (
-                    <>
-                      {openKonsulLayanan && (
-                        <Popover
-                          title="Konsultasi & Layanan"
-                          menus={menuKonsulLayananPopover}
-                        />
-                      )}
-                    </>
-                  )}
-                  <Link
-                    className={isActive ? activeLink : normalLink}
-                    href={
-                      x.path === '/user' ||
-                      x.path === '/rencana-studi' ||
-                      x.path === '/nilai-sertifikat' ||
-                      x.path === '/konsultasi-layanan' ||
-                      x.path === '/pengajuan'
-                        ? pathname
-                        : x.path
-                    }
-                    onClick={handleClick}
-                  >
-                    <span className="p-1">{x.icon}</span>
-                    <span className="text-md">{x.title}</span>
-                  </Link>
-                </div>
-              );
-            })}
+            {dataSidebar?.map((item) => (
+              <SidebarItem
+                key={item.title}
+                item={item}
+                pathname={pathname}
+                isOpen={openMenus[item.path] || false}
+                toggleMenu={toggleMenu}
+              />
+            ))}
           </div>
         </div>
       </aside>
-      <div className="w-full">{children}</div>
+      <div className="w-full bg-neutral-100">{children}</div>
     </div>
   );
 };

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { TDropdown } from '@/types';
+import { TDropdown } from '../../types';
 
 const Dropdown = ({
   dataOptions,
@@ -10,7 +10,8 @@ const Dropdown = ({
   reverse,
   textCentre,
   shadow,
-  bold
+  bold,
+  onChange,
 }: TDropdown) => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState(placeholder);
@@ -18,15 +19,18 @@ const Dropdown = ({
   const handleOptionSelect = (dataOptions: string) => {
     setSelectedOption(dataOptions);
     setIsOpen(false);
+    if (onChange) {
+      onChange(dataOptions);
+    }
   };
 
   return (
     <div className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`${
-          reverse ? 'flex-row-reverse' : ''
-        } ${shadow ? 'drop-shadow-md' : ''} w-full bg-white border border-[#D4D4D4] text-neutral-600 font-medium text-sm px-4 py-1 rounded-[3px] focus:outline-none flex justify-between items-center gap-5`}
+        className={`${reverse ? 'flex-row-reverse' : ''} ${
+          shadow ? 'drop-shadow-md' : ''
+        } w-full bg-white border border-[#D4D4D4] text-neutral-600 font-medium text-sm px-4 py-1 rounded-[3px] focus:outline-none flex justify-between items-center gap-5`}
       >
         {selectedOption}
         {icons}

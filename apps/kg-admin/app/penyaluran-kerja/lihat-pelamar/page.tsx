@@ -1,10 +1,10 @@
-import BaseLayout from '@/modules/base/BaseLayout';
+import BaseLayout from '../../../modules/base/BaseLayout';
 import React from 'react';
 
 export default function LihatPelamarPage() {
   return (
     <BaseLayout>
-      <div className="absolute top-[20%]">Ini Isi LihatPelamar</div>
+      <div className="">Ini Isi LihatPelamar</div>
     </BaseLayout>
   );
 }

@@ -1,6 +1,6 @@
 export type TModalProps = {
   title?: string;
-  children: ReactNode;
+  children?: ReactNode;
   button?: ReactNode;
   hasButton?: boolean;
   hasImage?: boolean;

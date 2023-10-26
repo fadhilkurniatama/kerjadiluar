@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { FC, Fragment, ReactElement } from 'react';
 import { AiOutlineClose } from 'react-icons/ai';
 import { TModalProps } from './types';
-import { Button } from '@kampus-gratis/components/atoms';
+import { Button } from '../../../atoms/src/button';
 
 export const Modal: FC<TModalProps> = ({
   title,
@@ -20,7 +20,7 @@ export const Modal: FC<TModalProps> = ({
     <Fragment>
       {lookup && (
         <div
-          className="relative z-[99] "
+          className="relative z-50 "
           aria-labelledby="modal-title"
           role="dialog"
           aria-modal="true"

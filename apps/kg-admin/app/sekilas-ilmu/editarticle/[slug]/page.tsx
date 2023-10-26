@@ -1,3 +1,4 @@
+'use client';
 import BaseLayout from '../../../../modules/base/BaseLayout';
 import Breadcrumb from '../../../../components/breadcrumb/Breadcrumb';
 import { FC, ReactElement } from 'react';

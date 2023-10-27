@@ -23,7 +23,7 @@ type TId = {
 };
 
 function LihatInformasiModule({ id }: TId) {
-  const { data } = useGetPengjuanAdmDataDiri(id);
+  const { data, refetch } = useGetPengjuanAdmDataDiri(id);
 
   const dataPribadi = data?.data?.biodata;
   const dataPekerjaan = data?.data?.familial;
@@ -115,7 +115,7 @@ function LihatInformasiModule({ id }: TId) {
             onClick={() => {
               setRejectModal(true);
               setIdUser(dataAdm?.id as string);
-              setRole(data?.data?.type as string)
+              setRole(data?.data?.type as string);
             }}
             plus={false}
             buttonStyle="flex items-center justify-center bg-warning-500 w-full px-3 rounded-[8px] text-white"
@@ -251,7 +251,7 @@ function LihatInformasiModule({ id }: TId) {
             buttonStyle="flex items-center justify-center bg-primary-base w-1/2 py-2 px-3 rounded-[8px] text-white"
             onClick={() => {
               setDoneAccModal(false);
-              window.location.reload();
+              refetch();
             }}
           >
             Back

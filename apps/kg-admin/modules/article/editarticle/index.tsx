@@ -49,8 +49,8 @@ export const EditArticleModule: FC = (): ReactElement => {
   const { data } = useGetArticleBySlug(slug);
   const useArticle = data?.data;
   // console.log(useArticle);
-  const categoriesdata = data?.data?.category;
-  console.log(categoriesdata !== undefined ? categoriesdata : 'data tidak ada');
+  const Tagsdata = data?.data?.tags[0];
+  console.log(Tagsdata);
 
   const {
     control,
@@ -120,7 +120,7 @@ export const EditArticleModule: FC = (): ReactElement => {
                   className="outline outline-none focus:outline-none !border-2 !border-grey-200"
                   status={errors.tags ? 'error' : 'none'}
                   message={errors.tags?.message?.toString()}
-                  defaultValue={useArticle?.tags}
+                  defaultValue={[]}
                 />
                 <SelectField
                   variant="md"

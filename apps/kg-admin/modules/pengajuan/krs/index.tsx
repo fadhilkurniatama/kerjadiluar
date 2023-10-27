@@ -1,6 +1,6 @@
 'use client';
-import { TKRSRequest } from 'apps/kg-admin/types/pengajuan/krs/types';
-import Pagination from 'apps/kg/components/general/pagination';
+import { TKRSRequest } from '../../../types/pengajuan/krs/types';
+import Pagination from '../../../components/pagination';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { DependencyList, useCallback, useEffect, useState } from 'react';
 import { AiOutlineSearch } from 'react-icons/ai';

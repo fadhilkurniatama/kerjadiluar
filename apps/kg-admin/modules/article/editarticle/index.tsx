@@ -23,10 +23,12 @@ import {
 import { useParams, useRouter } from 'next/navigation';
 import InputBadge from '../../../components/badge';
 import { useCategories } from '../../../hooks/article/categories/hook';
+import Image from 'next/image';
+import { FileUploader } from '../../../components/fileuploader';
 
 type TCategories = {
   id: string | string[];
-  name: string;
+  name: string | string[];
 };
 export const EditArticleModule: FC = (): ReactElement => {
   type ValidationSchema = z.infer<typeof validationEditArticle>;
@@ -38,7 +40,6 @@ export const EditArticleModule: FC = (): ReactElement => {
     };
   });
   // console.log(getNameCategories);
-
   const { getEditStatus, setEditStatus } = usePopUpEditArticle();
 
   const router = useRouter();
@@ -48,9 +49,8 @@ export const EditArticleModule: FC = (): ReactElement => {
   const { data } = useGetArticleBySlug(slug);
   const useArticle = data?.data;
   // console.log(useArticle);
-
-  const currentCategory = useArticle?.category_id;
-  console.log(currentCategory);
+  const categoriesdata = data?.data?.category;
+  console.log(categoriesdata !== undefined ? categoriesdata : 'data tidak ada');
 
   const {
     control,
@@ -61,20 +61,20 @@ export const EditArticleModule: FC = (): ReactElement => {
     resolver: zodResolver(validationEditArticle),
     mode: 'all',
     defaultValues: {
-      title: '',
-      tags: '',
-      category_id: '',
+      title: useArticle?.title ?? '',
+      tags: useArticle?.tags[0] ?? '',
+      category_id: useArticle?.category ?? '',
       thumbnail: undefined,
-      content: '',
+      content: useArticle?.content ?? '',
     },
   });
   useEffect(() => {
     if (useArticle) {
       const defaultValues = {
-        title: useArticle.title || '',
-        tags: useArticle.tags[0] || '',
-        category_id: useArticle.category_id || '',
-        thumbnail: useArticle.thumbnail || undefined,
+        title: useArticle.title ?? '',
+        tags: useArticle.tags[0] ?? '',
+        category_id: useArticle.category ?? '',
+        // thumbnail: useArticle.thumbnail || undefined,
         content: useArticle.content || '',
       };
       reset(defaultValues);
@@ -85,9 +85,10 @@ export const EditArticleModule: FC = (): ReactElement => {
     formData.append('title', data.title);
     formData.append('tags', data.tags);
     formData.append('category_id', data.category_id);
-    formData.append('thumbnail', data.thumbnail[0]);
+    formData.append('thumbnail', data.thumbnail);
     formData.append('content', data.content);
   });
+  console.log(useArticle?.thumbnail);
   const handleCancelEditArticle = () => {
     router.back();
   };
@@ -104,12 +105,11 @@ export const EditArticleModule: FC = (): ReactElement => {
                 type={'text'}
                 variant="md"
                 required
-                placeholder={'Masukan judul artikel'}
+                placeholder={useArticle?.title}
                 className="outline outline-none focus:outline-none !border-2 !border-grey-200"
                 message={errors.title?.message as string}
                 status={errors.title ? 'error' : 'none'}
               />
-              <div>{useArticle?.tags}</div>
               <div className="grid grid-cols-2 gap-5">
                 <InputBadge
                   label="Tags"
@@ -125,14 +125,26 @@ export const EditArticleModule: FC = (): ReactElement => {
                 <SelectField
                   variant="md"
                   control={control}
-                  options={getNameCategories}
+                  options={getNameCategories || []}
                   name={'category_id'}
                   label={'Kategori'}
                   required
-                  placeholder="Pilih Kategori"
+                  defaultValue={useArticle?.category}
                   styletext="!text-black text-[10px]"
                   error={errors.category_id?.message}
                 />
+              </div>
+              <div className="flex justify-center">
+                {useArticle?.thumbnail && (
+                  <Image
+                    alt="asu"
+                    src={useArticle?.thumbnail as string}
+                    width={200}
+                    height={200}
+                    className="w-full h-[200px]"
+                    style={{ width: 'auto', height: 'auto' }}
+                  />
+                )}
               </div>
               <UploadField
                 variant="md"

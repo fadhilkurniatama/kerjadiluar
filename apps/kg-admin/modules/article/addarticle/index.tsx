@@ -27,6 +27,7 @@ import { useCategories } from '../../../hooks/article/categories/hook';
 import { useEditArticle } from '../../../hooks/article/editarticle/hooks';
 
 import dynamic from 'next/dynamic';
+import { toast } from 'react-toastify';
 const FroalaEditor = dynamic(() => import('react-froala-wysiwyg'), {
   ssr: false,
 });
@@ -78,6 +79,7 @@ export const AddArticleModule: FC = (): ReactElement => {
           console.log(formData);
           queryClient.invalidateQueries(['Create-Article']);
           setSuccesStatus(true);
+          toast.success('Berhasil Mengunggah');
           reset();
         },
       });

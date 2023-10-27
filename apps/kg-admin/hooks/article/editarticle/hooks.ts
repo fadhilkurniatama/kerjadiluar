@@ -28,7 +28,7 @@ export const useGetArticleBySlug = (
   return useQuery({
     queryKey: ['get-article', slug],
     queryFn: async () => await getArticleBySlug(slug),
-    staleTime: Infinity,
+    // staleTime: Infinity,
   });
 };
 

@@ -81,7 +81,7 @@ export interface articleDataBySlug {
   views: number;
   created_at: string;
   author: Author;
-  category_id: string;
+  category: string;
   tags: string | string[];
 }
 

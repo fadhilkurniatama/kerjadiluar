@@ -1,11 +1,16 @@
-'use client';
 import { BaseLayout } from '../../../../kg/components';
-import { NextPage } from 'next';
+import { Metadata, NextPage } from 'next';
 import { ReactElement } from 'react';
 import { BreadCrumb } from '@kampus-gratis/components/atoms';
 import { constantAcaraKampusRiwayat } from '../../../../kg/utils/constantAcaraKampus';
 import { EventHistory } from '../../../../kg/modules/acara-kampus/riwayat';
 import FooterCredit from '../../../../kg/components/footer/footer-credit/footer-credit';
+
+export const metadata: Metadata = {
+  title: 'Kampus Gratis - Acara Kampus',
+  description:
+    'Platform belajar gratis pertama di Indonesia, belajar mudah dengan kampus gratis bisa diakses siapapun khususnya kaum marginal',
+};
 
 const EventPage: NextPage = (): ReactElement => {
   return (

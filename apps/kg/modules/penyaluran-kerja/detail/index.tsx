@@ -1,3 +1,5 @@
+'use client';
+
 import { FC, ReactElement } from 'react';
 import { JobDetailModule } from './head';
 

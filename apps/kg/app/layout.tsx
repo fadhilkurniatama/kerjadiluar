@@ -4,6 +4,7 @@ import './global.css';
 // import { authOptions } from './api/auth/[...nextauth]/route';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { openGraphImage } from './image-metadata';
 
 export const metadata: Metadata = {
   title: 'Kampus Gratis',
@@ -11,6 +12,10 @@ export const metadata: Metadata = {
     'Platform belajar gratis pertama di Indonesia, belajar mudah dengan kampus gratis bisa diakses siapapun khususnya kaum marginal',
   icons: {
     icon: '/favicon.ico',
+  },
+  openGraph: {
+    ...openGraphImage,
+    title: 'Kampus Gratis',
   },
 };
 

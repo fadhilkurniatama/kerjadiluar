@@ -35,7 +35,7 @@ export const NotEnrolled = ({ id }: { id: string }) => {
         <div className="flex flex-col py-4 pb-4 w-full">
           <div className="flex gap-6">
             <h1 className="flex items-center justify-center text-xl font-semibold lg:text-2xl">
-              Pengajuan Kartu Rencana Study
+              Pengajuan Kartu Rencana Studi
             </h1>
             <div>
               <button

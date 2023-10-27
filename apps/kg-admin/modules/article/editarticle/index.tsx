@@ -120,7 +120,7 @@ export const EditArticleModule: FC = (): ReactElement => {
                   className="outline outline-none focus:outline-none !border-2 !border-grey-200"
                   status={errors.tags ? 'error' : 'none'}
                   message={errors.tags?.message?.toString()}
-                  defaultValue={[]}
+                  defaultValue={useArticle?.tags ? 'ada' : 'ga'}
                 />
                 <SelectField
                   variant="md"
@@ -134,7 +134,7 @@ export const EditArticleModule: FC = (): ReactElement => {
                   error={errors.category_id?.message}
                 />
               </div>
-              <div className="flex justify-center">
+              {/* <div className="flex justify-center">
                 {useArticle?.thumbnail && (
                   <Image
                     alt="asu"
@@ -145,7 +145,7 @@ export const EditArticleModule: FC = (): ReactElement => {
                     style={{ width: 'auto', height: 'auto' }}
                   />
                 )}
-              </div>
+              </div> */}
               <UploadField
                 variant="md"
                 control={control}

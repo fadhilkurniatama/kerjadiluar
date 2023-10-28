@@ -23,8 +23,6 @@ import {
 import { useParams, useRouter } from 'next/navigation';
 import InputBadge from '../../../components/badge';
 import { useCategories } from '../../../hooks/article/categories/hook';
-import Image from 'next/image';
-import { FileUploader } from '../../../components/fileuploader';
 
 type TCategories = {
   id: string | string[];
@@ -48,10 +46,7 @@ export const EditArticleModule: FC = (): ReactElement => {
 
   const { data } = useGetArticleBySlug(slug);
   const useArticle = data?.data;
-  // console.log(useArticle);
-  const Tagsdata = data?.data?.tags[0];
-  console.log(Tagsdata);
-
+  console.log(useArticle?.tags);
   const {
     control,
     handleSubmit,
@@ -61,26 +56,29 @@ export const EditArticleModule: FC = (): ReactElement => {
     resolver: zodResolver(validationEditArticle),
     mode: 'all',
     defaultValues: {
-      title: useArticle?.title ?? '',
-      tags: useArticle?.tags[0] ?? '',
-      category_id: useArticle?.category ?? '',
+      title: '',
+      tags: '',
+      category_id: '',
       thumbnail: undefined,
-      content: useArticle?.content ?? '',
+      content: '',
     },
   });
+
   useEffect(() => {
     if (useArticle) {
       const defaultValues = {
         title: useArticle.title ?? '',
-        tags: useArticle.tags[0] ?? '',
+        tags: '',
         category_id: useArticle.category ?? '',
-        // thumbnail: useArticle.thumbnail || undefined,
+        thumbnail: useArticle.thumbnail || undefined,
         content: useArticle.content || '',
       };
       reset(defaultValues);
     }
   }, [useArticle, reset]);
   const onSubmit = handleSubmit(async (data) => {
+    console.log(data);
+
     const formData = new FormData();
     formData.append('title', data.title);
     formData.append('tags', data.tags);
@@ -88,7 +86,6 @@ export const EditArticleModule: FC = (): ReactElement => {
     formData.append('thumbnail', data.thumbnail);
     formData.append('content', data.content);
   });
-  console.log(useArticle?.thumbnail);
   const handleCancelEditArticle = () => {
     router.back();
   };
@@ -120,8 +117,9 @@ export const EditArticleModule: FC = (): ReactElement => {
                   className="outline outline-none focus:outline-none !border-2 !border-grey-200"
                   status={errors.tags ? 'error' : 'none'}
                   message={errors.tags?.message?.toString()}
-                  defaultValue={useArticle?.tags ? 'ada' : 'ga'}
+                  defaultValue={['undefined']}
                 />
+
                 <SelectField
                   variant="md"
                   control={control}
@@ -134,18 +132,6 @@ export const EditArticleModule: FC = (): ReactElement => {
                   error={errors.category_id?.message}
                 />
               </div>
-              {/* <div className="flex justify-center">
-                {useArticle?.thumbnail && (
-                  <Image
-                    alt="asu"
-                    src={useArticle?.thumbnail as string}
-                    width={200}
-                    height={200}
-                    className="w-full h-[200px]"
-                    style={{ width: 'auto', height: 'auto' }}
-                  />
-                )}
-              </div> */}
               <UploadField
                 variant="md"
                 control={control}

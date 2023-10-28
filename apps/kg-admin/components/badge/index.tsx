@@ -30,7 +30,7 @@ const InputBadge = <T extends FieldValues>({
   ...props
 }: TInputBagde<T>): ReactElement => {
   const [inputText, setInputText] = useState('');
-  const [items, setItems] = useState<any>(defaultValue ? [defaultValue] : []);
+  const [items, setItems] = useState<any>(defaultValue ? defaultValue : []);
   const inputRef = useRef<HTMLInputElement>(null);
   console.log(items);
 

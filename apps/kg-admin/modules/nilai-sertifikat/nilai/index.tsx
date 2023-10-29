@@ -2,7 +2,6 @@ import React from 'react';
 import { ReusableTable } from '../../../components/reusable-table/reusable-table';
 import FakeDummyData from './MOCK_DATA.json';
 import Searchbar from '../../../components/searchbar/Searchbar';
-import Button from '../../../components/button/Button';
 import { BsPlus } from 'react-icons/bs';
 import { BsPencilFill } from 'react-icons/bs';
 export const NilaiModule = () => {

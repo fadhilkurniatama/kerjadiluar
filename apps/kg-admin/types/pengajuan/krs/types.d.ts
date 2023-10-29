@@ -43,5 +43,14 @@ export type TKRSRequest = {
   updated_at: string;
 };
 
-export type TAllStudyplanRequestResponse = TMetaResponse<TKRSRequest>;
+export type TMeta = {
+  meta: {
+    page_size: number;
+    total_data: number;
+    current_page: number;
+    max_page: number;
+  };
+};
+
+export type TAllStudyplanRequestResponse = TMetaResponse<TKRSRequest> & TMeta;
 export type TPengajuanKrsResponse = TMetaResponseSingle<TPengajuanKrsData>;

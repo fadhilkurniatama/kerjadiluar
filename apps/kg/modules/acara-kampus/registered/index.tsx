@@ -1,3 +1,5 @@
+'use client';
+
 import { FC, Fragment, ReactElement } from 'react';
 import { StaticImageData } from 'next/image';
 import { SearchBar } from '../../..//components/searchbar';

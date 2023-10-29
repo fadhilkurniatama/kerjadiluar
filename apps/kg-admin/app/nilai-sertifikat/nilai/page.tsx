@@ -6,7 +6,6 @@ import { NilaiModule } from '../../../modules/nilai-sertifikat/nilai';
 const NilaiPage = () => {
   return (
     <BaseLayout>
-      <div className="">Ini Isi NilatiSertif</div>
       <div>
         <NilaiModule />
       </div>

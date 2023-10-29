@@ -138,7 +138,15 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
     const result = {
       id: id,
       req: {
-        questions_answers: questionAnswerPairs,
+        questions_answers:
+          questionAnswerPairs.length > 0
+            ? questionAnswerPairs
+            : [
+                {
+                  question: '',
+                  answer: '',
+                },
+              ],
       },
     };
 

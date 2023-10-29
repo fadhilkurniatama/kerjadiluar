@@ -113,16 +113,6 @@ export const DetailMahasiswaModule = () => {
       <div className="flex flex-col gap-5 h-full">
         <div className="flex justify-between items-center">
           <BreadCrumb style={{ paddingLeft: 0 }} items={items} />
-          <div className="flex justify-center items-center gap-1">
-            <button className="bg-primary-500 text-white text-[15px] px-5 py-1 rounded-md  flex gap-2 justify-center items-center">
-              <BsPlus size={30} />
-              <span>Sertifikat</span>
-            </button>
-            <Searchbar
-              onChange={(e) => setDeb(e.target.value)}
-              placeholder="Cari Mahasiswa"
-            />
-          </div>
         </div>
         <div className="w-full bg-white p-2">
           <ReusableTable

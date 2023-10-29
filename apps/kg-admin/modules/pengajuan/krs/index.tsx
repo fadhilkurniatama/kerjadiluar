@@ -1,6 +1,6 @@
 'use client';
-import { TKRSRequest } from 'apps/kg-admin/types/pengajuan/krs/types';
-import Pagination from 'apps/kg/components/general/pagination';
+import { TKRSRequest } from '../../../types/pengajuan/krs/types';
+import Pagination from '../../../components/pagination';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { DependencyList, useCallback, useEffect, useState } from 'react';
 import { AiOutlineSearch } from 'react-icons/ai';
@@ -82,12 +82,12 @@ export const PengajuanKRSModule = () => {
       header: 'Nama Mahasiswa',
       hasSorting: true,
       className: 'text-center border-b',
-      sort_by: 'student_name',
+      sort_by: 'STUDENT_NAME',
     },
     {
       header: 'Mata Kuliah',
       hasSorting: true,
-      sort_by: 'subject_name',
+      sort_by: 'SUBJECT_NAME',
       className: 'border-b',
     },
     {
@@ -99,7 +99,7 @@ export const PengajuanKRSModule = () => {
   ];
 
   const handleSort = (header: string) => {
-    if (header === 'subject_name' || header === 'student_name') {
+    if (header === 'SUBJECT_NAME' || header === 'STUDENT_NAME') {
       // If sorting by SUBJECT_NAME or STUDENT_NAME, set the sort_by state accordingly.
       setSortBy(header);
     }

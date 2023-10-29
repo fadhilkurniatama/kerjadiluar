@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import React, { ReactNode } from 'react';
 import { User } from 'next-auth';
 import { TMetaResponse, TMetaResponseSingle } from './Meta';
 
@@ -93,6 +93,7 @@ export interface TButton {
 
 export interface TSearchbar {
   placeholder: string;
+  onChange: React.ChangeEventHandler<HTMLInputElement>;
 }
 
 export interface TTable {

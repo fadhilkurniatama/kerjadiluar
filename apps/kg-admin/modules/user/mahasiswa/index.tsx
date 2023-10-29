@@ -46,9 +46,9 @@ export const MahasiswaData: FC = (): ReactElement => {
             .map((user: any, index: number) => (
               <tr key={index}>
                 <td>{index + 1 + (Number(page) - 1) * 10}</td>
-                <td>{user.full_name}</td>
-                <td>{user.role.toLowerCase()}</td>
-                <td>{user.email}</td>
+                <td>{user.full_name && user.full_name}</td>
+                <td>{user.role.toLowerCase() && user.role}</td>
+                <td>{user.email && user.email}</td>
                 <td>
                   <Link href={`/user/mahasiswa/berkas/${user.id}`}>
                     <span className="text-primary-base hover:text-primary-500 font-semibold">

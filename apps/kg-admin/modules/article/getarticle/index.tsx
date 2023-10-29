@@ -1,7 +1,7 @@
 'use client';
 import { useArticle, usePopUpDeleteArticle } from '../../../hooks/article/hook';
 import { FC, Fragment, ReactElement, useState } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import Button from '../../../components/button/Button';
 
 import { PopupModal } from '../../../components/popup';
@@ -13,10 +13,10 @@ import { ReusableTable } from '../../../components/reusable-table/reusable-table
 // eslint-disable-next-line @nx/enforce-module-boundaries
 import Pagination from '../../../../kg/components/general/pagination';
 import Link from 'next/link';
-import { useDeleteArticle } from '../../../hooks/article/deletearticle/hooks';
 import { useQueryClient } from '@tanstack/react-query';
 import { useRecoilValue } from 'recoil';
 import { selectedArticleId } from '../../../hooks/article/deletearticle/atom';
+import { useDeleteArticle } from '../../../hooks/article/deletearticle/hooks';
 
 export const ArticleModule: FC = (): ReactElement => {
   const { getDeleteStatus, setDeleteStatus } = usePopUpDeleteArticle();
@@ -24,29 +24,15 @@ export const ArticleModule: FC = (): ReactElement => {
   const page = searchParams.get('page') || '1';
   const [searchQuery, setSearchQuery] = useState<string>('');
   const { data, refetch } = useArticle(Number(page), 10, searchQuery);
-  const { mutate, isLoading, isSuccess } = useDeleteArticle();
   const queryClient = useQueryClient();
-  const getArticleById = useRecoilValue(selectedArticleId);
-  // console.log(getArticleById);
-
-  const handleDeleteArticle = async () => {
-    try {
-      mutate(getArticleById, {
-        onSuccess: () => {
-          queryClient.invalidateQueries(['delete-article']);
-          setDeleteStatus(false);
-          alert('Berhasil menghapus Artikel');
-        },
-      });
-    } catch (error) {
-      console.log(error);
-    }
-  };
+  console.log(data);
 
   const getArticle = data?.data?.data;
-  // const articleID = getArticle.id
-  console.log(getArticle);
 
+  const SelectedId = useRecoilValue(selectedArticleId);
+  console.log(SelectedId);
+
+  const { mutate, isLoading } = useDeleteArticle();
   const router = useRouter();
 
   const HandleaddArtikel = () => {
@@ -56,7 +42,20 @@ export const ArticleModule: FC = (): ReactElement => {
   const handleCancelAddArticle = () => {
     setDeleteStatus(true);
   };
-
+  const handleDeleteArticle = async () => {
+    try {
+      mutate(SelectedId, {
+        onSuccess: () => {
+          queryClient.invalidateQueries(['delete-article']);
+          setDeleteStatus(false);
+          console.log('Berhasil menghapus Artikel');
+          refetch();
+        },
+      });
+    } catch (error) {
+      console.log(error);
+    }
+  };
   const columns = [
     { header: 'No', className: 'w-[20px] h-10 border-b rounded-s-md' },
     {
@@ -106,7 +105,7 @@ export const ArticleModule: FC = (): ReactElement => {
           {getArticle?.map((data: any, index: number) => {
             return (
               <tr key={index} className="border-b">
-                <td className="text-center">
+                <td key={data?.id} className="text-center">
                   <div className="flex justify-center items-center py-2">
                     {index + 1 + (Number(page) - 1) * 10}
                   </div>

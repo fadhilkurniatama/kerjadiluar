@@ -1,7 +1,7 @@
 'use client';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { validationEditArticle } from '../../../config/validation/article';
-import { FC, Fragment, ReactElement, useEffect } from 'react';
+import { FC, Fragment, ReactElement, useEffect, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { z } from 'zod';
 import 'froala-editor/js/froala_editor.pkgd.min.js';
@@ -39,7 +39,9 @@ export const EditArticleModule: FC = (): ReactElement => {
   });
   // console.log(getNameCategories);
   const { getEditStatus, setEditStatus } = usePopUpEditArticle();
-
+  const [fullSize, setFullSize] = useState<boolean>(false);
+  const [selectedFile, setSelectedFile] = useState<string | null>(null);
+  const [filePreview, setFilePreview] = useState<boolean>(true);
   const router = useRouter();
   const params = useParams();
   const { slug } = params;
@@ -89,6 +91,14 @@ export const EditArticleModule: FC = (): ReactElement => {
   const handleCancelEditArticle = () => {
     router.back();
   };
+  const handleFullSize = () => {
+    setFullSize(!fullSize);
+  };
+
+  const handleRemoveFile = () => {
+    setFilePreview(false);
+  };
+
   return (
     <Fragment>
       <div className="flex justify-center place-items-center py-5">
@@ -132,16 +142,47 @@ export const EditArticleModule: FC = (): ReactElement => {
                   error={errors.category_id?.message}
                 />
               </div>
-              <UploadField
-                variant="md"
-                control={control}
-                required
-                name={'thumbnail'}
-                accepted=".png, .jpg, .jpeg,"
-                label={'Blog Image'}
-                message={errors.thumbnail?.message?.toString()}
-                status={errors.thumbnail ? 'error' : 'none'}
-              />
+
+              {filePreview ? (
+                <div className="relative">
+                  <p className="absolute text-white top-1 left-1 bg-slate-500 px-2 py-1 rounded">
+                    Thumbnail
+                  </p>
+                  <button
+                    onClick={handleFullSize}
+                    className="absolute top-1 right-2 bg-red-500 px-2 py-1 rounded text-white"
+                  >
+                    {!fullSize ? 'Lihat' : 'Tutup'}
+                  </button>
+                  <button
+                    onClick={handleRemoveFile}
+                    className="absolute top-1 right-20 bg-red-500 px-2 py-1 rounded text-white"
+                  >
+                    Hapus
+                  </button>
+
+                  <img
+                    src={useArticle?.thumbnail}
+                    alt="thumbnail"
+                    className={`rounded-md w-full ${
+                      fullSize ? `h-[100%]` : `h-[150px]`
+                    }`}
+                  />
+                </div>
+              ) : (
+                <UploadField
+                  // onChange={handleFIleChange}
+                  variant="md"
+                  control={control}
+                  required
+                  name={'thumbnail'}
+                  accepted=".png, .jpg, .jpeg,"
+                  label={'Blog Image'}
+                  message={errors.thumbnail?.message?.toString()}
+                  status={errors.thumbnail ? 'error' : 'none'}
+                />
+              )}
+
               <p className="font-bold">
                 Desription <span className="text-warning-700">*</span>
               </p>

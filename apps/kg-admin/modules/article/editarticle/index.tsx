@@ -40,7 +40,6 @@ export const EditArticleModule: FC = (): ReactElement => {
   // console.log(getNameCategories);
   const { getEditStatus, setEditStatus } = usePopUpEditArticle();
   const [fullSize, setFullSize] = useState<boolean>(false);
-  const [selectedFile, setSelectedFile] = useState<string | null>(null);
   const [filePreview, setFilePreview] = useState<boolean>(true);
   const router = useRouter();
   const params = useParams();
@@ -48,7 +47,7 @@ export const EditArticleModule: FC = (): ReactElement => {
 
   const { data } = useGetArticleBySlug(slug);
   const useArticle = data?.data;
-  console.log(useArticle?.tags);
+  console.log(useArticle);
   const {
     control,
     handleSubmit,
@@ -68,12 +67,14 @@ export const EditArticleModule: FC = (): ReactElement => {
 
   useEffect(() => {
     if (useArticle) {
+      console.log(useArticle);
+
       const defaultValues = {
-        title: useArticle.title ?? '',
-        tags: '',
-        category_id: useArticle.category ?? '',
-        thumbnail: useArticle.thumbnail || undefined,
-        content: useArticle.content || '',
+        title: useArticle?.title ?? '',
+        tags: useArticle?.tags[0] ?? '',
+        category_id: useArticle?.category ?? '',
+        thumbnail: useArticle?.thumbnail[0] || undefined,
+        content: useArticle?.content || '',
       };
       reset(defaultValues);
     }
@@ -127,7 +128,7 @@ export const EditArticleModule: FC = (): ReactElement => {
                   className="outline outline-none focus:outline-none !border-2 !border-grey-200"
                   status={errors.tags ? 'error' : 'none'}
                   message={errors.tags?.message?.toString()}
-                  defaultValue={['undefined']}
+                  defaultValue={useArticle?.tags}
                 />
 
                 <SelectField
@@ -144,19 +145,19 @@ export const EditArticleModule: FC = (): ReactElement => {
               </div>
 
               {filePreview ? (
-                <div className="relative">
-                  <p className="absolute text-white top-1 left-1 bg-slate-500 px-2 py-1 rounded">
+                <div className="relative pt-5">
+                  <p className="absolute text-white top-7 left-1 bg-slate-500 px-2 py-1 rounded">
                     Thumbnail
                   </p>
                   <button
                     onClick={handleFullSize}
-                    className="absolute top-1 right-2 bg-red-500 px-2 py-1 rounded text-white"
+                    className="absolute top-7 right-2 bg-red-500 px-2 py-1 rounded text-white"
                   >
                     {!fullSize ? 'Lihat' : 'Tutup'}
                   </button>
                   <button
                     onClick={handleRemoveFile}
-                    className="absolute top-1 right-20 bg-red-500 px-2 py-1 rounded text-white"
+                    className="absolute top-7 right-20 bg-red-500 px-2 py-1 rounded text-white"
                   >
                     Hapus
                   </button>
@@ -180,6 +181,7 @@ export const EditArticleModule: FC = (): ReactElement => {
                   label={'Blog Image'}
                   message={errors.thumbnail?.message?.toString()}
                   status={errors.thumbnail ? 'error' : 'none'}
+                  // defaultValue={useArticle?.thumbnail}
                 />
               )}
 

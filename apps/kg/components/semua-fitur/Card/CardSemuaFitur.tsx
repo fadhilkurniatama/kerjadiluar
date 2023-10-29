@@ -1,10 +1,10 @@
 'use client';
 
-import type { FC, ReactElement } from "react";
+import type { FC, ReactElement } from 'react';
 
-import Link from "next/link";
-import Image from "next/image";
-import { TCardPropsSemuaFitur } from "../../../types/semuafitur";
+import Link from 'next/link';
+import Image from 'next/image';
+import { TCardPropsSemuaFitur } from '../../../types/semuafitur';
 
 const CardSemuaFitur: FC<TCardPropsSemuaFitur> = ({
   className,
@@ -24,7 +24,10 @@ const CardSemuaFitur: FC<TCardPropsSemuaFitur> = ({
     <>
       {href ? (
         <Link href={`${href}`}>
-          <div className={`${className} flex auto p-2 flex-col`} onClick={onClick} >
+          <div
+            className={`${className} flex auto p-2 flex-col`}
+            onClick={onClick}
+          >
             {hasImage && (
               <Image
                 className={`object-cover ${imgStyle}`}
@@ -32,7 +35,10 @@ const CardSemuaFitur: FC<TCardPropsSemuaFitur> = ({
                 alt="Picture of the author"
                 width={60}
                 height={60}
-              
+                style={{
+                  width: '60px',
+                  height: '60px',
+                }}
               />
             )}
             {icon}
@@ -41,7 +47,10 @@ const CardSemuaFitur: FC<TCardPropsSemuaFitur> = ({
           </div>
         </Link>
       ) : (
-        <div className={`${className} flex auto p-4 flex-col cursor-pointer`} onClick={onClick}>
+        <div
+          className={`${className} flex auto p-4 flex-col cursor-pointer`}
+          onClick={onClick}
+        >
           {hasImage && (
             <Image
               className={`w-full object-cover ${imgStyle}`}

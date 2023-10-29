@@ -1,3 +1,5 @@
+'use client';
+
 import { ReactElement } from 'react';
 import { Stepper } from '../stepper';
 import { Card } from '@kampus-gratis/components/molecules';

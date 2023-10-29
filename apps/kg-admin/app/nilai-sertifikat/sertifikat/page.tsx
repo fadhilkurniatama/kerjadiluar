@@ -1,6 +1,6 @@
 import BaseLayout from '../../../modules/base/BaseLayout';
 import React from 'react';
-import { SertifikatModule } from '../../../modules/nilai & sertifikat/sertifikat';
+import { SertifikatModule } from '../../../modules/nilai-sertifikat/sertifikat';
 import { BreadCrumb } from '@kampus-gratis/components/atoms';
 export default function SertifikatPage() {
   const items = [

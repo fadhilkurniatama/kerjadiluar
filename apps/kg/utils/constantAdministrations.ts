@@ -2,8 +2,8 @@ export const NAVBAR_MENU = [];
 
 export const navbarMenu = [
   {
-    name: 'Dashboard',
-    link: '/dashboard',
+    name: 'Beranda',
+    link: '/beranda',
   },
   {
     name: 'Studi-ku',
@@ -46,7 +46,7 @@ export const publicRoutes = [
   '/auth/register',
   '/auth/forgot',
   '/penugasan',
-  '/dashboard',
+  '/beranda',
   '/studiku',
   '/administrasi',
   '/rencana-studi',
@@ -96,8 +96,8 @@ export const discussionRoomBreadCumbs = [
 
 export const myStudyBreadCumbs = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/beranda',
   },
   {
     name: 'Studi-ku',
@@ -107,8 +107,8 @@ export const myStudyBreadCumbs = [
 
 export const studyPlanBreadCumbs = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/beranda',
   },
   {
     name: 'Fakultas',
@@ -118,8 +118,8 @@ export const studyPlanBreadCumbs = [
 
 export const studyProgramBreadcumbs = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/beranda',
   },
   {
     name: 'Fakultas',
@@ -250,8 +250,8 @@ export const contentModulBreadCumbs = [
 
 export const studyProgramBreadCumbs = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/beranda',
   },
   {
     name: 'Fakultas',
@@ -298,8 +298,8 @@ export const dashboardBreadCumbs = [
     link: '/',
   },
   {
-    name: 'Dashboard',
-    link: '/dashboard',
+    name: 'Beranda',
+    link: '/beranda',
   },
 ];
 export const leaderBoardBreadCumbs = [
@@ -308,8 +308,8 @@ export const leaderBoardBreadCumbs = [
     link: '/',
   },
   {
-    name: 'Dashboard',
-    link: '/dashboard',
+    name: 'Beranda',
+    link: '/beranda',
   },
   {
     name: 'Papan Skor',

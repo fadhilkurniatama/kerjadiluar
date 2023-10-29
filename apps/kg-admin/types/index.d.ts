@@ -31,16 +31,61 @@ export type TJadwalMk = {
   position: 'vert' | 'hor';
 };
 
-export type TArticleResponse = {
+export type TArticleItem = {
+  id: string;
+  title: string;
+  content: string;
+  category_id: string;
+  tags: Array<{ tag: string }>;
+};
+
+export type TArticleItem = {
+  id: string;
   title: string;
   content: string;
   thumbnail: string;
+  slug: string;
+  views: number;
+  is_favorite: boolean;
   category_id: string;
-  tags: string[];
+  author_id: string;
+  created_at: string;
+  tags: Array<{ tag: string }>;
 };
 
+type CategoriesItem = {
+  [];
+  id: string;
+  name: string;
+  created_at: string;
+  updated_at: string;
+};
+
+export type TCategoriesResponse = {
+  code: number;
+  status: string;
+  message: string;
+  data: CategoriesItem[{
+    id: string;
+    name: string;
+    created_at: string;
+    updated_at: string;
+  }];
+};
+export type TArticleResponse = {
+  code: number;
+  status: string;
+  message: string;
+  data: {
+    data: TArticleItem[];
+    page_size: number;
+    total_data: number;
+    current_page: number;
+    max_page: number;
+  };
+};
 export interface TButton {
-  title: string;
+  children: ReactNode;
   buttonStyle: string;
   plus: boolean;
   onClick?: () => void;
@@ -60,13 +105,14 @@ export interface TModal {
 }
 
 export interface TDropdown {
-  dataOptions?: string[];
+  dataOptions?: string[] | undefined;
   placeholder: string;
   icons: React.ReactElement;
   reverse: boolean;
   textCentre: boolean;
   shadow: boolean;
   bold: boolean;
+  onChange: (value: string) => void;
 }
 
 export interface TPagination {
@@ -96,7 +142,11 @@ export type TextInput = {
   id: string;
   title: string;
   name: string;
-  onChange: (event: string) => void;
+  value?: string;
+  readonly?: boolean;
+  hidden?: boolean;
+  required?: boolean;
+  onChange?: (event: string) => void;
 };
 
 export type JPGInput = {
@@ -105,7 +155,7 @@ export type JPGInput = {
   htmlfor: string;
 };
 export type TMatakuliah = {
-  image: string;
+  image: File;
   total_student: number;
   title: string;
   desc: string;
@@ -173,3 +223,37 @@ export type TUserData = {
 };
 
 export type TUserDataResponse = TMetaResponseSingle<TUserData>;
+
+// type User = {
+//   id: string | number;
+//   email: string;
+//   full_name: string;
+//   user_name: string;
+//   avatar: string;
+//   gender: string;
+//   phone_number: string;
+//   email_verified_at: string;
+//   role: string;
+//   created_at: string;
+//   updated_at: string;
+// };
+
+export type TUserDataById = {
+  data: {
+    user: {
+      id: string | string[];
+      email: string;
+      full_name: string;
+      user_name: string;
+      avatar: string;
+      gender: string;
+      phone_number: string;
+      email_verified_at: string;
+      role: string;
+      created_at: string;
+      updated_at: string;
+    };
+  };
+};
+
+// export type TUserDataResponseById = TMetaResponseSingle<TUserDataById>;

@@ -1,3 +1,5 @@
+'use client';
+
 import { FC, Fragment, ReactElement } from 'react';
 import { StaticImageData } from 'next/image';
 import { SearchBar } from '../../..//components/searchbar';
@@ -11,7 +13,6 @@ import ImageEventList from '../../../assets/icons/ic-img-eventlist.svg';
 export const RegisteredEvent: FC = (): ReactElement => {
   const { data } = useGetEventRegistered();
   const eventListData = data?.data;
-  console.log(eventListData);
 
   return (
     <Fragment>

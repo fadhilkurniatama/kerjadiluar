@@ -6,6 +6,7 @@
   "targets": {
     "build": {
       "executor": "@nx/next:build",
+      "dependsOn": [],
       "outputs": ["{options.outputPath}"],
       "defaultConfiguration": "production",
       "options": {
@@ -16,7 +17,8 @@
           "outputPath": "apps/kg-admin"
         },
         "production": {}
-      }
+      },
+      "dependsOn": []
     },
     "serve": {
       "executor": "@nx/next:server",

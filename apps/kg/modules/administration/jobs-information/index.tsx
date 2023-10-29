@@ -1,7 +1,18 @@
-import { FC, ReactElement, useEffect } from 'react';
-import { z } from 'zod';
-import { useForm } from 'react-hook-form';
+'use client';
+
 import { zodResolver } from '@hookform/resolvers/zod';
+import {
+  Button,
+  SelectField,
+  TextField,
+} from '@kampus-gratis/components/atoms';
+import { Accordion } from '@kampus-gratis/components/molecules';
+import { FC, ReactElement, useEffect } from 'react';
+import { useForm } from 'react-hook-form';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import { z } from 'zod';
+import { validationSchemaJobsInformation } from '../../../config/validation/administration';
 import {
   useFamilyInformation,
   useGetAllAdministration,
@@ -9,18 +20,11 @@ import {
   usePrivateInformationStatus,
 } from '../../../hooks/administration/hook';
 import {
-  optionOccupation,
-  optionSalary,
   optionCollegeFeesPaid,
   optionLiveWith,
+  optionOccupation,
+  optionSalary,
 } from '../constant';
-import {
-  Button,
-  SelectField,
-  TextField,
-} from '@kampus-gratis/components/atoms';
-import { Accordion } from '@kampus-gratis/components/molecules';
-import { validationSchemaJobsInformation } from '../../../config/validation/administration';
 
 export const JobsInformation: FC = (): ReactElement => {
   const { setJobStatus, getJobStatus } = useJobInformationStatus();
@@ -58,6 +62,28 @@ export const JobsInformation: FC = (): ReactElement => {
       mutate(data, {
         onSuccess: () => {
           setJobStatus(true);
+          toast.success('Berhasil Menyimpan Data', {
+            position: 'top-right',
+            autoClose: 2000,
+            hideProgressBar: false,
+            closeOnClick: true,
+            pauseOnHover: true,
+            draggable: true,
+            progress: undefined,
+            theme: 'light',
+          });
+        },
+        onError: (error) => {
+          toast.error(error && 'Gagal Menyimpan Data', {
+            position: 'top-right',
+            autoClose: 2000,
+            hideProgressBar: false,
+            closeOnClick: true,
+            pauseOnHover: true,
+            draggable: true,
+            progress: undefined,
+            theme: 'light',
+          });
         },
       });
     } catch (err) {
@@ -75,7 +101,7 @@ export const JobsInformation: FC = (): ReactElement => {
       disabled={getPrivateStatus ? (getJobStatus ? true : false) : true}
     >
       <form className="flex w-full flex-col" onSubmit={onSubmit}>
-        <div className="lg:flex w-full gap-[55px] ">
+        <div className="lg:flex w-full gap-12 items-center">
           <div className="w-full">
             <TextField
               name={'father_name'}
@@ -99,7 +125,7 @@ export const JobsInformation: FC = (): ReactElement => {
               className="outline outline-none focus:outline-none !border-2 !border-grey-200"
             />
           </div>
-          <div className="w-full mt-2">
+          <div className="w-full">
             <SelectField
               variant="md"
               control={control}
@@ -108,7 +134,7 @@ export const JobsInformation: FC = (): ReactElement => {
               label={'Pekerjaan Ayah'}
               required
               placeholder="Pilih pekerjaan ayah"
-              styleText="!text-black text-[10px]"
+              styletext="!text-black text-[10px]"
             />
 
             <SelectField
@@ -121,7 +147,7 @@ export const JobsInformation: FC = (): ReactElement => {
               placeholder="Pilih pekerjaan ibu"
             />
           </div>
-          <div className="w-full mt-2">
+          <div className="w-full">
             <SelectField
               variant="md"
               control={control}
@@ -140,7 +166,7 @@ export const JobsInformation: FC = (): ReactElement => {
               label={'Penghasilan Ibu'}
               required
               placeholder="Pilih penghasilan ibu"
-              styleText="!text-black text-[10px]"
+              styletext="!text-black text-[10px]"
             />
           </div>
         </div>
@@ -155,7 +181,7 @@ export const JobsInformation: FC = (): ReactElement => {
               label={'Pekerjaan Sendiri'}
               required
               placeholder="Pilih pekerjaan sendiri"
-              styleText="!text-black text-[10px]"
+              styletext="!text-black text-[10px]"
             />
             <SelectField
               variant="md"
@@ -165,7 +191,7 @@ export const JobsInformation: FC = (): ReactElement => {
               label={'Tinggal Dengan'}
               required
               placeholder="Pilih tinggal dengan"
-              styleText="!text-black text-[10px]"
+              styletext="!text-black text-[10px]"
             />
           </div>
           <div className="w-full">
@@ -177,7 +203,7 @@ export const JobsInformation: FC = (): ReactElement => {
               label={'Biaya Kuliah Ditanggung Oleh'}
               required
               placeholder="Masukan biaya kuliah ditanggung oleh"
-              styleText="!text-black text-[10px]"
+              styletext="!text-black text-[10px]"
             />
             <SelectField
               variant="md"
@@ -187,7 +213,7 @@ export const JobsInformation: FC = (): ReactElement => {
               label={'Penghasilan Sendiri'}
               required
               placeholder="Masukan biaya kuliah ditanggung oleh"
-              styleText="!text-black text-[10px]"
+              styletext="!text-black text-[10px]"
             />
             <div className="flex w-full my-8 justify-end">
               <Button
@@ -197,6 +223,7 @@ export const JobsInformation: FC = (): ReactElement => {
               >
                 Simpan Informasi Pekerjaan
               </Button>
+              <ToastContainer />
             </div>
           </div>
         </div>

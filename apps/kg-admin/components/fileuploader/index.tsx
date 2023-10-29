@@ -49,7 +49,7 @@ export const FileUploader: FC<FileUploaderProps> = ({ accept }) => {
     <div>
       {!selectedFile ? (
         <div className="w-full overflow h-[40px] relative flex justify-center items-center">
-          <div className="bg-primary-600 text-white h-full w-[10%] rounded-l-md flex justify-center items-center">
+          <div className="bg-primary-600 text-white h-full w-[20%] rounded-l-md flex justify-center items-center">
             Pilih File
           </div>
           <div className="h-full w-[80%] border-2 border-gray text-neutral-500 pl-10 flex items-center">

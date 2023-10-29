@@ -17,7 +17,7 @@ export const DosenData: FC = (): ReactElement => {
   console.log(data);
 
   const handleEdituser = () => {
-    router.push('user/edituser');
+    router.push('/user/edituser');
   };
   return (
     <Fragment>

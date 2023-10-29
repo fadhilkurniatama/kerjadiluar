@@ -1,3 +1,5 @@
+'use client';
+
 import { AcaraKampusSideBar } from '../../../components/acarakampus/sidebar';
 import { CardHistory } from '../../../components/acarakampus/card-history';
 import { SearchBar } from '../../../components/searchbar';
@@ -14,7 +16,6 @@ export const EventHistory: FC = (): ReactElement => {
   // const router = useRouter();
 
   const eventListData = data?.data;
-  console.log(eventListData);
 
   // const handlePageChange = async (page: number) => {
   //   window.scrollTo(0, 0);

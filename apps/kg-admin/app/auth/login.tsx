@@ -15,6 +15,7 @@ type Inputs = {
 };
 
 const Login = () => {
+  const [loading, setLoading] = useState(false);
   const [getError, setError] = useState<string | undefined | null>(undefined);
   const router = useRouter();
   const userInfoSchema = z.object({
@@ -36,6 +37,7 @@ const Login = () => {
   });
 
   const onSubmit = handleSubmit(async (data, e) => {
+    setLoading(true);
     try {
       const response = await signIn('login', {
         email: data.email,
@@ -50,6 +52,7 @@ const Login = () => {
     } catch (e) {
       console.log(e);
     }
+    setLoading(false);
   });
 
   return (
@@ -117,18 +120,13 @@ const Login = () => {
                 />
                 {errors.password?.message && <p>{errors.password?.message}</p>}
               </div>
-              <div className="flex justify-end pb-2 text-blue-900">
-                <a href="">
-                  <p>Lupa Kata Sandi ?</p>
-                </a>
-              </div>
               <button
                 type="submit"
                 disabled={isSubmitting}
                 style={{ backgroundColor: '#0B568D' }}
-                className="text-white p-2 rounded-md hover:bg-blue-600 w-full"
+                className="text-white p-2 rounded-md hover:bg-blue-600 w-full mt-3"
               >
-                Masuk
+                {loading ? 'Sedang Masuk...' : 'Masuk'}
               </button>
             </form>
           </div>

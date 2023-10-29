@@ -78,6 +78,7 @@ export const RequestChart = () => {
           textCentre={false}
           shadow={false}
           bold={false}
+          onChange={() => ''}
         />
         <div className="flex gap-3">
           <button className="border border-primary-500 rounded-full w-6 h-6 text-md">

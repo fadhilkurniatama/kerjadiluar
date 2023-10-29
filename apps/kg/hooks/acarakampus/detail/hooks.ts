@@ -1,9 +1,18 @@
 import { useRecoilState } from 'recoil';
 import { PopupModalSuccessOpen } from './atom';
-import { UseQueryResult, useQuery } from '@tanstack/react-query';
+import {
+  UseMutationResult,
+  UseQueryResult,
+  useMutation,
+  useQuery,
+} from '@tanstack/react-query';
 import { TMetaErrorResponse } from '@kampus-gratis/utils';
-import { eventGetByIdRequest } from './api';
-import { TEventResponse } from '../../../types/acarakampus';
+import { eventGetByIdRequest, registerEventRequest } from './api';
+import {
+  TEventResponse,
+  TRegisterEventPayload,
+  TRegisterEventResponse,
+} from '../../../types/acarakampus';
 
 type TReturnTypes = {
   setPopupStatus: (val: boolean) => void;
@@ -18,10 +27,22 @@ export const usePopupEvent = (): TReturnTypes => {
 };
 
 export const useGetEventById = (
-  id: number | string
+  id: string | string[]
 ): UseQueryResult<TEventResponse, TMetaErrorResponse> =>
   useQuery({
     queryKey: ['event-get-by-id', id],
     queryFn: async () => await eventGetByIdRequest(id),
     staleTime: Infinity,
   });
+
+export const useRegisterEvent = (): UseMutationResult<
+  TRegisterEventResponse,
+  TMetaErrorResponse,
+  TRegisterEventPayload,
+  unknown
+> => {
+  return useMutation({
+    mutationKey: ['event-register'],
+    mutationFn: async (payload) => await registerEventRequest(payload),
+  });
+};

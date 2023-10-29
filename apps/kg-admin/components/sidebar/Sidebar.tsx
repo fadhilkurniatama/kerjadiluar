@@ -5,7 +5,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import React, { useState } from 'react';
-import { MdKeyboardArrowRight, MdKeyboardArrowDown } from 'react-icons/md';
+import { logoutRequest } from '../../hooks/auth/request';
+import { useSession } from 'next-auth/react';
+import {
+  MdKeyboardArrowRight,
+  MdKeyboardArrowDown,
+  MdLogout,
+} from 'react-icons/md';
 interface SidebarItem {
   title: string;
   path: string;
@@ -80,6 +86,7 @@ const Sidebar: React.FC<{
   dataSidebar: SidebarItem[];
 }> = ({ children, dataSidebar }) => {
   const pathname = usePathname();
+  const { data } = useSession();
 
   const [openMenus, setOpenMenus] = useState<Record<string, boolean>>({});
 
@@ -91,22 +98,57 @@ const Sidebar: React.FC<{
   };
 
   return (
-    <div className="flex justify-normal w-full">
+    <div className="flex justify-normal w-full ">
       <aside
         id="separator-sidebar"
-        className="fixed top-0 left-0 z-50 lg:sm:translate-x-0 w-[250px] h-screen transition-transform text-black bg-neutral-100"
+        className="fixed top-0 left-0 z-50 lg:sm:translate-x-0 w-[250px] h-full transition-transform text-black shadow-[0_8px_30px_rgb(0,0,0,0.12)]"
         aria-label="Sidebar"
+        style={{ overflowY: 'auto' }}
       >
-        <div className="h-screen px-3 py-4 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.12)]">
+        <style>
+          {`
+      #separator-sidebar {
+        /* Sembunyikan scrollbar vertikal */
+        scrollbar-width: thin; /* Firefox */
+        scrollbar-color: transparent transparent; /* Firefox */
+      }
+
+      #separator-sidebar::-webkit-scrollbar {
+        width: 0px; /* Atur lebar scrollbar */
+      }
+
+      #separator-sidebar::-webkit-scrollbar-thumb {
+        background-color: transparent; /* Warna thumb scrollbar */
+      }
+    `}
+        </style>
+        <div className="h-max px-3 pt-3 bg-white">
           <div>
             <Image
-              src="/assets/ic-logo.svg"
+              src="/images/dashboard/logo-tap.png"
               alt="logo"
               className="m-6"
               width={100}
               height={100}
             />
           </div>
+
+          <div
+            onClick={async () => {
+              await logoutRequest({
+                refresh_token: data?.user?.token?.refresh_token as string,
+              });
+            }}
+            className={`group flex gap-[6px] mb-4 rounded-md cursor-pointer p-[8px] items-center hover:bg-primary-300 hover:text-white text-neutral-600`}
+          >
+            <span className={`p-[8px] text-neutral-600 group-hover:text-white`}>
+              <MdLogout size={20} />
+            </span>
+            <span className="text-md font-medium">Logout</span>
+          </div>
+
+          <div className='border-b border border-neutral-200'></div>
+
           <div className="py-4 font-medium w-full">
             {dataSidebar?.map((item) => (
               <SidebarItem

@@ -42,7 +42,7 @@ export type TScoreResponse = TMetaResponseSingle<TScore>;
 
 export interface TScore {
   semestrial_average: SemestrialAverage;
-  semestrial_reports: SemestrialReports;
+  semestrial_report: SemestrialReports;
   transcript_report: TranscriptReport;
 }
 

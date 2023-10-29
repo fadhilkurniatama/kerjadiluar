@@ -1,6 +1,5 @@
 import type { FC, MouseEventHandler, ReactElement, ReactNode } from 'react';
 import Image from 'next/image';
-import { DownloadIcon } from '../../../../assets/icons/ic-download';
 
 export interface CardHistoryChildProps {
   className?: string;
@@ -59,7 +58,12 @@ export const CardHistoryChild: FC<CardHistoryChildProps> = ({
               <h1 className={statusstyle}>{status}</h1>
             </span>
             <button type={'submit'}>
-              <DownloadIcon />
+              <Image
+                src={'/icons/ic-download.svg'}
+                alt="Download"
+                width={24}
+                height={24}
+              />
             </button>
             {icon}
           </div>

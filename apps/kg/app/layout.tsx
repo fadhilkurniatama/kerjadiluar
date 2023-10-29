@@ -7,7 +7,11 @@ import 'react-toastify/dist/ReactToastify.css';
 import { openGraphImage } from './image-metadata';
 
 export const metadata: Metadata = {
-  title: 'Kampus Gratis',
+  metadataBase: new URL('https://kampusgratis.id/'),
+  title: {
+    default: 'Kampus Gratis',
+    template: '%s | Kampus Gratis',
+  },
   description:
     'Platform belajar gratis pertama di Indonesia, belajar mudah dengan kampus gratis bisa diakses siapapun khususnya kaum marginal',
   icons: {

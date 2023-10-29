@@ -11,16 +11,32 @@ type Props = {
   params: { slug: string };
 };
 
-// export async function generateMetadata({ params }: Props): Promise<Metadata> {
-//   const response = await articleDetailGetRequest(params.slug);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  try {
+    const response = await articleDetailGetRequest(params.slug);
 
-//   return {
-//     title: params.slug,
-//     openGraph: {
-//       images: response?.data?.thumbnail,
-//     },
-//   };
-// }
+    if (!response)
+      return {
+        title: 'Not Found',
+        description: 'Halaman tidak ditemukan',
+      };
+
+    return {
+      title: params.slug,
+      openGraph: {
+        images: response?.data?.thumbnail,
+      },
+      alternates: {
+        canonical: `/sekila-ilmu/${params.slug}`,
+      },
+    };
+  } catch (error) {
+    return {
+      title: 'Not Found',
+      description: 'Halaman tidak ditemukan',
+    };
+  }
+}
 
 const SekilasIlmuDetails = ({
   params,

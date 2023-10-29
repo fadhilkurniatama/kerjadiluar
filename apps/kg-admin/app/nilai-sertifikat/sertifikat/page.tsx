@@ -9,7 +9,7 @@ export default function SertifikatPage() {
   ];
   return (
     <BaseLayout>
-      <div className="h-[515px]">
+      <div className="h-full">
         <BreadCrumb style={{ paddingLeft: '0 !important' }} items={items} />
         <SertifikatModule />
       </div>

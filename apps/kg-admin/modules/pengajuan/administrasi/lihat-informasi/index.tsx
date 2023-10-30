@@ -13,6 +13,7 @@ import {
   useGetPengjuanAdmDataDiri,
   useRejectPengajuanAdm,
 } from '../../../../hooks/pengajuan/administrasi/hook';
+import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 
 type CheckboxState = {
   reason: string;
@@ -23,7 +24,7 @@ type TId = {
 };
 
 function LihatInformasiModule({ id }: TId) {
-  const { data, refetch } = useGetPengjuanAdmDataDiri(id);
+  const { data, refetch, isLoading } = useGetPengjuanAdmDataDiri(id);
 
   const dataPribadi = data?.data?.biodata;
   const dataPekerjaan = data?.data?.familial;
@@ -52,6 +53,7 @@ function LihatInformasiModule({ id }: TId) {
       [checkboxName]: value,
     }));
   };
+
   const handleClickDone = () => {
     mutateAcc(idUser, {
       onSuccess: () => {
@@ -75,6 +77,7 @@ function LihatInformasiModule({ id }: TId) {
       },
     });
   };
+
   const LihatInformasiAdmBreadCrumb = [
     {
       name: 'Pengajuan Administrasi',
@@ -82,6 +85,11 @@ function LihatInformasiModule({ id }: TId) {
     },
     { name: 'Informasi Data Diri Mahasiswa', link: 'not-routing' },
   ];
+
+  if (isLoading) {
+    return <LoadingSpinner />;
+  }
+
   return (
     <div>
       <Breadcrumb
@@ -94,11 +102,13 @@ function LihatInformasiModule({ id }: TId) {
         <FileInformation dataFile={dataFile} />
       </div>
       <div
-        className={`${
-          data?.data?.status === 'ACCEPTED' || data?.data?.status === 'REJECTED'
-            ? 'hidden'
-            : 'flex justify-end w-full items-center'
-        }`}
+        className={`
+  ${
+    data?.data?.status === 'ACCEPTED' || data?.data?.status === 'REJECTED'
+      ? 'hidden'
+      : 'flex justify-end w-full items-center'
+  }
+`}
       >
         <div className="flex gap-3 h-10">
           <Button

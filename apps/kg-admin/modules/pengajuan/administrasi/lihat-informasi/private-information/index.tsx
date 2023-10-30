@@ -80,7 +80,9 @@ const PrivateInformation = ({ dataPribadi, dataAdm }: any) => {
                       </label>
                       <div className="outline outline-none focus:outline-none !border-2 !border-grey-200 bg-grey-200 py-2 w-full rounded-md mt-3 ">
                         <div className="ml-4 text-neutral-700">
-                          {dataPribadi?.nim}
+                          {dataPribadi?.nim === null || dataPribadi?.nim === ''
+                            ? 'Tidak Ada Data NIM atau NPM'
+                            : dataPribadi?.nim }
                         </div>
                       </div>
                     </div>
@@ -91,7 +93,10 @@ const PrivateInformation = ({ dataPribadi, dataAdm }: any) => {
                       </label>
                       <div className="outline outline-none focus:outline-none !border-2 !border-grey-200 bg-grey-200 py-2 w-full rounded-md mt-3 ">
                         <div className="ml-4 text-neutral-700">
-                          {dataPribadi?.major}
+                          {dataPribadi?.major === null ||
+                          dataPribadi?.major === ''
+                            ? 'Tidak Ada Data Program Studi'
+                            : dataPribadi?.major}
                         </div>
                       </div>
                     </div>
@@ -158,7 +163,10 @@ const PrivateInformation = ({ dataPribadi, dataAdm }: any) => {
                       </label>
                       <div className="outline outline-none focus:outline-none !border-2 !border-grey-200 bg-grey-200 py-2 w-full rounded-md mt-3 ">
                         <div className="ml-4 text-neutral-700">
-                          {dataPribadi?.university}
+                          {dataPribadi?.university === null ||
+                          dataPribadi?.university === ''
+                            ? 'Tidak Ada Data Universitas'
+                            : dataPribadi?.university}
                         </div>
                       </div>
                     </div>
@@ -168,7 +176,10 @@ const PrivateInformation = ({ dataPribadi, dataAdm }: any) => {
                       </label>
                       <div className="outline outline-none focus:outline-none !border-2 !border-grey-200 bg-grey-200 py-2 w-full rounded-md mt-3 ">
                         <div className="ml-4 text-neutral-700">
-                          {dataPribadi?.semester}
+                          {dataPribadi?.semester === null ||
+                          dataPribadi?.semester === ''
+                            ? 'Tidak Ada Data Semester'
+                            : dataPribadi?.semester}
                         </div>
                       </div>
                     </div>

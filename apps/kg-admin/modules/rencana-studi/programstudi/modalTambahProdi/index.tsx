@@ -11,7 +11,7 @@ import {
 import { LoadingSpinner, TextField, UploadField } from '@kampus-gratis/components/atoms';
 import { useForm } from 'react-hook-form';
 import Dropdown from '../../../../components/dropdown/Dropdown';
-import { useUser } from '../../../../hooks/user/hook';
+import { useAllUser, useUser } from '../../../../hooks/user/hook';
 import { IconArrowDown } from '../../../../components/icons/ic-arrow-down';
 import { useGetFaculty, usePostMajor } from '../../../../hooks/rencana-studi/hook';
 import { useQueryClient } from '@tanstack/react-query';
@@ -19,6 +19,7 @@ import { TAddMajorPayload } from '../../../../types/rencatastudi';
 import { validationAddMajor } from '../../../../config/validation/rencana-studi';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Users } from 'apps/kg-admin/types';
 
 export const ModalTambahProdi = ({ facultyId }: { facultyId: string }) => {
    const { data: facultyData, refetch: refecthFaculty, isLoading: isLoadingFaculty } = useGetFaculty();
@@ -33,13 +34,11 @@ export const ModalTambahProdi = ({ facultyId }: { facultyId: string }) => {
   const [isModalOpen, setIsModalOpen] = useRecoilState(modalOpenState);
   const [isModalBerhasilOpen, setIsModalBerhasilOpen] =
     useRecoilState(modalBerhasil);
-  const { data: userData } = useUser();
+  const { data: userData } = useAllUser();
   const { mutate } = usePostMajor();
   type ValidationSchema = z.infer<typeof validationAddMajor>;
 
-  const teacherAll = userData?.data?.users
-    ?.filter((item) => item.role.toLowerCase() === 'teacher') // Filter hanya role teacher
-    .map((item) => item);
+  const teacherAll = (userData?.data || []).filter((item: Users) => item.role.toLowerCase() === 'teacher');
 
   const teacherData = teacherAll || [];
 
@@ -49,7 +48,7 @@ export const ModalTambahProdi = ({ facultyId }: { facultyId: string }) => {
 
   const handleDropdownChange = (selectedValue: any) => {
     const selectedTeacher = teacherData.find(
-      (teacher) => teacher.full_name === selectedValue
+      (teacher: Users) => teacher.full_name === selectedValue
     );
 
     if (selectedTeacher) {
@@ -139,7 +138,7 @@ export const ModalTambahProdi = ({ facultyId }: { facultyId: string }) => {
         </label>
         
           <Dropdown
-            dataOptions={teacherData.map((teacher) => teacher.full_name)}
+            dataOptions={teacherData.map((teacher: Users) => teacher.full_name)}
             placeholder="Nama Kaprodi"
             onChange={handleDropdownChange}
             reverse={false}
@@ -195,7 +194,7 @@ export const ModalTambahProdi = ({ facultyId }: { facultyId: string }) => {
           />
         </div>
        
-        <div className="flex pt-5 w-full justify-center">
+        <div className="flex pt-5 gap-x-4 w-full justify-center">
           <Button
             type="submit"
             className="py-2.5 px-24    min-w-[122px] text-sm font-bold transition-colors ease-in-out relative z-10 rounded-md duration-300  flex items-center justify-center gap-2 bg-blue-base text-white hover:border-version2-300 "
@@ -205,6 +204,13 @@ export const ModalTambahProdi = ({ facultyId }: { facultyId: string }) => {
             // }}
           >
             Tambah
+          </Button>
+          <Button
+            type="button"
+            className="py-2.5 px-24 min-w-[122px] text-sm font-bold transition-colors ease-in-out relative z-10 rounded-md duration-300  flex items-center justify-center gap-2 bg-white text-blue-base  hover:border-version2-300 border-2 border-blue-base"
+            onClick={() => setIsModalOpen(false)}
+          >
+            Kembali
           </Button>
         </div>
       </form>

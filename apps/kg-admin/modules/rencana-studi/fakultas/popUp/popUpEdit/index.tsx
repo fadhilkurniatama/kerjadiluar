@@ -56,14 +56,14 @@ const { control, handleSubmit, formState: { isValid, errors }, reset } = useForm
         {
           onSuccess: () => {
             setIsModalEditOpen(false);
-            queryClient.invalidateQueries(['get-faculty']);
+            queryClient.invalidateQueries(['get-faculty-pagination']);
             setIsModalEditSuccessOpen(true);
           },
         }
       );
   
       // Invalidasi query di luar try-catch
-      queryClient.invalidateQueries(['get-faculty']);
+      queryClient.invalidateQueries(['get-faculty-pagination']);
     } catch (err) {
       console.log(err);
     }
@@ -153,12 +153,19 @@ const { control, handleSubmit, formState: { isValid, errors }, reset } = useForm
           )}
         </div>
         <div className="w-full"></div>
-        <div className="flex pt-5 w-full justify-center">
+        <div className="flex pt-5 gap-x-4 w-full justify-center">
           <Button
             type="submit"
             className="py-2.5 px-24 min-w-[122px] text-sm font-bold transition-colors ease-in-out relative z-10 rounded-md duration-300 flex items-center justify-center gap-2 bg-blue-base text-white hover:border-version2-300"
           >
             Ubah
+          </Button>
+          <Button
+            type="button"
+            className="py-2.5 px-24 min-w-[122px] text-sm font-bold transition-colors ease-in-out relative z-10 rounded-md duration-300  flex items-center justify-center gap-2 bg-white text-blue-base  hover:border-version2-300 border-2 border-blue-base"
+            onClick={() => setIsModalEditOpen(false)}
+          >
+            Kembali
           </Button>
         </div>
       </div>

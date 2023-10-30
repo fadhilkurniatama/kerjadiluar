@@ -66,6 +66,12 @@ export const majorDataState  = atom<TMajorResponse>({
     status: '',
     message: '',
     data: [],
+    meta: {
+      page_size: 0,
+      total_data: 0,
+      current_page: 0,
+      max_page: 0
+    },
     }
   },
 );
@@ -77,6 +83,12 @@ export const subjectDataState  = atom<TSubjectResponse>({
     status: '',
     message: '',
     data: [],
+    meta: {
+      page_size: 0,
+      total_data: 0,
+      current_page: 0,
+      max_page: 0
+    },
     }
   },
 );

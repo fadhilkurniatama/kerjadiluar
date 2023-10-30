@@ -8,7 +8,7 @@ import { useForm } from 'react-hook-form';
 import { validationAddSubject, validationUpdateSubject } from '../../../../../config/validation/rencana-studi';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useUser } from '../../../../../hooks/user/hook';
+import { useAllUser, useUser } from '../../../../../hooks/user/hook';
 import { useGetAllMajor, usePostSubject, usePutSubject } from '../../../../../hooks/rencana-studi/hook';
 import { TAddSubjectPayload, TSubjectItem } from '../../../../../types/rencatastudi';
 import { useQueryClient } from '@tanstack/react-query';
@@ -17,6 +17,7 @@ import { RiCloseLine } from 'react-icons/ri';
 import { MdOutlineZoomInMap } from 'react-icons/md';
 import { MdOutlineZoomOutMap } from 'react-icons/md';
 import Image from 'next/image';
+import { Users } from 'apps/kg-admin/types';
 
 
 interface ModalPopUpEditProps {
@@ -52,17 +53,14 @@ export const ModalEditMatkul:FC<ModalPopUpEditProps> = ({subjectData}) => {
   //   }
   // }, []);
     
-    const { data: userData } = useUser();
+    const { data: userData } = useAllUser();
      const { data: majorData, refetch: refecthMajor, isLoading: isLoadingMajor } = useGetAllMajor();
      const { mutate } = usePutSubject(subjectData.id);
 
     // const firstMajorId = majorData?.data.map((major) => major.id.toString())[0];
     // console.log(majorId);
     
-    const teacherAll = userData?.data?.users
-    ?.filter((item) => item.role.toLowerCase() === 'teacher') // Filter hanya role teacher
-    .map((item) => item);
-
+    const teacherAll = (userData?.data || []).filter((item: Users) => item.role.toLowerCase() === 'teacher');
   const teacherData = teacherAll || [];
 
 
@@ -110,7 +108,7 @@ export const ModalEditMatkul:FC<ModalPopUpEditProps> = ({subjectData}) => {
     // console.log(data);
     
     const formData = new FormData();
-    const selectedTeacher = teacherData.find((teacher) => teacher.full_name === data.teacher_name);
+    const selectedTeacher = teacherData.find((teacher: Users) => teacher.full_name === data.teacher_name);
     if (selectedTeacher) {
         const teacherId = selectedTeacher.id;
         formData.append('teacher_id', teacherId.toString());
@@ -172,7 +170,7 @@ export const ModalEditMatkul:FC<ModalPopUpEditProps> = ({subjectData}) => {
     }
   })
 
-  const options = teacherData.map((teacher) => ({
+  const options = teacherData.map((teacher: Users) => ({
     value: teacher.full_name,
     label: teacher.full_name,
   }));
@@ -397,6 +395,13 @@ export const ModalEditMatkul:FC<ModalPopUpEditProps> = ({subjectData}) => {
             // }}
           >
             Tambah
+          </Button>
+          <Button
+            type="button"
+            className="py-2.5 px-24 min-w-[122px] text-sm font-bold transition-colors ease-in-out relative z-10 rounded-md duration-300  flex items-center justify-center gap-2 bg-white text-blue-base  hover:border-version2-300 border-2 border-blue-base"
+            onClick={() => setIsModalEditOpen(false)}
+          >
+            Kembali
           </Button>
         </div>
     </form>

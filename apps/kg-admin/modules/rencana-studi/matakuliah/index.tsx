@@ -1,8 +1,8 @@
 "use client"
 import Searchbar from "../../../components/searchbar/Searchbar";
 import { ReusableTable } from "../../../components/reusable-table/reusable-table";
-import Pagination from "../../../../kg/components/general/pagination";
-import { useEffect, useState } from "react";
+
+import { DependencyList, useCallback, useEffect, useState } from "react";
 import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { IconEdit } from "../../../components/icons/ic-edit";
 import { IconDelete } from "../../../components/icons/ic-delete";
@@ -17,12 +17,26 @@ import { ModalTambahMatkul } from "./modalTambahMatkul";
 import { ModalPopUpBerhasil } from "../fakultas/popUp/popUpBerhasil";
 import { ModalPopUpConfirmation } from "./popUp/popUpConfirmation";
 import { ModalPopUpDelete } from "./popUp/popUpDelete";
-import { useGetAllMajor, useGetMajor, useGetSubject, useMajorData, useSubjectData } from "../../../hooks/rencana-studi/hook";
-import { useRouter } from "next/navigation";
+import { useGetAllMajor, useGetAllMajorPagination, useGetMajor, useGetSubject, useGetSubjectWithPagination, useMajorData, useSubjectData } from "../../../hooks/rencana-studi/hook";
+import { useRouter, useSearchParams } from "next/navigation";
 import { TMajorResponse, TSubjectItem } from "../../../types/rencatastudi";
 import { ModalEditMatkul } from "./popUp/popUpEdit";
 import { ModalEditSuccess } from "./popUp/popUpEditSuccess";
 import { ModalDeleteSuccess } from "./popUp/popUpDeleteSuccess";
+import Pagination from '../../../../kg/components/general/pagination';
+
+export function useDebounce(
+  effect: VoidFunction,
+  dependencies: DependencyList,
+  delay: number
+): void {
+  const callback = useCallback(effect, dependencies);
+
+  useEffect(() => {
+    const timeout = setTimeout(callback, delay);
+    return () => clearTimeout(timeout);
+  }, [callback, delay]);
+}
 
 
 export const MataKuliahSection = () => {
@@ -40,8 +54,10 @@ export const MataKuliahSection = () => {
   useRecoilState(modalEditSuccess);
   const [isModalDeleteSuccessOpen, setIsModalDeleteSuccessOpen] =
   useRecoilState(modalDeleteSuccess);
+  const [selectedMajor, setSelectedMajor] = useState("");
   const [subjectDataState, setSubjectDataState] = useState<TSubjectItem>({
     id: "",
+    major_name: "",
   major_id: "",
   name: "",
   subject_code: "",
@@ -59,6 +75,19 @@ export const MataKuliahSection = () => {
   credit: 0,
   slug: "",
     });
+
+    const params = useSearchParams()
+    const searchParams = useSearchParams();
+    const searchQuery = searchParams.get('search') || '';
+    const page = params.get('page') || 1;
+  
+    
+    const [filterSubject, setFilterSubject] = useState({
+      page: page,
+      limit: 10,
+      search: "",
+    });
+  
   
   // console.log(majorId);
   
@@ -70,7 +99,9 @@ const defaultDataOptions = ["Major Name"];
   const { data: majorData, refetch: refecthMajor, isLoading: isLoadingMajor } = useGetAllMajor();
   const defaultId = majorData?.data[0].id
   const [majorId, setMajorId] = useState<any>(defaultId);
-  console.log(defaultId)
+
+
+  // console.log(defaultId)
   useEffect(() => {
     setMajorData(majorData as any);
   }, [majorData, setMajorData]);
@@ -78,14 +109,40 @@ const defaultDataOptions = ["Major Name"];
   
 
   
-  const { setSubjectData, getSubjectData } = useSubjectData();
-  const { data: subjectData, refetch: refecthSubject, isLoading: isLoadingSubject } = useGetSubject();
+
+  const { data: subjectData, refetch: refecthSubject, isLoading: isLoadingSubject } = useGetSubjectWithPagination(
+    filterSubject.page as number,
+    filterSubject.limit,
+    filterSubject.search
+  );
+
+  const [deb, setDeb] = useState(searchQuery);
+
+  const ListSubjectData = subjectData
 
   useEffect(() => {
-    setSubjectData(subjectData as any);
-  }, [subjectData, setSubjectData]);
-  // console.log(getMajorData);
+    setFilterSubject(filterSubject);
+  }, [filterSubject]);
   
+  useDebounce(
+    () => {
+      setFilterSubject((prev) => ({ ...prev, page : 1, search: deb }));
+      router.push(`/rencana-studi/matakuliah?page=1&search=${deb}`);
+    },
+    [deb],
+    700
+    );
+
+    const { setSubjectData, getSubjectData } = useSubjectData();
+
+    useEffect(() => {
+      setSubjectData(subjectData as any);
+}, [subjectData, setSubjectData]);
+
+const handlePageChange = async (page: number) => {
+  setFilterSubject((prev) => ({ ...prev, page: page as any}));
+  router.push(`/rencana-studi/matakuliah?page=${page}&search=${deb}`);
+};
 
 
 
@@ -93,7 +150,7 @@ const defaultDataOptions = ["Major Name"];
 
 
 
-  const firstMajorName = majorData?.data.map((major) => major.name.toString())[0];
+  // const firstMajorName = majorData?.data.map((major) => major.name.toString())[0];
   // console.log(firstMajorName);
 
 
@@ -133,32 +190,32 @@ const defaultDataOptions = ["Major Name"];
       // };
 
       const handleMajorFilter = async (majorName: string) => {
-        // Cari major yang dipilih berdasarkan nama
         const selectedMajor = majorData?.data.find((major) => major.name === majorName);
-      
         if (selectedMajor) {
           setMajorId(selectedMajor.id);
-          const filteredSubjects = getSubjectData?.data.filter((subject) => {
+          // setSelectedMajor(majorName);
+          setDeb(majorName);
+          const filteredSubjects = getSubjectData?.data .filter((subject) => {
             return subject.major_id === selectedMajor.id;
           });
           setFilterData(filteredSubjects)
-          router.push(`?major_id=${selectedMajor.id}`);
+          // router.push(`?major_id=${selectedMajor.id}`);
 
         }
       };
       
-console.log(getSubjectData)
-      if (isLoadingMajor) {
-        return (
-          <LoadingSpinner/>
-        )
-      }
+// console.log(getSubjectData)
+      // if (isLoadingMajor) {
+      //   return (
+      //     <LoadingSpinner/>
+      //   )
+      // }
 
     return (
         <div>
              <div className="flex justify-between w-full bg-neutral-100 mb-5 mt-4">
         <Dropdown
-        placeholder={firstMajorName || "Program Studi"}
+        placeholder={selectedMajor|| "Pilih Mata Kuliah"}
         dataOptions={majorData?.data.map((major) => major.name)}
           reverse={false}
           textCentre={true}
@@ -175,7 +232,9 @@ console.log(getSubjectData)
             buttonStyle="px-6 bg-blue-base text-white rounded-md"
             onClick={() => setIsModalOpen(true)}
           />
-          <Searchbar placeholder="search" />
+           <Searchbar placeholder="search" 
+          onChange={(e) => setDeb(e.target.value)}
+          value={deb} />
         </div>
       </div>
       <div className="bg-white p-5 shadow-lg rounded-lg ">
@@ -187,7 +246,7 @@ console.log(getSubjectData)
           className="rounded-md"
         //   MainTableSort={handleSort}
         >
-          {filterData.map((data, index) => {
+          {ListSubjectData?.data?.map((data, index) => {
             const matchingMajor = majorData?.data.find(major => major.id === data.major_id);
             return (
               <tr key={index} className="border-b">
@@ -209,7 +268,7 @@ console.log(getSubjectData)
                 <td>
                   <div className="flex justify-center items-center py-2 ">
                     {/* {formatTime(data.created_at).formatedDate} */}
-                    {matchingMajor?.name}
+                    {data?.major_name}
                   </div>
                 </td>
                 <td>
@@ -282,6 +341,11 @@ console.log(getSubjectData)
         withClose={true}
         onClose={() => setIsModalDeleteOpen(false)}
         />
+         <Pagination
+      currentPage={Number(getSubjectData?.meta?.current_page) || 1}
+      totalPages={getSubjectData?.meta?.max_page || 1}
+      onPageChange={handlePageChange}
+      />
         </div>
     )
 }

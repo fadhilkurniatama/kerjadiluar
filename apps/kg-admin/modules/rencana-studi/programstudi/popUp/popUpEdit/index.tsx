@@ -12,7 +12,7 @@ import {
   UploadField,
 } from '@kampus-gratis/components/atoms';
 import { useForm } from 'react-hook-form';
-import { useUser } from '../../../../../hooks/user/hook';
+import { useAllUser, useUser } from '../../../../../hooks/user/hook';
 import { usePutMajor } from '../../../../../hooks/rencana-studi/hook';
 import { useQueryClient } from '@tanstack/react-query';
 import {
@@ -32,6 +32,7 @@ import {
 import { RiCloseLine } from 'react-icons/ri';
 import { MdOutlineZoomInMap } from 'react-icons/md';
 import { MdOutlineZoomOutMap } from 'react-icons/md';
+import { Users } from 'apps/kg-admin/types';
 
 interface ModalPopUpEditProps {
   majorData: TMajorItem;
@@ -58,13 +59,11 @@ export const ModalEditProdi: FC<ModalPopUpEditProps> = ({ majorData }) => {
   const [isModalEditOpen, setIsModalEditOpen] = useRecoilState(modalEdit);
   const [isModalEditSuccessOpen, setIsModalEditSuccessOpen] =
     useRecoilState(modalEditSuccess);
-  const { data: userData } = useUser();
+  const { data: userData } = useAllUser();
   const { mutate } = usePutMajor(majorData.id);
   type ValidationSchema = z.infer<typeof validationUpdateMajor>;
 
-  const teacherAll = userData?.data?.users
-    ?.filter((item) => item.role.toLowerCase() === 'teacher') // Filter hanya role teacher
-    .map((item) => item);
+  const teacherAll = (userData?.data || []).filter((item: Users) => item.role.toLowerCase() === 'teacher');
 
   const teacherData = teacherAll || [];
 
@@ -97,7 +96,7 @@ export const ModalEditProdi: FC<ModalPopUpEditProps> = ({ majorData }) => {
   const onSubmit = handleSubmit((data) => {
     const formData = new FormData();
     const selectedTeacher = teacherData.find(
-      (teacher) => teacher.full_name === data.major_head_name
+      (teacher: Users) => teacher.full_name === data.major_head_name
     );
     if (selectedTeacher) {
       const teacherId = selectedTeacher.id;
@@ -125,19 +124,19 @@ export const ModalEditProdi: FC<ModalPopUpEditProps> = ({ majorData }) => {
       mutate(formData as unknown as TUpdateMajorPayload, {
         onSuccess: () => {
           setIsModalEditOpen(false);
-          queryClient.invalidateQueries(['get-major']);
+          queryClient.invalidateQueries(['get-all-major']);
           setIsModalEditSuccessOpen(true);
         },
       });
 
       // Invalidasi query di luar try-catch
-      queryClient.invalidateQueries(['get-major']);
+      queryClient.invalidateQueries(['get-all-major']);
     } catch (err) {
       console.log(err);
     }
   });
 
-  const options = teacherData.map((teacher) => ({
+  const options = teacherData.map((teacher: Users) => ({
     value: teacher.full_name,
     label: teacher.full_name,
   }));
@@ -170,7 +169,10 @@ export const ModalEditProdi: FC<ModalPopUpEditProps> = ({ majorData }) => {
             label="Degree"
             name="degree"
             placeholder={'Degree'}
+            isTextArea
+            textAreaRow={4}
             required
+            className='p-2 rounded-md'
             variant="md"
             control={control}
             status={errors.degree ? 'error' : 'none'}
@@ -258,7 +260,7 @@ export const ModalEditProdi: FC<ModalPopUpEditProps> = ({ majorData }) => {
           )}
         </div>
         <div className="w-full"></div>
-        <div className="flex pt-5 w-full justify-center">
+        <div className="flex pt-5 gap-x-4 w-full justify-center">
           <Button
             type="submit"
             className="py-2.5 px-24    min-w-[122px] text-sm font-bold transition-colors ease-in-out relative z-10 rounded-md duration-300  flex items-center justify-center gap-2 bg-blue-base text-white hover:border-version2-300 "
@@ -268,6 +270,13 @@ export const ModalEditProdi: FC<ModalPopUpEditProps> = ({ majorData }) => {
             // }}
           >
             Ubah
+          </Button>
+          <Button
+            type="button"
+            className="py-2.5 px-24 min-w-[122px] text-sm font-bold transition-colors ease-in-out relative z-10 rounded-md duration-300  flex items-center justify-center gap-2 bg-white text-blue-base  hover:border-version2-300 border-2 border-blue-base"
+            onClick={() => setIsModalEditOpen(false)}
+          >
+            Kembali
           </Button>
         </div>
       </form>

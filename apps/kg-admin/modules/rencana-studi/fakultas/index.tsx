@@ -27,6 +27,7 @@ import { ModalPopUpDelete } from './popUp/popUpDelete';
 import {
   useFacultyData,
   useGetFaculty,
+  useGetFacultyWithPagination,
 } from '../../../hooks/rencana-studi/hook';
 import { ModalPopUpEdit } from './popUp/popUpEdit';
 import { TFacultyItem } from '../../../types/rencatastudi';
@@ -84,7 +85,7 @@ export const FakultasSection = () => {
 
   
 
-  const { data, refetch, isLoading } = useGetFaculty(
+  const { data, refetch, isLoading } = useGetFacultyWithPagination(
     filterFaculty.page as number,
     filterFaculty.limit,
     filterFaculty.search
@@ -99,7 +100,7 @@ export const FakultasSection = () => {
     
     useDebounce(
       () => {
-        setFilterFaculty((prev) => ({ ...prev, search: deb }));
+        setFilterFaculty((prev) => ({ ...prev, page : 1, search: deb }));
         router.push(`/rencana-studi/fakultas?page=1&search=${deb}`);
       },
       [deb],
@@ -296,7 +297,7 @@ export const FakultasSection = () => {
       />
       <Pagination
       currentPage={Number(getFacultyData?.meta?.current_page) || 1}
-      totalPages={getFacultyData?.meta?.total_data || 1}
+      totalPages={getFacultyData?.meta?.max_page || 1}
       onPageChange={handlePageChange}
       />
     </div>

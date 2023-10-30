@@ -2,7 +2,7 @@
 
 import { ReusableTable } from "../../../components/reusable-table/reusable-table";
 import Pagination from "../../../../kg/components/general/pagination";
-import { use, useEffect, useState } from "react";
+import { DependencyList, use, useCallback, useEffect, useState } from "react";
 import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { IconEdit } from "../../../components/icons/ic-edit";
 import { IconDelete } from "../../../components/icons/ic-delete";
@@ -18,13 +18,27 @@ import ButtonPlus from "../../../components/button-plus/ButtonPlus";
 import { ModalPopUpBerhasil } from "../fakultas/popUp/popUpBerhasil";
 import { ModalPopUpConfirmation } from "./popUp/popUpConfirmation";
 import { ModalPopUpDelete } from "./popUp/popUpDelete";
-import { useFacultyData, useGetFaculty, useGetMajor, useMajorData } from "../../../hooks/rencana-studi/hook";
-import { useRouter } from "next/navigation";
+import { useFacultyData,useGetAllMajorPagination,useGetFaculty, useGetMajor, useMajorData } from "../../../hooks/rencana-studi/hook";
+import { useRouter, useSearchParams } from "next/navigation";
 import { ModalEditProdi } from "./popUp/popUpEdit";
 import { TMajorItem } from "../../../types/rencatastudi";
 import { useQueryClient } from "@tanstack/react-query";
 import { ModalEditSuccess } from "./popUp/popUpEditSuccess";
 import { ModalDeleteSuccess } from "./popUp/popUpDeleteSuccess";
+
+
+export function useDebounce(
+  effect: VoidFunction,
+  dependencies: DependencyList,
+  delay: number
+): void {
+  const callback = useCallback(effect, dependencies);
+
+  useEffect(() => {
+    const timeout = setTimeout(callback, delay);
+    return () => clearTimeout(timeout);
+  }, [callback, delay]);
+}
 
 export const ProgramStudiSection = () => {
   const router = useRouter();
@@ -53,6 +67,18 @@ export const ProgramStudiSection = () => {
   total_credit: 0,
   });
   
+  const params = useSearchParams()
+  const searchParams = useSearchParams();
+  const searchQuery = searchParams.get('search') || '';
+  const page = params.get('page') || 1;
+
+  
+  const [filterMajor, setFilterMajor] = useState({
+    page: page,
+    limit: 1,
+    search: "",
+  });
+
 
 
   
@@ -82,21 +108,44 @@ const [facultyId, setFacultyId] = useState(""); // Atur nilai awal sebagai strin
     setFacultyData(facultyData as any);
   }, [facultyData, setFacultyData]);
 
-  // String(facultyData?.data[0]?.id
     const firstFacultyName = facultyData?.data.map((faculty) => faculty.name.toString())[0];
-  // console.log(firstFacultyName);
 
-  const { setMajorData, getMajorData } = useMajorData();
-  const { data: majorData, refetch: refecthMajor, isLoading: isLoadingMajor } = useGetMajor(String(facultyId));
 
-  // console.log(majorData);
+  const { data: majorData, refetch: refecthMajor, isLoading: isLoadingMajor } = useGetAllMajorPagination(
+    filterMajor.page as number,
+    filterMajor.limit,
+    filterMajor.search
+  ); 
+
+  const [deb, setDeb] = useState(searchQuery);
+
+
   
+  const ListMajorData = majorData
 
   useEffect(() => {
-    setMajorData(majorData as any);
-  }, [majorData, setMajorData]);
+    setFilterMajor(filterMajor);
+  }, [filterMajor]);
 
-  // console.log(getMajorData);
+  useDebounce(
+    () => {
+      setFilterMajor((prev) => ({ ...prev, page : 1, search: deb }));
+      router.push(`/rencana-studi/program-studi?page=1&search=${deb}`);
+    },
+    [deb],
+    700
+    );
+
+    const { setMajorData, getMajorData } = useMajorData();
+
+    useEffect(() => {
+      setMajorData(majorData as any);
+}, [majorData, setMajorData]);
+
+const handlePageChange = async (page: number) => {
+  setFilterMajor((prev) => ({ ...prev, page: page as any}));
+  router.push(`/rencana-studi/program-studi?page=${page}&search=${deb}`);
+};
   
 
 
@@ -170,11 +219,11 @@ const [facultyId, setFacultyId] = useState(""); // Atur nilai awal sebagai strin
       //   router.push(`/ruang-diskusi?page=${page}`);
       // };
 
-      if (isLoadingFaculty || isLoadingMajor) {
-        return (
-          <LoadingSpinner/>
-        )
-      }
+      // if (isLoadingFaculty || isLoadingMajor) {
+      //   return (
+      //     <LoadingSpinner/>
+      //   )
+      // }
 
     return (
         <div>
@@ -197,7 +246,9 @@ const [facultyId, setFacultyId] = useState(""); // Atur nilai awal sebagai strin
             buttonStyle="px-6 bg-blue-base text-white rounded-md"
             onClick={() => setIsModalOpen(true)}
           />
-          <Searchbar placeholder="search" />
+           <Searchbar placeholder="search" 
+          onChange={(e) => setDeb(e.target.value)}
+          value={deb} />
         </div>
       </div>
       <div className="bg-white p-5 shadow-lg rounded-lg ">
@@ -209,7 +260,7 @@ const [facultyId, setFacultyId] = useState(""); // Atur nilai awal sebagai strin
           className="rounded-md"
         //   MainTableSort={handleSort}
         >
-          {getMajorData?.data?.map((data, index) => {
+          {ListMajorData?.data?.map((data, index) => {
           const matchingFaculty = facultyData?.data.find(faculty => faculty.id === data.faculty_id);
             return (
               <tr key={index} className="border-b">
@@ -316,7 +367,11 @@ const [facultyId, setFacultyId] = useState(""); // Atur nilai awal sebagai strin
         withClose={true}
         onClose={() => setIsModalDeleteOpen(false)}
         />
-       
+         <Pagination
+      currentPage={Number(getMajorData?.meta?.current_page) || 1}
+      totalPages={getMajorData?.meta?.max_page || 1}
+      onPageChange={handlePageChange}
+      />
         </div>
     )
 }

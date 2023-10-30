@@ -102,7 +102,9 @@ export type TuseMajorData = {
   setMajorData: (val: TMajorResponse) => void;
 };
 
-export type TMajorResponse = TMetaResponse<TMajorItem>;
+// export type TMajorResponse = TMetaResponse<TMajorItem>;
+export type TMajorResponse = TMetaResponseWithPagination<TMajorItem>;
+// export type TMajorResponsePagination = TMetaResponseWithPagination<TMajorItem>;
 export type TMajorDetailResponse = TMetaResponseSingle<TMajor>;
 
 // End Major
@@ -137,6 +139,7 @@ export type TSubject = {
 
 export type TSubjectItem = {
   id: string;
+  major_name: string;
   major_id: string
   name: string;
   subject_code: string;
@@ -195,7 +198,7 @@ export type TDeleteSubjectPayload = {
   subject_id: string;
 };
 
-export type TSubjectResponse = TMetaResponse<TSubjectItem>;
+export type TSubjectResponse = TMetaResponseWithPagination<TSubjectItem>;
 export type TSubjectDetailResponse = TMetaResponseSingle<TSubject>
 
 export type TuseSubjectData = {

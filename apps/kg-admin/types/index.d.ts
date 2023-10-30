@@ -220,9 +220,9 @@ type Users = {
   updated_at: string;
 };
 
-export type TUserData = {
-  users: Users[];
-};
+// export type TUserData = {
+//   users: Users[];
+// };
 
 export type TUserDataResponse = TMetaResponseSingle<TUserData>;
 

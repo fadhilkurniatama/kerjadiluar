@@ -1,13 +1,21 @@
 import { api } from "../../config/apiConfig";
-import { TAddFacultyPayload, TAddMajorPayload, TAddSubjectPayload, TFacultyDetailResponse, TFacultyResponse, TMajorDetailResponse, TMajorResponse, TSubjectDetailResponse, TSubjectResponse, TUpdateFacultyPayload, TUpdateMajorPayload, TUpdateSubjectPayload } from "../../types/rencatastudi";
+import { TAddFacultyPayload, TAddMajorPayload, TAddSubjectPayload, TFacultyDetailResponse, TFacultyResponse, TMajorDetailResponse, TMajorResponse,TSubjectDetailResponse, TSubjectResponse, TUpdateFacultyPayload, TUpdateMajorPayload, TUpdateSubjectPayload } from "../../types/rencatastudi";
 
 
-export const getFacultyRequest = async (page:number,limit:number, search:string, ): Promise<TFacultyResponse> => {
+export const getFacultyPaginationRequest = async (page:number,limit:number, search:string ): Promise<TFacultyResponse> => {
   const { data } = await api.get(`v1/faculties?page=${page}&limit=${limit}&search=${search}`);
   console.log(data);
   
   return data;
 };
+
+export const getFacultyRequest = async (): Promise<TFacultyResponse> => {
+  const { data } = await api.get(`v1/faculty`);
+  console.log(data);
+  
+  return data;
+};
+
 
 export const postFacultyRequest = async (
   payload: TAddFacultyPayload
@@ -67,6 +75,11 @@ export const getMajorRequest = async (id: string): Promise<TMajorResponse> => {
     return data;
   };
 
+  export const getMajorPaginationRequest = async (page:number,limit:number, search:string): Promise<TMajorResponse> => {
+    const { data } = await api.get(`v1/majors?page=${page}&limit=${limit}&search=${search}`);
+    return data;
+  };
+
   export const postMajorRequest = async (
     payload: TAddMajorPayload
   ): Promise<TMajorDetailResponse> => {
@@ -113,6 +126,15 @@ export const getMajorRequest = async (id: string): Promise<TMajorResponse> => {
 
   export const getSubjectRequest = async (): Promise<TSubjectResponse> => {
     const { data } = await api.get(`v1/subject`);
+    return data;
+  };
+
+  export const getSubjectWithPaginationRequest = async (
+    page: number,
+    limit: number,
+    search: string
+  ): Promise<TSubjectResponse> => {
+    const { data } = await api.get(`v1/subjects?page=${page}&limit=${limit}&search=${search}`);
     return data;
   };
 

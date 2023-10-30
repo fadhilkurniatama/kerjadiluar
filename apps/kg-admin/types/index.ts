@@ -121,6 +121,7 @@ export type TLoginData = {
 export type TLoginPayload = {
   email?: string;
   password?: string;
+  role?: string;
 };
 
 export type TLoginResponse = TLoginData;

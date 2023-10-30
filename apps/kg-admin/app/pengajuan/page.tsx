@@ -49,13 +49,14 @@ export default function PengajuanPage() {
           <div className="flex justify-between mb-10">
             <div className="flex">
               <Button
+                title="Mahasiswa"
                 plus={true}
                 buttonStyle="flex items-center justify-center bg-primary  w-[200px] rounded text-white"
                 onClick={() => setShowModal(true)}
               >
                 Mahasiswa
               </Button>
-              <Searchbar placeholder="Cari Mahasiswa" />
+              <Searchbar placeholder="Cari Mahasiswa" onChange={() => ''} />
             </div>
             <Modal isVisible={showModal}>
               <div className="flex flex-col justify-center items-center gap-5">
@@ -71,6 +72,7 @@ export default function PengajuanPage() {
                 </p>
                 <div className="w-full flex flex-between gap-5">
                   <Button
+                    title="Ya Hapus"
                     plus={true}
                     buttonStyle="flex items-center justify-center border-2 bg-transparent border-primary-base w-full h-[40px] rounded text-primary-base"
                     onClick={() => setShowModal(false)}
@@ -78,6 +80,7 @@ export default function PengajuanPage() {
                     Ya Hapus
                   </Button>
                   <Button
+                    title="Tidak Terima Kasih"
                     plus={true}
                     buttonStyle="flex items-center justify-center bg-primary-base w-full h-[40px] rounded text-white"
                     onClick={() => setShowModal(false)}

@@ -1,3 +1,5 @@
+'use client';
+
 import { AcaraKampusSideBar } from '../../../components/acarakampus/sidebar';
 import { CardHistory } from '../../../components/acarakampus/card-history';
 import { SearchBar } from '../../../components/searchbar';

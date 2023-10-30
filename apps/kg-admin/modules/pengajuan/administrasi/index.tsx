@@ -62,10 +62,8 @@ function PengajuanAdmModule() {
     reason: '',
   });
   const [option, setOption] = useState({
-    page: 1,
     search: '',
     limit: 10,
-    filter: '',
   });
   const [deb, setDeb] = useState(searchQuery);
   const router = useRouter();
@@ -74,12 +72,7 @@ function PengajuanAdmModule() {
     data: pengajuan,
     refetch: refetchPengajuan,
     isLoading,
-  } = useGetPengjuanAdm(
-    option.page,
-    option.search,
-    option.limit,
-    filter
-  );
+  } = useGetPengjuanAdm(page, option.search, option.limit, filter);
 
   const dataPengajuan = pengajuan?.data;
   const dataMeta = pengajuan?.meta;
@@ -167,6 +160,22 @@ function PengajuanAdmModule() {
     router.push(`/pengajuan/administrasi?page=${page}`);
   };
 
+  function isPendingData() {
+
+    return (
+      dataPengajuan &&
+      dataPengajuan.some((item) => item.status === 'PENDING' || 'NOT_SUBMITTED')
+    );
+  }
+
+  function isRejectData() {
+
+    return (
+      dataPengajuan &&
+      dataPengajuan.some((item) => item.status === 'REJECTED')
+    );
+  }
+
   if (isLoading) {
     return <LoadingSpinner />;
   }
@@ -187,8 +196,8 @@ function PengajuanAdmModule() {
               <BsChevronDown className="text-primary-base" />
             </div>
             {open && (
-              <div className="flex justify-end container mt-[10px] z-[9000] absolute w-[150px] left-0 -bottom-[10rem] ease-in-out ">
-                <div className="w-[160px] h-[150px] rounded-[8px] text-center overflow-hidden shadow-2xl">
+              <div className="flex justify-end container z-[9000] absolute w-[150px] left-0 ease-in-out ">
+                <div className="w-[160px] h-full mt-6 rounded-[8px] text-center overflow-hidden shadow-2xl">
                   <button
                     onClick={() => {
                       setFilter('');
@@ -213,6 +222,7 @@ function PengajuanAdmModule() {
                       refetchPengajuan();
                       router.push(`/pengajuan/administrasi?page=1`);
                     }}
+                    disabled={!isPendingData()}
                   >
                     <div
                       className={`h-full w-[5px] ${
@@ -220,7 +230,7 @@ function PengajuanAdmModule() {
                       } absolute left-0 overflow-hidden hover:bg-neutral-100`}
                     ></div>
                     <p className="text-[#262626] text-[14px] my-auto ml-3">
-                      Belum Di Submit
+                      Pending
                     </p>
                   </button>
                   <button
@@ -241,7 +251,7 @@ function PengajuanAdmModule() {
                     </p>
                   </button>
                   <button
-                    className="flex justify-start h-[38px] relative hover:bg-neutral-100 w-full bg-white "
+                    className={`${isRejectData() ? 'flex justify-start h-[38px] relative hover:bg-neutral-100 w-full bg-white':'hidden'}`}
                     onClick={() => {
                       setFilter('REJECTED');
                       refetchPengajuan();
@@ -483,7 +493,7 @@ function PengajuanAdmModule() {
               buttonStyle="flex items-center justify-center bg-primary-base w-1/2 py-2 px-3 rounded-[8px] text-white"
               onClick={() => {
                 setDoneAccModal(false);
-                window.location.reload();
+                refetchPengajuan();
               }}
             >
               Back

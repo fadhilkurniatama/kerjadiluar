@@ -11,6 +11,8 @@ export const loginRequest = async (
   payload?: TLoginPayload
 ): Promise<TLoginResponse> => {
   const { data } = await api.post<TLoginResponse>('v1/auth/login', payload);
+
+  console.log('data', data);
   return data;
 };
 

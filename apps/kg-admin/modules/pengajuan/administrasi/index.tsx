@@ -45,8 +45,8 @@ function PengajuanAdmModule() {
   const page = Number(params.get('page')) || 1;
   const searchQuery = params.get('search') || '';
 
-  const [sortColumn, setSortColumn] = useState<string>('_id');
-  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
+  // const [sortBy, setSortBy] = useState<string>('');
+  // const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
 
   const [open, setOpen] = useState(false);
 
@@ -111,24 +111,22 @@ function PengajuanAdmModule() {
     },
     {
       header: 'Tanggal Pengajuan',
-      hasSorting: true,
-      sort_by: 'tanggal_pengajuan',
-      className: 'border-b',
+      // hasSorting: true,
+      // sort_by: 'created_at',
+      className: ' border-b',
     },
-    { header: 'Email', className: 'border-b' },
+    { header: 'Email', className: 'w-[10px] border-b' },
     { header: 'Berkas', className: 'border-b' },
     { header: 'Status', className: 'border-b' },
     { header: 'Action', className: 'border-b' },
   ];
 
-  const handleSort = (header: string) => {
-    if (sortColumn === header) {
-      setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
-    } else {
-      setSortColumn(header);
-      setSortOrder('asc');
-    }
-  };
+  // const handleSort = (header: string) => {
+  //   if (header === 'created_at') {
+  //     // If sorting by SUBJECT_NAME or STUDENT_NAME, set the sort_by state accordingly.
+  //     setSortBy(header);
+  //   }
+  // };
 
   const handleClickDone = () => {
     mutateAcc(id, {
@@ -159,22 +157,6 @@ function PengajuanAdmModule() {
     refetchPengajuan();
     router.push(`/pengajuan/administrasi?page=${page}`);
   };
-
-  function isPendingData() {
-
-    return (
-      dataPengajuan &&
-      dataPengajuan.some((item) => item.status === 'PENDING' || 'NOT_SUBMITTED')
-    );
-  }
-
-  function isRejectData() {
-
-    return (
-      dataPengajuan &&
-      dataPengajuan.some((item) => item.status === 'REJECTED')
-    );
-  }
 
   if (isLoading) {
     return <LoadingSpinner />;
@@ -218,24 +200,6 @@ function PengajuanAdmModule() {
                   <button
                     className="flex justify-start h-[38px] relative hover:bg-neutral-100 w-full bg-white "
                     onClick={() => {
-                      setFilter('PENDING');
-                      refetchPengajuan();
-                      router.push(`/pengajuan/administrasi?page=1`);
-                    }}
-                    disabled={!isPendingData()}
-                  >
-                    <div
-                      className={`h-full w-[5px] ${
-                        filter == 'PENDING' ? 'bg-primary-base' : 'bg-white'
-                      } absolute left-0 overflow-hidden hover:bg-neutral-100`}
-                    ></div>
-                    <p className="text-[#262626] text-[14px] my-auto ml-3">
-                      Pending
-                    </p>
-                  </button>
-                  <button
-                    className="flex justify-start h-[38px] relative hover:bg-neutral-100 w-full bg-white "
-                    onClick={() => {
                       setFilter('ACCEPTED');
                       refetchPengajuan();
                       router.push(`/pengajuan/administrasi?page=1`);
@@ -251,7 +215,7 @@ function PengajuanAdmModule() {
                     </p>
                   </button>
                   <button
-                    className={`${isRejectData() ? 'flex justify-start h-[38px] relative hover:bg-neutral-100 w-full bg-white':'hidden'}`}
+                    className='flex justify-start h-[38px] relative hover:bg-neutral-100 w-full bg-white'
                     onClick={() => {
                       setFilter('REJECTED');
                       refetchPengajuan();
@@ -272,7 +236,7 @@ function PengajuanAdmModule() {
             )}
           </button>
           <Searchbar
-            placeholder="Cari"
+            placeholder="Cari: Status/Nama"
             value={deb}
             onChange={(e) => setDeb(e.target.value)}
           />
@@ -285,7 +249,7 @@ function PengajuanAdmModule() {
           classHead="bg-[#fff] text-neutral-600 border-b border-solid"
           columns={columns}
           className="rounded-md"
-          MainTableSort={handleSort}
+          // MainTableSort={handleSort}
         >
           {dataPengajuan?.map((data: TPengajuanAdm, index: number) => {
             return (
@@ -519,7 +483,10 @@ function PengajuanAdmModule() {
             <Button
               plus={false}
               buttonStyle="flex items-center justify-center bg-primary-base w-1/2 py-2 px-3 rounded-[8px] text-white"
-              onClick={() => setDoneRejectModal(false)}
+              onClick={() => {
+                setDoneRejectModal(false);
+                refetchPengajuan();
+              }}
             >
               Back
             </Button>

@@ -278,7 +278,10 @@ function LihatInformasiModule({ id }: TId) {
           <Button
             plus={false}
             buttonStyle="flex items-center justify-center bg-primary-base w-1/2 py-2 px-3 rounded-[8px] text-white"
-            onClick={() => setDoneRejectModal(false)}
+            onClick={() => {
+              setDoneRejectModal(false);
+              refetch();
+            }}
           >
             Back
           </Button>

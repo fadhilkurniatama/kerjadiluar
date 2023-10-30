@@ -34,7 +34,7 @@ function PengajuanAdmModule() {
   const [checkboxState, setCheckboxState] = useState<CheckboxState>({
     reason: '',
   });
-  const router = useRouter()
+  const router = useRouter();
 
   const handleCheckboxChange = (
     checkboxName: keyof CheckboxState,
@@ -146,11 +146,13 @@ function PengajuanAdmModule() {
           <Button
             plus={true}
             buttonStyle="flex items-center justify-center bg-primary-base w-full px-3 rounded-[8px] text-white"
-            onClick={() => router.push('/pengajuan/administrasi/tambah-administrasi')}
+            onClick={() =>
+              router.push('/pengajuan/administrasi/tambah-administrasi')
+            }
           >
             Mahasiswa
           </Button>
-          <Searchbar placeholder="search" />
+          <Searchbar placeholder="search" onChange={() => ''} />
         </div>
       </div>
       <div className="bg-white p-5 shadow-lg rounded-lg mt-5">

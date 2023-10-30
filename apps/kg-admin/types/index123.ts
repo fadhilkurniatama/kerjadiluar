@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { ChangeEventHandler, ReactNode } from 'react';
 import { User } from 'next-auth';
 import { TMetaResponse, TMetaResponseSingle } from './Meta';
 
@@ -40,14 +40,16 @@ export type TArticleResponse = {
 };
 
 export interface TButton {
-  title: string;
+  title?: string;
   buttonStyle: string;
   plus: boolean;
   onClick?: () => void;
+  children?: ReactNode;
 }
 
 export interface TSearchbar {
   placeholder: string;
+  onChange: ChangeEventHandler<HTMLInputElement>;
 }
 
 export interface TTable {
@@ -67,6 +69,7 @@ export interface TDropdown {
   textCentre: boolean;
   shadow: boolean;
   bold: boolean;
+  onChange?: (event: string) => void;
 }
 
 export interface TPagination {
@@ -97,6 +100,10 @@ export type TextInput = {
   title: string;
   name: string;
   onChange: (event: string) => void;
+  value: string;
+  readonly: boolean;
+  hidden: boolean;
+  required: boolean;
 };
 
 export type JPGInput = {
@@ -121,6 +128,7 @@ export type TLoginData = {
 export type TLoginPayload = {
   email?: string;
   password?: string;
+  role?: string;
 };
 
 export type TLoginResponse = TLoginData;

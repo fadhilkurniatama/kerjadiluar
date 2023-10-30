@@ -1,23 +1,78 @@
-import React from 'react';
+'use client';
+import { DependencyList, useCallback, useEffect, useState } from 'react';
 import { ReusableTable } from '../../../components/reusable-table/reusable-table';
 import FakeDummyData from './Anjay.json';
 import Searchbar from '../../../components/searchbar/Searchbar';
-import Button from '../../../components/button/Button';
+import Pagination from '../../../components/pagination/index';
 import { BsPlus } from 'react-icons/bs';
+import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import { BsPencilFill } from 'react-icons/bs';
-import { useParams } from 'next/navigation';
 import { BreadCrumb } from '@kampus-gratis/components/atoms';
+import { UseMatakuliahRequest } from '../../../hooks/nilai-sertifikat/hooks';
+
+export function useDebounce(
+  effect: VoidFunction,
+  dependencies: DependencyList,
+  delay: number
+): void {
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const callback = useCallback(effect, dependencies);
+
+  useEffect(() => {
+    const timeout = setTimeout(callback, delay);
+    return () => clearTimeout(timeout);
+  }, [callback, delay]);
+}
 export const DetailMahasiswaModule = () => {
   const { nameMhs, idMhs } = useParams();
-  const Name = nameMhs.replace(/[/%20]/g, ' ');
+  const Name = (nameMhs as string).replace(/[/%20]/g, ' ');
+  const searchParams = useSearchParams();
+  const page = Number(searchParams.get('page')) || 1;
+  const searchQuery = searchParams.get('search') || '';
+  const router = useRouter();
+  const [option, setOption] = useState({
+    page: 1,
+    search: '',
+    limit: 10,
+    sort_by: '',
+  });
+
+  const [deb, setDeb] = useState('');
+  useEffect(() => {
+    setOption(option);
+  }, [option]);
+
+  useDebounce(
+    () => {
+      setOption((prev) => ({ ...prev, search: deb, page: 1 }));
+      router.replace(
+        `/nilai-sertifikat/nilai/detail-nilai/${nameMhs}/${idMhs}?page=1&search=${deb}`
+      );
+    },
+    [deb],
+    1000
+  );
+  const { data: Matakuliah } = UseMatakuliahRequest(
+    page,
+    searchQuery,
+    option.limit,
+    idMhs as string
+  );
+
+  const handlePageChange = async (page: number) => {
+    setOption((prev) => ({ ...prev, page: page }));
+    router.push(
+      `/nilai-sertifikat/nilai/detail-nilai/${nameMhs}/${idMhs}?page=${page}`
+    );
+  };
   const items = [
     {
       name: 'Rencana Studi',
-      link: '/sertifikat-nilai/nilai',
+      link: '/nilai-sertifikat/nilai',
     },
     {
       name: Name,
-      link: `/sertifikat-nilai/nilai/detail-nilai/${nameMhs}/${idMhs}`,
+      link: `/nilai-sertifikat/nilai/detail-nilai/${nameMhs}/${idMhs}`,
     },
   ];
   const columns = [
@@ -57,14 +112,7 @@ export const DetailMahasiswaModule = () => {
     <>
       <div className="flex flex-col gap-5 h-full">
         <div className="flex justify-between items-center">
-          <BreadCrumb style={{ paddingLeft: '0 !important' }} items={items} />
-          <div className="flex justify-center items-center gap-1">
-            <button className="bg-primary-500 text-white text-[15px] px-5 py-1 rounded-md  flex gap-2 justify-center items-center">
-              <BsPlus size={30} />
-              <span>Sertifikat</span>
-            </button>
-            <Searchbar placeholder="Cari Mahasiswa" />
-          </div>
+          <BreadCrumb style={{ paddingLeft: 0 }} items={items} />
         </div>
         <div className="w-full bg-white p-2">
           <ReusableTable
@@ -73,7 +121,7 @@ export const DetailMahasiswaModule = () => {
             columns={columns}
             className="rounded-md border-5 w-full"
           >
-            {data?.map((data, index) => {
+            {Matakuliah?.data?.subjects?.map((data: any, index: number) => {
               return (
                 <tr key={index} className="border-b">
                   <td className="text-center">
@@ -83,13 +131,13 @@ export const DetailMahasiswaModule = () => {
                   </td>
                   <td>
                     <div className="flex text-neutral-500 justify-center text-[16px] font-semibold items-center py-1">
-                      {data.matakuliah}
+                      {data.name}
                     </div>
                   </td>
                   <td>
                     <div className="flex text-primary-500 justify-center text-[16px] font-semibold items-center py-1">
                       <a
-                        href={`/nilai-sertifikat/nilai/detail-nilai/${nameMhs}/${idMhs}/${data.matakuliah}/${data.id}`}
+                        href={`/nilai-sertifikat/nilai/detail-nilai/${nameMhs}/${idMhs}/${data.name}/${data.id}`}
                       >
                         Lihat Nilai
                       </a>
@@ -97,12 +145,12 @@ export const DetailMahasiswaModule = () => {
                   </td>
                   <td>
                     <div className="flex text-neutral-500 justify-center text-[16px] font-semibold items-center py-1">
-                      {data.ip_semester}
+                      {data.score_gpa}
                     </div>
                   </td>
                   <td>
                     <div className="flex text-neutral-500 text-[16px] font-semibold justify-center items-center py-1">
-                      {data.keterangan}
+                      {data.status}
                     </div>
                   </td>
                   <td>
@@ -117,6 +165,11 @@ export const DetailMahasiswaModule = () => {
             })}
           </ReusableTable>
         </div>
+        <Pagination
+          onPageChange={handlePageChange}
+          totalPages={Matakuliah?.meta?.max_page || 1}
+          currentPage={Matakuliah?.meta?.current_page || 1}
+        />
       </div>
     </>
   );

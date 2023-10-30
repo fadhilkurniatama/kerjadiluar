@@ -68,7 +68,7 @@ export const ArticleModule: FC = (): ReactElement => {
           >
             Artikel
           </Button>
-          <Searchbar placeholder="Cari Mahasiswa" />
+          <Searchbar placeholder="Cari Mahasiswa" onChange={() => ''} />
         </div>
       </div>
       <div className="bg-white rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.12)] p-3">

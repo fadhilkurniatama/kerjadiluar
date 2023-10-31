@@ -10,7 +10,7 @@ export default function Matakuliah({
 }: TMatakuliah) {
   return (
     <div className="w-full flex flex-col justify-start gap-4">
-      {image || image === null ? (
+      {image || image === null || image === '' ? (
         <Image
           src="/assets/android-chrome-192x192.png"
           alt="pic-mk"

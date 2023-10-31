@@ -1,7 +1,7 @@
 'use client';
 import { z } from 'zod';
 import { validationArticle } from '../../../config/validation/article';
-import { FC, ReactElement, useState } from 'react';
+import { FC, ReactElement } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import Checklist from '../../../public/assets/ic-checklist.svg';
@@ -22,7 +22,10 @@ import {
 import { useQueryClient } from '@tanstack/react-query';
 import InputBadge from '../../../components/badge';
 import { useCategories } from '../../../hooks/article/categories/hook';
+import { useEditArticle } from '../../../hooks/article/editarticle/hooks';
+
 import dynamic from 'next/dynamic';
+import { toast } from 'react-toastify';
 const FroalaEditor = dynamic(() => import('react-froala-wysiwyg'), {
   ssr: false,
 });
@@ -34,8 +37,6 @@ export const AddArticleModule: FC = (): ReactElement => {
   const { mutate, isLoading } = useCreateArticle();
   const queryClient = useQueryClient();
   type ValidationSchema = z.infer<typeof validationArticle>;
-  const [editorValue, setEditorValue] = useState('');
-  console.log(editorValue);
   const { data } = useCategories();
   const getNameCategories = data?.data.map((item: any) => {
     return {
@@ -78,8 +79,8 @@ export const AddArticleModule: FC = (): ReactElement => {
         onSuccess: () => {
           console.log(formData);
           queryClient.invalidateQueries(['Create-Article']);
-          console.log('Berhasil Mengunggah');
           setSuccesStatus(true);
+          toast.success('Berhasil Mengunggah');
           reset();
         },
       });

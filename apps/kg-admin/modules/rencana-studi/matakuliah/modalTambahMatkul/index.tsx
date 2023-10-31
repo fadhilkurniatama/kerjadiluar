@@ -6,36 +6,51 @@ import {
   modalBerhasil,
   modalOpenState,
 } from '../../../../recoil/atoms/rencana-studi';
-import { Button, SelectField, TextField, UploadField } from '@kampus-gratis/components/atoms';
+import {
+  Button,
+  SelectField,
+  TextField,
+  UploadField,
+} from '@kampus-gratis/components/atoms';
 import { useForm } from 'react-hook-form';
 import { validationAddSubject } from '../../../../config/validation/rencana-studi';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useUser } from '../../../../hooks/user/hook';
-import { useGetAllMajor, usePostSubject } from '../../../../hooks/rencana-studi/hook';
+import {
+  useGetAllMajor,
+  usePostSubject,
+} from '../../../../hooks/rencana-studi/hook';
 import { TAddSubjectPayload } from '../../../../types/rencatastudi';
 import { useQueryClient } from '@tanstack/react-query';
+import { useSearchParams } from 'next/navigation';
 
-export const ModalTambahMatkul = ({majorId}: {majorId : string}) => {
+export const ModalTambahMatkul = ({ majorId }: { majorId: string }) => {
   // console.log(majorId);
   type ValidationSchema = z.infer<typeof validationAddSubject>;
   const queryClient = useQueryClient();
   const [isModalOpen, setIsModalOpen] = useRecoilState(modalOpenState);
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const searchParams = useSearchParams();
+  const page = searchParams.get('page') || '1';
   const [isModalBerhasilOpen, setIsModalBerhasilOpen] =
     useRecoilState(modalBerhasil);
-    const { data: userData } = useUser();
-     const { data: majorData, refetch: refecthMajor, isLoading: isLoadingMajor } = useGetAllMajor();
-     const { mutate } = usePostSubject();
+  const { data: userData } = useUser(Number(page), 1000, searchQuery);
+  const {
+    data: majorData,
+    refetch: refecthMajor,
+    isLoading: isLoadingMajor,
+  } = useGetAllMajor();
+  const { mutate } = usePostSubject();
 
-    const firstMajorId = majorData?.data.map((major) => major.id.toString())[0];
-    // console.log(majorId);
-    
-    const teacherAll = userData?.data?.users
+  const firstMajorId = majorData?.data.map((major) => major.id.toString())[0];
+  // console.log(majorId);
+
+  const teacherAll = userData?.data
     ?.filter((item) => item.role.toLowerCase() === 'teacher') // Filter hanya role teacher
     .map((item) => item);
 
   const teacherData = teacherAll || [];
-
 
   const {
     control,
@@ -64,62 +79,59 @@ export const ModalTambahMatkul = ({majorId}: {majorId : string}) => {
 
   // useEffect(() => {
   //   console.log(errors);
-    
+
   // }, [errors])
-  
 
   const onSubmit = handleSubmit((data) => {
     const formData = new FormData();
-    const selectedTeacher = teacherData.find((teacher) => teacher.full_name === data.teacher_name);
+    const selectedTeacher = teacherData.find(
+      (teacher) => teacher.full_name === data.teacher_name
+    );
     if (selectedTeacher) {
-        const teacherId = selectedTeacher.id;
-        formData.append('teacher_id', teacherId.toString());
-        if (!majorId) {
-          formData.append('major_id', firstMajorId || '');
-        } else {
-          formData.append('major_id', majorId);
-        }
-        formData.append('name', data.name);
-        formData.append('subject_code', data.subject_code);
-        formData.append('duration_hours', data.duration_hours);
-        formData.append('level', data.level);
-        formData.append('indicator', data.indicator);
-        formData.append('study_experience', data.study_experience);
-        formData.append('teaching_materials', data.teaching_materials);
-        formData.append('basic_competencies', data.basic_competencies);
-        formData.append('tools_needed', data.tools_needed);
-        formData.append('description', data.description);
-        formData.append('scoring', data.scoring);
-        formData.append(`thumbnail`, data.thumbnail[0]);
-        formData.append('credit', data.credit);
-        
+      const teacherId = selectedTeacher.id;
+      formData.append('teacher_id', teacherId.toString());
+      if (!majorId) {
+        formData.append('major_id', firstMajorId || '');
+      } else {
+        formData.append('major_id', majorId);
+      }
+      formData.append('name', data.name);
+      formData.append('subject_code', data.subject_code);
+      formData.append('duration_hours', data.duration_hours);
+      formData.append('level', data.level);
+      formData.append('indicator', data.indicator);
+      formData.append('study_experience', data.study_experience);
+      formData.append('teaching_materials', data.teaching_materials);
+      formData.append('basic_competencies', data.basic_competencies);
+      formData.append('tools_needed', data.tools_needed);
+      formData.append('description', data.description);
+      formData.append('scoring', data.scoring);
+      formData.append(`thumbnail`, data.thumbnail[0]);
+      formData.append('credit', data.credit);
     }
     try {
       // console.log(data);
-      
-      mutate(
-        formData as unknown as TAddSubjectPayload,
-        {
-          onSuccess: () => {
-            setIsModalOpen(false);
-            setIsModalBerhasilOpen(true);
-            queryClient.invalidateQueries(['get-subject']);
-          },
-        }
-      );
-  
+
+      mutate(formData as unknown as TAddSubjectPayload, {
+        onSuccess: () => {
+          setIsModalOpen(false);
+          setIsModalBerhasilOpen(true);
+          queryClient.invalidateQueries(['get-subject']);
+        },
+      });
+
       // Invalidasi query di luar try-catch
       queryClient.invalidateQueries(['get-subject']);
     } catch (err) {
       console.log(err);
     }
-  })
+  });
 
   const options = teacherData.map((teacher) => ({
     value: teacher.full_name,
     label: teacher.full_name,
   }));
-  
+
   return (
     <div className="flex flex-col items-center justify-center pb-4 px-4  w-[500px]">
       <form action="" onSubmit={onSubmit}>
@@ -149,7 +161,7 @@ export const ModalTambahMatkul = ({majorId}: {majorId : string}) => {
             name="duration_hours"
             placeholder={'Waktu'}
             required
-            type='number'
+            type="number"
             variant="md"
             control={control}
             status={errors.duration_hours ? 'error' : 'none'}
@@ -160,7 +172,7 @@ export const ModalTambahMatkul = ({majorId}: {majorId : string}) => {
             name="level"
             placeholder={'Level'}
             required
-            type='number'
+            type="number"
             variant="md"
             control={control}
             status={errors.level ? 'error' : 'none'}
@@ -241,23 +253,23 @@ export const ModalTambahMatkul = ({majorId}: {majorId : string}) => {
             name="credit"
             placeholder={'Jumlah SKS'}
             required
-            type='number'
+            type="number"
             variant="md"
             control={control}
             status={errors.credit ? 'error' : 'none'}
             message={errors.credit?.message}
           />
           <SelectField
-            name='teacher_name'
-            label='Nama Dosen'
-            placeholder={"Nama Dosen"}
+            name="teacher_name"
+            label="Nama Dosen"
+            placeholder={'Nama Dosen'}
             options={options}
-            variant='md'
+            variant="md"
             control={control}
             required={true}
             error={errors.teacher_name?.message}
-            />
-            <UploadField
+          />
+          <UploadField
             name="thumbnail"
             variant="md"
             control={control}
@@ -270,7 +282,7 @@ export const ModalTambahMatkul = ({majorId}: {majorId : string}) => {
 
         <div className="flex pt-5 w-full justify-center">
           <Button
-          type='submit'
+            type="submit"
             className="py-2.5 px-24    min-w-[122px] text-sm font-bold transition-colors ease-in-out relative z-10 rounded-md duration-300  flex items-center justify-center gap-2 bg-blue-base text-white hover:border-version2-300 "
             // onClick={() => {
             //   setIsModalOpen(false);
@@ -280,7 +292,7 @@ export const ModalTambahMatkul = ({majorId}: {majorId : string}) => {
             Tambah
           </Button>
         </div>
-    </form>
-      </div>
+      </form>
+    </div>
   );
 };

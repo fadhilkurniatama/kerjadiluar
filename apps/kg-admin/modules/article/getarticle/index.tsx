@@ -1,7 +1,7 @@
 'use client';
 import { useArticle, usePopUpDeleteArticle } from '../../../hooks/article/hook';
 import { FC, Fragment, ReactElement, useState } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import Button from '../../../components/button/Button';
 
 import { PopupModal } from '../../../components/popup';
@@ -13,25 +13,40 @@ import { ReusableTable } from '../../../components/reusable-table/reusable-table
 // eslint-disable-next-line @nx/enforce-module-boundaries
 import Pagination from '../../../../kg/components/general/pagination';
 import Link from 'next/link';
-import { type } from 'os';
+import { useQueryClient } from '@tanstack/react-query';
+import { useDeleteArticle } from '../../../hooks/article/deletearticle/hooks';
 
 export const ArticleModule: FC = (): ReactElement => {
   const { getDeleteStatus, setDeleteStatus } = usePopUpDeleteArticle();
   const searchParams = useSearchParams();
   const page = searchParams.get('page') || '1';
-
   const [searchQuery, setSearchQuery] = useState<string>('');
   const { data, refetch } = useArticle(Number(page), 10, searchQuery);
+  const queryClient = useQueryClient();
+  console.log(data);
 
   const getArticle = data?.data?.data;
-  console.log(getArticle);
-
+  const useArticleID = getArticle?.map((item: any) => item.id);
+  const { mutate, isLoading } = useDeleteArticle();
   const router = useRouter();
 
   const HandleaddArtikel = () => {
     return router.push('/sekilas-ilmu/addarticle');
   };
 
+  const handleCancelAddArticle = () => {
+    setDeleteStatus(true);
+  };
+  const handleDeleteArticle = async () => {
+    try {
+      mutate(useArticleID as any);
+      queryClient.invalidateQueries(['get-article']);
+      console.log(useArticleID);
+      console.log('sukses delete article');
+    } catch (error) {
+      console.log(error);
+    }
+  };
   const columns = [
     { header: 'No', className: 'w-[20px] h-10 border-b rounded-s-md' },
     {
@@ -52,6 +67,12 @@ export const ArticleModule: FC = (): ReactElement => {
       className: 'border-b overflow-hidden rounded-t-md',
     },
   ];
+
+  const handleSearch = (e: any) => {
+    setSearchQuery(e.target.value);
+    refetch();
+    console.log();
+  };
   const handlePageChange = async (page: number) => {
     router.push(`/sekilas-ilmu?page=${page}`);
   };
@@ -62,13 +83,17 @@ export const ArticleModule: FC = (): ReactElement => {
         <div className="flex">
           <Button
             plus={true}
-            // title="Artikel"
-            buttonStyle="flex items-center justify-center bg-primary-base w-full px-3 rounded text-white"
+            title="Artikel"
+            buttonStyle="flex items-center justify-center bg-primary-base w-full px-3 rounded text-white hover:bg-primary-600"
             onClick={HandleaddArtikel}
           >
             Artikel
           </Button>
-          <Searchbar placeholder="Cari Mahasiswa" onChange={() => ''} />
+          <Searchbar
+            placeholder="Cari Mahasiswa"
+            onChange={handleSearch}
+            value={searchQuery}
+          />
         </div>
       </div>
       <div className="bg-white rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.12)] p-3">
@@ -81,7 +106,7 @@ export const ArticleModule: FC = (): ReactElement => {
           {getArticle?.map((data: any, index: number) => {
             return (
               <tr key={index} className="border-b">
-                <td className="text-center">
+                <td key={data?.id} className="text-center">
                   <div className="flex justify-center items-center py-2">
                     {index + 1 + (Number(page) - 1) * 10}
                   </div>
@@ -103,19 +128,19 @@ export const ArticleModule: FC = (): ReactElement => {
                   </div>
                 </td>
                 <td>
-                  <div className="flex justify-center items-center py-2">
-                    <p>#{data.tags[0]}</p>
+                  <div className="flex flex-col justify-center items-center py-2">
+                    <p>{data.tags?.[0]}</p>
                   </div>
                 </td>
                 <td>
                   <div className="flex justify-center items-center py-2 space-x-3">
                     <Link
-                      href={`/sekilas-ilmu/editarticle/${getArticle[index].id}`}
+                      href={`/sekilas-ilmu/editarticle/${getArticle[index].slug}`}
                     >
                       <IconEdit />
                     </Link>
 
-                    <button type="submit" onClick={() => setDeleteStatus(true)}>
+                    <button type="submit" onClick={handleCancelAddArticle}>
                       <IconDelete />
                     </button>
                   </div>
@@ -140,15 +165,13 @@ export const ArticleModule: FC = (): ReactElement => {
       >
         <div className="flex items-center justify-center w-full gap-10">
           <button
-            onClick={() => {
-              setDeleteStatus(false);
-            }}
+            onClick={handleDeleteArticle}
             type="button"
             className={
               'bg-white hover:bg-neutral-100 transition-colors ease-in-out duration-300 py-3 w-72 text-primary-500 font-bold border-2 border-primary-500 rounded-md'
             }
           >
-            Ya, Hapus
+            <h1>{isLoading ? 'Sedang menghapus...' : 'Ya, Hapus'}</h1>
           </button>
           <button
             type="button"

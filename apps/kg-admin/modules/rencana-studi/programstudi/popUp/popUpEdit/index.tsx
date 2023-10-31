@@ -32,6 +32,7 @@ import {
 import { RiCloseLine } from 'react-icons/ri';
 import { MdOutlineZoomInMap } from 'react-icons/md';
 import { MdOutlineZoomOutMap } from 'react-icons/md';
+import { useSearchParams } from 'next/navigation';
 
 interface ModalPopUpEditProps {
   majorData: TMajorItem;
@@ -58,11 +59,14 @@ export const ModalEditProdi: FC<ModalPopUpEditProps> = ({ majorData }) => {
   const [isModalEditOpen, setIsModalEditOpen] = useRecoilState(modalEdit);
   const [isModalEditSuccessOpen, setIsModalEditSuccessOpen] =
     useRecoilState(modalEditSuccess);
-  const { data: userData } = useUser();
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const searchParams = useSearchParams();
+  const page = searchParams.get('page') || '1';
+  const { data: userData } = useUser(Number(page), 1000, searchQuery);
   const { mutate } = usePutMajor(majorData.id);
   type ValidationSchema = z.infer<typeof validationUpdateMajor>;
 
-  const teacherAll = userData?.data?.users
+  const teacherAll = userData?.data
     ?.filter((item) => item.role.toLowerCase() === 'teacher') // Filter hanya role teacher
     .map((item) => item);
 

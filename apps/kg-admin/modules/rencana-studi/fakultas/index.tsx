@@ -1,6 +1,6 @@
 'use client';
 import { ReusableTable } from '../../../components/reusable-table/reusable-table';
-import Pagination from '../../../../kg/components/general/pagination';
+
 import { DependencyList, useCallback, useEffect, useState } from 'react';
 import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { IconEdit } from '../../../components/icons/ic-edit';
@@ -34,6 +34,7 @@ import { TFacultyItem } from '../../../types/rencatastudi';
 import { ModalDeleteSuccess } from './popUp/popUpDeleteSuccess';
 import { ModalEditSuccess } from './popUp/popUpEditSuccess';
 import { useRouter, useSearchParams } from 'next/navigation';
+import Pagination from '../../../components/pagination';
 
 export function useDebounce(
   effect: VoidFunction,
@@ -185,71 +186,73 @@ export const FakultasSection = () => {
       </div>
       <div className="bg-white p-5 shadow-lg rounded-lg ">
         {' '}
-        <ReusableTable
-          classBody=""
-          classHead="bg-[#fff] border-b border-solid"
-          columns={columns}
-          className="rounded-md"
-          //   MainTableSort={handleSort}
-        >
-          {listFacultyData?.data?.map((data, index) => {
-       
-            return (
-              <tr key={index} className="border-b">
-                <td className="text-center">
-                  <div className="flex justify-center items-center py-2">
-                    {index + 1}
-                  </div>
-                </td>
-                <td>
-                  <div className="flex justify-center items-center py-2">
-                    {data?.id}
-                  </div>
-                </td>
-                <td>
-                  <div className="flex justify-center items-center py-2">
-                    {data?.name}
-                  </div>
-                </td>
-                <td>
-                  <div className="flex justify-center items-center py-2 ">
-                    {/* {formatTime(data.created_at).formatedDate} */}
-                    {data?.major_count} Prodi
-                  </div>
-                </td>
-                <td>
-                  <div className="flex justify-center gap-3 mx-6">
-                    <Button
-                      type="button"
-                      onClick={() => {
-                        setIsModalEditOpen(true);
-                        setFacultyDataState(data);
-                      }}
-                    >
-                      <IconEdit />
-                    </Button>
-                    <Button
-                      type="button"
-                      onClick={() => {
-                        setIsModalDeleteOpen(true);
-                        setIdFaculty(data?.id);
-                        setCountMajor(data?.major_count);
-                      }}
-                    >
-                      <IconDelete />
-                    </Button>
-                    <Button
-                      type="button"
-                      onClick={() => setIsModalConfirmOpen(true)}
-                    >
-                      <IconLock />
-                    </Button>
-                  </div>
-                </td>
-              </tr>
-            );
-          })}
-        </ReusableTable>
+       {isLoading ? <LoadingSpinner/> : (
+         <ReusableTable
+         classBody=""
+         classHead="bg-[#fff] border-b border-solid"
+         columns={columns}
+         className="rounded-md"
+         //   MainTableSort={handleSort}
+       >
+         {listFacultyData?.data?.map((data, index) => {
+      
+           return (
+             <tr key={index} className="border-b">
+               <td className="text-center">
+                 <div className="flex justify-center items-center py-2">
+                   {index + 1 + (Number(page) - 1 * 1)}
+                 </div>
+               </td>
+               <td>
+                 <div className="flex justify-center items-center py-2">
+                   {data?.id}
+                 </div>
+               </td>
+               <td>
+                 <div className="flex justify-center items-center py-2">
+                   {data?.name}
+                 </div>
+               </td>
+               <td>
+                 <div className="flex justify-center items-center py-2 ">
+                   {/* {formatTime(data.created_at).formatedDate} */}
+                   {data?.major_count} Prodi
+                 </div>
+               </td>
+               <td>
+                 <div className="flex justify-center gap-3 mx-6">
+                   <Button
+                     type="button"
+                     onClick={() => {
+                       setIsModalEditOpen(true);
+                       setFacultyDataState(data);
+                     }}
+                   >
+                     <IconEdit />
+                   </Button>
+                   <Button
+                     type="button"
+                     onClick={() => {
+                       setIsModalDeleteOpen(true);
+                       setIdFaculty(data?.id);
+                       setCountMajor(data?.major_count);
+                     }}
+                   >
+                     <IconDelete />
+                   </Button>
+                   <Button
+                     type="button"
+                     onClick={() => setIsModalConfirmOpen(true)}
+                   >
+                     <IconLock />
+                   </Button>
+                 </div>
+               </td>
+             </tr>
+           );
+         })}
+       </ReusableTable>
+       )}
         {/* <Pagination
           onPageChange={handlePageChange}
           totalPages={Number(data?.meta?.page_size) || 1}

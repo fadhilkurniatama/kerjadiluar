@@ -215,6 +215,7 @@ const handlePageChange = async (page: number) => {
         const selectedFaculty = facultyData?.data.find((faculty) => faculty.name === selectedFacultyName);
         if (selectedFaculty) {
           setFacultyId(selectedFaculty.id);
+          setDeb(selectedFacultyName);
           setSelectedFaculty(selectedFacultyName);
           // queryClient.invalidateQueries(['get-major']);
           // handleFacultyFilter(selectedFaculty.id);
@@ -261,78 +262,80 @@ const handlePageChange = async (page: number) => {
         </div>
       </div>
       <div className="bg-white p-5 shadow-lg rounded-lg ">
-        {' '}
-        <ReusableTable
-          classBody=""
-          classHead="bg-[#fff] border-b border-solid"
-          columns={columns}
-          className="rounded-md"
-          //   MainTableSort={handleSort}
-        >
-          {ListMajorData?.data?.map((data, index) => {
-          const matchingFaculty = facultyData?.data.find(faculty => faculty.id === data.faculty_id);
-            return (
-              <tr key={index} className="border-b">
-                <td className="text-center">
-                  <div className="flex justify-center items-center py-2">
-                    {index + 1}
-                  </div>
-                </td>
-                <td>
-                  <div className="flex justify-center items-center py-2">
-                    {data?.id}
-                  </div>
-                </td>
-                <td>
-                  <div className="flex justify-center items-center py-2">
-                    {data.name}
-                  </div>
-                </td>
-                <td>
-                  <div className="flex justify-center items-center py-2 ">
-                    {/* {formatTime(data.created_at).formatedDate} */}
-                    {matchingFaculty?.name}
-                  </div>
-                </td>
-                <td>
-                  <div className="flex justify-center items-center py-2 ">
-                    {/* {formatTime(data.created_at).formatedDate} */}
-                    {data.subject_count} SKS
-                  </div>
-                </td>
-                <td>
-                  <div className="flex justify-center gap-3 mx-6">
-                    <Button
-                      type="button"
-                      onClick={() => {
-                        setIsModalEditOpen(true);
-                        setMajorDataState(data);
-                      }}
-                    >
-                      <IconEdit />
-                    </Button>
-                    <Button
-                      type="button"
-                      onClick={() => {
-                        setIsModalDeleteOpen(true);
-                        setMajorId(data.id);
-                        setCountSubject(data?.subject_count);
-                      }}
-                    >
-                      <IconDelete />
-                    </Button>
-                    <Button
-                      type="button"
-                      onClick={() => setIsModalConfirmOpen(true)}
-                    >
-                      <IconLock />
-                    </Button>
-                  </div>
-                </td>
-              </tr>
-            );
-          })}
-        </ReusableTable>
+        {isLoadingMajor?<LoadingSpinner/> : (
+            <ReusableTable
+            classBody=""
+            classHead="bg-[#fff] border-b border-solid"
+            columns={columns}
+            className="rounded-md"
+            //   MainTableSort={handleSort}
+          >
+            {ListMajorData?.data?.map((data, index) => {
+            const matchingFaculty = facultyData?.data.find(faculty => faculty.id === data.faculty_id);
+              return (
+                <tr key={index} className="border-b">
+                  <td className="text-center">
+                    <div className="flex justify-center items-center py-2">
+                      {index + 1}
+                    </div>
+                  </td>
+                  <td>
+                    <div className="flex justify-center items-center py-2">
+                      {data?.id}
+                    </div>
+                  </td>
+                  <td>
+                    <div className="flex justify-center items-center py-2">
+                      {data.name}
+                    </div>
+                  </td>
+                  <td>
+                    <div className="flex justify-center items-center py-2 ">
+                      {/* {formatTime(data.created_at).formatedDate} */}
+                      {matchingFaculty?.name}
+                    </div>
+                  </td>
+                  <td>
+                    <div className="flex justify-center items-center py-2 ">
+                      {/* {formatTime(data.created_at).formatedDate} */}
+                      {data.subject_count} SKS
+                    </div>
+                  </td>
+                  <td>
+                    <div className="flex justify-center gap-3 mx-6">
+                      <Button
+                        type="button"
+                        onClick={() => {
+                          setIsModalEditOpen(true);
+                          setMajorDataState(data);
+                        }}
+                      >
+                        <IconEdit />
+                      </Button>
+                      <Button
+                        type="button"
+                        onClick={() => {
+                          setIsModalDeleteOpen(true);
+                          setMajorId(data.id);
+                          setCountSubject(data?.subject_count);
+                        }}
+                      >
+                        <IconDelete />
+                      </Button>
+                      <Button
+                        type="button"
+                        onClick={() => setIsModalConfirmOpen(true)}
+                      >
+                        <IconLock />
+                      </Button>
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </ReusableTable>
+        )}
+      
         {/* <Pagination
           onPageChange={handlePageChange}
           totalPages={Number(data?.meta?.page_size) || 1}

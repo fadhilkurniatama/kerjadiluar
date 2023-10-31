@@ -251,71 +251,73 @@ const handlePageChange = async (page: number) => {
         </div>
       </div>
       <div className="bg-white p-5 shadow-lg rounded-lg ">
-        {' '}
-        <ReusableTable
-          classBody=""
-          classHead="bg-[#fff] border-b border-solid"
-          columns={columns}
-          className="rounded-md"
-          //   MainTableSort={handleSort}
-        >
-          {ListSubjectData?.data?.map((data, index) => {
-            const matchingMajor = majorData?.data.find(major => major.id === data.major_id);
-            return (
-              <tr key={index} className="border-b">
-                <td className="text-center">
-                  <div className="flex justify-center items-center py-2">
-                    {index + 1}
-                  </div>
-                </td>
-                <td>
-                  <div className="flex justify-center items-center py-2">
-                    {data?.subject_code}
-                  </div>
-                </td>
-                <td>
-                  <div className="flex justify-center items-center py-2">
-                    {data?.name}
-                  </div>
-                </td>
-                <td>
-                  <div className="flex justify-center items-center py-2 ">
-                    {/* {formatTime(data.created_at).formatedDate} */}
-                    {data?.major_name}
-                  </div>
-                </td>
-                <td>
-                  <div className="flex justify-center gap-3 mx-6">
-                    <Button
-                      type="button"
-                      onClick={() => {
-                        setIsModalEditOpen(true);
-                        setSubjectDataState(data);
-                      }}
-                    >
-                      <IconEdit />
-                    </Button>
-                    <Button
-                      type="button"
-                      onClick={() => {
-                        setIsModalDeleteOpen(true);
-                        setSubjectId(data.id);
-                      }}
-                    >
-                      <IconDelete />
-                    </Button>
-                    <Button
-                      type="button"
-                      onClick={() => setIsModalConfirmOpen(true)}
-                    >
-                      <IconLock />
-                    </Button>
-                  </div>
-                </td>
-              </tr>
-            );
-          })}
-        </ReusableTable>
+        {isLoadingSubject ? <LoadingSpinner/> : (
+           <ReusableTable
+           classBody=""
+           classHead="bg-[#fff] border-b border-solid"
+           columns={columns}
+           className="rounded-md"
+           //   MainTableSort={handleSort}
+         >
+           {ListSubjectData?.data?.map((data, index) => {
+             const matchingMajor = majorData?.data.find(major => major.id === data.major_id);
+             return (
+               <tr key={index} className="border-b">
+                 <td className="text-center">
+                   <div className="flex justify-center items-center py-2">
+                     {index + 1}
+                   </div>
+                 </td>
+                 <td>
+                   <div className="flex justify-center items-center py-2">
+                     {data?.subject_code}
+                   </div>
+                 </td>
+                 <td>
+                   <div className="flex justify-center items-center py-2">
+                     {data?.name}
+                   </div>
+                 </td>
+                 <td>
+                   <div className="flex justify-center items-center py-2 ">
+                     {/* {formatTime(data.created_at).formatedDate} */}
+                     {data?.major_name}
+                   </div>
+                 </td>
+                 <td>
+                   <div className="flex justify-center gap-3 mx-6">
+                     <Button
+                       type="button"
+                       onClick={() => {
+                         setIsModalEditOpen(true);
+                         setSubjectDataState(data);
+                       }}
+                     >
+                       <IconEdit />
+                     </Button>
+                     <Button
+                       type="button"
+                       onClick={() => {
+                         setIsModalDeleteOpen(true);
+                         setSubjectId(data.id);
+                       }}
+                     >
+                       <IconDelete />
+                     </Button>
+                     <Button
+                       type="button"
+                       onClick={() => setIsModalConfirmOpen(true)}
+                     >
+                       <IconLock />
+                     </Button>
+                   </div>
+                 </td>
+               </tr>
+             );
+           })}
+         </ReusableTable>
+        )}
+       
         {/* <Pagination
           onPageChange={handlePageChange}
           // totalPages={Number(data?.meta?.page_size) || 1}

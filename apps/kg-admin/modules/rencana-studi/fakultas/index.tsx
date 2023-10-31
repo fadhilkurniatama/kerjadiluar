@@ -1,6 +1,6 @@
 'use client';
 import { ReusableTable } from '../../../components/reusable-table/reusable-table';
-import Pagination from '../../../../kg/components/general/pagination';
+// import Pagination from '../../../../kg/components/general/pagination';
 import { useEffect, useState } from 'react';
 import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { IconEdit } from '../../../components/icons/ic-edit';
@@ -42,19 +42,18 @@ export const FakultasSection = () => {
   const [isModalDeleteOpen, setIsModalDeleteOpen] = useRecoilState(modalDelete);
   const [isModalEditOpen, setIsModalEditOpen] = useRecoilState(modalEdit);
   const [isModalDeleteSuccessOpen, setIsModalDeleteSuccessOpen] =
-  useRecoilState(modalDeleteSuccess);
+    useRecoilState(modalDeleteSuccess);
   const [isModalEditSuccessOpen, setIsModalEditSuccessOpen] =
-  useRecoilState(modalEditSuccess);
+    useRecoilState(modalEditSuccess);
   const [idFaculty, setIdFaculty] = useRecoilState(idFacultyState);
-  const [countMajor, setCountMajor] = useState("");
+  const [countMajor, setCountMajor] = useState('');
   const [facultyDataState, setFacultyDataState] = useState<TFacultyItem>({
-    id: "",
-    name: "",
+    id: '',
+    name: '',
     thumbnail: null,
-    slug: "",
-    major_count: "",
+    slug: '',
+    major_count: '',
   });
-  
 
   const { setFacultyData, getFacultyData } = useFacultyData();
   const { data, refetch, isLoading } = useGetFaculty();
@@ -113,7 +112,7 @@ export const FakultasSection = () => {
             buttonStyle="px-6 bg-blue-base text-white rounded-md"
             onClick={() => setIsModalOpen(true)}
           />
-          <Searchbar placeholder="search" />
+          <Searchbar placeholder="search" onChange={() => ''} />
         </div>
       </div>
       <div className="bg-white p-5 shadow-lg rounded-lg ">
@@ -151,8 +150,13 @@ export const FakultasSection = () => {
                 </td>
                 <td>
                   <div className="flex justify-center gap-3 mx-6">
-                    <Button type="button" onClick={() => {setIsModalEditOpen(true)
-                    setFacultyDataState(data)}}>
+                    <Button
+                      type="button"
+                      onClick={() => {
+                        setIsModalEditOpen(true);
+                        setFacultyDataState(data);
+                      }}
+                    >
                       <IconEdit />
                     </Button>
                     <Button
@@ -186,47 +190,58 @@ export const FakultasSection = () => {
         /> */}
       </div>
       <Modal
-        children={<ModalTambahFakultas />}
         lookup={isModalOpen}
         withClose={true}
         onClose={() => setIsModalOpen(false)}
-      />
-       <Modal
-        children={<ModalPopUpEdit facultyData={facultyDataState}/>}
+      >
+        <ModalTambahFakultas />
+      </Modal>
+      <Modal
         lookup={isModalEditOpen}
         withClose={true}
         onClose={() => setIsModalEditOpen(false)}
-      />
+      >
+        <ModalPopUpEdit facultyData={facultyDataState} />
+      </Modal>
       <Modal
-        children={<ModalPopUpBerhasil title="Berhasil Menambahkan Fakultas" />}
         lookup={isModalBerhasilOpen}
         withClose={true}
         onClose={() => setIsModalBerhasilOpen(false)}
-      />
-       <Modal
-        children={<ModalDeleteSuccess title="Berhasil Menghapus Fakultas" />}
+      >
+        <ModalPopUpBerhasil title="Berhasil Menambahkan Fakultas" />
+      </Modal>
+      <Modal
         lookup={isModalDeleteSuccessOpen}
         withClose={true}
         onClose={() => setIsModalDeleteSuccessOpen(false)}
-      />
-         <Modal
-        children={<ModalEditSuccess title="Berhasil Mengubah Fakultas" />}
+      >
+        <ModalDeleteSuccess title="Berhasil Menghapus Fakultas" />
+      </Modal>
+      <Modal
         lookup={isModalEditSuccessOpen}
         withClose={true}
         onClose={() => setIsModalEditSuccessOpen(false)}
-      />
+      >
+        <ModalEditSuccess title="Berhasil Mengubah Fakultas" />
+      </Modal>
       <Modal
-        children={<ModalPopUpConfirmation />}
         lookup={isModalConfirmOpen}
         withClose={true}
         onClose={() => setIsModalConfirmOpen(false)}
-      />
+      >
+        <ModalPopUpConfirmation />
+      </Modal>
       <Modal
-        children={<ModalPopUpDelete jumlahProdi={countMajor} jumlahMatkul={18} faculty_id={idFaculty} />}
         lookup={isModalDeleteOpen}
         withClose={true}
         onClose={() => setIsModalDeleteOpen(false)}
-      />
+      >
+        <ModalPopUpDelete
+          jumlahProdi={countMajor}
+          jumlahMatkul={18}
+          faculty_id={idFaculty}
+        />
+      </Modal>
     </div>
   );
 };

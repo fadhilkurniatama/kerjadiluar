@@ -44,7 +44,12 @@ const Login = () => {
         password: data.password,
         redirect: false,
       });
-      if (response?.ok) {
+
+      if (response?.url === null) {
+        setError(response?.error);
+      }
+
+      if (response?.ok && response?.url !== null) {
         router.push('/dashboard');
       } else {
         setError(response?.error);
@@ -79,6 +84,14 @@ const Login = () => {
             />
           </div>
           <div className="md:w-1/2 md:p-7 p-4">
+            {getError && (
+              <div className="bg-error-100 mb-4 text-error-600 w-full font-[700] text-1xl p-4 rounded-lg border-2 border-error-500 flex justify-between">
+                <strong>{getError}</strong>
+                <span onClick={() => setError('')} className="text-right">
+                  x
+                </span>
+              </div>
+            )}
             <h2 className="text-2xl font-bold mb-4 text-center tracking-wide">
               Masuk
             </h2>

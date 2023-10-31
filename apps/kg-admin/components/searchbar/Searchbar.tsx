@@ -31,7 +31,15 @@ const Searchbar = ({ placeholder, onChange, value }: TSearchbar) => {
             required
           />
         </div>
-      </form>
+        <input
+          type="search"
+          id="default-search"
+          className="ml-4 w-[300px] h-[40px] p-4 pl-10 text-sm text-gray-900 shadow-[0_8px_30px_rgb(0,0,0,0.12)] rounded-lg"
+          placeholder={placeholder}
+          required
+          onChange={onChange}
+        />
+      </div>
     </>
   );
 };

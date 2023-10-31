@@ -34,7 +34,7 @@ const UserMahasiswaPage = () => {
           >
             Pengguna
           </Button>
-          <Searchbar placeholder="Cari Pengguna" />
+          <Searchbar placeholder="Cari Pengguna" onChange={() => ''} />
         </div>
       </div>
       <MahasiswaData />

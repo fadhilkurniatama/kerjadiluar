@@ -4,5 +4,5 @@ export type TableProps = {
   children: ReactNode;
   classHead: string;
   classBody: string;
-  MainTableSort?: (header: string) => void; // Menambahkan properti onSort
+  MainTableSort?: (header: string) => void;
 };

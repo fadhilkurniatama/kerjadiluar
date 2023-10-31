@@ -10,6 +10,7 @@ import {
 } from 'react-icons/bs';
 import { TMyModal } from '../../krs/types';
 import { useAccKrs } from '../../../../hooks/pengajuan/krs/hooks';
+import { toast } from 'react-toastify';
 
 export const ModalAcc: FC<TMyModal> = ({
   isOpen,
@@ -26,6 +27,7 @@ export const ModalAcc: FC<TMyModal> = ({
     };
     mutateAcc(payload, {
       onSuccess: () => {
+        toast.success('Berhasil Menyetujui Mata Kuliah');
         closeModal();
       },
     });

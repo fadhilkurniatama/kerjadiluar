@@ -44,9 +44,9 @@ export const optionsGender = [
       label: "Doktor (S3)",
     },
   ];
-
+  
   // job information section
-export const optionOccupation = [
+  export const optionOccupation = [
     {
       value: "pilih",
       label: "Pilih pekerjaan ayah",

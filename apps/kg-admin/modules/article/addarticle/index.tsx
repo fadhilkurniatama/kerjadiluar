@@ -15,8 +15,6 @@ import {
 import { useRouter } from 'next/navigation';
 
 // import FroalaEditor from 'react-froala-wysiwyg';
-import 'froala-editor/css/froala_style.min.css';
-import 'froala-editor/css/froala_editor.pkgd.min.css';
 import {
   useCreateArticle,
   usePopUpSuccesAddArticle,
@@ -31,6 +29,9 @@ import { toast } from 'react-toastify';
 const FroalaEditor = dynamic(() => import('react-froala-wysiwyg'), {
   ssr: false,
 });
+
+import 'froala-editor/css/froala_style.min.css';
+import 'froala-editor/css/froala_editor.pkgd.min.css';
 export const AddArticleModule: FC = (): ReactElement => {
   const { getSuccesStatus, setSuccesStatus } = usePopUpSuccesAddArticle();
   const { mutate, isLoading } = useCreateArticle();

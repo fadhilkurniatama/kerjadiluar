@@ -16,12 +16,17 @@ import {
   RejectKrsRequest,
 } from './request';
 
-export const useGetStudyPlanRequest =
-  (): UseQueryResult<TAllStudyplanRequestResponse> =>
-    useQuery({
-      queryKey: ['get-study-plan-request'],
-      queryFn: async () => await GetStudyPlanRequest(),
-    });
+export const useGetStudyPlanRequest = (
+  page: number,
+  search: string,
+  limit: number,
+  sort_by: string
+): UseQueryResult<TAllStudyplanRequestResponse> =>
+  useQuery({
+    queryKey: ['get-study-plan-request', page, search, limit, sort_by],
+    queryFn: async () =>
+      await GetStudyPlanRequest(page, search, limit, sort_by),
+  });
 
 export const useAccKrs = (): UseMutationResult<
   TPengajuanKrsResponse,

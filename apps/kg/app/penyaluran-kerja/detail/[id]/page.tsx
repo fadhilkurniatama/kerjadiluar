@@ -1,14 +1,19 @@
-'use client';
-import type { NextPage } from 'next';
+import { BreadCrumb } from '@kampus-gratis/components/atoms';
 import { ReactElement } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
-import { BaseLayout } from '../../../../components';
-import { BreadCrumb } from '@kampus-gratis/components/atoms';
-import { detailPenyaluranKerja } from '../../../../utils/constantPenyaluranKerja';
 import FooterCredit from '../../../../../kg/components/footer/footer-credit/footer-credit';
+import { BaseLayout } from '../../../../components';
 import { JobDetail } from '../../../../modules/penyaluran-kerja/detail/index';
+import { detailPenyaluranKerja } from '../../../../utils/constantPenyaluranKerja';
+import { Metadata } from 'next';
 
-const StudyPlanPage: NextPage = (): ReactElement => {
+export const metadata: Metadata = {
+  title: 'Kampus Gratis - Penyaluran Kerja - Detail',
+  description:
+    'Platform belajar gratis pertama di Indonesia, belajar mudah dengan kampus gratis bisa diakses siapapun khususnya kaum marginal',
+};
+
+const StudyPlanPage = (): ReactElement => {
   return (
     <ErrorBoundary fallback={<>Error was happenned</>}>
       <BaseLayout>

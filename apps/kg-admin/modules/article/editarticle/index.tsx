@@ -15,23 +15,27 @@ import {
   TextField,
   UploadField,
 } from '@kampus-gratis/components/atoms';
-import FroalaEditor from 'react-froala-wysiwyg';
+import dynamic from 'next/dynamic';
+// import FroalaEditorView from 'react-froala-wysiwyg/FroalaEditorView';
+
+const FroalaEditor = dynamic(() => import('react-froala-wysiwyg'), {
+  ssr: false,
+});
 import {
   useGetArticleBySlug,
   usePopUpEditArticle,
 } from '../../../hooks/article/editarticle/hooks';
 import { useParams, useRouter } from 'next/navigation';
-import InputBadge from '../../../components/badge';
+import 'froala-editor/js/froala_editor.pkgd.min.js';
+import 'froala-editor/css/froala_style.min.css';
+import 'froala-editor/css/froala_editor.pkgd.min.css';
 import { useCategories } from '../../../hooks/article/categories/hook';
+import InputBadge from '../../../components/badge';
 
-type TCategories = {
-  id: string | string[];
-  name: string | string[];
-};
 export const EditArticleModule: FC = (): ReactElement => {
   type ValidationSchema = z.infer<typeof validationEditArticle>;
   const { data: categories } = useCategories();
-  const getNameCategories = categories?.data.map((item: TCategories) => {
+  const getNameCategories = categories?.data.map((item: any) => {
     return {
       value: item.id,
       label: item.name,

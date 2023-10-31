@@ -4,7 +4,7 @@ import { ChangeEventHandler, FC, ReactElement, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { BiSave } from 'react-icons/bi';
 import { BsArrowLeft } from 'react-icons/bs';
-import { FaUpload } from 'react-icons/fa';
+import { FaEye, FaUpload } from 'react-icons/fa';
 import { z } from 'zod';
 import {
   FieldValues,
@@ -117,6 +117,14 @@ export const InputBerkas = <T extends FieldValues>(
 ): ReactElement => {
   const { field } = useController(props);
   const [getName, setName] = useState('');
+  const [fileURL, setFileURL] = useState<string | null>(null);
+
+  const handleViewFile = () => {
+    // Check if a file has been uploaded
+    if (fileURL) {
+      window.open(fileURL, '_blank');
+    }
+  };
   return (
     <div>
       <div className="flex justify-between  items-center">
@@ -124,7 +132,7 @@ export const InputBerkas = <T extends FieldValues>(
           {props.label}
           {props.required && <span className="text-red-500">*</span>}
         </label>
-        <div className="relative inline-block">
+        <div className="flex gap-2 items-center">
           <label htmlFor={props.name} className="cursor-pointer">
             <div
               className={`flex items-center space-x-2 rounded-md px-5 ${
@@ -137,6 +145,16 @@ export const InputBerkas = <T extends FieldValues>(
               <span>Unggah</span>
             </div>
           </label>
+          {/* if user has already upload file user can see the uploaded file in button icon eye */}
+          {getName && (
+            <button
+              type="button"
+              className={` bg-primary-500 text-white rounded-md px-2 py-1 flex items-center`}
+              onClick={handleViewFile}
+            >
+              <FaEye />
+            </button>
+          )}
           <input
             {...props}
             type="file"
@@ -145,6 +163,7 @@ export const InputBerkas = <T extends FieldValues>(
             onChange={(event) => {
               field.onChange(event.target.files);
               setName(event.target?.files?.[0]?.name as string);
+              setFileURL(URL.createObjectURL(event.target.files?.[0] as Blob));
               props?.onChange?.(event);
             }}
           />

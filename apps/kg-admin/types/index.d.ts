@@ -92,8 +92,9 @@ export interface TButton {
 }
 
 export interface TSearchbar {
-  placeholder: string;
-  onChange: React.ChangeEventHandler<HTMLInputElement>;
+  placeholder?: string;
+  onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
+  value?: string;
 }
 
 export interface TTable {

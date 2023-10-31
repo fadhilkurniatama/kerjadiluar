@@ -39,7 +39,7 @@ const Searchbar = ({ placeholder, onChange, value }: TSearchbar) => {
           required
           onChange={onChange}
         />
-      </div>
+      </form>
     </>
   );
 };

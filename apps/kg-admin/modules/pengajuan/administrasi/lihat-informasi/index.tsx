@@ -86,54 +86,57 @@ function LihatInformasiModule({ id }: TId) {
     { name: 'Informasi Data Diri Mahasiswa', link: 'not-routing' },
   ];
 
-  if (isLoading) {
-    return <LoadingSpinner />;
-  }
-
   return (
     <div>
       <Breadcrumb
         items={LihatInformasiAdmBreadCrumb}
         bgColor="bg-neutral-100"
       />
-      <div className="mt-10 mb-5">
-        <PrivateInformation dataPribadi={dataPribadi} dataAdm={dataAdm} />
-        <JobInformation dataPekerjaan={dataPekerjaan} />
-        <FileInformation dataFile={dataFile} />
-      </div>
-      <div
-        className={`
+      {isLoading ? (
+        <LoadingSpinner />
+      ) : (
+        <>
+          <div className="mt-10 mb-5">
+            <PrivateInformation dataPribadi={dataPribadi} dataAdm={dataAdm} />
+            <JobInformation dataPekerjaan={dataPekerjaan} />
+            <FileInformation dataFile={dataFile} />
+          </div>
+          <div
+            className={`
   ${
     data?.data?.status === 'ACCEPTED' || data?.data?.status === 'REJECTED'
       ? 'hidden'
       : 'flex justify-end w-full items-center'
   }
 `}
-      >
-        <div className="flex gap-3 h-10">
-          <Button
-            onClick={() => {
-              setAccModal(true);
-              setIdUser(dataAdm?.id as string);
-            }}
-            plus={false}
-            buttonStyle="flex items-center justify-center bg-success-500 w-full px-5 rounded-[8px] text-white"
           >
-            Setujui
-          </Button>
-          <Button
-            onClick={() => {
-              setRejectModal(true);
-              setIdUser(dataAdm?.id as string);
-              setRole(data?.data?.type as string);
-            }}
-            plus={false}
-            buttonStyle="flex items-center justify-center bg-warning-500 w-full px-3 rounded-[8px] text-white"
-          >
-            Tolak
-          </Button>
-        </div>
-      </div>
+            <div className="flex gap-3 h-10">
+              <Button
+                onClick={() => {
+                  setAccModal(true);
+                  setIdUser(dataAdm?.id as string);
+                }}
+                plus={false}
+                buttonStyle="flex items-center justify-center bg-success-500 w-full px-5 rounded-[8px] text-white"
+              >
+                Setujui
+              </Button>
+              <Button
+                onClick={() => {
+                  setRejectModal(true);
+                  setIdUser(dataAdm?.id as string);
+                  setRole(data?.data?.type as string);
+                }}
+                plus={false}
+                buttonStyle="flex items-center justify-center bg-warning-500 w-full px-3 rounded-[8px] text-white"
+              >
+                Tolak
+              </Button>
+            </div>
+          </div>
+        </>
+      )}
+
       {/* Modal Accept */}
       <Modal lookup={accModal}>
         <div className="flex flex-col gap-y-4 items-center justify-center">

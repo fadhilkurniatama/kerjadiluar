@@ -159,10 +159,6 @@ function PengajuanAdmModule() {
     router.push(`/pengajuan/administrasi?page=${page}`);
   };
 
-  if (isLoading) {
-    return <LoadingSpinner />;
-  }
-
   return (
     <>
       <div className="flex justify-between w-full pt-3">
@@ -245,8 +241,7 @@ function PengajuanAdmModule() {
         </div>
       </div>
       <div className="bg-white p-5 shadow-lg rounded-lg mt-5">
-        {' '}
-        <ReusableTable
+        {isLoading ? (<LoadingSpinner />) : (<ReusableTable
           classBody="bg-[#fff] text-neutral-500 font-semibold text-light"
           classHead="bg-[#fff] text-neutral-600 border-b border-solid"
           columns={columns}
@@ -333,7 +328,8 @@ function PengajuanAdmModule() {
               </>
             );
           })}
-        </ReusableTable>
+        </ReusableTable>)}
+        
         {/* Modal Accept */}
         <Modal lookup={accModal}>
           <div className="flex flex-col gap-y-4 items-center justify-center">

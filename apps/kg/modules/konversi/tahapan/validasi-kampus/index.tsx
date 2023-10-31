@@ -197,7 +197,7 @@ export const ValidasiKampusModule: FC = (): ReactElement => {
                 className="w-full"
               />
               <TextField
-                name="nim"
+                name="ipk"
                 label="IPK Asal"
                 required
                 variant="md"

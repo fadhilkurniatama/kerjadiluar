@@ -14,7 +14,7 @@ import { ReusableTable } from '../../../components/reusable-table/reusable-table
 import Pagination from '../../../../kg/components/general/pagination';
 import Link from 'next/link';
 import { useQueryClient } from '@tanstack/react-query';
-import { useRecoilValue } from 'recoil';
+import { useRecoilState, useRecoilValue } from 'recoil';
 import { selectedArticleId } from '../../../hooks/article/deletearticle/atom';
 import { useDeleteArticle } from '../../../hooks/article/deletearticle/hooks';
 
@@ -28,10 +28,7 @@ export const ArticleModule: FC = (): ReactElement => {
   console.log(data);
 
   const getArticle = data?.data?.data;
-
-  const SelectedId = useRecoilValue(selectedArticleId);
-  console.log(SelectedId);
-
+  const useArticleID = getArticle?.map((item: any) => item.id);
   const { mutate, isLoading } = useDeleteArticle();
   const router = useRouter();
 
@@ -44,14 +41,10 @@ export const ArticleModule: FC = (): ReactElement => {
   };
   const handleDeleteArticle = async () => {
     try {
-      mutate(SelectedId, {
-        onSuccess: () => {
-          queryClient.invalidateQueries(['delete-article']);
-          setDeleteStatus(false);
-          console.log('Berhasil menghapus Artikel');
-          refetch();
-        },
-      });
+      mutate(useArticleID as any);
+      queryClient.invalidateQueries(['get-article']);
+      console.log(useArticleID);
+      console.log('sukses delete article');
     } catch (error) {
       console.log(error);
     }

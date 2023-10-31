@@ -8,22 +8,36 @@ import {
   modalBerhasil,
   modalOpenState,
 } from '../../../../recoil/atoms/rencana-studi';
-import { LoadingSpinner, TextField, UploadField } from '@kampus-gratis/components/atoms';
+import {
+  LoadingSpinner,
+  TextField,
+  UploadField,
+} from '@kampus-gratis/components/atoms';
 import { useForm } from 'react-hook-form';
 import Dropdown from '../../../../components/dropdown/Dropdown';
 import { useUser } from '../../../../hooks/user/hook';
 import { IconArrowDown } from '../../../../components/icons/ic-arrow-down';
-import { useGetFaculty, usePostMajor } from '../../../../hooks/rencana-studi/hook';
+import {
+  useGetFaculty,
+  usePostMajor,
+} from '../../../../hooks/rencana-studi/hook';
 import { useQueryClient } from '@tanstack/react-query';
 import { TAddMajorPayload } from '../../../../types/rencatastudi';
 import { validationAddMajor } from '../../../../config/validation/rencana-studi';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useSearchParams } from 'next/navigation';
 
 export const ModalTambahProdi = ({ facultyId }: { facultyId: string }) => {
-   const { data: facultyData, refetch: refecthFaculty, isLoading: isLoadingFaculty } = useGetFaculty();
-  
-   const firstFacultyId = facultyData?.data.map((faculty) => faculty.id.toString())[0];
+  const {
+    data: facultyData,
+    refetch: refecthFaculty,
+    isLoading: isLoadingFaculty,
+  } = useGetFaculty();
+
+  const firstFacultyId = facultyData?.data.map((faculty) =>
+    faculty.id.toString()
+  )[0];
   // console.log(facultyId);
   const queryClient = useQueryClient();
 
@@ -33,11 +47,16 @@ export const ModalTambahProdi = ({ facultyId }: { facultyId: string }) => {
   const [isModalOpen, setIsModalOpen] = useRecoilState(modalOpenState);
   const [isModalBerhasilOpen, setIsModalBerhasilOpen] =
     useRecoilState(modalBerhasil);
-  const { data: userData } = useUser();
+
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const searchParams = useSearchParams();
+  const page = searchParams.get('page') || '1';
+  const { data: userData } = useUser(Number(page), 1000, searchQuery);
+
   const { mutate } = usePostMajor();
   type ValidationSchema = z.infer<typeof validationAddMajor>;
 
-  const teacherAll = userData?.data?.users
+  const teacherAll = userData?.data
     ?.filter((item) => item.role.toLowerCase() === 'teacher') // Filter hanya role teacher
     .map((item) => item);
 
@@ -76,7 +95,7 @@ export const ModalTambahProdi = ({ facultyId }: { facultyId: string }) => {
 
   const onSubmit = handleSubmit((data) => {
     // console.log(data);
-    
+
     const formData = new FormData();
     if (!facultyId) {
       formData.append('faculty_id', firstFacultyId || '');
@@ -129,26 +148,23 @@ export const ModalTambahProdi = ({ facultyId }: { facultyId: string }) => {
             status={errors.degree ? 'error' : 'none'}
             message={errors.degree?.message}
           />
-          <div className='flex flex-col gap-y-2'>
-          <label
-          htmlFor="Nama Kaprodi"
-          className={`font-bold`}
-        >
-          Nama Kaprodi
-            <span className="ml-1 font-bold text-error-600">*</span>
-        </label>
-        
-          <Dropdown
-            dataOptions={teacherData.map((teacher) => teacher.full_name)}
-            placeholder="Nama Kaprodi"
-            onChange={handleDropdownChange}
-            reverse={false}
-            textCentre={false}
-            icons={<IconArrowDown />}
-            shadow={false}
-            bold={false}
-          />
-             {/* <TextField
+          <div className="flex flex-col gap-y-2">
+            <label htmlFor="Nama Kaprodi" className={`font-bold`}>
+              Nama Kaprodi
+              <span className="ml-1 font-bold text-error-600">*</span>
+            </label>
+
+            <Dropdown
+              dataOptions={teacherData.map((teacher) => teacher.full_name)}
+              placeholder="Nama Kaprodi"
+              onChange={handleDropdownChange}
+              reverse={false}
+              textCentre={false}
+              icons={<IconArrowDown />}
+              shadow={false}
+              bold={false}
+            />
+            {/* <TextField
             label="ID Fakultas"
             name="faculty_id"
             placeholder={'ID Fakultas'}
@@ -159,7 +175,7 @@ export const ModalTambahProdi = ({ facultyId }: { facultyId: string }) => {
             status={errors.faculty_name ? 'error' : 'none'}
             message={errors.faculty_name?.message}
           /> */}
-            </div>
+          </div>
           <TextField
             label="Deskripsi"
             name="description"
@@ -167,7 +183,7 @@ export const ModalTambahProdi = ({ facultyId }: { facultyId: string }) => {
             required
             isTextArea
             textAreaRow={4}
-            className='p-2 rounded-md'
+            className="p-2 rounded-md"
             variant="md"
             control={control}
             status={errors.description ? 'error' : 'none'}
@@ -194,7 +210,7 @@ export const ModalTambahProdi = ({ facultyId }: { facultyId: string }) => {
             status={errors.thumbnail ? 'error' : 'none'}
           />
         </div>
-       
+
         <div className="flex pt-5 w-full justify-center">
           <Button
             type="submit"

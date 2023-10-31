@@ -12,9 +12,20 @@ export const pengajuanAdmGetRequest = async (
   limit: number,
   sort_by: string
 ): Promise<TPengajuanAdmResponse> => {
-  const { data } = await api.get(
-    `v1/admin/administrations?page=${page}&search=${search}&limit=${limit}&sort_by=${sort_by}`
-  );
+  const { data } = await api({
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    params: {
+      page,
+      search,
+      limit,
+      sort_by,
+    },
+    url: 'v1/admin/administrations',
+  });
+
   return data;
 };
 

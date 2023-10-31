@@ -17,11 +17,13 @@ import { validationAddSubject } from '../../../../config/validation/rencana-stud
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useUser } from '../../../../hooks/user/hook';
-import { useGetAllMajor, usePostSubject } from '../../../../hooks/rencana-studi/hook';
+import {
+  useGetAllMajor,
+  usePostSubject,
+} from '../../../../hooks/rencana-studi/hook';
 import { TAddSubjectPayload } from '../../../../types/rencatastudi';
 import { useQueryClient } from '@tanstack/react-query';
 import { useSearchParams } from 'next/navigation';
-
 
 export const ModalTambahMatkul = ({ majorId }: { majorId: string }) => {
   // console.log(majorId);
@@ -33,15 +35,20 @@ export const ModalTambahMatkul = ({ majorId }: { majorId: string }) => {
   const page = searchParams.get('page') || '1';
   const [isModalBerhasilOpen, setIsModalBerhasilOpen] =
     useRecoilState(modalBerhasil);
-    const { data: userData } = useUser(Number(page), 1000, searchQuery);
-     const { data: majorData, refetch: refecthMajor, isLoading: isLoadingMajor } = useGetAllMajor();
-     const { mutate } = usePostSubject();
+  const { data: userData } = useUser(Number(page), 1000, searchQuery);
+  const {
+    data: majorData,
+    refetch: refecthMajor,
+    isLoading: isLoadingMajor,
+  } = useGetAllMajor();
+  const { mutate } = usePostSubject();
 
-    const firstMajorId = majorData?.data.map((major) => major.id.toString())[0];
-    // console.log(majorId);
-    
+  const firstMajorId = majorData?.data.map((major) => major.id.toString())[0];
+  // console.log(majorId);
 
-    const teacherAll = (userData?.data || []).filter((item) => item.role.toLowerCase() === 'teacher');
+  const teacherAll = userData?.data
+    ?.filter((item) => item.role.toLowerCase() === 'teacher') // Filter hanya role teacher
+    .map((item) => item);
 
   const teacherData = teacherAll || [];
 
@@ -76,10 +83,10 @@ export const ModalTambahMatkul = ({ majorId }: { majorId: string }) => {
   // }, [errors])
 
   const onSubmit = handleSubmit((data) => {
-    console.log(data);
-    
     const formData = new FormData();
-    const selectedTeacher = teacherData.find((teacher) => teacher.full_name === data.teacher_name);
+    const selectedTeacher = teacherData.find(
+      (teacher) => teacher.full_name === data.teacher_name
+    );
     if (selectedTeacher) {
       const teacherId = selectedTeacher.id;
       formData.append('teacher_id', teacherId.toString());
@@ -121,14 +128,10 @@ export const ModalTambahMatkul = ({ majorId }: { majorId: string }) => {
   });
 
   const options = teacherData.map((teacher) => ({
-    value: teacher.full_name || "Tidak Ada Dosen",
-    label: teacher.full_name || "Tidak Ada Dosen",
+    value: teacher.full_name,
+    label: teacher.full_name,
   }));
 
-  console.log(options);
-  
-
-  
   return (
     <div className="flex flex-col items-center justify-center pb-4 px-4  w-[500px]">
       <form action="" onSubmit={onSubmit}>
@@ -277,7 +280,7 @@ export const ModalTambahMatkul = ({ majorId }: { majorId: string }) => {
           />
         </div>
 
-        <div className="flex pt-5 gap-x-4 w-full justify-center">
+        <div className="flex pt-5 w-full justify-center">
           <Button
             type="submit"
             className="py-2.5 px-24    min-w-[122px] text-sm font-bold transition-colors ease-in-out relative z-10 rounded-md duration-300  flex items-center justify-center gap-2 bg-blue-base text-white hover:border-version2-300 "
@@ -287,13 +290,6 @@ export const ModalTambahMatkul = ({ majorId }: { majorId: string }) => {
             // }}
           >
             Tambah
-          </Button>
-          <Button
-            type="button"
-            className="py-2.5 px-24 min-w-[122px] text-sm font-bold transition-colors ease-in-out relative z-10 rounded-md duration-300  flex items-center justify-center gap-2 bg-white text-blue-base  hover:border-version2-300 border-2 border-blue-base"
-            onClick={() => setIsModalOpen(false)}
-          >
-            Kembali
           </Button>
         </div>
       </form>

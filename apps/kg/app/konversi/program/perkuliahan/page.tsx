@@ -1,3 +1,4 @@
+import { TahapanKonversiModule } from '../../../../modules/konversi/tahapan';
 import { Metadata, NextPage } from 'next';
 
 export const metadata: Metadata = {
@@ -6,4 +7,8 @@ export const metadata: Metadata = {
     'Mahasiswa dapat melakukan konversi nilai dari kampus lain ke Kampus Gratis',
 };
 
-const TahapanKonversiPage: NextPage = () => {};
+const TahapanKonversiPage: NextPage = () => {
+  return <TahapanKonversiModule />;
+};
+
+export default TahapanKonversiPage;

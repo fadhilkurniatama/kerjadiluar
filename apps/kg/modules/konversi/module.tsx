@@ -1,12 +1,22 @@
-import { BreadCrumb, Button } from '@kampus-gratis/components/atoms';
+'use client';
+
+import { BreadCrumb } from '@kampus-gratis/components/atoms';
+import Image from 'next/image';
+import Link from 'next/link';
+import { useState } from 'react';
 import { BaseLayout } from '../../components';
 import { KonversiBreadcrumb } from './constants';
 import HeroBg from './image/hero.svg';
 import HeroBg2 from './image/hero2.png';
-import Image from 'next/image';
-import Link from 'next/link';
+import SyaratKonversi from './syarat-konversi';
 
 const KonversiModule = () => {
+  const [isOpen, setIsOpen] = useState<boolean>(false);
+
+  const handleClose = () => {
+    setIsOpen(false);
+  };
+
   return (
     <BaseLayout>
       <BreadCrumb items={KonversiBreadcrumb} bgColor="bg-grey-100" />
@@ -19,7 +29,10 @@ const KonversiModule = () => {
                 <p className="px-5 pt-5 text-sm md:text-base lg:text-3xl text-justify lg:text-start font-semibold">
                   Konversi SKS : Rekognisi Pembelajaran Lampau (Kuliah,
                   Pelatihan, Magang, Kerja){' '}
-                  <span className="text-primary-500 text-xs lg:text-lg md:block">
+                  <span
+                    className="text-primary-500 text-xs lg:text-lg md:block cursor-pointer"
+                    onClick={() => setIsOpen(true)}
+                  >
                     *Syarat Konversi
                   </span>
                 </p>
@@ -44,6 +57,7 @@ const KonversiModule = () => {
           </div>
         </div>
       </div>
+      {<SyaratKonversi isOpen={isOpen} handleClose={handleClose} />}
     </BaseLayout>
   );
 };

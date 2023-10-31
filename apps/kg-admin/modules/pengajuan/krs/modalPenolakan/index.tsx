@@ -6,6 +6,7 @@ import { FC, Fragment } from 'react';
 import { BsExclamationCircleFill, BsFillXCircleFill } from 'react-icons/bs';
 import { TMyModal } from '../../krs/types';
 import { useRejectKrs } from '../../../../hooks/pengajuan/krs/hooks';
+import { toast } from 'react-toastify';
 
 export const ModalPenolakan: FC<TMyModal> = ({
   isOpen,
@@ -22,6 +23,7 @@ export const ModalPenolakan: FC<TMyModal> = ({
     };
     mutateReject(payload, {
       onSuccess: () => {
+        toast.success('Berhasil Menolak Mata Kuliah');
         closeModal();
       },
     });

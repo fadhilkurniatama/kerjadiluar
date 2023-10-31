@@ -55,7 +55,7 @@ export default function PengajuanPage() {
               >
                 Mahasiswa
               </Button>
-              <Searchbar placeholder="Cari Mahasiswa" />
+              <Searchbar placeholder="Cari Mahasiswa" onChange={() => ''} />
             </div>
             <Modal isVisible={showModal}>
               <div className="flex flex-col justify-center items-center gap-5">

@@ -1,6 +1,6 @@
 import { UseQueryResult, useQuery } from '@tanstack/react-query';
-import { TCategoriesResponse } from '../../../types';
 import { categoriesRequest } from './request';
+import { TCategoriesResponse } from '../../../types';
 
 export const useCategories = (): UseQueryResult<TCategoriesResponse> => {
   return useQuery({

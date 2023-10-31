@@ -1,6 +1,13 @@
 import { SubmissionContractStudy } from '../../../../modules/study-plan/submission-contract';
 import { BaseLayout } from '../../../../components/layouts/base/section';
 import { BreadCrumb } from '@kampus-gratis/components/atoms';
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Kampus Gratis - Rencana Studi - Fakultas - Mata Kuliah',
+  description:
+    'Platform belajar gratis pertama di Indonesia, belajar mudah dengan kampus gratis bisa diakses siapapun khususnya kaum marginal',
+};
 
 const SubmissionContractPage = ({
   params,

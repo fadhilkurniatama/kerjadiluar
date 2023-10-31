@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import React, { ReactNode } from 'react';
 import { User } from 'next-auth';
 import { TMetaResponse, TMetaResponseSingle } from './Meta';
 
@@ -92,7 +92,11 @@ export interface TButton {
 }
 
 export interface TSearchbar {
+<<<<<<< HEAD
   placeholder: string;
+=======
+  placeholder?: string;
+>>>>>>> d705285786a4d67becb9303da00c53d6fbcb2ca8
   onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
   value?: string;
 }

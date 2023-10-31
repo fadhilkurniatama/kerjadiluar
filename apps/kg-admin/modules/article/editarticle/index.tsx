@@ -4,19 +4,28 @@ import { validationArticle } from '../../../config/validation/article';
 import { FC, Fragment, ReactElement, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import 'froala-editor/js/froala_editor.pkgd.min.js';
-import 'froala-editor/css/froala_style.min.css';
-import 'froala-editor/css/froala_editor.pkgd.min.css';
 import {
   Button,
   SelectField,
   TextField,
   UploadField,
 } from '@kampus-gratis/components/atoms';
-import FroalaEditorView from 'react-froala-wysiwyg/FroalaEditorView';
-import FroalaEditor from 'react-froala-wysiwyg';
+import dynamic from 'next/dynamic';
+// import FroalaEditorView from 'react-froala-wysiwyg/FroalaEditorView';
+const FroalaEditorView = dynamic(
+  () => import('react-froala-wysiwyg/FroalaEditorView'),
+  {
+    ssr: false,
+  }
+);
+const FroalaEditor = dynamic(() => import('react-froala-wysiwyg'), {
+  ssr: false,
+});
 import { usePopUpEditArticle } from '../../../hooks/article/editarticle/hooks';
 import { useRouter } from 'next/navigation';
+import 'froala-editor/js/froala_editor.pkgd.min.js';
+import 'froala-editor/css/froala_style.min.css';
+import 'froala-editor/css/froala_editor.pkgd.min.css';
 
 export const EditArticleModule: FC = (): ReactElement => {
   type ValidationSchema = z.infer<typeof validationArticle>;

@@ -40,18 +40,19 @@ export function useDebounce(
 
 
 export const MataKuliahSection = () => {
-
-  const router = useRouter()
+  const router = useRouter();
   const [isModalOpen, setIsModalOpen] = useRecoilState(modalOpenState);
-  const [isModalBerhasilOpen, setIsModalBerhasilOpen] = useRecoilState(modalBerhasil);
-  const [isModalConfirmOpen, setIsModalConfirmOpen] = useRecoilState(modalConfirmation);
+  const [isModalBerhasilOpen, setIsModalBerhasilOpen] =
+    useRecoilState(modalBerhasil);
+  const [isModalConfirmOpen, setIsModalConfirmOpen] =
+    useRecoilState(modalConfirmation);
   const [isModalDeleteOpen, setIsModalDeleteOpen] = useRecoilState(modalDelete);
 
   const [filterData,setFilterData]=useState<TSubjectItem[]>([])
   const [subjectId, setSubjectId] = useState("");
   const [isModalEditOpen, setIsModalEditOpen] = useRecoilState(modalEdit);
   const [isModalEditSuccessOpen, setIsModalEditSuccessOpen] =
-  useRecoilState(modalEditSuccess);
+    useRecoilState(modalEditSuccess);
   const [isModalDeleteSuccessOpen, setIsModalDeleteSuccessOpen] =
   useRecoilState(modalDeleteSuccess);
   const [selectedMajor, setSelectedMajor] = useState("");
@@ -92,8 +93,10 @@ export const MataKuliahSection = () => {
   // console.log(majorId);
   
 
-  const defaultPlaceholder = "Major Name";
-const defaultDataOptions = ["Major Name"];
+  // console.log(majorId);
+
+  const defaultPlaceholder = 'Major Name';
+  const defaultDataOptions = ['Major Name'];
 
   const { setMajorData, getMajorData } = useMajorData();
   const { data: majorData, refetch: refecthMajor, isLoading: isLoadingMajor } = useGetAllMajor();
@@ -153,41 +156,52 @@ const handlePageChange = async (page: number) => {
   // const firstMajorName = majorData?.data.map((major) => major.name.toString())[0];
   // console.log(firstMajorName);
 
+  const [option, setOption] = useState({
+    limit: '5',
+    order: 'LATEST',
+    title: '',
+    page: '1',
+  });
 
-      const [option, setOption] = useState({
-        limit: '5',
-        order: 'LATEST',
-        title: '',
-        page: '1',
-      });
+  const columns = [
+    { header: 'No', className: 'w-[20px] h-10 border-b rounded-s-md' },
+    {
+      header: 'Kode Mata Kuliah',
+      hasSorting: true,
+      className: 'text-center border-b',
+      sort_by: 'nik',
+    },
+    {
+      header: 'Nama Mata Kuliah',
+      hasSorting: true,
+      sort_by: 'name',
+      className: 'border-b',
+    },
+    {
+      header: 'Prodi',
+      hasSorting: true,
+      sort_by: 'created_at',
+      className: 'border-b',
+    },
+    { header: 'Action', className: 'border-b rounded-r-md min-w-[100px]' },
+  ];
 
-      const columns = [
-        { header: 'No', className: 'w-[20px] h-10 border-b rounded-s-md' },
-        {
-          header: 'Kode Mata Kuliah',
-          hasSorting: true,
-          className: 'text-center border-b',
-          sort_by: 'nik',
-        },
-        {
-          header: 'Nama Mata Kuliah',
-          hasSorting: true,
-          sort_by: 'name',
-          className: 'border-b',
-        },
-        {
-          header: 'Prodi',
-          hasSorting: true,
-          sort_by: 'created_at',
-          className: 'border-b',
-        },
-        { header: 'Action', className: 'border-b rounded-r-md min-w-[100px]' },
-      ];
+  // const handlePageChange = async (page: number) => {
+  //   setOption((prev) => ({ ...prev, page: page.toString() }));
+  //   // router.push(`/ruang-diskusi?page=${page}`);
+  // };
 
-      // const handlePageChange = async (page: number) => {
-      //   setOption((prev) => ({ ...prev, page: page.toString() }));
-      //   // router.push(`/ruang-diskusi?page=${page}`);
-      // };
+  // const handleMajorFilter = async (majorName: string) => {
+  //   const selectedMajor = majorData?.data.find(
+  //     (major) => major.name === majorName
+  //   );
+  //   if (selectedMajor) {
+  //     setMajorId(selectedMajor.id);
+  //     // handleFacultyFilter(selectedFaculty.id);
+  //     router.push(`?major_id=${selectedMajor.id}`);
+  //     refecthMajor();
+  //   }
+  // };
 
       const handleMajorFilter = async (majorName: string) => {
         const selectedMajor = majorData?.data.find((major) => major.name === majorName);
@@ -223,7 +237,6 @@ const handlePageChange = async (page: number) => {
           shadow={false}
           bold={false}
           onChange={handleMajorFilter}
-          
         />
         <div className="flex gap-x-2 justify-end">
           <ButtonPlus
@@ -244,7 +257,7 @@ const handlePageChange = async (page: number) => {
           classHead="bg-[#fff] border-b border-solid"
           columns={columns}
           className="rounded-md"
-        //   MainTableSort={handleSort}
+          //   MainTableSort={handleSort}
         >
           {ListSubjectData?.data?.map((data, index) => {
             const matchingMajor = majorData?.data.find(major => major.id === data.major_id);
@@ -273,16 +286,28 @@ const handlePageChange = async (page: number) => {
                 </td>
                 <td>
                   <div className="flex justify-center gap-3 mx-6">
-                    <Button type="button" onClick={() => {setIsModalEditOpen(true)
-                    setSubjectDataState(data)}}>
+                    <Button
+                      type="button"
+                      onClick={() => {
+                        setIsModalEditOpen(true);
+                        setSubjectDataState(data);
+                      }}
+                    >
                       <IconEdit />
                     </Button>
-                    <Button  type="button" onClick={() => {setIsModalDeleteOpen(true)
-                    setSubjectId(data.id)
-                    }}>
+                    <Button
+                      type="button"
+                      onClick={() => {
+                        setIsModalDeleteOpen(true);
+                        setSubjectId(data.id);
+                      }}
+                    >
                       <IconDelete />
                     </Button>
-                    <Button  type="button" onClick={() => setIsModalConfirmOpen(true)}>
+                    <Button
+                      type="button"
+                      onClick={() => setIsModalConfirmOpen(true)}
+                    >
                       <IconLock />
                     </Button>
                   </div>
@@ -300,47 +325,58 @@ const handlePageChange = async (page: number) => {
         /> */}
       </div>
       <Modal
-        children={<ModalTambahMatkul majorId={majorId}/>}
         lookup={isModalOpen}
         withClose={true}
         onClose={() => setIsModalOpen(false)}
-      />
-         <Modal 
-        children={<ModalEditMatkul subjectData={subjectDataState} /> }
+      >
+        <ModalTambahMatkul majorId={majorId} />
+      </Modal>
+      <Modal
         lookup={isModalEditOpen}
         withClose={true}
         onClose={() => setIsModalEditOpen(false)}
-        />
-       <Modal 
-        children={<ModalPopUpBerhasil title="Berhasil Menambahkan Mata Kuliah"/>}
+      >
+        <ModalEditMatkul subjectData={subjectDataState} />
+      </Modal>
+      <Modal
         lookup={isModalBerhasilOpen}
         withClose={true}
         onClose={() => setIsModalBerhasilOpen(false)}
-        />
-        <Modal
-        children={<ModalDeleteSuccess title="Berhasil Menghapus Mata Kuliah" />}
+      >
+        <ModalPopUpBerhasil title="Berhasil Menambahkan Mata Kuliah" />
+      </Modal>
+      <Modal
         lookup={isModalDeleteSuccessOpen}
         withClose={true}
         onClose={() => setIsModalDeleteSuccessOpen(false)}
-      />
-        <Modal
-        children={<ModalEditSuccess title="Berhasil Mengubah Mata Kuliah" />}
+      >
+        <ModalDeleteSuccess title="Berhasil Menghapus Mata Kuliah" />
+      </Modal>
+      <Modal
         lookup={isModalEditSuccessOpen}
         withClose={true}
         onClose={() => setIsModalEditSuccessOpen(false)}
-      />
-         <Modal 
-        children={<ModalPopUpConfirmation /> }
+      >
+        <ModalEditSuccess title="Berhasil Mengubah Mata Kuliah" />
+      </Modal>
+      <Modal
         lookup={isModalConfirmOpen}
         withClose={true}
         onClose={() => setIsModalConfirmOpen(false)}
-        />
-        <Modal 
-        children={<ModalPopUpDelete jumlahProdi={3} jumlahMatkul={18} subjectId={subjectId} /> }
+      >
+        <ModalPopUpConfirmation />
+      </Modal>
+      <Modal
         lookup={isModalDeleteOpen}
         withClose={true}
         onClose={() => setIsModalDeleteOpen(false)}
+      >
+        <ModalPopUpDelete
+          jumlahProdi={3}
+          jumlahMatkul={18}
+          subjectId={subjectId}
         />
+        </Modal>
          <Pagination
       currentPage={Number(getSubjectData?.meta?.current_page) || 1}
       totalPages={getSubjectData?.meta?.max_page || 1}

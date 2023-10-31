@@ -1,5 +1,6 @@
 'use client';
-import { useGetAllDiscussion } from '../../../hooks/ruang-diskusi/hooks';
+import { Modal } from '@kampus-gratis/components/molecules';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
   DependencyList,
   FC,
@@ -10,24 +11,20 @@ import {
 } from 'react';
 import { AiOutlineSearch } from 'react-icons/ai';
 import { IoMdAddCircleOutline } from 'react-icons/io';
-import { DiscussionCard } from '../discussionCard';
-import { FaTelegramPlane } from 'react-icons/fa';
-import { DiscussionPostOption } from '../discussionPostOption';
 import { useRecoilState } from 'recoil';
-import { isModalOpen, selectedOption } from '../store';
+import Pagination from '../../../components/general/pagination';
+import { useProfile } from '../../../hooks/profile/hook';
+import { useGetAllDiscussion } from '../../../hooks/ruang-diskusi/hooks';
 import { CommentSection } from '../commentSection';
-import { MdCameraAlt } from 'react-icons/md';
-import { Modal } from '@kampus-gratis/components/molecules';
+import { DiscussionCard } from '../discussionCard';
+import { DiscussionPostOption } from '../discussionPostOption';
+import { DeleteConfirmationModal } from '../modal/Delete-Confirmation';
 import { PostCreateModal } from '../modal/Post-Create';
 import { PostEditModal } from '../modal/Post-Edit';
-import { DeleteConfirmationModal } from '../modal/Delete-Confirmation';
-import { CommentInput } from '../commentInput';
-import { useProfile } from '../../../hooks/profile/hook';
+import { PostEditCommentModal } from '../modal/Post-Edit-Comment';
 import { PostReportModal } from '../modal/Post-Report';
 import { ReportSuccessModal } from '../modal/Report-Success';
-import { PostEditCommentModal } from '../modal/Post-Edit-Comment';
-import Pagination from '../../../components/general/pagination';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { isModalOpen, selectedOption } from '../store';
 
 export function useDebounce(
   effect: VoidFunction,

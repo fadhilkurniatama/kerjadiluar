@@ -1,12 +1,11 @@
-import { Tab } from '@headlessui/react';
+'use client';
 
+import { Tab } from '@headlessui/react';
 import Image from 'next/image';
 import { FC, Fragment, ReactElement, useState } from 'react';
 import { BsCheckCircleFill } from 'react-icons/bs';
 import { AiFillInfoCircle } from 'react-icons/ai';
-
 import ImageEventList from '../../../assets/icons/ic-img-eventlist.svg';
-
 import Link from 'next/link';
 import { Button } from '@kampus-gratis/components/atoms';
 import { PopupModal } from '@kampus-gratis/components/molecules';

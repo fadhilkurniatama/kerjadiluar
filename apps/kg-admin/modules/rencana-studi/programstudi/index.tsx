@@ -1,4 +1,4 @@
-"use client"
+'use client';
 
 import { ReusableTable } from "../../../components/reusable-table/reusable-table";
 import Pagination from "../../../../kg/components/general/pagination";
@@ -43,28 +43,30 @@ export function useDebounce(
 export const ProgramStudiSection = () => {
   const router = useRouter();
   const [isModalOpen, setIsModalOpen] = useRecoilState(modalOpenState);
-  const [isModalBerhasilOpen, setIsModalBerhasilOpen] = useRecoilState(modalBerhasil);
-  const [isModalConfirmOpen, setIsModalConfirmOpen] = useRecoilState(modalConfirmation);
+  const [isModalBerhasilOpen, setIsModalBerhasilOpen] =
+    useRecoilState(modalBerhasil);
+  const [isModalConfirmOpen, setIsModalConfirmOpen] =
+    useRecoilState(modalConfirmation);
   const [isModalDeleteOpen, setIsModalDeleteOpen] = useRecoilState(modalDelete);
   const [isModalEditOpen, setIsModalEditOpen] = useRecoilState(modalEdit);
   const [isModalDeleteSuccessOpen, setIsModalDeleteSuccessOpen] =
-  useRecoilState(modalDeleteSuccess);
+    useRecoilState(modalDeleteSuccess);
   const [isModalEditSuccessOpen, setIsModalEditSuccessOpen] =
-  useRecoilState(modalEditSuccess);
-  const [majorId, setMajorId] = useState("");
-  const [selectedFaculty, setSelectedFaculty] = useState("");
+    useRecoilState(modalEditSuccess);
+  const [majorId, setMajorId] = useState('');
+  const [selectedFaculty, setSelectedFaculty] = useState('');
   const [countSubject, setCountSubject] = useState(0);
   const [majorDataState, setMajorDataState] = useState<TMajorItem>({
-  id: "",
-  faculty_id: "",
-  name: "",
-  degree: "",
-  major_head_id: "",
-  description: "",
-  thumbnail: null,
-  slug: "",
-  subject_count: 0,
-  total_credit: 0,
+    id: '',
+    faculty_id: '',
+    name: '',
+    degree: '',
+    major_head_id: '',
+    description: '',
+    thumbnail: null,
+    slug: '',
+    subject_count: 0,
+    total_credit: 0,
   });
   
   const params = useSearchParams()
@@ -80,29 +82,30 @@ export const ProgramStudiSection = () => {
   });
 
 
-
-  
   const queryClient = useQueryClient();
 
-const defaultPlaceholder = "Faculty Name";
-const defaultDataOptions = ["Faculty Name"];
+  const defaultPlaceholder = 'Faculty Name';
+  const defaultDataOptions = ['Faculty Name'];
 
   const { setFacultyData, getFacultyData } = useFacultyData();
-  const { data: facultyData, refetch: refecthFaculty, isLoading: isLoadingFaculty } = useGetFaculty();
+  const {
+    data: facultyData,
+    refetch: refecthFaculty,
+    isLoading: isLoadingFaculty,
+  } = useGetFaculty();
 
-  const firstFacultyId = facultyData?.data.map((faculty) => faculty.id.toString())[0];
-const [facultyId, setFacultyId] = useState(""); // Atur nilai awal sebagai string kosong
+  const firstFacultyId = facultyData?.data.map((faculty) =>
+    faculty.id.toString()
+  )[0];
+  const [facultyId, setFacultyId] = useState(''); // Atur nilai awal sebagai string kosong
 
-// useEffect(() => {
-//   if (firstFacultyId !== undefined) {
-//     setFacultyId(firstFacultyId);
-//   }
-// }, [firstFacultyId]);
-  
- 
-  
+  // useEffect(() => {
+  //   if (firstFacultyId !== undefined) {
+  //     setFacultyId(firstFacultyId);
+  //   }
+  // }, [firstFacultyId]);
+
   // console.log(facultyId);
-  
 
   useEffect(() => {
     setFacultyData(facultyData as any);
@@ -148,59 +151,65 @@ const handlePageChange = async (page: number) => {
 };
   
 
-
-  
-
-
-
-
-
- 
-  
   // const facultyAll = facultyData?.data.map(item => item)
 
   // console.log(getFacultyData);
-  
 
+  const [option, setOption] = useState({
+    limit: '5',
+    order: 'LATEST',
+    title: '',
+    page: '1',
+  });
 
-  
+  const columns = [
+    { header: 'No', className: 'w-[20px] h-10 border-b rounded-s-md' },
+    {
+      header: 'ID Program Studi',
+      hasSorting: true,
+      className: 'text-center border-b',
+      sort_by: 'nik',
+    },
+    {
+      header: 'Nama Program Studi',
+      hasSorting: true,
+      sort_by: 'name',
+      className: 'border-b',
+    },
+    {
+      header: 'Fakultas',
+      hasSorting: true,
+      sort_by: 'created_at',
+      className: 'border-b',
+    },
+    {
+      header: 'Jumlah SKS',
+      hasSorting: true,
+      sort_by: 'created_at',
+      className: 'border-b',
+    },
+    { header: 'Action', className: 'border-b rounded-r-md min-w-[100px]' },
+  ];
 
+  // const handleFacultyFilter = async (selectedFacultyName: string) => {
+  //   const selectedFaculty = facultyData?.data.find(
+  //     (faculty) => faculty.name === selectedFacultyName
+  //   );
+  //   if (selectedFaculty) {
+  //     setFacultyId(selectedFaculty.id);
+  //     setSelectedFaculty(selectedFacultyName);
+  //     // queryClient.invalidateQueries(['get-major']);
+  //     // handleFacultyFilter(selectedFaculty.id);
+  //     // router.push(`/rencana-studi/major/${selectedFaculty.id}`);
+  //     // refetchMajor();
+  //   }
+  // };
 
-      const [option, setOption] = useState({
-        limit: '5',
-        order: 'LATEST',
-        title: '',
-        page: '1',
-      });
+  // const handlePageChange = async (page: number) => {
+  //   setOption((prev) => ({ ...prev, page: page.toString() }));
+  //   router.push(`/ruang-diskusi?page=${page}`);
+  // };
 
-      const columns = [
-        { header: 'No', className: 'w-[20px] h-10 border-b rounded-s-md' },
-        {
-          header: 'ID Program Studi',
-          hasSorting: true,
-          className: 'text-center border-b',
-          sort_by: 'nik',
-        },
-        {
-          header: 'Nama Program Studi',
-          hasSorting: true,
-          sort_by: 'name',
-          className: 'border-b',
-        },
-        {
-          header: 'Fakultas',
-          hasSorting: true,
-          sort_by: 'created_at',
-          className: 'border-b',
-        },
-        {
-          header: 'Jumlah SKS',
-          hasSorting: true,
-          sort_by: 'created_at',
-          className: 'border-b',
-        },
-        { header: 'Action', className: 'border-b rounded-r-md min-w-[100px]' },
-      ];
 
       const handleFacultyFilter = async (selectedFacultyName: string) => {
         const selectedFaculty = facultyData?.data.find((faculty) => faculty.name === selectedFacultyName);
@@ -230,9 +239,9 @@ const handlePageChange = async (page: number) => {
             
       <div className="flex justify-between w-full bg-neutral-100 mb-5 mt-4">
         <Dropdown
-         placeholder={selectedFaculty || "Pilih Fakultas"}
-         dataOptions={facultyData?.data.map((faculty) => faculty.name)}
-         reverse={false}
+          placeholder={selectedFaculty || 'Pilih Fakultas'}
+          dataOptions={facultyData?.data.map((faculty) => faculty.name)}
+          reverse={false}
           textCentre={true}
           icons={<IconArrowDown />}
           shadow={false}
@@ -258,7 +267,7 @@ const handlePageChange = async (page: number) => {
           classHead="bg-[#fff] border-b border-solid"
           columns={columns}
           className="rounded-md"
-        //   MainTableSort={handleSort}
+          //   MainTableSort={handleSort}
         >
           {ListMajorData?.data?.map((data, index) => {
           const matchingFaculty = facultyData?.data.find(faculty => faculty.id === data.faculty_id);
@@ -293,18 +302,29 @@ const handlePageChange = async (page: number) => {
                 </td>
                 <td>
                   <div className="flex justify-center gap-3 mx-6">
-                    <Button type="button" onClick={() => {setIsModalEditOpen(true)
-                    setMajorDataState(data)
-                    }}>
+                    <Button
+                      type="button"
+                      onClick={() => {
+                        setIsModalEditOpen(true);
+                        setMajorDataState(data);
+                      }}
+                    >
                       <IconEdit />
                     </Button>
-                    <Button  type="button" onClick={() => {setIsModalDeleteOpen(true)
-                    setMajorId(data.id)
-                    setCountSubject(data?.subject_count);
-                    }}>
+                    <Button
+                      type="button"
+                      onClick={() => {
+                        setIsModalDeleteOpen(true);
+                        setMajorId(data.id);
+                        setCountSubject(data?.subject_count);
+                      }}
+                    >
                       <IconDelete />
                     </Button>
-                    <Button  type="button" onClick={() => setIsModalConfirmOpen(true)}>
+                    <Button
+                      type="button"
+                      onClick={() => setIsModalConfirmOpen(true)}
+                    >
                       <IconLock />
                     </Button>
                   </div>
@@ -322,56 +342,63 @@ const handlePageChange = async (page: number) => {
         /> */}
       </div>
       <Modal
-        children={<ModalTambahProdi facultyId={facultyId}/>}
         lookup={isModalOpen}
         withClose={true}
-        
-        onClose={() => setIsModalOpen(false)
-        
-        }
-      />
-     <Modal 
-        children={<ModalPopUpBerhasil title="Berhasil Menambahkan Program Studi"/>}
+        onClose={() => setIsModalOpen(false)}
+      >
+        <ModalTambahProdi facultyId={facultyId} />
+      </Modal>
+      <Modal
         lookup={isModalBerhasilOpen}
         withClose={true}
         onClose={() => setIsModalBerhasilOpen(false)}
-        />
-
-           <Modal
-        children={<ModalEditSuccess title="Berhasil Mengubah Program Studi" />}
+      >
+        <ModalPopUpBerhasil title="Berhasil Menambahkan Program Studi" />
+      </Modal>
+      <Modal
         lookup={isModalEditSuccessOpen}
         withClose={true}
         onClose={() => setIsModalEditSuccessOpen(false)}
-      />
-       <Modal
-        children={<ModalDeleteSuccess title="Berhasil Menghapus Program Studi" />}
+      >
+        <ModalEditSuccess title="Berhasil Mengubah Program Studi" />
+      </Modal>
+      <Modal
         lookup={isModalDeleteSuccessOpen}
         withClose={true}
         onClose={() => setIsModalDeleteSuccessOpen(false)}
-      />
-           <Modal 
-        children={<ModalEditProdi majorData={majorDataState} /> }
+      >
+        <ModalDeleteSuccess title="Berhasil Menghapus Program Studi" />
+      </Modal>
+      <Modal
         lookup={isModalEditOpen}
         withClose={true}
         onClose={() => setIsModalEditOpen(false)}
-        />
-         <Modal 
-        children={<ModalPopUpConfirmation /> }
+      >
+        <ModalEditProdi majorData={majorDataState} />
+      </Modal>
+      <Modal
         lookup={isModalConfirmOpen}
         withClose={true}
         onClose={() => setIsModalConfirmOpen(false)}
-        />
-        <Modal 
-        children={<ModalPopUpDelete jumlahProdi={3} jumlahMatkul={countSubject} major_id={majorId} /> }
+      >
+        <ModalPopUpConfirmation />
+      </Modal>
+      <Modal
         lookup={isModalDeleteOpen}
         withClose={true}
         onClose={() => setIsModalDeleteOpen(false)}
+      >
+        <ModalPopUpDelete
+          jumlahProdi={3}
+          jumlahMatkul={countSubject}
+          major_id={majorId}
         />
-         <Pagination
+      </Modal>
+      <Pagination
       currentPage={Number(getMajorData?.meta?.current_page) || 1}
       totalPages={getMajorData?.meta?.max_page || 1}
       onPageChange={handlePageChange}
       />
-        </div>
-    )
-}
+    </div>
+  );
+};

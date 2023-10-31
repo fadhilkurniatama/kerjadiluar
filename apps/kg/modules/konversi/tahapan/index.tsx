@@ -1,9 +1,46 @@
+'use client';
+
 import { AiFillCheckCircle } from 'react-icons/ai';
 import { ContentFooter } from '../../../components/footer';
 import { BaseLayout } from '../../../components/layouts/base/section';
 import { FC } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { ValidasiKampusModule } from './validasi-kampus';
+import { BerkasModule } from './berkas';
+import { DaftarMatkulKonversiModule } from './daftar-matkul-konversi';
+import { StatusPengajuanModule } from './status-pengajuan';
 
 export const TahapanKonversiModule: FC = () => {
+  const searchParams = useSearchParams();
+
+  const tahap = searchParams.get('tahap') ?? 'perguruan-tinggi';
+
+  const stepperDataState = [
+    {
+      title: 'Validasi Perguruan Tinggi',
+      description: 'Lakukan Validasi Perguruan Tinggi',
+      isActive: tahap.includes('perguruan-tinggi'),
+      isDone: true,
+    },
+    {
+      title: 'Unggah Berkas Validasi',
+      description: 'Lakukan Unggah Berkas Validasi',
+      isActive: tahap.includes('unggah-berkas'),
+      isDone: true,
+    },
+    {
+      title: 'Daftar Mata Kuliah Konversi',
+      description: 'Lakukan Daftar Mata Kuliah Konversi',
+      isActive: tahap.includes('daftar-mata-kuliah'),
+      isDone: false,
+    },
+    {
+      title: 'Status Pengajuan',
+      description: 'Lakukan Status Pengajuan',
+      isActive: tahap.includes('status-pengajuan'),
+      isDone: false,
+    },
+  ];
   return (
     <BaseLayout title="Tahapan Konversi">
       <div className="relative">
@@ -19,34 +56,48 @@ export const TahapanKonversiModule: FC = () => {
                 langkah langkah berikut
               </p>
               <div className="flex flex-col gap-11">
-                <span className="flex gap-4 items-center relative">
-                  <AiFillCheckCircle className="text-gray-500 text-2xl h-[36px] w-[36px]" />
-                  <span className="font-bold">Validasi Perguruan Tinggi</span>
-                  <span className="border-l-[3px] border-gray-500 h-[30px] absolute left-4 -bottom-9 border-dotted"></span>
-                </span>
-                <span className="flex gap-4 items-center relative">
-                  <AiFillCheckCircle className="text-gray-300 text-2xl h-[36px] w-[36px]" />
-                  <span className="text-gray-300 font-bold">
-                    Unggah Berkas Validasi
-                  </span>
-                  <span className="border-l-[3px] border-gray-500 h-[30px] absolute left-4 -bottom-9 border-dotted"></span>
-                </span>
-                <span className="flex gap-4 items-center relative">
-                  <AiFillCheckCircle className="text-gray-300 font-bold text-2xl h-[36px] w-[36px]" />
-                  <span className="text-gray-300 font-bold">
-                    Daftar Mata Kuliah Konversi
-                  </span>
-                  <span className="border-l-[3px] border-gray-500 h-[30px] absolute left-4 -bottom-9 border-dotted"></span>
-                </span>
-                <span className="flex gap-4 items-center relative">
-                  <AiFillCheckCircle className="text-gray-300 font-bold text-2xl h-[36px] w-[36px]" />
-                  <span className="text-gray-300 font-bold">
-                    Status Pengajuan
-                  </span>
-                </span>
+                {stepperDataState.map((item, index) => {
+                  return (
+                    <div
+                      key={index}
+                      className={`flex gap-4 items-center relative ${
+                        item.isActive
+                          ? 'text-primary-500 font-bold'
+                          : item.isDone
+                          ? 'text-primary-400 font-bold'
+                          : 'text-gray-300 font-bold'
+                      }`}
+                    >
+                      {item.isDone ? (
+                        <AiFillCheckCircle className="text-2xl h-[36px] w-[36px]" />
+                      ) : (
+                        <span
+                          className={`text-2xl h-[36px] w-[36px] border-[3px] ${
+                            item.isActive
+                              ? 'border-primary-500'
+                              : 'border-gray-300'
+                          } rounded-full flex justify-center items-center`}
+                        >
+                          {index + 1}
+                        </span>
+                      )}
+                      <span>{item.title}</span>
+                      {item.isDone && (
+                        <span className="border-l-[3px] border-gray-500 h-[30px] absolute left-4 -bottom-9 border-dotted"></span>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </div>
-            <div className="w-3/5 bg-white">test</div>
+            <div className="w-3/5 h-[calc(94vh-72px)] bg-white">
+              {tahap.includes('perguruan-tinggi') && <ValidasiKampusModule />}
+              {tahap.includes('unggah-berkas') && <BerkasModule />}
+              {tahap.includes('daftar-mata-kuliah') && (
+                <DaftarMatkulKonversiModule />
+              )}
+              {tahap.includes('status-pengajuan') && <StatusPengajuanModule />}
+            </div>
           </div>
         </div>
       </div>

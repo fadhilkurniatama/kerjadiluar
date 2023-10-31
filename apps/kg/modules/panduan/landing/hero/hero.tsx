@@ -30,7 +30,7 @@ export const HeroSection = (): ReactElement => {
             </div>
           <Combobox.Input onChange={(event) => setQuery(event.target.value) } value={query} placeholder="Search" className={'w-full ml-3 bg-neutral-100 focus:outline-none'}/>
           </div>
-      <Combobox.Options className={"w-full h-[300px] overflow-y-scroll scrollbar-thin scrollbar-thumb-blue-base scrollbar-thumb-rounded-lg"}>
+      <Combobox.Options className={"w-full h-[300px] overflow-y-scroll scrollbar-thin scrollbar-thumb-blue-base scrollbar-thumb-rounded-lg absolute"}>
         <div className="bg-neutral-100 rounded-[8px]">
         {getSemuaPanduan.map((dummy: any, i : any) => (
           <Link href={`${dummy.href}`} key={i} className={"w-full"}>

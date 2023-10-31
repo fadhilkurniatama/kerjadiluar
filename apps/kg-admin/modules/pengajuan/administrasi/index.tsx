@@ -61,6 +61,7 @@ function PengajuanAdmModule() {
   const [checkboxState, setCheckboxState] = useState<CheckboxState>({
     reason: '',
   });
+
   const [option, setOption] = useState({
     search: '',
     limit: 10,
@@ -92,7 +93,7 @@ function PengajuanAdmModule() {
 
   const { mutate: mutateAcc } = useAccPengajuanAdm();
   const { mutate: mutateReject } = useRejectPengajuanAdm(id, role);
-
+  
   const handleCheckboxChange = (
     checkboxName: keyof CheckboxState,
     value: string
@@ -235,6 +236,7 @@ function PengajuanAdmModule() {
               </div>
             )}
           </button>
+          
           <Searchbar
             placeholder="Cari: Status/Nama"
             value={deb}

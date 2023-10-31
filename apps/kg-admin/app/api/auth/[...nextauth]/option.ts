@@ -31,6 +31,7 @@ export const authOptions: NextAuthOptions = {
             password: credentials?.password,
             role: 'ADMIN',
           });
+
           return data;
         } catch (error: any) {
           if (error.response.status === 422) {
@@ -47,6 +48,12 @@ export const authOptions: NextAuthOptions = {
     }),
   ],
   callbacks: {
+    async signIn({ user, account }) {
+      if (user) return true;
+
+      return false;
+    },
+
     async jwt({ token, user, account }) {
       const currentUser = user as unknown as TLoginData;
       if (account?.provider === 'login' && currentUser) {

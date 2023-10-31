@@ -12,7 +12,7 @@ import {
   UploadField,
 } from '@kampus-gratis/components/atoms';
 import { useForm } from 'react-hook-form';
-import { useAllUser, useUser } from '../../../../../hooks/user/hook';
+import { useUser } from '../../../../../hooks/user/hook';
 import { usePutMajor } from '../../../../../hooks/rencana-studi/hook';
 import { useQueryClient } from '@tanstack/react-query';
 import {
@@ -32,7 +32,7 @@ import {
 import { RiCloseLine } from 'react-icons/ri';
 import { MdOutlineZoomInMap } from 'react-icons/md';
 import { MdOutlineZoomOutMap } from 'react-icons/md';
-import { Users } from 'apps/kg-admin/types';
+import { useSearchParams } from 'next/navigation';
 
 interface ModalPopUpEditProps {
   majorData: TMajorItem;
@@ -59,11 +59,17 @@ export const ModalEditProdi: FC<ModalPopUpEditProps> = ({ majorData }) => {
   const [isModalEditOpen, setIsModalEditOpen] = useRecoilState(modalEdit);
   const [isModalEditSuccessOpen, setIsModalEditSuccessOpen] =
     useRecoilState(modalEditSuccess);
-  const { data: userData } = useAllUser();
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const searchParams = useSearchParams();
+  const page = searchParams.get('page') || '1';
+  const { data: userData } = useUser(Number(page), 10, "");
+
+  console.log(userData);
+  
   const { mutate } = usePutMajor(majorData.id);
   type ValidationSchema = z.infer<typeof validationUpdateMajor>;
 
-  const teacherAll = (userData?.data || []).filter((item: Users) => item.role.toLowerCase() === 'teacher');
+  const teacherAll = (userData?.data || []).filter((item) => item.role.toLowerCase() === 'teacher');
 
   const teacherData = teacherAll || [];
 
@@ -96,7 +102,7 @@ export const ModalEditProdi: FC<ModalPopUpEditProps> = ({ majorData }) => {
   const onSubmit = handleSubmit((data) => {
     const formData = new FormData();
     const selectedTeacher = teacherData.find(
-      (teacher: Users) => teacher.full_name === data.major_head_name
+      (teacher) => teacher.full_name === data.major_head_name
     );
     if (selectedTeacher) {
       const teacherId = selectedTeacher.id;
@@ -136,10 +142,13 @@ export const ModalEditProdi: FC<ModalPopUpEditProps> = ({ majorData }) => {
     }
   });
 
-  const options = teacherData.map((teacher: Users) => ({
+  const options = teacherData.map((teacher) => ({
     value: teacher.full_name,
     label: teacher.full_name,
   }));
+
+  console.log(options);
+  
 
   const handleRemoveFile = () => {
     setSelectedFile(null);

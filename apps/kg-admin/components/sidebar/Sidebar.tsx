@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation';
 import React, { useState } from 'react';
 import { logoutRequest } from '../../hooks/auth/request';
 import { useSession } from 'next-auth/react';
+import Logo from './master-logo.png';
 import {
   MdKeyboardArrowRight,
   MdKeyboardArrowDown,
@@ -125,9 +126,9 @@ const Sidebar: React.FC<{
         <div className="h-max px-3 pt-3 bg-white">
           <div>
             <Image
-              src="/assets/ic-logo.svg"
+              src={Logo}
               alt="logo"
-              className="m-6"
+              className="ml-10 mb-5"
               width={100}
               height={100}
             />
@@ -147,7 +148,7 @@ const Sidebar: React.FC<{
             <span className="text-md font-medium">Logout</span>
           </div>
 
-          <div className='border-b border border-neutral-200'></div>
+          <div className="border-b border border-neutral-200"></div>
 
           <div className="py-4 font-medium w-full">
             {dataSidebar?.map((item) => (

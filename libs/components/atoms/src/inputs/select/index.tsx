@@ -7,6 +7,7 @@ import { FieldValues, useController } from 'react-hook-form';
 
 export const SelectField = <T extends FieldValues>({
   variant = 'lg',
+  defaultValue,
   ...props
 }: ISelect<T>) => {
   const getLabel = (value: string) =>
@@ -79,7 +80,7 @@ export const SelectField = <T extends FieldValues>({
                        }
                       `}
                 >
-                  {getLabel(data.value) || props.placeholder}
+                  {getLabel(data.value) || defaultValue || props.placeholder}
                 </span>
                 <ChevronDown />
               </div>

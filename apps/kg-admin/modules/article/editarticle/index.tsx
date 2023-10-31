@@ -33,9 +33,13 @@ import { useCategories } from '../../../hooks/article/categories/hook';
 import InputBadge from '../../../components/badge';
 
 export const EditArticleModule: FC = (): ReactElement => {
+  type TCategories = {
+    id: string;
+    name: string;
+  };
   type ValidationSchema = z.infer<typeof validationEditArticle>;
   const { data: categories } = useCategories();
-  const getNameCategories = categories?.data.map((item: any) => {
+  const getNameCategories = categories?.data.map((item: TCategories) => {
     return {
       value: item.id,
       label: item.name,

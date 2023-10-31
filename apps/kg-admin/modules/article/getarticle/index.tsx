@@ -14,8 +14,6 @@ import { ReusableTable } from '../../../components/reusable-table/reusable-table
 import Pagination from '../../../../kg/components/general/pagination';
 import Link from 'next/link';
 import { useQueryClient } from '@tanstack/react-query';
-import { useRecoilState, useRecoilValue } from 'recoil';
-import { selectedArticleId } from '../../../hooks/article/deletearticle/atom';
 import { useDeleteArticle } from '../../../hooks/article/deletearticle/hooks';
 
 export const ArticleModule: FC = (): ReactElement => {
@@ -69,6 +67,12 @@ export const ArticleModule: FC = (): ReactElement => {
       className: 'border-b overflow-hidden rounded-t-md',
     },
   ];
+
+  const handleSearch = (e: any) => {
+    setSearchQuery(e.target.value);
+    refetch();
+    console.log();
+  };
   const handlePageChange = async (page: number) => {
     router.push(`/sekilas-ilmu?page=${page}`);
   };
@@ -85,7 +89,11 @@ export const ArticleModule: FC = (): ReactElement => {
           >
             Artikel
           </Button>
-          <Searchbar placeholder="Cari Mahasiswa" onChange={() => ''} />
+          <Searchbar
+            placeholder="Cari Mahasiswa"
+            onChange={handleSearch}
+            value={searchQuery}
+          />
         </div>
       </div>
       <div className="bg-white rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.12)] p-3">

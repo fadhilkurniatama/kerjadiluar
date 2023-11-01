@@ -19,3 +19,4 @@ export * from './studi-ku';
 export * from './study-plan';
 export * from './subject';
 export * from './user';
+export * from './conversion';

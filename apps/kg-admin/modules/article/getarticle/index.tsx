@@ -23,29 +23,38 @@ export const ArticleModule: FC = (): ReactElement => {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const { data, refetch } = useArticle(Number(page), 10, searchQuery);
   const queryClient = useQueryClient();
-
+  const [selectedArticle, setSelectedArticle] = useState('');
   const getArticle = data?.data?.data;
   const useArticleID = getArticle?.map((item: any) => item.id);
   const { mutate, isLoading } = useDeleteArticle();
   const router = useRouter();
 
+  console.log(useArticleID);
   const HandleaddArtikel = () => {
     return router.push('/sekilas-ilmu/addarticle');
   };
 
-  const handleCancelAddArticle = () => {
+  const handleCancelAddArticle = (id: string) => {
     setDeleteStatus(true);
+    setSelectedArticle(id);
+    console.log(id);
   };
-  const handleDeleteArticle = async () => {
+
+  const handleDeleteArticle = async (id: string) => {
     try {
-      mutate(useArticleID as any);
-      queryClient.invalidateQueries(['get-article']);
-      console.log(useArticleID);
-      console.log('sukses delete article');
-    } catch (error) {
-      console.log(error);
+      await mutate(id, {
+        onSuccess: () => {
+          queryClient.invalidateQueries(['get-article']);
+          console.log(id);
+          console.log('sukses delete article');
+          setDeleteStatus(false);
+        },
+      });
+    } catch (err) {
+      console.log('Gagal Delete Article');
     }
   };
+
   const columns = [
     { header: 'No', className: 'w-[20px] h-10 border-b rounded-s-md' },
     {
@@ -139,7 +148,10 @@ export const ArticleModule: FC = (): ReactElement => {
                       <IconEdit />
                     </Link>
 
-                    <button type="submit" onClick={handleCancelAddArticle}>
+                    <button
+                      type="submit"
+                      onClick={() => handleCancelAddArticle(data.id)}
+                    >
                       <IconDelete />
                     </button>
                   </div>
@@ -148,43 +160,43 @@ export const ArticleModule: FC = (): ReactElement => {
             );
           })}
         </ReusableTable>
+        <PopupModal
+          icon={Junk}
+          lookup={getDeleteStatus}
+          image={Junk as string}
+          popupTitle={'Konfirmasi'}
+          description={'Apakah anda ingin menghapus article ini?'}
+          className={''}
+        >
+          <div className="flex items-center justify-center w-full gap-10">
+            <button
+              onClick={() => handleDeleteArticle(selectedArticle)}
+              type="button"
+              className={
+                'bg-white hover:bg-neutral-100 transition-colors ease-in-out duration-300 py-3 w-72 text-primary-500 font-bold border-2 border-primary-500 rounded-md'
+              }
+            >
+              <h1>{isLoading ? 'Sedang menghapus...' : 'Ya, Hapus'}</h1>
+            </button>
+            <button
+              type="button"
+              className={
+                'text-white hover:bg-primary-600 transition-colors ease-in-out duration-300 py-3 w-72 bg-primary-500 font-bold border-2 border-primary-500 rounded-md'
+              }
+              onClick={() => {
+                setDeleteStatus(false);
+              }}
+            >
+              Tidak
+            </button>
+          </div>
+        </PopupModal>
         <Pagination
           currentPage={Number(page)}
           totalPages={Number(data?.data?.max_page)}
           onPageChange={handlePageChange}
         />
       </div>
-      <PopupModal
-        icon={Junk}
-        lookup={getDeleteStatus}
-        image={Junk as string}
-        popupTitle={'Konfirmasi'}
-        description={'Apakah anda ingin menghapus article ini?'}
-        className={''}
-      >
-        <div className="flex items-center justify-center w-full gap-10">
-          <button
-            onClick={handleDeleteArticle}
-            type="button"
-            className={
-              'bg-white hover:bg-neutral-100 transition-colors ease-in-out duration-300 py-3 w-72 text-primary-500 font-bold border-2 border-primary-500 rounded-md'
-            }
-          >
-            <h1>{isLoading ? 'Sedang menghapus...' : 'Ya, Hapus'}</h1>
-          </button>
-          <button
-            type="button"
-            className={
-              'text-white hover:bg-primary-600 transition-colors ease-in-out duration-300 py-3 w-72 bg-primary-500 font-bold border-2 border-primary-500 rounded-md'
-            }
-            onClick={() => {
-              setDeleteStatus(false);
-            }}
-          >
-            Tidak
-          </button>
-        </div>
-      </PopupModal>
     </Fragment>
   );
 };

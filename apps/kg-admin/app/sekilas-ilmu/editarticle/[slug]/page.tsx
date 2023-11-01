@@ -3,11 +3,15 @@ import BaseLayout from '../../../../modules/base/BaseLayout';
 import Breadcrumb from '../../../../components/breadcrumb/Breadcrumb';
 import { FC, ReactElement } from 'react';
 import { EditArticleModule } from '../../../../modules/article/editarticle';
-import { useRouter } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import Button from '../../../../components/button/Button';
+import { useGetArticleBySlug } from '../../../../hooks/article/editarticle/hooks';
 
 const EditArticle: FC = (): ReactElement => {
   const router = useRouter();
+  const params = useParams();
+  const { slug } = params;
+
   const EditArticleBC = [
     {
       name: 'Sekilas Ilmu',

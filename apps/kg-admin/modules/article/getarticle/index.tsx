@@ -23,7 +23,6 @@ export const ArticleModule: FC = (): ReactElement => {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const { data, refetch } = useArticle(Number(page), 10, searchQuery);
   const queryClient = useQueryClient();
-  console.log(data);
 
   const getArticle = data?.data?.data;
   const useArticleID = getArticle?.map((item: any) => item.id);

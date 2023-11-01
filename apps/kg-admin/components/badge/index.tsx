@@ -1,5 +1,5 @@
 'use client';
-import { ReactElement, useState, useRef } from 'react';
+import { ReactElement, useState, useRef, useEffect } from 'react';
 import clsx from 'clsx';
 import {
   Controller,
@@ -16,8 +16,9 @@ type TInputBagde<T extends FieldValues> = UseControllerProps<T> & {
   name: string;
   message?: string;
   placeholder?: string;
-  defaultValue?: string | string[];
+  defaultValue?: Array<string>;
   className?: string;
+  updateTags: (newTags: string[]) => void;
 };
 
 const InputBadge = <T extends FieldValues>({
@@ -27,12 +28,19 @@ const InputBadge = <T extends FieldValues>({
   defaultValue,
   placeholder,
   className,
+  updateTags,
   ...props
 }: TInputBagde<T>): ReactElement => {
   const [inputText, setInputText] = useState('');
-  const [items, setItems] = useState<any>(defaultValue ? defaultValue : []);
+  const [items, setItems] = useState<Array<string>>(
+    defaultValue ? defaultValue : []
+  );
   const inputRef = useRef<HTMLInputElement>(null);
-  console.log(items);
+  console.log(defaultValue);
+
+  useEffect(() => {
+    setItems(defaultValue ? defaultValue : []);
+  }, [defaultValue]);
 
   const handleInputChange = (e: any) => {
     setInputText(e.target.value);
@@ -84,6 +92,8 @@ const InputBadge = <T extends FieldValues>({
 
     // Atur state items dengan array yang telah dimodifikasi
     setItems(newItems);
+    const newTags = newItems.join(','); // Assuming tags are comma-separated
+    updateTags(newTags.split(','));
   };
 
   return (
@@ -101,10 +111,10 @@ const InputBadge = <T extends FieldValues>({
           <div
             className={`overflow-y-clip w-full border-1 h-[40px] rounded-lg flex bg-white justify-center items-center border-[0.5px] border-neutral-400${inputStatus}`}
           >
-            {items.length > 0 && (
+            {items?.length > 0 && (
               <>
                 <div className="flex gap-1 text-black px-2 ">
-                  {items.map((item: Array<string>, index: number) => (
+                  {items?.map((item: string, index: number) => (
                     <div
                       className={
                         index % 2 === 0

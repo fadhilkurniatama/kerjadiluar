@@ -1,6 +1,6 @@
 import { BreadCrumb } from '@kampus-gratis/components/atoms';
 import { BaseLayout } from '../../../components';
-import { KonversiBreadcrumb } from '../constants';
+import { ProgramKonversiBreadcrumb } from '../constants';
 import Image from 'next/image';
 import HeroBg2 from '../image/hero2.png';
 import KonversiKerjaImg from '../image/konversi-kerja.svg';
@@ -13,7 +13,7 @@ import Link from 'next/link';
 const ProgramKonversiModule = () => {
   return (
     <BaseLayout>
-      <BreadCrumb items={KonversiBreadcrumb} bgColor="bg-grey-100" />
+      <BreadCrumb items={ProgramKonversiBreadcrumb} bgColor="bg-grey-100" />
       <div className="w-full max-w-[1440px] mx-auto px-8 md:px-14 lg:px-16 py-7 md:py-9 lg:py-14 flex flex-col gap-10 lg:gap-16">
         <div className="w-full h-full flex justify-between">
           <div className="w-full flex rounded-l-md lg:rounded-l-lg bg-blue-base text-white">

@@ -1,7 +1,9 @@
 import React from 'react';
 import { BaseLayout } from '../../../../components/layouts/base/section';
-import Capaian from './Capaian';
+
 import DetailPertemuan from './detail-pertemuan';
+import Capaian from './Capaian';
+import DetailPenilaian from './penilaian';
 
 const DetailMataKuliahKonversiModule = () => {
   return (
@@ -10,6 +12,7 @@ const DetailMataKuliahKonversiModule = () => {
         <div className="max-w-[1440px] mx-auto flex w-full flex-col">
           <DetailPertemuan />
           <Capaian />
+          <DetailPenilaian />
         </div>
       </div>
     </BaseLayout>

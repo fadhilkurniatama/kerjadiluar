@@ -1,9 +1,9 @@
 import { useUser } from '../../../hooks/user/hook';
-import { FC, Fragment, ReactElement } from 'react';
+import { FC, Fragment, ReactElement, useState } from 'react';
 import Table from '../../../components/table/Table';
 import { IconEdit } from '../../../components/icons/ic-edit';
 import { IconDelete } from '../../../components/icons/ic-delete';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { Button } from '@kampus-gratis/components/atoms';
 import { usePopupDelete } from '../../../hooks/user/deleteuser/hook';
 import Junk from '../../../public/assets/ic-junk.svg';
@@ -11,7 +11,10 @@ import { PopupModal } from '../../../components/popup';
 import { TUsersItem } from '../type';
 export const AdminData: FC = (): ReactElement => {
   const router = useRouter();
-  const { data } = useUser();
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const searchParams = useSearchParams();
+  const page = searchParams.get('page') || '1';
+  const { data } = useUser(Number(page), 10, searchQuery);
   const { getDeleteStatus, setDeleteStatus } = usePopupDelete();
   console.log(data);
   const handleEditUser = () => {
@@ -29,9 +32,9 @@ export const AdminData: FC = (): ReactElement => {
             <th>Email</th>
             <th>Action</th>
           </tr>
-          {data?.data?.users
-            .filter((user: TUsersItem) => user.role.includes('ADMIN'))
-            .map((user: TUsersItem, i) => (
+          {data?.data
+            ?.filter((user: any) => user.role.includes('ADMIN'))
+            .map((user: any, i: number) => (
               <tr key={user.id}>
                 <td>{i + 1}</td>
                 <td>{user.full_name}</td>

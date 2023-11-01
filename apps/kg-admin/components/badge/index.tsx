@@ -1,5 +1,5 @@
 'use client';
-import { ReactElement, useState, useRef } from 'react';
+import { ReactElement, useState, useRef, useEffect } from 'react';
 import clsx from 'clsx';
 import {
   Controller,
@@ -16,36 +16,49 @@ type TInputBagde<T extends FieldValues> = UseControllerProps<T> & {
   name: string;
   message?: string;
   placeholder?: string;
+  defaultValue?: Array<string>;
+  className?: string;
+  updateTags?: (newTags: string[]) => void;
 };
 
 const InputBadge = <T extends FieldValues>({
   children,
   label,
   status = 'none',
+  defaultValue,
   placeholder,
+  className,
+  updateTags,
   ...props
 }: TInputBagde<T>): ReactElement => {
   const [inputText, setInputText] = useState('');
-  const [items, setItems] = useState<any>([]);
+  const [items, setItems] = useState<Array<string>>(
+    defaultValue ? defaultValue : []
+  );
   const inputRef = useRef<HTMLInputElement>(null);
+  console.log(defaultValue);
+
+  useEffect(() => {
+    setItems(defaultValue ? defaultValue : []);
+  }, [defaultValue]);
 
   const handleInputChange = (e: any) => {
     setInputText(e.target.value);
   };
 
-  const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    // Cek apakah input aktif
-    const isInputActive = document.activeElement === inputRef.current;
+  // const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+  //   // Cek apakah input aktif
+  //   const isInputActive = document.activeElement === inputRef.current;
 
-    if (e.key === 'Enter' && !isInputActive) {
-      if (inputText.trim() !== '') {
-        setItems([...items, inputText]);
+  //   if (e.key === 'Enter' && !isInputActive) {
+  //     if (inputText.trim() !== '') {
+  //       setItems([...items, inputText]);
 
-        setInputText('');
-      }
-      e.preventDefault();
-    }
-  };
+  //       setInputText('');
+  //     }
+  //     e.preventDefault();
+  //   }
+  // };
 
   const messageStatus = clsx({
     'text-error-base': status === 'error',
@@ -79,6 +92,10 @@ const InputBadge = <T extends FieldValues>({
 
     // Atur state items dengan array yang telah dimodifikasi
     setItems(newItems);
+    const newTags = newItems.join(','); // Assuming tags are comma-separated
+    if (updateTags) {
+      updateTags(newTags.split(','));
+    }
   };
 
   return (
@@ -96,15 +113,15 @@ const InputBadge = <T extends FieldValues>({
           <div
             className={`overflow-y-clip w-full border-1 h-[40px] rounded-lg flex bg-white justify-center items-center border-[0.5px] border-neutral-400${inputStatus}`}
           >
-            {items.length > 0 && (
+            {items?.length > 0 && (
               <>
                 <div className="flex gap-1 text-black px-2 ">
-                  {items.map((item: Array<string>, index: number) => (
+                  {items?.map((item: string, index: number) => (
                     <div
                       className={
                         index % 2 === 0
-                          ? 'bg-primary-400 rounded px-1 py-1 text-sm'
-                          : 'bg-yellow-400 rounded px-1 py-1 text-sm'
+                          ? 'bg-primary-100 text-primary-600 rounded px-1 py-1 text-sm'
+                          : 'bg-yellow-100 text-yellow-700 rounded px-1 py-1 text-sm'
                       }
                       key={index}
                     >

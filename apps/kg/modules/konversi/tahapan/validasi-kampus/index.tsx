@@ -8,13 +8,12 @@ import {
   queryJurusanAsal,
   queryPerguruanAsal,
   queryProdiAsal,
-} from 'apps/kg/recoil/atoms/validasi-kampus';
+} from '../../../../recoil/atoms/validasi-kampus';
 import {
   filterJurusanAsal,
   filterPerguruanAsal,
   filterProdiAsal,
-} from 'apps/kg/recoil/selectors/validasi-kampus';
-import Link from 'next/link';
+} from '../../../../recoil/selectors/validasi-kampus';
 import { FC, ReactElement, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { AiOutlineSearch } from 'react-icons/ai';

@@ -91,7 +91,7 @@ export const TahapanKonversiModule: FC = () => {
                 })}
               </div>
             </div>
-            <div className="w-3/5 h-[calc(94vh-72px)] bg-neutral-50">
+            <div className="w-3/5 min-h-[calc(94vh-72px)] bg-neutral-50">
               {tahap.includes('perguruan-tinggi') && <ValidasiKampusModule />}
               {tahap.includes('unggah-berkas') && <BerkasModule />}
               {tahap.includes('daftar-mata-kuliah') && (
@@ -101,7 +101,7 @@ export const TahapanKonversiModule: FC = () => {
             </div>
           </div>
         </div>
-      </div>
+      </div>  
       <ContentFooter />
     </BaseLayout>
   );

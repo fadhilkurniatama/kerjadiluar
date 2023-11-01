@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { FC, ReactElement } from 'react';
 
 export const StatusPengajuanModule: FC = (): ReactElement => {
-  const StatusPengajuan = true;
+  const StatusPengajuan = false;
 
   return (
     <div className="w-full h-full bg-neutral-50">

@@ -71,7 +71,6 @@ export const ArticleModule: FC = (): ReactElement => {
   const handleSearch = (e: any) => {
     setSearchQuery(e.target.value);
     refetch();
-    console.log();
   };
   const handlePageChange = async (page: number) => {
     router.push(`/sekilas-ilmu?page=${page}`);

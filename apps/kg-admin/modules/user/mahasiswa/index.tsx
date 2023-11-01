@@ -8,21 +8,38 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { PopupModal } from '../../../components/popup';
 import { usePopupDelete } from '../../../hooks/user/deleteuser/hook';
 import Junk from '../../../public/assets/ic-junk.svg';
+import Searchbar from '../../../components/searchbar/Searchbar';
 import Link from 'next/link';
 import { TUsersItem } from '../type';
 // eslint-disable-next-line @nx/enforce-module-boundaries
 import Pagination from '../../../../kg/components/general/pagination';
+import Breadcrumb from '../../../components/breadcrumb/Breadcrumb';
 export const MahasiswaData: FC = (): ReactElement => {
   const { getDeleteStatus, setDeleteStatus } = usePopupDelete();
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState<string>('');
   const searchParams = useSearchParams();
   const page = searchParams.get('page') || 1;
-  const { data, isLoading } = useUser(Number(page), 10, searchQuery);
+  const { data, isLoading, refetch } = useUser(Number(page), 10, searchQuery);
   console.log(data?.data);
 
+  const mahasiswaPageBC = [
+    {
+      name: 'User',
+      link: 'not-routing',
+    },
+    {
+      name: 'Mahasiswa',
+      link: '/user',
+    },
+  ];
   const handleEditButton = () => {
     router.push('/user/edituser');
+  };
+
+  const handleSearch = (e: any) => {
+    setSearchQuery(e.target.value);
+    refetch();
   };
   const handlePageChange = async (page: number) => {
     window.scrollTo(0, 0);
@@ -31,6 +48,23 @@ export const MahasiswaData: FC = (): ReactElement => {
   };
   return (
     <Fragment>
+      <div className="flex justify-between mb-10">
+        <Breadcrumb items={mahasiswaPageBC} />
+        <div className="flex">
+          <Button
+            type="button"
+            className="flex items-center place-items-center justify-center bg-primary-base w-full px-3 rounded text-white"
+            onClick={() => router.push('/user/tambah-user')}
+          >
+            <span className="text-[20px] pr-3">+</span>Pengguna
+          </Button>
+          <Searchbar
+            placeholder="Cari Pengguna"
+            onChange={handleSearch}
+            value={searchQuery}
+          />
+        </div>
+      </div>
       <div className="bg-white rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.12)] p-3">
         <Table>
           <tr>

@@ -18,7 +18,7 @@ type TInputBagde<T extends FieldValues> = UseControllerProps<T> & {
   placeholder?: string;
   defaultValue?: Array<string>;
   className?: string;
-  updateTags: (newTags: string[]) => void;
+  updateTags?: (newTags: string[]) => void;
 };
 
 const InputBadge = <T extends FieldValues>({
@@ -93,7 +93,9 @@ const InputBadge = <T extends FieldValues>({
     // Atur state items dengan array yang telah dimodifikasi
     setItems(newItems);
     const newTags = newItems.join(','); // Assuming tags are comma-separated
-    updateTags(newTags.split(','));
+    if (updateTags) {
+      updateTags(newTags.split(','));
+    }
   };
 
   return (

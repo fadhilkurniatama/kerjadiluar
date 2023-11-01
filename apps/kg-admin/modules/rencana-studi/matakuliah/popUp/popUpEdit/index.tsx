@@ -104,17 +104,17 @@ export const ModalEditMatkul: FC<ModalPopUpEditProps> = ({ subjectData }) => {
     resolver: zodResolver(validationUpdateSubject),
     mode: 'all',
     defaultValues: {
-      name: subjectData.name,
+      name: subjectData.name, 
       subject_code: subjectData.subject_code,
-      duration_hours: subjectData.duration_hours,
-      level: subjectData.level,
-      indicator: subjectData.indicator,
-      study_experience: subjectData.study_experience,
-      teaching_materials: subjectData.teaching_materials,
-      basic_competencies: subjectData.basic_competencies,
-      tools_needed: subjectData.tools_needed,
-      description: subjectData.description,
-      scoring: subjectData.scoring,
+      // duration_hours: subjectData.duration_hours,
+      // level: subjectData.level,
+      // indicator: subjectData.indicator,
+      // study_experience: subjectData.study_experience,
+      // teaching_materials: subjectData.teaching_materials,
+      // basic_competencies: subjectData.basic_competencies,
+      // tools_needed: subjectData.tools_needed,
+      // description: subjectData.description,
+      // scoring: subjectData.scoring,
       thumbnail: undefined,
       credit: subjectData.credit,
       teacher_name: '',
@@ -122,10 +122,10 @@ export const ModalEditMatkul: FC<ModalPopUpEditProps> = ({ subjectData }) => {
     },
   });
 
-  // useEffect(() => {
-  //   console.log(errors);
+  useEffect(() => {
+    console.log(errors);
 
-  // }, [errors])
+  }, [errors])
 
   // useEffect(() => {
   //   reset(subjectData as any);
@@ -146,15 +146,15 @@ export const ModalEditMatkul: FC<ModalPopUpEditProps> = ({ subjectData }) => {
       // formData.append('major_id', subjectData.major);
       formData.append('name', data.name);
       formData.append('subject_code', data.subject_code);
-      formData.append('duration_hours', data.duration_hours);
-      formData.append('level', data.level);
-      formData.append('indicator', data.indicator);
-      formData.append('study_experience', data.study_experience);
-      formData.append('teaching_materials', data.teaching_materials);
-      formData.append('basic_competencies', data.basic_competencies);
-      formData.append('tools_needed', data.tools_needed);
-      formData.append('description', data.description);
-      formData.append('scoring', data.scoring);
+      // formData.append('duration_hours', data.duration_hours);
+      // formData.append('level', data.level);
+      // formData.append('indicator', data.indicator);
+      // formData.append('study_experience', data.study_experience);
+      // formData.append('teaching_materials', data.teaching_materials);
+      // formData.append('basic_competencies', data.basic_competencies);
+      // formData.append('tools_needed', data.tools_needed);
+      // formData.append('description', data.description);
+      // formData.append('scoring', data.scoring);
       if (data.thumbnail) {
         formData.append(`thumbnail`, data.thumbnail[0]);
       }
@@ -165,15 +165,15 @@ export const ModalEditMatkul: FC<ModalPopUpEditProps> = ({ subjectData }) => {
       // formData.append('major_id', subjectData.major);
       formData.append('name', data.name);
       formData.append('subject_code', data.subject_code);
-      formData.append('duration_hours', data.duration_hours);
-      formData.append('level', data.level);
-      formData.append('indicator', data.indicator);
-      formData.append('study_experience', data.study_experience);
-      formData.append('teaching_materials', data.teaching_materials);
-      formData.append('basic_competencies', data.basic_competencies);
-      formData.append('tools_needed', data.tools_needed);
-      formData.append('description', data.description);
-      formData.append('scoring', data.scoring);
+      // formData.append('duration_hours', data.duration_hours);
+      // formData.append('level', data.level);
+      // formData.append('indicator', data.indicator);
+      // formData.append('study_experience', data.study_experience);
+      // formData.append('teaching_materials', data.teaching_materials);
+      // formData.append('basic_competencies', data.basic_competencies);
+      // formData.append('tools_needed', data.tools_needed);
+      // formData.append('description', data.description);
+      // formData.append('scoring', data.scoring);
       if (data.thumbnail) {
         formData.append(`thumbnail`, data.thumbnail[0]);
       }
@@ -236,7 +236,7 @@ export const ModalEditMatkul: FC<ModalPopUpEditProps> = ({ subjectData }) => {
             status={errors.subject_code ? 'error' : 'none'}
             message={errors.subject_code?.message}
           />
-          <TextField
+          {/* <TextField
             label="Waktu"
             name="duration_hours"
             placeholder={'Waktu'}
@@ -327,7 +327,7 @@ export const ModalEditMatkul: FC<ModalPopUpEditProps> = ({ subjectData }) => {
             control={control}
             status={errors.scoring ? 'error' : 'none'}
             message={errors.scoring?.message}
-          />
+          /> */}
           <TextField
             label="Jumlah SKS"
             name="credit"
@@ -346,7 +346,7 @@ export const ModalEditMatkul: FC<ModalPopUpEditProps> = ({ subjectData }) => {
             options={options}
             variant="md"
             control={control}
-            required={false}
+            required={true}
             error={errors.teacher_name?.message?.toString()}
           />
           {!selectedFile ? (

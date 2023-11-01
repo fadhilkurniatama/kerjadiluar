@@ -1,4 +1,4 @@
-import { BreadCrumb, Button } from '@kampus-gratis/components/atoms';
+import { BreadCrumb } from '@kampus-gratis/components/atoms';
 import { BaseLayout } from '../../../components';
 import { KonversiBreadcrumb } from '../constants';
 import Image from 'next/image';
@@ -8,44 +8,37 @@ import KonversiMagangImg from '../image/konversi-magang.svg';
 import KonversiPelatihanImg from '../image/konversi-pelatihan.svg';
 import KonversiSksImg from '../image/konversi-sks.svg';
 import { Card } from '@kampus-gratis/components/molecules';
+import Link from 'next/link';
 
 const ProgramKonversiModule = () => {
   return (
     <BaseLayout>
       <BreadCrumb items={KonversiBreadcrumb} bgColor="bg-grey-100" />
-      <div className="px-8 md:px-14 lg:px-16 py-4 md:py-6 lg:py-14 flex flex-col gap-16">
-        <div className="w-full flex justify-end">
-          <Button
-            type="button"
-            className="bg-transparent text-primary-500 border-2 border-primary-500 py-2 px-10 rounded-lg text-sm"
-          >
-            Riwayat Pengajuan Konversi
-          </Button>
-        </div>
+      <div className="w-full max-w-[1440px] mx-auto px-8 md:px-14 lg:px-16 py-7 md:py-9 lg:py-14 flex flex-col gap-10 lg:gap-16">
         <div className="w-full h-full flex justify-between">
           <div className="w-full flex rounded-l-md lg:rounded-l-lg bg-blue-base text-white">
-            <div className="pl-4 lg:pl-8 flex flex-col gap-3 justify-center">
+            <div className="px-5 md:px-8 flex flex-col gap-3 justify-center">
               <h1 className="font-bold lg:font-semibold text-lg md:text-3xl lg:text-4xl">
                 Konversi SKS
               </h1>
-              <h4 className="text-xs font-normal md:text-lg lg:text-xl">
+              <h4 className="text-sm font-normal md:text-lg lg:text-xl">
                 Pilih Program yang ingin kamu konversi
               </h4>
             </div>
           </div>
-          <div className="flex justify-end">
+          <div className=" max-sm:w-3/5 flex justify-end">
             <Image
               src={HeroBg2}
               alt={'hero-background'}
               width={431}
               height={431}
-              className="h-[108px] md:h-[178px] lg:h-[248px] object-cover overflow-hidden rounded-r-md lg:rounded-r-lg"
+              className=" h-[108px] md:h-[178px] lg:h-[248px] md:object-cover overflow-hidden rounded-r-md lg:rounded-r-lg"
             />
           </div>
         </div>
-        <div className="flex lg:flex-row flex-col justify-between gap-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-16">
           <Card
-            imgStyle="w-[25%] mx-auto"
+            imgStyle="mx-auto !w-[100px]"
             hasImage
             imgwidth={20}
             imgheight={20}
@@ -54,13 +47,13 @@ const ProgramKonversiModule = () => {
             className="lg:rounded-lg rounded-md text-center"
             titleStyle="font-bold text-md my-3 "
           >
-            <p className="text-xs font-thin">
+            <p className="text-sm font-thin">
               Isi administrasi kamu sekarang untuk dapat mengikuti program
               Kampus Gratis
             </p>
           </Card>
           <Card
-            imgStyle="w-[25%] mx-auto"
+            imgStyle="!w-[100px] mx-auto"
             hasImage
             imgwidth={20}
             imgheight={20}
@@ -69,13 +62,13 @@ const ProgramKonversiModule = () => {
             className="lg:rounded-lg rounded-md text-center"
             titleStyle="font-bold text-md my-3 "
           >
-            <p className="text-xs font-thin">
+            <p className="text-sm font-thin">
               Isi administrasi kamu sekarang untuk dapat mengikuti program
               Kampus Gratis
             </p>
           </Card>
           <Card
-            imgStyle="w-[25%] mx-auto"
+            imgStyle="!w-[100px] mx-auto"
             hasImage
             imgwidth={20}
             imgheight={20}
@@ -84,13 +77,13 @@ const ProgramKonversiModule = () => {
             className="lg:rounded-lg rounded-md text-center"
             titleStyle="font-bold text-md my-3 "
           >
-            <p className="text-xs font-thin">
+            <p className="text-sm font-thin">
               Isi administrasi kamu sekarang untuk dapat mengikuti program
               Kampus Gratis
             </p>
           </Card>
           <Card
-            imgStyle="w-[25%] mx-auto"
+            imgStyle="!w-[100px] mx-auto"
             hasImage
             imgwidth={20}
             imgheight={20}
@@ -99,11 +92,21 @@ const ProgramKonversiModule = () => {
             className="lg:rounded-lg rounded-md text-center"
             titleStyle="font-bold text-md my-3 "
           >
-            <p className="text-xs font-thin">
+            <p className="text-sm font-thin">
               Isi administrasi kamu sekarang untuk dapat mengikuti program
               Kampus Gratis
             </p>
           </Card>
+        </div>
+        <div className="w-full flex justify-center md:justify-end mt-3">
+          <p className="font-semibold text-xs md:text-sm">
+            Untuk melihat riwayat permintaan Konversi
+          </p>
+          <Link href={'#'}>
+            <p className="font-semibold text-xs md:text-sm text-blue-base pl-1">
+              Klik Disini
+            </p>
+          </Link>
         </div>
       </div>
     </BaseLayout>

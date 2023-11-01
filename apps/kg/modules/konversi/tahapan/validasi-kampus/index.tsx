@@ -205,6 +205,7 @@ export const ValidasiKampusModule: FC = (): ReactElement => {
                 className="w-full"
               />
             </div>
+            
             <div className="flex flex-col gap-y-4 w-full">
               <SelectField
                 name="fakultas"

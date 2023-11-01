@@ -3,6 +3,7 @@
 import React from 'react';
 import { TableBody, TableHeader } from './constants';
 import Image from 'next/image';
+import { TTableEvaluasi } from '../../../../types/konversi';
 
 const TableComponent = () => {
   const showAlert = () => {
@@ -30,7 +31,7 @@ const TableComponent = () => {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-200 bg-white">
-                  {TableBody.map((item: any) => (
+                  {TableBody.map((item: TTableEvaluasi) => (
                     <tr key={item.id} className="text-black">
                       <td className="px-4 py-4 whitespace-nowrap text-sm text-center">
                         {item.id}

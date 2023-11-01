@@ -9,7 +9,11 @@ import { BreadCrumb } from '@kampus-gratis/components/atoms';
 const DetailMataKuliahKonversiModule = () => {
   const constantKonversi = [
     {
-      name: 'Konversi',
+      name: 'Home',
+      link: '/',
+    },
+    {
+      name: 'Konversi SKS',
       link: '/konversi',
     },
     {

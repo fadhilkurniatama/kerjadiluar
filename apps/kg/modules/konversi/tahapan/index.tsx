@@ -46,7 +46,7 @@ export const TahapanKonversiModule: FC = () => {
       <div className="relative">
         <div className="bg-neutral-100 h-[calc(94vh-72px)] w-2/5 absolute left-0 top-0 -z-10"></div>
         <div className="bg-neutral-50 h-[calc(94vh-72px)] w-3/5 absolute right-0 top-0 -z-10"></div>
-        <div className="px-6 md:px-14 lg:px-16 w-full h-[calc(94vh-72px)] flex">
+        <div className="px-6 md:px-14 lg:px-16 w-full min-h-[calc(94vh-72px)] flex">
           <div className="max-w-[1440px] mx-auto flex w-full">
             <div className="bg-neutral-100 h-[calc(94vh-72px)] w-2/5 py-10 pr-10 flex flex-col">
               <h3 className="text-primary-500 text-2xl mb-4 font-bold">
@@ -65,7 +65,7 @@ export const TahapanKonversiModule: FC = () => {
                         item.isActive
                           ? 'text-primary-500 font-bold'
                           : item.isDone
-                          ? 'text-primary-400 font-bold'
+                          ? 'text-green-500 font-bold'
                           : 'text-gray-300 font-bold'
                       }`}
                     >

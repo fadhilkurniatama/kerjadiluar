@@ -135,17 +135,18 @@ export const InputBerkas = <T extends FieldValues>(
         <div className="flex gap-2 items-center">
           <label htmlFor={props.name} className="cursor-pointer">
             <div
-              className={`flex items-center space-x-2 rounded-md px-5 ${
+              className={`flex items-center space-x-2 rounded-md ${
+                getName ? 'px-2' : 'px-5'
+              } ${
                 props.status === 'error'
                   ? 'border-red-500 text-red-500'
                   : 'border-primary-500 text-primary-500'
               } border-2  py-1`}
             >
               <FaUpload />
-              <span>Unggah</span>
+              <span>{getName ? 'Ubah' : 'Unggah'}</span>
             </div>
           </label>
-          {/* if user has already upload file user can see the uploaded file in button icon eye */}
           {getName && (
             <button
               type="button"
@@ -162,8 +163,15 @@ export const InputBerkas = <T extends FieldValues>(
             className="hidden"
             onChange={(event) => {
               field.onChange(event.target.files);
-              setName(event.target?.files?.[0]?.name as string);
-              setFileURL(URL.createObjectURL(event.target.files?.[0] as Blob));
+              // check if type of file is pdf
+              console.log(event.target.files?.[0]?.type);
+
+              if (event.target.files?.[0]?.type.includes('application/pdf')) {
+                setName(event.target?.files?.[0]?.name as string);
+                setFileURL(
+                  URL.createObjectURL(event.target.files?.[0] as Blob)
+                );
+              }
               props?.onChange?.(event);
             }}
           />

@@ -31,7 +31,7 @@ export const ModalPopUpDelete: FC<ModalPopUpDeleteProps> = ({
     await mutate(subjectId, {       
       onSuccess: () => {
         setIsModalDeleteOpen(false);
-        queryClient.invalidateQueries(['get-subject'])
+        queryClient.invalidateQueries(['get-subject-pagination'])
         setIsModalDeleteSuccessOpen(true);
       },
     });

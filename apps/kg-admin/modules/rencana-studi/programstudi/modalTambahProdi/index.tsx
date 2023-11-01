@@ -60,6 +60,9 @@ export const ModalTambahProdi = ({ facultyId }: { facultyId: string }) => {
 
   const teacherData = teacherAll || [];;
 
+  console.log(teacherData);
+  
+
   const [selectedTeacherId, setSelectedTeacherId] = useState('');
 
   const [selectedTeacherName, setSelectedTeacherName] = useState('');
@@ -110,7 +113,7 @@ export const ModalTambahProdi = ({ facultyId }: { facultyId: string }) => {
       mutate(formData as unknown as TAddMajorPayload, {
         onSuccess: () => {
           setIsModalOpen(false);
-          queryClient.invalidateQueries(['get-major']);
+          queryClient.invalidateQueries(['get-all-major']);
           setIsModalBerhasilOpen(true);
           // reset();
         },

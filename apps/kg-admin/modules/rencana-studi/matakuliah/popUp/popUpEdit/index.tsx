@@ -186,12 +186,12 @@ export const ModalEditMatkul: FC<ModalPopUpEditProps> = ({ subjectData }) => {
       mutate(formData as unknown as TAddSubjectPayload, {
         onSuccess: () => {
           setIsModalEditOpen(false);
-          queryClient.invalidateQueries(['get-subject']);
+          queryClient.invalidateQueries(['get-subject-pagination']);
           setIsModalEditSuccessOpen(true);
         },
       });
       // Invalidasi query di luar try-catch
-      queryClient.invalidateQueries(['get-subject']);
+      queryClient.invalidateQueries(['get-subject-pagination']);
     } catch (err) {
       console.log(err);
     }
@@ -411,7 +411,7 @@ export const ModalEditMatkul: FC<ModalPopUpEditProps> = ({ subjectData }) => {
           )}
         </div>
 
-        <div className="flex pt-5 w-full justify-center">
+        <div className="flex pt-5 gap-x-4 w-full justify-center">
           <Button
             type="submit"
             className="py-2.5 px-24    min-w-[122px] text-sm font-bold transition-colors ease-in-out relative z-10 rounded-md duration-300  flex items-center justify-center gap-2 bg-blue-base text-white hover:border-version2-300 "
@@ -420,7 +420,7 @@ export const ModalEditMatkul: FC<ModalPopUpEditProps> = ({ subjectData }) => {
             //   setIsModalBerhasilOpen(true);
             // }}
           >
-            Tambah
+            Ubah
           </Button>
           <Button
             type="button"

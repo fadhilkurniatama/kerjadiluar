@@ -1,10 +1,6 @@
 import { Dialog, Transition } from '@headlessui/react';
+import { TSyaratKonversi } from '../../../types/konversi';
 import { Fragment } from 'react';
-
-type TSyaratKonversi = {
-  isOpen: boolean;
-  handleClose: () => void;
-};
 
 const SyaratKonversi = ({ isOpen, handleClose }: TSyaratKonversi) => {
   return (

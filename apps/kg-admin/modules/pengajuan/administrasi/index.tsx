@@ -45,9 +45,6 @@ function PengajuanAdmModule() {
   const page = Number(params.get('page')) || 1;
   const searchQuery = params.get('search') || '';
 
-  // const [sortBy, setSortBy] = useState<string>('');
-  // const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
-
   const [open, setOpen] = useState(false);
 
   const [filter, setFilter] = useState('');
@@ -112,8 +109,6 @@ function PengajuanAdmModule() {
     },
     {
       header: 'Tanggal Pengajuan',
-      // hasSorting: true,
-      // sort_by: 'created_at',
       className: ' border-b',
     },
     { header: 'Email', className: 'w-[10px] border-b' },
@@ -121,13 +116,6 @@ function PengajuanAdmModule() {
     { header: 'Status', className: 'border-b' },
     { header: 'Action', className: 'border-b' },
   ];
-
-  // const handleSort = (header: string) => {
-  //   if (header === 'created_at') {
-  //     // If sorting by SUBJECT_NAME or STUDENT_NAME, set the sort_by state accordingly.
-  //     setSortBy(header);
-  //   }
-  // };
 
   const handleClickDone = () => {
     mutateAcc(id, {
@@ -228,6 +216,40 @@ function PengajuanAdmModule() {
                       Ditolak
                     </p>
                   </button>
+                  <button
+                    className='flex justify-start h-[38px] relative hover:bg-neutral-100 w-full bg-white'
+                    onClick={() => {
+                      setFilter('created_at:asc');
+                      refetchPengajuan();
+                      router.push(`/pengajuan/administrasi?page=1`);
+                    }}
+                  >
+                    <div
+                      className={`h-full w-[5px] ${
+                        filter == 'created_at:asc' ? 'bg-primary-base' : 'bg-white'
+                      } absolute left-0 overflow-hidden`}
+                    ></div>
+                    <p className="text-[#262626] text-[14px] my-auto ml-3">
+                      Pengajuan Lama
+                    </p>
+                  </button>
+                  <button
+                    className='flex justify-start h-[38px] relative hover:bg-neutral-100 w-full bg-white'
+                    onClick={() => {
+                      setFilter('created_at:desc');
+                      refetchPengajuan();
+                      router.push(`/pengajuan/administrasi?page=1`);
+                    }}
+                  >
+                    <div
+                      className={`h-full w-[5px] ${
+                        filter == 'created_at:desc' ? 'bg-primary-base' : 'bg-white'
+                      } absolute left-0 overflow-hidden`}
+                    ></div>
+                    <p className="text-[#262626] text-[14px] my-auto ml-3">
+                      Pengajuan Baru
+                    </p>
+                  </button>
                 </div>
               </div>
             )}
@@ -246,7 +268,6 @@ function PengajuanAdmModule() {
           classHead="bg-[#fff] text-neutral-600 border-b border-solid"
           columns={columns}
           className="rounded-md"
-          // MainTableSort={handleSort}
         >
           {dataPengajuan?.map((data: TPengajuanAdm, index: number) => {
             return (
@@ -264,7 +285,7 @@ function PengajuanAdmModule() {
                   </td>
                   <td>
                     <div className="flex justify-center items-center py-2">
-                      {data?.user_administration?.created_at.slice(0, 10)}
+                      {data?.created_at.slice(0, 10)}
                     </div>
                   </td>
                   <td>

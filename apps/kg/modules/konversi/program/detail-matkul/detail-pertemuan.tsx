@@ -5,7 +5,7 @@ const DetailPertemuan = () => {
   const { data } = dataDetailKonversi;
 
   return (
-    <div className="flex flex-col gap-2 bg-white p-9">
+    <div className="flex flex-col gap-2 bg-white">
       <h2 className="font-semibold text-[24px] text-neutral-900">
         {data.major}
       </h2>

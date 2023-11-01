@@ -3,7 +3,7 @@ import { tableKriteriaPembelajaran, tablePembelajaranHeader } from './constant';
 
 const Capaian = () => {
   return (
-    <div className="flex flex-col gap-2 bg-white p-9">
+    <div className="flex flex-col gap-2 bg-white">
       <h2 className="font-semibold text-[24px] text-neutral-900">
         Capaian Pembelajaran Lulusan
       </h2>

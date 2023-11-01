@@ -1,10 +1,10 @@
 'use client';
 import { FC, ReactElement } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
-import BaseLayout from '../../../../../modules/base/BaseLayout';
-import Breadcrumb from '../../../../../components/breadcrumb/Breadcrumb';
-import { LihatBerkasModule } from '../../../../../modules/user/berkas';
-import Button from '../../../../../components/button/Button';
+import BaseLayout from '../../../../modules/base/BaseLayout';
+import Breadcrumb from '../../../../components/breadcrumb/Breadcrumb';
+import { LihatBerkasModule } from '../../../../modules/user/berkas';
+import Button from '../../../../components/button/Button';
 import { useRouter } from 'next/navigation';
 
 const LihatBerkas: FC = (): ReactElement => {

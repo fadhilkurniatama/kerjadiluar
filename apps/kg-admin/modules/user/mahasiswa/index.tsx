@@ -27,7 +27,7 @@ export const MahasiswaData: FC = (): ReactElement => {
   const handlePageChange = async (page: number) => {
     window.scrollTo(0, 0);
 
-    router.push(`/user/mahasiswa?page=${page}`);
+    router.push(`/user?page=${page}`);
   };
   return (
     <Fragment>
@@ -42,7 +42,7 @@ export const MahasiswaData: FC = (): ReactElement => {
             <th>Action</th>
           </tr>
           {data?.data
-            ?.filter((user: any) => user.role.includes('STUDENT'))
+            // ?.filter((user: any) => user.role.includes('STUDENT'))
             .map((user: any, index: number) => (
               <tr key={index}>
                 <td>{index + 1 + (Number(page) - 1) * 10}</td>
@@ -50,7 +50,7 @@ export const MahasiswaData: FC = (): ReactElement => {
                 <td>{user.role.toLowerCase() && user.role}</td>
                 <td>{user.email && user.email}</td>
                 <td>
-                  <Link href={`/user/mahasiswa/berkas/${user.id}`}>
+                  <Link href={`/user/berkas/${user.id}`}>
                     <span className="text-primary-base hover:text-primary-500 font-semibold">
                       Lihat Berkas
                     </span>

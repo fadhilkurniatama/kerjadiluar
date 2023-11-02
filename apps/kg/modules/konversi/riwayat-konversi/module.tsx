@@ -27,18 +27,18 @@ const RiwayatKonversiModule = () => {
     <BaseLayout>
       <BreadCrumb items={RiwayatKonversiBreadcrumb} bgColor="bg-gray-50" />
       <section className="py-1 bg-[#FAFAFA] dark:bg-gray-900">
-        <main className="max-w-[1440px] mx-auto min-h-[80vh] pt-4 pb-10">
+        <main className="max-w-[1440px] mx-auto md:min-h-[80vh] h-full pt-4 lg:pb-10 pb-6">
           <Tab.Group>
             <Tab.List
               as={'div'}
-              className="flex gap-6 px-2 mb-10 text-lg font-medium border-b-2 text-neutral-400"
+              className="flex gap-4 lg:gap-6 px-2 mb-10 text-lg font-medium border-b-2 text-neutral-400 md:justify-start md:items-start justify-center items-center"
             >
               <Tab
                 className={`${
                   active === 'transfer-konversi'
                     ? 'border-b-2 outline-none border-primary-500 text-primary-500'
                     : ''
-                } py-2 px-4 cursor-pointer font-bold`}
+                } py-2 px-4 cursor-pointer font-bold lg:text-xl text-xs`}
                 as={'div'}
                 onClick={() => {
                   setactive('transfer-konversi');
@@ -52,7 +52,7 @@ const RiwayatKonversiModule = () => {
                   active === 'konversi-balik'
                     ? 'border-b-2 outline-none  border-primary-500 text-primary-500'
                     : ''
-                } py-2 px-4 cursor-pointer font-bold`}
+                } py-2 px-4 cursor-pointer font-bold lg:text-xl text-xs`}
                 as={'div'}
                 onClick={() => {
                   setactive('konversi-balik');

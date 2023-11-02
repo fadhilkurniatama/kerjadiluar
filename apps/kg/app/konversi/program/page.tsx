@@ -1,4 +1,4 @@
-import ProgramKonversiModule from '../../../modules/konversi/programKonversi/module';
+import ProgramKonversiModule from '../../../modules/konversi/program/module';
 
 const ProgramKonversi = () => {
   return <ProgramKonversiModule />;

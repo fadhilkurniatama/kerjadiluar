@@ -1,4 +1,9 @@
-import { UseQueryResult, useQuery } from '@tanstack/react-query';
+import {
+  UseMutationResult,
+  UseQueryResult,
+  useMutation,
+  useQuery,
+} from '@tanstack/react-query';
 import {
   EditArticleRequest,
   getArticleBySlug,
@@ -15,13 +20,18 @@ import { TEditArticlePayload } from './type';
 import { TMetaErrorResponse } from '@kampus-gratis/utils';
 
 export const useEditArticle = (
-  id: string | string[]
-): UseQueryResult<TArticleResponse> => {
-  return useQuery({
-    queryKey: ['get-article', id],
-    queryFn: async () => await EditArticleRequest(id),
+  id: string
+): UseMutationResult<
+  TArticleSlugResponse,
+  TMetaErrorResponse,
+  TEditArticlePayload
+> => {
+  return useMutation({
+    mutationKey: ['update-discussion', id],
+    mutationFn: async (payload) => await EditArticleRequest(id, payload),
   });
 };
+
 export const useGetArticleBySlug = (
   slug: string | string[]
 ): UseQueryResult<TArticleSlugResponse, TMetaErrorResponse> => {

@@ -16,7 +16,7 @@ export const useGetPengjuanAdm = (page: number,
   limit: number,
   sort_by: string): UseQueryResult<TPengajuanAdmResponse> =>
   useQuery({
-    queryKey: ['get-pengajuan-adm-user', page, limit, sort_by],
+    queryKey: ['get-pengajuan-adm-user', page, search, limit, sort_by],
     queryFn: async () => await pengajuanAdmGetRequest(page, search, limit, sort_by),
   });
 

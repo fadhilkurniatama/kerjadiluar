@@ -3,7 +3,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { validationEditArticle } from '../../../config/validation/article';
 import { FC, Fragment, ReactElement, useEffect, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
-import { object, z } from 'zod';
+import { z } from 'zod';
 import 'froala-editor/js/froala_editor.pkgd.min.js';
 import 'froala-editor/css/froala_style.min.css';
 import 'froala-editor/css/froala_editor.pkgd.min.css';
@@ -33,13 +33,9 @@ import 'froala-editor/css/froala_editor.pkgd.min.css';
 import { useCategories } from '../../../hooks/article/categories/hook';
 import InputBadge from '../../../components/badge';
 import Image from 'next/image';
-import { articleDataBySlug } from '../../../types/index';
 import { TEditArticlePayload } from '../../../hooks/article/editarticle/type';
 import { toast } from 'react-toastify';
 
-interface TParams {
-  data: articleDataBySlug | undefined;
-}
 export const EditArticleModule: FC = (): ReactElement => {
   type TCategories = {
     id: string;
@@ -61,13 +57,11 @@ export const EditArticleModule: FC = (): ReactElement => {
   const params = useParams();
   const { slug } = params;
 
-  const { data, isLoading } = useGetArticleBySlug(slug);
+  const { data, isLoading: LoadingArticle } = useGetArticleBySlug(slug);
 
   const useArticle = data?.data;
   // console.log(useArticle);
-  const { mutate, isLoading: editIsLoading } = useEditArticle(
-    useArticle ? useArticle?.id : ''
-  );
+  const { mutate } = useEditArticle(useArticle ? useArticle?.id : '');
 
   const {
     control,
@@ -162,7 +156,7 @@ export const EditArticleModule: FC = (): ReactElement => {
     setValue('tags', newTags);
   };
 
-  return isLoading ? (
+  return LoadingArticle ? (
     <p>Loading...</p>
   ) : (
     <Fragment>

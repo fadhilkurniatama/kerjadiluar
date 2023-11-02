@@ -1,7 +1,7 @@
 'use client';
 import { useArticle, usePopUpDeleteArticle } from '../../../hooks/article/hook';
 import { FC, Fragment, ReactElement, useState } from 'react';
-import { useParams, useRouter, useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import Button from '../../../components/button/Button';
 
 import { PopupModal } from '../../../components/popup';
@@ -15,6 +15,7 @@ import Pagination from '../../../../kg/components/general/pagination';
 import Link from 'next/link';
 import { useQueryClient } from '@tanstack/react-query';
 import { useDeleteArticle } from '../../../hooks/article/deletearticle/hooks';
+import { toast } from 'react-toastify';
 
 export const ArticleModule: FC = (): ReactElement => {
   const { getDeleteStatus, setDeleteStatus } = usePopUpDeleteArticle();
@@ -25,7 +26,9 @@ export const ArticleModule: FC = (): ReactElement => {
   const queryClient = useQueryClient();
   const [selectedArticle, setSelectedArticle] = useState('');
   const getArticle = data?.data?.data;
-  const useArticleID = getArticle?.map((item: any) => item.id);
+  const useArticleID = getArticle?.map(
+    (item: { id: string | string[] }) => item.id
+  );
   const { mutate, isLoading } = useDeleteArticle();
   const router = useRouter();
 
@@ -45,7 +48,8 @@ export const ArticleModule: FC = (): ReactElement => {
         onSuccess: () => {
           queryClient.invalidateQueries(['get-article']);
           console.log('sukses delete article');
-          setDeleteStatus(true);
+          setDeleteStatus(false);
+          toast.success('Sukes Delete Article');
         },
       });
     } catch (err) {

@@ -34,7 +34,7 @@ export const validationArticle = z.object({
 export const validationEditArticle = z.object({
   title: z.string().min(1, { message: 'Judul Harus Diisi' }),
   // tags: z.string().min(1, { message: 'Tag Harus Diisi' }),
-  tags: z.array(z.string()).min(1, { message: 'Tag Harus Diisi' }),
+  tags: z.array(z.string()).optional(),
   category_id: z.string().min(1, { message: 'Kategori Harus Dipilih' }),
   thumbnail: z
     .any()

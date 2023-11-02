@@ -5,7 +5,7 @@ import React from 'react';
 const Searchbar = ({ placeholder, onChange, value }: TSearchbar) => {
   return (
     <>
-      <form>
+      {/* <form> */}
         <label
           htmlFor="default-search"
           className="mb-2 text-sm font-medium text-gray-900 sr-only"
@@ -31,7 +31,7 @@ const Searchbar = ({ placeholder, onChange, value }: TSearchbar) => {
             required
           />
         </div>
-      </form>
+      {/* </form> */}
     </>
   );
 };

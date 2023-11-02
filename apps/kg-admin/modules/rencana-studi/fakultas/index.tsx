@@ -1,7 +1,7 @@
 'use client';
 import { ReusableTable } from '../../../components/reusable-table/reusable-table';
-// import Pagination from '../../../../kg/components/general/pagination';
-import { useEffect, useState } from 'react';
+import Pagination from '../../../../kg/components/general/pagination';
+import { DependencyList, useCallback, useEffect, useState } from 'react';
 import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { IconEdit } from '../../../components/icons/ic-edit';
 import { IconDelete } from '../../../components/icons/ic-delete';
@@ -27,13 +27,29 @@ import { ModalPopUpDelete } from './popUp/popUpDelete';
 import {
   useFacultyData,
   useGetFaculty,
+  useGetFacultyWithPagination,
 } from '../../../hooks/rencana-studi/hook';
 import { ModalPopUpEdit } from './popUp/popUpEdit';
 import { TFacultyItem } from '../../../types/rencatastudi';
 import { ModalDeleteSuccess } from './popUp/popUpDeleteSuccess';
 import { ModalEditSuccess } from './popUp/popUpEditSuccess';
+import { useRouter, useSearchParams } from 'next/navigation';
+
+export function useDebounce(
+  effect: VoidFunction,
+  dependencies: DependencyList,
+  delay: number
+): void {
+  const callback = useCallback(effect, dependencies);
+
+  useEffect(() => {
+    const timeout = setTimeout(callback, delay);
+    return () => clearTimeout(timeout);
+  }, [callback, delay]);
+}
 
 export const FakultasSection = () => {
+  const router = useRouter()
   const [isModalOpen, setIsModalOpen] = useRecoilState(modalOpenState);
   const [isModalBerhasilOpen, setIsModalBerhasilOpen] =
     useRecoilState(modalBerhasil);
@@ -42,25 +58,76 @@ export const FakultasSection = () => {
   const [isModalDeleteOpen, setIsModalDeleteOpen] = useRecoilState(modalDelete);
   const [isModalEditOpen, setIsModalEditOpen] = useRecoilState(modalEdit);
   const [isModalDeleteSuccessOpen, setIsModalDeleteSuccessOpen] =
-    useRecoilState(modalDeleteSuccess);
+  useRecoilState(modalDeleteSuccess);
   const [isModalEditSuccessOpen, setIsModalEditSuccessOpen] =
-    useRecoilState(modalEditSuccess);
+  useRecoilState(modalEditSuccess);
   const [idFaculty, setIdFaculty] = useRecoilState(idFacultyState);
-  const [countMajor, setCountMajor] = useState('');
+  const [countMajor, setCountMajor] = useState("");
   const [facultyDataState, setFacultyDataState] = useState<TFacultyItem>({
-    id: '',
-    name: '',
+    id: "",
+    name: "",
     thumbnail: null,
-    slug: '',
-    major_count: '',
+    slug: "",
+    major_count: "",
   });
 
-  const { setFacultyData, getFacultyData } = useFacultyData();
-  const { data, refetch, isLoading } = useGetFaculty();
+  const params = useSearchParams()
+  const searchParams = useSearchParams();
+  const searchQuery = searchParams.get('search') || '';
+  const page = params.get('page') || 1;
 
-  useEffect(() => {
-    setFacultyData(data as any);
+  const [filterFaculty, setFilterFaculty] = useState({
+    page: page,
+    limit: 1,
+    search: "",
+  });
+
+
+  
+
+  const { data, refetch, isLoading } = useGetFacultyWithPagination(
+    filterFaculty.page as number,
+    filterFaculty.limit,
+    filterFaculty.search
+    );
+    
+    const [deb, setDeb] = useState(searchQuery);
+    
+    const listFacultyData = data;
+    useEffect(() => {
+      setFilterFaculty(filterFaculty);
+    }, [filterFaculty]);
+    
+    useDebounce(
+      () => {
+        setFilterFaculty((prev) => ({ ...prev, page : 1, search: deb }));
+        router.push(`/rencana-studi/fakultas?page=1&search=${deb}`);
+      },
+      [deb],
+      700
+      );
+      const { setFacultyData, getFacultyData } = useFacultyData();
+      
+      useEffect(() => {
+        setFacultyData(data as any);
   }, [data, setFacultyData]);
+
+  const handlePageChange = async (page: number) => {
+    setFilterFaculty((prev) => ({ ...prev, page: page as any}));
+    router.push(`/rencana-studi/fakultas?page=${page}&search=${deb}`);
+  };
+
+  // const handleChangeSearch = (e:any) => {
+  //   setSearchQuery(e.target.value)
+  //   refetch()
+  //   router.push(`/rencana-studi`)
+  // }
+
+  // const handlePageChange =async (page:number) => {
+  //   window.scrollTo(0, 0)
+  //   refetch()
+  //   router.push(`/rencana-studi/fakultas?page=${page}`)
+  // }
 
   const [option, setOption] = useState({
     limit: '5',
@@ -92,14 +159,12 @@ export const FakultasSection = () => {
     { header: 'Action', className: 'border-b rounded-r-md min-w-[100px]' },
   ];
 
-  const handlePageChange = async (page: number) => {
-    setOption((prev) => ({ ...prev, page: page.toString() }));
-    // router.push(`/ruang-diskusi?page=${page}`);
-  };
+  // const handlePageChange = async (page: number) => {
+  //   setOption((prev) => ({ ...prev, page: page.toString() }));
+  //   // router.push(`/ruang-diskusi?page=${page}`);
+  // };
 
-  if (isLoading) {
-    return <LoadingSpinner />;
-  }
+
 
   return (
     <div>
@@ -112,7 +177,10 @@ export const FakultasSection = () => {
             buttonStyle="px-6 bg-blue-base text-white rounded-md"
             onClick={() => setIsModalOpen(true)}
           />
-          <Searchbar placeholder="search" onChange={() => ''} />
+          <Searchbar placeholder="search" 
+          onChange={(e) => setDeb(e.target.value)}
+          value={deb}
+          />
         </div>
       </div>
       <div className="bg-white p-5 shadow-lg rounded-lg ">
@@ -124,7 +192,8 @@ export const FakultasSection = () => {
           className="rounded-md"
           //   MainTableSort={handleSort}
         >
-          {getFacultyData?.data?.map((data, index) => {
+          {listFacultyData?.data?.map((data, index) => {
+       
             return (
               <tr key={index} className="border-b">
                 <td className="text-center">
@@ -150,13 +219,8 @@ export const FakultasSection = () => {
                 </td>
                 <td>
                   <div className="flex justify-center gap-3 mx-6">
-                    <Button
-                      type="button"
-                      onClick={() => {
-                        setIsModalEditOpen(true);
-                        setFacultyDataState(data);
-                      }}
-                    >
+                    <Button type="button" onClick={() => {setIsModalEditOpen(true)
+                    setFacultyDataState(data)}}>
                       <IconEdit />
                     </Button>
                     <Button
@@ -190,58 +254,52 @@ export const FakultasSection = () => {
         /> */}
       </div>
       <Modal
+        children={<ModalTambahFakultas />}
         lookup={isModalOpen}
         withClose={true}
         onClose={() => setIsModalOpen(false)}
-      >
-        <ModalTambahFakultas />
-      </Modal>
-      <Modal
+      />
+       <Modal
+        children={<ModalPopUpEdit facultyData={facultyDataState}/>}
         lookup={isModalEditOpen}
         withClose={true}
         onClose={() => setIsModalEditOpen(false)}
-      >
-        <ModalPopUpEdit facultyData={facultyDataState} />
-      </Modal>
+      />
       <Modal
+        children={<ModalPopUpBerhasil title="Berhasil Menambahkan Fakultas" />}
         lookup={isModalBerhasilOpen}
         withClose={true}
         onClose={() => setIsModalBerhasilOpen(false)}
-      >
-        <ModalPopUpBerhasil title="Berhasil Menambahkan Fakultas" />
-      </Modal>
-      <Modal
+      />
+       <Modal
+        children={<ModalDeleteSuccess title="Berhasil Menghapus Fakultas" />}
         lookup={isModalDeleteSuccessOpen}
         withClose={true}
         onClose={() => setIsModalDeleteSuccessOpen(false)}
-      >
-        <ModalDeleteSuccess title="Berhasil Menghapus Fakultas" />
-      </Modal>
-      <Modal
+      />
+         <Modal
+        children={<ModalEditSuccess title="Berhasil Mengubah Fakultas" />}
         lookup={isModalEditSuccessOpen}
         withClose={true}
         onClose={() => setIsModalEditSuccessOpen(false)}
-      >
-        <ModalEditSuccess title="Berhasil Mengubah Fakultas" />
-      </Modal>
+      />
       <Modal
+        children={<ModalPopUpConfirmation />}
         lookup={isModalConfirmOpen}
         withClose={true}
         onClose={() => setIsModalConfirmOpen(false)}
-      >
-        <ModalPopUpConfirmation />
-      </Modal>
+      />
       <Modal
+        children={<ModalPopUpDelete jumlahProdi={countMajor} jumlahMatkul={18} faculty_id={idFaculty} />}
         lookup={isModalDeleteOpen}
         withClose={true}
         onClose={() => setIsModalDeleteOpen(false)}
-      >
-        <ModalPopUpDelete
-          jumlahProdi={countMajor}
-          jumlahMatkul={18}
-          faculty_id={idFaculty}
-        />
-      </Modal>
+      />
+      <Pagination
+      currentPage={Number(getFacultyData?.meta?.current_page) || 1}
+      totalPages={getFacultyData?.meta?.max_page || 1}
+      onPageChange={handlePageChange}
+      />
     </div>
   );
 };

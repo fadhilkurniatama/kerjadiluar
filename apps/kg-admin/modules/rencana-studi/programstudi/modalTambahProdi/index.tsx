@@ -56,11 +56,12 @@ export const ModalTambahProdi = ({ facultyId }: { facultyId: string }) => {
   const { mutate } = usePostMajor();
   type ValidationSchema = z.infer<typeof validationAddMajor>;
 
-  const teacherAll = userData?.data
-    ?.filter((item) => item.role.toLowerCase() === 'teacher') // Filter hanya role teacher
-    .map((item) => item);
+  const teacherAll = (userData?.data || []).filter((item) => item.role.toLowerCase() === 'teacher');
 
-  const teacherData = teacherAll || [];
+  const teacherData = teacherAll || [];;
+
+  // console.log(teacherData);
+  
 
   const [selectedTeacherId, setSelectedTeacherId] = useState('');
 
@@ -112,7 +113,7 @@ export const ModalTambahProdi = ({ facultyId }: { facultyId: string }) => {
       mutate(formData as unknown as TAddMajorPayload, {
         onSuccess: () => {
           setIsModalOpen(false);
-          queryClient.invalidateQueries(['get-major']);
+          queryClient.invalidateQueries(['get-all-major']);
           setIsModalBerhasilOpen(true);
           // reset();
         },
@@ -148,23 +149,26 @@ export const ModalTambahProdi = ({ facultyId }: { facultyId: string }) => {
             status={errors.degree ? 'error' : 'none'}
             message={errors.degree?.message}
           />
-          <div className="flex flex-col gap-y-2">
-            <label htmlFor="Nama Kaprodi" className={`font-bold`}>
-              Nama Kaprodi
-              <span className="ml-1 font-bold text-error-600">*</span>
-            </label>
-
-            <Dropdown
-              dataOptions={teacherData.map((teacher) => teacher.full_name)}
-              placeholder="Nama Kaprodi"
-              onChange={handleDropdownChange}
-              reverse={false}
-              textCentre={false}
-              icons={<IconArrowDown />}
-              shadow={false}
-              bold={false}
-            />
-            {/* <TextField
+          <div className='flex flex-col gap-y-2'>
+          <label
+          htmlFor="Nama Kaprodi"
+          className={`font-bold`}
+        >
+          Nama Kaprodi
+            <span className="ml-1 font-bold text-error-600">*</span>
+        </label>
+        
+          <Dropdown
+            dataOptions={teacherData.map((teacher) => teacher.full_name)}
+            placeholder="Nama Kaprodi"
+            onChange={handleDropdownChange}
+            reverse={false}
+            textCentre={false}
+            icons={<IconArrowDown />}
+            shadow={false}
+            bold={false}
+          />
+             {/* <TextField
             label="ID Fakultas"
             name="faculty_id"
             placeholder={'ID Fakultas'}
@@ -210,8 +214,8 @@ export const ModalTambahProdi = ({ facultyId }: { facultyId: string }) => {
             status={errors.thumbnail ? 'error' : 'none'}
           />
         </div>
-
-        <div className="flex pt-5 w-full justify-center">
+       
+        <div className="flex pt-5 gap-x-4 w-full justify-center">
           <Button
             type="submit"
             className="py-2.5 px-24    min-w-[122px] text-sm font-bold transition-colors ease-in-out relative z-10 rounded-md duration-300  flex items-center justify-center gap-2 bg-blue-base text-white hover:border-version2-300 "
@@ -221,6 +225,13 @@ export const ModalTambahProdi = ({ facultyId }: { facultyId: string }) => {
             // }}
           >
             Tambah
+          </Button>
+          <Button
+            type="button"
+            className="py-2.5 px-24 min-w-[122px] text-sm font-bold transition-colors ease-in-out relative z-10 rounded-md duration-300  flex items-center justify-center gap-2 bg-white text-blue-base  hover:border-version2-300 border-2 border-blue-base"
+            onClick={() => setIsModalOpen(false)}
+          >
+            Kembali
           </Button>
         </div>
       </form>

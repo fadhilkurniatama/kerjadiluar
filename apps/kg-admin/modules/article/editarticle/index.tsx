@@ -127,9 +127,10 @@ export const EditArticleModule: FC = (): ReactElement => {
     console.log(formData);
     try {
       await mutate(formData as unknown as TEditArticlePayload, {
-        onSuccess: (response) => {
+        onSuccess: () => {
           reset(data);
-          router.push(`/sekilas-ilmu/editarticle/${response.data?.slug}`);
+          router.push('/sekilas-ilmu');
+          // router.push(`/sekilas-ilmu/editarticle/${response.data?.slug}`);
           toast.success('Berhasil Mengubah Artikel');
         },
       });

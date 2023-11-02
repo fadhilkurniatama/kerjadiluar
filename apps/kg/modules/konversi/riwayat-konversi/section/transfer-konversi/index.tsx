@@ -19,7 +19,7 @@ const TransferKonversiSection = () => {
             Berisi Riwayat Permintaan Transfer Konversi SKS
           </p>
         </div>
-        <div className="relative overflow-x-auto shadow-md sm:rounded-lg">
+        <div className="relative max-h-[600px] overflow-x-auto shadow-md sm:rounded-lg">
           <table className="w-full text-sm text-left text-black dark:text-gray-400">
             <thead className="lg:text-sm text-xs text-black uppercase bg-neutral-100 border border-b-neutral-200">
               <tr>
@@ -38,7 +38,7 @@ const TransferKonversiSection = () => {
                 <th scope="col" className="px-6 py-3"></th>
               </tr>
             </thead>
-            <tbody className='lg:text-sm text-xs'>
+            <tbody className='lg:text-sm text-xs overflow-y-auto'>
               {dataRiwayat?.map((item: TRiwayatKonversi, index: number) => {
                 const date = new Date(item.created_at.slice(0, 10));
                 const formattedDate = new Intl.DateTimeFormat('id', {

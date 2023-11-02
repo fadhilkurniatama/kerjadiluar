@@ -1,4 +1,7 @@
-import { TConversionDetailMatkul } from '../../types/konversi';
+import {
+  TConversionDetailMatkul,
+  TConversionListMatkul,
+} from '../../types/konversi';
 import { atom } from 'recoil';
 
 export const detailMatkuConversionState = atom<TConversionDetailMatkul>({
@@ -37,6 +40,29 @@ export const detailMatkuConversionState = atom<TConversionDetailMatkul>({
       ],
     },
 
+    code: 0,
+    message: '',
+    status: '',
+  },
+});
+
+export const listMatkulConversionState = atom<TConversionListMatkul>({
+  key: 'list-matkul-conversion',
+  default: {
+    data: [
+      {
+        id: '',
+        subject_id: '',
+        subject_name: '',
+        total_session: 0,
+        semester: 0,
+        total_credit: 0,
+        gpa: '',
+        status: '',
+        score_final: 0,
+        score_letter: '',
+      },
+    ],
     code: 0,
     message: '',
     status: '',

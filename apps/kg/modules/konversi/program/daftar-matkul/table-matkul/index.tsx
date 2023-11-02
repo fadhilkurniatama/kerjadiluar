@@ -1,10 +1,13 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { useGetListMatkulConvercions } from '../../../../../hooks/konversi/daftar-matkul/hook';
 import { TableBody, TableHeader } from '../constant';
 
 const TableMatkul = () => {
   const [selected, setSelected] = useState(false);
+  const { data } = useGetListMatkulConvercions();
+  console.log(data?.data);
 
   return (
     <div className="relative overflow-x-auto shadow-md sm:rounded-lg">
@@ -17,7 +20,7 @@ const TableMatkul = () => {
                   id="checkbox-all-search"
                   type="checkbox"
                   className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-md focus:ring-blue-500 focus:ring-2"
-                  onClick={() => setSelected(!selected)}
+                  // onClick={() => setSelected(!selected)}
                 />
                 <label htmlFor="checkbox-all-search" className="sr-only">
                   checkbox
@@ -36,7 +39,7 @@ const TableMatkul = () => {
           </tr>
         </thead>
         <tbody>
-          {TableBody.map((item, index) => (
+          {data?.data?.map((item, index) => (
             <tr
               key={index}
               className="bg-white border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600"
@@ -48,8 +51,8 @@ const TableMatkul = () => {
                     type="checkbox"
                     className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 dark:focus:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
                     checked={selected}
-                    value={selected ? 'true' : 'false'}
-                    onClick={() => setSelected(!selected)}
+                    // value={selected ? 'true' : 'false'}
+                    // onClick={() => setSelected(!selected)}
                   />
                   <label
                     htmlFor={`checkbox-table-search-${index}`}
@@ -59,15 +62,15 @@ const TableMatkul = () => {
                   </label>
                 </div>
               </td>
-              <td className="px-6 py-4">{item.no}</td>
-              <td className="px-6 py-4">{item.mata_kuliah}</td>
-              <td className="px-6 py-4">{item.jumlah_pertemuan}</td>
+              <td className="px-6 py-4">{index + 1}</td>
+              <td className="px-6 py-4">{item.subject_name}</td>
+              <td className="px-6 py-4">{item.total_session}</td>
               <td className="px-6 py-4">{item.semester}</td>
-              <td className="px-6 py-4">{item.total_sks}</td>
+              <td className="px-6 py-4">{item.total_credit}</td>
               <td className={``}>
                 <p
                   className={`px-3 py-2 text-center rounded-md ${
-                    item.status === 'Lulus'
+                    item.status === 'LULUS'
                       ? 'bg-success-100 text-success-600'
                       : 'bg-warning-100 text-warning-600'
                   }`}
@@ -75,7 +78,7 @@ const TableMatkul = () => {
                   {item.status}
                 </p>
               </td>
-              <td className="px-6 py-4 tex">{item.nilai_akhir}</td>
+              <td className="px-6 py-4 tex">{item.score_letter}</td>
               <td className="flex items-center px-6 py-4 space-x-3">
                 <a
                   href="#"

@@ -14,7 +14,6 @@ const DaftarMatkulKonversiModule = () => {
   return (
     <BaseLayout>
       <main className="bg-neutral-100">
-        <p>test</p>
         <div className="max-w-[1440px] mx-auto">
           <BreadCrumb items={ProgramKonversiBreadcrumb} />
           <div className="mt-10 px-16">

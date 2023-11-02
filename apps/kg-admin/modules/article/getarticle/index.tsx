@@ -37,7 +37,6 @@ export const ArticleModule: FC = (): ReactElement => {
   const handleCancelAddArticle = (id: string) => {
     setDeleteStatus(true);
     setSelectedArticle(id);
-    console.log(id);
   };
 
   const handleDeleteArticle = async (id: string) => {
@@ -45,9 +44,8 @@ export const ArticleModule: FC = (): ReactElement => {
       await mutate(id, {
         onSuccess: () => {
           queryClient.invalidateQueries(['get-article']);
-          console.log(id);
           console.log('sukses delete article');
-          setDeleteStatus(false);
+          setDeleteStatus(true);
         },
       });
     } catch (err) {

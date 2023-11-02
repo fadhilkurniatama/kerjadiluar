@@ -146,7 +146,8 @@ export const EditArticleModule: FC = (): ReactElement => {
   const handleCancelEditArticle = () => {
     router.back();
   };
-  const handleFullSize = () => {
+  const handleFullSize = (e: any) => {
+    e.preventDefault();
     setFullSize(!fullSize);
   };
 

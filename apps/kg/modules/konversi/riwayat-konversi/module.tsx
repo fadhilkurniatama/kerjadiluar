@@ -47,7 +47,7 @@ const RiwayatKonversiModule = () => {
               >
                 Transfer Konversi SKS
               </Tab>
-              <Tab
+              {/* <Tab
                 className={`${
                   active === 'konversi-balik'
                     ? 'border-b-2 outline-none  border-primary-500 text-primary-500'
@@ -60,7 +60,7 @@ const RiwayatKonversiModule = () => {
                 }}
               >
                 Konversi Balik SKS
-              </Tab>
+              </Tab> */}
             </Tab.List>
             <Tab.Panels>
               <Suspense fallback={'Loading...'}>

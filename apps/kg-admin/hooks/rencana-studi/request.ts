@@ -4,14 +4,14 @@ import { TAddFacultyPayload, TAddMajorPayload, TAddSubjectPayload, TFacultyDetai
 
 export const getFacultyPaginationRequest = async (page:number,limit:number, search:string ): Promise<TFacultyResponse> => {
   const { data } = await api.get(`v1/faculties?page=${page}&limit=${limit}&search=${search}`);
-  console.log(data);
+  // console.log(data);
   
   return data;
 };
 
 export const getFacultyRequest = async (): Promise<TFacultyResponse> => {
   const { data } = await api.get(`v1/faculty`);
-  console.log(data);
+  // console.log(data);
   
   return data;
 };
@@ -43,7 +43,7 @@ export const putFacultyRequest = async (
     },
     data: payload,
   })
-  console.log(data);
+  // console.log(data);
   
   return data;
 };
@@ -106,7 +106,7 @@ export const getMajorRequest = async (id: string): Promise<TMajorResponse> => {
       },
       data: payload,
     })
-    console.log(data);
+    // console.log(data);
     
     return data;
   };

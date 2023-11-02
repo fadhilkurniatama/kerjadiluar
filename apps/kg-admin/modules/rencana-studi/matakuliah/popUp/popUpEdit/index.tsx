@@ -122,10 +122,10 @@ export const ModalEditMatkul: FC<ModalPopUpEditProps> = ({ subjectData }) => {
     },
   });
 
-  useEffect(() => {
-    console.log(errors);
+  // useEffect(() => {
+  //   console.log(errors);
 
-  }, [errors])
+  // }, [errors])
 
   // useEffect(() => {
   //   reset(subjectData as any);

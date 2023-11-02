@@ -60,7 +60,7 @@ export const ModalTambahProdi = ({ facultyId }: { facultyId: string }) => {
 
   const teacherData = teacherAll || [];;
 
-  console.log(teacherData);
+  // console.log(teacherData);
   
 
   const [selectedTeacherId, setSelectedTeacherId] = useState('');

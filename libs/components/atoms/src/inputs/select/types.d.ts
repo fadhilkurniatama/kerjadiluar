@@ -50,4 +50,5 @@ export type ISelect<T extends FieldValues> = UseControllerProps<T> & {
   hint?: string;
   options: TOption[];
   styletext?: string;
+  defaultValue?: string;
 };

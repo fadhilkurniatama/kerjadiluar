@@ -5,13 +5,13 @@ export const KonversiBreadcrumb = [
   },
   {
     name: 'Konversi SKS',
-    link: '/konversi-sks',
+    link: '/konversi',
   },
 ];
 
 export const ProgramKonversiBreadcrumb = [
   {
-    name: 'Beranda',
+    name: 'Home',
     link: '/',
   },
   {

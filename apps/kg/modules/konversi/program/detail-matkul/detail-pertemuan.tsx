@@ -1,16 +1,28 @@
 import React from 'react';
-import { dataDetailKonversi, tableHeader } from './constant';
+import { tableHeader } from './constant';
+import { useRecoilState } from 'recoil';
+import { detailMatkuConversionState } from '../../../../recoil/atoms/konversi';
 
 const DetailPertemuan = () => {
-  const { data } = dataDetailKonversi;
+  const [get] = useRecoilState(detailMatkuConversionState);
+
+  const { data } = get ?? { data: undefined };
+
+  const { subject, sessions_details } = data ?? {};
+  const sortedSesssion_details = sessions_details
+    ?.slice()
+    .sort(
+      (a: { session_no: number }, b: { session_no: number }) =>
+        a.session_no - b.session_no
+    );
 
   return (
     <div className="flex flex-col gap-2 bg-white p-9">
       <h2 className="font-semibold text-[24px] text-neutral-900">
-        {data.major}
+        {subject?.name}
       </h2>
       <p className="text-[14px] text-neutral-500">
-        Detail Pertemuan pada Mata Kuliah {data.major}
+        Detail Pertemuan pada Mata Kuliah {subject?.name}
       </p>
       <div className="relative overflow-x-auto shadow-md sm:rounded-lg">
         <table className="w-full text-sm text-left text-gray-500 dark:text-gray-400">
@@ -24,7 +36,11 @@ const DetailPertemuan = () => {
             </tr>
           </thead>
           <tbody>
-            {data.meetLists.map((item, index) => (
+            {
+              /* make sort base on sessions_details[].session_no */
+              // sessions_details.sort((a,b) => a.session_no - b.session_no)
+            }
+            {sortedSesssion_details?.map((item, index) => (
               <tr
                 key={index}
                 className="bg-white border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600"
@@ -34,19 +50,15 @@ const DetailPertemuan = () => {
                   scope="row"
                   className="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white"
                 >
-                  {item.name}
+                  Pertemuan {item.session_no}
                 </th>
-                <td className="px-6 py-4">{item.modulAmount}</td>
-                <td className="px-6 py-4">{item.modulDuration}</td>
-                <td className="px-6 py-4">{item.jurnalAmount}</td>
-                <td className="px-6 py-4">
-                  {item.totalReadJurnalTime / 60} Menit
-                </td>
-                <td className="px-6 py-4">{item.totalTask}</td>
-                <td className="px-6 py-4">
-                  {item.timeTaskDuration / 60} Menit
-                </td>
-                <td className="px-6 py-4">{item.totalGroupTask}</td>
+                <td className="px-6 py-4">{item.total_videos}</td>
+                <td className="px-6 py-4">60 Menit</td>
+                <td className="px-6 py-4">{item.total_documents}</td>
+                <td className="px-6 py-4">60 Menit</td>
+                <td className="px-6 py-4">{item.total_assignments}</td>
+                <td className="px-6 py-4">60 Menit</td>
+                <td className="px-6 py-4">2</td>
               </tr>
             ))}
           </tbody>

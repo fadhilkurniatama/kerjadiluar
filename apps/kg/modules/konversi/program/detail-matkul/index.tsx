@@ -9,9 +9,7 @@ import DetailPenilaian from './penilaian';
 import { useGetDetailMatkulConversion } from '../../../../hooks/konversi/hook';
 
 const DetailMataKuliahKonversiModule = ({ id }: { id: string }) => {
-  const { data } = useGetDetailMatkulConversion(id);
-
-  console.log(data);
+  useGetDetailMatkulConversion(id);
 
   return (
     <BaseLayout title="Tahapan Konversi">

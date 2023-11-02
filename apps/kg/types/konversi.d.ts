@@ -1,3 +1,5 @@
+import { TMetaResponseSingle } from '@kampus-gratis/utils';
+
 export type perguruanAsalType = {
   id?: string;
   title?: string;
@@ -31,8 +33,6 @@ export interface TTableEvaluasi {
   action: string;
 }
 
-import { TMetaResponseSingle } from '@kampus-gratis/utils';
-
 export interface ConversionDetailMatkul {
   subject: Subject;
   sessions_details: SessionsDetail[];
@@ -63,4 +63,9 @@ export interface SessionsScore {
 }
 
 export type TConversionDetailMatkul =
-  TMetaResponseSingle<ConversionDetailMatkul>;
+  TMetaResponseSingle<ConversionDetailMatkul> | null;
+
+export type TUseStateDetailMatkulConversion = {
+  getDetailMatkulConversion: ConversionDetailMatkul;
+  setDetailMatkulConversion: (val: ConversionDetailMatkul) => void;
+};

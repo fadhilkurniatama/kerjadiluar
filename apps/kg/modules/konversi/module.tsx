@@ -1,6 +1,6 @@
 'use client';
 
-import { BreadCrumb } from '@kampus-gratis/components/atoms';
+import { BreadCrumb, Button } from '@kampus-gratis/components/atoms';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
@@ -27,8 +27,9 @@ const KonversiModule = () => {
               <div className="flex flex-col items-center lg:items-start lg:gap-2 lg:pt-8">
                 <Image src={HeroBg} alt={'hero-background'} />
                 <p className="px-5 pt-5 text-sm md:text-base lg:text-3xl text-justify lg:text-start font-semibold">
-                  Konversi SKS : Rekognisi Pembelajaran Lampau (Kuliah,
-                  Pelatihan, Magang, Kerja){' '}
+                  Konversi SKS :<br />
+                  (Kuliah, Pelatihan, Magang, Kerja) Rekognisi Pembelajaran
+                  Lampau
                   <span
                     className="text-primary-500 text-xs lg:text-lg md:block cursor-pointer"
                     onClick={() => setIsOpen(true)}
@@ -37,13 +38,22 @@ const KonversiModule = () => {
                   </span>
                 </p>
               </div>
-              <div className="w-full text-center lg:text-start pb-5 mt-5 lg:mt-8 lg:ms-5">
+              <div className=" flex flex-col md:justify-center lg:justify-start md:flex-row space-y-5 md:space-y-0 w-full text-center lg:text-start pb-5 mt-5 lg:mt-8 lg:ms-5 gap-10">
                 <Link
                   href="/konversi/program"
-                  className="bg-primary-500 text-white py-2 lg:py-3 px-10 lg:px-20 rounded-lg text-sm lg:text-base"
+                  className="bg-primary-500 text-white py-2 lg:py-3 px-10 rounded-lg text-sm lg:text-base"
                 >
-                  Ajukan Konversi
+                  Transfer Konversi SKS
                 </Link>
+
+                <Button
+                  type="button"
+                  href="/konversi/program"
+                  className="bg-gray-300 text-white py-2 lg:py-3 px-10 lg:px-20 rounded-lg text-sm lg:text-base cursor-default"
+                  disabled={true}
+                >
+                  Konversi Balik SKS
+                </Button>
               </div>
             </section>
             <section className="w-full hidden lg:flex lg:justify-end">

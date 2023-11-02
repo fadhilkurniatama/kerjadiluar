@@ -12,7 +12,8 @@ type Props = {
 };
 
 const DetailMataKuliahKonversiPage = ({ params }: Props): ReactElement => {
-  return <DetailMataKuliahKonversiModule />;
+  const { id } = params;
+  return <DetailMataKuliahKonversiModule id={id} />;
 };
 
 export default DetailMataKuliahKonversiPage;

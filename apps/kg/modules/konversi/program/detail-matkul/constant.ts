@@ -222,10 +222,10 @@ export const assignmentTableHeader = [
   'Pertemuan',
   'Tugas',
   'Quiz',
-  'Diskusi',
-  'Keaktifan Belajar',
+  'Modul',
   'Tugas Tengah Semester',
   'Tugas Akhir Semester',
+  'Rata-Rata Penilaian',
 ];
 
 export const tableHeader = [

@@ -6,9 +6,9 @@ import { detailMatkuConversionState } from '../../../../recoil/atoms/konversi';
 const DetailPertemuan = () => {
   const [get] = useRecoilState(detailMatkuConversionState);
 
-  const { data } = get ?? { data: undefined };
+  const { data } = get;
 
-  const { subject, sessions_details } = data ?? {};
+  const { subject, sessions_details } = data;
   const sortedSesssion_details = sessions_details
     ?.slice()
     .sort(

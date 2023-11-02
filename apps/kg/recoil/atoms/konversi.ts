@@ -29,6 +29,12 @@ export const detailMatkuConversionState = atom<TConversionDetailMatkul>({
           average_score: '',
         },
       ],
+      subject_outcomes: [
+        {
+          criteria: '',
+          score: 0,
+        },
+      ],
     },
 
     code: 0,

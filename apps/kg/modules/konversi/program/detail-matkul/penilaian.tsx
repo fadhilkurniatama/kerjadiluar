@@ -1,19 +1,27 @@
 import React from 'react';
-import {
-  assignmentTableHeader,
-  dataDetailKonversi,
-  tableHeader,
-} from './constant';
+import { assignmentTableHeader } from './constant';
+import { useRecoilState } from 'recoil';
+import { detailMatkuConversionState } from '../../../../recoil/atoms/konversi';
 
 const DetailPenilaian = () => {
-  const { data } = dataDetailKonversi;
+  const [get] = useRecoilState(detailMatkuConversionState);
+  const { data } = get;
+
+  const { sessions_scores, subject } = data;
+
+  const sortedSession_scores = sessions_scores
+    ?.slice()
+    .sort(
+      (a: { session_no: number }, b: { session_no: number }) =>
+        a.session_no - b.session_no
+    );
 
   return (
     <div className="flex flex-col gap-2 bg-white p-9">
       <h2 className="font-semibold text-[24px] text-neutral-900">Penilaian</h2>
       <p className="text-[14px] text-neutral-500">
-        Detail Penilaian Pembelajaran Pada Mata Kuliah {data.major} di setiap
-        Pertemuann
+        Detail penilaian pembelajaran pada mata kuliah {subject?.name} di setiap
+        pertemuan
       </p>
       <div className="relative overflow-x-auto shadow-md sm:rounded-lg">
         <table className="w-full text-sm text-left text-gray-500 dark:text-gray-400">
@@ -27,7 +35,7 @@ const DetailPenilaian = () => {
             </tr>
           </thead>
           <tbody>
-            {data.assignmentScores.map((item, index) => (
+            {sortedSession_scores.map((item, index) => (
               <tr
                 key={index}
                 className="bg-white border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600"
@@ -37,14 +45,14 @@ const DetailPenilaian = () => {
                   scope="row"
                   className="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white"
                 >
-                  {item.name}
+                  Pertemuan {item.session_no}
                 </th>
-                <td className="px-6 py-4">{item.tugas}</td>
-                <td className="px-6 py-4">{item.quiz}</td>
-                <td className="px-6 py-4">{item.discuss}</td>
-                <td className="px-6 py-4">{item.active}</td>
-                <td className="px-6 py-4">{item.midTask}</td>
-                <td className="px-6 py-4">{item.finalTask}</td>
+                <td className="px-6 py-4">{item?.assignment_score}</td>
+                <td className="px-6 py-4">{item?.quiz_score}</td>
+                <td className="px-6 py-4">{item.module_score}</td>
+                <td className="px-6 py-4">80.0</td>
+                <td className="px-6 py-4">85.0</td>
+                <td className="px-6 py-4">{item.average_score}</td>
               </tr>
             ))}
           </tbody>

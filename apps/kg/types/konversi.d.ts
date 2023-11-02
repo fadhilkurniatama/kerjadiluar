@@ -35,6 +35,7 @@ export interface TTableEvaluasi {
 
 export interface ConversionDetailMatkul {
   subject: Subject;
+  subject_outcomes: SubjectOutcome[];
   sessions_details: SessionsDetail[];
   sessions_scores: SessionsScore[];
 }
@@ -43,6 +44,11 @@ export interface Subject {
   name: string;
   duration_hours: number;
   credit: number;
+}
+
+export interface SubjectOutcome {
+  criteria: string;
+  score: number;
 }
 
 export interface SessionsDetail {
@@ -63,7 +69,7 @@ export interface SessionsScore {
 }
 
 export type TConversionDetailMatkul =
-  TMetaResponseSingle<ConversionDetailMatkul> | null;
+  TMetaResponseSingle<ConversionDetailMatkul>;
 
 export type TUseStateDetailMatkulConversion = {
   getDetailMatkulConversion: ConversionDetailMatkul;

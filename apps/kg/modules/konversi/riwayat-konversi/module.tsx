@@ -7,6 +7,7 @@ import { Tab } from '@headlessui/react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import TransferKonversiSection from './section/transfer-konversi';
 import KonversiBalikSection from './section/konversi-balik';
+import FooterCredit from '../../../components/footer/footer-credit/footer-credit';
 
 const RiwayatKonversiModule = () => {
   const query = useSearchParams();
@@ -25,8 +26,8 @@ const RiwayatKonversiModule = () => {
   return (
     <BaseLayout>
       <BreadCrumb items={RiwayatKonversiBreadcrumb} bgColor="bg-gray-50" />
-      <section className="py-1 bg-[#FAFAFA] dark:bg-gray-900 px-6 md:px-14 lg:px-16">
-        <main className="max-w-[1440px] mx-auto min-h-[80vh] py-4">
+      <section className="py-1 bg-[#FAFAFA] dark:bg-gray-900">
+        <main className="max-w-[1440px] mx-auto min-h-[80vh] pt-4 pb-10">
           <Tab.Group>
             <Tab.List
               as={'div'}
@@ -71,6 +72,7 @@ const RiwayatKonversiModule = () => {
             </Tab.Panels>
           </Tab.Group>
         </main>
+        <FooterCredit />
       </section>
     </BaseLayout>
   );

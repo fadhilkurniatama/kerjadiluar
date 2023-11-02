@@ -15,8 +15,12 @@ export const ProgramKonversiBreadcrumb = [
     link: '/',
   },
   {
-    name: 'Program Konversi SKS',
+    name: 'Konversi',
     link: '/konversi-sks',
+  },
+  {
+    name: 'Program',
+    link: '/konversi-sks/program',
   },
 ];
 

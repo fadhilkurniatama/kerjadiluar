@@ -37,21 +37,23 @@ const ProgramKonversiModule = () => {
           </div>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-16">
-          <Card
-            imgStyle="mx-auto !w-[100px]"
-            hasImage
-            imgwidth={20}
-            imgheight={20}
-            src={KonversiSksImg}
-            title="Konversi SKS Perkuliahan"
-            className="lg:rounded-lg rounded-md text-center"
-            titleStyle="font-bold text-md my-3 "
-          >
-            <p className="text-sm font-thin">
-              Isi administrasi kamu sekarang untuk dapat mengikuti program
-              Kampus Gratis
-            </p>
-          </Card>
+          <Link href={'/konversi/program/daftar-mata-kuliah'}>
+            <Card
+              imgStyle="mx-auto !w-[100px]"
+              hasImage
+              imgwidth={20}
+              imgheight={20}
+              src={KonversiSksImg}
+              title="Konversi SKS Perkuliahan"
+              className="lg:rounded-lg rounded-md text-center"
+              titleStyle="font-bold text-md my-3 "
+            >
+              <p className="text-sm font-thin">
+                Isi administrasi kamu sekarang untuk dapat mengikuti program
+                Kampus Gratis
+              </p>
+            </Card>
+          </Link>
           <Card
             imgStyle="!w-[100px] mx-auto"
             hasImage
@@ -59,8 +61,8 @@ const ProgramKonversiModule = () => {
             imgheight={20}
             src={KonversiPelatihanImg}
             title="Konversi Pelatihan"
-            className="lg:rounded-lg rounded-md text-center"
-            titleStyle="font-bold text-md my-3 "
+            className="lg:rounded-lg rounded-md text-center cursor-default"
+            titleStyle="font-bold text-md my-3"
           >
             <p className="text-sm font-thin">
               Isi administrasi kamu sekarang untuk dapat mengikuti program

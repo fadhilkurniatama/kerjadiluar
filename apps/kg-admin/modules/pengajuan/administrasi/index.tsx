@@ -155,12 +155,12 @@ function PengajuanAdmModule() {
         </p>
         <div className="flex gap-4">
           <button
-            className="w-full h-[40px] rounded-[8px] text-center border-[3px] border-primary-base relative px-3"
+            className="w-full h-[40px] rounded-[8px] text-center border-[3px] border-blue-base relative px-3"
             onClick={() => setOpen(open == true ? false : true)}
           >
             <div className="my-auto flex justify-center items-center gap-2">
-              <p className="text-primary-base text-[14px]">Sort By</p>
-              <BsChevronDown className="text-primary-base" />
+              <p className="text-blue-base text-[14px]">Sort By</p>
+              <BsChevronDown className="text-blue-base" />
             </div>
             {open && (
               <div className="flex justify-end container z-[9000] absolute w-[150px] left-0 ease-in-out ">
@@ -175,7 +175,7 @@ function PengajuanAdmModule() {
                   >
                     <div
                       className={`h-full w-[5px] ${
-                        filter == '' ? 'bg-primary-base' : 'bg-white'
+                        filter == '' ? 'bg-blue-base' : 'bg-white'
                       } absolute left-0 overflow-hidden hover:bg-neutral-100`}
                     ></div>
                     <p className="text-[#262626] text-[14px] my-auto ml-3">
@@ -192,7 +192,7 @@ function PengajuanAdmModule() {
                   >
                     <div
                       className={`h-full w-[5px] ${
-                        filter == 'ACCEPTED' ? 'bg-primary-base' : 'bg-white'
+                        filter == 'ACCEPTED' ? 'bg-blue-base' : 'bg-white'
                       } absolute left-0 overflow-hidden hover:bg-neutral-100`}
                     ></div>
                     <p className="text-[#262626] text-[14px] my-auto ml-3">
@@ -209,7 +209,7 @@ function PengajuanAdmModule() {
                   >
                     <div
                       className={`h-full w-[5px] ${
-                        filter == 'REJECTED' ? 'bg-primary-base' : 'bg-white'
+                        filter == 'REJECTED' ? 'bg-blue-base' : 'bg-white'
                       } absolute left-0 overflow-hidden`}
                     ></div>
                     <p className="text-[#262626] text-[14px] my-auto ml-3">
@@ -226,7 +226,7 @@ function PengajuanAdmModule() {
                   >
                     <div
                       className={`h-full w-[5px] ${
-                        filter == 'created_at:asc' ? 'bg-primary-base' : 'bg-white'
+                        filter == 'created_at:asc' ? 'bg-blue-base' : 'bg-white'
                       } absolute left-0 overflow-hidden`}
                     ></div>
                     <p className="text-[#262626] text-[14px] my-auto ml-3">
@@ -243,7 +243,7 @@ function PengajuanAdmModule() {
                   >
                     <div
                       className={`h-full w-[5px] ${
-                        filter == 'created_at:desc' ? 'bg-primary-base' : 'bg-white'
+                        filter == 'created_at:desc' ? 'bg-blue-base' : 'bg-white'
                       } absolute left-0 overflow-hidden`}
                     ></div>
                     <p className="text-[#262626] text-[14px] my-auto ml-3">
@@ -262,7 +262,7 @@ function PengajuanAdmModule() {
           />
         </div>
       </div>
-      <div className="bg-white p-5 shadow-lg rounded-lg mt-5">
+      <div className="bg-white p-5 shadow-lg rounded-lg mt-7">
         {isLoading ? (<LoadingSpinner />) : (<ReusableTable
           classBody="bg-[#fff] text-neutral-500 font-semibold text-light"
           classHead="bg-[#fff] text-neutral-600 border-b border-solid"
@@ -298,7 +298,7 @@ function PengajuanAdmModule() {
                       <Link
                         href={`/pengajuan/administrasi/informasi-diri/${data?.id}`}
                       >
-                        <h3 className="text-primary-base">Lihat Berkas</h3>
+                        <h3 className="text-blue-base">Lihat Berkas</h3>
                       </Link>
                     </div>
                   </td>
@@ -367,14 +367,14 @@ function PengajuanAdmModule() {
             <div className="flex gap-3 w-full h-[40px]">
               <Button
                 plus={false}
-                buttonStyle="flex items-center justify-center bg-transparent border-[3px] border-primary-base w-full px-3 rounded-[8px] text-primary-base"
+                buttonStyle="flex items-center justify-center bg-transparent border-[3px] border-blue-base w-full px-3 rounded-[8px] text-blue-base"
                 onClick={() => setAccModal(false)}
               >
                 Batal
               </Button>
               <Button
                 plus={false}
-                buttonStyle="flex items-center justify-center bg-primary-base w-full px-3 rounded-[8px] text-white"
+                buttonStyle="flex items-center justify-center bg-blue-base w-full px-3 rounded-[8px] text-white"
                 onClick={handleClickDone}
               >
                 Setujui
@@ -445,7 +445,7 @@ function PengajuanAdmModule() {
             <div className="w-full flex justify-end">
               <Button
                 plus={false}
-                buttonStyle="flex items-center justify-center bg-primary-base w-max h-8 px-3 rounded-[8px] text-white"
+                buttonStyle="flex items-center justify-center bg-blue-base w-max h-8 px-3 rounded-[8px] text-white"
                 onClick={handleClickReject}
               >
                 Kirim
@@ -473,7 +473,7 @@ function PengajuanAdmModule() {
             </h1>
             <Button
               plus={false}
-              buttonStyle="flex items-center justify-center bg-primary-base w-1/2 py-2 px-3 rounded-[8px] text-white"
+              buttonStyle="flex items-center justify-center bg-blue-base w-1/2 py-2 px-3 rounded-[8px] text-white"
               onClick={() => {
                 setDoneAccModal(false);
                 refetchPengajuan();
@@ -501,7 +501,7 @@ function PengajuanAdmModule() {
             <h1 className="font-bold text-xl">Berhasil Menolak Administrasi</h1>
             <Button
               plus={false}
-              buttonStyle="flex items-center justify-center bg-primary-base w-1/2 py-2 px-3 rounded-[8px] text-white"
+              buttonStyle="flex items-center justify-center bg-blue-base w-1/2 py-2 px-3 rounded-[8px] text-white"
               onClick={() => {
                 setDoneRejectModal(false);
                 refetchPengajuan();

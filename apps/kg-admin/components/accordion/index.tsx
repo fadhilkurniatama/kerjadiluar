@@ -23,7 +23,7 @@ export const Accordion: FC<TAccordionProps> = ({
         <button
           onClick={() => (isOpen === "" ? setIsOpen(`${idAccordion}`) : setIsOpen(""))}
           type="button"
-          className={`flex items-center justify-between w-full p-4 font-medium text-left rounded-xl  bg-primary-base first-letter:${className} `}
+          className={`flex items-center justify-between w-full p-4 font-medium text-left rounded-xl  bg-blue-base first-letter:${className} `}
           disabled={disabled}
         >
           {hasImage && (

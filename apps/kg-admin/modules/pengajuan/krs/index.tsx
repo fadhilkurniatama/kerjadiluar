@@ -167,7 +167,7 @@ export const PengajuanKRSModule = () => {
                         setSortBy('STUDENT_NAME');
                       }}
                     >
-                      Student Name
+                      Mahasiswa
                     </button>
                   )}
                 </Menu.Item>
@@ -180,11 +180,14 @@ export const PengajuanKRSModule = () => {
                           : 'text-primary-base'
                       } group flex w-full items-center rounded-md px-2 py-2 text-sm`}
                       onClick={() => {
-                        setOption((prev) => ({ ...prev, sort_by: 'TITLE' }));
-                        setSortBy('TITLE');
+                        setOption((prev) => ({
+                          ...prev,
+                          sort_by: 'SUBJECT_NAME',
+                        }));
+                        setSortBy('SUBJECT_NAME');
                       }}
                     >
-                      Title
+                      Mata Kuliah
                     </button>
                   )}
                 </Menu.Item>

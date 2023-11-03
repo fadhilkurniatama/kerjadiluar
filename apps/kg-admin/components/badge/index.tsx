@@ -36,7 +36,7 @@ const InputBadge = <T extends FieldValues>({
     defaultValue ? defaultValue : []
   );
   const inputRef = useRef<HTMLInputElement>(null);
-  console.log(defaultValue);
+  // console.log(items);
 
   useEffect(() => {
     setItems(defaultValue ? defaultValue : []);
@@ -115,7 +115,7 @@ const InputBadge = <T extends FieldValues>({
           >
             {items?.length > 0 && (
               <>
-                <div className="flex gap-1 text-black px-2 ">
+                <div className="flex gap-1 text-black px-2">
                   {items?.map((item: string, index: number) => (
                     <div
                       className={

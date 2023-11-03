@@ -1,7 +1,7 @@
 'use client';
 import { useArticle, usePopUpDeleteArticle } from '../../../hooks/article/hook';
 import { FC, Fragment, ReactElement, useState } from 'react';
-import { useParams, useRouter, useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import Button from '../../../components/button/Button';
 
 import { PopupModal } from '../../../components/popup';
@@ -15,6 +15,7 @@ import Pagination from '../../../../kg/components/general/pagination';
 import Link from 'next/link';
 import { useQueryClient } from '@tanstack/react-query';
 import { useDeleteArticle } from '../../../hooks/article/deletearticle/hooks';
+import { toast } from 'react-toastify';
 
 export const ArticleModule: FC = (): ReactElement => {
   const { getDeleteStatus, setDeleteStatus } = usePopUpDeleteArticle();
@@ -25,7 +26,9 @@ export const ArticleModule: FC = (): ReactElement => {
   const queryClient = useQueryClient();
   const [selectedArticle, setSelectedArticle] = useState('');
   const getArticle = data?.data?.data;
-  const useArticleID = getArticle?.map((item: any) => item.id);
+  const useArticleID = getArticle?.map(
+    (item: { id: string | string[] }) => item.id
+  );
   const { mutate, isLoading } = useDeleteArticle();
   const router = useRouter();
 
@@ -37,7 +40,6 @@ export const ArticleModule: FC = (): ReactElement => {
   const handleCancelAddArticle = (id: string) => {
     setDeleteStatus(true);
     setSelectedArticle(id);
-    console.log(id);
   };
 
   const handleDeleteArticle = async (id: string) => {
@@ -45,9 +47,9 @@ export const ArticleModule: FC = (): ReactElement => {
       await mutate(id, {
         onSuccess: () => {
           queryClient.invalidateQueries(['get-article']);
-          console.log(id);
           console.log('sukses delete article');
           setDeleteStatus(false);
+          toast.success('Sukes Delete Article');
         },
       });
     } catch (err) {
@@ -79,7 +81,6 @@ export const ArticleModule: FC = (): ReactElement => {
   const handleSearch = (e: any) => {
     setSearchQuery(e.target.value);
     refetch();
-    console.log();
   };
   const handlePageChange = async (page: number) => {
     router.push(`/sekilas-ilmu?page=${page}`);
@@ -98,7 +99,7 @@ export const ArticleModule: FC = (): ReactElement => {
             Artikel
           </Button>
           <Searchbar
-            placeholder="Cari Mahasiswa"
+            placeholder="Cari Artikel"
             onChange={handleSearch}
             value={searchQuery}
           />

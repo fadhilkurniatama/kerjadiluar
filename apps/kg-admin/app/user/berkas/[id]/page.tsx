@@ -12,7 +12,7 @@ const LihatBerkas: FC = (): ReactElement => {
   const userBerkasPageBC = [
     {
       name: 'User Mahasiswa',
-      link: '/user/mahasiswa',
+      link: '/user',
     },
     {
       name: 'Informasi Data Diri',

@@ -22,15 +22,15 @@ import {
 import { useQueryClient } from '@tanstack/react-query';
 import InputBadge from '../../../components/badge';
 import { useCategories } from '../../../hooks/article/categories/hook';
-
 import dynamic from 'next/dynamic';
 import { toast } from 'react-toastify';
-const FroalaEditor = dynamic(() => import('react-froala-wysiwyg'), {
-  ssr: false,
-});
 
 import 'froala-editor/css/froala_style.min.css';
 import 'froala-editor/css/froala_editor.pkgd.min.css';
+
+const FroalaEditorComponent = dynamic(() => import('react-froala-wysiwyg'), {
+  ssr: false,
+});
 
 type NameCategories = {
   id: string;
@@ -71,8 +71,6 @@ export const AddArticleModule: FC = (): ReactElement => {
 
   const onSubmit = handleSubmit(async (data) => {
     const formData = new FormData();
-    console.log(data);
-
     formData.append('title', data.title);
     formData.append('content', data.content.toString());
     formData.append('category_id', data.category_id);
@@ -153,26 +151,30 @@ export const AddArticleModule: FC = (): ReactElement => {
               <Controller
                 name={'content'}
                 control={control}
-                render={({ field }) => (
-                  <>
-                    <FroalaEditor
-                      model={field.value}
-                      onModelChange={field.onChange}
-                      config={{
-                        placeholderText: 'Masukkan isi artikel',
-                        charCounterCount: false,
-                        heightMin: 200,
-                      }}
+                render={({ field }) => {
+                  return (
+                    <textarea
+                      {...field}
+                      className="outline-none border-1 border-solid border-black shadow-md focus:outline-none w-full text-[#000] text-sm h-44"
                     />
-                  </>
-                )}
+                    // <FroalaEditorComponent
+                    //   tag="textarea"
+                    //   model={field.value}
+                    //   onModelChange={field.onChange}
+                    //   config={{
+                    //     placeholderText: 'Masukkan isi artikel',
+                    //     charCounterCount: false,
+                    //     heightMin: 200,
+                    //   }}
+                    // />
+                  );
+                }}
               />
 
               {errors?.content && (
                 <p className="text-error-500">{errors?.content?.message}</p>
               )}
 
-              {/* {errors?.content && <p>{errors?.content?.message}</p>} */}
               <div className="flex flex-row gap-5 place-items-center justify-end m-4">
                 <Button
                   type="button"

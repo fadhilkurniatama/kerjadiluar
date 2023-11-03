@@ -7,6 +7,7 @@ import { BsExclamationCircleFill, BsFillXCircleFill } from 'react-icons/bs';
 import { TMyModal } from '../../krs/types';
 import { useRejectKrs } from '../../../../hooks/pengajuan/krs/hooks';
 import { toast } from 'react-toastify';
+import { useQueryClient } from '@tanstack/react-query';
 
 export const ModalPenolakan: FC<TMyModal> = ({
   isOpen,
@@ -15,6 +16,7 @@ export const ModalPenolakan: FC<TMyModal> = ({
   subject_id,
 }) => {
   const { mutate: mutateReject } = useRejectKrs();
+  const queryClient = useQueryClient();
 
   const handleConfirmReject = (student_id: string, subject_id: string) => {
     const payload = {
@@ -25,6 +27,7 @@ export const ModalPenolakan: FC<TMyModal> = ({
       onSuccess: () => {
         toast.success('Berhasil Menolak Mata Kuliah');
         closeModal();
+        queryClient.invalidateQueries(['get-study-plan-request']);
       },
     });
   };

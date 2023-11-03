@@ -22,7 +22,6 @@ import {
 import { useQueryClient } from '@tanstack/react-query';
 import InputBadge from '../../../components/badge';
 import { useCategories } from '../../../hooks/article/categories/hook';
-import { useEditArticle } from '../../../hooks/article/editarticle/hooks';
 
 import dynamic from 'next/dynamic';
 import { toast } from 'react-toastify';
@@ -32,19 +31,24 @@ const FroalaEditor = dynamic(() => import('react-froala-wysiwyg'), {
 
 import 'froala-editor/css/froala_style.min.css';
 import 'froala-editor/css/froala_editor.pkgd.min.css';
+
+type NameCategories = {
+  id: string;
+  name: string;
+};
+
 export const AddArticleModule: FC = (): ReactElement => {
   const { getSuccesStatus, setSuccesStatus } = usePopUpSuccesAddArticle();
   const { mutate, isLoading } = useCreateArticle();
   const queryClient = useQueryClient();
   type ValidationSchema = z.infer<typeof validationArticle>;
   const { data } = useCategories();
-  const getNameCategories = data?.data.map((item: any) => {
+  const getNameCategories = data?.data.map((item: NameCategories) => {
     return {
       value: item.id,
       label: item.name,
     };
   });
-  console.log(getNameCategories);
 
   const router = useRouter();
 

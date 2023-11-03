@@ -106,6 +106,8 @@ export const ProgressSection: FC = (): ReactElement => {
                   className={`mx-auto ${more && 'rotate-180'}`}
                   src={'/icons/LihatSemua.svg'}
                   alt="Lihat Semua"
+                  width={24}
+                  height={13}
                 />
               </button>
             )}

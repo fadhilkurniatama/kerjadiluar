@@ -34,22 +34,8 @@ export const validationArticle = z.object({
 export const validationEditArticle = z.object({
   title: z.string().min(1, { message: 'Judul Harus Diisi' }),
   // tags: z.string().min(1, { message: 'Tag Harus Diisi' }),
-  tags: z.array(z.string()).min(1, { message: 'Tag Harus Diisi' }),
+  tags: z.array(z.string()).optional(),
   category_id: z.string().min(1, { message: 'Kategori Harus Dipilih' }),
-  // thumbnail: z
-  //   .array(
-  //     z
-  //       .any()
-  //       .refine(
-  //         (files: File) => files !== undefined && files?.size <= MAX_FILE_SIZE,
-  //         'Ukuran maksimum adalah 3mb.'
-  //       )
-  //       .refine(
-  //         (files: File) => ACCEPTED_IMAGE_TYPES.includes(files?.type),
-  //         'hanya menerima .jpg, .jpeg, .png, .webp, dan .mp4.'
-  //       )
-  //   )
-  //   .optional(),
   thumbnail: z
     .any()
     .refine((files: File[]) => files !== undefined && files?.length >= 1, {

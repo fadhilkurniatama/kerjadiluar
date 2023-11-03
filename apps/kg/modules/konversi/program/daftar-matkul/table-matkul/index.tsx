@@ -1,21 +1,29 @@
 'use client';
 
-import { useState } from 'react';
-import { useGetListMatkulConvercions } from '../../../../../hooks/konversi/daftar-matkul/hook';
-import { TableHeader } from '../constant';
 import { Button } from '@kampus-gratis/components/atoms';
+import { useState } from 'react';
+import {
+  useGetListMatkulConvercions,
+  usePostMatkulConversion,
+} from '../../../../../hooks/konversi/daftar-matkul/hook';
+import { TableHeader } from '../constant';
 import DropdownTable from '../dropdown';
+
+interface PayloadItem {
+  subject_ids: string | string[];
+}
 
 const TableMatkul = () => {
   const { data } = useGetListMatkulConvercions();
-  const [selected, setSelected] = useState<any>([]);
+  const [selected, setSelected] = useState<string[]>([]);
+  const { mutate } = usePostMatkulConversion();
 
-  const handleSelect = (id: any) => {
-    setSelected((prevSelected: any) => {
-      if (prevSelected.includes(id)) {
-        return prevSelected.filter((itemId: any) => itemId !== id);
+  const handleSelect = (subject_id: string) => {
+    setSelected((prevSelected: string[]) => {
+      if (prevSelected.includes(subject_id)) {
+        return prevSelected.filter((itemId: string) => itemId !== subject_id);
       } else {
-        return [...prevSelected, id];
+        return [...prevSelected, subject_id];
       }
     });
   };
@@ -24,12 +32,30 @@ const TableMatkul = () => {
     if (selected.length === data?.data?.length) {
       setSelected([]);
     } else {
-      setSelected(data?.data?.map((item) => item.id) || []);
+      setSelected(data?.data?.map((item) => item.subject_id) || []);
     }
   };
 
   const onSubmit = () => {
-    console.log(selected);
+    try {
+      const payload: PayloadItem = {
+        subject_ids: selected,
+      };
+
+      console.log(payload);
+
+      mutate(payload, {
+        onSuccess: () => {
+          setSelected([]);
+          console.log('success');
+        },
+        onError: (error) => {
+          console.log(error);
+        },
+      });
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   return (
@@ -75,8 +101,8 @@ const TableMatkul = () => {
                       id={`checkbox-table-search-${index}`}
                       type="checkbox"
                       className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 dark:focus:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
-                      checked={selected.includes(item.id)}
-                      onChange={() => handleSelect(item.id)}
+                      checked={selected.includes(item.subject_id)}
+                      onChange={() => handleSelect(item.subject_id)}
                     />
                     <label
                       htmlFor={`checkbox-table-search-${index}`}
@@ -122,8 +148,8 @@ const TableMatkul = () => {
           <DropdownTable />
         </div>
         <Button
-          type="button"
-          className={`px-6 py-2 font-semibold rounded-lg text-white ${
+          type={'submit'}
+          className={`px-6 py-2 font-semibold rounded-lg text-white hover:opacity-80 ${
             selected.length === 0
               ? 'bg-neutral-400 cursor-not-allowed'
               : 'bg-primary-500'

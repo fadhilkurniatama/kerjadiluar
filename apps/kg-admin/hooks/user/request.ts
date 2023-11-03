@@ -12,3 +12,12 @@ export const userRequest = async (
 
   return data;
 };
+
+export const allUserRequest = async (
+): Promise<TUserDataResponse> => {
+  const { data } = await api.get(
+    `v1/admin/users?page=1&limit=1000`
+  );
+
+  return data;
+};

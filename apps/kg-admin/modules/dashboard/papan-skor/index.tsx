@@ -77,7 +77,7 @@ const PapanSkorDashboard = () => {
                         <p className="text-sm font-bold">
                           {item?.author?.full_name}
                         </p>
-                        <p className="text-sm text-primary-base">
+                        <p className="text-sm text-blue-base">
                           {item?.author?.poin} Poin
                         </p>
                       </div>

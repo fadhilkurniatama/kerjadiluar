@@ -91,6 +91,7 @@ function LihatInformasiModule({ id }: TId) {
       <Breadcrumb
         items={LihatInformasiAdmBreadCrumb}
         bgColor="bg-neutral-100"
+        textColor='text-blue-base'
       />
       {isLoading ? (
         <LoadingSpinner />
@@ -153,7 +154,7 @@ function LihatInformasiModule({ id }: TId) {
           <div className="flex gap-3 w-full h-[40px]">
             <Button
               plus={false}
-              buttonStyle="flex items-center justify-center bg-transparent border-[3px] border-primary-base w-full px-3 rounded-[8px] text-primary-base"
+              buttonStyle="flex items-center justify-center bg-transparent border-[3px] border-blue-base w-full px-3 rounded-[8px] text-blue-base"
               onClick={() => {
                 setAccModal(false);
               }}
@@ -162,7 +163,7 @@ function LihatInformasiModule({ id }: TId) {
             </Button>
             <Button
               plus={false}
-              buttonStyle="flex items-center justify-center bg-primary-base w-full px-3 rounded-[8px] text-white"
+              buttonStyle="flex items-center justify-center bg-blue-base w-full px-3 rounded-[8px] text-white"
               onClick={handleClickDone}
             >
               Setujui
@@ -232,7 +233,7 @@ function LihatInformasiModule({ id }: TId) {
           <div className="w-full flex justify-end">
             <Button
               plus={false}
-              buttonStyle="flex items-center justify-center bg-primary-base w-max h-8 px-3 rounded-[8px] text-white"
+              buttonStyle="flex items-center justify-center bg-blue-base w-max h-8 px-3 rounded-[8px] text-white"
               onClick={handleClickReject}
             >
               Kirim
@@ -261,7 +262,7 @@ function LihatInformasiModule({ id }: TId) {
           </h1>
           <Button
             plus={false}
-            buttonStyle="flex items-center justify-center bg-primary-base w-1/2 py-2 px-3 rounded-[8px] text-white"
+            buttonStyle="flex items-center justify-center bg-blue-base w-1/2 py-2 px-3 rounded-[8px] text-white"
             onClick={() => {
               setDoneAccModal(false);
               refetch();
@@ -290,7 +291,7 @@ function LihatInformasiModule({ id }: TId) {
           <h1 className="font-bold text-xl">Berhasil Menolak Administrasi</h1>
           <Button
             plus={false}
-            buttonStyle="flex items-center justify-center bg-primary-base w-1/2 py-2 px-3 rounded-[8px] text-white"
+            buttonStyle="flex items-center justify-center bg-blue-base w-1/2 py-2 px-3 rounded-[8px] text-white"
             onClick={() => {
               setDoneRejectModal(false);
               refetch();

@@ -1,6 +1,15 @@
 import { TMetaErrorResponse } from '@kampus-gratis/utils';
-import { UseQueryResult, useMutation, useQuery } from '@tanstack/react-query';
-import { TConversionListMatkul } from '../../../types/konversi';
+import {
+  UseMutationResult,
+  UseQueryResult,
+  useMutation,
+  useQuery,
+} from '@tanstack/react-query';
+import {
+  TConversionListMatkul,
+  TMatkulConversionPayload,
+  TPostMatkulConversionResponse,
+} from '../../../types/konversi';
 import {
   conversionListMatkulRequest,
   postMatkulConversionRequest,
@@ -15,7 +24,11 @@ export const useGetListMatkulConvercions = (): UseQueryResult<
     queryFn: async () => await conversionListMatkulRequest(),
   });
 
-export const usePostMatkulConversion = () =>
+export const usePostMatkulConversion = (): UseMutationResult<
+  TPostMatkulConversionResponse,
+  TMetaErrorResponse,
+  TMatkulConversionPayload
+> =>
   useMutation({
     mutationKey: ['post-matkul-conversion'],
     mutationFn: async (payload) => await postMatkulConversionRequest(payload),

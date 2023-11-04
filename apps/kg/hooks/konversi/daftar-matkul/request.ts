@@ -6,6 +6,7 @@ import { api } from '../../../config';
 import {
   TConversionListMatkul,
   TMatkulConversionPayload,
+  TPostMatkulConversionResponse,
 } from '../../../types/konversi';
 
 export const conversionListMatkulRequest =
@@ -14,7 +15,9 @@ export const conversionListMatkulRequest =
     return data;
   };
 
-export const postMatkulConversionRequest = async (payload: any) => {
+export const postMatkulConversionRequest = async (
+  payload: TMatkulConversionPayload
+): Promise<TPostMatkulConversionResponse> => {
   const { data } = await api.post(`${CONVERSIONS_REQUESTS}`, payload);
   return data;
 };

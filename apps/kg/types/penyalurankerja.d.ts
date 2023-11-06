@@ -62,6 +62,8 @@ export interface CardJobListProps {
   max_salary?: number;
   type?: string;
   time?: string;
+  bottomText?: string;
+  bottomIcon?: ReactNode;
 }
 
 // export interface StaticImageData {

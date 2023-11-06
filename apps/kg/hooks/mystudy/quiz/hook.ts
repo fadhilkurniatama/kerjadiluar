@@ -43,6 +43,9 @@ export const useGetQuizTakeById = (
   return useQuery({
     queryKey: ['quiz-take-get', id],
     queryFn: async () => await quizTakeGetRequest(id),
+    refetchOnReconnect: false,
+    retry: false,
+    refetchOnWindowFocus: false,
   });
 };
 export const useSubmitQuiz = (): UseMutationResult<

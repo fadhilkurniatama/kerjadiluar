@@ -4,8 +4,11 @@ import { useGetJob, useJob } from '../../../hooks/penyalurankerja/hook';
 import { FC, Fragment, ReactElement, useEffect } from 'react';
 import Pagination from '../../../components/general/pagination';
 import { StaticImageData } from 'next/image';
+import GojekIcon from '../assets/gojek.jpg';
+import { CardMitra } from '../../../components/penyalurankerja/fixcardmitra';
+import { CardMitraList } from '../../../components/penyalurankerja/fixcardmitra/final';
+import { TimelockIcon } from '../assets/icon/timelock';
 // import { CardJob } from '../../../components/penyalurankerja/cardlist';
-
 export const MitraPenyaluranKerja: FC = (): ReactElement => {
   const { setPenyaluranKerja } = useJob();
   const searchParams = useSearchParams();
@@ -32,17 +35,22 @@ export const MitraPenyaluranKerja: FC = (): ReactElement => {
           <div className="grid w-full grid-flow-row gap-4 lg:gap-16">
             <div className="grid grid-rows-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-5 lg:gap-5 justify-evenly place-items-center">
               {jobListData?.map((item: any, index: number) => (
-                <CardJobList
+                <CardMitraList
                   key={index}
-                  slug={item.id}
                   title={item.position}
                   desc={item.company}
-                  image={item.company_logo as unknown as StaticImageData}
+                  image={item.company_logo as StaticImageData}
                   location={item.location}
-                  type={item.type}
-                  time={item.closing_date.slice(0, 10)}
                   min_salary={item.min_salary}
                   max_salary={item.max_salary}
+                  type={item.type}
+                  time={item.time}
+                  slug={item.id}
+                  bottomIcon={<TimelockIcon />}
+                  bottomText={`Terbuka Hingga ${item.closing_date.slice(
+                    0,
+                    10
+                  )}`}
                 />
               ))}
             </div>

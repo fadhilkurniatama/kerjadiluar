@@ -3,7 +3,12 @@ import { z } from 'zod';
 export const validationSchemaEditProfile = z.object({
   full_name: z.string().min(1, { message: 'Nama lengkap harus diisi' }),
   user_name: z.string().min(1, { message: 'Username harus diisi' }).optional(),
-  phone_number: z.string().min(1, { message: 'Nomor handphone harus diisi' }),
+  phone_number: z
+    .string()
+    .min(1, { message: 'Nomor handphone harus diisi' })
+    .refine((value) => /^\d+$/.test(value), {
+      message: 'Nomor handphone harus berisi angka saja',
+    }),
   email: z.string().optional(),
 });
 

@@ -25,7 +25,7 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
   const pathname = usePathname();
 
   const lengthQuestion = searchParams.get('total_question');
-  const { data } = useGetQuizTakeById(id);
+  const { data, refetch } = useGetQuizTakeById(id);
   // const data = quizTempData;
   const { mutate } = useSubmitQuiz();
 
@@ -44,6 +44,22 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
 
     return emptyArray;
   });
+
+  useEffect(() => {
+    const fetchDataSequentially = async () => {
+      if (data?.data?.duration > 20) {
+        for (let i = 0; i < 3; i++) {
+          await refetch();
+          if (i < 2) {
+            // Wait for 5 seconds before the next fetch
+            await new Promise((resolve) => setTimeout(resolve, 5000));
+          }
+        }
+      }
+    };
+
+    fetchDataSequentially();
+  }, [data?.data?.duration, refetch]);
 
   useEffect(() => {
     // get selected answers from local storage if exists
@@ -143,8 +159,8 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
             ? questionAnswerPairs
             : [
                 {
-                  question: '',
-                  answer: '',
+                  question: '00000000-0000-0000-0000-000000000000',
+                  answer: '00000000-0000-0000-0000-000000000000',
                 },
               ],
       },

@@ -47,17 +47,19 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
 
   useEffect(() => {
     const fetchDataSequentially = async () => {
-      for (let i = 0; i < 3; i++) {
-        await refetch();
-        if (i < 2) {
-          // Wait for 5 seconds before the next fetch
-          await new Promise((resolve) => setTimeout(resolve, 5000));
+      if (data?.data?.duration > 20) {
+        for (let i = 0; i < 3; i++) {
+          await refetch();
+          if (i < 2) {
+            // Wait for 5 seconds before the next fetch
+            await new Promise((resolve) => setTimeout(resolve, 5000));
+          }
         }
       }
     };
 
     fetchDataSequentially();
-  }, [refetch]);
+  }, [data?.data?.duration, refetch]);
 
   useEffect(() => {
     // get selected answers from local storage if exists

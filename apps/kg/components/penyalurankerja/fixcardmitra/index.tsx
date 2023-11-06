@@ -60,7 +60,7 @@ export const CardMitra: FC<TCardProps> = ({
             <section className="flex">{children}</section>
           </div>
           <div
-            className={`${className} flex justify-center gap-2 text-blue-700 place-items-center bg-blue-400 rounded-b rounded-none py-2`}
+            className={`${className} px-4 flex justify-center gap-2 text-white place-items-center bg-blue-400 rounded-b rounded-none py-2`}
           >
             {bottomIcon}
             <p>{bottomText}</p>

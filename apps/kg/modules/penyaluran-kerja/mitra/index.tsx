@@ -45,7 +45,7 @@ export const MitraPenyaluranKerja: FC = (): ReactElement => {
                   max_salary={item.max_salary}
                   type={item.type}
                   time={item.time}
-                  slug={item.slug}
+                  slug={item.id}
                   bottomIcon={<TimelockIcon />}
                   bottomText={`Terbuka Hingga ${item.closing_date.slice(
                     0,

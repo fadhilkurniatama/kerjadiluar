@@ -29,7 +29,7 @@ export const DistributionOfWorkModule: FC = (): ReactElement => {
             </div>
           </div>
         </section>
-        <section className="flex md:gap-[60px]">
+        <section className="flex gap-[60px]">
           <div>
             <JobSibeBar />
           </div>

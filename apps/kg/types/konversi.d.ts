@@ -1,4 +1,4 @@
-import { TMetaResponseSingle } from '@kampus-gratis/utils';
+import { TMetaResponse, TMetaResponseSingle } from '@kampus-gratis/utils';
 
 export type perguruanAsalType = {
   id?: string;
@@ -33,6 +33,43 @@ export interface TTableEvaluasi {
   action: string;
 }
 
+//dafar matkul conversion
+export type TConversionListMatkul = TMetaResponse<ConversionListMatkul>;
+
+export interface ConversionListMatkul {
+  id: string;
+  subject_id: string;
+  subject_name: string;
+  total_session: number;
+  semester: number;
+  total_credit: number;
+  gpa: string;
+  status: string;
+  score_final: number;
+  score_letter: string;
+}
+
+//post matkul conversion
+export interface TMatkulConversionPayload {
+  subject_ids: string | string[];
+}
+
+export interface PostMatkulConversionResponse {
+  uuid: string;
+  pk: number;
+  request_id: number;
+  subject_id: string;
+  student_id: string;
+  total_session: number;
+  created_at: string;
+  updated_at: string;
+  deleted_at: unknown;
+}
+
+export type TPostMatkulConversionResponse =
+  TMetaResponseSingle<PostMatkulConversionResponse>;
+
+//detail matkul conversion
 export interface ConversionDetailMatkul {
   subject: Subject;
   subject_outcomes: SubjectOutcome[];

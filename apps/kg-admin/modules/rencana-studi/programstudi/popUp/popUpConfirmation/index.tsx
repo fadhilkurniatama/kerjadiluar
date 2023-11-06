@@ -1,10 +1,15 @@
 import React, { FC } from 'react';
 import Image from 'next/image';
 import { Button } from '@kampus-gratis/components/atoms';
+import { useRecoilState } from 'recoil';
+import { modalConfirmation } from '../../../../../recoil/atoms/rencana-studi';
 
 
 
 export const ModalPopUpConfirmation: FC = () => {
+
+  const [isModalConfirmOpen, setIsModalConfirmOpen] =
+  useRecoilState(modalConfirmation);
   return (
     <div className="flex flex-col items-center justify-center pb-4 px-4 w-[500px]">
       <div className="w-full pb-3 flex flex-col gap-y-2 justify-center items-center">
@@ -22,6 +27,7 @@ export const ModalPopUpConfirmation: FC = () => {
         <Button
           type="button"
           className='bg-blue-base font-semibold py-2 px-12 text-white rounded-md'
+          onClick={()=> setIsModalConfirmOpen(false)}
         >
           Kembali
         </Button>

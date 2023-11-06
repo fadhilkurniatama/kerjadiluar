@@ -11,6 +11,7 @@ import {
 import { TMyModal } from '../../krs/types';
 import { useAccKrs } from '../../../../hooks/pengajuan/krs/hooks';
 import { toast } from 'react-toastify';
+import { useQueryClient } from '@tanstack/react-query';
 
 export const ModalAcc: FC<TMyModal> = ({
   isOpen,
@@ -19,6 +20,8 @@ export const ModalAcc: FC<TMyModal> = ({
   subject_id,
 }) => {
   const { mutate: mutateAcc } = useAccKrs();
+
+  const queryClient = useQueryClient();
 
   const handleConfirmAccept = (student_id: string, subject_id: string) => {
     const payload = {
@@ -29,6 +32,7 @@ export const ModalAcc: FC<TMyModal> = ({
       onSuccess: () => {
         toast.success('Berhasil Menyetujui Mata Kuliah');
         closeModal();
+        queryClient.invalidateQueries(['get-study-plan-request']);
       },
     });
   };

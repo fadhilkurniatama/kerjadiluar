@@ -1,10 +1,11 @@
+import { PengajuanKonversiModule } from '../../../modules/pengajuan/konversi';
 import BaseLayout from '../../../modules/base/BaseLayout';
 import React from 'react';
 
 const KonversiPage = () => {
   return (
     <BaseLayout>
-      <div className="">Ini Page Pengajuan Konversi</div>
+      <PengajuanKonversiModule />
     </BaseLayout>
   );
 };

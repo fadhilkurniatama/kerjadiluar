@@ -71,7 +71,7 @@ const MainDashboard = () => {
 
       <div className="flex justify-end my-6 font-bold">
         <Link href="/dashboard/analitik">
-          <p className="text-sm text-primary-base">Lihat Semua</p>
+          <p className="text-sm text-blue-base">Lihat Semua</p>
         </Link>
       </div>
 
@@ -133,7 +133,7 @@ const MainDashboard = () => {
                                 <p className="text-sm font-bold">
                                   {item?.author?.full_name}
                                 </p>
-                                <p className="text-sm text-primary-base">
+                                <p className="text-sm text-blue-base">
                                   {item?.author.poin} Poin
                                 </p>
                               </div>
@@ -158,7 +158,7 @@ const MainDashboard = () => {
 
             <div className="absolute bottom-0 right-0 pb-5 pr-8 font-bold">
               <Link href="/dashboard/papan-skor">
-                <p className="text-sm text-primary-base">Lihat Semua</p>
+                <p className="text-sm text-blue-base">Lihat Semua</p>
               </Link>
             </div>
           </div>
@@ -189,7 +189,7 @@ const MainDashboard = () => {
 
             <div className="absolute bottom-0 right-0 pb-5 pr-8 font-bold">
               <Link href="/dashboard/jadwal-acara-kampus">
-                <p className="text-sm text-primary-base">Lihat Semua</p>
+                <p className="text-sm text-blue-base">Lihat Semua</p>
               </Link>
             </div>
           </div>
@@ -214,7 +214,7 @@ const MainDashboard = () => {
 
             <div className="absolute bottom-0 right-0 pb-5 pr-8 font-bold">
               <Link href="/dashboard/matakuliah">
-                <p className="text-sm text-primary-base">Lihat Semua</p>
+                <p className="text-sm text-blue-base">Lihat Semua</p>
               </Link>
             </div>
           </div>

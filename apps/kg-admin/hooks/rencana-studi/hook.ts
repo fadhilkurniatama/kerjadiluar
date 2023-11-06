@@ -26,9 +26,12 @@ import {
   deleteMajorRequest,
   deleteSubjectRequest,
   getAllMajorRequest,
+  getFacultyPaginationRequest,
   getFacultyRequest,
+  getMajorPaginationRequest,
   getMajorRequest,
   getSubjectRequest,
+  getSubjectWithPaginationRequest,
   postFacultyRequest,
   postMajorRequest,
   postSubjectRequest,
@@ -44,7 +47,19 @@ import {
 } from '../../recoil/atoms/rencana-studi';
 import { TMetaErrorResponse } from '../../types/Meta';
 
-export const useGetFaculty = (): UseQueryResult<TFacultyResponse> => {
+export const useGetFacultyWithPagination = (
+  page:number,
+  limit: number,
+  search: string
+): UseQueryResult<TFacultyResponse> => {
+  return useQuery({
+    queryKey: ['get-faculty-pagination', page, limit, search],
+    queryFn: async () => await getFacultyPaginationRequest(page, limit, search),
+  });
+};
+
+export const useGetFaculty = (
+): UseQueryResult<TFacultyResponse> => {
   return useQuery({
     queryKey: ['get-faculty'],
     queryFn: async () => await getFacultyRequest(),
@@ -104,17 +119,29 @@ export const useDeleteFaculty = (): any => {
 
 export const useGetMajor = (id: string): UseQueryResult<TMajorResponse> => {
   return useQuery({
-    queryKey: ['get-major', id],
+    queryKey: ['get-major-id', id],
     queryFn: async () => await getMajorRequest(id),
   });
 };
 
 export const useGetAllMajor = (): UseQueryResult<TMajorResponse> => {
   return useQuery({
-    queryKey: ['get-all-major'],
+    queryKey: ['get-major'],
     queryFn: async () => await getAllMajorRequest(),
   });
+};
+
+export const useGetAllMajorPagination = (
+  page: number,
+  limit: number,
+  search: string
+): UseQueryResult<TMajorResponse> => {
+  return useQuery({
+    queryKey: ['get-all-major', page, limit, search],
+    queryFn: async () => await getMajorPaginationRequest(page, limit, search),
+  });
 }
+
 
 
 export const usePostMajor = (): UseMutationResult<
@@ -164,6 +191,17 @@ export const useGetSubject = (): UseQueryResult<TSubjectResponse> => {
   return useQuery({
     queryKey: ['get-subject'],
     queryFn: async () => await getSubjectRequest(),
+  });
+};
+
+export const useGetSubjectWithPagination = (
+  page: number,
+  limit: number,
+  search: string
+): UseQueryResult<TSubjectResponse> => {
+  return useQuery({
+    queryKey: ['get-subject-pagination', page, limit, search],
+    queryFn: async () => await getSubjectWithPaginationRequest(page, limit, search),
   });
 };
 

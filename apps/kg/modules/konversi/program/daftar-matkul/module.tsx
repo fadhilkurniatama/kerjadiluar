@@ -1,7 +1,6 @@
-import { BreadCrumb, Button, Search } from '@kampus-gratis/components/atoms';
+import { BreadCrumb, Search } from '@kampus-gratis/components/atoms';
 import { BaseLayout } from '../../../../components';
 import TableMatkul from './table-matkul';
-import DropdownTable from './dropdown';
 
 const ProgramKonversiBreadcrumb = [
   { name: 'Home', link: '/' },
@@ -42,18 +41,6 @@ const DaftarMatkulKonversiModule = () => {
                 <Search placeholder="Cari disini" />
               </div>
               <TableMatkul />
-              <div className="flex justify-between items-center mt-5">
-                <div className="flex justify-between items-center gap-2">
-                  <p>Item per halaman</p>
-                  <DropdownTable />
-                </div>
-                <Button
-                  type="button"
-                  className="px-6 py-2 bg-primary-500 text-white font-semibold rounded-lg"
-                >
-                  Ajukan Konversi
-                </Button>
-              </div>
             </section>
           </div>
         </div>

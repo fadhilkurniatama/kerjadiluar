@@ -5,7 +5,7 @@ import {
   usePopUpJobLetter,
 } from '../../../../hooks/penyalurankerja/detail/hooks';
 import { useParams } from 'next/navigation';
-import Image from 'next/image';
+import Image, { StaticImageData } from 'next/image';
 import { LocationIcon } from '../../assets/icon/location';
 import { DollarIcon } from '../../assets/icon/dollar';
 import { CalenderIcon } from '../../assets/icon/calender';
@@ -32,6 +32,7 @@ export const JobDetailModule: FC = (): ReactElement => {
   const { data } = useGetJobById(id as string);
 
   const jobDataDetail = data?.data;
+  console.log(jobDataDetail);
 
   const { getPopupStatus, setPopupStatus } = usePopUpJob();
   const { getPopupLetter, setPopupLetter } = usePopUpJobLetter();
@@ -42,9 +43,7 @@ export const JobDetailModule: FC = (): ReactElement => {
 
   const {
     control,
-    handleSubmit,
-    reset,
-    formState: { isValid, errors },
+    formState: { errors },
   } = useForm<ValidationApplyJob>({
     mode: 'all',
     resolver: zodResolver(validationSubmitApplication),
@@ -69,7 +68,7 @@ export const JobDetailModule: FC = (): ReactElement => {
       <div className="px-10 py-10 lg:px-20 bg-[#E9F6FD]">
         <section className="block mb-10 lg:flex gap-20 flex-row">
           <Image
-            src={jobDataDetail?.company_logo}
+            src={jobDataDetail?.company_logo as StaticImageData}
             alt="job-card"
             width={200}
             height={200}

@@ -19,7 +19,7 @@ export const CardJobList: FC<CardJobListProps> = ({
 }): ReactElement => {
   return (
     <Card
-      className="w-full bg-white rounded-lg dark:bg-[#1b1e21] h-fit"
+      className="bg-white rounded-lg dark:bg-[#1b1e21] h-fit"
       title={title}
       titleStyle="text-[16px] font-bold text-blue-800"
       src={image as unknown as string}

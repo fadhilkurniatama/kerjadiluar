@@ -49,6 +49,26 @@ export interface ConversionListMatkul {
   score_letter: string;
 }
 
+//post matkul conversion
+export interface TMatkulConversionPayload {
+  subject_ids: string | string[];
+}
+
+export interface PostMatkulConversionResponse {
+  uuid: string;
+  pk: number;
+  request_id: number;
+  subject_id: string;
+  student_id: string;
+  total_session: number;
+  created_at: string;
+  updated_at: string;
+  deleted_at: unknown;
+}
+
+export type TPostMatkulConversionResponse =
+  TMetaResponseSingle<PostMatkulConversionResponse>;
+
 //detail matkul conversion
 export interface ConversionDetailMatkul {
   subject: Subject;

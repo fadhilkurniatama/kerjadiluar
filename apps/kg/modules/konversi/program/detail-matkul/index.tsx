@@ -8,6 +8,7 @@ import Capaian from './Capaian';
 import DetailPenilaian from './penilaian';
 import { useGetDetailMatkulConversion } from '../../../../hooks/konversi/hook';
 import { BreadCrumb } from '@kampus-gratis/components/atoms';
+import FooterCredit from '../../../../components/footer/footer-credit/footer-credit';
 
 const DetailMataKuliahKonversiModule = ({ id }: { id: string }) => {
   useGetDetailMatkulConversion(id);
@@ -40,6 +41,7 @@ const DetailMataKuliahKonversiModule = ({ id }: { id: string }) => {
           <DetailPenilaian />
         </div>
       </div>
+      <FooterCredit />
     </BaseLayout>
   );
 };

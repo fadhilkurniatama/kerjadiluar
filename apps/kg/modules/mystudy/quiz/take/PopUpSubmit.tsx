@@ -63,7 +63,7 @@ export const PopUpSubmit: FC<TMyModal> = ({
                   <div className="text-red-700 bg-red-200 flex gap-2 w-fit py-3 px-5 rounded-lg text-sm items-center">
                     <BsExclamationCircleFill className="text-red-700 w-5 h-5" />{' '}
                     Sisa Waktu:
-                    {formatTime(getRemainingTime)}
+                    {formatTime(getRemainingTime - 1)}
                   </div>
                   <p className="text-lg  mt-3">
                     Kamu akan menyelesaikan quiz ini. Apakah kamu yakin?{' '}

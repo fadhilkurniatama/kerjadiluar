@@ -82,7 +82,7 @@ export const PengajuanKRSModule = () => {
   );
 
   const columns = [
-    { header: 'No', className: 'w-[20px] h-10 border-b rounded-s-md' },
+    { header: 'No', className: 'w-[20px] h-10 border-b rounded-ss-md' },
     {
       header: 'Nama Mahasiswa',
       className: 'text-center border-b',
@@ -96,7 +96,7 @@ export const PengajuanKRSModule = () => {
       className: 'border-b',
     },
     { header: 'Status KRS', className: 'border-b' },
-    { header: 'Action', className: 'border-b rounded-r-md min-w-[100px]' },
+    { header: 'Action', className: 'border-b rounded-tr-md min-w-[100px]' },
   ];
 
   const handlePageChange = async (page: number) => {
@@ -133,10 +133,10 @@ export const PengajuanKRSModule = () => {
       <div className="flex justify-between items-center w-full bg-neutral-100 mb-5">
         <Breadcrumb items={PengajuanKRSBreadCrumb} bgColor="bg-neutral-100" />
         <Menu as="div" className="relative inline-block text-left group mx-5">
-          <Menu.Button className="inline-flex items-center w-full justify-center rounded-md text-center text-xs text-primary-base  group-hover:text-primary-600 border-2 border-primary-base relative px-3 py-2 min-w-[100px] ">
+          <Menu.Button className="inline-flex items-center w-full justify-center rounded-md text-center text-xs text-blue-base  group-hover:text-blue-600 border-2 border-blue-base relative px-3 py-2 min-w-[100px] ">
             Sort By
             <BiChevronDown
-              className="ml-2 -mr-1 h-5 w-5 text-primary-base group-hover:text-primary-600"
+              className="ml-2 -mr-1 h-5 w-5 text-blue-base group-hover:text-blue-600"
               aria-hidden="true"
             />
           </Menu.Button>
@@ -155,9 +155,7 @@ export const PengajuanKRSModule = () => {
                   {({ active }) => (
                     <button
                       className={`${
-                        active
-                          ? 'bg-primary-base text-white'
-                          : 'text-primary-base'
+                        active ? 'bg-blue-base text-white' : 'text-blue-base'
                       } group flex w-full items-center rounded-md px-2 py-2 text-sm`}
                       onClick={() => {
                         setOption((prev) => ({
@@ -175,9 +173,7 @@ export const PengajuanKRSModule = () => {
                   {({ active }) => (
                     <button
                       className={`${
-                        active
-                          ? 'bg-primary-base text-white'
-                          : 'text-primary-base'
+                        active ? 'bg-blue-base text-white' : 'text-blue-base'
                       } group flex w-full items-center rounded-md px-2 py-2 text-sm`}
                       onClick={() => {
                         setOption((prev) => ({
@@ -218,7 +214,7 @@ export const PengajuanKRSModule = () => {
             classBody=""
             classHead="bg-[#fff] border-b border-solid"
             columns={columns}
-            className="rounded-md"
+            className=""
           >
             {data?.data?.map((data: TKRSRequest, index: number) => {
               return (

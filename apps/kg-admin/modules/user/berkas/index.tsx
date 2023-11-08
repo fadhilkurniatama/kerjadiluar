@@ -9,6 +9,7 @@ export const LihatBerkasModule: FC = (): ReactElement => {
           <IcRightArrow />
           <p>Informasi Diri</p>
         </div>
+
         <div className="flex space-x-5 place-items-center w-full bg-primary-500 px-5 rounded py-2 text-white">
           <IcRightArrow />
           <p>Informasi Pekerjaan</p>

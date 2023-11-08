@@ -20,8 +20,13 @@ export const MahasiswaData: FC = (): ReactElement => {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const searchParams = useSearchParams();
   const page = searchParams.get('page') || 1;
-  const { data, isLoading, refetch } = useUser(Number(page), 10, searchQuery);
-  console.log(data?.data);
+  const { data, isLoading, refetch } = useUser(
+    Number(page),
+    10,
+    searchQuery,
+    'STUDENT'
+  );
+  console.log(data?.data?.users);
 
   const mahasiswaPageBC = [
     {
@@ -44,7 +49,7 @@ export const MahasiswaData: FC = (): ReactElement => {
   const handlePageChange = async (page: number) => {
     window.scrollTo(0, 0);
 
-    router.push(`/user?page=${page}`);
+    router.push(`/user/mahasiswa?page=${page}`);
   };
   return (
     <Fragment>
@@ -75,37 +80,35 @@ export const MahasiswaData: FC = (): ReactElement => {
             <th>Berkas</th>
             <th>Action</th>
           </tr>
-          {data?.data
-            // ?.filter((user: any) => user.role.includes('STUDENT'))
-            .map((user: any, index: number) => (
-              <tr key={index}>
-                <td>{index + 1 + (Number(page) - 1) * 10}</td>
-                <td>{user.full_name && user.full_name}</td>
-                <td>{user.role.toLowerCase() && user.role}</td>
-                <td>{user.email && user.email}</td>
-                <td>
-                  <Link href={`/user/berkas/${user.id}`}>
-                    <span className="text-blue-base hover:text-primary-500 font-semibold">
-                      Lihat Berkas
-                    </span>
-                  </Link>
-                </td>
-                <td>
-                  <div className="flex justify-center gap-3 mx-6">
-                    <Button type="button" onClick={handleEditButton}>
-                      <IconEdit />
-                    </Button>
-                    <Button onClick={() => setDeleteStatus(true)} type="submit">
-                      <IconDelete />
-                    </Button>
-                  </div>
-                </td>
-              </tr>
-            ))}
+          {data?.data.users?.map((user: any, index: number) => (
+            <tr key={index}>
+              <td>{index + 1 + (Number(page) - 1) * 10}</td>
+              <td>{user.full_name && user.full_name}</td>
+              <td>{user.role.toLowerCase() && user.role}</td>
+              <td>{user.email && user.email}</td>
+              <td>
+                <Link href={`/user/berkas/${user.id}`}>
+                  <span className="text-blue-base hover:text-primary-500 font-semibold">
+                    Lihat Berkas
+                  </span>
+                </Link>
+              </td>
+              <td>
+                <div className="flex justify-center gap-3 mx-6">
+                  <Button type="button" onClick={handleEditButton}>
+                    <IconEdit />
+                  </Button>
+                  <Button onClick={() => setDeleteStatus(true)} type="submit">
+                    <IconDelete />
+                  </Button>
+                </div>
+              </td>
+            </tr>
+          ))}
         </Table>
         <Pagination
           currentPage={Number(page)}
-          totalPages={Number(data?.meta?.max_page)}
+          totalPages={Number(data?.data?.max_page)}
           onPageChange={handlePageChange}
         />
       </div>

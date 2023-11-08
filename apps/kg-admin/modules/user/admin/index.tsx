@@ -14,7 +14,7 @@ export const AdminData: FC = (): ReactElement => {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const searchParams = useSearchParams();
   const page = searchParams.get('page') || '1';
-  const { data } = useUser(Number(page), 10, searchQuery);
+  const { data } = useUser(Number(page), 10, searchQuery, 'ADMIN');
   const { getDeleteStatus, setDeleteStatus } = usePopupDelete();
   console.log(data);
   const handleEditUser = () => {
@@ -32,26 +32,24 @@ export const AdminData: FC = (): ReactElement => {
             <th>Email</th>
             <th>Action</th>
           </tr>
-          {data?.data
-            ?.filter((user: any) => user.role.includes('ADMIN'))
-            .map((user: any, i: number) => (
-              <tr key={user.id}>
-                <td>{i + 1}</td>
-                <td>{user.full_name}</td>
-                <td>{user.role.toLowerCase()}</td>
-                <td>{user.email}</td>
-                <td>
-                  <div className="flex justify-center gap-3 mx-6">
-                    <Button onClick={handleEditUser} type="submit">
-                      <IconEdit />
-                    </Button>
-                    <Button onClick={() => setDeleteStatus(true)} type="submit">
-                      <IconDelete />
-                    </Button>
-                  </div>
-                </td>
-              </tr>
-            ))}
+          {data?.data?.users.map((user: any, i: number) => (
+            <tr key={user.id}>
+              <td>{i + 1}</td>
+              <td>{user.full_name}</td>
+              <td>{user.role.toLowerCase()}</td>
+              <td>{user.email}</td>
+              <td>
+                <div className="flex justify-center gap-3 mx-6">
+                  <Button onClick={handleEditUser} type="submit">
+                    <IconEdit />
+                  </Button>
+                  <Button onClick={() => setDeleteStatus(true)} type="submit">
+                    <IconDelete />
+                  </Button>
+                </div>
+              </td>
+            </tr>
+          ))}
         </Table>
       </div>
       <PopupModal

@@ -6,11 +6,12 @@ import { allUserRequest, userRequest } from './request';
 export const useUser = (
   page: number,
   limit: number,
-  search: string
+  search: string,
+  role: string
 ): UseQueryResult<TUserDataResponse, TMetaErrorResponse> => {
   return useQuery({
     queryKey: ['get-userAdmin', page],
-    queryFn: async () => await userRequest(page, limit, search),
+    queryFn: async () => await userRequest(page, limit, search, role),
     staleTime: Infinity,
   });
 };

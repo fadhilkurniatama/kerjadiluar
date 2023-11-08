@@ -1,8 +1,5 @@
 import { FC, ReactElement } from 'react';
 import { IcRightArrow } from '../assets/ic-arrowright';
-import { SelfInformation } from './informasidiri';
-import { JobInformation } from './informasipekerjaan';
-import { Filing } from './pemberkasan';
 
 export const LihatBerkasModule: FC = (): ReactElement => {
   return (
@@ -12,17 +9,14 @@ export const LihatBerkasModule: FC = (): ReactElement => {
           <IcRightArrow />
           <p>Informasi Diri</p>
         </div>
-        <SelfInformation />
         <div className="flex space-x-5 place-items-center w-full bg-primary-500 px-5 rounded py-2 text-white">
           <IcRightArrow />
           <p>Informasi Pekerjaan</p>
         </div>
-        <JobInformation />
         <div className="flex space-x-5 place-items-center w-full bg-primary-500 px-5 rounded py-2 text-white">
           <IcRightArrow />
           <p>Informasi Pekerjaan</p>
         </div>
-        <Filing />
       </div>
     </>
   );

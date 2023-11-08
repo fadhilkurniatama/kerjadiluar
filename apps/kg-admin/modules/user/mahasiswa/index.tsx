@@ -1,4 +1,4 @@
-import { Button } from '@kampus-gratis/components/atoms';
+import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { IconDelete } from '../../../components/icons/ic-delete';
 import { IconEdit } from '../../../components/icons/ic-edit';
 import Table from '../../../components/table/Table';
@@ -71,41 +71,45 @@ export const MahasiswaData: FC = (): ReactElement => {
         </div>
       </div>
       <div className="bg-white rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.12)] p-3">
-        <Table>
-          <tr>
-            <th>No</th>
-            <th>Nama Pengguna</th>
-            <th>Role</th>
-            <th>Email</th>
-            <th>Berkas</th>
-            <th>Action</th>
-          </tr>
-          {data?.data.users?.map((user: any, index: number) => (
-            <tr key={index}>
-              <td>{index + 1 + (Number(page) - 1) * 10}</td>
-              <td>{user.full_name && user.full_name}</td>
-              <td>{user.role.toLowerCase() && user.role}</td>
-              <td>{user.email && user.email}</td>
-              <td>
-                <Link href={`/user/berkas/${user.id}`}>
-                  <span className="text-blue-base hover:text-primary-500 font-semibold">
-                    Lihat Berkas
-                  </span>
-                </Link>
-              </td>
-              <td>
-                <div className="flex justify-center gap-3 mx-6">
-                  <Button type="button" onClick={handleEditButton}>
-                    <IconEdit />
-                  </Button>
-                  <Button onClick={() => setDeleteStatus(true)} type="submit">
-                    <IconDelete />
-                  </Button>
-                </div>
-              </td>
+        {isLoading ? (
+          <LoadingSpinner />
+        ) : (
+          <Table>
+            <tr>
+              <th>No</th>
+              <th>Nama Pengguna</th>
+              <th>Role</th>
+              <th>Email</th>
+              <th>Berkas</th>
+              <th>Action</th>
             </tr>
-          ))}
-        </Table>
+            {data?.data.users?.map((user: any, index: number) => (
+              <tr key={index}>
+                <td>{index + 1 + (Number(page) - 1) * 10}</td>
+                <td>{user.full_name && user.full_name}</td>
+                <td>{user.role.toLowerCase() && user.role}</td>
+                <td>{user.email && user.email}</td>
+                <td>
+                  <Link href={`/user/berkas/${user.id}/administration`}>
+                    <span className="text-blue-base hover:text-primary-500 font-semibold">
+                      Lihat Berkas
+                    </span>
+                  </Link>
+                </td>
+                <td>
+                  <div className="flex justify-center gap-3 mx-6">
+                    <Button type="button" onClick={handleEditButton}>
+                      <IconEdit />
+                    </Button>
+                    <Button onClick={() => setDeleteStatus(true)} type="submit">
+                      <IconDelete />
+                    </Button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </Table>
+        )}
         <Pagination
           currentPage={Number(page)}
           totalPages={Number(data?.data?.max_page)}

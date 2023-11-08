@@ -4,7 +4,7 @@ import { FC, Fragment, ReactElement, useState } from 'react';
 import { IconDelete } from '../../../components/icons/ic-delete';
 import { useUser } from '../../../hooks/user/hook';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Button } from '@kampus-gratis/components/atoms';
+import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { usePopupDelete } from '../../../hooks/user/deleteuser/hook';
 import Junk from '../../../public/assets/ic-junk.svg';
 import { PopupModal } from '../../../components/popup';
@@ -16,7 +16,7 @@ export const DosenData: FC = (): ReactElement => {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const searchParams = useSearchParams();
   const page = searchParams.get('page') || '1';
-  const { data } = useUser(Number(page), 5, searchQuery, 'TEACHER');
+  const { data, isLoading } = useUser(Number(page), 5, searchQuery, 'TEACHER');
   console.log(data?.data?.users);
 
   const handleEdituser = () => {
@@ -25,33 +25,37 @@ export const DosenData: FC = (): ReactElement => {
   return (
     <Fragment>
       <div className="bg-white rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.12)] p-3">
-        <Table>
-          <tr>
-            <th>No</th>
-            <th>Nama Pengguna</th>
-            <th>Role</th>
-            <th>Email</th>
-            <th>Action</th>
-          </tr>
-          {data?.data?.users.map((user: any, i: number) => (
-            <tr key={user.id}>
-              <td>{i + 1}</td>
-              <td>{user.full_name}</td>
-              <td>{user.role.toLowerCase()}</td>
-              <td>{user.email}</td>
-              <td>
-                <div className="flex justify-center gap-3 mx-6">
-                  <Button onClick={handleEdituser} type="submit">
-                    <IconEdit />
-                  </Button>
-                  <Button onClick={() => setDeleteStatus(true)} type="submit">
-                    <IconDelete />
-                  </Button>
-                </div>
-              </td>
+        {isLoading ? (
+          <LoadingSpinner />
+        ) : (
+          <Table>
+            <tr>
+              <th>No</th>
+              <th>Nama Pengguna</th>
+              <th>Role</th>
+              <th>Email</th>
+              <th>Action</th>
             </tr>
-          ))}
-        </Table>
+            {data?.data?.users.map((user: any, i: number) => (
+              <tr key={user.id}>
+                <td>{i + 1}</td>
+                <td>{user.full_name}</td>
+                <td>{user.role.toLowerCase()}</td>
+                <td>{user.email}</td>
+                <td>
+                  <div className="flex justify-center gap-3 mx-6">
+                    <Button onClick={handleEdituser} type="submit">
+                      <IconEdit />
+                    </Button>
+                    <Button onClick={() => setDeleteStatus(true)} type="submit">
+                      <IconDelete />
+                    </Button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </Table>
+        )}
       </div>
       <PopupModal
         icon={Junk}

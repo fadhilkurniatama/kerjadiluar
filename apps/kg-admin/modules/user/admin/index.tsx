@@ -4,17 +4,16 @@ import Table from '../../../components/table/Table';
 import { IconEdit } from '../../../components/icons/ic-edit';
 import { IconDelete } from '../../../components/icons/ic-delete';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Button } from '@kampus-gratis/components/atoms';
+import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { usePopupDelete } from '../../../hooks/user/deleteuser/hook';
 import Junk from '../../../public/assets/ic-junk.svg';
 import { PopupModal } from '../../../components/popup';
-import { TUsersItem } from '../type';
 export const AdminData: FC = (): ReactElement => {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState<string>('');
   const searchParams = useSearchParams();
   const page = searchParams.get('page') || '1';
-  const { data } = useUser(Number(page), 10, searchQuery, 'ADMIN');
+  const { data, isLoading } = useUser(Number(page), 10, searchQuery, 'ADMIN');
   const { getDeleteStatus, setDeleteStatus } = usePopupDelete();
   console.log(data);
   const handleEditUser = () => {
@@ -24,33 +23,37 @@ export const AdminData: FC = (): ReactElement => {
   return (
     <Fragment>
       <div className="bg-white rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.12)] p-3">
-        <Table>
-          <tr>
-            <th>No</th>
-            <th>Nama Pengguna</th>
-            <th>Role</th>
-            <th>Email</th>
-            <th>Action</th>
-          </tr>
-          {data?.data?.users.map((user: any, i: number) => (
-            <tr key={user.id}>
-              <td>{i + 1}</td>
-              <td>{user.full_name}</td>
-              <td>{user.role.toLowerCase()}</td>
-              <td>{user.email}</td>
-              <td>
-                <div className="flex justify-center gap-3 mx-6">
-                  <Button onClick={handleEditUser} type="submit">
-                    <IconEdit />
-                  </Button>
-                  <Button onClick={() => setDeleteStatus(true)} type="submit">
-                    <IconDelete />
-                  </Button>
-                </div>
-              </td>
+        {isLoading ? (
+          <LoadingSpinner />
+        ) : (
+          <Table>
+            <tr>
+              <th>No</th>
+              <th>Nama Pengguna</th>
+              <th>Role</th>
+              <th>Email</th>
+              <th>Action</th>
             </tr>
-          ))}
-        </Table>
+            {data?.data?.users.map((user: any, i: number) => (
+              <tr key={user.id}>
+                <td>{i + 1}</td>
+                <td>{user.full_name}</td>
+                <td>{user.role.toLowerCase()}</td>
+                <td>{user.email}</td>
+                <td>
+                  <div className="flex justify-center gap-3 mx-6">
+                    <Button onClick={handleEditUser} type="submit">
+                      <IconEdit />
+                    </Button>
+                    <Button onClick={() => setDeleteStatus(true)} type="submit">
+                      <IconDelete />
+                    </Button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </Table>
+        )}
       </div>
       <PopupModal
         icon={Junk}

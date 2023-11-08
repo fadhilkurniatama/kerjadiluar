@@ -10,7 +10,7 @@ export const useUser = (
   role: string
 ): UseQueryResult<TUserDataResponse, TMetaErrorResponse> => {
   return useQuery({
-    queryKey: ['get-userAdmin', page],
+    queryKey: ['get-userAdmin', page, role],
     queryFn: async () => await userRequest(page, limit, search, role),
     staleTime: Infinity,
   });

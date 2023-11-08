@@ -18,10 +18,10 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
   const [dataAllSelect, setDataAllSelect] = useState<TCalendarItems[] | any>(
     []
   );
+  const [tanggal, setTanggal] = useState<any>(0);
   const [selectedEvent, setSelectedEvent] = useState<TCalendarItems | null>(
     null
   );
-  const [selectedIndex, setSelectedIndex] = useState<any>(null);
 
   const daysOfWeek = [
     'Minggu',
@@ -59,7 +59,6 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
             const startEventDate = new Date(e.startAt);
             const endEventDate = new Date(e.endAt);
 
-            // Jika event berlangsung selama satu hari
             if (startEventDate.toDateString() === endEventDate.toDateString()) {
               return (
                 currentClick.toDateString() === startEventDate.toDateString()
@@ -72,7 +71,7 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
             );
           })
         : [];
-
+      setTanggal(Tanggal);
       setDataAllSelect(selectedEvents); // Set selectedEvents to state
       setSelectedEvent(event); // Set the clicked event to state
     }
@@ -100,10 +99,7 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
       );
 
     const startMonth = new Date(selectedEvent.startAt).getMonth();
-    const endMonth = new Date(selectedEvent.endAt).getMonth();
     const startDay = new Date(selectedEvent.startAt).getDate();
-    const endDay = new Date(selectedEvent.endAt).getDate();
-
     const monthNames = [
       'Januari',
       'Februari',
@@ -118,7 +114,6 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
       'November',
       'Desember',
     ];
-
     const dayNames = [
       'Minggu',
       'Senin',
@@ -128,36 +123,17 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
       'Jumat',
       'Sabtu',
     ];
-
     const startMonthName = monthNames[startMonth];
-    const endMonthName = monthNames[endMonth];
-
     const startDayName = dayNames[new Date(selectedEvent.startAt).getDay()];
-    const endDayName = dayNames[new Date(selectedEvent.endAt).getDay()];
     console.log(startDayName);
-
-    if (selectedEvent.startAt === selectedEvent.endAt && startDay === endDay) {
-      return (
-        <div className="flex flex-col justify-center items-center align-center lg:justify-end lg:items-end lg:align-end">
-          <span className="text-[25px] lg:text-[35px] ">
-            {startDay} {startMonthName}
-          </span>
-          <span className="text-[20px] lg:text-[27px]">{startDayName}</span>
-        </div>
-      );
-    } else {
-      return (
-        <div className="flex flex-col justify-center items-center align-center lg:justify-end lg:items-end lg:align-end">
-          <span className="text-[25px] lg:text-[35px] ">
-            {startDay} - {endDay}
-          </span>
-          <span className="text-[25px] lg:text-[35px] ">{endMonthName}</span>
-          <span className="text-[20px] lg:text-[27px]">
-            {startDayName} - {endDayName}
-          </span>
-        </div>
-      );
-    }
+    return (
+      <div className="flex flex-col justify-center items-center align-center lg:justify-end lg:items-end lg:align-end">
+        <span className="text-[25px] lg:text-[35px] ">
+          {tanggal} {startMonthName}
+        </span>
+        <span className="text-[20px] lg:text-[27px]">{startDayName}</span>
+      </div>
+    );
   };
 
   const getMonthName = (date: Date) => {
@@ -231,12 +207,14 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
     const prevDayDate = new Date(currentDate);
     prevDayDate.setDate(prevDayDate.getDate() - 1);
     setCurrentDate(prevDayDate);
+    setTanggal(currentDate.getDate() + 1);
   };
 
   const nextDay = () => {
     const nextDayDate = new Date(currentDate);
     nextDayDate.setDate(nextDayDate.getDate() + 1);
     setCurrentDate(nextDayDate);
+    setTanggal(currentDate.getDate() + 1);
   };
 
   const toggleViewMode = (mode: 'month' | 'week' | 'day') => {
@@ -279,7 +257,6 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
   const renderMonthView = () => {
     const daysCount = daysInMonth(currentDate);
     const firstDayOfMonth = getFirstDayOfMonth(currentDate);
-
     const days = [];
     for (let i = 0; i < firstDayOfMonth; i++) {
       const prevMonthDate = new Date(
@@ -320,15 +297,19 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
                 : eventsForDay[0],
               i
             );
+            setSelectedDay(i);
           }}
         >
-          <div className="flex justify-center items-center order-last lg:order-first">
+          <div className="flex justify-center cursor-pointer items-center order-last lg:order-first">
             <div
               className={` text-md ${
                 isTodayDate
-                  ? 'text-white px-3 py-2 bg-blue-600 rounded-full '
+                  ? 'text-white px-3 py-1  bg-blue-600 rounded-full '
                   : ''
               }`}
+              onClick={() => {
+                setTanggal(i);
+              }}
             >
               {i}
             </div>

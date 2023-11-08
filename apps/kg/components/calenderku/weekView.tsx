@@ -52,7 +52,8 @@ export const WeekView: FC<Component> = ({ data, currentDate, onClick }) => {
           {renderWeekDays().map((date, index) => (
             <div
               key={index}
-              className={`flex flex-col text-[#BDBDBD] h-[3000px] gap-5 flex justify-center items-center h-auto justify-center items-center w-[98px] ${
+              style={{ height: '5000px' }}
+              className={`flex flex-col text-[#BDBDBD] gap-5 flex justify-center items-center h-auto justify-center items-center w-[98px] ${
                 index === 0
                   ? 'border-r-2 border-gray-300 '
                   : index === 6

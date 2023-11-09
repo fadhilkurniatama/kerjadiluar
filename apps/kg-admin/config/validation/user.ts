@@ -18,7 +18,7 @@ export const validationAddUserByRole = z
     password_confirmation: z
       .string()
       .min(1, { message: 'Konfirmasi kata sandi harus diisi' }),
-    role: z.string().min(1, { message: 'Role Harus Diisi' }),
+    role_id: z.string().min(1, { message: 'Role Harus Diisi' }),
   })
   .refine((data) => data.password === data.password_confirmation, {
     message: 'Konfirmasi kata sandi tidak valid',

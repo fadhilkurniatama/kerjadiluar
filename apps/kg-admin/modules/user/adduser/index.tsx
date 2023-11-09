@@ -40,7 +40,7 @@ const AddUser: FC = (): ReactElement => {
       email: '',
       password: '',
       password_confirmation: '',
-      role: '',
+      role_id: '',
     },
   });
 
@@ -131,11 +131,11 @@ const AddUser: FC = (): ReactElement => {
                   placeholder="Pilih pendidikan terakhir"
                   control={control}
                   label="Pendidikan Terakhir"
-                  name="role"
+                  name="role_id"
                   required={true}
                   options={DummyRole}
                   variant={'md'}
-                  error={errors.role?.message}
+                  error={errors.role_id?.message}
                   styletext="!text-black text-[10px]"
                 />
               </div>

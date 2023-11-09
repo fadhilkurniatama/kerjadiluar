@@ -98,9 +98,9 @@ export const MahasiswaData: FC = (): ReactElement => {
                 </td>
                 <td>
                   <div className="flex justify-center gap-3 mx-6">
-                    <Button type="button" onClick={handleEditButton}>
+                    {/* <Button type="button" onClick={handleEditButton}>
                       <IconEdit />
-                    </Button>
+                    </Button> */}
                     <Button onClick={() => setDeleteStatus(true)} type="submit">
                       <IconDelete />
                     </Button>

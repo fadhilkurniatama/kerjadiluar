@@ -29,7 +29,7 @@ const UserAdminPage = () => {
         <div className="flex">
           <Button
             plus={true}
-            buttonStyle="flex items-center justify-center bg-primary-base w-full px-3 rounded text-white"
+            buttonStyle="flex items-center place-items-center justify-center bg-blue-base w-full px-3 rounded text-white"
             onClick={() => router.push('/user/tambah-user')}
           >
             Pengguna

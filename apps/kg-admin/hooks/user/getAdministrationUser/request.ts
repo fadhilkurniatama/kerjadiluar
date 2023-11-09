@@ -4,7 +4,7 @@ import { api } from '../../../config/apiConfig';
 export const userRequestById = async (
   id: string | string[]
 ): Promise<TUserDataById> => {
-  const { data } = await api.get(`v1/user/profile/${id}`);
+  const { data } = await api.get(`v1/admin/users/${id}/administration`);
 
   return data;
 };

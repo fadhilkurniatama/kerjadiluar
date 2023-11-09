@@ -1,5 +1,4 @@
 'use client';
-import { TKRSRequest } from '../../../types/pengajuan/krs/types';
 import Pagination from '../../../components/pagination';
 import { useRouter, useSearchParams } from 'next/navigation';
 import {
@@ -14,13 +13,18 @@ import { BsCheckCircleFill, BsFillXCircleFill } from 'react-icons/bs';
 import { BiChevronDown } from 'react-icons/bi';
 import Breadcrumb from '../../../components/breadcrumb/Breadcrumb';
 import { ReusableTable } from '../../../components/reusable-table/reusable-table';
-import { useGetStudyPlanRequest } from '../../../hooks/pengajuan/krs/hooks';
-// import { ModalAcc } from './modalAcc';
-// import { ModalPenolakan } from './modalPenolakan';
 import { Menu, Transition } from '@headlessui/react';
 import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { ModalAcc } from './modalAcc';
 import { ModalPenolakan } from './modalPenolakan';
+import { useGetConversionRequest } from '../../../hooks/pengajuan/konversi/hooks';
+import {
+  TConversionDataItem,
+  TSubject,
+} from '../../../types/pengajuan/konversi/types';
+import { ModalDetailKonversi } from './modalDetail';
+import { modalAccOpen, modalDetailOpen, modalRejectOpen } from './store';
+import { useRecoilState } from 'recoil';
 
 export function useDebounce(
   effect: VoidFunction,
@@ -61,6 +65,16 @@ export const PengajuanKonversiModule = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isReject, setIsReject] = useState(false);
   const [isAccept, setIsAccept] = useState(false);
+  const [subjectData, setSubjectData] = useState<TSubject[]>([]);
+  const [studentName, setStudentName] = useState('');
+  const [studentMajor, setStudentMajor] = useState('');
+  const [request_id, setRequest_id] = useState('');
+
+  const [getModalDetailOpen, setModalDetailOpen] =
+    useRecoilState(modalDetailOpen);
+  const [getModalAccOpen, setModalAccOpen] = useRecoilState(modalAccOpen);
+  const [getModalRejectOpen, setModalRejectOpen] =
+    useRecoilState(modalRejectOpen);
 
   const [deb, setDeb] = useState('');
   useEffect(() => {
@@ -76,13 +90,13 @@ export const PengajuanKonversiModule = () => {
     1000
   );
 
-  const { data, isLoading } = useGetStudyPlanRequest(
+  const { data, isLoading } = useGetConversionRequest(
     page,
     searchQuery,
-    option.limit,
-    sortBy
+    option.limit
   );
 
+  console.log(data?.data.length);
   const columns = [
     { header: 'No', className: 'w-[20px] h-10 border-b rounded-s-md' },
     {
@@ -100,31 +114,30 @@ export const PengajuanKonversiModule = () => {
 
   const handlePageChange = async (page: number) => {
     setOption((prev) => ({ ...prev, page }));
-    router.push(
-      `/pengajuan/konversi?page=${page}&search=${searchQuery}&sort_by=${sortBy}`
-    );
+    router.push(`/pengajuan/konversi?page=${page}&search=${searchQuery}`);
   };
 
-  const handleReject = (student_id: string, subject_id: string) => {
-    setIsModalOpen(true);
-    setIsReject(true);
-    setIsAccept(false);
-    setSelectedStudentId(student_id);
-    setSelectedSubjectId(subject_id);
+  const handleAccept = (request_id: string) => {
+    setModalAccOpen(true);
+    setRequest_id(request_id);
   };
 
-  const handleAccept = (student_id: string, subject_id: string) => {
-    setIsModalOpen(true);
-    setIsAccept(true);
-    setIsReject(false);
-    setSelectedStudentId(student_id);
-    setSelectedSubjectId(subject_id);
+  const handleReject = (request_id: string) => {
+    setModalRejectOpen(true);
+    setRequest_id(request_id);
   };
 
-  const handleClosePopUpSubmit = () => {
-    setIsModalOpen(false);
-    setSelectedStudentId('');
-    setSelectedSubjectId('');
+  const handleOpenDetail = (
+    subjectData: TSubject[],
+    student_major: string,
+    student_name: string,
+    request_id: string
+  ) => {
+    setModalDetailOpen(true);
+    setSubjectData(subjectData);
+    setStudentMajor(student_major);
+    setStudentName(student_name);
+    setRequest_id(request_id);
   };
 
   return (
@@ -215,7 +228,7 @@ export const PengajuanKonversiModule = () => {
             columns={columns}
             className="rounded-md"
           >
-            {data?.data?.map((data: TKRSRequest, index: number) => {
+            {data?.data?.map((data: TConversionDataItem, index: number) => {
               return (
                 <tr key={index} className="border-b">
                   <td className="text-center">
@@ -230,7 +243,7 @@ export const PengajuanKonversiModule = () => {
                   </td>
                   <td>
                     <div className="flex justify-center items-center py-2">
-                      {data.subject_name}
+                      {data.student_major}
                     </div>
                   </td>
 
@@ -238,9 +251,9 @@ export const PengajuanKonversiModule = () => {
                     <div className="flex justify-center items-center py-2">
                       <div
                         className={`rounded-lg p-1 text-center w-full ${
-                          data.status === 'DISETUJUI'
+                          data.status === 'APPROVED'
                             ? 'bg-green-100 text-green-600'
-                            : data.status === 'DITOLAK'
+                            : data.status === 'REJECTED'
                             ? 'bg-red-100 text-red-600'
                             : 'bg-yellow-100 text-yellow-600'
                         }`}
@@ -250,18 +263,26 @@ export const PengajuanKonversiModule = () => {
                     </div>
                   </td>
                   <td>
-                    <div className="flex justify-center items-center py-2">
+                    <div
+                      className="flex justify-center items-center py-2 underline cursor-pointer"
+                      onClick={() =>
+                        handleOpenDetail(
+                          data.subjects,
+                          data.student_major,
+                          data.student_name,
+                          data.uuid
+                        )
+                      }
+                    >
                       Lihat Konversi
                     </div>
                   </td>
                   <td>
-                    {data.status === 'PENDING' ? (
+                    {/* {data.status === 'PENDING' ? (
                       <div className="flex justify-around items-center w-full py-2 ">
                         <div
                           className="relative group"
-                          onClick={() =>
-                            handleAccept(data.student_id, data.subject_id)
-                          }
+                          onClick={() => handleAccept(data.subjects)}
                         >
                           <BsCheckCircleFill
                             size={20}
@@ -275,7 +296,7 @@ export const PengajuanKonversiModule = () => {
                         <div
                           className="relative group"
                           onClick={() =>
-                            handleReject(data.student_id, data.subject_id)
+                            handleReject(data.student_id, data.uuid)
                           }
                         >
                           <BsFillXCircleFill
@@ -290,7 +311,35 @@ export const PengajuanKonversiModule = () => {
                       </div>
                     ) : (
                       '-'
-                    )}
+                    )} */}
+                    <div className="flex justify-around items-center w-full py-2 ">
+                      <div
+                        className="relative group"
+                        onClick={() => handleAccept(data.uuid)}
+                      >
+                        <BsCheckCircleFill
+                          size={20}
+                          color="#3EB449"
+                          className="hover:fill-green-400 cursor-pointer"
+                        />
+                        <div className="opacity-0 group-hover:opacity-100 absolute top-6 left-1/2 transform -translate-x-1/2 bg-white  text-gray-600 border border-neutral-300 py-1 px-2 rounded-md text-xs transition-opacity duration-300">
+                          Setujui
+                        </div>
+                      </div>
+                      <div
+                        className="relative group"
+                        onClick={() => handleReject(data.uuid)}
+                      >
+                        <BsFillXCircleFill
+                          size={20}
+                          color="#EE2D24"
+                          className="hover:fill-red-400 cursor-pointer"
+                        />
+                        <div className="opacity-0 group-hover:opacity-100 absolute top-6 left-1/2 transform -translate-x-1/2 bg-white text-gray-600 border border-neutral-300 py-1 px-2 rounded-md text-xs transition-opacity duration-300">
+                          Tolak
+                        </div>
+                      </div>
+                    </div>
                   </td>
                 </tr>
               );
@@ -304,21 +353,45 @@ export const PengajuanKonversiModule = () => {
           currentPage={data?.meta?.current_page || 1}
         />
       </div>
-      {isAccept ? (
-        <ModalAcc
+
+      <ModalDetailKonversi
+        isOpen={getModalDetailOpen}
+        data={subjectData}
+        student_major={studentMajor}
+        student_name={studentName}
+        request_id={request_id}
+      />
+      <ModalAcc
+        isOpen={getModalAccOpen}
+        request_id={request_id}
+        //  student_id={selectedStudentId}
+        // subject_id={selecteSubjectId}
+      />
+      <ModalPenolakan isOpen={getModalRejectOpen} request_id={request_id} />
+
+      {/* {isAccept ? (
+        <ModalDetailKonversi
           isOpen={isModalOpen}
           closeModal={handleClosePopUpSubmit}
-          student_id={selectedStudentId}
-          subject_id={selecteSubjectId}
+          data={subjectData}
+          student_major={studentMajor}
+          student_name={studentName}
+          request_id={request_id}
         />
       ) : (
+        // <ModalAcc
+        //   isOpen={isModalOpen}
+        //   closeModal={handleClosePopUpSubmit}
+        //   student_id={selectedStudentId}
+        //   subject_id={selecteSubjectId}
+        // />
         <ModalPenolakan
           isOpen={isModalOpen}
           closeModal={handleClosePopUpSubmit}
           student_id={selectedStudentId}
           subject_id={selecteSubjectId}
         />
-      )}
+      )} */}
     </div>
   );
 };

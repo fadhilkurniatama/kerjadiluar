@@ -30,7 +30,7 @@ export const DetailNilaiModule = () => {
   const router = useRouter();
   const [option, setOption] = useState({
     page: 1,
-    limit: 2,
+    limit: 10,
   });
 
   const [deb, setDeb] = useState('');
@@ -42,7 +42,7 @@ export const DetailNilaiModule = () => {
     () => {
       setOption((prev) => ({ ...prev, search: deb, page: 1 }));
       router.replace(
-        `/nilai-sertifikat/nilai/detail-nilai/${nameMhs}/${idMhs}/${nameMatkul}/${idMatkul}?page=1&search=${deb}`
+        `/nilai/detail-nilai/${nameMhs}/${idMhs}/${nameMatkul}/${idMatkul}?page=1&search=${deb}`
       );
     },
     [deb],
@@ -60,54 +60,52 @@ export const DetailNilaiModule = () => {
   console.log(TotalArray);
   const handlePageChange = async (page: number) => {
     setOption((prev) => ({ ...prev, page: page }));
-    router.push(
-      `/nilai-sertifikat/nilai/detail-nilai/${nameMhs}/${idMhs}?page=${page}`
-    );
+    router.push(`/nilai/detail-nilai/${nameMhs}/${idMhs}?page=${page}`);
   };
   const items = [
     {
-      name: 'Nilai & Sertifikat',
-      link: '/nilai-sertifikat/nilai',
+      name: 'Nilai',
+      link: '/nilai',
     },
     {
       name: Name,
-      link: `/nilai-sertifikat/nilai/detail-nilai/${nameMhs}/${idMhs}`,
+      link: `/nilai/detail-nilai/${nameMhs}/${idMhs}`,
     },
     {
       name: NameMataKuliah,
-      link: `/nilai-sertifikat/nilai/detail-nilai/${nameMhs}/${idMhs}/${nameMatkul}/${idMatkul}`,
+      link: `/nilai/detail-nilai/${nameMhs}/${idMhs}/${nameMatkul}/${idMatkul}`,
     },
   ];
   const columns = [
     {
       header: 'No',
       className:
-        'w-[20px]  text-[16px] text-neutral-500 font-semibold h-10 border-b-2 rounded-t-sm',
+        'w-[20px]  text-[12px] text-neutral-500 font-semibold h-10 border-b-2 rounded-t-sm',
     },
     {
       header: 'Pertemuan',
       className:
-        'text-center text-neutral-500 border-b-2 text-[16px] font-semibold',
+        'text-center text-neutral-500 border-b-2 text-[12px] font-semibold',
       sort_by: 'nik',
     },
     {
       header: 'Nilai Penugasan',
       sort_by: 'name',
-      className: 'border-b-2 text-neutral-500 text-[16px] font-semibold',
+      className: 'border-b-2 text-neutral-500 text-[12px] font-semibold',
     },
     {
       header: 'Nilai Quiz',
       sort_by: 'created_at',
-      className: 'border-b-2 text-neutral-500 text-[16px] font-semibold',
+      className: 'border-b-2 text-neutral-500 text-[12px] font-semibold',
     },
     {
       header: 'Nilai Modul',
-      className: 'border-b-2 text-neutral-500 text-[16px] font-semibold',
+      className: 'border-b-2 text-neutral-500 text-[12px] font-semibold',
     },
     {
       header: 'Nilai Pertemuan',
       className:
-        'border-b-2 text-neutral-500 text-[16px] font-semibold rounded-t-sm',
+        'border-b-2 text-neutral-500 text-[12px] font-semibold rounded-t-sm',
     },
   ];
   let totalAssignmentScore = 0.0;
@@ -156,33 +154,33 @@ export const DetailNilaiModule = () => {
               return (
                 <tr key={index} className="border-b">
                   <td className="text-center">
-                    <div className="flex text-neutral-500 justify-center text-[16px] font-semibold items-center py-1">
+                    <div className="flex text-neutral-500 justify-center text-[12px] font-semibold items-center py-1">
                       {index + 1}
                     </div>
                   </td>
                   <td>
-                    <div className="flex text-neutral-500 justify-center text-[16px] font-semibold items-center py-1">
+                    <div className="flex text-neutral-500 justify-center text-[12px] font-semibold items-center py-1">
                       Pertemuan {data.session_no}
                     </div>
                   </td>
                   <td>
-                    <div className="flex text-neutral-500 text-[16px] font-semibold justify-center items-center py-1">
+                    <div className="flex text-neutral-500 text-[12px] font-semibold justify-center items-center py-1">
                       {data.assignment_score}
                     </div>
                   </td>
                   <td>
-                    <div className="flex text-neutral-500 justify-center text-[16px] font-semibold items-center py-1">
+                    <div className="flex text-neutral-500 justify-center text-[12px] font-semibold items-center py-1">
                       {/* {formatTime(data.created_at).formatedDate} */}
                       {data.quiz_score}
                     </div>
                   </td>
                   <td>
-                    <div className="flex text-neutral-500 text-[16px] font-semibold justify-center items-center py-1">
+                    <div className="flex text-neutral-500 text-[12px] font-semibold justify-center items-center py-1">
                       {data.module_score}
                     </div>
                   </td>
                   <td>
-                    <div className="flex text-neutral-500 text-[16px] font-semibold justify-center items-center py-1">
+                    <div className="flex text-neutral-500 text-[12px] font-semibold justify-center items-center py-1">
                       {data.average_score}
                     </div>
                   </td>
@@ -191,30 +189,30 @@ export const DetailNilaiModule = () => {
             })}
             <tr>
               <td>
-                <div className="flex text-neutral-500 text-[16px] font-semibold justify-center items-center py-1"></div>
+                <div className="flex text-neutral-500 text-[12px] font-semibold justify-center items-center py-1"></div>
               </td>
               <td>
-                <div className="flex text-neutral-500 text-[16px] font-semibold justify-center items-center py-1">
+                <div className="flex text-neutral-500 text-[12px] font-semibold justify-center items-center py-1">
                   Nilai Akhir
                 </div>
               </td>
               <td>
-                <div className="flex text-neutral-500 text-[16px] font-semibold justify-center items-center py-1">
+                <div className="flex text-neutral-500 text-[12px] font-semibold justify-center items-center py-1">
                   -
                 </div>
               </td>
               <td>
-                <div className="flex text-neutral-500 text-[16px] font-semibold justify-center items-center py-1">
+                <div className="flex text-neutral-500 text-[12px] font-semibold justify-center items-center py-1">
                   -
                 </div>
               </td>
               <td>
-                <div className="flex text-neutral-500 text-[16px] font-semibold justify-center items-center py-1">
+                <div className="flex text-neutral-500 text-[12px] font-semibold justify-center items-center py-1">
                   -
                 </div>
               </td>
               <td>
-                <div className="flex text-neutral-500 text-[16px] font-semibold justify-center items-center py-1">
+                <div className="flex text-neutral-500 text-[12px] font-semibold justify-center items-center py-1">
                   {TotalArray !== undefined
                     ? (totalAverageScore / TotalArray).toFixed(2)
                     : 'N/A'}

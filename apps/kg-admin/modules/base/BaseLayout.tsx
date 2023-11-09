@@ -78,15 +78,9 @@ const BaseLayout = ({ children }: TBaseLayout) => {
       ],
     },
     {
-      title: 'Nilai dan Sertifikat',
-      path: '/nilai-sertifikat',
+      title: 'Nilai',
+      path: '/nilai',
       icon: <IconNilaiSertifikat />,
-      children: [
-        {
-          title: 'Nilai',
-          path: '/nilai-sertifikat/nilai',
-        },
-      ],
     },
     // {
     //   title: 'Konsultasi & Layanan',

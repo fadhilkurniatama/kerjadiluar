@@ -147,62 +147,7 @@ export const PengajuanKonversiModule = () => {
           items={PengajuanKonversiBreadCrumb}
           bgColor="bg-neutral-100"
         />
-        <Menu as="div" className="relative inline-block text-left group mx-5">
-          <Menu.Button className="inline-flex items-center w-full justify-center rounded-md text-center text-xs text-blue-base  group-hover:text-primary-600 border-2 border-blue-base relative px-3 py-2 min-w-[100px] ">
-            Sort By
-            <BiChevronDown
-              className="ml-2 -mr-1 h-5 w-5 text-blue-base group-hover:text-primary-600"
-              aria-hidden="true"
-            />
-          </Menu.Button>
-          <Transition
-            as={Fragment}
-            enter="transition ease-out duration-100"
-            enterFrom="transform opacity-0 scale-95"
-            enterTo="transform opacity-100 scale-100"
-            leave="transition ease-in duration-75"
-            leaveFrom="transform opacity-100 scale-100"
-            leaveTo="transform opacity-0 scale-95"
-          >
-            <Menu.Items className="absolute right-0 mt-2 w-36 origin-top-right divide-y divide-gray-100 rounded-md bg-white shadow-lg ring-1 ring-black/5 focus:outline-none">
-              <div className="px-1 py-1 ">
-                <Menu.Item>
-                  {({ active }) => (
-                    <button
-                      className={`${
-                        active ? 'bg-blue-base text-white' : 'text-blue-base'
-                      } group flex w-full items-center rounded-md px-2 py-2 text-sm`}
-                      onClick={() => {
-                        setOption((prev) => ({
-                          ...prev,
-                          sort_by: 'STUDENT_NAME',
-                        }));
-                        setSortBy('STUDENT_NAME');
-                      }}
-                    >
-                      Student Name
-                    </button>
-                  )}
-                </Menu.Item>
-                <Menu.Item>
-                  {({ active }) => (
-                    <button
-                      className={`${
-                        active ? 'bg-blue-base text-white' : 'text-blue-base'
-                      } group flex w-full items-center rounded-md px-2 py-2 text-sm`}
-                      onClick={() => {
-                        setOption((prev) => ({ ...prev, sort_by: 'TITLE' }));
-                        setSortBy('TITLE');
-                      }}
-                    >
-                      Title
-                    </button>
-                  )}
-                </Menu.Item>
-              </div>
-            </Menu.Items>
-          </Transition>
-        </Menu>
+
         <label
           htmlFor="searchBar"
           className="flex  px-3 w-[80%] gap-4 items-center rounded-md shadow-[0_5px_50px_-5px_rgba(0,0,0,0.1)] bg-neutral-100  text-neutral-500 h-[42px] lg:h-[50px]"
@@ -278,40 +223,6 @@ export const PengajuanKonversiModule = () => {
                     </div>
                   </td>
                   <td>
-                    {/* {data.status === 'PENDING' ? (
-                      <div className="flex justify-around items-center w-full py-2 ">
-                        <div
-                          className="relative group"
-                          onClick={() => handleAccept(data.subjects)}
-                        >
-                          <BsCheckCircleFill
-                            size={20}
-                            color="#3EB449"
-                            className="hover:fill-green-400 cursor-pointer"
-                          />
-                          <div className="opacity-0 group-hover:opacity-100 absolute top-6 left-1/2 transform -translate-x-1/2 bg-white  text-gray-600 border border-neutral-300 py-1 px-2 rounded-md text-xs transition-opacity duration-300">
-                            Setujui
-                          </div>
-                        </div>
-                        <div
-                          className="relative group"
-                          onClick={() =>
-                            handleReject(data.student_id, data.uuid)
-                          }
-                        >
-                          <BsFillXCircleFill
-                            size={20}
-                            color="#EE2D24"
-                            className="hover:fill-red-400 cursor-pointer"
-                          />
-                          <div className="opacity-0 group-hover:opacity-100 absolute top-6 left-1/2 transform -translate-x-1/2 bg-white text-gray-600 border border-neutral-300 py-1 px-2 rounded-md text-xs transition-opacity duration-300">
-                            Tolak
-                          </div>
-                        </div>
-                      </div>
-                    ) : (
-                      '-'
-                    )} */}
                     <div className="flex justify-around items-center w-full py-2 ">
                       <div
                         className="relative group"
@@ -361,37 +272,8 @@ export const PengajuanKonversiModule = () => {
         student_name={studentName}
         request_id={request_id}
       />
-      <ModalAcc
-        isOpen={getModalAccOpen}
-        request_id={request_id}
-        //  student_id={selectedStudentId}
-        // subject_id={selecteSubjectId}
-      />
+      <ModalAcc isOpen={getModalAccOpen} request_id={request_id} />
       <ModalPenolakan isOpen={getModalRejectOpen} request_id={request_id} />
-
-      {/* {isAccept ? (
-        <ModalDetailKonversi
-          isOpen={isModalOpen}
-          closeModal={handleClosePopUpSubmit}
-          data={subjectData}
-          student_major={studentMajor}
-          student_name={studentName}
-          request_id={request_id}
-        />
-      ) : (
-        // <ModalAcc
-        //   isOpen={isModalOpen}
-        //   closeModal={handleClosePopUpSubmit}
-        //   student_id={selectedStudentId}
-        //   subject_id={selecteSubjectId}
-        // />
-        <ModalPenolakan
-          isOpen={isModalOpen}
-          closeModal={handleClosePopUpSubmit}
-          student_id={selectedStudentId}
-          subject_id={selecteSubjectId}
-        />
-      )} */}
     </div>
   );
 };

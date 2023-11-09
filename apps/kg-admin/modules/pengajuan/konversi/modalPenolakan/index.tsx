@@ -8,6 +8,7 @@ import { useRecoilState } from 'recoil';
 import { useAccRejectConversion } from '../../../../hooks/pengajuan/konversi/hooks';
 import { TAccRejectModal } from '../../konversi/types';
 import { modalRejectOpen } from '../store';
+import { toast } from 'react-toastify';
 
 export const ModalPenolakan: FC<TAccRejectModal> = ({ isOpen, request_id }) => {
   const queryClient = useQueryClient();
@@ -28,6 +29,7 @@ export const ModalPenolakan: FC<TAccRejectModal> = ({ isOpen, request_id }) => {
       onSuccess: () => {
         queryClient.invalidateQueries(['get-conversion-request']);
         setModalRejectOpen(false);
+        toast.success('Berhasil Menolak Konversi');
       },
     });
   };

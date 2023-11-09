@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useGetRiwayatKonversi } from '../../../../../hooks/konversi/riwayat-konversi/hook';
 import { TRiwayatKonversi } from '../../../../../types/riwayat-konversi';
+import Image from 'next/image';
 
 const TransferKonversiSection = () => {
   const { data, isLoading } = useGetRiwayatKonversi();
@@ -99,6 +100,7 @@ const TransferKonversiSection = () => {
                   </tr>
                 );
               })}
+
             </tbody>
           </table>
         </div>

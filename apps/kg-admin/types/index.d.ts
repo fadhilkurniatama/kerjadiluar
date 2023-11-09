@@ -32,15 +32,7 @@ export type TJadwalMk = {
 };
 
 export type TArticleItem = {
-  id: string;
-  title: string;
-  content: string;
-  category_id: string;
-  tags: Array<{ tag: string }>;
-};
-
-export type TArticleItem = {
-  id: string;
+  id: string | string[];
   title: string;
   content: string;
   thumbnail: string;
@@ -72,6 +64,32 @@ export type TCategoriesResponse = {
     updated_at: string;
   }];
 };
+
+export interface articleSlugResponse {
+  code: number;
+  status: string;
+  message: string;
+  data: articleDataBySlug;
+}
+
+export interface articleDataBySlug {
+  id: string;
+  title: string;
+  content: string;
+  thumbnail: string;
+  slug: string;
+  views: number;
+  created_at: string;
+  author: Author;
+  category: string;
+  tags: Array<string>;
+}
+
+export type TArticleSlugResponse = TMetaResponseSingle<articleDataBySlug>;
+interface Author {
+  full_name: string;
+}
+
 export type TArticleResponse = {
   code: number;
   status: string;
@@ -85,15 +103,19 @@ export type TArticleResponse = {
   };
 };
 export interface TButton {
+  type?: string;
   children: ReactNode;
   buttonStyle: string;
+  className?: string;
   plus: boolean;
+  title?: string;
   onClick?: () => void;
 }
 
 export interface TSearchbar {
-  placeholder: string;
-  onChange: React.ChangeEventHandler<HTMLInputElement>;
+  placeholder?: string;
+  onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
+  value?: string;
 }
 
 export interface TTable {
@@ -205,7 +227,35 @@ type RoleAdmin = {
 
 export type TUserAdminDataResponse = TMetaResponse<TUserAdminData>;
 
-type Users = {
+export interface TUserDataResponse {
+  code: number;
+  status: string;
+  message: string;
+  data: TUsersItem[];
+  meta: Meta;
+}
+
+export interface TUsersItem {
+  id: string;
+  full_name: string;
+  user_name?: string;
+  email: string;
+  email_verified_at?: string;
+  avatar?: string;
+  gender: string | null;
+  phone_number: string | null;
+  role: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface Meta {
+  page_size: number;
+  total_data: number;
+  current_page: number;
+  max_page: number;
+}
+type TUsersResponses = {
   id: string | number;
   email: string;
   full_name: string;
@@ -217,13 +267,23 @@ type Users = {
   role: string;
   created_at: string;
   updated_at: string;
+  filter: any;
 };
 
-export type TUserData = {
-  users: Users[];
+type TMetaItem = {
+  meta: {
+    page_size: number;
+    total_data: number;
+    current_page: number;
+    max_page: number;
+  };
 };
 
-export type TUserDataResponse = TMetaResponseSingle<TUserData>;
+// export type TUserData = {
+//   users: Users[];
+// };
+
+// export type TUserDataResponse = TMetaResponseSingle<TUsersResponses>;
 
 // type User = {
 //   id: string | number;

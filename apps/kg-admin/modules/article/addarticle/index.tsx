@@ -1,7 +1,7 @@
 'use client';
 import { z } from 'zod';
 import { validationArticle } from '../../../config/validation/article';
-import { FC, ReactElement, useState } from 'react';
+import { FC, ReactElement } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import Checklist from '../../../public/assets/ic-checklist.svg';
@@ -23,27 +23,32 @@ import { useQueryClient } from '@tanstack/react-query';
 import InputBadge from '../../../components/badge';
 import { useCategories } from '../../../hooks/article/categories/hook';
 import dynamic from 'next/dynamic';
-const FroalaEditor = dynamic(() => import('react-froala-wysiwyg'), {
-  ssr: false,
-});
+import { toast } from 'react-toastify';
 
 import 'froala-editor/css/froala_style.min.css';
 import 'froala-editor/css/froala_editor.pkgd.min.css';
+
+const FroalaEditorComponent = dynamic(() => import('react-froala-wysiwyg'), {
+  ssr: false,
+});
+
+type NameCategories = {
+  id: string;
+  name: string;
+};
+
 export const AddArticleModule: FC = (): ReactElement => {
   const { getSuccesStatus, setSuccesStatus } = usePopUpSuccesAddArticle();
   const { mutate, isLoading } = useCreateArticle();
   const queryClient = useQueryClient();
   type ValidationSchema = z.infer<typeof validationArticle>;
-  const [editorValue, setEditorValue] = useState('');
-  console.log(editorValue);
   const { data } = useCategories();
-  const getNameCategories = data?.data.map((item: any) => {
+  const getNameCategories = data?.data.map((item: NameCategories) => {
     return {
       value: item.id,
       label: item.name,
     };
   });
-  console.log(getNameCategories);
 
   const router = useRouter();
 
@@ -66,8 +71,6 @@ export const AddArticleModule: FC = (): ReactElement => {
 
   const onSubmit = handleSubmit(async (data) => {
     const formData = new FormData();
-    console.log(data);
-
     formData.append('title', data.title);
     formData.append('content', data.content.toString());
     formData.append('category_id', data.category_id);
@@ -78,8 +81,8 @@ export const AddArticleModule: FC = (): ReactElement => {
         onSuccess: () => {
           console.log(formData);
           queryClient.invalidateQueries(['Create-Article']);
-          console.log('Berhasil Mengunggah');
           setSuccesStatus(true);
+          toast.success('Berhasil Mengunggah');
           reset();
         },
       });
@@ -148,26 +151,30 @@ export const AddArticleModule: FC = (): ReactElement => {
               <Controller
                 name={'content'}
                 control={control}
-                render={({ field }) => (
-                  <>
-                    <FroalaEditor
-                      model={field.value}
-                      onModelChange={field.onChange}
-                      config={{
-                        placeholderText: 'Masukkan isi artikel',
-                        charCounterCount: false,
-                        heightMin: 200,
-                      }}
+                render={({ field }) => {
+                  return (
+                    <textarea
+                      {...field}
+                      className="outline-none border-1 border-solid border-black shadow-md focus:outline-none w-full text-[#000] text-sm h-44"
                     />
-                  </>
-                )}
+                    // <FroalaEditorComponent
+                    //   tag="textarea"
+                    //   model={field.value}
+                    //   onModelChange={field.onChange}
+                    //   config={{
+                    //     placeholderText: 'Masukkan isi artikel',
+                    //     charCounterCount: false,
+                    //     heightMin: 200,
+                    //   }}
+                    // />
+                  );
+                }}
               />
 
               {errors?.content && (
                 <p className="text-error-500">{errors?.content?.message}</p>
               )}
 
-              {/* {errors?.content && <p>{errors?.content?.message}</p>} */}
               <div className="flex flex-row gap-5 place-items-center justify-end m-4">
                 <Button
                   type="button"

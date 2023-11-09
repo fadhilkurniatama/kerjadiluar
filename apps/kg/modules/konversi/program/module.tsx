@@ -54,57 +54,75 @@ const ProgramKonversiModule = () => {
               </p>
             </Card>
           </Link>
-          <Card
-            imgStyle="!w-[100px] mx-auto"
-            hasImage
-            imgwidth={20}
-            imgheight={20}
-            src={KonversiPelatihanImg}
-            title="Konversi Pelatihan"
-            className="lg:rounded-lg rounded-md text-center cursor-default"
-            titleStyle="font-bold text-md my-3"
-          >
-            <p className="text-sm font-thin">
-              Isi administrasi kamu sekarang untuk dapat mengikuti program
-              Kampus Gratis
-            </p>
-          </Card>
-          <Card
-            imgStyle="!w-[100px] mx-auto"
-            hasImage
-            imgwidth={20}
-            imgheight={20}
-            src={KonversiMagangImg}
-            title="Konversi Magang"
-            className="lg:rounded-lg rounded-md text-center"
-            titleStyle="font-bold text-md my-3 "
-          >
-            <p className="text-sm font-thin">
-              Isi administrasi kamu sekarang untuk dapat mengikuti program
-              Kampus Gratis
-            </p>
-          </Card>
-          <Card
-            imgStyle="!w-[100px] mx-auto"
-            hasImage
-            imgwidth={20}
-            imgheight={20}
-            src={KonversiKerjaImg}
-            title="Konversi Kerja"
-            className="lg:rounded-lg rounded-md text-center"
-            titleStyle="font-bold text-md my-3 "
-          >
-            <p className="text-sm font-thin">
-              Isi administrasi kamu sekarang untuk dapat mengikuti program
-              Kampus Gratis
-            </p>
-          </Card>
+          <div className="relative">
+            <Card
+              imgStyle="!w-[100px] mx-auto"
+              hasImage
+              imgwidth={20}
+              imgheight={20}
+              src={KonversiPelatihanImg}
+              title="Konversi Pelatihan"
+              className="lg:rounded-lg rounded-md text-center cursor-default"
+              titleStyle="font-bold text-md my-3"
+            >
+              <p className="text-sm font-thin">
+                Isi administrasi kamu sekarang untuk dapat mengikuti program
+                Kampus Gratis
+              </p>
+            </Card>
+            {/* Additional element for "Under Development" text */}
+            <div className="rounded-lg absolute w-full h-full top-0 left-0 flex items-center justify-center bg-black bg-opacity-60 text-white text-sm opacity-0 hover:opacity-100 transition-opacity duration-300 font-semibold">
+              Dalam Pengembangan
+            </div>
+          </div>
+          <div className="relative">
+            <Card
+              imgStyle="!w-[100px] mx-auto"
+              hasImage
+              imgwidth={20}
+              imgheight={20}
+              src={KonversiMagangImg}
+              title="Konversi Magang"
+              className="lg:rounded-lg rounded-md text-center"
+              titleStyle="font-bold text-md my-3 "
+            >
+              <p className="text-sm font-thin">
+                Isi administrasi kamu sekarang untuk dapat mengikuti program
+                Kampus Gratis
+              </p>
+            </Card>
+            {/* Additional element for "Under Development" text */}
+            <div className="rounded-lg absolute w-full h-full top-0 left-0 flex items-center justify-center bg-black bg-opacity-60 text-white text-sm opacity-0 hover:opacity-100 transition-opacity duration-300 font-semibold">
+              Dalam Pengembangan
+            </div>
+          </div>
+          <div className="relative">
+            <Card
+              imgStyle="!w-[100px] mx-auto"
+              hasImage
+              imgwidth={20}
+              imgheight={20}
+              src={KonversiKerjaImg}
+              title="Konversi Kerja"
+              className="lg:rounded-lg rounded-md text-center"
+              titleStyle="font-bold text-md my-3 "
+            >
+              <p className="text-sm font-thin">
+                Isi administrasi kamu sekarang untuk dapat mengikuti program
+                Kampus Gratis
+              </p>
+            </Card>
+            {/* Additional element for "Under Development" text */}
+            <div className="rounded-lg absolute w-full h-full top-0 left-0 flex items-center justify-center bg-black bg-opacity-60 text-white text-sm opacity-0 hover:opacity-100 transition-opacity duration-300 font-semibold">
+              Dalam Pengembangan
+            </div>
+          </div>
         </div>
         <div className="w-full flex justify-center md:justify-end mt-3">
           <p className="font-semibold text-xs md:text-sm">
             Untuk melihat riwayat permintaan Konversi
           </p>
-          <Link href={'#'}>
+          <Link href={'/konversi/program/riwayat-konversi'}>
             <p className="font-semibold text-xs md:text-sm text-blue-base pl-1">
               Klik Disini
             </p>

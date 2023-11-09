@@ -22,6 +22,11 @@ const nextConfig = {
       'picsum.photos',
       'images.unsplash.com',
       'i.ytimg.com',
+      'encrypted-tbn0.gstatic.com',
+      'lelogama.go-jek.com',
+      'logodownload.org',
+      'assets.tokopedia.net',
+      'seeklogo.com',
     ],
   },
 };

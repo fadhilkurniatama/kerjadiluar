@@ -1,6 +1,5 @@
 'use client';
 
-import { TSidebarProp } from '../../types';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -38,8 +37,8 @@ const SidebarItem: React.FC<{
       {item.children && item.children.length > 0 ? (
         <div
           className={`group flex gap-[6px] rounded-md cursor-pointer p-[8px] items-center text-sm ${
-            isActive && 'bg-primary-base text-white'
-          } hover:bg-primary-base hover:text-white text-neutral-600`}
+            isActive && 'bg-blue-base text-white'
+          } hover:bg-blue-base hover:text-white text-neutral-600`}
         >
           <span className={`p-1 ${isActive ? '!text-white' : ''}`}>
             {item.icon}
@@ -53,8 +52,8 @@ const SidebarItem: React.FC<{
         <Link
           className={`group flex gap-[6px] rounded-md cursor-pointer p-[8px] items-center text-sm ${
             isActive
-              ? 'bg-primary-base text-white'
-              : 'hover:bg-primary-base hover:text-white text-neutral-600'
+              ? 'bg-blue-base text-white'
+              : 'hover:bg-blue-base hover:text-white text-neutral-600'
           }`}
           href={item.path}
         >
@@ -122,14 +121,13 @@ const Sidebar: React.FC<{
       }
     `}
         </style>
-        <div className="h-max px-3 pt-3 bg-white">
-          <div>
+        <div className="h-max px-3 pt-4 bg-white">
+          <div className='flex justify-center items-center py-6'>
             <Image
-              src="/images/dashboard/logo-tap.png"
+              src='/assets/ic-logo.svg'
               alt="logo"
-              className="m-6"
-              width={100}
-              height={100}
+              width={120}
+              height={120}
             />
           </div>
 
@@ -139,7 +137,7 @@ const Sidebar: React.FC<{
                 refresh_token: data?.user?.token?.refresh_token as string,
               });
             }}
-            className={`group flex gap-[6px] mb-4 rounded-md cursor-pointer p-[8px] items-center hover:bg-primary-300 hover:text-white text-neutral-600`}
+            className={`group flex gap-[4px] mb-4 rounded-md cursor-pointer p-[8px] items-center hover:bg-blue-base hover:text-white text-neutral-600`}
           >
             <span className={`p-[8px] text-neutral-600 group-hover:text-white`}>
               <MdLogout size={20} />
@@ -147,7 +145,7 @@ const Sidebar: React.FC<{
             <span className="text-md font-medium">Logout</span>
           </div>
 
-          <div className='border-b border border-neutral-200'></div>
+          <div className="border-b border border-neutral-200"></div>
 
           <div className="py-4 font-medium w-full">
             {dataSidebar?.map((item) => (

@@ -5,7 +5,8 @@ import { useGetRiwayatKonversi } from '../../../../../hooks/konversi/riwayat-kon
 import { TRiwayatKonversi } from '../../../../../types/riwayat-konversi';
 
 const TransferKonversiSection = () => {
-  const { data } = useGetRiwayatKonversi();
+  const { data, isLoading } = useGetRiwayatKonversi();
+  console.log(data);
 
   const dataRiwayat = data?.data;
   return (
@@ -19,7 +20,7 @@ const TransferKonversiSection = () => {
             Berisi Riwayat Permintaan Transfer Konversi SKS
           </p>
         </div>
-        <div className="relative overflow-x-auto shadow-md sm:rounded-lg">
+        <div className="relative overflow-auto shadow-md sm:rounded-lg max-h-screen">
           <table className="w-full text-sm text-left text-black dark:text-gray-400">
             <thead className="lg:text-sm text-xs text-black uppercase bg-neutral-100 border border-b-neutral-200">
               <tr>
@@ -38,7 +39,7 @@ const TransferKonversiSection = () => {
                 <th scope="col" className="px-6 py-3"></th>
               </tr>
             </thead>
-            <tbody className='lg:text-sm text-xs'>
+            <tbody className="lg:text-sm text-xs">
               {dataRiwayat?.map((item: TRiwayatKonversi, index: number) => {
                 const date = new Date(item.created_at.slice(0, 10));
                 const formattedDate = new Intl.DateTimeFormat('id', {
@@ -80,16 +81,19 @@ const TransferKonversiSection = () => {
                       </div>
                     </td>
                     <td className="px-6 py-4">
-                      <Link href={item.file_convertion}>
-                        <button
-                          className={`${
-                            item.status === 'DONE' || item.status === 'REJECTED'
-                              ? 'hover:underline text-blue-base'
-                              : 'hidden'
-                          } `}
-                        >
-                          Unduh
-                        </button>
+                      <Link
+                        href={
+                          item.file_convertion === null
+                            ? '#'
+                            : item.file_convertion
+                        }
+                        className={`${
+                          item.status === 'DONE' || item.status === 'REJECTED'
+                            ? 'hover:underline text-blue-base'
+                            : 'hidden'
+                        } `}
+                      >
+                        Unduh
                       </Link>
                     </td>
                   </tr>

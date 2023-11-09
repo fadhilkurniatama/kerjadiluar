@@ -147,6 +147,9 @@ const TableMatkul = () => {
           <DropdownTable />
         </div>
         <Button
+          href={`${
+            selected.length === 0 ? '#' : '/konversi/program/riwayat-konversi'
+          }`}
           type={`${isLoading ? 'button' : 'submit'}`}
           className={`px-6 py-2 font-semibold rounded-lg text-white hover:opacity-80 ${
             selected.length === 0

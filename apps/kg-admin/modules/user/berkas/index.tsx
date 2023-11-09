@@ -1,7 +1,15 @@
 import { FC, ReactElement } from 'react';
 import { IcRightArrow } from '../assets/ic-arrowright';
+import { useParams } from 'next/navigation';
+import { useAdministrationrById } from '../../../hooks/user/getAdministrationUser/hook';
 
 export const LihatBerkasModule: FC = (): ReactElement => {
+  const params = useParams();
+  console.log(params);
+  const { id } = params;
+  const { data } = useAdministrationrById(id);
+  console.log(data);
+
   return (
     <>
       <div className="flex flex-col justify-center place-items-center py-5 gap-10">
@@ -9,171 +17,185 @@ export const LihatBerkasModule: FC = (): ReactElement => {
           <IcRightArrow />
           <p>Informasi Diri</p>
         </div>
-        <div className="bg-white w-full h-full shadow-lg">
-          <div className="flex flex-col gap-10 px-3 py-3">
-            <div className="grid grid-cols-2 gap-10">
-              <div>
-                <p className="font-semibold">
-                  Nama lengkap <span className="text-warning-500">*</span>
-                </p>
-                <input
-                  type="text"
-                  name=""
-                  id=""
-                  className="w-full py-2 px-2 border-2 rounded"
-                  value={'test'}
-                  disabled
-                />
-              </div>
-              <div>
-                <p className="font-semibold">
-                  Alamat Email<span className="text-warning-500">*</span>
-                </p>
-                <input
-                  type="text"
-                  name=""
-                  id=""
-                  className="w-full py-2 px-2 border-2 rounded"
-                  value={'test'}
-                  disabled
-                />
-              </div>
-              <div>
-                <p className="font-semibold">
-                  Jenis Kelamin<span className="text-warning-500">*</span>
-                </p>
-                <input
-                  type="text"
-                  name=""
-                  id=""
-                  className="w-full py-2 px-2 border-2 rounded"
-                  value={'test'}
-                  disabled
-                />
-              </div>
-              <div>
-                <p className="font-semibold">
-                  Nomor Handphone<span className="text-warning-500">*</span>
-                </p>
-                <input
-                  type="text"
-                  name=""
-                  id=""
-                  className="w-full py-2 px-2 border-2 rounded"
-                  value={'test'}
-                  disabled
-                />
-              </div>
-              <div>
-                <p className="font-semibold">
-                  Tempat Lahir<span className="text-warning-500">*</span>
-                </p>
-                <input
-                  type="text"
-                  name=""
-                  id=""
-                  className="w-full py-2 px-2 border-2 rounded"
-                  value={'Medan, Sumatra Utara'}
-                  disabled
-                />
-              </div>
-              <div>
-                <p className="font-semibold">
-                  Tanggal Lahir<span className="text-warning-500">*</span>
-                </p>
-                <input
-                  type="text"
-                  name=""
-                  id=""
-                  className="w-full py-2 px-2 border-2 rounded"
-                  value={'10/11/2002'}
-                  disabled
-                />
-              </div>
-              <div>
-                <p className="font-semibold">
-                  Alamat Lengkap<span className="text-warning-500">*</span>
-                </p>
-                <input
-                  type="text"
-                  name=""
-                  id=""
-                  className="w-full py-2 px-2 border-2 rounded"
-                  value={'Negara Depok Sebelah Matahari'}
-                  disabled
-                />
-              </div>
-              <div>
-                <p className="font-semibold">
-                  Pendidikan Terakhir<span className="text-warning-500">*</span>
-                </p>
-                <input
-                  type="text"
-                  name=""
-                  id=""
-                  className="w-full py-2 px-2 border-2 rounded"
-                  value={'SMA/Sederajat'}
-                  disabled
-                />
-              </div>
-              <div>
-                <p className="font-semibold">
-                  NIM atau NPM
-                  <span className="text-gray-500-500">test</span>
-                </p>
-                <input
-                  type="text"
-                  name=""
-                  id=""
-                  className="w-full py-2 px-2 border-2 rounded"
-                  value={'10120120'}
-                  disabled
-                />
-              </div>
-              <div>
-                <p className="font-semibold">
-                  Universitas Asal
-                  <span className="text-gray-500">test</span>
-                </p>
-                <input
-                  type="text"
-                  name=""
-                  id=""
-                  className="w-full py-2 px-2 border-2 rounded"
-                  value={'Universitas Gunadarma'}
-                  disabled
-                />
-              </div>
-              <div>
-                <p className="font-semibold">
-                  Program Lengkap
-                  <span className="text-gray-500">test</span>
-                </p>
-                <input
-                  type="text"
-                  name=""
-                  id=""
-                  className="w-full py-2 px-2 border-2 rounded"
-                  value={'iManuel Cio'}
-                  disabled
-                />
-              </div>
-              <div>
-                <p className="font-semibold">
-                  Semester<span className="text-gray-500">test</span>
-                </p>
-                <input
-                  type="text"
-                  name=""
-                  id=""
-                  className="w-full py-2 px-2 border-2 rounded"
-                  value={'8'}
-                  disabled
-                />
+        {!data?.data?.biodata ? (
+          <h1 className="font-bold">Mahasiswa Belum Mengisi Biodata</h1>
+        ) : (
+          <div className="bg-white w-full h-full shadow-lg">
+            <div className="flex flex-col gap-10 px-3 py-3">
+              <div className="grid grid-cols-2 gap-10">
+                <div>
+                  <p className="font-semibold">
+                    Nama lengkap <span className="text-warning-500">*</span>
+                  </p>
+                  <input
+                    type="text"
+                    name=""
+                    id=""
+                    className="w-full py-2 px-2 border-2 rounded"
+                    value={
+                      data?.data?.biodata
+                        ? data?.data?.biodata?.full_name
+                        : ('Belum Mengisi Biodata' as string)
+                    }
+                    disabled
+                  />
+                </div>
+                <div>
+                  <p className="font-semibold">
+                    Alamat Email<span className="text-warning-500">*</span>
+                  </p>
+                  <input
+                    type="text"
+                    name=""
+                    id=""
+                    className="w-full py-2 px-2 border-2 rounded"
+                    value={data?.data?.user?.email as string}
+                    disabled
+                  />
+                </div>
+                <div>
+                  <p className="font-semibold">
+                    Jenis Kelamin<span className="text-warning-500">*</span>
+                  </p>
+                  <input
+                    type="text"
+                    name=""
+                    id=""
+                    className="w-full py-2 px-2 border-2 rounded"
+                    value={
+                      data?.data?.biodata
+                        ? data?.data?.biodata?.gender
+                        : 'Belum Mengisi Biodata'
+                    }
+                    disabled
+                  />
+                </div>
+                <div>
+                  <p className="font-semibold">
+                    Nomor Handphone<span className="text-warning-500">*</span>
+                  </p>
+                  <input
+                    type="text"
+                    name=""
+                    id=""
+                    className="w-full py-2 px-2 border-2 rounded"
+                    value={
+                      data?.data?.biodata
+                        ? data?.data?.biodata?.phone_number
+                        : 'Belum Mengisi Biodata'
+                    }
+                    disabled
+                  />
+                </div>
+                <div>
+                  <p className="font-semibold">
+                    Tempat Lahir<span className="text-warning-500">*</span>
+                  </p>
+                  <input
+                    type="text"
+                    name=""
+                    id=""
+                    className="w-full py-2 px-2 border-2 rounded"
+                    value={
+                      data?.data?.biodata
+                        ? data?.data?.biodata?.birthplace
+                        : 'Belum Mengisi Biodata'
+                    }
+                    disabled
+                  />
+                </div>
+                <div>
+                  <p className="font-semibold">
+                    Tanggal Lahir<span className="text-warning-500">*</span>
+                  </p>
+                  <input
+                    type="text"
+                    name=""
+                    id=""
+                    className="w-full py-2 px-2 border-2 rounded"
+                    value={
+                      data?.data?.biodata
+                        ? data?.data?.biodata?.birthdate.slice(0, 10)
+                        : 'Belum Mengisi Biodata'
+                    }
+                    disabled
+                  />
+                </div>
+                <div>
+                  <p className="font-semibold">
+                    Alamat Lengkap<span className="text-warning-500">*</span>
+                  </p>
+                  <input
+                    type="text"
+                    name=""
+                    id=""
+                    className="w-full py-2 px-2 border-2 rounded"
+                    value={data?.data?.biodata?.address}
+                    disabled
+                  />
+                </div>
+                <div>
+                  <p className="font-semibold">
+                    Pendidikan Terakhir
+                    <span className="text-warning-500">*</span>
+                  </p>
+                  <input
+                    type="text"
+                    name=""
+                    id=""
+                    className="w-full py-2 px-2 border-2 rounded"
+                    value={data?.data?.biodata?.last_education}
+                    disabled
+                  />
+                </div>
+                <div>
+                  <p className="font-semibold">NIM atau NPM</p>
+                  <input
+                    type="text"
+                    name=""
+                    id=""
+                    className="w-full py-2 px-2 border-2 rounded"
+                    value={data?.data?.biodata?.nim}
+                    disabled
+                  />
+                </div>
+                <div>
+                  <p className="font-semibold">Universitas Asal</p>
+                  <input
+                    type="text"
+                    name=""
+                    id=""
+                    className="w-full py-2 px-2 border-2 rounded"
+                    value={data?.data?.biodata?.university}
+                    disabled
+                  />
+                </div>
+                <div>
+                  <p className="font-semibold">Program Studi</p>
+                  <input
+                    type="text"
+                    name=""
+                    id=""
+                    className="w-full py-2 px-2 border-2 rounded"
+                    value={data?.data?.biodata?.major}
+                    disabled
+                  />
+                </div>
+                <div>
+                  <p className="font-semibold">Semester</p>
+                  <input
+                    type="text"
+                    name=""
+                    id=""
+                    className="w-full py-2 px-2 border-2 rounded"
+                    value={data?.data?.biodata?.semester}
+                    disabled
+                  />
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        )}
         <div className="flex space-x-5 place-items-center w-full bg-primary-500 px-5 rounded py-2 text-white">
           <IcRightArrow />
           <p>Informasi Pekerjaan</p>
@@ -190,7 +212,7 @@ export const LihatBerkasModule: FC = (): ReactElement => {
                   name=""
                   id=""
                   className="w-full py-2 px-2 border-2 rounded"
-                  value={'Saitama'}
+                  value={data?.data?.familial?.father_name}
                   disabled
                 />
               </div>
@@ -203,7 +225,10 @@ export const LihatBerkasModule: FC = (): ReactElement => {
                   name=""
                   id=""
                   className="w-full py-2 px-2 border-2 rounded"
-                  value={'Petarung MMA'}
+                  value={data?.data?.familial?.father_occupation.replace(
+                    /_/,
+                    ' '
+                  )}
                   disabled
                 />
               </div>
@@ -216,7 +241,7 @@ export const LihatBerkasModule: FC = (): ReactElement => {
                   name=""
                   id=""
                   className="w-full py-2 px-2 border-2 rounded"
-                  value={'Rp40.000.000,00'}
+                  value={data?.data?.familial?.father_salary}
                   disabled
                 />
               </div>

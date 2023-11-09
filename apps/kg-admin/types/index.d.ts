@@ -326,7 +326,7 @@ export interface Data {
 
 export interface User {
   id: string;
-  email: string;
+  email: string | string[];
   full_name: string;
   user_name: string;
   avatar: any;

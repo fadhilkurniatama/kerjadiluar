@@ -103,23 +103,23 @@ export const validationAddSubject = z.object({
 export const validationUpdateSubject = z.object({
   name: z.string().min(1, { message: 'Nama Mata Kuliah Harus Diisi' }),
   subject_code: z.string().min(1, { message: 'Nama Tingkat Harus Diisi' }),
-  duration_hours: z.any().refine(
-    (duration_hours: number) => duration_hours >= 1,
-    'Jumlah Waktu Tidak Boleh Kurang Dari 1'
-  ),
-  level: z.any().refine(
-    (level: number) => level >= 1,
-    'Jumlah Level Tidak Boleh Kurang Dari 1'
-  ),
-  indicator: z.string().min(1, { message: 'Indikator Harus Diisi' }),
-  study_experience: z.string().min(1, { message: 'Pengalaman Belajar Harus Diisi' }),
-  teaching_materials: z.string().min(1, { message: 'Materi Ajar Harus Diisi' }),
-  basic_competencies: z.string().min(1, { message: 'Kompetensi Dasar Harus Diisi' }),
-  tools_needed: z.string().min(1, { message: 'Alat Harus Diisi' }),
-  description: z.string().min(1, { message: 'Deskripsi Harus Diisi' }),
-  scoring: z.string().min(1, { message: 'Nilai Harus Diisi' }),
+  // duration_hours: z.any().refine(
+  //   (duration_hours: number) => duration_hours >= 1,
+  //   'Jumlah Waktu Tidak Boleh Kurang Dari 1'
+  // ),
+  // level: z.any().refine(
+  //   (level: number) => level >= 1,
+  //   'Jumlah Level Tidak Boleh Kurang Dari 1'
+  // ),
+  // indicator: z.string().min(1, { message: 'Indikator Harus Diisi' }),
+  // study_experience: z.string().min(1, { message: 'Pengalaman Belajar Harus Diisi' }),
+  // teaching_materials: z.string().min(1, { message: 'Materi Ajar Harus Diisi' }),
+  // basic_competencies: z.string().min(1, { message: 'Kompetensi Dasar Harus Diisi' }),
+  // tools_needed: z.string().min(1, { message: 'Alat Harus Diisi' }),
+  // description: z.string().min(1, { message: 'Deskripsi Harus Diisi' }),
+  // scoring: z.string().min(1, { message: 'Nilai Harus Diisi' }),
   teacher_id: z.any(),
-  teacher_name:z.any(),
+  teacher_name:z.string().min(1, { message: 'Nama Dosen Harus Diisi' }),
   thumbnail: z.any()
     .refine(
       (files: File[]) => files !== undefined && files?.length >= 1,

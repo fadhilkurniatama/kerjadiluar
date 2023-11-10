@@ -1,15 +1,44 @@
-import { UseQueryResult, useQuery } from '@tanstack/react-query';
-import { EditArticleRequest } from '../../article/editarticle/request';
-import { TArticleResponse } from '../../../../kg-admin/types';
+import {
+  UseMutationResult,
+  UseQueryResult,
+  useMutation,
+  useQuery,
+} from '@tanstack/react-query';
+import {
+  EditArticleRequest,
+  getArticleBySlug,
+} from '../../article/editarticle/request';
+import {
+  TArticleResponse,
+  TArticleSlugResponse,
+  articleDataBySlug,
+  articleSlugResponse,
+} from '../../../../kg-admin/types';
 import { useRecoilState } from 'recoil';
 import { PopupDeleteEditArticle } from './atom';
+import { TEditArticlePayload } from './type';
+import { TMetaErrorResponse } from '@kampus-gratis/utils';
 
-export const useArticle = (
-  id: string | number
-): UseQueryResult<TArticleResponse> => {
+export const useEditArticle = (
+  id: string
+): UseMutationResult<
+  TArticleSlugResponse,
+  TMetaErrorResponse,
+  TEditArticlePayload
+> => {
+  return useMutation({
+    mutationKey: ['update-discussion', id],
+    mutationFn: async (payload) => await EditArticleRequest(id, payload),
+  });
+};
+
+export const useGetArticleBySlug = (
+  slug: string | string[]
+): UseQueryResult<TArticleSlugResponse, TMetaErrorResponse> => {
   return useQuery({
-    queryKey: ['get-article', id],
-    queryFn: async () => await EditArticleRequest(id),
+    queryKey: ['get-article', slug],
+    queryFn: async () => await getArticleBySlug(slug),
+    staleTime: Infinity,
   });
 };
 

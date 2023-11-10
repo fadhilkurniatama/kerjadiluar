@@ -43,20 +43,20 @@ const BaseLayout = ({ children }: TBaseLayout) => {
       title: 'User',
       path: '/user',
       icon: <IconUserMenu />,
-      children: [
-        {
-          title: 'Mahasiswa',
-          path: '/user/mahasiswa',
-        },
-        {
-          title: 'Admin',
-          path: '/user/admin',
-        },
-        {
-          title: 'Dosen',
-          path: '/user/dosen',
-        },
-      ],
+      // children: [
+      //   {
+      //     title: 'Mahasiswa',
+      //     path: '/user/mahasiswa',
+      //   },
+      //   {
+      //     title: 'Admin',
+      //     path: '/user/admin',
+      //   },
+      //   {
+      //     title: 'Dosen',
+      //     path: '/user/dosen',
+      //   },
+      // ],
     },
     {
       title: 'Rencana Studi',
@@ -88,46 +88,46 @@ const BaseLayout = ({ children }: TBaseLayout) => {
         },
       ],
     },
-    {
-      title: 'Konsultasi & Layanan',
-      path: '/konsultasi-layanan',
-      icon: <IconKonsulLayanan />,
-      children: [
-        {
-          title: 'Konsultasi',
-          path: '/konsultasi-layanan/konsultasi',
-        },
-        {
-          title: 'Layanan',
-          path: '/konsultasi-layanan/layanan',
-        },
-      ],
-    },
+    // {
+    //   title: 'Konsultasi & Layanan',
+    //   path: '/konsultasi-layanan',
+    //   icon: <IconKonsulLayanan />,
+    //   children: [
+    //     {
+    //       title: 'Konsultasi',
+    //       path: '/konsultasi-layanan/konsultasi',
+    //     },
+    //     {
+    //       title: 'Layanan',
+    //       path: '/konsultasi-layanan/layanan',
+    //     },
+    //   ],
+    // },
     {
       title: 'Sekilas Ilmu',
       path: '/sekilas-ilmu',
       icon: <IconSekilasIlmu />,
     },
-    {
-      title: 'Acara Kampus',
-      path: '/acara-kampus',
-      icon: <IconAcaraKampus />,
-    },
-    {
-      title: 'Penyaluran Kerja',
-      path: '/penyaluran-kerja',
-      icon: <IconSalurKerja />,
-    },
-    {
-      title: 'Ruang Diskusi',
-      path: '/ruang-diskusi',
-      icon: <IconRuangDiskusi />,
-    },
-    {
-      title: 'Perencanaan Karir',
-      path: '/perencanaan-karir',
-      icon: <IconSalurKerja />,
-    },
+    // {
+    //   title: 'Acara Kampus',
+    //   path: '/acara-kampus',
+    //   icon: <IconAcaraKampus />,
+    // },
+    // {
+    //   title: 'Penyaluran Kerja',
+    //   path: '/penyaluran-kerja',
+    //   icon: <IconSalurKerja />,
+    // },
+    // {
+    //   title: 'Ruang Diskusi',
+    //   path: '/ruang-diskusi',
+    //   icon: <IconRuangDiskusi />,
+    // },
+    // {
+    //   title: 'Perencanaan Karir',
+    //   path: '/perencanaan-karir',
+    //   icon: <IconSalurKerja />,
+    // },
   ];
   return (
     <Sidebar dataSidebar={DataSidebar}>

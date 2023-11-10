@@ -8,12 +8,31 @@ import Button from '../../../../components/button/Button';
 import Image from 'next/image';
 import { Modal } from '@kampus-gratis/components/molecules';
 import { RxCross1 } from 'react-icons/rx';
+import {
+  useAccPengajuanAdm,
+  useGetPengjuanAdmDataDiri,
+  useRejectPengajuanAdm,
+} from '../../../../hooks/pengajuan/administrasi/hook';
+import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 
 type CheckboxState = {
   reason: string;
 };
 
-function LihatInformasiModule() {
+type TId = {
+  id: string;
+};
+
+function LihatInformasiModule({ id }: TId) {
+  const { data, refetch, isLoading } = useGetPengjuanAdmDataDiri(id);
+
+  const dataPribadi = data?.data?.biodata;
+  const dataPekerjaan = data?.data?.familial;
+  const dataFile = data?.data?.file;
+  const dataAdm = data?.data?.user_administration;
+
+  const [idUser, setIdUser] = useState('');
+  const [role, setRole] = useState('');
   const [accModal, setAccModal] = useState(false);
   const [rejectModal, setRejectModal] = useState(false);
   const [doneAccModal, setDoneAccModal] = useState(false);
@@ -21,6 +40,10 @@ function LihatInformasiModule() {
   const [checkboxState, setCheckboxState] = useState<CheckboxState>({
     reason: '',
   });
+
+  const { mutate: mutateAcc } = useAccPengajuanAdm();
+  const { mutate: mutateReject } = useRejectPengajuanAdm(idUser, role);
+
   const handleCheckboxChange = (
     checkboxName: keyof CheckboxState,
     value: string
@@ -30,15 +53,31 @@ function LihatInformasiModule() {
       [checkboxName]: value,
     }));
   };
+
   const handleClickDone = () => {
-    setAccModal(false);
-    setDoneAccModal(true);
+    mutateAcc(idUser, {
+      onSuccess: () => {
+        setAccModal(false);
+        setDoneAccModal(true);
+      },
+      onError: (error: any) => {
+        console.error('Error:', error);
+      },
+    });
   };
 
   const handleClickReject = () => {
-    setRejectModal(false);
-    setDoneRejectModal(true);
+    mutateReject(checkboxState, {
+      onSuccess: () => {
+        setRejectModal(false);
+        setDoneRejectModal(true);
+      },
+      onError: (error: any) => {
+        console.error('Error:', error);
+      },
+    });
   };
+
   const LihatInformasiAdmBreadCrumb = [
     {
       name: 'Pengajuan Administrasi',
@@ -46,35 +85,59 @@ function LihatInformasiModule() {
     },
     { name: 'Informasi Data Diri Mahasiswa', link: 'not-routing' },
   ];
+
   return (
     <div>
       <Breadcrumb
         items={LihatInformasiAdmBreadCrumb}
         bgColor="bg-neutral-100"
+        textColor='text-blue-base'
       />
-      <div className="mt-10 mb-5">
-        <PrivateInformation />
-        <JobInformation />
-        <FileInformation />
-      </div>
-      <div className="flex justify-end w-full items-center">
-        <div className="flex gap-3 h-10">
-          <Button
-            onClick={() => setAccModal(true)}
-            plus={false}
-            buttonStyle="flex items-center justify-center bg-success-500 w-full px-5 rounded-[8px] text-white"
+      {isLoading ? (
+        <LoadingSpinner />
+      ) : (
+        <>
+          <div className="mt-10 mb-5">
+            <PrivateInformation dataPribadi={dataPribadi} dataAdm={dataAdm} />
+            <JobInformation dataPekerjaan={dataPekerjaan} />
+            <FileInformation dataFile={dataFile} />
+          </div>
+          <div
+            className={`
+  ${
+    data?.data?.status === 'ACCEPTED' || data?.data?.status === 'REJECTED'
+      ? 'hidden'
+      : 'flex justify-end w-full items-center'
+  }
+`}
           >
-            Setujui
-          </Button>
-          <Button
-            onClick={() => setRejectModal(true)}
-            plus={false}
-            buttonStyle="flex items-center justify-center bg-warning-500 w-full px-3 rounded-[8px] text-white"
-          >
-            Tolak
-          </Button>
-        </div>
-      </div>
+            <div className="flex gap-3 h-10">
+              <Button
+                onClick={() => {
+                  setAccModal(true);
+                  setIdUser(dataAdm?.id as string);
+                }}
+                plus={false}
+                buttonStyle="flex items-center justify-center bg-success-500 w-full px-5 rounded-[8px] text-white"
+              >
+                Setujui
+              </Button>
+              <Button
+                onClick={() => {
+                  setRejectModal(true);
+                  setIdUser(dataAdm?.id as string);
+                  setRole(data?.data?.type as string);
+                }}
+                plus={false}
+                buttonStyle="flex items-center justify-center bg-warning-500 w-full px-3 rounded-[8px] text-white"
+              >
+                Tolak
+              </Button>
+            </div>
+          </div>
+        </>
+      )}
+
       {/* Modal Accept */}
       <Modal lookup={accModal}>
         <div className="flex flex-col gap-y-4 items-center justify-center">
@@ -91,14 +154,16 @@ function LihatInformasiModule() {
           <div className="flex gap-3 w-full h-[40px]">
             <Button
               plus={false}
-              buttonStyle="flex items-center justify-center bg-transparent border-[3px] border-primary-base w-full px-3 rounded-[8px] text-primary-base"
-              onClick={() => setAccModal(false)}
+              buttonStyle="flex items-center justify-center bg-transparent border-[3px] border-blue-base w-full px-3 rounded-[8px] text-blue-base"
+              onClick={() => {
+                setAccModal(false);
+              }}
             >
               Batal
             </Button>
             <Button
               plus={false}
-              buttonStyle="flex items-center justify-center bg-primary-base w-full px-3 rounded-[8px] text-white"
+              buttonStyle="flex items-center justify-center bg-blue-base w-full px-3 rounded-[8px] text-white"
               onClick={handleClickDone}
             >
               Setujui
@@ -168,7 +233,7 @@ function LihatInformasiModule() {
           <div className="w-full flex justify-end">
             <Button
               plus={false}
-              buttonStyle="flex items-center justify-center bg-primary-base w-max h-8 px-3 rounded-[8px] text-white"
+              buttonStyle="flex items-center justify-center bg-blue-base w-max h-8 px-3 rounded-[8px] text-white"
               onClick={handleClickReject}
             >
               Kirim
@@ -197,8 +262,11 @@ function LihatInformasiModule() {
           </h1>
           <Button
             plus={false}
-            buttonStyle="flex items-center justify-center bg-primary-base w-1/2 py-2 px-3 rounded-[8px] text-white"
-            onClick={() => setDoneAccModal(false)}
+            buttonStyle="flex items-center justify-center bg-blue-base w-1/2 py-2 px-3 rounded-[8px] text-white"
+            onClick={() => {
+              setDoneAccModal(false);
+              refetch();
+            }}
           >
             Back
           </Button>
@@ -223,8 +291,11 @@ function LihatInformasiModule() {
           <h1 className="font-bold text-xl">Berhasil Menolak Administrasi</h1>
           <Button
             plus={false}
-            buttonStyle="flex items-center justify-center bg-primary-base w-1/2 py-2 px-3 rounded-[8px] text-white"
-            onClick={() => setDoneRejectModal(false)}
+            buttonStyle="flex items-center justify-center bg-blue-base w-1/2 py-2 px-3 rounded-[8px] text-white"
+            onClick={() => {
+              setDoneRejectModal(false);
+              refetch();
+            }}
           >
             Back
           </Button>

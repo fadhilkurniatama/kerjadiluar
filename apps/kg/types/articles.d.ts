@@ -20,7 +20,7 @@ export type TMetaResponse<T> = {
 };
 
 export type TArticleItem = {
-  id: string;
+  id: string | string;
   title: string;
   content: string;
   thumbnail: string;
@@ -37,7 +37,6 @@ export type TArticleResponse = {
   code: number;
   status: string;
   message: string;
-  data;
   data: {
     data: TArticleItem[];
     page_size: number;

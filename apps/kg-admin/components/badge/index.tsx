@@ -36,7 +36,7 @@ const InputBadge = <T extends FieldValues>({
     defaultValue ? defaultValue : []
   );
   const inputRef = useRef<HTMLInputElement>(null);
-  console.log(items);
+  // console.log(items);
 
   useEffect(() => {
     setItems(defaultValue ? defaultValue : []);

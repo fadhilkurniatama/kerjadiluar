@@ -122,7 +122,7 @@ const ProgramKonversiModule = () => {
           <p className="font-semibold text-xs md:text-sm">
             Untuk melihat riwayat permintaan Konversi
           </p>
-          <Link href={'#'}>
+          <Link href={'/konversi/program/riwayat-konversi'}>
             <p className="font-semibold text-xs md:text-sm text-blue-base pl-1">
               Klik Disini
             </p>

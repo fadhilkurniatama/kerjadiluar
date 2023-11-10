@@ -99,7 +99,7 @@ export const ArticleModule: FC = (): ReactElement => {
             Artikel
           </Button>
           <Searchbar
-            placeholder="Cari Mahasiswa"
+            placeholder="Cari Artikel"
             onChange={handleSearch}
             value={searchQuery}
           />

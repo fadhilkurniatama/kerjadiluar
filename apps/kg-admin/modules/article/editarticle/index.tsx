@@ -260,15 +260,19 @@ export const EditArticleModule: FC = (): ReactElement => {
                 defaultValue={'test'}
                 control={control}
                 render={({ field }) => (
-                  <FroalaEditor
-                    model={field?.value}
-                    onModelChange={field.onChange}
-                    config={{
-                      placeholderText: 'Masukkan isi artikel',
-                      charCounterCount: false,
-                      heightMin: 200,
-                    }}
+                  <textarea
+                    {...field}
+                    className="w-full h-44 outline-none border-1 border-solid shadow-md border-black focus:outline-none text-[#000] text-sm"
                   />
+                  // <FroalaEditor
+                  //   model={field?.value}
+                  //   onModelChange={field.onChange}
+                  //   config={{
+                  //     placeholderText: 'Masukkan isi artikel',
+                  //     charCounterCount: false,
+                  //     heightMin: 200,
+                  //   }}
+                  // />
                 )}
               />
               {errors?.content && <p>{errors?.content?.message}</p>}

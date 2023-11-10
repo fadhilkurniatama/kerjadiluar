@@ -32,5 +32,7 @@ export const config = {
     '/semua-fitur',
     '/semua-fitur/:path*',
     '/penyaluran-kerja',
+    '/konversi',
+    '/konversi/:path*',
   ],
 };

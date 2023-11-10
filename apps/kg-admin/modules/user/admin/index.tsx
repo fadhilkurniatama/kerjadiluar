@@ -16,7 +16,12 @@ export const AdminData: FC = (): ReactElement => {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const searchParams = useSearchParams();
   const page = searchParams.get('page') || '1';
-  const { data, isLoading } = useUser(Number(page), 10, searchQuery, 'ADMIN');
+  const { data, isLoading, refetch } = useUser(
+    Number(page),
+    10,
+    searchQuery,
+    'ADMIN'
+  );
   const { getDeleteStatus, setDeleteStatus } = usePopupDelete();
   console.log(data);
   const handleEditUser = () => {
@@ -33,6 +38,11 @@ export const AdminData: FC = (): ReactElement => {
       link: '/user/admin',
     },
   ];
+
+  const handleSearch = (e: any) => {
+    setSearchQuery(e.target.value);
+    refetch();
+  };
   const handlePageChange = async (page: number) => {
     window.scrollTo(0, 0);
 
@@ -50,7 +60,7 @@ export const AdminData: FC = (): ReactElement => {
           >
             <span className="text-[20px] pr-3">+</span> Pengguna
           </Button>
-          <Searchbar placeholder="Cari Pengguna" onChange={() => ''} />
+          <Searchbar placeholder="Cari Pengguna" onChange={handleSearch} />
         </div>
       </div>
       <div className="bg-white rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.12)] p-3">

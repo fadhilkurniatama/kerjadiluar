@@ -20,6 +20,10 @@ export const validationSchemaRegister = z
     password_confirmation: z
       .string()
       .min(1, { message: 'Konfirmasi kata sandi harus diisi' }),
+    term_and_condition: z.boolean().refine((data) => data, {
+      message:
+        'Anda harus menyetujui syarat dan ketentuan serta kebijakan privasi',
+    }),
   })
   .refine((data) => data.password === data.password_confirmation, {
     message: 'Konfirmasi kata sandi tidak valid',

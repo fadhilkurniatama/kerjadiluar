@@ -3,6 +3,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   Button,
+  Checkbox,
   DashedText,
   LoadingSpinner,
   TextField,
@@ -45,6 +46,7 @@ export const RegisterModule: FC = () => {
       full_name: '',
       password: '',
       password_confirmation: '',
+      term_and_condition: false,
     },
   });
 
@@ -52,23 +54,33 @@ export const RegisterModule: FC = () => {
   const { mutate, isLoading } = useRegister();
 
   const onSubmit = handleSubmit((data) => {
-    mutate(data, {
-      onSuccess: () => {
-        request(
-          {
-            email: data.email,
-          },
-          {
-            onSuccess: () => {
-              setPopupOtp(true);
+    const { email, full_name, password, password_confirmation } = data;
+
+    mutate(
+      {
+        email,
+        full_name,
+        password,
+        password_confirmation,
+      },
+      {
+        onSuccess: () => {
+          request(
+            {
+              email: data.email,
             },
-          }
-        );
-      },
-      onError: (e) => {
-        setError(e.response?.data.message as string);
-      },
-    });
+            {
+              onSuccess: () => {
+                setPopupOtp(true);
+              },
+            }
+          );
+        },
+        onError: (e) => {
+          setError(e.response?.data.message as string);
+        },
+      }
+    );
   });
 
   const onGoogleLogin = async () => {
@@ -132,6 +144,39 @@ export const RegisterModule: FC = () => {
             status={errors.password_confirmation ? 'error' : 'none'}
             message={errors.password_confirmation?.message}
           />
+          <div className=" w-full">
+            <hr className="w-full h-px bg-[#D9D9D9] border-0 dark:bg-gray-700" />
+            <div className="my-2">
+              <Checkbox
+                variant="lg"
+                control={control}
+                name="term_and_condition"
+                label="Syarat & Ketentuan serta Kebijakan Privasi"
+                status={errors.term_and_condition ? 'error' : 'none'}
+                message={errors.term_and_condition?.message}
+                required
+              />
+              <p className="text-gray-600 text-sm">
+                Setujui{' '}
+                <Link
+                  className="underline"
+                  target="_blank"
+                  href={'/syarat-ketentuan'}
+                >
+                  Syarat & Ketentuan{' '}
+                </Link>{' '}
+                serta{' '}
+                <Link
+                  className="underline"
+                  target="_blank"
+                  href={'/kebijakan-privasi'}
+                >
+                  Kebijakan Privasi
+                </Link>{' '}
+                Berikut! untuk melanjutkan pendaftaran.
+              </p>
+            </div>
+          </div>
           <div className="flex flex-col my-4">
             <Button
               type="submit"

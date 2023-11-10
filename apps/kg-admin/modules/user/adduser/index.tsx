@@ -2,31 +2,32 @@ import React, { FC, ReactElement } from 'react';
 import { TextField } from '../../../../../libs/components/atoms/src/inputs/text/index';
 import { Button, SelectField } from '@kampus-gratis/components/atoms';
 import { useForm } from 'react-hook-form';
-import { validationAddUserByRole } from 'apps/kg-admin/config/validation/user';
+import { validationAddUserByRole } from '../../../config/validation/user';
 import { z } from 'zod';
 import { useRouter } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
 import { useAddUser } from '../../../hooks/user/addUser/hook';
+import { useAllRole } from '../../../hooks/user/addUser/getRoleId/hook';
+import { toast } from 'react-toastify';
 
 const AddUser: FC = (): ReactElement => {
-  const DummyRole = [
-    {
-      value: 'ADMIN',
-      label: 'Admin',
-    },
-    {
-      value: 'DOSEN',
-      label: 'Dosen',
-    },
-    {
-      value: 'MAHASISWA',
-      label: 'Mahasiswa',
-    },
-  ];
+  const { data } = useAllRole();
+  console.log(data?.data);
+  type TNameRoles = {
+    id: string | string[];
+    name: string | string[];
+  };
+  const roleData = data?.data?.map((item: TNameRoles) => {
+    return {
+      value: item.id,
+      label: item.name,
+    };
+  });
+
   type validationSchema = z.infer<typeof validationAddUserByRole>;
   const router = useRouter();
   const queryClient = useQueryClient();
-  const { mutate, isLoading } = useAddUser();
+  const { mutate } = useAddUser();
 
   const {
     control,
@@ -39,20 +40,27 @@ const AddUser: FC = (): ReactElement => {
       full_name: '',
       email: '',
       password: '',
-      password_confirmation: '',
-      role: '',
+      // password_confirmation: '',
+      role_id: '',
     },
   });
 
   const onSubmit = handleSubmit(async (data) => {
+    const formData = new FormData();
+    formData.append('full_name', data.full_name);
+    formData.append('email', data.email);
+    formData.append('role_id', data.role_id);
+    formData.append('password', data.password);
     console.log(data);
     try {
       mutate(data, {
         onSuccess: () => {
           queryClient.invalidateQueries(['get-all-user']);
+          toast.success('Berhasil Menambah User');
           // setOptionOpen(false);
           reset();
-          console.log(data);
+          router.back();
+          console.log('Sukses membuat user');
         },
       });
     } catch (err) {
@@ -112,30 +120,30 @@ const AddUser: FC = (): ReactElement => {
                   required
                 />
               </div>
-              <div className="py-4 px-4 space-y-3 w-full">
+              {/* <div className="py-4 px-4 space-y-3 w-full">
                 <TextField
                   variant="md"
                   control={control}
                   className="outline outline-none focus:outline-none !border-2 !border-grey-200"
                   type="password"
-                  label={'Password'}
+                  label={'Password Confirmation'}
                   name="password_confirmation"
                   placeholder={'Masukkan Password'}
                   status={errors.password_confirmation ? 'error' : undefined}
                   message={errors.password_confirmation?.message}
                   required
                 />
-              </div>
+              </div> */}
               <div className="py-4 px-4 space-y-3 w-full">
                 <SelectField
-                  placeholder="Pilih pendidikan terakhir"
+                  placeholder="Pilih Role"
                   control={control}
-                  label="Pendidikan Terakhir"
-                  name="role"
+                  label="Role"
+                  name="role_id"
                   required={true}
-                  options={DummyRole}
+                  options={roleData as any}
                   variant={'md'}
-                  error={errors.role?.message}
+                  error={errors.role_id?.message}
                   styletext="!text-black text-[10px]"
                 />
               </div>

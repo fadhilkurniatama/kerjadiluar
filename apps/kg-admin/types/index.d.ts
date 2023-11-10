@@ -231,22 +231,27 @@ export interface TUserDataResponse {
   code: number;
   status: string;
   message: string;
-  data: TUsersItem[];
-  meta: Meta;
-}
-
-export interface TUsersItem {
-  id: string;
-  full_name: string;
-  user_name?: string;
-  email: string;
-  email_verified_at?: string;
-  avatar?: string;
-  gender: string | null;
-  phone_number: string | null;
-  role: string;
-  created_at: string;
-  updated_at: string;
+  data: {
+    users: [
+      {
+        id: string;
+        full_name: string;
+        user_name?: string;
+        email: string;
+        email_verified_at?: string;
+        avatar?: string;
+        gender: string | null;
+        phone_number: string | null;
+        role: string;
+        created_at: string;
+        updated_at: string;
+      }
+    ];
+    page_size: number;
+    total_data: number;
+    current_page: number;
+    max_page: number;
+  };
 }
 
 export interface Meta {
@@ -299,22 +304,69 @@ type TMetaItem = {
 //   updated_at: string;
 // };
 
-export type TUserDataById = {
-  data: {
-    user: {
-      id: string | string[];
-      email: string;
-      full_name: string;
-      user_name: string;
-      avatar: string;
-      gender: string;
-      phone_number: string;
-      email_verified_at: string;
-      role: string;
-      created_at: string;
-      updated_at: string;
-    };
-  };
-};
+export interface TUserDataById {
+  code: number;
+  status: string;
+  message: string;
+  data: Data;
+}
+
+export interface Data {
+  user: User;
+  id: string;
+  user_id: string;
+  status: string;
+  type: string;
+  reason: any;
+  action_by: any;
+  biodata: Biodata;
+  familial: Familial;
+  file: any;
+}
+
+export interface User {
+  id: string;
+  email: string | string[];
+  full_name: string;
+  user_name: string;
+  avatar: any;
+  gender: string;
+  phone_number: string;
+  email_verified_at: string;
+  created_at: string;
+  updated_at: string;
+  deleted_at: any;
+}
+
+export interface Biodata {
+  id: string;
+  administration_id: string;
+  full_name: string;
+  gender: string;
+  phone_number: string;
+  birthdate: string;
+  birthplace: string;
+  address: string;
+  last_education: string;
+  nim: string;
+  university: string;
+  major: string;
+  semester: number;
+}
+
+export interface Familial {
+  id: string;
+  administration_id: string;
+  father_name: string;
+  father_occupation: string;
+  father_salary: string;
+  mother_name: string;
+  mother_occupation: string;
+  mother_salary: string;
+  self_salary: string;
+  self_occupation: string;
+  live_with: string;
+  tuition_payer: string;
+}
 
 // export type TUserDataResponseById = TMetaResponseSingle<TUserDataById>;

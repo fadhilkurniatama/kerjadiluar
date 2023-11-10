@@ -7,7 +7,7 @@ export const addUserRequest = async (
 ): Promise<TAddUserPaylod> => {
   const { data } = await api({
     method: 'put',
-    url: 'v1/profile/create',
+    url: 'v1/admin/users/create',
     headers: {
       'Content-Type': 'multipart/form-data',
     },

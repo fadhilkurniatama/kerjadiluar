@@ -10,5 +10,6 @@ export const useAllRole = (): UseQueryResult<
   return useQuery({
     queryKey: ['role-user'],
     queryFn: async () => await getAllRole(),
+    staleTime: Infinity,
   });
 };

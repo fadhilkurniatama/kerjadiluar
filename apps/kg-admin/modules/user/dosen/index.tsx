@@ -8,7 +8,9 @@ import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { usePopupDelete } from '../../../hooks/user/deleteuser/hook';
 import Junk from '../../../public/assets/ic-junk.svg';
 import { PopupModal } from '../../../components/popup';
-import { TUsersItem } from '../type';
+import Breadcrumb from '../../../components/breadcrumb/Breadcrumb';
+import Searchbar from '../../../components/searchbar/Searchbar';
+import Pagination from '../../../components/pagination';
 
 export const DosenData: FC = (): ReactElement => {
   const { getDeleteStatus, setDeleteStatus } = usePopupDelete();
@@ -22,8 +24,36 @@ export const DosenData: FC = (): ReactElement => {
   const handleEdituser = () => {
     router.push('/user/edituser');
   };
+  const userAdminPageBC = [
+    {
+      name: 'User',
+      link: 'not-routing',
+    },
+    {
+      name: 'Dosen',
+      link: '/user/dosen',
+    },
+  ];
+  const handlePageChange = async (page: number) => {
+    window.scrollTo(0, 0);
+
+    router.push(`/user/dosen?page=${page}`);
+  };
   return (
     <Fragment>
+      <div className="flex justify-between mb-10">
+        <Breadcrumb items={userAdminPageBC} />
+        <div className="flex">
+          <Button
+            type="button"
+            className="flex items-center place-items-center justify-center bg-blue-base w-full px-3 rounded text-white"
+            onClick={() => router.push('/user/tambah-user')}
+          >
+            <span className="text-[20px] pr-3">+</span> Pengguna
+          </Button>
+          <Searchbar placeholder="Cari Pengguna" onChange={() => ''} />
+        </div>
+      </div>
       <div className="bg-white rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.12)] p-3">
         {isLoading ? (
           <LoadingSpinner />
@@ -38,7 +68,7 @@ export const DosenData: FC = (): ReactElement => {
             </tr>
             {data?.data?.users.map((user: any, i: number) => (
               <tr key={user.id}>
-                <td>{i + 1}</td>
+                <td>{i + 1 + (Number(page) - 1) * 10}</td>
                 <td>{user.full_name}</td>
                 <td>{user.role.toLowerCase()}</td>
                 <td>{user.email}</td>
@@ -56,6 +86,11 @@ export const DosenData: FC = (): ReactElement => {
             ))}
           </Table>
         )}
+        <Pagination
+          currentPage={Number(page)}
+          totalPages={Number(data?.data?.max_page)}
+          onPageChange={handlePageChange}
+        />
       </div>
       <PopupModal
         icon={Junk}

@@ -1,10 +1,14 @@
-import { UseMutationResult, useMutation } from '@tanstack/react-query';
+import { UseQueryResult, useQuery } from '@tanstack/react-query';
+import { TMetaErrorResponse } from '../../../../types/Meta';
 import { TGetRolesId } from './type';
 import { getAllRole } from './request';
 
-export const useAddUser = (): UseMutationResult<TGetRolesId> => {
-  return useMutation({
-    mutationKey: ['role-user'],
-    mutationFn: async () => await getAllRole(),
+export const useAllRole = (): UseQueryResult<
+  TGetRolesId,
+  TMetaErrorResponse
+> => {
+  return useQuery({
+    queryKey: ['role-user'],
+    queryFn: async () => await getAllRole(),
   });
 };

@@ -6,7 +6,7 @@ export const addUserRequest = async (
   payload: TAddUserPaylod | unknown
 ): Promise<TAddUserPaylod> => {
   const { data } = await api({
-    method: 'put',
+    method: 'post',
     url: 'v1/admin/users/create',
     headers: {
       'Content-Type': 'multipart/form-data',

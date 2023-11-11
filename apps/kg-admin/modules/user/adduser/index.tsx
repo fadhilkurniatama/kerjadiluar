@@ -20,7 +20,18 @@ const AddUser: FC = (): ReactElement => {
   const roleData = data?.data?.map((item: TNameRoles) => {
     return {
       value: item.id,
-      label: item.name,
+      label:
+        item.name == 'ADMIN'
+          ? 'Admin'
+          : item.name == 'TEACHER'
+          ? 'Dosen'
+          : item.name == 'STUDENT'
+          ? 'Mahasiswa'
+          : item.name == 'PARTNER'
+          ? 'Partner'
+          : item.name == 'KG_MENTOR'
+          ? 'Mentor'
+          : (item.name = 'EMPLOYEE' ? 'Karyawan' : 'GUEST'),
     };
   });
 
@@ -46,16 +57,11 @@ const AddUser: FC = (): ReactElement => {
   });
 
   const onSubmit = handleSubmit(async (data) => {
-    const formData = new FormData();
-    formData.append('full_name', data.full_name);
-    formData.append('email', data.email);
-    formData.append('role_id', data.role_id);
-    formData.append('password', data.password);
     console.log(data);
     try {
       mutate(data, {
         onSuccess: () => {
-          queryClient.invalidateQueries(['get-all-user']);
+          queryClient.invalidateQueries(['create-user']);
           toast.success('Berhasil Menambah User');
           // setOptionOpen(false);
           reset();

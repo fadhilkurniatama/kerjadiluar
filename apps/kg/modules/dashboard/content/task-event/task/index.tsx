@@ -42,6 +42,7 @@ export const TaskSection: FC = (): ReactElement => {
             pagination={true}
             modules={[Pagination]}
             className="mySwiper relative"
+            wrapperClass=" pt-5"
           >
             {assignments?.map((assignment, index) => {
               const subjectName = assignment.subject_name;
@@ -49,7 +50,7 @@ export const TaskSection: FC = (): ReactElement => {
               const sessionId = assignment.assignment_session_id;
               return (
                 <SwiperSlide key={index}>
-                  <div key={index} className="">
+                  <div key={index} className="px-3">
                     <section className="text-neutral-900 mb-4 flex flex-col w-full">
                       <h1 className="text-lg font-bold w-fit">Penugasan</h1>
                       <p className="text-sm text-neutral-500 w-fit">
@@ -97,7 +98,7 @@ export const TaskSection: FC = (): ReactElement => {
                       </Link>
                       <div
                         style={{ color: 'red' }}
-                        className="text-red-500 lg:justify-end flex items-center gap-2 text-xs lg:text-sm w-52"
+                        className="text-red-500 lg:justify-end  flex items-center gap-2 text-xs lg:text-sm w-52"
                       >
                         <AiFillWarning className="text-lg" />
                         <h1 className="text-sm">

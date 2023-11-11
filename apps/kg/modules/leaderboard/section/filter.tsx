@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import moduleFour from '../assets/module-four.svg';
 import Image from 'next/image';
+import { RxSlider } from 'react-icons/rx';
 import {
   useGetLeaderboard,
   useFilteredData,
@@ -64,7 +65,7 @@ export const Filter: React.FC = () => {
       onClick={() => setOpen(!open)}
     >
       <div className="my-auto flex justify-center md:gap-[10px] gap-[4px] items-center">
-        <Image src={moduleFour} alt="image" className="md:w-[30px] w-[20px]" />
+        <RxSlider color="#106FA4" size={20} />
         <p className="text-[#106FA4] md:text-[14px] text-[10px] dark:text-white">
           Filter
         </p>

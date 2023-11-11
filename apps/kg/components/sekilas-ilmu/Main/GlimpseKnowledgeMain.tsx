@@ -105,7 +105,6 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
   const handlePageFavoriteChange = async (page: number) => {
     window.scrollTo(0, 0);
     const { data } = await refetchFavorite();
-
     router.push(`/sekilas-ilmu/favorite?page=${page}`);
   };
 

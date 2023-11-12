@@ -31,7 +31,11 @@ const AddUser: FC = (): ReactElement => {
           ? 'Partner'
           : item.name == 'KG_MENTOR'
           ? 'Mentor'
-          : (item.name = 'EMPLOYEE' ? 'Karyawan' : 'GUEST'),
+          : item.name == 'EMPLOYEE'
+          ? 'Karyawan'
+          : item.name == 'GUEST'
+          ? 'Guest'
+          : item.name,
     };
   });
 

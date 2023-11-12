@@ -24,6 +24,7 @@ export const DayView: FC<Component> = ({ data, currentDate, onClick }) => {
         <div className="flex ">
           {timeSlots.map((time, index) => (
             <div
+              style={{ height: '3000px' }}
               key={index}
               className={`${
                 index === 0
@@ -32,7 +33,7 @@ export const DayView: FC<Component> = ({ data, currentDate, onClick }) => {
                   ? ''
                   : 'border-r-2 border-gray-300 '
               }
-              h-[1200px] pb-5
+             pb-5
               flex flex-col gap-5 justify-center items-center w-[80px]`}
             >
               <div>{time}</div>

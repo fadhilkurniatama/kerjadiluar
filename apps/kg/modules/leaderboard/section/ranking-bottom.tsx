@@ -1,21 +1,31 @@
 import Image from 'next/image';
 import Avatar from '../assets/avatar.svg';
-import React, { FC, Fragment, ReactElement } from 'react';
+import React, { FC, Fragment, ReactElement, useState } from 'react';
 import {
   usePopupProfilLeaderboard,
   usePopupGetUser,
   useFilteredData,
 } from '../../../hooks/leaderboard/hook';
+import { Pagination } from '@kampus-gratis/components/molecules';
 
 import PopupProfil from '../components/popup-profil';
 
-export const RankingSection: FC = (): ReactElement => {
+interface RankingBottomProps {
+  currentPage: number;
+  itemsPerPage: number;
+}
+
+export const RankingSection: FC<RankingBottomProps> = ({
+  currentPage,
+  itemsPerPage,
+}): ReactElement => {
   const { setPopupLeaderboardStatus, getPopupLeaderboardStatus } =
     usePopupProfilLeaderboard();
   const { setPopupUser, getPopupUser } = usePopupGetUser();
   const { getFilteredData } = useFilteredData();
-
   const getRank = getFilteredData?.data;
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const endIndex = startIndex + itemsPerPage;
 
   return (
     <div className="relative lg:-top-56 md:-top-44 -top-36 ">
@@ -24,7 +34,9 @@ export const RankingSection: FC = (): ReactElement => {
           ?.sort((a: any, b: any) => {
             return b?.author?.poin - a?.author?.poin;
           })
+          .slice(startIndex, endIndex)
           .map((x: any, index: any) => {
+            const rowNumber = index + 1 + (currentPage - 1) * itemsPerPage;
             return (
               index >= 3 && (
                 <Fragment key={index}>
@@ -33,7 +45,7 @@ export const RankingSection: FC = (): ReactElement => {
                       <div className="w-full bg-white flex justify-between dark:border-b-[#222529] border-b-[#F5F5F5] border-b-2 px-[20px] rounded-[8px]">
                         <div className="flex items-center md:gap-[30px] gap-5 lg:gap-[30px] p-2">
                           <h1 className="font-[600] lg:text-[16px] text-[20px]">
-                            {index + 1}
+                            {rowNumber}
                           </h1>
                           <Image
                             src={

@@ -39,12 +39,13 @@ export const EventSection: FC = (): ReactElement => {
             pagination={true}
             modules={[Pagination]}
             className="mySwiper relative"
+            wrapperClass="pt-2"
           >
             {events?.map((event, index) => {
               const idEvent = event?.id;
               return (
                 <SwiperSlide key={index}>
-                  <div className="h-full flex flex-col justify-between">
+                  <div className="h-full flex flex-col justify-evenly">
                     <section>
                       <section className="text-neutral-900 mb-4 flex flex-col w-full">
                         <h1 className="text-lg font-bold text-neutral-900 w-fit">
@@ -133,7 +134,7 @@ export const EventSection: FC = (): ReactElement => {
           </Swiper>
         </div>
       ) : (
-        <div className="bg-primary-500/10 flex items-center justify-center dark:bg-[#1B1E21] p-7 rounded-md shadow-sm w-full">
+        <div className="bg-primary-500/10 flex  items-center justify-center dark:bg-[#1B1E21] p-7 rounded-md shadow-sm w-full">
           <section className="flex flex-col items-center">
             <div className="">
               <Image

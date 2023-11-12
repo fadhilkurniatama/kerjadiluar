@@ -42,7 +42,7 @@ const AddUser: FC = (): ReactElement => {
   type validationSchema = z.infer<typeof validationAddUserByRole>;
   const router = useRouter();
   const queryClient = useQueryClient();
-  const { mutate } = useAddUser();
+  const { mutate, isLoading } = useAddUser();
 
   const {
     control,
@@ -65,6 +65,8 @@ const AddUser: FC = (): ReactElement => {
     try {
       mutate(data, {
         onSuccess: () => {
+          console.log(data);
+
           queryClient.invalidateQueries(['create-user']);
           toast.success('Berhasil Menambah User');
           // setOptionOpen(false);
@@ -170,9 +172,10 @@ const AddUser: FC = (): ReactElement => {
               <Button
                 type="submit"
                 className="px-10 py-3 rounded bg-primary-500 text-[#ffff] hover:bg-primary-600"
+                onClick={onSubmit}
                 disabled={!isValid}
               >
-                Tambah Pengguna
+                {isLoading ? 'Sedang Menambahkan...' : <h1>Tambah Pengguna</h1>}
               </Button>
             </div>
           </form>

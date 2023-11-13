@@ -46,9 +46,11 @@ export const Checkbox = <T extends FieldValues>({
         />
         {props.label} {props.required && '*'}
       </label>
-      <div className="flex flex-col items-start w-full gap-x-1">
-        <span className={`${messageStatus} text-xs`}>{props.message}</span>
-      </div>
+      {props.message && (
+        <div className="flex flex-col items-start w-full gap-x-1">
+          <span className={`${messageStatus} text-xs`}>{props.message}</span>
+        </div>
+      )}
     </>
   );
 };

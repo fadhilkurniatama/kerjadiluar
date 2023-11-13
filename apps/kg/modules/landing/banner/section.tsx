@@ -17,7 +17,7 @@ const BannerSection: FC = () => {
     <section className="flex flex-col py-10 w-full px-2 md:px-8 justify-center">
       <div className="">
         <Swiper
-          slidesPerView={2}
+          slidesPerView={1}
           spaceBetween={0}
           centeredSlides={false}
           autoplay={{

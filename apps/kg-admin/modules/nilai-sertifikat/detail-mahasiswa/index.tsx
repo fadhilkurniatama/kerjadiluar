@@ -46,7 +46,7 @@ export const DetailMahasiswaModule = () => {
     () => {
       setOption((prev) => ({ ...prev, search: deb, page: 1 }));
       router.replace(
-        `/nilai-sertifikat/nilai/detail-nilai/${nameMhs}/${idMhs}?page=1&search=${deb}`
+        `/nilai/detail-nilai/${nameMhs}/${idMhs}?page=1&search=${deb}`
       );
     },
     [deb],
@@ -61,53 +61,45 @@ export const DetailMahasiswaModule = () => {
 
   const handlePageChange = async (page: number) => {
     setOption((prev) => ({ ...prev, page: page }));
-    router.push(
-      `/nilai-sertifikat/nilai/detail-nilai/${nameMhs}/${idMhs}?page=${page}`
-    );
+    router.push(`/nilai/detail-nilai/${nameMhs}/${idMhs}?page=${page}`);
   };
   const items = [
     {
-      name: 'Rencana Studi',
-      link: '/nilai-sertifikat/nilai',
+      name: 'Nilai',
+      link: '/nilai',
     },
     {
       name: Name,
-      link: `/nilai-sertifikat/nilai/detail-nilai/${nameMhs}/${idMhs}`,
+      link: `/nilai/detail-nilai/${nameMhs}/${idMhs}`,
     },
   ];
   const columns = [
     {
       header: 'No',
       className:
-        'w-[20px]  text-[16px] text-neutral-500 font-semibold h-10 border-b-2 rounded-t-sm',
+        'w-[20px]  text-[12px] text-neutral-500 font-semibold h-10 border-b-2 rounded-t-sm',
     },
     {
       header: 'Mata Kuliah',
       className:
-        'text-center text-neutral-500 border-b-2 text-[16px] font-semibold',
+        'text-center text-neutral-500 border-b-2 text-[12px] font-semibold',
       sort_by: 'nik',
     },
     {
       header: 'Nilai',
       sort_by: 'name',
-      className: 'border-b-2 text-neutral-500 text-[16px] font-semibold',
+      className: 'border-b-2 text-neutral-500 text-[12px] font-semibold',
     },
     {
       header: 'IP Semester',
-      className: 'border-b-2 text-neutral-500 text-[16px] font-semibold',
+      className: 'border-b-2 text-neutral-500 text-[12px] font-semibold',
     },
     {
       header: 'Keterangan',
       className:
-        'border-b-2 text-neutral-500 text-[16px] font-semibold rounded-t-sm',
-    },
-    {
-      header: 'Actions',
-      className:
-        'border-b-2 text-neutral-500 text-[16px] font-semibold rounded-t-sm',
+        'border-b-2 text-neutral-500 text-[12px] font-semibold rounded-t-sm',
     },
   ];
-  const data = FakeDummyData;
   return (
     <>
       <div className="flex flex-col gap-5 h-full">
@@ -122,42 +114,36 @@ export const DetailMahasiswaModule = () => {
             className="rounded-md border-5 w-full"
           >
             {Matakuliah?.data?.subjects?.map((data: any, index: number) => {
+              const rowNumber = index + 1 + (page - 1) * option.limit;
               return (
                 <tr key={index} className="border-b">
                   <td className="text-center">
-                    <div className="flex text-neutral-500 justify-center text-[16px] font-semibold items-center py-1">
-                      {index + 1}
+                    <div className="flex text-neutral-500 justify-center text-[12px] font-semibold items-center py-1">
+                      {rowNumber}
                     </div>
                   </td>
                   <td>
-                    <div className="flex text-neutral-500 justify-center text-[16px] font-semibold items-center py-1">
+                    <div className="flex text-neutral-500 justify-center text-[12px] font-semibold items-center py-1">
                       {data.name}
                     </div>
                   </td>
                   <td>
-                    <div className="flex text-primary-500 justify-center text-[16px] font-semibold items-center py-1">
+                    <div className="flex text-primary-500 justify-center text-[12px] font-semibold items-center py-1">
                       <a
-                        href={`/nilai-sertifikat/nilai/detail-nilai/${nameMhs}/${idMhs}/${data.name}/${data.id}`}
+                        href={`/nilai/detail-nilai/${nameMhs}/${idMhs}/${data.name}/${data.id}`}
                       >
                         Lihat Nilai
                       </a>
                     </div>
                   </td>
                   <td>
-                    <div className="flex text-neutral-500 justify-center text-[16px] font-semibold items-center py-1">
+                    <div className="flex text-neutral-500 justify-center text-[12px] font-semibold items-center py-1">
                       {data.score_gpa}
                     </div>
                   </td>
                   <td>
-                    <div className="flex text-neutral-500 text-[16px] font-semibold justify-center items-center py-1">
+                    <div className="flex text-neutral-500 text-[12px] font-semibold justify-center items-center py-1">
                       {data.status}
-                    </div>
-                  </td>
-                  <td>
-                    <div className="flex text-neutral-500  justify-center items-center py-1">
-                      <button className="p-2 bg-gray-200 rounded-full">
-                        <BsPencilFill size={17} color="orange" />
-                      </button>
                     </div>
                   </td>
                 </tr>

@@ -20,14 +20,29 @@ const AddUser: FC = (): ReactElement => {
   const roleData = data?.data?.map((item: TNameRoles) => {
     return {
       value: item.id,
-      label: item.name,
+      label:
+        item.name == 'ADMIN'
+          ? 'Admin'
+          : item.name == 'TEACHER'
+          ? 'Dosen'
+          : item.name == 'STUDENT'
+          ? 'Mahasiswa'
+          : item.name == 'PARTNER'
+          ? 'Partner'
+          : item.name == 'KG_MENTOR'
+          ? 'Mentor'
+          : item.name == 'EMPLOYEE'
+          ? 'Karyawan'
+          : item.name == 'GUEST'
+          ? 'Guest'
+          : item.name,
     };
   });
 
   type validationSchema = z.infer<typeof validationAddUserByRole>;
   const router = useRouter();
   const queryClient = useQueryClient();
-  const { mutate } = useAddUser();
+  const { mutate, isLoading } = useAddUser();
 
   const {
     control,
@@ -46,16 +61,13 @@ const AddUser: FC = (): ReactElement => {
   });
 
   const onSubmit = handleSubmit(async (data) => {
-    const formData = new FormData();
-    formData.append('full_name', data.full_name);
-    formData.append('email', data.email);
-    formData.append('role_id', data.role_id);
-    formData.append('password', data.password);
     console.log(data);
     try {
       mutate(data, {
         onSuccess: () => {
-          queryClient.invalidateQueries(['get-all-user']);
+          console.log(data);
+
+          queryClient.invalidateQueries(['create-user']);
           toast.success('Berhasil Menambah User');
           // setOptionOpen(false);
           reset();
@@ -160,9 +172,10 @@ const AddUser: FC = (): ReactElement => {
               <Button
                 type="submit"
                 className="px-10 py-3 rounded bg-primary-500 text-[#ffff] hover:bg-primary-600"
+                onClick={onSubmit}
                 disabled={!isValid}
               >
-                Tambah Pengguna
+                {isLoading ? 'Sedang Menambahkan...' : <h1>Tambah Pengguna</h1>}
               </Button>
             </div>
           </form>

@@ -60,8 +60,33 @@ export const SelfRankingSection: FC = (): ReactElement => {
           </div>
         </div>
       ) : (
-        <div className="flex items-center gap-[30px] p-2">
-          <p>No ranking data available.</p>
+        <div className="flex lg:px-[56px] px-3 mt-[15px]">
+          <div className="drop-shadow-[0_0_15px_rgba(0,0,0,0.25)] w-full bg-white flex justify-between dark:border-b-[#222529] border-b-[#F5F5F5] border-b-2 px-[20px] rounded-[8px]">
+            <div className="flex items-center gap-[30px] p-2">
+              <h1 className="font-[400] lg:text-[24px] text-[20px]">?</h1>
+              <Image
+                src="/images/dashboard/emptyMatkul.svg"
+                width={30}
+                height={30}
+                alt="avatar"
+                className="w-[56px] h-[56px] rounded-full overflow-hidden cursor-pointer object-cover"
+                onClick={openUserPopup}
+              />
+              <div className="flex flex-col">
+                <h1 className="font-[600] sm: font-bold text-primary-600 lg:text-[18px] text-[12px]">
+                  Belum Memiliki Peringkat
+                </h1>
+                <h1 className="font-[600] sm: font-bold lg:text-[18px] text-[12px]">
+                  Harap Isi Administrasi
+                </h1>
+              </div>
+            </div>
+            <div className="flex items-center">
+              <h1 className="font-[600] font-bold lg:text-[16px] text-[12px] text-primary-600">
+                0 Poin
+              </h1>
+            </div>
+          </div>
         </div>
       )}
     </div>

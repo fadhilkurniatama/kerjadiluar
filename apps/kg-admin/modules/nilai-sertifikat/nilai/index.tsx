@@ -30,7 +30,7 @@ export const NilaiModule = () => {
   const [option, setOption] = useState({
     page: page,
     search: '',
-    limit: 3,
+    limit: 10,
     sort_by: '',
   });
   const [deb, setDeb] = useState('');
@@ -41,9 +41,7 @@ export const NilaiModule = () => {
   useDebounce(
     () => {
       setOption((prev) => ({ ...prev, search: deb, page: 1 }));
-      router.replace(
-        `/nilai-sertifikat/nilai?page=${option.page}&search=${deb}`
-      );
+      router.replace(`/nilai?page=${option.page}&search=${deb}`);
     },
     [deb],
     1000
@@ -55,39 +53,34 @@ export const NilaiModule = () => {
   );
   const handlePageChange = async (page: number) => {
     setOption((prev) => ({ ...prev, page: page }));
-    router.push(`/nilai-sertifikat/nilai?page=${page}`);
+    router.push(`/nilai?page=${page}`);
   };
   console.log(Mahasiswa?.data);
   const columns = [
     {
       header: 'No',
       className:
-        'w-[20px]  text-[16px] text-neutral-500 font-semibold h-10 border-b-2 rounded-t-sm',
+        'w-[20px]  text-[12px] text-neutral-500 font-semibold h-10 border-b-2 rounded-t-sm',
     },
     {
       header: 'Nama Mahasiswa',
       className:
-        'text-center text-neutral-500 border-b-2 text-[16px] font-semibold',
+        'text-center text-neutral-500 border-b-2 text-[12px] font-semibold',
       sort_by: 'nik',
     },
     {
       header: 'Nilai Per Matakuliah',
       sort_by: 'name',
-      className: 'border-b-2 text-neutral-500 text-[16px] font-semibold',
+      className: 'border-b-2 text-neutral-500 text-[12px] font-semibold',
     },
     {
       header: 'Program Studi',
       sort_by: 'created_at',
-      className: 'border-b-2 text-neutral-500 text-[16px] font-semibold',
+      className: 'border-b-2 text-neutral-500 text-[12px] font-semibold',
     },
     {
       header: 'IP Semester',
-      className: 'border-b-2 text-neutral-500 text-[16px] font-semibold',
-    },
-    {
-      header: 'Actions',
-      className:
-        'border-b-2 text-neutral-500 text-[16px] font-semibold rounded-t-sm',
+      className: 'border-b-2 text-neutral-500 text-[12px] font-semibold',
     },
   ];
   return (
@@ -108,40 +101,33 @@ export const NilaiModule = () => {
               return (
                 <tr key={index} className="border-b">
                   <td className="text-center">
-                    <div className="flex text-neutral-500 justify-center text-[16px] font-semibold items-center py-1">
+                    <div className="flex text-neutral-500 justify-center text-[12px] font-semibold items-center py-1">
                       {rowNumber}
                     </div>
                   </td>
                   <td>
-                    <div className="flex text-neutral-500 justify-center text-[16px] font-semibold items-center py-1">
+                    <div className="flex text-neutral-500 justify-center text-[12px] font-semibold items-center py-1">
                       {data.full_name}
                     </div>
                   </td>
                   <td>
-                    <div className="flex text-primary-500 justify-center text-[16px] font-semibold items-center py-1">
+                    <div className="flex text-primary-500 justify-center text-[12px] font-semibold items-center py-1">
                       <a
-                        href={`/nilai-sertifikat/nilai/detail-nilai/${data.full_name}/${data.id}`}
+                        href={`/nilai/detail-nilai/${data.full_name}/${data.id}`}
                       >
                         Lihat Nilai
                       </a>
                     </div>
                   </td>
                   <td>
-                    <div className="flex text-neutral-500 justify-center text-[16px] font-semibold items-center py-1">
+                    <div className="flex text-neutral-500 justify-center text-[12px] font-semibold items-center py-1">
                       {/* {formatTime(data.created_at).formatedDate} */}
                       {data.major}
                     </div>
                   </td>
                   <td>
-                    <div className="flex text-neutral-500 text-[16px] font-semibold justify-center items-center py-1">
+                    <div className="flex text-neutral-500 text-[12px] font-semibold justify-center items-center py-1">
                       {data.gpas}
-                    </div>
-                  </td>
-                  <td>
-                    <div className="flex text-neutral-500  justify-center items-center py-1">
-                      <button className="p-2 bg-gray-200 rounded-full">
-                        <BsPencilFill size={17} color="orange" />
-                      </button>
                     </div>
                   </td>
                 </tr>

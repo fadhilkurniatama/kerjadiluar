@@ -122,9 +122,9 @@ const Sidebar: React.FC<{
     `}
         </style>
         <div className="h-max px-3 pt-4 bg-white">
-          <div className='flex justify-center items-center py-6'>
+          <div className="flex justify-center items-center py-6">
             <Image
-              src='/assets/ic-logo.svg'
+              src="/assets/ic-logo.svg"
               alt="logo"
               width={120}
               height={120}

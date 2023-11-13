@@ -98,11 +98,19 @@ export const CalendarSection: FC<CalendarProps> = ({
 
     // Add day names at the top
     for (let i = 0; i < firstDayOfMonth; i++) {
-      const prevMonthDate = new Date(
-        currentDate.getMonth() - 1,
-        daysInMonth(currentDate) - (firstDayOfMonth - i) + 2
-      );
+      let prevMonthYear = currentDate.getFullYear();
+      let prevMonth = currentDate.getMonth() - 1;
 
+      if (prevMonth < 0) {
+        prevMonth = 11;
+        prevMonthYear--;
+      }
+
+      const prevMonthDate = new Date(
+        prevMonthYear,
+        prevMonth,
+        daysInMonth(currentDate) - (firstDayOfMonth - i) + 1
+      );
       days.push(
         <div
           key={`empty-next-${i}`}
@@ -254,13 +262,15 @@ export const CalendarSection: FC<CalendarProps> = ({
 
     if (!selectedEvent)
       return (
-        <div className="flex flex-col mt-5 gap-5 justify-start items-start align-start">
-          <span className="text-[25px] lg:text-[35px] ">
+        <div className="flex flex-col mt-5 md:gap-5 lg:gap-5 gap-2 md:justify-start md:items-start md:align-start lg:justify-start lg:items-start lg:align-start justify-center items-center">
+          <span className="md:text-[25px] text-[18px] lg:text-[35px] ">
             {currentDate.getFullYear()}
           </span>
-          <span className="text-[20px] lg:text-[27px]">{currentMonthName}</span>
+          <span className="md:text-[20px] text-[18px] lg:text-[27px]">
+            {currentMonthName}
+          </span>
         </div>
-      ); // Pastikan ada event yang terpilih
+      );
 
     const startDayName = dayNames[new Date(selectedEvent.startAt).getDay()];
     const endDayName = dayNames[new Date(selectedEvent.endAt).getDay()];
@@ -413,7 +423,7 @@ export const CalendarSection: FC<CalendarProps> = ({
           Lihat Detail
         </Link>
       </header>
-      <div className="flex justify-start items-start">
+      <div className="flex justify-center md:justify-start lg:justify-start items-start">
         <div className="mb-4 font-bold text-base gap-4 text-yellow-600">
           {renderInformationDate()}
         </div>

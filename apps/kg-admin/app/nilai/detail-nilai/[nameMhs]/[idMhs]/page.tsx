@@ -1,8 +1,8 @@
 'use client';
 
-import BaseLayout from '../../../../../../modules/base/BaseLayout';
+import BaseLayout from '../../../../../modules/base/BaseLayout';
 import React from 'react';
-import { DetailMahasiswaModule } from '../../../../../../modules/nilai-sertifikat/detail-mahasiswa';
+import { DetailMahasiswaModule } from '../../../../../modules/nilai-sertifikat/detail-mahasiswa';
 export default function DetailPage() {
   return (
     <BaseLayout>

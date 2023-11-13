@@ -73,7 +73,7 @@ export const TextField = <T extends FieldValues>({
   });
 
   const inputStatus = clsx({
-    'focus:ring-1 focus:ring-error-base bg-error-100 placeholder:text-white ring-1 ring-error-base text-sm':
+    'focus:ring-1 focus:ring-error-base bg-error-100 placeholder:text-error-base ring-1 ring-error-base text-sm':
       status === 'error',
     'focus:ring-1 focus:ring-success-base bg-success-100 text-sm':
       status === 'success',

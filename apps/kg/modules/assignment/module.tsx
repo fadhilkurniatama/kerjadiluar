@@ -10,6 +10,7 @@ import { Empty } from './section/content/empty';
 import { ContentSection } from './section/content/content';
 import { ErrorBoundary } from 'react-error-boundary';
 import { ErrorAssignment } from './section/content/error';
+import FooterCredit from '../../components/footer/footer-credit/footer-credit';
 
 export const AssignmentModule: FC = (): ReactElement => {
   const { data } = useGetAssignment();
@@ -27,6 +28,7 @@ export const AssignmentModule: FC = (): ReactElement => {
           </section>
         </ErrorBoundary>
       )}
+      <FooterCredit />
     </BaseLayout>
   );
 };

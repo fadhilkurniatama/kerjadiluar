@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import { ReactElement } from 'react';
 import { BaseLayout } from '../../../../../../components';
 import StudyPlanAssigmentModule from '../../../../../../modules/mystudy/assignment';
+import FooterCredit from '../../../../../../components/footer/footer-credit/footer-credit';
 
 type TParams = {
   params: {
@@ -47,6 +48,7 @@ const StudyPlanAssigmentPage = ({ params }: TParams): ReactElement => {
     <BaseLayout title="Tugas">
       <BreadCrumb items={studyAssigmentBreadcrumb} bgColor="bg-neutral-50" />
       <StudyPlanAssigmentModule />
+      <FooterCredit />
     </BaseLayout>
   );
 };

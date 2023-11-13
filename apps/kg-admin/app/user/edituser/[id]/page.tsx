@@ -1,8 +1,8 @@
 'use client';
-import BaseLayout from '../../../modules/base/BaseLayout';
-import Breadcrumb from '../../../components/breadcrumb/Breadcrumb';
+import BaseLayout from '../../../../modules/base/BaseLayout';
+import Breadcrumb from '../../../../components/breadcrumb/Breadcrumb';
 import React from 'react';
-import { EditUser } from '../../../modules/user/edituser';
+import { EditUser } from '../../../../modules/user/edituser';
 
 const page = () => {
   const constantAddUser = [

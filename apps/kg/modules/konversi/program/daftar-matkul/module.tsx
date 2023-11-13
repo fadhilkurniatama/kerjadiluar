@@ -1,6 +1,7 @@
 import { BreadCrumb, Search } from '@kampus-gratis/components/atoms';
 import { BaseLayout } from '../../../../components';
 import TableMatkul from './table-matkul';
+import FooterCredit from '../../../../components/footer/footer-credit/footer-credit';
 
 const ProgramKonversiBreadcrumb = [
   { name: 'Home', link: '/' },
@@ -13,9 +14,9 @@ const DaftarMatkulKonversiModule = () => {
   return (
     <BaseLayout>
       <main className="bg-neutral-100">
-        <div className="max-w-[1440px] mx-auto">
+        <div className="max-w-[1440px] mx-auto md:min-h-screen h-full ">
           <BreadCrumb items={ProgramKonversiBreadcrumb} />
-          <div className="mt-10 px-16">
+          <div className="mt-10 px-4 md:px-12 lg:px-16">
             <section className="w-full rounded-lg p-6 mb-5 bg-primary-100 font-medium flex flex-col gap-2">
               <p>
                 1. Pastikan Mata kuliah sudah sesuai dengan yang akan di
@@ -44,6 +45,7 @@ const DaftarMatkulKonversiModule = () => {
             </section>
           </div>
         </div>
+        <FooterCredit />
       </main>
     </BaseLayout>
   );

@@ -3,7 +3,7 @@ import { TUserByIdResponse } from './type';
 import { UserByIdRequest } from './request';
 
 export const useGetUserById = (
-  id: string
+  id: string | string[]
 ): UseQueryResult<TUserByIdResponse> => {
   return useQuery({
     queryKey: ['get-user-by-Id'],

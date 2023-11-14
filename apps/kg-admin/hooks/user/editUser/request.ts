@@ -3,15 +3,9 @@ import { api } from '../../../config/apiConfig';
 import { TEditUserPayload } from './type';
 
 export const editUserRequest = async (
-  payload: TEditUserPayload | unknown
+  payload: TEditUserPayload | unknown,
+  id: string | string[]
 ): Promise<TEditUserPayload> => {
-  const { data } = await api({
-    method: 'put',
-    url: 'v1/profile/edit',
-    headers: {
-      'Content-Type': 'multipart/form-data',
-    },
-    data: serialize(payload),
-  });
+  const { data } = await api.put(`v1/admin/users/${id}`, payload);
   return data;
 };

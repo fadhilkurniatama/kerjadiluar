@@ -11,6 +11,7 @@ import { PopupModal } from '../../../components/popup';
 import Breadcrumb from '../../../components/breadcrumb/Breadcrumb';
 import Searchbar from '../../../components/searchbar/Searchbar';
 import Pagination from '../../../components/pagination';
+import Link from 'next/link';
 
 export const DosenData: FC = (): ReactElement => {
   const { getDeleteStatus, setDeleteStatus } = usePopupDelete();
@@ -26,9 +27,6 @@ export const DosenData: FC = (): ReactElement => {
   );
   console.log(data?.data?.users);
 
-  const handleEdituser = () => {
-    router.push('/user/edituser');
-  };
   const userAdminPageBC = [
     {
       name: 'User',
@@ -83,8 +81,10 @@ export const DosenData: FC = (): ReactElement => {
                 <td>{user.email}</td>
                 <td>
                   <div className="flex justify-center gap-3 mx-6">
-                    <Button onClick={handleEdituser} type="submit">
-                      <IconEdit />
+                    <Button type="submit">
+                      <Link href={`/user/edituser/${user.id}`}>
+                        <IconEdit />
+                      </Link>
                     </Button>
                     <Button onClick={() => setDeleteStatus(true)} type="submit">
                       <IconDelete />

@@ -11,6 +11,7 @@ import { PopupModal } from '../../../components/popup';
 import Breadcrumb from '../../../components/breadcrumb/Breadcrumb';
 import Searchbar from '../../../components/searchbar/Searchbar';
 import Pagination from '../../../components/pagination';
+import Link from 'next/link';
 export const AdminData: FC = (): ReactElement => {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -83,8 +84,10 @@ export const AdminData: FC = (): ReactElement => {
                 <td>{user.email}</td>
                 <td>
                   <div className="flex justify-center gap-3 mx-6">
-                    <Button onClick={handleEditUser} type="submit">
-                      <IconEdit />
+                    <Button type="submit">
+                      <Link href={`/user/edituser/${user.id}`}>
+                        <IconEdit />
+                      </Link>
                     </Button>
                     <Button onClick={() => setDeleteStatus(true)} type="submit">
                       <IconDelete />

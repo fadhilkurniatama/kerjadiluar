@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 const DashboardPage: NextPage = () => {
   return (
     <BaseLayout title="Dashboard">
-      <DashboardModule />;
+      <DashboardModule />
     </BaseLayout>
   );
 };

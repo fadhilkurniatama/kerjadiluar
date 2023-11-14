@@ -3,6 +3,7 @@ import { Metadata, NextPage } from 'next';
 import { ReactElement } from 'react';
 import { BaseLayout } from '../../components';
 import { MyStudyModule } from '../../modules/mystudy/mystudy-module/module';
+import FooterCredit from '../../components/footer/footer-credit/footer-credit';
 
 export const metadata: Metadata = {
   title: 'Kampus Gratis - Studi Ku',
@@ -26,6 +27,8 @@ const MyStudyPage: NextPage = (): ReactElement => {
     <BaseLayout title="Studi-ku">
       <BreadCrumb items={studyBreadcrumb} bgColor="bg-white" />
       <MyStudyModule />
+      
+      <FooterCredit />
     </BaseLayout>
   );
 };

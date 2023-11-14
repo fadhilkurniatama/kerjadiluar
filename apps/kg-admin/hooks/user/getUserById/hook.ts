@@ -1,14 +1,13 @@
-import { TUserDataById } from '../../../types';
 import { UseQueryResult, useQuery } from '@tanstack/react-query';
-import { TMetaErrorResponse } from '../../../types/Meta';
-import { userRequestById } from './request';
+import { TUserByIdResponse } from './type';
+import { UserByIdRequest } from './request';
 
-export const useUserById = (
-  id: string | string[]
-): UseQueryResult<TUserDataById, TMetaErrorResponse> => {
+export const useGetUserById = (
+  id: string
+): UseQueryResult<TUserByIdResponse> => {
   return useQuery({
-    queryKey: ['get-userAdmin-ById', id],
-    queryFn: async () => await userRequestById(id),
+    queryKey: ['get-user-by-Id'],
+    queryFn: async () => await UserByIdRequest(id),
     staleTime: Infinity,
   });
 };

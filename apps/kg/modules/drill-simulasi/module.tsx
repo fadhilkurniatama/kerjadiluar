@@ -4,6 +4,7 @@ import { BreadCrumb } from '../../components/bread-crumb/index';
 import { drillSimulasionBreadCumbs } from './constant';
 import { HeroSection } from './section/hero/hero';
 import { ContentSection } from './section/content/content';
+import FooterCredit from '../../components/footer/footer-credit/footer-credit';
 
 export const DrillSimulasiModule: FC = (): ReactElement => {
   return (
@@ -14,6 +15,7 @@ export const DrillSimulasiModule: FC = (): ReactElement => {
           <HeroSection />
           <ContentSection />
         </div>
+        <FooterCredit />
       </BaseLayout>
     </Fragment>
   );

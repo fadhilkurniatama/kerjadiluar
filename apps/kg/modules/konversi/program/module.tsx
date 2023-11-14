@@ -9,6 +9,7 @@ import KonversiPelatihanImg from '../image/konversi-pelatihan.svg';
 import KonversiSksImg from '../image/konversi-sks.svg';
 import { Card } from '@kampus-gratis/components/molecules';
 import Link from 'next/link';
+import FooterCredit from '../../../components/footer/footer-credit/footer-credit';
 
 const ProgramKonversiModule = () => {
   return (
@@ -129,6 +130,7 @@ const ProgramKonversiModule = () => {
           </Link>
         </div>
       </div>
+      <FooterCredit />
     </BaseLayout>
   );
 };

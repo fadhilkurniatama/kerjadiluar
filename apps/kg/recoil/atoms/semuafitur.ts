@@ -85,7 +85,7 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       namaFitur: 'Papan Skor',
       icon: '/icons/semua-fitur/papan-skor.svg',
       warna: '#FEF6D0',
-      slug: '/papan-skor',
+      slug: '/papan-score',
       desc: 'Periksa skor kamu dan pantau kemajuan pengetahuan dan keterampilan kamu untuk mencapai hasil yang lebih maksimal',
     },
     {

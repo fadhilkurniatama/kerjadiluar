@@ -59,26 +59,18 @@ export const ModalEditMatkul: FC<ModalPopUpEditProps> = ({ subjectData }) => {
     useRecoilState(modalBerhasil);
   const [isModalEditSuccessOpen, setIsModalEditSuccessOpen] =
     useRecoilState(modalEditSuccess);
-  // const [thumbnailUpdate, setThumbnailUpdate] = useState<File | undefined>();
 
-  // useEffect(() => {
-  //   if (subjectData?.thumbnail) {
-  //     const fetchBlob = async () => {
-  //       const blob = await fetch(String(subjectData.thumbnail)).then((response) => response.blob());
-  //       const file = new File([blob], "thumbnail.jpg", { type: blob.type });
-  //       // console.log(file);
-
-  //       setThumbnailUpdate(file);
-  //     }
-
-  //     fetchBlob();
-  //   }
-  // }, []);
   const [searchQuery, setSearchQuery] = useState<string>('');
 
   const searchParams = useSearchParams();
   const page = searchParams.get('page') || '1';
-  const { data: userData } = useUser(Number(page), 1000, searchQuery);
+  const { data: userData } = useUser(
+    Number(page),
+    1000,
+    searchQuery,
+    'TEACHER'
+  );
+
   const {
     data: majorData,
     refetch: refecthMajor,
@@ -89,12 +81,7 @@ export const ModalEditMatkul: FC<ModalPopUpEditProps> = ({ subjectData }) => {
   // const firstMajorId = majorData?.data.map((major) => major.id.toString())[0];
   // console.log(majorId);
 
-  const teacherAll = userData?.data
-    ?.filter((item) => item.role.toLowerCase() === 'teacher') // Filter hanya role teacher
-    .map((item) => item);
-
-  const teacherData = teacherAll || [];
-
+  console.log(subjectData);
   const {
     control,
     handleSubmit,
@@ -104,7 +91,7 @@ export const ModalEditMatkul: FC<ModalPopUpEditProps> = ({ subjectData }) => {
     resolver: zodResolver(validationUpdateSubject),
     mode: 'all',
     defaultValues: {
-      name: subjectData.name, 
+      name: subjectData.name,
       subject_code: subjectData.subject_code,
       // duration_hours: subjectData.duration_hours,
       // level: subjectData.level,
@@ -137,7 +124,7 @@ export const ModalEditMatkul: FC<ModalPopUpEditProps> = ({ subjectData }) => {
     // console.log(data);
 
     const formData = new FormData();
-    const selectedTeacher = teacherData.find(
+    const selectedTeacher = userData?.data?.users?.find(
       (teacher) => teacher.full_name === data.teacher_name
     );
     if (selectedTeacher) {
@@ -197,10 +184,11 @@ export const ModalEditMatkul: FC<ModalPopUpEditProps> = ({ subjectData }) => {
     }
   });
 
-  const options = teacherData.map((teacher) => ({
-    value: teacher.full_name,
-    label: teacher.full_name,
-  }));
+  const options =
+    userData?.data?.users?.map((teacher) => ({
+      value: teacher.full_name,
+      label: teacher.full_name,
+    })) ?? [];
 
   const handleRemoveFile = () => {
     setSelectedFile(null);

@@ -12,29 +12,31 @@ export const MyStudyModule: FC = (): ReactElement => {
   const dataMajorProps = data?.data?.dataMajor;
   const dataSubjectProps = data?.data?.dataSubjects;
   return (
-    <div className="mx-auto px-5 lg:px-16 w-full max-w-[1440px]">
-      {dataMajorProps ? (
-        <div className="flex flex-col gap-7 mt-5">
-          <MajorSection {...(dataMajorProps as TDataMajor)} />
-          <SubjectSection
-            dataSubjectProps={dataSubjectProps as Array<TDataSubject>}
-          />
-        </div>
-      ) : (
-        <div className="w-fit m-auto">
-          <Image
-            src={OrangBingungIcon}
-            alt="simulasi-null"
-            style={{
-              width: 'auto',
-              height: 'auto',
-            }}
-          />
-          <h1 className="text-xl font-bold text-center">
-            Tidak Ada Data Mata Kuliah
-          </h1>
-        </div>
-      )}
+    <div className="w-full max-w-[1440px] mx-auto min-h-(calc(100vh-192px))">
+      <div className=" px-5 lg:px-16 ">
+        {dataMajorProps ? (
+          <div className="flex flex-col gap-7 mt-5">
+            <MajorSection {...(dataMajorProps as TDataMajor)} />
+            <SubjectSection
+              dataSubjectProps={dataSubjectProps as Array<TDataSubject>}
+            />
+          </div>
+        ) : (
+          <div className="w-fit m-auto">
+            <Image
+              src={OrangBingungIcon}
+              alt="simulasi-null"
+              style={{
+                width: 'auto',
+                height: 'auto',
+              }}
+            />
+            <h1 className="text-xl font-bold text-center">
+              Tidak Ada Data Mata Kuliah
+            </h1>
+          </div>
+        )}
+      </div>
     </div>
   );
 };

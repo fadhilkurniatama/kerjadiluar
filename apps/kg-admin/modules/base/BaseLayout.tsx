@@ -43,20 +43,20 @@ const BaseLayout = ({ children }: TBaseLayout) => {
       title: 'User',
       path: '/user',
       icon: <IconUserMenu />,
-      // children: [
-      //   {
-      //     title: 'Mahasiswa',
-      //     path: '/user/mahasiswa',
-      //   },
-      //   {
-      //     title: 'Admin',
-      //     path: '/user/admin',
-      //   },
-      //   {
-      //     title: 'Dosen',
-      //     path: '/user/dosen',
-      //   },
-      // ],
+      children: [
+        {
+          title: 'Mahasiswa',
+          path: '/user/mahasiswa',
+        },
+        {
+          title: 'Admin',
+          path: '/user/admin',
+        },
+        {
+          title: 'Dosen',
+          path: '/user/dosen',
+        },
+      ],
     },
     {
       title: 'Rencana Studi',
@@ -78,15 +78,9 @@ const BaseLayout = ({ children }: TBaseLayout) => {
       ],
     },
     {
-      title: 'Nilai dan Sertifikat',
-      path: '/nilai-sertifikat',
+      title: 'Nilai',
+      path: '/nilai',
       icon: <IconNilaiSertifikat />,
-      children: [
-        {
-          title: 'Nilai',
-          path: '/nilai-sertifikat/nilai',
-        },
-      ],
     },
     // {
     //   title: 'Konsultasi & Layanan',

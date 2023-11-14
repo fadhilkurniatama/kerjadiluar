@@ -62,16 +62,16 @@ export const ModalEditProdi: FC<ModalPopUpEditProps> = ({ majorData }) => {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const searchParams = useSearchParams();
   const page = searchParams.get('page') || '1';
-  const { data: userData } = useUser(Number(page), 10, "");
-
+  const { data: userData } = useUser(
+    Number(page),
+    1000,
+    searchQuery,
+    'TEACHER'
+  );
   console.log(userData);
-  
+
   const { mutate } = usePutMajor(majorData.id);
   type ValidationSchema = z.infer<typeof validationUpdateMajor>;
-
-  const teacherAll = (userData?.data || []).filter((item) => item.role.toLowerCase() === 'teacher');
-
-  const teacherData = teacherAll || [];
 
   // const thumbnailArray = [majorData.thumbnail];
   // console.log(thumbnailArray);
@@ -101,7 +101,7 @@ export const ModalEditProdi: FC<ModalPopUpEditProps> = ({ majorData }) => {
 
   const onSubmit = handleSubmit((data) => {
     const formData = new FormData();
-    const selectedTeacher = teacherData.find(
+    const selectedTeacher = userData?.data?.users?.find(
       (teacher) => teacher.full_name === data.major_head_name
     );
     if (selectedTeacher) {
@@ -142,13 +142,13 @@ export const ModalEditProdi: FC<ModalPopUpEditProps> = ({ majorData }) => {
     }
   });
 
-  const options = teacherData.map((teacher) => ({
-    value: teacher.full_name,
-    label: teacher.full_name,
-  }));
+  const options =
+    userData?.data?.users?.map((teacher) => ({
+      value: teacher.full_name,
+      label: teacher.full_name,
+    })) ?? [];
 
   console.log(options);
-  
 
   const handleRemoveFile = () => {
     setSelectedFile(null);
@@ -181,7 +181,7 @@ export const ModalEditProdi: FC<ModalPopUpEditProps> = ({ majorData }) => {
             isTextArea
             textAreaRow={4}
             required
-            className='p-2 rounded-md'
+            className="p-2 rounded-md"
             variant="md"
             control={control}
             status={errors.degree ? 'error' : 'none'}

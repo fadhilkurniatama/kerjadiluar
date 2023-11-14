@@ -1,8 +1,8 @@
 'use client';
 
-import BaseLayout from '../../modules/base/BaseLayout';
+import BaseLayout from '../../../modules/base/BaseLayout';
 import React from 'react';
-import { MahasiswaData } from '../../modules/user/mahasiswa';
+import { MahasiswaData } from '../../../modules/user/mahasiswa';
 
 const UserMahasiswaPage = () => {
   return (

@@ -135,10 +135,10 @@ export const PengajuanKonversiModule = () => {
           bgColor="bg-neutral-100"
         />
         <Menu as="div" className="relative inline-block text-left group mx-5">
-          <Menu.Button className="inline-flex items-center w-full justify-center rounded-md text-center text-xs text-primary-base  group-hover:text-primary-600 border-2 border-primary-base relative px-3 py-2 min-w-[100px] ">
+          <Menu.Button className="inline-flex items-center w-full justify-center rounded-md text-center text-xs text-blue-base  group-hover:text-primary-600 border-2 border-blue-base relative px-3 py-2 min-w-[100px] ">
             Sort By
             <BiChevronDown
-              className="ml-2 -mr-1 h-5 w-5 text-primary-base group-hover:text-primary-600"
+              className="ml-2 -mr-1 h-5 w-5 text-blue-base group-hover:text-primary-600"
               aria-hidden="true"
             />
           </Menu.Button>
@@ -157,9 +157,7 @@ export const PengajuanKonversiModule = () => {
                   {({ active }) => (
                     <button
                       className={`${
-                        active
-                          ? 'bg-primary-base text-white'
-                          : 'text-primary-base'
+                        active ? 'bg-blue-base text-white' : 'text-blue-base'
                       } group flex w-full items-center rounded-md px-2 py-2 text-sm`}
                       onClick={() => {
                         setOption((prev) => ({
@@ -177,9 +175,7 @@ export const PengajuanKonversiModule = () => {
                   {({ active }) => (
                     <button
                       className={`${
-                        active
-                          ? 'bg-primary-base text-white'
-                          : 'text-primary-base'
+                        active ? 'bg-blue-base text-white' : 'text-blue-base'
                       } group flex w-full items-center rounded-md px-2 py-2 text-sm`}
                       onClick={() => {
                         setOption((prev) => ({ ...prev, sort_by: 'TITLE' }));

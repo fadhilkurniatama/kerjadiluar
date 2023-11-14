@@ -53,7 +53,7 @@ export const MahasiswaData: FC = (): ReactElement => {
         <div className="flex">
           <Button
             type="button"
-            className="flex items-center place-items-center justify-center bg-primary-base w-full px-3 rounded text-white"
+            className="flex items-center place-items-center justify-center bg-blue-base w-full px-3 rounded text-white"
             onClick={() => router.push('/user/tambah-user')}
           >
             <span className="text-[20px] pr-3">+</span>Pengguna
@@ -85,7 +85,7 @@ export const MahasiswaData: FC = (): ReactElement => {
                 <td>{user.email && user.email}</td>
                 <td>
                   <Link href={`/user/berkas/${user.id}`}>
-                    <span className="text-primary-base hover:text-primary-500 font-semibold">
+                    <span className="text-blue-base hover:text-primary-500 font-semibold">
                       Lihat Berkas
                     </span>
                   </Link>

@@ -60,6 +60,7 @@ export const MahasiswaData: FC = (): ReactElement => {
           console.log('sukses delete user');
           setDeleteStatus(false);
           toast.success('Sukes Delete User');
+          refetch();
         },
       });
     } catch (err) {

@@ -5,16 +5,17 @@ import { IconDelete } from '../../../components/icons/ic-delete';
 import { useUser } from '../../../hooks/user/hook';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
-import { usePopupDelete } from '../../../hooks/user/deleteuser/hook';
 import Junk from '../../../public/assets/ic-junk.svg';
 import { PopupModal } from '../../../components/popup';
 import Breadcrumb from '../../../components/breadcrumb/Breadcrumb';
 import Searchbar from '../../../components/searchbar/Searchbar';
 import Pagination from '../../../components/pagination';
 import Link from 'next/link';
+import { useDeleteUser } from '../../../hooks/user/deleteuser/hook';
+import { toast } from 'react-toastify';
 
 export const DosenData: FC = (): ReactElement => {
-  const { getDeleteStatus, setDeleteStatus } = usePopupDelete();
+  const [getDeleteStatus, setDeleteStatus] = useState(false);
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState<string>('');
   const searchParams = useSearchParams();
@@ -37,6 +38,26 @@ export const DosenData: FC = (): ReactElement => {
       link: '/user/dosen',
     },
   ];
+  const [selectedUser, setSelectedUser] = useState('');
+  const { mutate, isLoading: deleteUserLoading } = useDeleteUser();
+  const handlePopUpDeleteUser = (id: string) => {
+    setDeleteStatus(true);
+    setSelectedUser(id);
+  };
+  const handleDeleteUser = async (id: string) => {
+    try {
+      await mutate(id, {
+        onSuccess: () => {
+          console.log('sukses delete user');
+          setDeleteStatus(false);
+          toast.success('Sukes Delete User');
+        },
+      });
+    } catch (err) {
+      console.log('Gagal delete User');
+    }
+  };
+
   const handleSearch = (e: any) => {
     setSearchQuery(e.target.value);
     refetch();
@@ -86,7 +107,10 @@ export const DosenData: FC = (): ReactElement => {
                         <IconEdit />
                       </Link>
                     </Button>
-                    <Button onClick={() => setDeleteStatus(true)} type="submit">
+                    <Button
+                      onClick={() => handlePopUpDeleteUser(user.id)}
+                      type="submit"
+                    >
                       <IconDelete />
                     </Button>
                   </div>
@@ -112,14 +136,14 @@ export const DosenData: FC = (): ReactElement => {
         <div className="flex items-center justify-center w-full gap-10">
           <Button
             onClick={() => {
-              setDeleteStatus(false);
+              handleDeleteUser(selectedUser);
             }}
             type="button"
             className={
               'bg-white hover:bg-neutral-100 transition-colors ease-in-out duration-300 py-3 w-72 text-primary-500 font-bold border-2 border-primary-500 rounded-md'
             }
           >
-            Ya, Hapus
+            {deleteUserLoading ? 'Sedang menghapus...' : <h1>Ya, Hapus</h1>}
           </Button>
           <Button
             type="button"

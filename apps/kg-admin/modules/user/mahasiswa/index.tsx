@@ -6,16 +6,14 @@ import { useUser } from '../../../hooks/user/hook';
 import { FC, Fragment, ReactElement, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { PopupModal } from '../../../components/popup';
-import { usePopupDelete } from '../../../hooks/user/deleteuser/hook';
 import Junk from '../../../public/assets/ic-junk.svg';
 import Searchbar from '../../../components/searchbar/Searchbar';
 import Link from 'next/link';
-import { TUsersItem } from '../type';
 // eslint-disable-next-line @nx/enforce-module-boundaries
 import Pagination from '../../../../kg/components/general/pagination';
 import Breadcrumb from '../../../components/breadcrumb/Breadcrumb';
 export const MahasiswaData: FC = (): ReactElement => {
-  const { getDeleteStatus, setDeleteStatus } = usePopupDelete();
+  const [getDeleteStatus, setDeleteStatus] = useState(false);
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState<string>('');
   const searchParams = useSearchParams();
@@ -38,10 +36,6 @@ export const MahasiswaData: FC = (): ReactElement => {
       link: '/user',
     },
   ];
-  const handleEditButton = () => {
-    router.push('/user/edituser');
-  };
-
   const handleSearch = (e: any) => {
     setSearchQuery(e.target.value);
     refetch();

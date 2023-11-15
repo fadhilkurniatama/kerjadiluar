@@ -1,4 +1,3 @@
-import { serialize } from 'object-to-formdata';
 import { api } from '../../../config/apiConfig';
 import { TEditUserPayload } from './type';
 

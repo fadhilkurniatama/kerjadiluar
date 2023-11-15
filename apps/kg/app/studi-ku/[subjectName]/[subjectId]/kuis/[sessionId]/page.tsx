@@ -3,6 +3,7 @@ import { BaseLayout } from '../../../../../../components/layouts/base/section';
 import { Metadata } from 'next';
 import { ReactElement } from 'react';
 import { QuizModule } from '../../../../../../modules/mystudy/quiz';
+import FooterCredit from '../../../../../../components/footer/footer-credit/footer-credit';
 
 type TParams = {
   params: {
@@ -48,6 +49,7 @@ const QuizPage = ({ params }: TParams): ReactElement => {
           <QuizModule id={sessionId} />
         </div>
       </div>
+      <FooterCredit />
     </BaseLayout>
   );
 };

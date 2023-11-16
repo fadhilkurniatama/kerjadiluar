@@ -5,12 +5,14 @@ import { IconEdit } from '../../../components/icons/ic-edit';
 import { IconDelete } from '../../../components/icons/ic-delete';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
-import { usePopupDelete } from '../../../hooks/user/deleteuser/hook';
 import Junk from '../../../public/assets/ic-junk.svg';
 import { PopupModal } from '../../../components/popup';
 import Breadcrumb from '../../../components/breadcrumb/Breadcrumb';
 import Searchbar from '../../../components/searchbar/Searchbar';
 import Pagination from '../../../components/pagination';
+import Link from 'next/link';
+import { useDeleteUser } from '../../../hooks/user/deleteuser/hook';
+import { toast } from 'react-toastify';
 export const AdminData: FC = (): ReactElement => {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -22,11 +24,9 @@ export const AdminData: FC = (): ReactElement => {
     searchQuery,
     'ADMIN'
   );
-  const { getDeleteStatus, setDeleteStatus } = usePopupDelete();
+
+  const [getDeleteStatus, setDeleteStatus] = useState(false);
   console.log(data);
-  const handleEditUser = () => {
-    router.push('/user/edituser');
-  };
 
   const userAdminPageBC = [
     {
@@ -48,6 +48,28 @@ export const AdminData: FC = (): ReactElement => {
 
     router.push(`/user/admin?page=${page}`);
   };
+
+  const { mutate, isLoading: deleteUserLoading } = useDeleteUser();
+  const [selectedUser, setSelectedUser] = useState('');
+  const handlePopUpDeleteUser = (id: string) => {
+    setDeleteStatus(true);
+    setSelectedUser(id);
+  };
+  const handleDeleteUser = async (id: string) => {
+    try {
+      await mutate(id, {
+        onSuccess: () => {
+          console.log('sukses delete user');
+          setDeleteStatus(false);
+          toast.success('Sukes Delete User');
+          refetch();
+        },
+      });
+    } catch (err) {
+      console.log('Gagal delete User');
+    }
+  };
+
   return (
     <Fragment>
       <div className="flex justify-between mb-10">
@@ -83,10 +105,15 @@ export const AdminData: FC = (): ReactElement => {
                 <td>{user.email}</td>
                 <td>
                   <div className="flex justify-center gap-3 mx-6">
-                    <Button onClick={handleEditUser} type="submit">
-                      <IconEdit />
+                    <Button type="submit">
+                      <Link href={`/user/edituser/${user.id}`}>
+                        <IconEdit />
+                      </Link>
                     </Button>
-                    <Button onClick={() => setDeleteStatus(true)} type="submit">
+                    <Button
+                      onClick={() => handlePopUpDeleteUser(user.id)}
+                      type="submit"
+                    >
                       <IconDelete />
                     </Button>
                   </div>
@@ -112,14 +139,14 @@ export const AdminData: FC = (): ReactElement => {
         <div className="flex items-center justify-center w-full gap-10">
           <Button
             onClick={() => {
-              setDeleteStatus(false);
+              handleDeleteUser(selectedUser);
             }}
             type="button"
             className={
               'bg-white hover:bg-neutral-100 transition-colors ease-in-out duration-300 py-3 w-72 text-primary-500 font-bold border-2 border-primary-500 rounded-md'
             }
           >
-            Ya, Hapus
+            {deleteUserLoading ? 'Sedang menghapus...' : <h1>Ya, Hapus</h1>}
           </Button>
           <Button
             type="button"

@@ -9,6 +9,7 @@ import { KonversiBreadcrumb } from './constants';
 import HeroBg from './image/hero.svg';
 import HeroBg2 from './image/hero2.png';
 import SyaratKonversi from './syarat-konversi';
+import FooterCredit from '../../components/footer/footer-credit/footer-credit';
 
 const KonversiModule = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
@@ -68,6 +69,7 @@ const KonversiModule = () => {
         </div>
       </div>
       {<SyaratKonversi isOpen={isOpen} handleClose={handleClose} />}
+      <FooterCredit />
     </BaseLayout>
   );
 };

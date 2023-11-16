@@ -10,7 +10,7 @@ export const ChoiceFaculty: FC = () => {
   const facultyData = data?.data;
 
   return (
-    <main className="py-2 px-6 md:px-14 lg:px-16 bg-neutral-50 min-h-[220vh] w-full overflow-hidden">
+    <main className="py-2 px-6 md:px-14 lg:px-16 bg-neutral-50 min-h-[calc(100vh-193px)] w-full overflow-hidden">
       <div className="max-w-[1440px] mx-auto">
         <h5 className="p-0 text-2xl font-semibold pb-5">Pilihan Fakultas</h5>
         <div className="grid grid-cols-1 gap-4 pb-40 lg:grid-cols-3">

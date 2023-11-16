@@ -18,7 +18,7 @@ const BannerSection: FC = () => {
       <div className="">
         <Swiper
           slidesPerView={1}
-          spaceBetween={32}
+          spaceBetween={0}
           centeredSlides={false}
           autoplay={{
             delay: 5000,

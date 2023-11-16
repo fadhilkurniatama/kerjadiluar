@@ -1,6 +1,7 @@
 import { LayoutHistoryQuiz } from '../../../../../../../../../modules/mystudy/quiz/riwayat/Layout';
 import { BaseLayout } from '../../../../../../../../../components/layouts/base/section';
 import { Metadata } from 'next';
+import FooterCredit from '../../../../../../../../../components/footer/footer-credit/footer-credit';
 
 type TParams = {
   params: {
@@ -38,6 +39,7 @@ const HistoryQuizPage = ({ params }: TParams) => {
   return (
     <BaseLayout>
       <LayoutHistoryQuiz params={params} />
+      <FooterCredit />
     </BaseLayout>
   );
 };

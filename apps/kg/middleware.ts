@@ -29,8 +29,6 @@ export const config = {
     '/studi-ku',
     '/studi-ku/:path*',
     '/ruang-diskusi',
-    '/semua-fitur',
-    '/semua-fitur/:path*',
     '/penyaluran-kerja',
     '/konversi',
     '/konversi/:path*',

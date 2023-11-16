@@ -26,6 +26,5 @@ export const validationAddUserByRole = z.object({
 
 export const validationEditUserByRole = z.object({
   full_name: z.string().min(1, { message: 'Nama Lengkap Harus Diisi' }),
-  email: z.string().email().min(5, { message: 'Email Harus Diisi' }),
-  role: z.string().min(1, { message: 'Role Harus Diisi' }),
+  role_id: z.string().min(1, { message: 'Role Harus Diisi' }),
 });

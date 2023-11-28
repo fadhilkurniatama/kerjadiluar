@@ -27,7 +27,6 @@ const MyStudyPage: NextPage = (): ReactElement => {
     <BaseLayout title="Studi-ku">
       <BreadCrumb items={studyBreadcrumb} bgColor="bg-white" />
       <MyStudyModule />
-      
       <FooterCredit />
     </BaseLayout>
   );

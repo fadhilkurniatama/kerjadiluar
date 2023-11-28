@@ -14,6 +14,7 @@ export const QuizModule: FC<TId> = ({ id }) => {
   const { data } = useGetQuizDescById(id);
   const pathname = usePathname();
   const quizDesc = data?.data;
+
   return (
     <div className="flex flex-col items-center gap-y-4 min-h-[calc(100vh-192px)] h-full mt-8">
       <div className="flex flex-col items-center gap-y-[18px] text-center">
@@ -94,7 +95,7 @@ export const QuizModule: FC<TId> = ({ id }) => {
               </button>
             )}
 
-            {quizDesc?.remaining_attempt < 15 && (
+            {quizDesc?.remaining_attempt < 20 && (
               <Link
                 href={`${pathname}/mulai/${quizDesc?.id}/riwayat-quiz?total_question=${quizDesc?.total_questions}`}
               >

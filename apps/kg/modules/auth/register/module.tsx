@@ -15,7 +15,7 @@ import {
 } from '../../../hooks/authentications/hook';
 import Image from 'next/image';
 import Link from 'next/link';
-import { FC, Suspense, useState } from 'react';
+import { FC, Suspense, useEffect, useState } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import { useForm } from 'react-hook-form';
 import { lazily } from 'react-lazily';
@@ -88,6 +88,10 @@ export const RegisterModule: FC = () => {
       redirect: false,
     });
   };
+
+  useEffect(() => {
+    console.log(watch('term_and_condition'));
+  }, [watch]);
 
   return (
     <Suspense fallback={<LoadingSpinner />}>
@@ -178,21 +182,22 @@ export const RegisterModule: FC = () => {
             </div>
           </div>
           <div className="flex flex-col my-4">
-            <Button
+            <button
               type="submit"
-              disabled={!isValid}
-              loading={isLoading ? 'Sedang Memuat...' : ''}
-              className="w-auto disabled:bg-neutral-300 h-auto text-[18px] text-white p-4 rounded-lg border-2 border-neutral-200 appearance-none bg-primary-600 font-[700]"
+              disabled={!isValid || !watch('term_and_condition')}
+              // loading={isLoading ? 'Sedang Memuat...' : ''}
+              className="w-auto disabled:bg-neutral-300  h-auto text-[18px] text-white p-4 rounded-lg border-2 border-neutral-200 appearance-none bg-primary-600 font-[700]"
             >
-              Daftar Sekarang
-            </Button>
+              {isLoading ? 'Sedang Memuat...' : 'Daftar Sekarang'}
+            </button>
 
             <DashedText text="Atau" />
 
-            <Button
+            <button
               onClick={onGoogleLogin}
+              disabled={!watch('term_and_condition')}
               type="button"
-              className="w-auto h-auto text-[18px] text-black p-3 rounded-lg border-2 border-neutral-300 appearance-none bg-white font-[700] flex items-center justify-center gap-x-4"
+              className="w-auto h-auto text-[18px] text-black p-3 rounded-lg border-2 border-neutral-300 disabled:bg-neutral-300  appearance-none bg-white font-[700] flex items-center justify-center gap-x-4"
             >
               <Image
                 src="/icons/Google.svg"
@@ -201,7 +206,7 @@ export const RegisterModule: FC = () => {
                 alt="google"
               />{' '}
               <span>Daftar Dengan Google</span>
-            </Button>
+            </button>
             <div className="flex w-full items-center justify-center my-4 gap-x-4 mb-4 font-[500] text-[18px] text-neutral-500">
               <span>Sudah punya akun?</span>
               <Link className="text-primary-600" href={'/auth/login'}>

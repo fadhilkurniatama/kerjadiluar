@@ -36,8 +36,10 @@ export const featureList = [
 ];
 
 export const notifListDummy = [
-  { link: '/', name: 'Lorem ipsum 1 ', time: 'now' },
-  { link: '/', name: 'Lorem ipsum 2', time: 'now' },
+
+  { link: '/', name: 'User 1', time: 'now' },
+  { link: '/', name: 'User 2', time: 'now' },
+
 ];
 
 export const publicRoutes = [
@@ -289,10 +291,12 @@ export const dashboardBreadCumbs = [
 ];
 export const leaderBoardBreadCumbs = [
   {
+
     name: 'Beranda',
     link: '/beranda',
   },
   {
+
     name: 'Papan Skor',
     link: '/papan-skor',
   },

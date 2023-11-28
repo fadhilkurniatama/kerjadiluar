@@ -76,7 +76,7 @@ export const SessionSection: FC<{ session: TDataSession; index: number }> = ({
       title: 'Penilaian Pengajar',
       type: 'TEACHER_ASSESSMENT',
       icon: <FaUserEdit className="text-teal-500 text-xl" />,
-      link: `${pathname}/penilaian-pengajar`,
+      link: `${pathname}/penilaian-pengajar/${session.id}`,
     },
   ];
 

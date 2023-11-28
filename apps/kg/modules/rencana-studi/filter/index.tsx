@@ -13,73 +13,43 @@ const Filter = () => {
   const query = useSearchParams();
   const router = useRouter();
   const pathName = usePathname();
-  const [activeIndex, setActiveIndex] = React.useState<number | null>(null);
+  const [activeIndex, setActiveIndex] = React.useState<string | null>(null);
   const newQuery = new URLSearchParams(query);
 
-  const onFilter = (id: number) => {
+  const { data } = useGetFilter();
+
+  const onFilter = (id: string) => {
     setActiveIndex(id);
-    newQuery.set('filter', ITEMS[id - 1].label.toLocaleLowerCase());
-    router.push(`${pathName}?${newQuery.toString()}`);
+    if (data?.data?.majors) {
+      const selectedMajor = data.data.majors.find((major) => major.id === id);
+      if (selectedMajor) {
+        newQuery.set('filter', selectedMajor.name.toLowerCase());
+        router.push(`${pathName}?${newQuery.toString()}`);
+      }
+    }
   };
-
-  const { data } = useGetFilter;
-
-  const ITEMS = useMemo(
-    () => [
-      {
-        id: 1,
-        label: 'Development',
-        icon: <FaCode size={15} />,
-      },
-      {
-        id: 2,
-        label: 'Komunikasi',
-        icon: <IoChatboxEllipses size={15} />,
-      },
-      {
-        id: 3,
-        label: 'Design',
-        icon: <HiPencil size={15} />,
-      },
-      {
-        id: 4,
-        label: 'Management',
-        icon: <BsBarChartFill />,
-      },
-      {
-        id: 5,
-        label: 'Bisnis',
-        icon: <HiBriefcase size={16} />,
-      },
-      {
-        id: 6,
-        label: 'Digital Marketing',
-        icon: <HiPresentationChartLine size={15} />,
-      },
-    ],
-    []
-  );
 
   useEffect(() => {
     const category = query.get('filter');
-    if (category) {
-      const index = ITEMS.findIndex(
-        (item) => item.label.toLowerCase() === category
+    if (category && data?.data?.majors) {
+      const index = data.data.majors.findIndex(
+        (item) => item.name.toLowerCase() === category
       );
-      setActiveIndex(index + 1);
+      if (index !== -1) {
+        setActiveIndex(data.data.majors[index].id);
+      }
     }
-  }, [query, router, pathName, ITEMS]);
+  }, [query, router, pathName, data?.data?.majors]);
 
   return (
     <div className="bg-white p-5 flex flex-col gap-5 rounded-lg shadow-md">
       <h1 className="text-gray-500 font-semibold">Filter</h1>
-      <p className="text-sm font-medium">Kategori</p>
+      <p className="text-sm font-medium">Kategori Fakultas</p>
       <section className="flex flex-wrap gap-2">
-        {ITEMS.map((item) => (
+        {data?.data?.majors.map((item) => (
           <Button
             key={item.id}
             type="button"
-            // variant={activeIndex === item.id ? 'default' : 'outline'}
             className={`flex px-2 py-3 gap-2 items-center leading-none rounded-md ${
               activeIndex === item.id
                 ? 'bg-blue-500 text-white'
@@ -88,8 +58,7 @@ const Filter = () => {
            ${activeIndex !== item.id && 'border-gray-500 text-gray-500'} `}
             onClick={() => onFilter(item.id)}
           >
-            {item.icon}
-            {item.label}
+            {item.name}
           </Button>
         ))}
       </section>

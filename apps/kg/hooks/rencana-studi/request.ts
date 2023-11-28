@@ -4,24 +4,25 @@ import {
   TStudyPlanFilter,
 } from '../../types/rencana-studi';
 
-export const getSubject = async (): //     major_id: string,
-//   order: string,
-//   title: string,
-//   page: string,
-//   session_id?: string
-Promise<TRencanaStudiResponse> => {
+export const getSubject = async (
+  major_id?: string,
+  semester?: string,
+  credit?: string,
+  level?: string,
+  search?: string
+): Promise<TRencanaStudiResponse> => {
   const { data } = await api({
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',
     },
-    // params: {
-    //   limit,
-    //   order,
-    //   title,
-    //   page,
-    //   session_id,
-    // },
+    params: {
+      major_id,
+      semester,
+      credit,
+      level,
+      search,
+    },
     url: '/v1/study-plan/subjects',
   });
   return data;

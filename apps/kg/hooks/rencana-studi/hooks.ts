@@ -5,15 +5,17 @@ import {
 } from '../../types/rencana-studi';
 import { getStudyPlanFilter, getSubject } from './request';
 
-export const useGetAllSubject = (): // limit: string,
-// order: string,
-// title: string,
-// page: string,
-// session_id?: string
-UseQueryResult<TRencanaStudiResponse> =>
+export const useGetAllSubject = (
+  major_id?: string,
+  semester?: string,
+  credit?: string,
+  level?: string,
+  search?: string
+): UseQueryResult<TRencanaStudiResponse> =>
   useQuery({
-    queryKey: ['get-all-subject'],
-    queryFn: async () => await getSubject(),
+    queryKey: ['get-all-subject', major_id, semester, credit, level, search],
+    queryFn: async () =>
+      await getSubject(major_id, semester, credit, level, search),
   });
 
 export const useGetFilter = (): UseQueryResult<TStudyPlanFilter> =>

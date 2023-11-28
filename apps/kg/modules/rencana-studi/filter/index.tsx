@@ -23,7 +23,11 @@ const Filter = () => {
     if (data?.data?.majors) {
       const selectedMajor = data.data.majors.find((major) => major.id === id);
       if (selectedMajor) {
-        newQuery.set('filter', selectedMajor.name.toLowerCase());
+        newQuery.set('filter', selectedMajor.id.toLowerCase());
+        router.push(`${pathName}?${newQuery.toString()}`);
+      } else {
+        // If id is empty, clear the filter
+        newQuery.delete('filter');
         router.push(`${pathName}?${newQuery.toString()}`);
       }
     }
@@ -33,7 +37,7 @@ const Filter = () => {
     const category = query.get('filter');
     if (category && data?.data?.majors) {
       const index = data.data.majors.findIndex(
-        (item) => item.name.toLowerCase() === category
+        (item) => item.id.toLowerCase() === category
       );
       if (index !== -1) {
         setActiveIndex(data.data.majors[index].id);
@@ -65,16 +69,15 @@ const Filter = () => {
       <section className="w-full flex gap-2">
         <Button
           type="button"
-          className="w-full flex px-2 py-3 gap-2 items-center outline-none border border-gray-500 text-gray-500 rounded-md justify-center hover:bg-gray-200"
+          className="w-full flex px-2 py-3 gap-2 items-center outline-none border border-gray-300 text-gray-500 rounded-md justify-center hover:bg-gray-200"
           onClick={() => {
             setActiveIndex(null);
-            newQuery.delete('filter');
-            router.push(`${pathName}?${newQuery.toString()}`);
+            onFilter('');
           }}
         >
           Hapus
         </Button>
-        <Button
+        {/* <Button
           type="button"
           className={` w-full flex px-2 py-3 gap-2 items-center outline-none rounded-md justify-center bg-gray-200 text-black hover:bg-gray-200/70
             ${
@@ -83,7 +86,7 @@ const Filter = () => {
             }`}
         >
           Terapkan
-        </Button>
+        </Button> */}
       </section>
     </div>
   );

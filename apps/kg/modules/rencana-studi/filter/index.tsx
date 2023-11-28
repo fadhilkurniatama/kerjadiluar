@@ -27,7 +27,7 @@ const Filter = () => {
         router.push(`${pathName}?${newQuery.toString()}`);
       } else {
         // If id is empty, clear the filter
-        newQuery.delete('filter');
+        newQuery.set('filter', '');
         router.push(`${pathName}?${newQuery.toString()}`);
       }
     }

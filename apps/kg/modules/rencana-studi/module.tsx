@@ -37,7 +37,7 @@ export const RencanaStudiModule = () => {
   const searchParams = useSearchParams();
   const page = searchParams.get('page') || '1';
   const majorIdFilter = searchParams.get('filter') || '';
-
+  console.log('majorIdFilter', majorIdFilter);
   const [option, setOption] = useState({
     major_id: majorIdFilter,
     semester: '',
@@ -68,6 +68,8 @@ export const RencanaStudiModule = () => {
   useEffect(() => {
     if (majorIdFilter) {
       setOption((prev) => ({ ...prev, major_id: majorIdFilter, page: '1' }));
+    } else if (majorIdFilter === '') {
+      setOption((prev) => ({ ...prev, major_id: '', page: '1' }));
     }
   }, [majorIdFilter]);
 
@@ -127,7 +129,7 @@ export const RencanaStudiModule = () => {
               <div className="grid grid-cols-2 md:grid-cols-3 gap-5 mt-8">
                 {data?.data && !isLoading ? (
                   currentPageData?.map((item: TSubject) => (
-                    <StudiCard key={item.major_id} subject={item} />
+                    <StudiCard key={item.id} subject={item} />
                   ))
                 ) : (
                   <p className="text-center text-gray-500">

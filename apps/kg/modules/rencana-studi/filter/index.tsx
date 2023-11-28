@@ -1,4 +1,5 @@
 import { Button } from '@kampus-gratis/components/atoms';
+import { useGetFilter } from '../../../hooks/rencana-studi/hooks';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import React, { useEffect, useMemo } from 'react';
 import { BsBarChartFill } from 'react-icons/bs';
@@ -20,6 +21,8 @@ const Filter = () => {
     newQuery.set('filter', ITEMS[id - 1].label.toLocaleLowerCase());
     router.push(`${pathName}?${newQuery.toString()}`);
   };
+
+  const { data } = useGetFilter;
 
   const ITEMS = useMemo(
     () => [

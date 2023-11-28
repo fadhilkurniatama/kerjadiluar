@@ -1,51 +1,47 @@
 import Image from 'next/image';
 import { TSubject } from '../../../types/rencana-studi';
 import React, { FC } from 'react';
+import Link from 'next/link';
 
 export const StudiCard: FC<{ subject: TSubject }> = ({ subject }) => {
   return (
-    <div className="max-w-sm bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700">
-      <a href="#">
-        {/* <img className="rounded-t-lg" src="/docs/images/blog/image-1.jpg" alt="" /> */}
-        <Image
-          src={subject.thumbnail}
-          alt=""
-          width={0}
-          height={0}
-          style={{ width: '100%', height: 'auto' }}
-        />
-      </a>
-      <div className="p-5">
-        <a href="#">
-          <h5 className="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
-            Noteworthy technology acquisitions 2021
+    <div className="max-w-sm bg-white border border-gray-200 rounded-lg shadow  flex flex-col justify-between">
+      <Image
+        src={subject.thumbnail}
+        alt=""
+        width={0}
+        height={0}
+        sizes="100vh"
+        style={{
+          width: 'auto',
+          minWidth: '100%',
+          height: '150px',
+          objectFit: 'cover',
+        }}
+        className="rounded-t-lg"
+      />
+      <div className="p-5 h-full flex flex-col justify-between">
+        <div>
+          <span className="border border-gray-400 text-xs font-medium me-2 px-2.5 py-0.5 rounded-md w-fit">
+            Semester {subject.semester}
+          </span>
+
+          <h5 className="my-2 text-xl font-bold tracking-tight text-gray-900">
+            {subject.name}
           </h5>
-        </a>
-        <p className="mb-3 font-normal text-gray-700 dark:text-gray-400">
-          Here are the biggest enterprise technology acquisitions of 2021 so
-          far, in reverse chronological order.
-        </p>
-        <a
-          href="#"
-          className="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
-        >
-          Read more
-          <svg
-            className="rtl:rotate-180 w-3.5 h-3.5 ms-2"
-            aria-hidden="true"
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 14 10"
+          <p className="mb-3 font-normal text-sm text-gray-700 ">
+            Fakultas {subject.major_name}
+          </p>
+        </div>
+
+        <div>
+          <Link
+            href={`/rencana-studi/${subject.id}`}
+            className="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-primary-500 rounded-lg hover:bg-primary-600 focus:ring-4 focus:outline-none focus:ring-blue-300 "
           >
-            <path
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M1 5h12m0 0L9 1m4 4L9 9"
-            />
-          </svg>
-        </a>
+            Selengkapnya
+          </Link>
+        </div>
       </div>
     </div>
   );

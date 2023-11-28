@@ -9,14 +9,34 @@ import { Button } from '@kampus-gratis/components/atoms';
 import { StudiCard } from './StudiCard';
 import { useGetAllSubject } from '../../hooks/rencana-studi/hooks';
 import { TSubject } from '../../types/rencana-studi';
+import Pagination from '../../components/general/pagination';
+import { useRouter, useSearchParams } from 'next/navigation';
 
 export const RencanaStudiModule = () => {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const page = searchParams.get('page') || '1';
+
   const { data } = useGetAllSubject();
   console.log(data);
+  const itemsPerPage = 9;
+  const totalPages = Math.ceil((data?.data?.length || 0) / itemsPerPage);
+  const [currentPage, setCurrentPage] = React.useState(parseInt(page));
+
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const endIndex = startIndex + itemsPerPage;
+
+  const currentPageData = data?.data?.slice(startIndex, endIndex);
+
+  const handlePageChange = async (page: number) => {
+    router.push(`/rencana-studi?page=${page}`);
+    setCurrentPage(page);
+  };
+
   return (
     <div className="py-2 px-6 md:px-14 lg:px-16 bg-neutral-50 min-h-[calc(100vh-193px)] w-full overflow-hidden">
       <div className="max-w-[1440px] mx-auto">
-        <main className="flex w-full min-h-screen gap-5">
+        <div className="flex w-full min-h-screen gap-5">
           <div className="basis-1/3">
             <Filter />
           </div>
@@ -49,31 +69,20 @@ export const RencanaStudiModule = () => {
                 </Button>
               </div>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-5 mt-8">
-                {data?.data?.map((item: TSubject) => (
+                {currentPageData?.map((item: TSubject) => (
                   <StudiCard key={item.major_id} subject={item} />
                 ))}
               </div>
-              {/* <div className='w-full px-1'>
-              {filteredData.map((item: TRencanaPelatihan) => (
-                <section className='mt-5' key={item.id}>
-                  <div className='flex justify-between items-center mb-5'>
-                    <Link
-                      className='text-2xl flex gap-2 items-center'
-                      href='/rencana-pelatihan'
-                    >
-                      <FaArrowLeftLong size={15} />
-                      {item.category}
-                    </Link>
-                  </div>
-                  <div className='grid grid-cols-3 gap-2 mt-4'>
-                    <CardPelatihan data={item.data} />
-                  </div>
-                </section>
-              ))}
-            </div> */}
+            </section>
+            <section>
+              <Pagination
+                onPageChange={handlePageChange}
+                totalPages={totalPages}
+                currentPage={currentPage}
+              />
             </section>
           </div>
-        </main>
+        </div>
       </div>
     </div>
   );

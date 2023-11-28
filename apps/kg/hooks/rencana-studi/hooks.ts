@@ -1,6 +1,9 @@
 import { UseQueryResult, useQuery } from '@tanstack/react-query';
-import { TRencanaStudiResponse } from '../../types/rencana-studi';
-import { getSubject } from './request';
+import {
+  TRencanaStudiResponse,
+  TStudyPlanFilter,
+} from '../../types/rencana-studi';
+import { getStudyPlanFilter, getSubject } from './request';
 
 export const useGetAllSubject = (): // limit: string,
 // order: string,
@@ -9,6 +12,12 @@ export const useGetAllSubject = (): // limit: string,
 // session_id?: string
 UseQueryResult<TRencanaStudiResponse> =>
   useQuery({
-    queryKey: ['get-all-discussion'],
+    queryKey: ['get-all-subject'],
     queryFn: async () => await getSubject(),
+  });
+
+export const useGetFilter = (): UseQueryResult<TStudyPlanFilter> =>
+  useQuery({
+    queryKey: ['get-filter'],
+    queryFn: async () => await getStudyPlanFilter(),
   });

@@ -1,11 +1,10 @@
 'use client';
-import {ListMentoring} from '../../modules/live-mentoring/list-mentoring/module'
-import React from 'react';
+import { DetailLiveModule } from '../../modules/live-mentoring/detail/module';
 
-export default function LiveMentoring() {
-    return (
-        <div>
-        <ListMentoring/>
-        </div>
-    );
+export default function LiveMentoring(params:any) {
+  return (
+    <div>
+      <DetailLiveModule sessionId={params.sessionId} mentoringId={params.mentoringId}/>
+    </div>
+  );
 }

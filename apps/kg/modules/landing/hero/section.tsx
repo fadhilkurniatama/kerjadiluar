@@ -30,7 +30,7 @@ const HeroSection: FC = () => {
                 </h2>
                 <div className="w-full md:w-[720px] text-center md:text-start text-neutral-50 text-xl font-normal leading-relaxed pt-6">
                   Platform Pendidikan Tinggi Gratis Pertama di Indonesia. Dengan
-                  akses belajar yang mudah bagi semua tanpa syarat
+                  akses belajar yang mudah bagi semua, tanpa syarat!
                 </div>
                 <div className="justify-center flex mt-6 md:justify-start">
                   {/* <Button

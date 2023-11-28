@@ -29,6 +29,7 @@ const nextConfig = {
       'seeklogo.com',
       'storage.googleapis.com',
       'media.istockphoto.com',
+      'i0.wp.com',
     ],
   },
 };

@@ -65,7 +65,7 @@ export const NavbarMobileMenu: FC<TMobileMenuProps> = ({
         <section className="w-full pb-4 mb-4 px-1  flex items-center gap-3 border-b-[1px] border-neutral-200">
           {userData?.avatar ? (
             <Image
-              src={userData.avatar}
+              src={userData.avatar || '/profile-avatar-example.svg'}
               alt={'user avatar'}
               width={36}
               height={36}

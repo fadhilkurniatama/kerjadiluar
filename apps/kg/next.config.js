@@ -28,6 +28,7 @@ const nextConfig = {
       'assets.tokopedia.net',
       'seeklogo.com',
       'storage.googleapis.com',
+      'media.istockphoto.com',
       'i0.wp.com',
     ],
   },

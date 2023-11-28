@@ -292,10 +292,12 @@ export const dashboardBreadCumbs = [
 export const leaderBoardBreadCumbs = [
   {
 
+
     name: 'Beranda',
     link: '/beranda',
   },
   {
+
 
     name: 'Papan Skor',
     link: '/papan-skor',

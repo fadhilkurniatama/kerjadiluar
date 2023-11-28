@@ -1,24 +1,13 @@
 'use client';
 import Image from 'next/image';
 import { FC, ReactElement, Suspense, useEffect, useState } from 'react';
-import {
-  useGetMyStudy,
-  useGetMyStudyv2,
-} from '../../../hooks/mystudy/mystudy-module/hook';
-import OrangBingungIcon from '../../../public/images/mystudy/mystudy-module/orang-bingung.svg';
-import { TDataMajor, TDataSubject } from '../../../types/mystudy-module';
-import { MajorSection } from './major/section';
-import { SubjectSection } from './subject/section';
+import { useGetMyStudyv2 } from '../../../hooks/mystudy/mystudy-module/hook';
 import { Tab } from '@headlessui/react';
 import { usePathname, useRouter } from 'next/navigation';
 import OnProgressModule from './on-progress';
 import FinishModule from './finish';
 
 export const MyStudyModule: FC = (): ReactElement => {
-  // const { data } = useGetMyStudy();
-  // const dataMajorProps = data?.data?.dataMajor;
-  // const dataSubjectProps = data?.data?.dataSubjects;
-
   const router = useRouter();
   const pathname = usePathname();
 
@@ -27,13 +16,13 @@ export const MyStudyModule: FC = (): ReactElement => {
   const { data: dataMyStudy } = useGetMyStudyv2();
 
   return (
-    <div className="w-full max-w-[1440px] mx-auto min-h-(calc(100vh-192px))">
-      <div className=" ">
-        <div className="flex flex-col gap-7 mt-5">
+    <div className="w-full px-5 md:px-14 lg:px-16  min-h-(calc(100vh-192px)) ">
+      <div className=" max-w-[1440px] mx-auto ">
+        <div className="flex flex-col gap-4 mt-5">
           <Tab.Group>
             <Tab.List
               as={'div'}
-              className="flex gap-6 mb-10 text-lg font-medium border-b-2 text-neutral-400"
+              className="flex gap-6 text-lg font-medium border-b-2 text-neutral-400"
             >
               <Tab
                 className={`${

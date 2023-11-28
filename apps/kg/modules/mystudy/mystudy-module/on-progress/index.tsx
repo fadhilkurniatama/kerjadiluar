@@ -20,10 +20,10 @@ const OnProgressModule = ({ data }: Props) => {
   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const name = event.target.value.toLowerCase();
     const filtered = name
-      ? data.filter((item: TMyStudyV2Item) =>
+      ? data.data.filter((item: TMyStudyV2Item) =>
           item.name.toLowerCase().includes(name)
         )
-      : data;
+      : data.data;
     setFilteredData(filtered);
   };
 
@@ -35,7 +35,6 @@ const OnProgressModule = ({ data }: Props) => {
 
   return (
     <div className="w-full mx-auto">
-      <h1 className="w-fit mx-auto font-bold text-2xl">Mata Kuliah</h1>
       <div className="">
         <div className="bg-[#F5F5F5] dark:bg-[#222529] h-[56px] mt-10 mb-10 rounded-[8px] text-black">
           <div className="flex gap-3 py-4 ">
@@ -58,23 +57,30 @@ const OnProgressModule = ({ data }: Props) => {
           </div>
         </div>
       </div>
-      <div className="relative grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-y-7 gap-x-9 mt-[30px] pb-40">
-        {filteredData?.length === 0 ? (
-          <div className="w-full absolute">
-            <div className="w-fit m-auto p-1 lg:p-4 bg-white dark:bg-gray-600 mb-10">
-              <Image
-                src={OrangBingungIcon}
-                alt="simulasi-null"
-                style={{
-                  width: 'auto',
-                  height: 'auto',
-                }}
-              />
-              <h1 className="text-xl font-bold text-center">
-                Tidak Ada Data Mata Kuliah
-              </h1>
-            </div>
+      {filteredData?.length === 0 && (
+        <div className="w-full flex justify-center">
+          <div className="w-fit p-1 lg:p-4 bg-white dark:bg-gray-600 mb-10">
+            <Image
+              src={OrangBingungIcon}
+              alt="simulasi-null"
+              style={{
+                width: 'auto',
+                height: 'auto',
+              }}
+            />
+            <h1 className="text-xl font-bold text-center">
+              Tidak Ada Data Mata Kuliah
+            </h1>
           </div>
+        </div>
+      )}
+      <div
+        className={
+          'relative grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-y-7 gap-x-9 mt-[30px] pb-40 '
+        }
+      >
+        {filteredData?.length === 0 ? (
+          ''
         ) : (
           <>
             {filteredData?.length > 0 &&
@@ -82,8 +88,6 @@ const OnProgressModule = ({ data }: Props) => {
                 const thumbnailImg = subject.thumbnail.includes('.')
                   ? subject.thumbnail
                   : '';
-
-                console.log(subject, 'subject');
 
                 return (
                   <Card
@@ -97,12 +101,22 @@ const OnProgressModule = ({ data }: Props) => {
                     src={thumbnailImg || OrangBingungIcon}
                     titleStyle={'text-xl font-bold mt-0 text-primary-500'}
                     icon={
-                      <div className="flex justify-end gap-2">
-                        <div className="text-yellow-500 py-1 px-2 my-3 text-[12px] font-semibold rounded-lg bg-yellow-100">
-                          {subject.credit} SKS
+                      <div className="flex justify-between ">
+                        <div>
+                          <div className="text-green-500 py-1 px-2 my-3 text-[12px] font-semibold rounded-lg bg-green-100">
+                            Semester {subject.subject_semester}
+                          </div>
                         </div>
-                        <div className="text-primary-500 py-1 px-2 my-3 text-[12px] font-semibold rounded-lg bg-primary-100">
-                          {subject.session_count} Pertemuan
+                        <div className="flex gap-2">
+                          <div className="text-yellow-500 py-1 px-2 my-3 text-[12px] font-semibold rounded-lg bg-yellow-100">
+                            {subject.credit} SKS
+                          </div>
+                          <div className="text-primary-500 py-1 px-2 my-3 text-[12px] font-semibold rounded-lg bg-primary-100">
+                            {subject.session_count} Pertemuan
+                          </div>
+                          <div className="text-red-base py-1 px-2 my-3 text-[12px] font-semibold rounded-lg bg-red-100">
+                            {subject.student_count} Peserta
+                          </div>
                         </div>
                       </div>
                     }

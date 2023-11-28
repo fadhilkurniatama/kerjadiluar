@@ -9,14 +9,13 @@ import { SessionSection } from './session';
 export const SubjectDetailsModule: FC<any> = ({ dataParams }): ReactElement => {
   const paramsId = dataParams.subjectId;
   const { data } = useGetSubjectDetailsById(paramsId);
-
   const dataSubjectDetails = data?.data.dataSubject;
   const dataSessions = data?.data.dataSessions;
-
   const thumbnailImg = dataSubjectDetails?.thumbnail.includes('.')
     ? dataSubjectDetails.thumbnail
     : '';
 
+    console.log(dataSubjectDetails,dataSessions)
   return (
     <div className="mx-auto px-[7%] my-8 flex flex-col gap-y-10 max-w-[1440px] w-full">
       <div className="flex flex-col gap-y-[30px] items-center">

@@ -120,6 +120,22 @@ export const SessionSection: FC<{ session: TDataSession; index: number }> = ({
               )}
             </div>
           </div>
+          <div className="h-[60px] items-center flex justify-between border-b border-neutral-300 pl-[21px] pr-[40.5px]">
+            <div className="flex gap-x-6">
+              <Image src={imgDiscussionIcon} alt="discussion" />
+              <Link
+                href={`${pathname}/live-mentoring/${session.id}`}
+                className="text-base text-neutral-800 hover:underline"
+              >
+               Live Mentoring
+              </Link>
+            </div>
+            <div>
+              {isProgressFinished('MENTORING') && (
+                <Image src={imgDoneIcon} alt="done" />
+              )}
+            </div>
+          </div>
         </div>
       ) : (
         ''

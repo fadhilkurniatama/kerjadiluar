@@ -18,7 +18,6 @@ export const Maintenance = () => {
           <h2 className="text-2xl font-semibold text-gray-600 mb-6">
             Page Sedang Dalam Masa Pengembangan
           </h2>
-
           <Link
             href="/"
             className="px-4 py-2 text-white bg-primary-600 hover:bg-primary-700 text-primary  rounded font-semibold"

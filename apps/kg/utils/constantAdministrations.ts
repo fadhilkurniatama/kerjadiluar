@@ -111,7 +111,7 @@ export const studyPlanBreadCumbs = [
     link: '/beranda',
   },
   {
-    name: 'Fakultas',
+    name: 'Rencana Studi',
     link: '/rencana-studi',
   },
 ];

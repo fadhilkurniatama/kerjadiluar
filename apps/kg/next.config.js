@@ -27,6 +27,8 @@ const nextConfig = {
       'logodownload.org',
       'assets.tokopedia.net',
       'seeklogo.com',
+      'storage.googleapis.com',
+      'media.istockphoto.com',
     ],
   },
 };

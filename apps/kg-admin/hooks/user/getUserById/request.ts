@@ -1,10 +1,10 @@
-import { TUserDataById } from '../../../types';
 import { api } from '../../../config/apiConfig';
+import { TUserByIdResponse } from './type';
 
-export const userRequestById = async (
+export const UserByIdRequest = async (
   id: string | string[]
-): Promise<TUserDataById> => {
-  const { data } = await api.get(`v1/user/profile/${id}`);
+): Promise<TUserByIdResponse> => {
+  const { data } = await api.get(`v1/admin/users/${id}`);
 
   return data;
 };

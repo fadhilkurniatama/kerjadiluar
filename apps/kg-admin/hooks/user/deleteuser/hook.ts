@@ -1,14 +1,15 @@
-import { useRecoilState } from 'recoil';
-import { PopupDeleteOpen } from './atom';
+import { UseMutationResult, useMutation } from '@tanstack/react-query';
+import { TMetaErrorResponse } from '@kampus-gratis/utils';
+import { TUsersResponses } from '../../../types';
+import { deleteUserRequest } from './request';
 
-type TReturnTypes = {
-  setDeleteStatus: (val: boolean) => void;
-  getDeleteStatus: boolean;
-};
-export const usePopupDelete = (): TReturnTypes => {
-  const [get, set] = useRecoilState(PopupDeleteOpen);
-  return {
-    setDeleteStatus: (val) => set(val),
-    getDeleteStatus: get,
-  };
+export const useDeleteUser = (): UseMutationResult<
+  TUsersResponses,
+  TMetaErrorResponse,
+  string
+> => {
+  return useMutation({
+    mutationKey: ['delete-user'],
+    mutationFn: async (id: string) => await deleteUserRequest(id),
+  });
 };

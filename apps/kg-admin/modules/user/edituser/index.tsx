@@ -1,35 +1,56 @@
-import { useRouter } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import { validationEditUserByRole } from '../../../config/validation/user';
-import { FC, ReactElement } from 'react';
+import { FC, ReactElement, useEffect } from 'react';
 import { z } from 'zod';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEditUser } from '../../../hooks/user/editUser/hook';
 import { useForm } from 'react-hook-form';
 import {
   Button,
+  LoadingSpinner,
   SelectField,
   TextField,
 } from '@kampus-gratis/components/atoms';
+import { useAllRole } from '../../../hooks/user/addUser/getRoleId/hook';
+import { useGetUserById } from '../../../hooks/user/getUserById/hook';
+import { toast } from 'react-toastify';
 
 export const EditUser: FC = (): ReactElement => {
+  const params = useParams();
+  console.log(params);
+  const { id } = params;
+  const { data: useUserId } = useGetUserById(id);
+  console.log(useUserId);
+
+  const { data } = useAllRole();
+  type TNameRoles = {
+    id: string | string[];
+    name: string | string[];
+  };
+  const roleData = data?.data?.map((item: TNameRoles) => {
+    return {
+      value: item.id,
+      label:
+        item.name == 'ADMIN'
+          ? 'Admin'
+          : item.name == 'TEACHER'
+          ? 'Dosen'
+          : item.name == 'STUDENT'
+          ? 'Mahasiswa'
+          : item.name == 'PARTNER'
+          ? 'Partner'
+          : item.name == 'KG_MENTOR'
+          ? 'Mentor'
+          : item.name == 'EMPLOYEE'
+          ? 'Karyawan'
+          : item.name == 'GUEST'
+          ? 'Guest'
+          : item.name,
+    };
+  });
   const router = useRouter();
   const queryClient = useQueryClient();
-  const { mutate, isLoading } = useEditUser();
-  const DummyRole = [
-    {
-      value: 'ADMIN',
-      label: 'Admin',
-    },
-    {
-      value: 'DOSEN',
-      label: 'Dosen',
-    },
-    {
-      value: 'MAHASISWA',
-      label: 'Mahasiswa',
-    },
-  ];
-
+  const { mutate, isLoading } = useEditUser(id);
   type validationSchema = z.infer<typeof validationEditUserByRole>;
 
   const {
@@ -40,18 +61,26 @@ export const EditUser: FC = (): ReactElement => {
   } = useForm<validationSchema>({
     mode: 'all',
     defaultValues: {
-      full_name: '', // get data from api
-      email: '', // get data from api
-      role: '', // get data from api
+      full_name: '',
+      role_id: '',
     },
   });
-
+  useEffect(() => {
+    if (useUserId) {
+      const defaultValues = {
+        full_name: useUserId?.data?.full_name ?? '',
+        role_id: useUserId?.data?.role_id ?? '',
+      };
+      reset(defaultValues);
+    }
+  }, [useUserId, reset]);
   const onSubmit = handleSubmit((data) => {
     try {
       mutate(data, {
         onSuccess: () => {
-          queryClient.invalidateQueries(['put-all-user']);
-          reset();
+          queryClient.invalidateQueries(['put-one-user']);
+          toast.success('Berhasil Mengedit User');
+          router.back();
         },
       });
     } catch (error) {
@@ -83,18 +112,19 @@ export const EditUser: FC = (): ReactElement => {
                 />
               </div>
               <div className="py-4 px-4 space-y-3 w-full">
-                <TextField
-                  variant="md"
-                  control={control}
-                  className="outline outline-none focus:outline-none !border-2 !border-grey-200"
-                  type="email"
-                  label={'Email'}
-                  name="email"
-                  placeholder={'Masukkan Email'}
-                  status={errors.email ? 'error' : undefined}
-                  message={errors.email?.message}
-                  required
-                />
+                <div>
+                  <p className="font-semibold">
+                    Nama lengkap <span className="text-warning-500">*</span>
+                  </p>
+                  <input
+                    type="text"
+                    name=""
+                    id=""
+                    className="w-full py-2 px-2 border-2 rounded"
+                    value={useUserId?.data?.email}
+                    disabled
+                  />
+                </div>
               </div>
               <div className="grid grid-cols-2">
                 <div className="py-4 px-4 space-y-3 w-full">
@@ -102,11 +132,11 @@ export const EditUser: FC = (): ReactElement => {
                     placeholder="Pilih role"
                     control={control}
                     label="Role"
-                    name="role"
+                    name="role_id"
                     required={true}
-                    options={DummyRole}
+                    options={roleData as any}
                     variant={'md'}
-                    error={errors.role?.message}
+                    error={errors.role_id?.message}
                     styletext="!text-black text-[10px]"
                   />
                 </div>
@@ -125,7 +155,7 @@ export const EditUser: FC = (): ReactElement => {
                   className="px-10 py-3 rounded bg-primary-500 text-[#ffff] hover:bg-primary-600"
                   disabled={!isValid}
                 >
-                  Edit Pengguna
+                  {isLoading ? <LoadingSpinner /> : <h1>Edit User</h1>}
                 </Button>
               </div>
             </form>

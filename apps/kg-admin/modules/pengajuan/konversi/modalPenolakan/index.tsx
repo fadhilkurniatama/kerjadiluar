@@ -1,37 +1,46 @@
 'use client';
 
 import { Dialog, Transition } from '@headlessui/react';
-// import { useRemainingTimeQuiz } from '../../../../hooks/mystudy/quiz/hook';
+import { useQueryClient } from '@tanstack/react-query';
 import { FC, Fragment } from 'react';
-import { BsExclamationCircleFill, BsFillXCircleFill } from 'react-icons/bs';
-import { TMyModal } from '../../krs/types';
-import { useRejectKrs } from '../../../../hooks/pengajuan/krs/hooks';
+import { BsFillXCircleFill } from 'react-icons/bs';
+import { useRecoilState } from 'recoil';
+import { useAccRejectConversion } from '../../../../hooks/pengajuan/konversi/hooks';
+import { TAccRejectModal } from '../../konversi/types';
+import { modalRejectOpen } from '../store';
 import { toast } from 'react-toastify';
 
-export const ModalPenolakan: FC<TMyModal> = ({
-  isOpen,
-  closeModal,
-  student_id,
-  subject_id,
-}) => {
-  const { mutate: mutateReject } = useRejectKrs();
+export const ModalPenolakan: FC<TAccRejectModal> = ({ isOpen, request_id }) => {
+  const queryClient = useQueryClient();
+  const [getModalRejectOpen, setModalRejectOpen] =
+    useRecoilState(modalRejectOpen);
+  const { mutate, isLoading } = useAccRejectConversion();
 
-  const handleConfirmReject = (student_id: string, subject_id: string) => {
-    const payload = {
-      student_id: student_id,
-      subject_id: subject_id,
+  const handleCloseModal = () => {
+    setModalRejectOpen(false);
+  };
+
+  const handleRejectConversion = () => {
+    const params = {
+      request_id: request_id,
+      action_type: 'REJECTED',
     };
-    mutateReject(payload, {
+    mutate(params, {
       onSuccess: () => {
+        queryClient.invalidateQueries(['get-conversion-request']);
+        setModalRejectOpen(false);
         toast.success('Berhasil Menolak Konversi');
-        closeModal();
       },
     });
   };
   return (
     <>
       <Transition appear show={isOpen} as={Fragment}>
-        <Dialog as="div" className="relative z-[100]" onClose={closeModal}>
+        <Dialog
+          as="div"
+          className="relative z-[100]"
+          onClose={handleCloseModal}
+        >
           <Transition.Child
             as={Fragment}
             enter="ease-out duration-300"
@@ -71,15 +80,13 @@ export const ModalPenolakan: FC<TMyModal> = ({
                     <button
                       type="button"
                       className="w-[250px] text-primary-500 px-5 py-2 bg-white rounded-lg border-2 border-primary-500 border-solid"
-                      onClick={() =>
-                        handleConfirmReject(student_id, subject_id)
-                      }
+                      onClick={() => handleRejectConversion()}
                     >
-                      Tolak
+                      {isLoading ? 'Loading...' : 'Tolak'}
                     </button>
                     <button
                       type="button"
-                      onClick={closeModal}
+                      onClick={handleCloseModal}
                       className="w-[250px] text-white px-5 py-2 bg-primary-500 rounded-lg border-2 border-transparent border-solid"
                     >
                       Kembali

@@ -1,4 +1,4 @@
-import { Button } from '@kampus-gratis/components/atoms';
+import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { IconDelete } from '../../../components/icons/ic-delete';
 import { IconEdit } from '../../../components/icons/ic-edit';
 import Table from '../../../components/table/Table';
@@ -6,22 +6,27 @@ import { useUser } from '../../../hooks/user/hook';
 import { FC, Fragment, ReactElement, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { PopupModal } from '../../../components/popup';
-import { usePopupDelete } from '../../../hooks/user/deleteuser/hook';
 import Junk from '../../../public/assets/ic-junk.svg';
 import Searchbar from '../../../components/searchbar/Searchbar';
 import Link from 'next/link';
-import { TUsersItem } from '../type';
 // eslint-disable-next-line @nx/enforce-module-boundaries
 import Pagination from '../../../../kg/components/general/pagination';
 import Breadcrumb from '../../../components/breadcrumb/Breadcrumb';
+import { useDeleteUser } from '../../../hooks/user/deleteuser/hook';
+import { toast } from 'react-toastify';
 export const MahasiswaData: FC = (): ReactElement => {
-  const { getDeleteStatus, setDeleteStatus } = usePopupDelete();
+  const [getDeleteStatus, setDeleteStatus] = useState(false);
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState<string>('');
   const searchParams = useSearchParams();
   const page = searchParams.get('page') || 1;
-  const { data, isLoading, refetch } = useUser(Number(page), 10, searchQuery);
-  console.log(data?.data);
+  const { data, isLoading, refetch } = useUser(
+    Number(page),
+    10,
+    searchQuery,
+    'STUDENT'
+  );
+  console.log(data?.data?.users);
 
   const mahasiswaPageBC = [
     {
@@ -33,10 +38,6 @@ export const MahasiswaData: FC = (): ReactElement => {
       link: '/user',
     },
   ];
-  const handleEditButton = () => {
-    router.push('/user/edituser');
-  };
-
   const handleSearch = (e: any) => {
     setSearchQuery(e.target.value);
     refetch();
@@ -44,8 +45,29 @@ export const MahasiswaData: FC = (): ReactElement => {
   const handlePageChange = async (page: number) => {
     window.scrollTo(0, 0);
 
-    router.push(`/user?page=${page}`);
+    router.push(`/user/mahasiswa?page=${page}`);
   };
+  const [selectedUser, setSelectedUser] = useState('');
+  const { mutate, isLoading: deleteUserLoading } = useDeleteUser();
+  const handlePopUpDeleteUser = (id: string) => {
+    setDeleteStatus(true);
+    setSelectedUser(id);
+  };
+  const handleDeleteUser = async (id: string) => {
+    try {
+      await mutate(id, {
+        onSuccess: () => {
+          console.log('sukses delete user');
+          setDeleteStatus(false);
+          toast.success('Sukes Delete User');
+          refetch();
+        },
+      });
+    } catch (err) {
+      console.log('Gagal delete User');
+    }
+  };
+
   return (
     <Fragment>
       <div className="flex justify-between mb-10">
@@ -66,25 +88,26 @@ export const MahasiswaData: FC = (): ReactElement => {
         </div>
       </div>
       <div className="bg-white rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.12)] p-3">
-        <Table>
-          <tr>
-            <th>No</th>
-            <th>Nama Pengguna</th>
-            <th>Role</th>
-            <th>Email</th>
-            <th>Berkas</th>
-            <th>Action</th>
-          </tr>
-          {data?.data
-            // ?.filter((user: any) => user.role.includes('STUDENT'))
-            .map((user: any, index: number) => (
+        {isLoading ? (
+          <LoadingSpinner />
+        ) : (
+          <Table>
+            <tr>
+              <th>No</th>
+              <th>Nama Pengguna</th>
+              <th>Role</th>
+              <th>Email</th>
+              <th>Berkas</th>
+              <th>Action</th>
+            </tr>
+            {data?.data.users?.map((user: any, index: number) => (
               <tr key={index}>
                 <td>{index + 1 + (Number(page) - 1) * 10}</td>
                 <td>{user.full_name && user.full_name}</td>
                 <td>{user.role.toLowerCase() && user.role}</td>
                 <td>{user.email && user.email}</td>
                 <td>
-                  <Link href={`/user/berkas/${user.id}`}>
+                  <Link href={`/user/berkas/${user.id}/administration`}>
                     <span className="text-blue-base hover:text-primary-500 font-semibold">
                       Lihat Berkas
                     </span>
@@ -92,20 +115,24 @@ export const MahasiswaData: FC = (): ReactElement => {
                 </td>
                 <td>
                   <div className="flex justify-center gap-3 mx-6">
-                    <Button type="button" onClick={handleEditButton}>
+                    {/* <Button type="button" onClick={handleEditButton}>
                       <IconEdit />
-                    </Button>
-                    <Button onClick={() => setDeleteStatus(true)} type="submit">
+                    </Button> */}
+                    <Button
+                      onClick={() => handlePopUpDeleteUser(user.id)}
+                      type="submit"
+                    >
                       <IconDelete />
                     </Button>
                   </div>
                 </td>
               </tr>
             ))}
-        </Table>
+          </Table>
+        )}
         <Pagination
           currentPage={Number(page)}
-          totalPages={Number(data?.meta?.max_page)}
+          totalPages={Number(data?.data?.max_page)}
           onPageChange={handlePageChange}
         />
       </div>
@@ -120,14 +147,14 @@ export const MahasiswaData: FC = (): ReactElement => {
         <div className="flex items-center justify-center w-full gap-10">
           <Button
             onClick={() => {
-              setDeleteStatus(false);
+              handleDeleteUser(selectedUser);
             }}
             type="button"
             className={
               'bg-white hover:bg-neutral-100 transition-colors ease-in-out duration-300 py-3 w-72 text-primary-500 font-bold border-2 border-primary-500 rounded-md'
             }
           >
-            Ya, Hapus
+            {deleteUserLoading ? 'Sedang Menghapus' : <h1>Ya, Hapus</h1>}
           </Button>
           <Button
             type="button"

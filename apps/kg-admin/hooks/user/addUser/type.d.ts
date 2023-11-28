@@ -1,11 +1,10 @@
 import { TMetaResponseSingle } from '@kampus-gratis/utils';
 
 export type TAddUserPaylod = {
-  name: string;
-  email: string;
-  password: string;
-  confirm_password: string;
-  role: string;
+  full_name?: string;
+  email?: string;
+  password?: string;
+  role_id?: string;
 };
 
-export type TAdduserResponseDetail = TMetaResponseSingle<TAddUserPaylod>;
+export type TAdduserResponse = TMetaResponseSingle<TAddUserPaylod>;

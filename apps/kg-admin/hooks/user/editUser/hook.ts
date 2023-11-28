@@ -3,13 +3,11 @@ import { TEditUserPayload } from './type';
 import { TMetaErrorResponse } from '@kampus-gratis/utils';
 import { editUserRequest } from './request';
 
-export const useEditUser = (): UseMutationResult<
-  TEditUserPayload,
-  TMetaErrorResponse,
-  unknown
-> => {
+export const useEditUser = (
+  id: string | string[]
+): UseMutationResult<TEditUserPayload, TMetaErrorResponse, unknown> => {
   return useMutation({
-    mutationKey: ['edit-user'],
-    mutationFn: async (payload) => await editUserRequest(payload),
+    mutationKey: ['edit-user', id],
+    mutationFn: async (payload) => await editUserRequest(payload, id),
   });
 };

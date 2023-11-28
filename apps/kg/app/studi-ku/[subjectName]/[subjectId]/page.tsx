@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import { ReactElement } from 'react';
 import { BaseLayout } from '../../../../components';
 import { SubjectDetailsModule } from '../../../../modules/mystudy/subject-details/module';
+import FooterCredit from '../../../../components/footer/footer-credit/footer-credit';
 
 type Tparams = {
   params: {
@@ -46,6 +47,7 @@ const MyStudyPage = ({ params }: Tparams): ReactElement => {
     <BaseLayout title="Studi-ku">
       <BreadCrumb items={studyBreadcrumb} bgColor="bg-white" />
       <SubjectDetailsModule dataParams={dataParams} />
+      <FooterCredit />
     </BaseLayout>
   );
 };

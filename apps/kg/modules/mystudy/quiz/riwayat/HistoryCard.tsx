@@ -6,8 +6,7 @@ import { DetailCard } from '../score/DetailCard';
 
 export const HistoryCard: FC<{
   dataQuizHistory: TQuizHistoryData;
-  key: number;
-}> = ({ dataQuizHistory, key }): ReactElement => {
+}> = ({ dataQuizHistory }): ReactElement => {
   const pathname = usePathname();
   function changeFormatByDate(iso: string): string {
     const date = new Date(iso);
@@ -47,10 +46,7 @@ export const HistoryCard: FC<{
   const quizReviewLink = `${pathname}/${dataQuizHistory.id}`;
 
   return (
-    <section
-      key={key}
-      className="bg-white shadow-sm rounded-md px-5 py-4 w-full"
-    >
+    <section className="bg-white shadow-sm rounded-md px-5 py-4 w-full">
       <section className="flex justify-between text-xs">
         <div className="flex flex-col md:flex-row md:gap-x-1 font-bold">
           <h1>Percobaan</h1>

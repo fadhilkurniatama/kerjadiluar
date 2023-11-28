@@ -38,7 +38,7 @@ const FacultySection: FC = () => {
   return (
     <section className="lg:flex flex-col gap-y-[20px] px-8 py-5 mx-auto max-w-[1440px]">
       <h1 className="absolute z-40 text-black font-[700] text-[36px]">
-        Pilihan Fakultas
+        Pilihan Program Studi
       </h1>
       <div className="flex absolute z-0 mt-4">
         <Image
@@ -53,7 +53,7 @@ const FacultySection: FC = () => {
       </div>
 
       <p className="mt-16 font-semibold tracking-normal text-xl">
-        Tersedia 3 fakultas unggulan Kampus Gratis{' '}
+        Tersedia 6 Program Studi Unggulan Kampus Gratis{' '}
       </p>
       <div className="grid md:grid-cols-2 lg:grid-cols-3 md:gap-x-8 grid-rows-1">
         {facultyCard.slice(0, 3).map((card, key) => (

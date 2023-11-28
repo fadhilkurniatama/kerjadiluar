@@ -1,7 +1,16 @@
 import React, { useState } from 'react';
 import Question from '../component/card';
+import { useGetQuizTeacherAssessment } from '../../../../hooks/mystudy/teacher-assesment/hooks';
+import { useParams } from 'next/navigation';
 
-const QuestionOfAssesment: React.FC = () => {
+const PenilaianPengajarStartModule = () => {
+  const params = useParams();
+  const { subjectName, subjectId } = params;
+  console.log(params);
+
+  const { data } = useGetQuizTeacherAssessment(subjectName, subjectId);
+  console.log(data);
+
   const [questions, setQuestions] = useState([
     {
       id: 1,
@@ -46,10 +55,8 @@ const QuestionOfAssesment: React.FC = () => {
     setCurrentQuestion(currentQuestion + 1);
   };
   return (
-    <div className="flex flex-col p-4">
-      <div>
-        <h1>test</h1>
-      </div>
+    <div className="flex flex-col px-10">
+      <div></div>
       <div>
         {currentQuestion < questions.length ? (
           <Question
@@ -69,4 +76,4 @@ const QuestionOfAssesment: React.FC = () => {
   );
 };
 
-export default QuestionOfAssesment;
+export default PenilaianPengajarStartModule;

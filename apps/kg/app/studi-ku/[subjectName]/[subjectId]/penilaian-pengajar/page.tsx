@@ -3,8 +3,15 @@ import { BaseLayout } from '../../../../../components';
 import React, { ReactElement } from 'react';
 import { BreadCrumb } from '@kampus-gratis/components/atoms';
 import PenilaianPengajarModule from '../../../../../modules/mystudy/teacher-assessment';
+type TParams = {
+  params: {
+    subjectName: string;
+    subjectId: string;
+  };
+};
+const PenilaianPengajarPage = ({ params }: TParams): ReactElement => {
+  const { subjectName, subjectId } = params;
 
-const PenilaianPengajarPage = (): ReactElement => {
   const constantPenilaian = [
     {
       name: 'Beranda',
@@ -16,7 +23,7 @@ const PenilaianPengajarPage = (): ReactElement => {
     },
     {
       name: 'Mata Kuliah',
-      link: '',
+      link: `/studiku-ku/${subjectName}/${subjectId}`,
     },
     {
       name: 'Penilaian Pengajar',

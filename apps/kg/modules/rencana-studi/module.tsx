@@ -121,28 +121,32 @@ export const RencanaStudiModule = () => {
   console.log(filterOpen);
 
   return (
-    <div className="py-2 px-6 md:px-14 lg:px-16 bg-neutral-50 min-h-[calc(100vh-193px)] w-full overflow-hidden">
+    <div className="py-2 px-2 md:px-14 lg:px-16 bg-neutral-50 min-h-[calc(100vh-193px)] w-full overflow-hidden">
       <div className="max-w-[1440px] mx-auto">
         <div className="flex flex-col md:flex-row w-full min-h-screen gap-5">
           <div className="basis-full md:basis-1/3 ">
             <Button
               type="button"
-              className="shadow-md p-3"
+              className="shadow-md p-3 rounded-md md:sr-only"
               onClick={() => setFilterOpen(!filterOpen)}
             >
               <FaFilter size={20} className="text-gray-400" />
             </Button>
-            <Filter />
+            <div
+              className={`w-full ${filterOpen ? 'block' : 'hidden md:block'}`}
+            >
+              <Filter />
+            </div>
           </div>
 
           <div className="w-full flex flex-col gap-5">
-            <section className="bg-white h-max rounded-lg  flex flex-col gap-1 p-8">
+            <section className="bg-white h-max rounded-lg  flex flex-col gap-1 px-8 py-0 md:p-8">
               <h1 className="text-[30px] font-semibold">Pilih Studimu</h1>
               <p className="text-lg text-gray-500 font-normal">
                 Pilihlah Rencana Studimu
               </p>
             </section>
-            <section className="bg-white h-max p-8 rounded-lg">
+            <section className="bg-white h-full p-8 rounded-lg">
               <div className="w-full flex gap-4 items-center">
                 <section className="w-full">
                   <div className="relative text-gray-500">
@@ -169,7 +173,7 @@ export const RencanaStudiModule = () => {
               {isLoading ? (
                 <LoadingSpinner />
               ) : currentPageData?.length !== 0 ? (
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-5 mt-8">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-8">
                   {currentPageData?.map((item: TSubject) => (
                     <StudiCard key={item.id} subject={item} />
                   ))}

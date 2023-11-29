@@ -1,9 +1,20 @@
+import ReflesiEksplorasiModule from '../../../../../../modules/mystudy/refleksi-eksplorasi';
 import React from 'react';
 
-export default function RefleksiExplorasiPage() {
+interface Params {
+  subjectName: string;
+  subjectId: string;
+  sessionId: string;
+}
+
+export default function RefleksiExplorasiPage({ params }: { params: Params }) {
   return (
     <div>
-      <h1>RefleksiExplorasiPage</h1>
+      <ReflesiEksplorasiModule
+        subjectName={params.subjectName}
+        subjectId={params.subjectId}
+        sectionId={params.sessionId}
+      />
     </div>
   );
 }

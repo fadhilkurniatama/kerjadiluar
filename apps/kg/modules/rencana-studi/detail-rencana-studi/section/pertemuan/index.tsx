@@ -23,33 +23,7 @@ const PertemuanSection: FC<any> = ({ id }) => {
                     <Disclosure.Button className="flex w-full justify-between rounded-lg bg-primary-100 p-4 text-left text-sm font-medium text-primary-900 border border-primary-200">
                       <div>
                         <h3 className="font-semibold">
-                          Pertemuann {item.number}
-                        </h3>
-                        <p className="font-normal">{item.title}</p>
-                      </div>
-                      <RiArrowUpSLine
-                        className={`${
-                          open ? 'rotate-180 transform' : ''
-                        } h-5 w-5 text-primary-800`}
-                      />
-                    </Disclosure.Button>
-                    <Disclosure.Panel className="px-4 pb-2 pt-4 text-sm text-gray-500">
-                      {item.description}
-                    </Disclosure.Panel>
-                  </>
-                )}
-              </Disclosure>
-            </div>
-          ))}
-          {data?.data?.map((item: TDetailStudyPlanSessions, i: number) => (
-            <div key={i}>
-              <Disclosure>
-                {({ open }) => (
-                  <>
-                    <Disclosure.Button className="flex w-full justify-between rounded-lg bg-primary-100 p-4 text-left text-sm font-medium text-primary-900 border border-primary-200">
-                      <div>
-                        <h3 className="font-semibold">
-                          Pertemuann {item.number}
+                          Pertemuan {item.number}
                         </h3>
                         <p className="font-normal">{item.title}</p>
                       </div>

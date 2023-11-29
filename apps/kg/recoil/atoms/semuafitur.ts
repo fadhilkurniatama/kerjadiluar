@@ -90,6 +90,15 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       status: true,
     },
     {
+      id: 10,
+      namaFitur: 'Papan Skor',
+      icon: '/icons/semua-fitur/papan-skor.svg',
+      warna: '#FEF6D0',
+      slug: '/papan-skore',
+      desc: 'Periksa skor kamu dan pantau kemajuan pengetahuan dan keterampilan kamu untuk mencapai hasil yang lebih maksimal',
+      status: false,
+    },
+    {
       id: 8,
       namaFitur: 'Simulasi, Drill & Assessmen',
       icon: '/icons/semua-fitur/simulasi-drill.svg',
@@ -98,7 +107,6 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       desc: 'Fitur Simulasi, Drill, dan Asesmen memberikan pengalaman belajar yang interaktif dan menyeluruh bagi kamu dalam menguji dan meningkatkan pemahaman terhadap materi pembelajaran.',
       status: false,
     },
-
     {
       id: 7,
       namaFitur: 'Konsultasi & Layanan',
@@ -115,15 +123,6 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       warna: '#E9F6FD',
       slug: '',
       desc: 'Fitur Kalender Saya memungkinkan kamu untuk mengakses jadwal pembelajaran dan mengatur jadwal belajar kamu dengan mudah.',
-      status: false,
-    },
-    {
-      id: 10,
-      namaFitur: 'Papan Skor',
-      icon: '/icons/semua-fitur/papan-skor.svg',
-      warna: '#FEF6D0',
-      slug: '/papan-score',
-      desc: 'Periksa skor kamu dan pantau kemajuan pengetahuan dan keterampilan kamu untuk mencapai hasil yang lebih maksimal',
       status: false,
     },
     {

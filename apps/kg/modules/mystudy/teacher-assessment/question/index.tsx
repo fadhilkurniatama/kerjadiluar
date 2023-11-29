@@ -8,10 +8,10 @@ import { PopUpSubmit } from '../../quiz/take/PopUpSubmit';
 const PenilaianPengajarStartModule = () => {
   const params = useParams();
   const { subjectName, subjectId, sessionId } = params;
-  console.log(params);
+  // console.log(params);
 
   const { data } = useGetQuizTeacherAssessment(subjectId, sessionId);
-  console.log(data);
+  // console.log(data);
 
   const [questions, setQuestions] = useState([
     {

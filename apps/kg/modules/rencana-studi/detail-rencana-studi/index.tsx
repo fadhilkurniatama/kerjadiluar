@@ -4,6 +4,8 @@ import React, { FC, Fragment, Suspense, useEffect, useState } from 'react';
 
 import { Dialog, Transition } from '@headlessui/react';
 
+import UndefinedImg from '../../../public/images/mystudy/mystudy-module/orang-bingung.svg';
+
 import Image from 'next/image';
 import { Tab } from '@headlessui/react';
 import { toast } from 'react-toastify';
@@ -17,8 +19,6 @@ import {
   useGetDetailStudyPlan,
   useTakeSubjectPlan,
 } from '../../../hooks/rencana-studi/hooks';
-import { useRecoilValue } from 'recoil';
-import { thumbnailDetail } from './store';
 import { BsCheckCircleFill } from 'react-icons/bs';
 
 type PropsType = {
@@ -51,8 +51,6 @@ const DetailStudyplanModule: FC<PropsType> = ({ id }) => {
   const router = useRouter();
   const pathName = usePathname();
   const [active, setactive] = useState('deskripsi');
-
-  const getSelectedThumbnail = useRecoilValue(thumbnailDetail);
 
   useEffect(() => {
     if (query.get('tab') === 'deskripsi') {
@@ -116,13 +114,12 @@ const DetailStudyplanModule: FC<PropsType> = ({ id }) => {
           <div className="flex gap-5 max-h-max">
             <section className="w-full bg-white rounded-lg p-6">
               <Image
-                src={getSelectedThumbnail}
+                src={detailSubjects?.detail?.thumbnail ?? UndefinedImg}
                 alt="detail-matakuliah"
                 width={1000}
                 height={500}
-                className="object-cover rounded-lg shadow-md w-full mx-auto"
+                className="object-cover rounded-lg shadow-md max-h-[500px] w-full mx-auto"
                 priority
-                sizes="100vw"
                 quality={100}
               />
               <div className="flex mt-10">
@@ -208,6 +205,8 @@ const DetailStudyplanModule: FC<PropsType> = ({ id }) => {
                       </div>
                     </Dialog>
                   </Transition>
+                  {/* End Modal */}
+
                   <Button
                     type="button"
                     className="flex py-2 px-3 rounded-md gap-2 justify-center items-center border-2 border-primary-500 text-primary-500"

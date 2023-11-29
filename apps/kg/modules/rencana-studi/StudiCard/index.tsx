@@ -2,11 +2,8 @@ import Image from 'next/image';
 import { TSubject } from '../../../types/rencana-studi';
 import React, { FC } from 'react';
 import Link from 'next/link';
-import { useSetRecoilState } from 'recoil';
-import { thumbnailDetail } from '../detail-rencana-studi/store';
 
 export const StudiCard: FC<{ subject: TSubject }> = ({ subject }) => {
-  const setSelectedThumbnail = useSetRecoilState(thumbnailDetail);
   return (
     <div className="max-w-sm bg-white border border-gray-200 rounded-lg shadow  flex flex-col justify-between">
       <Image
@@ -40,7 +37,6 @@ export const StudiCard: FC<{ subject: TSubject }> = ({ subject }) => {
         <div>
           <Link
             href={`/rencana-studi/detail-rencana-studi/${subject.id}`}
-            onClick={() => setSelectedThumbnail(subject.thumbnail)}
             className="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-primary-500 rounded-lg hover:bg-primary-600 focus:ring-4 focus:outline-none focus:ring-blue-300 "
           >
             Selengkapnya

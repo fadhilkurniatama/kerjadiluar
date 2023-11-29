@@ -42,6 +42,7 @@ export interface TDetailStudyPlan {
 export interface SubjectDetail {
   major_id: string;
   major_name: string;
+  thumbnail: string,
   semester: number;
   credit: number;
   type: string;

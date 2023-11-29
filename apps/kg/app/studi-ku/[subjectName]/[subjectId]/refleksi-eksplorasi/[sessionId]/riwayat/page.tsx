@@ -1,15 +1,16 @@
 import { BreadCrumb } from '@kampus-gratis/components/atoms';
 import { Metadata } from 'next';
 import { ReactElement } from 'react';
-import { BaseLayout } from '../../../../../../components';
-import StudyPlanAssigmentModule from '../../../../../../modules/mystudy/assignment';
-import FooterCredit from '../../../../../../components/footer/footer-credit/footer-credit';
-import { RiwayatRefleksiEksplorasiModule } from '../../../../../../modules/mystudy/refleksi-eksplorasi/riwayat/module';
+import { BaseLayout } from '../../../../../../../components';
+import StudyPlanAssigmentModule from '../../../../../../../modules/mystudy/assignment';
+import FooterCredit from '../../../../../../../components/footer/footer-credit/footer-credit';
+import { RiwayatRefleksiEksplorasiModule } from '../../../../../../../modules/mystudy/refleksi-eksplorasi/riwayat/module';
 
 type TParams = {
   params: {
     subjectName: string;
     subjectId: string;
+    sessionId: string;
   };
 };
 
@@ -26,8 +27,10 @@ export async function generateMetadata({ params }: TParams): Promise<Metadata> {
 }
 
 const RiwayatRefleksiEkspolrasiPage = ({ params }: TParams): ReactElement => {
-  const { subjectName, subjectId } = params;
-  const dataParams = { subjectName, subjectId };
+  const { subjectName, subjectId, sessionId } = params;
+  console.log(sessionId);
+
+  const dataParams = { subjectName, subjectId, sessionId };
 
   console.log(subjectName, subjectId);
 
@@ -46,11 +49,11 @@ const RiwayatRefleksiEkspolrasiPage = ({ params }: TParams): ReactElement => {
     },
     {
       name: 'Refleksi Eksplorasi',
-      link: `/studi-ku/${subjectName}/${subjectId}/refleksi-eksplorasi`,
+      link: `/studi-ku/${subjectName}/${subjectId}/refleksi-eksplorasi/${sessionId}`,
     },
     {
       name: 'Riwayat Refleksi Eksplorasi',
-      link: `/studi-ku/${subjectName}/${subjectId}/refleksi-eksplorasi/riwayat`,
+      link: `/studi-ku/${subjectName}/${subjectId}/refleksi-eksplorasi/${sessionId}/riwayat`,
     },
   ];
   return (

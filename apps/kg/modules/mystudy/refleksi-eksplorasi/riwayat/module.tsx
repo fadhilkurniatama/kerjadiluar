@@ -6,12 +6,22 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { MdArrowDropDown } from 'react-icons/md';
 import { dataRiwayatRefleksi } from './constant';
+import { useGetRiwayatRefleksi } from 'apps/kg/hooks/mystudy/riwayat-refleksi/hooks';
+import { usePathname } from 'next/navigation';
 
 export const RiwayatRefleksiEksplorasiModule: FC<any> = ({
   dataParams,
 }): ReactElement => {
+  const pathName = usePathname();
+
   const [isOpen, setIsOpen] = useState('');
   console.log(dataParams);
+
+  const { data, isLoading, refetch } = useGetRiwayatRefleksi(
+    dataParams.sessionId
+  );
+
+  console.log(data);
 
   return (
     <main className="bg-neutral-100">
@@ -20,7 +30,7 @@ export const RiwayatRefleksiEksplorasiModule: FC<any> = ({
           <h1 className="text-2xl font-semibold mb-4">
             Riwayat Refleksi Eksplorasi
           </h1>
-          <p>Pertemuan 1</p>
+          <p>Pertemuan {data?.data.session_no}</p>
         </div>
         <div className="w-full flex mt-8 gap-x-6">
           <div className="w-1/3 bg-white p-4 rounded-md">
@@ -37,7 +47,7 @@ export const RiwayatRefleksiEksplorasiModule: FC<any> = ({
               >
                 <p className="text-lg font-medium">
                   {/* Pertemuan {session.session_no} */}
-                  Pertemuan 1
+                  Pertemuan {data?.data?.session_no}
                 </p>
 
                 <MdArrowDropDown
@@ -52,7 +62,7 @@ export const RiwayatRefleksiEksplorasiModule: FC<any> = ({
                     <div className="flex gap-x-6">
                       <Image src={imgModuleIcon} alt="module" />
                       <Link
-                        href={`1`}
+                        href={pathName}
                         className="text-base text-neutral-800 hover:underline"
                       >
                         Refleksi Eksplorasi
@@ -72,7 +82,7 @@ export const RiwayatRefleksiEksplorasiModule: FC<any> = ({
           </div>
           <div className="w-2/3 bg-white p-4 rounded-md">
             <div className="w-full flex gap-4 py-2">
-              {dataRiwayatRefleksi.reflection === 'no reflection message' ? (
+              {data?.data.reflection === 'no reflection message' ? (
                 <div className="mx-auto">
                   <Image
                     src={'/no-refleksi.png'}
@@ -88,7 +98,7 @@ export const RiwayatRefleksiEksplorasiModule: FC<any> = ({
                 <>
                   <div className="min-w-40 rounded-full">
                     <Image
-                      src={dataRiwayatRefleksi.teacher.avatar}
+                      src={data?.data?.teacher?.avatar as string}
                       alt="picture"
                       width={50}
                       height={50}
@@ -97,9 +107,9 @@ export const RiwayatRefleksiEksplorasiModule: FC<any> = ({
                   </div>
                   <div className="w-full bg-neutral-100 p-4 rounded-md">
                     <p className="pb-4 font-bold">
-                      {dataRiwayatRefleksi.teacher.full_name}
+                      {data?.data?.teacher?.full_name}
                     </p>
-                    <p>{dataRiwayatRefleksi.reflection}</p>
+                    <p>{data?.data?.reflection}</p>
                   </div>
                 </>
               )}

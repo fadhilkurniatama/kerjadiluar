@@ -22,8 +22,8 @@ const Mulai = ({ params }: TParams) => {
       link: '/studi-ku',
     },
     {
-      name: 'Mata Kuliah',
-      link: `/studiku-ku/${subjectName}/${subjectId}`,
+      name: decodeURIComponent(subjectName.replace(/\+/g, ' ')),
+      link: `/studi-ku/${subjectName}/${subjectId}`,
     },
     {
       name: 'Penilaian Pengajar',

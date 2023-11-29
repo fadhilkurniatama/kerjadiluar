@@ -1,29 +1,37 @@
 'use client';
 
-import React, { FC, Suspense, useEffect, useState } from 'react';
+import React, { FC, Fragment, Suspense, useEffect, useState } from 'react';
+
+import { Dialog, Transition } from '@headlessui/react';
 
 import Image from 'next/image';
 import { Tab } from '@headlessui/react';
-import ImageDetail from './img/detail-pelatihan.png';
+import { toast } from 'react-toastify';
 import { BreadCrumb, Button } from '@kampus-gratis/components/atoms';
 import { IoShareSocial } from 'react-icons/io5';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import DeskripsiSection from './section/deskripsi';
 import PertemuanSection from './section/pertemuan';
 import SideSectionDetail from './section/side';
-import { useGetDetailStudyPlan } from '../../../hooks/rencana-studi/hooks';
+import {
+  useGetDetailStudyPlan,
+  useTakeSubjectPlan,
+} from '../../../hooks/rencana-studi/hooks';
 import { useRecoilValue } from 'recoil';
 import { thumbnailDetail } from './store';
+import { BsCheckCircleFill } from 'react-icons/bs';
 
 type PropsType = {
   id: string;
 };
 
 const DetailStudyplanModule: FC<PropsType> = ({ id }) => {
-  
-  const {data } = useGetDetailStudyPlan(id)
+  const [isOpen, setIsOpen] = useState(false);
+  const { data } = useGetDetailStudyPlan(id);
 
-  const detailSubjects = data?.data
+  const { mutate } = useTakeSubjectPlan();
+
+  const detailSubjects = data?.data;
 
   const detailStudyPlanBreadcrumb = [
     {
@@ -53,6 +61,53 @@ const DetailStudyplanModule: FC<PropsType> = ({ id }) => {
       setactive('pertemuan');
     }
   }, [query, router, active]);
+
+  function closeModal() {
+    setIsOpen(false);
+  }
+
+  function openModal() {
+    setIsOpen(true);
+  }
+
+  const handleClick = () => {
+    try {
+      if (detailSubjects?.id) {
+        const subjectIdValue = detailSubjects.id;
+        mutate(subjectIdValue, {
+          onSuccess: () => {
+            toast.success('Berhasil Mengajukan Matakuliah', {
+              position: 'top-right',
+              autoClose: 2000,
+              hideProgressBar: false,
+              closeOnClick: true,
+              pauseOnHover: true,
+              draggable: true,
+              progress: undefined,
+              theme: 'light',
+            });
+          },
+          onError: (error) => {
+            toast.error(error && 'Gagal Mengajukan Matakuliah', {
+              position: 'top-right',
+              autoClose: 2000,
+              hideProgressBar: false,
+              closeOnClick: true,
+              pauseOnHover: true,
+              draggable: true,
+              progress: undefined,
+              theme: 'light',
+            });
+          },
+        });
+
+        closeModal()
+      }
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
   return (
     <>
       <BreadCrumb bgColor="bg-neutral-50" items={detailStudyPlanBreadcrumb} />
@@ -79,10 +134,80 @@ const DetailStudyplanModule: FC<PropsType> = ({ id }) => {
                 <section className="basis-1/2 flex gap-2 justify-end items-center">
                   <Button
                     type="button"
+                    onClick={openModal}
                     className="flex py-2 px-3 rounded-md gap-2 justify-center items-center bg-primary-500 text-white"
                   >
                     Mengajukan
                   </Button>
+
+                  {/* Modal */}
+                  <Transition appear show={isOpen} as={Fragment}>
+                    <Dialog
+                      as="div"
+                      className="relative z-[100]"
+                      onClose={closeModal}
+                    >
+                      <Transition.Child
+                        as={Fragment}
+                        enter="ease-out duration-300"
+                        enterFrom="opacity-0"
+                        enterTo="opacity-100"
+                        leave="ease-in duration-200"
+                        leaveFrom="opacity-100"
+                        leaveTo="opacity-0"
+                      >
+                        <div className="fixed inset-0 bg-black bg-opacity-25" />
+                      </Transition.Child>
+
+                      <div className="fixed inset-0 overflow-y-auto">
+                        <div className="flex min-h-full items-center justify-center p-4 text-center">
+                          <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0 scale-95"
+                            enterTo="opacity-100 scale-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100 scale-100"
+                            leaveTo="opacity-0 scale-95"
+                          >
+                            <Dialog.Panel className="w-full sm:min-w-[600px] max-w-md transform overflow-hidden rounded-2xl bg-white p-6 text-center align-middle shadow-xl transition-all flex justify-center items-center flex-col">
+                              <BsCheckCircleFill
+                                size={30}
+                                color="#3EB449"
+                                className="mb-3"
+                              />
+                              <Dialog.Title
+                                as="h3"
+                                className="text-lg font-semibold leading-6 text-gray-900 mb-3"
+                              >
+                                Apakah Anda yakin ingin mengajukan Mata Kuliah
+                                ini ?
+                              </Dialog.Title>
+                              <p className="text-sm text-gray-500">
+                                Cek kembali pengajuan dengan benar!
+                              </p>
+                              <div className="flex gap-3 justify-center w-full mt-6">
+                                <button
+                                  type="button"
+                                  onClick={closeModal}
+                                  className="text-primary-500 px-5 py-1 bg-white rounded-lg border-2 border-primary-500 border-solid"
+                                >
+                                  Batal
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={handleClick}
+                                  className="text-white px-5 py-1 bg-primary-500 rounded-lg border-2 border-transparent border-solid"
+                                >
+                                  Selesai
+                                </button>
+                              </div>
+                            </Dialog.Panel>
+                          </Transition.Child>
+                        </div>
+                      </div>
+                    </Dialog>
+                  </Transition>
                   <Button
                     type="button"
                     className="flex py-2 px-3 rounded-md gap-2 justify-center items-center border-2 border-primary-500 text-primary-500"
@@ -129,7 +254,9 @@ const DetailStudyplanModule: FC<PropsType> = ({ id }) => {
                   </Tab.List>
                   <Tab.Panels>
                     <Suspense fallback={'Loading...'}>
-                      {active === 'deskripsi' && <DeskripsiSection data={detailSubjects} />}
+                      {active === 'deskripsi' && (
+                        <DeskripsiSection data={detailSubjects} />
+                      )}
                     </Suspense>
                     <Suspense fallback={'Loading...'}>
                       {active === 'pertemuan' && <PertemuanSection id={id} />}

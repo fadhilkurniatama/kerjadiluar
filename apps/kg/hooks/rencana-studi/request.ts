@@ -4,6 +4,7 @@ import {
   TStudyPlanFilter,
   TDetailStudyPlanResponse,
   TDetailStudyPlanSessionsResponse,
+  TDataTakeStudyPlanResponse,
 } from '../../types/rencana-studi';
 
 export const getSubject = async (
@@ -57,10 +58,10 @@ export const sessionsStudyPlanRequest = async (
   return data;
 };
 
-// export const studentSubjectPlanTake = async (
-//   id: string
-// ): Promise<> => {
-//   const { data } = await api.post(`/v1/study-plan/subjects/${id}/take`);
+export const studentSubjectPlanTake = async (
+  id: string
+): Promise<TDataTakeStudyPlanResponse> => {
+  const { data } = await api.post(`/v2/study-plan/subjects/${id}/take`);
 
-//   return data;
-// };
+  return data;
+};

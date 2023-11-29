@@ -1,11 +1,12 @@
-import { UseQueryResult, useQuery } from '@tanstack/react-query';
+import { UseMutationResult, UseQueryResult, useMutation, useQuery } from '@tanstack/react-query';
 import {
+  TDataTakeStudyPlanResponse,
   TDetailStudyPlanResponse,
   TDetailStudyPlanSessionsResponse,
   TRencanaStudiResponse,
   TStudyPlanFilter,
 } from '../../types/rencana-studi';
-import { detailStudyPlanRequest, getStudyPlanFilter, getSubject, sessionsStudyPlanRequest } from './request';
+import { detailStudyPlanRequest, getStudyPlanFilter, getSubject, sessionsStudyPlanRequest, studentSubjectPlanTake } from './request';
 import { TMetaErrorResponse } from '@kampus-gratis/utils';
 
 export const useGetAllSubject = (
@@ -44,3 +45,16 @@ export const useGetFilter = (): UseQueryResult<TStudyPlanFilter> =>
       queryFn: async () => await sessionsStudyPlanRequest(id),
     });
   };
+
+  export const useTakeSubjectPlan = (): UseMutationResult<
+  TDataTakeStudyPlanResponse,
+  TMetaErrorResponse,
+  string,
+  unknown
+> => {
+  return useMutation({
+    mutationKey: ['post-take-student-subject'],
+    mutationFn: async (id) => await studentSubjectPlanTake(id),
+  });
+};
+

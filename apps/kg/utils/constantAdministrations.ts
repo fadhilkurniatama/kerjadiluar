@@ -36,8 +36,8 @@ export const featureList = [
 ];
 
 export const notifListDummy = [
-  { link: '/', name: 'Lorem ipsum 1 ', time: 'now' },
-  { link: '/', name: 'Lorem ipsum 2', time: 'now' },
+  { link: '/', name: 'Mahasiswa 1 ', time: 'now' },
+  { link: '/', name: 'Mahasiswa 2', time: 'now' },
 ];
 
 export const publicRoutes = [
@@ -111,7 +111,7 @@ export const studyPlanBreadCumbs = [
     link: '/beranda',
   },
   {
-    name: 'Fakultas',
+    name: 'Rencana Studi',
     link: '/rencana-studi',
   },
 ];

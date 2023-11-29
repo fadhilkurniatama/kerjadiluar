@@ -70,7 +70,7 @@ export const LeaderboardEverDone: FC = (): ReactElement => {
             ))}
       </section>
       <Link
-        href="/papan-score"
+        href="/papan-skore"
         className="border-2 border-yellow-500 w-full flex items-center justify-center text-sm text-yellow-500 py-2 rounded-md shadow-sm cursor-pointer bg-white hover:bg-yellow-100 hover:text-yellow-600 hover:border-yellow-500 transition-all ease-in-out duration-300 hover:shadow-md"
       >
         Lihat Semua

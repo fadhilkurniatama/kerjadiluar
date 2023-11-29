@@ -14,5 +14,4 @@ const MyCalendar: NextPage = () => {
     </>
   );
 };
-
 export default MyCalendar;

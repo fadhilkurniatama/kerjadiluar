@@ -1,12 +1,20 @@
-import { FC, ReactElement } from 'react';
+'use client';
+
+import { FC, ReactElement, useState } from 'react';
+import imgModuleIcon from '../../../../public/images/mystudy/subject-details/module-icon.svg';
+import Image from 'next/image';
+import Link from 'next/link';
+import { MdArrowDropDown } from 'react-icons/md';
+import { dataRiwayatRefleksi } from './constant';
 
 export const RiwayatRefleksiEksplorasiModule: FC<any> = ({
   dataParams,
 }): ReactElement => {
+  const [isOpen, setIsOpen] = useState('');
   console.log(dataParams);
 
   return (
-    <main className="bg-gray-300">
+    <main className="bg-neutral-100">
       <section className="max-w-[1440px] mx-auto lg:pt-12 lg:pb-20">
         <div className="bg-white w-full p-8 rounded-md">
           <h1 className="text-2xl font-semibold mb-4">
@@ -15,31 +23,86 @@ export const RiwayatRefleksiEksplorasiModule: FC<any> = ({
           <p>Pertemuan 1</p>
         </div>
         <div className="w-full flex mt-8 gap-x-6">
-          <div className="w-1/3 bg-white">TEST</div>
-          <div className="w-2/3 bg-white p-4">
-            <div className="flex gap-4 py-2">
-              <p>Avatar</p>
-              <p>
-                Lorem ipsum dolor sit, amet consectetur adipisicing elit.
-                Quibusdam natus quos itaque ratione aliquid labore adipisci
-                molestias necessitatibus optio ipsum. Consequuntur voluptates
-                obcaecati tempore facilis inventore molestiae odio, recusandae
-                accusamus officia vel veniam ipsa nihil ducimus, ullam dolorum
-                nam eveniet ipsam quo qui laboriosam in excepturi. Distinctio
-                doloremque reprehenderit porro.
-              </p>
+          <div className="w-1/3 bg-white p-4 rounded-md">
+            <div key={1} className="flex flex-col">
+              <button
+                onClick={() =>
+                  isOpen == '' ? setIsOpen(`Accordion-1`) : setIsOpen('')
+                }
+                // disabled={session.is_locked}
+                className={`px-[30px] py-[14px] flex justify-between items-center rounded-lg text-white cursor-pointer 
+                  bg-primary-500 hover:opacity-80
+             
+              `}
+              >
+                <p className="text-lg font-medium">
+                  {/* Pertemuan {session.session_no} */}
+                  Pertemuan 1
+                </p>
+
+                <MdArrowDropDown
+                  className={`text-3xl relative ${isOpen ? 'rotate-180' : ''}`}
+                />
+              </button>
+
+              {/* CONTENT */}
+              {isOpen === `Accordion-1` ? (
+                <div className="w-[94%] mx-auto">
+                  <div className="h-[60px] items-center flex justify-between border-b border-neutral-300 pl-[21px] pr-[40.5px]">
+                    <div className="flex gap-x-6">
+                      <Image src={imgModuleIcon} alt="module" />
+                      <Link
+                        href={`1`}
+                        className="text-base text-neutral-800 hover:underline"
+                      >
+                        Refleksi Eksplorasi
+                      </Link>
+                    </div>
+                    <div>
+                      {/* {isProgressFinished('MODULE') && (
+                        <Image src={imgDoneIcon} alt="done" />
+                      )} */}
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                ''
+              )}
             </div>
-            <div className="flex gap-4 py-2">
-              <p>Avatar</p>
-              <p>
-                Lorem ipsum dolor sit, amet consectetur adipisicing elit.
-                Quibusdam natus quos itaque ratione aliquid labore adipisci
-                molestias necessitatibus optio ipsum. Consequuntur voluptates
-                obcaecati tempore facilis inventore molestiae odio, recusandae
-                accusamus officia vel veniam ipsa nihil ducimus, ullam dolorum
-                nam eveniet ipsam quo qui laboriosam in excepturi. Distinctio
-                doloremque reprehenderit porro.
-              </p>
+          </div>
+          <div className="w-2/3 bg-white p-4 rounded-md">
+            <div className="w-full flex gap-4 py-2">
+              {dataRiwayatRefleksi.reflection === 'no reflection message' ? (
+                <div className="mx-auto">
+                  <Image
+                    src={'/no-refleksi.png'}
+                    alt="no-reflection"
+                    width={458}
+                    height={458}
+                  />
+                  <p className="font-bold text-center text-xl">
+                    Anda belum melakukan refleksi.
+                  </p>
+                </div>
+              ) : (
+                <>
+                  <div className="min-w-40 rounded-full">
+                    <Image
+                      src={dataRiwayatRefleksi.teacher.avatar}
+                      alt="picture"
+                      width={50}
+                      height={50}
+                      className="object-cover rounded-full"
+                    />
+                  </div>
+                  <div className="w-full bg-neutral-100 p-4 rounded-md">
+                    <p className="pb-4 font-bold">
+                      {dataRiwayatRefleksi.teacher.full_name}
+                    </p>
+                    <p>{dataRiwayatRefleksi.reflection}</p>
+                  </div>
+                </>
+              )}
             </div>
           </div>
         </div>

@@ -1,8 +1,8 @@
 'use client';
 import { BreadCrumb } from '@kampus-gratis/components/atoms';
-import { BaseLayout } from '../../../../../../components';
+import { BaseLayout } from '../../../../../../../components';
 import React from 'react';
-import PenilaianPengajarStartModule from '../../../../../../modules/mystudy/teacher-assessment/question';
+import PenilaianPengajarStartModule from '../../../../../../../modules/mystudy/teacher-assessment/question';
 
 type TParams = {
   params: {
@@ -22,8 +22,8 @@ const Mulai = ({ params }: TParams) => {
       link: '/studi-ku',
     },
     {
-      name: 'Mata Kuliah',
-      link: `/studiku-ku/${subjectName}/${subjectId}`,
+      name: decodeURIComponent(subjectName.replace(/\+/g, ' ')),
+      link: `/studi-ku/${subjectName}/${subjectId}`,
     },
     {
       name: 'Penilaian Pengajar',
@@ -33,7 +33,7 @@ const Mulai = ({ params }: TParams) => {
   return (
     <BaseLayout>
       <BreadCrumb items={constantPenilaian} />
-      <div className="bg-neutral-50">
+      <div>
         <PenilaianPengajarStartModule />
       </div>
     </BaseLayout>

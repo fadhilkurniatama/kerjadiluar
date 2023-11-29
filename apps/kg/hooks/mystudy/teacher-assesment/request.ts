@@ -1,11 +1,11 @@
 import { api } from '../../../config';
 
 export const teacherAssesnentQuizRequest = async (
-  subjectName: string | string[],
-  subjectId: string | string[]
+  subjectId: string | string[],
+  sessionId: string | string[]
 ): Promise<any> => {
   const { data } = await api.get(
-    `v1/my-study/subjects/${subjectName}/sessions/${subjectId}/teacher-assessment`
+    `v1/my-study/subjects/${subjectId}/sessions/${sessionId}/teacher-assessment`
   );
   return data;
 };

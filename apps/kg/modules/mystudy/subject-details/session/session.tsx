@@ -7,6 +7,10 @@ import { MdArrowDropDown, MdMonitor } from 'react-icons/md';
 import { TDataSession } from '../../../../types/subjectDetails';
 import imgDoneIcon from '../../../../public/images/mystudy/subject-details/done-icon.svg';
 import imgLockIcon from '../../../../public/images/mystudy/subject-details/lock-icon.svg';
+import imgModuleIcon from '../../../../public/images/mystudy/subject-details/module-icon.svg';
+import imgQuizIcon from '../../../../public/images/mystudy/subject-details/quiz-icon.svg';
+import imgAssignmentIcon from '../../../../public/images/mystudy/subject-details/assignment-icon.svg';
+import imgDiscussionIcon from '../../../../public/images/mystudy/subject-details/discussion-icon.svg';
 import { usePathname } from 'next/navigation';
 import { IoChatboxEllipses, IoDocumentText } from 'react-icons/io5';
 import { BsQuestionCircle } from 'react-icons/bs';
@@ -112,27 +116,102 @@ export const SessionSection: FC<{ session: TDataSession; index: number }> = ({
       {/* CONTENT */}
       {isOpen === `Accordion-${session.session_no}` ? (
         <div className="w-[94%] mx-auto">
-          {dataModule.map((item, index) => (
-            <div
-              key={index}
-              className="h-[60px] items-center flex justify-between border-b border-neutral-300 pl-[21px] pr-[40.5px]"
-            >
-              <div className="flex gap-x-6">
-                {item.icon}
-                <Link
-                  href={item.link}
-                  className="text-base text-neutral-800 hover:underline"
-                >
-                  {item.title}
-                </Link>
-              </div>
-              <div>
-                {isProgressFinished(item.type) && (
-                  <Image src={imgDoneIcon} alt="done" />
-                )}
-              </div>
+          <div className="h-[60px] items-center flex justify-between border-b border-neutral-300 pl-[21px] pr-[40.5px]">
+            <div className="flex gap-x-6">
+              <Image src={imgModuleIcon} alt="module" />
+              <Link
+                href={`${pathname}/modul-${index + 1}/${session.id}`}
+                className="text-base text-neutral-800 hover:underline"
+              >
+                Modul
+              </Link>
             </div>
-          ))}
+            <div>
+              {isProgressFinished('MODULE') && (
+                <Image src={imgDoneIcon} alt="done" />
+              )}
+            </div>
+          </div>
+          <div className="h-[60px] items-center flex justify-between border-b border-neutral-300 pl-[21px] pr-[40.5px]">
+            <div className="flex gap-x-6">
+              <Image src={imgQuizIcon} alt="quiz" />
+              <Link
+                href={`${pathname}/kuis/${session.id}`}
+                className="text-base text-neutral-800 hover:underline"
+              >
+                Quiz
+              </Link>
+            </div>
+            <div>
+              {isProgressFinished('QUIZ') && (
+                <Image src={imgDoneIcon} alt="done" />
+              )}
+            </div>
+          </div>
+          <div className="h-[60px] items-center flex justify-between border-b border-neutral-300 pl-[21px] pr-[40.5px]">
+            <div className="flex gap-x-6">
+              <Image src={imgAssignmentIcon} alt="assignment" />
+              <Link
+                href={`${pathname}/tugas/${session.id}`}
+                className="text-base text-neutral-800 hover:underline"
+              >
+                Tugas
+              </Link>
+            </div>
+            <div>
+              {isProgressFinished('ASSIGNMENT') && (
+                <Image src={imgDoneIcon} alt="done" />
+              )}
+            </div>
+          </div>
+          <div className="h-[60px] items-center flex justify-between border-b border-neutral-300 pl-[21px] pr-[40.5px]">
+            <div className="flex gap-x-6">
+              <Image src={imgDiscussionIcon} alt="discussion" />
+              <Link
+                href={`${pathname}/diskusi/${session.id}`}
+                className="text-base text-neutral-800 hover:underline"
+              >
+                Diskusi
+              </Link>
+            </div>
+            <div>
+              {isProgressFinished('DISSCUSSION') && (
+                <Image src={imgDoneIcon} alt="done" />
+              )}
+            </div>
+          </div>
+          <div className="h-[60px] items-center flex justify-between border-b border-neutral-300 pl-[21px] pr-[40.5px]">
+            <div className="flex gap-x-6">
+              <Image src={imgDiscussionIcon} alt="discussion" />
+              <Link
+                href={`${pathname}/live-mentoring/${session.id}`}
+                className="text-base text-neutral-800 hover:underline"
+              >
+                Live Mentoring
+              </Link>
+            </div>
+            <div>
+              {isProgressFinished('MENTORING') && (
+                <Image src={imgDoneIcon} alt="done" />
+              )}
+            </div>
+          </div>
+          <div className="h-[60px] items-center flex justify-between border-b border-neutral-300 pl-[21px] pr-[40.5px]">
+            <div className="flex gap-x-6">
+              <Image src={imgDiscussionIcon} alt="discussion" />
+              <Link
+                href={`${pathname}/refleksi-eksplorasi/${session.id}`}
+                className="text-base text-neutral-800 hover:underline"
+              >
+                Refleksi Eksplorasi
+              </Link>
+            </div>
+            <div>
+              {isProgressFinished('MENTORING') && (
+                <Image src={imgDoneIcon} alt="done" />
+              )}
+            </div>
+          </div>
         </div>
       ) : (
         ''

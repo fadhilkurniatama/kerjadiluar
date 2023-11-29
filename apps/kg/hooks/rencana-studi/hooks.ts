@@ -1,9 +1,12 @@
 import { UseQueryResult, useQuery } from '@tanstack/react-query';
 import {
+  TDetailStudyPlanResponse,
+  TDetailStudyPlanSessionsResponse,
   TRencanaStudiResponse,
   TStudyPlanFilter,
 } from '../../types/rencana-studi';
-import { getStudyPlanFilter, getSubject } from './request';
+import { detailStudyPlanRequest, getStudyPlanFilter, getSubject, sessionsStudyPlanRequest } from './request';
+import { TMetaErrorResponse } from '@kampus-gratis/utils';
 
 export const useGetAllSubject = (
   major_id?: string,
@@ -23,3 +26,21 @@ export const useGetFilter = (): UseQueryResult<TStudyPlanFilter> =>
     queryKey: ['get-filter'],
     queryFn: async () => await getStudyPlanFilter(),
   });
+
+  export const useGetDetailStudyPlan = (
+    id: string
+  ): UseQueryResult<TDetailStudyPlanResponse, TMetaErrorResponse> => {
+    return useQuery({
+      queryKey: ['get-detail-study-plan', id],
+      queryFn: async () => await detailStudyPlanRequest(id),
+    });
+  };
+  
+  export const useGetSessionsDetailStudyPlan = (
+    id: string | number
+  ): UseQueryResult<TDetailStudyPlanSessionsResponse, TMetaErrorResponse> => {
+    return useQuery({
+      queryKey: ['get-detail-study-plan-sessions', id],
+      queryFn: async () => await sessionsStudyPlanRequest(id),
+    });
+  };

@@ -1,8 +1,10 @@
 
+import DetailStudyplanModule from '../../../../modules/rencana-studi/detail-rencana-studi';
 import { BaseLayout } from '../../../../components/layouts/base/section';
-import { Metadata, NextPage } from 'next';
-import DetailStudyplanModule from '../../../../modules/study-plan/detail-studyplan';
+import { Metadata } from 'next';
+
 import { ReactElement } from 'react';
+import FooterCredit from '../../../../components/footer/footer-credit/footer-credit';
 
 export const metadata: Metadata = {
   title: 'Kampus Gratis - Rencana Studi - Detail Matakuliah',
@@ -16,6 +18,7 @@ const DetailStudyPlanPage = ({ params }: { params: { id: string } }): ReactEleme
   return (
     <BaseLayout title="Detail Matakuliah">
       <DetailStudyplanModule id={id} />
+      <FooterCredit />
     </BaseLayout>
   );
 };

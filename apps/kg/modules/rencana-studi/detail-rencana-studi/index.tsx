@@ -11,7 +11,9 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import DeskripsiSection from './section/deskripsi';
 import PertemuanSection from './section/pertemuan';
 import SideSectionDetail from './section/side';
-import { useGetDetailStudyPlan } from '../../../hooks/study-plan/hook';
+import { useGetDetailStudyPlan } from '../../../hooks/rencana-studi/hooks';
+import { useRecoilValue } from 'recoil';
+import { thumbnailDetail } from './store';
 
 type PropsType = {
   id: string;
@@ -42,6 +44,8 @@ const DetailStudyplanModule: FC<PropsType> = ({ id }) => {
   const pathName = usePathname();
   const [active, setactive] = useState('deskripsi');
 
+  const getSelectedThumbnail = useRecoilValue(thumbnailDetail);
+
   useEffect(() => {
     if (query.get('tab') === 'deskripsi') {
       setactive('deskripsi');
@@ -57,7 +61,7 @@ const DetailStudyplanModule: FC<PropsType> = ({ id }) => {
           <div className="flex gap-5 max-h-max">
             <section className="w-full bg-white rounded-lg p-6">
               <Image
-                src={ImageDetail}
+                src={getSelectedThumbnail}
                 alt="detail-matakuliah"
                 width={1000}
                 height={500}

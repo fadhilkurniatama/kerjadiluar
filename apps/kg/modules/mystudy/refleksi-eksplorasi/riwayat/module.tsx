@@ -25,15 +25,15 @@ export const RiwayatRefleksiEksplorasiModule: FC<any> = ({
 
   return (
     <main className="bg-neutral-100">
-      <section className="max-w-[1440px] mx-auto lg:pt-12 lg:pb-20">
-        <div className="bg-white w-full p-8 rounded-md">
-          <h1 className="text-2xl font-semibold mb-4">
+      <section className="w-full px-8 min-h-[80vh] md:px-14 lg:px-16 2xl:px-0 max-w-[1440px] mx-auto lg:pt-6 lg:pb-6 pt-4">
+        <div className="bg-white w-full p-6 rounded-md">
+          <h1 className="text-lg md:text-2xl font-semibold mb-4">
             Riwayat Refleksi Eksplorasi
           </h1>
-          <p>Pertemuan {data?.data.session_no}</p>
+          <p className="text-sm">Pertemuan {data?.data.session_no}</p>
         </div>
-        <div className="w-full flex mt-8 gap-x-6">
-          <div className="w-1/3 bg-white p-4 rounded-md">
+        <div className="w-full md:flex mt-4 gap-x-6 ">
+          <div className="w-full md:w-1/3 bg-white p-6 rounded-md mb-4 h-full">
             <div key={1} className="flex flex-col">
               <button
                 onClick={() =>
@@ -80,7 +80,7 @@ export const RiwayatRefleksiEksplorasiModule: FC<any> = ({
               )}
             </div>
           </div>
-          <div className="w-2/3 bg-white p-4 rounded-md">
+          <div className="w-full md:w-2/3 bg-white p-6 rounded-md">
             <div className="w-full flex gap-4 py-2">
               {data?.data.reflection === 'no reflection message' ? (
                 <div className="mx-auto">

@@ -18,6 +18,8 @@ import { TSubject } from '../../types/rencana-studi';
 import Pagination from '../../components/general/pagination';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import Image from 'next/image';
+import { FaFilter } from 'react-icons/fa6';
+import { fi } from 'date-fns/locale';
 
 export function useDebounce(
   effect: VoidFunction,
@@ -44,6 +46,7 @@ export const RencanaStudiModule = () => {
   const pathName = usePathname();
   const query = useSearchParams();
   const newQuery = new URLSearchParams(query);
+  const [filterOpen, setFilterOpen] = useState(false);
 
   const [option, setOption] = useState({
     major_id: majorId,
@@ -52,6 +55,8 @@ export const RencanaStudiModule = () => {
     level: credit,
     search: '',
   });
+
+  console.log(option);
 
   const { data, isLoading } = useGetAllSubject(
     option.major_id,
@@ -88,7 +93,14 @@ export const RencanaStudiModule = () => {
         page: '1',
       }));
     } else {
-      setOption((prev) => ({ ...prev, page: '1' }));
+      setOption((prev) => ({
+        ...prev,
+        major_id: '',
+        semester: '',
+        credit: '',
+        level: '',
+        page: '1',
+      }));
     }
   }, [majorId, semester, credit, level]);
 
@@ -106,13 +118,23 @@ export const RencanaStudiModule = () => {
     setCurrentPage(page);
   };
 
+  console.log(filterOpen);
+
   return (
     <div className="py-2 px-6 md:px-14 lg:px-16 bg-neutral-50 min-h-[calc(100vh-193px)] w-full overflow-hidden">
       <div className="max-w-[1440px] mx-auto">
-        <div className="flex w-full min-h-screen gap-5">
-          <div className="basis-1/3">
+        <div className="flex flex-col md:flex-row w-full min-h-screen gap-5">
+          <div className="basis-full md:basis-1/3 ">
+            <Button
+              type="button"
+              className="shadow-md p-3"
+              onClick={() => setFilterOpen(!filterOpen)}
+            >
+              <FaFilter size={20} className="text-gray-400" />
+            </Button>
             <Filter />
           </div>
+
           <div className="w-full flex flex-col gap-5">
             <section className="bg-white h-max rounded-lg  flex flex-col gap-1 p-8">
               <h1 className="text-[30px] font-semibold">Pilih Studimu</h1>

@@ -4,12 +4,13 @@ import { useGetQuizTeacherAssessment } from '../../../../hooks/mystudy/teacher-a
 import { useParams } from 'next/navigation';
 import { TextField } from '@kampus-gratis/components/atoms';
 import { PopUpSubmit } from '../../quiz/take/PopUpSubmit';
+import Image, { StaticImageData } from 'next/image';
+import Quiz from '../component/multipleoption';
 
 const PenilaianPengajarStartModule = () => {
   const params = useParams();
   const { subjectName, subjectId, sessionId } = params;
   console.log(params);
-
   const { data } = useGetQuizTeacherAssessment(subjectId, sessionId);
   console.log(data);
 
@@ -48,10 +49,13 @@ const PenilaianPengajarStartModule = () => {
       ],
     },
   ]);
+  const QuizNo4Radio1 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+  const QuizNo4Radio2 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
   const [QuizNo4, setQuestionNo4] = useState(true);
   const [QuizNo5, setQuestionNo5] = useState(false);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [score, setScore] = useState(0);
+  console.log(currentQuestion);
 
   const handleAnswer = (selectedAnswer: any) => {
     if (selectedAnswer === questions[currentQuestion]) {
@@ -67,14 +71,20 @@ const PenilaianPengajarStartModule = () => {
   return (
     <div className="flex flex-col px-[80px]">
       <div className="bg-[#E1F0FA] flex px-5 py-5 gap-2 rounded-md mt-10">
-        <h1>pict</h1>
+        <Image
+          src={data?.data?.teacher?.avatar as unknown as StaticImageData}
+          alt="foto"
+          width={30}
+          height={30}
+          className="rounded-full"
+        />
         <div>
           <h1>Neneng Rohaye</h1>
           <p className="text-xs text-slate-500">Pengajar</p>
         </div>
       </div>
-
-      <div className="pt-5">
+      <Quiz />
+      {/* <div className="pt-5">
         {currentQuestion < questions.length ? (
           <div>
             <Question
@@ -95,7 +105,7 @@ const PenilaianPengajarStartModule = () => {
                       <label className="w-full text-slate-500">
                         Kurang Baik
                       </label>
-                      {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((item, index) => (
+                      {QuizNo4Radio1.map((item, index) => (
                         <div key={index} className="flex justify-center w-full">
                           <div className="flex flex-col-reverse">
                             <label>{item}</label>
@@ -121,7 +131,7 @@ const PenilaianPengajarStartModule = () => {
                       <label className="w-full text-slate-500">
                         Kurang Baik
                       </label>
-                      {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((item, index) => (
+                      {QuizNo4Radio2.map((item, index) => (
                         <div key={index} className="flex justify-center w-full">
                           <div className="flex flex-col-reverse">
                             <label>{item}</label>
@@ -174,7 +184,7 @@ const PenilaianPengajarStartModule = () => {
             </div>
           </div>
         )}
-      </div>
+      </div> */}
     </div>
   );
 };

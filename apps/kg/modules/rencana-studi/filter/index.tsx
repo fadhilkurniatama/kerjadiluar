@@ -1,92 +1,176 @@
 import { Button } from '@kampus-gratis/components/atoms';
 import { useGetFilter } from '../../../hooks/rencana-studi/hooks';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import React, { useEffect, useMemo } from 'react';
-import { BsBarChartFill } from 'react-icons/bs';
-import { FaCode } from 'react-icons/fa6';
-import { HiBriefcase } from 'react-icons/hi';
-import { HiPresentationChartLine } from 'react-icons/hi';
-import { HiPencil } from 'react-icons/hi2';
-import { IoChatboxEllipses } from 'react-icons/io5';
+import React from 'react';
 
 const Filter = () => {
   const query = useSearchParams();
   const router = useRouter();
   const pathName = usePathname();
-  const [activeIndex, setActiveIndex] = React.useState<string | null>(null);
   const newQuery = new URLSearchParams(query);
+
+  const [filter, setFilter] = React.useState({
+    major_id: null as string | null,
+    semester: null as number | null,
+    credit: null as number | null,
+    level: null as number | null,
+  });
 
   const { data } = useGetFilter();
 
-  const onFilter = (id: string) => {
-    setActiveIndex(id);
-    if (data?.data?.majors) {
-      const selectedMajor = data.data.majors.find((major) => major.id === id);
-      if (selectedMajor) {
-        newQuery.set('filter', selectedMajor.id.toLowerCase());
-        router.push(`${pathName}?${newQuery.toString()}`);
-      } else {
-        // If id is empty, clear the filter
-        newQuery.set('filter', '');
-        router.push(`${pathName}?${newQuery.toString()}`);
-      }
-    }
+  const onFilterClear = () => {
+    setFilter((prev) => ({
+      ...prev,
+      major_id: null,
+      semester: null,
+      credit: null,
+      level: null,
+    }));
+    router.push(`${pathName}?${newQuery.toString()}`);
   };
 
-  useEffect(() => {
-    const category = query.get('filter');
-    if (category && data?.data?.majors) {
-      const index = data.data.majors.findIndex(
-        (item) => item.id.toLowerCase() === category
-      );
-      if (index !== -1) {
-        setActiveIndex(data.data.majors[index].id);
-      }
-    }
-  }, [query, router, pathName, data?.data?.majors]);
+  const onFilterMajors = (majorId: string) => {
+    setFilter((prev) => ({ ...prev, major_id: majorId }));
+  };
+
+  const onFilterSemesters = (semester: number) => {
+    setFilter((prev) => ({ ...prev, semester: semester }));
+  };
+
+  const onFilterCredits = (credit: number) => {
+    setFilter((prev) => ({ ...prev, credit: credit }));
+  };
+
+  const onFilterLevels = (level: number) => {
+    setFilter((prev) => ({ ...prev, level: level }));
+  };
+
+  const onFilterApply = () => {
+    newQuery.set('major', filter.major_id || '');
+    newQuery.set('semester', filter.semester?.toString() || '');
+    newQuery.set('credit', filter.credit?.toString() || '');
+    newQuery.set('level', filter.level?.toString() || '');
+    router.push(`${pathName}?${newQuery.toString()}`);
+  };
 
   return (
-    <div className="bg-white p-5 flex flex-col gap-5 rounded-lg shadow-md">
+    <div className="bg-white p-5 flex flex-col gap-3 rounded-lg shadow-md">
       <h1 className="text-gray-500 font-semibold">Filter</h1>
-      <p className="text-sm font-medium">Kategori Fakultas</p>
-      <section className="flex flex-wrap gap-2">
-        {data?.data?.majors.map((item) => (
-          <Button
-            key={item.id}
-            type="button"
-            className={`flex px-2 py-3 gap-2 items-center leading-none rounded-md ${
-              activeIndex === item.id
-                ? 'bg-blue-500 text-white'
-                : 'border border-gray-500 text-gray-500'
-            }
-           ${activeIndex !== item.id && 'border-gray-500 text-gray-500'} `}
-            onClick={() => onFilter(item.id)}
-          >
-            {item.name}
-          </Button>
-        ))}
-      </section>
+
+      <div className="border-b border-gray-200 pb-5">
+        <p className="text-sm font-medium mb-3">Program Studi</p>
+        <section className="flex flex-wrap gap-2">
+          {data?.data?.majors.map((item) => (
+            <Button
+              key={item.id}
+              type="button"
+              className={`flex px-2 py-3 gap-2 text-sm items-center leading-none rounded-md ${
+                filter.major_id === item.id
+                  ? 'bg-blue-500 text-white'
+                  : 'border border-gray-500 text-gray-500 hover:bg-gray-200'
+              }
+           ${filter.major_id !== item.id && 'border-gray-500 text-gray-500'} `}
+              onClick={() => onFilterMajors(item.id)}
+            >
+              {item.name}
+            </Button>
+          ))}
+        </section>
+      </div>
+
+      <div className="border-b border-gray-200 pb-5">
+        <p className="text-sm font-medium mb-3">Semester</p>
+        <section className="flex flex-wrap gap-2">
+          {data?.data?.semesters.map((item) => (
+            <Button
+              key={item}
+              type="button"
+              className={`flex px-2 py-3 gap-2 text-sm items-center leading-none rounded-md ${
+                filter.semester === item
+                  ? 'bg-blue-500 text-white'
+                  : 'border border-gray-500 text-gray-500 hover:bg-gray-200'
+              }
+           ${filter.semester !== item && 'border-gray-500 text-gray-500'} `}
+              onClick={() => onFilterSemesters(item)}
+            >
+              Semester {item}
+            </Button>
+          ))}
+        </section>
+      </div>
+
+      <div className="border-b border-gray-200 pb-5">
+        <p className="text-sm font-medium mb-3">SKS</p>
+        <section className="flex flex-wrap gap-2">
+          {data?.data?.credits.map((item) => (
+            <Button
+              key={item}
+              type="button"
+              className={`flex px-2 py-3 gap-2 text-sm items-center leading-none rounded-md ${
+                filter.credit === item
+                  ? 'bg-blue-500 text-white'
+                  : 'border border-gray-500 text-gray-500 hover:bg-gray-200'
+              }
+           ${filter.credit !== item && 'border-gray-500 text-gray-500'} `}
+              onClick={() => onFilterCredits(item)}
+            >
+              {item} SKS
+            </Button>
+          ))}
+        </section>
+      </div>
+
+      <div className="border-b border-gray-200 pb-5">
+        <p className="text-sm font-medium mb-3">Tingkatan</p>
+        <section className="flex flex-wrap gap-2">
+          {data?.data?.levels.map((item) => (
+            <Button
+              key={item}
+              type="button"
+              className={`flex px-2 py-3 gap-2 text-sm items-center leading-none rounded-md ${
+                filter.level === item
+                  ? 'bg-blue-500 text-white'
+                  : 'border border-gray-500 text-gray-500 hover:bg-gray-200'
+              }
+           ${filter.level !== item && 'border-gray-500 text-gray-500'} `}
+              onClick={() => onFilterLevels(item)}
+            >
+              {item === 1
+                ? 'Dasar'
+                : item === 2
+                ? 'Menengah'
+                : item === 3
+                ? 'Lanjutan'
+                : ''}
+            </Button>
+          ))}
+        </section>
+      </div>
+
       <section className="w-full flex gap-2">
         <Button
           type="button"
           className="w-full flex px-2 py-3 gap-2 items-center outline-none border border-gray-300 text-gray-500 rounded-md justify-center hover:bg-gray-200"
           onClick={() => {
-            setActiveIndex(null);
-            onFilter('');
+            onFilterClear();
           }}
         >
           Hapus
         </Button>
-        {/* <Button
+        <Button
           type="button"
           className={` w-full flex px-2 py-3 gap-2 items-center outline-none rounded-md justify-center bg-gray-200 text-black hover:bg-gray-200/70
             ${
-              activeIndex !== null &&
-              'bg-primary-300 text-white hover:bg-primary-300/70'
+              (filter.credit ||
+                filter.level ||
+                filter.major_id ||
+                filter.semester !== null) &&
+              'bg-primary-500 text-white hover:bg-primary-500/70'
             }`}
+          onClick={() => onFilterApply()}
         >
           Terapkan
-        </Button> */}
+        </Button>
       </section>
     </div>
   );

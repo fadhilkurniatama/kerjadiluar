@@ -3,6 +3,8 @@ import { Fragment } from 'react';
 import { BaseLayout } from '../../components/layouts/base/section';
 import { useLiveMentoring } from '../../hooks/live-mentoring/hooks';
 import { ListMentoring } from './list-mentoring';
+import { BreadCrumb } from '@kampus-gratis/components/atoms';
+import { useParams } from 'next/navigation';
 
 interface Params {
   sessionId: string;
@@ -13,13 +15,32 @@ export const LiveMentoringModul:React.FC<Params> = ({sessionId}) => {
    sessionId
   );
   const DataMentoring = mentoring?.data;
-  console.log(mentoring);
-  console.log(DataMentoring);
+  const { subjectName, subjectId } = useParams<{ subjectName: string; subjectId: string }>();
+
+  const decodedSubjectName = decodeURIComponent(subjectName.replace(/\+/g, ' '));
+
+  const studyBreadcrumb = [
+    {
+      name: 'Beranda',
+      link: '/beranda',
+    },
+    {
+      name: 'Studi-ku',
+      link: '/studi-ku',
+    },
+    {
+      name: decodedSubjectName,
+      link: `/studi-ku/${subjectName}/${subjectId}`,
+    },
+  ];
+
   return (
     <BaseLayout title="Live Mentoring">
       <div className=" bg-neutral-100">
+        <BreadCrumb items={studyBreadcrumb} />
         <div className="w-full  py-5 md:px-8 lg:px-[60px] min-h-[calc(100vh-140px)]">
       <div className="bg-white p-10 rounded-md">
+        
           <Tab.Group>
             <Tab.List
               as={'div'}
@@ -38,7 +59,7 @@ export const LiveMentoringModul:React.FC<Params> = ({sessionId}) => {
                   </div>
                 )}
               </Tab>
-              <Tab as={Fragment}>
+              {/* <Tab as={Fragment}>
                 {({ selected }) => (
                   <div
                     className={`${
@@ -50,7 +71,7 @@ export const LiveMentoringModul:React.FC<Params> = ({sessionId}) => {
                     Riwayat Live
                   </div>
                 )}
-              </Tab>
+              </Tab> */}
             </Tab.List>
             <Tab.Panels>
               <Tab.Panel>
@@ -59,7 +80,7 @@ export const LiveMentoringModul:React.FC<Params> = ({sessionId}) => {
                   data={DataMentoring}
                 />
               </Tab.Panel>
-              <Tab.Panel>aowdkoad</Tab.Panel>
+              {/* <Tab.Panel>aowdkoad</Tab.Panel> */}
             </Tab.Panels>
           </Tab.Group>
         </div>  

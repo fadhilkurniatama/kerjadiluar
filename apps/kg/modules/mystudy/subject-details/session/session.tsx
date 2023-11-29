@@ -12,6 +12,7 @@ import imgDiscussionIcon from '../../../../public/images/mystudy/subject-details
 import imgDoneIcon from '../../../../public/images/mystudy/subject-details/done-icon.svg';
 import imgLockIcon from '../../../../public/images/mystudy/subject-details/lock-icon.svg';
 import { usePathname } from 'next/navigation';
+import { TbBrandZoom } from "react-icons/tb";
 
 export const SessionSection: FC<{ session: TDataSession; index: number }> = ({
   session,
@@ -122,7 +123,7 @@ export const SessionSection: FC<{ session: TDataSession; index: number }> = ({
           </div>
           <div className="h-[60px] items-center flex justify-between border-b border-neutral-300 pl-[21px] pr-[40.5px]">
             <div className="flex gap-x-6">
-              <Image src={imgDiscussionIcon} alt="discussion" />
+            <TbBrandZoom  size={25} className='text-gray-500'/>
               <Link
                 href={`${pathname}/live-mentoring/${session.id}`}
                 className="text-base text-neutral-800 hover:underline"

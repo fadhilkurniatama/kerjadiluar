@@ -1,4 +1,4 @@
-import { DetailProps } from 'apps/kg/types/livementoring';
+import { DetailProps } from '../../../../../types/livementoring';
 import React from 'react';
 import { BiLogoZoom } from 'react-icons/bi';
 import { BsCalendar2DateFill } from 'react-icons/bs';

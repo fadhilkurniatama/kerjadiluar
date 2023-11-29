@@ -1,8 +1,8 @@
 'use client';
 import { BreadCrumb } from '@kampus-gratis/components/atoms';
-import { BaseLayout } from '../../../../../../components';
+import { BaseLayout } from '../../../../../../../components';
 import React from 'react';
-import PenilaianPengajarStartModule from '../../../../../../modules/mystudy/teacher-assessment/question';
+import PenilaianPengajarStartModule from '../../../../../../../modules/mystudy/teacher-assessment/question';
 
 type TParams = {
   params: {
@@ -33,7 +33,7 @@ const Mulai = ({ params }: TParams) => {
   return (
     <BaseLayout>
       <BreadCrumb items={constantPenilaian} />
-      <div className="bg-neutral-50">
+      <div>
         <PenilaianPengajarStartModule />
       </div>
     </BaseLayout>

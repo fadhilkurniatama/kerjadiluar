@@ -1,8 +1,8 @@
 'use client';
-import { BaseLayout } from '../../../../../components';
+import { BaseLayout } from '../../../../../../components';
 import React, { ReactElement } from 'react';
 import { BreadCrumb } from '@kampus-gratis/components/atoms';
-import PenilaianPengajarModule from '../../../../../modules/mystudy/teacher-assessment';
+import PenilaianPengajarModule from '../../../../../../modules/mystudy/teacher-assessment';
 type TParams = {
   params: {
     subjectName: string;

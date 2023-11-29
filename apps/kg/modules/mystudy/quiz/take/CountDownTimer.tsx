@@ -31,7 +31,7 @@ const CountdownTimer: React.FC<TCountdownTimer> = ({
     remainingTimeRef.current = remainingTime;
 
     const timerInterval = setInterval(() => {
-      if (remainingTimeRef.current <= 0) {
+      if (remainingTimeRef.current - 5 <= 0) {
         clearInterval(timerInterval);
 
         onSubmit();

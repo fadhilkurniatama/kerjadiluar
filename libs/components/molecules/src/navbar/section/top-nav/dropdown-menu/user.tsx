@@ -14,7 +14,7 @@ export const NavbarUserMenu: FC<TNavbarUserProps> = ({
         <div className="bg-neutral-100  flex items-center justify-center  overflow-hidden rounded-md h-9 w-9 cursor-pointer group">
           {userData?.avatar ? (
             <Image
-              src={userData.avatar}
+              src={userData.avatar || '/profile-avatar-example.svg'}
               alt={'user avatar'}
               width={36}
               height={36}

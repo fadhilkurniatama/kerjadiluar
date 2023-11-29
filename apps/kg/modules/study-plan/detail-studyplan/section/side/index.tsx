@@ -7,15 +7,6 @@ import ImageDetail from '../../img/detail-pelatihan.png';
 import { FaBookReader } from 'react-icons/fa';
 
 const SideSectionDetail = () => {
-    const HASTAG = [
-        '#Terbaru',
-        '#TingkatLanjut',
-        '#UI/UXDesigner',
-        '#GraphicDesigner',
-        '#Dasar',
-        '#Menengah',
-        '#Terpopuler',
-      ];
   return (
     <div className="flex flex-col gap-4">
       <div className="flex justify-between items-center gap-2">

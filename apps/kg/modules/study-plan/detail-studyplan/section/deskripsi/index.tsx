@@ -1,43 +1,31 @@
 import { Disclosure } from '@headlessui/react';
-import { Accordion } from '@kampus-gratis/components/molecules';
-import React from 'react';
+import React, { FC } from 'react';
 
 import { RiArrowUpSLine } from 'react-icons/ri';
 
-const DeskripsiSection = () => {
+const DeskripsiSection: FC<any> = ({ data }) => {
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-2 border-b-2 border-gray-200 pb-6">
-        <h2 className="text-2xl font-bold">Tentang Pelatihan</h2>
-        <p className="text-justify text-gray-500">
-          Pelatihan Keterampilan Komunikasi adalah program pendidikan yang
-          dirancang untuk membantu peserta mengembangkan kemampuan komunikasi
-          mereka. Program ini bertujuan untuk meningkatkan kemampuan berbicara,
-          mendengarkan, dan berinteraksi secara efektif dalam berbagai situasi.
-        </p>
+        <h2 className="text-2xl font-bold">Tentang Mata Kuliah</h2>
+        <p className="text-justify text-gray-500">{data?.description}</p>
       </div>
       <div className="flex flex-col gap-3 border-b-2 border-gray-200 pb-6 ">
         <h2 className="text-2xl font-bold">Detail Mata Kuliah</h2>
-        <div className="w-[40%] flex flex-col gap-3 ">
-          <span className="flex justify-between">
-            <p className="font-semibold">Prodi</p>
-            <p className="text-gray-500">: Sistem Informasi</p>
+        <div className="flex gap-10 pt-1">
+          <span>
+            <p className="font-normal">Prodi</p>
+            <p className="font-normal">Semester</p>
+            <p className="font-normal">Jenis</p>
+            <p className="font-normal">Total SKS</p>
+            <p className="font-normal">Persentase Penilaian</p>
           </span>
-          <span className="flex justify-between">
-            <p className="font-semibold">Semester</p>
-            <p className="text-gray-500">: Sistem Informasi</p>
-          </span>
-          <span className="flex justify-between">
-            <p className="font-semibold">Jenis</p>
-            <p className="text-gray-500">: Sistem Informasi</p>
-          </span>
-          <span className="flex justify-between">
-            <p className="font-semibold">Total SKS</p>
-            <p className="text-gray-500">: Sistem Informasi</p>
-          </span>
-          <span className="flex justify-between">
-            <p className="font-semibold">Persentase Penilaian</p>
-            <p className="text-gray-500">: Sistem Informasi</p>
+          <span>
+            <p className="text-gray-500">: {data?.detail.major_name}</p>
+            <p className="text-gray-500">: {data?.detail.semester}</p>
+            <p className="text-gray-500">: {data?.detail.type}</p>
+            <p className="text-gray-500">: {data?.detail.credit} SKS</p>
+            <p className="text-gray-500">: {data?.detail.indicator}</p>
           </span>
         </div>
       </div>
@@ -46,7 +34,7 @@ const DeskripsiSection = () => {
           {({ open }) => (
             <>
               <Disclosure.Button className="flex w-full justify-between rounded-t-lg bg-primary-100 p-4 text-left text-sm font-medium text-primary-900 border border-primary-200">
-                <span>Tujuan</span>
+                <span className="font-semibold">Tujuan</span>
                 <RiArrowUpSLine
                   className={`${
                     open ? 'rotate-180 transform' : ''
@@ -54,7 +42,7 @@ const DeskripsiSection = () => {
                 />
               </Disclosure.Button>
               <Disclosure.Panel className="px-4 pb-2 pt-4 text-sm text-gray-500 border border-primary-200">
-                awdawdawd
+                {data?.goals}
               </Disclosure.Panel>
             </>
           )}
@@ -63,7 +51,9 @@ const DeskripsiSection = () => {
           {({ open }) => (
             <>
               <Disclosure.Button className="flex w-full justify-between bg-primary-100 p-4 text-left text-sm font-medium text-primary-900 border border-primary-200">
-                <span>Output (Portofolio Penugasan)</span>
+                <span className="font-semibold">
+                  Output (Portofolio Penugasan)
+                </span>
                 <RiArrowUpSLine
                   className={`${
                     open ? 'rotate-180 transform' : ''
@@ -71,7 +61,7 @@ const DeskripsiSection = () => {
                 />
               </Disclosure.Button>
               <Disclosure.Panel className="px-4 pb-2 pt-4 text-sm text-gray-500 border border-primary-200">
-                No.
+                {data?.outputs}
               </Disclosure.Panel>
             </>
           )}
@@ -84,7 +74,7 @@ const DeskripsiSection = () => {
                   open ? 'rounded-none' : 'rounded-b-lg'
                 } bg-primary-100 p-4 text-left text-sm font-medium text-primary-900 border border-primary-200`}
               >
-                <span>Kriteria Kelulusan</span>
+                <span className="font-semibold">Kriteria Kelulusan</span>
                 <RiArrowUpSLine
                   className={`${
                     open ? 'rotate-180 transform' : ''
@@ -92,7 +82,7 @@ const DeskripsiSection = () => {
                 />
               </Disclosure.Button>
               <Disclosure.Panel className="px-4 pb-2 pt-4 rounded-b-lg text-sm text-gray-500 border border-primary-200">
-                No.
+                {data?.criterias}
               </Disclosure.Panel>
             </>
           )}

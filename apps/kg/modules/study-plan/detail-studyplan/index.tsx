@@ -1,6 +1,6 @@
 'use client';
 
-import React, { Suspense, useEffect, useState } from 'react';
+import React, { FC, Suspense, useEffect, useState } from 'react';
 
 import Image from 'next/image';
 import { Tab } from '@headlessui/react';
@@ -11,8 +11,18 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import DeskripsiSection from './section/deskripsi';
 import PertemuanSection from './section/pertemuan';
 import SideSectionDetail from './section/side';
+import { useGetDetailStudyPlan } from '../../../hooks/study-plan/hook';
 
-const DetailStudyplanModule = () => {
+type PropsType = {
+  id: string;
+};
+
+const DetailStudyplanModule: FC<PropsType> = ({ id }) => {
+  
+  const {data } = useGetDetailStudyPlan(id)
+
+  const detailSubjects = data?.data
+
   const detailStudyPlanBreadcrumb = [
     {
       name: 'Beranda',
@@ -23,8 +33,8 @@ const DetailStudyplanModule = () => {
       link: '/rencana-studi',
     },
     {
-      name: 'Detail Rencana Studi',
-      link: '/rencana-studi',
+      name: `${detailSubjects?.name}`,
+      link: `/detail-rencana-studi/${detailSubjects?.id}`,
     },
   ];
   const query = useSearchParams();
@@ -48,7 +58,7 @@ const DetailStudyplanModule = () => {
             <section className="w-full bg-white rounded-lg p-6">
               <Image
                 src={ImageDetail}
-                alt="1"
+                alt="detail-matakuliah"
                 width={1000}
                 height={500}
                 className="object-cover rounded-lg shadow-md w-full mx-auto"
@@ -58,8 +68,8 @@ const DetailStudyplanModule = () => {
               />
               <div className="flex mt-10">
                 <section className="w-full flex flex-col gap-1">
-                  <h1 className="text-2xl font-medium">
-                    UI/UX Designer untuk Tingkat Lanjut
+                  <h1 className="text-xl font-semibold">
+                    {detailSubjects?.name}
                   </h1>
                 </section>
                 <section className="basis-1/2 flex gap-2 justify-end items-center">
@@ -115,10 +125,10 @@ const DetailStudyplanModule = () => {
                   </Tab.List>
                   <Tab.Panels>
                     <Suspense fallback={'Loading...'}>
-                      {active === 'deskripsi' && <DeskripsiSection />}
+                      {active === 'deskripsi' && <DeskripsiSection data={detailSubjects} />}
                     </Suspense>
                     <Suspense fallback={'Loading...'}>
-                      {active === 'pertemuan' && <PertemuanSection />}
+                      {active === 'pertemuan' && <PertemuanSection id={id} />}
                     </Suspense>
                   </Tab.Panels>
                 </Tab.Group>

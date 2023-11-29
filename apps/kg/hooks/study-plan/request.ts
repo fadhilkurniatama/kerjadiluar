@@ -9,6 +9,8 @@ import {
 } from '@kampus-gratis/utils';
 import { api } from '../../config/api/apiConfig';
 import {
+  TDetailStudyPlanResponse,
+  TDetailStudyPlanSessionsResponse,
   TFacultyResponse,
   TMajorEnrollResponse,
   TMajorResponse,
@@ -72,6 +74,19 @@ export const studentSubjectPengajuanRequest =
 export const studentSubjectSendDraftRequest =
   async (): Promise<TStudentSubjectPlanResponse> => {
     const { data } = await api.put(`${STUDENT_SUBJECT_SEND_DRAFT}`);
+
+    return data;
+  };
+
+export const detailStudyPlanRequest =
+  async (id: string): Promise<TDetailStudyPlanResponse> => {
+    const { data } = await api.get(`/v1/study-plan/subjects/${id}/details`);
+    return data;
+  };
+
+  export const sessionsStudyPlanRequest =
+  async (id: number | string): Promise<TDetailStudyPlanSessionsResponse> => {
+    const { data } = await api.get(`/v1/study-plan/subjects/${id}/sessions`);
 
     return data;
   };

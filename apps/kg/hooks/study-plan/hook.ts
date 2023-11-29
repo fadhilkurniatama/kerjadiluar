@@ -5,6 +5,8 @@ import {
   useQuery,
 } from '@tanstack/react-query';
 import {
+  TDetailStudyPlanResponse,
+  TDetailStudyPlanSessionsResponse,
   TFacultyResponse,
   TMajorEnrollResponse,
   TMajorResponse,
@@ -16,10 +18,12 @@ import {
 import { useSession } from 'next-auth/react';
 import { TMetaErrorResponse } from '@kampus-gratis/utils';
 import {
+  detailStudyPlanRequest,
   facultyRequest,
   majorContractRequest,
   majorEnrollRequest,
   majorGetByIdRequest,
+  sessionsStudyPlanRequest,
   studentSubjectDeletePlanRequest,
   studentSubjectPengajuanRequest,
   studentSubjectPlanRequest,
@@ -43,6 +47,24 @@ export const useFaculty = (): UseQueryResult<
     enabled: !!session,
     queryKey: ['get-faculty'],
     queryFn: async () => await facultyRequest(),
+  });
+};
+
+export const useGetDetailStudyPlan = (
+  id: string
+): UseQueryResult<TDetailStudyPlanResponse, TMetaErrorResponse> => {
+  return useQuery({
+    queryKey: ['get-detail-study-plan', id],
+    queryFn: async () => await detailStudyPlanRequest(id),
+  });
+};
+
+export const useGetSessionsDetailStudyPlan = (
+  id: string | number
+): UseQueryResult<TDetailStudyPlanSessionsResponse, TMetaErrorResponse> => {
+  return useQuery({
+    queryKey: ['get-detail-study-plan-sessions', id],
+    queryFn: async () => await sessionsStudyPlanRequest(id),
   });
 };
 

@@ -2,6 +2,7 @@
 import { BaseLayout } from '../../../../components/layouts/base/section';
 import { Metadata, NextPage } from 'next';
 import DetailStudyplanModule from '../../../../modules/study-plan/detail-studyplan';
+import { ReactElement } from 'react';
 
 export const metadata: Metadata = {
   title: 'Kampus Gratis - Rencana Studi - Detail Matakuliah',
@@ -10,13 +11,13 @@ export const metadata: Metadata = {
 };
 
 
-const StudyPlanPage: NextPage =  () => {
-  
+const DetailStudyPlanPage = ({ params }: { params: { id: string } }): ReactElement => {
+  const { id } = params;
   return (
     <BaseLayout title="Detail Matakuliah">
-      <DetailStudyplanModule />
+      <DetailStudyplanModule id={id} />
     </BaseLayout>
   );
 };
 
-export default StudyPlanPage;
+export default DetailStudyPlanPage;

@@ -2,9 +2,9 @@ import React, { useState } from 'react';
 import { IoMdArrowBack } from 'react-icons/io';
 import { toast } from 'react-toastify';
 import { PopupModal } from '@kampus-gratis/components/molecules';
-import { AiFillInfoCircle } from 'react-icons/ai';
-import Link from 'next/link';
+import { apiQuestions } from './question';
 import { Button } from '@kampus-gratis/components/atoms';
+
 interface Option {
   value: string;
   label: string;
@@ -24,18 +24,16 @@ interface QuizProps {
 
 const Quiz: React.FC<QuizProps> = ({ questions }) => {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [answers, setAnswers] = useState<string[]>([]);
   const [getPopupStatus, setPopupStatus] = useState(false);
 
-  const handleOptionSelect = (value: string) => {
-    setSelectedOption(value);
+  const handleOptionSelect = (index: number, value: string) => {
+    const updatedAnswers = [...answers];
+    updatedAnswers[currentQuestionIndex] = value;
+    setAnswers(updatedAnswers);
   };
-
   const handleNextQuestion = () => {
-    if (selectedOption !== null) {
-      setAnswers([...answers, selectedOption]);
-      setSelectedOption(null);
+    if (currentQuestionIndex < questions.length - 3) {
       setCurrentQuestionIndex(currentQuestionIndex + 1);
     } else {
       toast.error('Pilih Opsi Terlebih Dahulu!');
@@ -45,7 +43,6 @@ const Quiz: React.FC<QuizProps> = ({ questions }) => {
   const handleBack = () => {
     if (currentQuestionIndex > 0) {
       setCurrentQuestionIndex(currentQuestionIndex - 1);
-      setAnswers(answers.slice(0, -1)); // Remove the last answer
     }
   };
 
@@ -54,7 +51,6 @@ const Quiz: React.FC<QuizProps> = ({ questions }) => {
   const handleShowPopup = () => {
     setPopupStatus(true);
   };
-
   return (
     <div>
       {currentQuestion ? (
@@ -63,7 +59,7 @@ const Quiz: React.FC<QuizProps> = ({ questions }) => {
             {currentQuestion.question}
           </h2>
           <p className="text-sm text-slate-500">*Pilih salah satu</p>
-          {currentQuestion.type === 'OPTION' && (
+          {currentQuestion.type && (
             <div className="flex flex-col gap-8 pt-6">
               {currentQuestion.options?.map((option, index) => (
                 <div
@@ -72,16 +68,17 @@ const Quiz: React.FC<QuizProps> = ({ questions }) => {
                 >
                   <input
                     type="radio"
-                    id={option.value}
-                    value={option.value}
-                    checked={selectedOption === option.value}
-                    onChange={() => handleOptionSelect(option.value)}
+                    value={answers[index]}
+                    checked={answers[currentQuestionIndex] === option.value}
+                    onChange={() => handleOptionSelect(index, option.value)}
                   />
+
                   <label htmlFor={option.value}>{option.label}</label>
                 </div>
               ))}
             </div>
           )}
+
           <div className="flex justify-between py-10">
             <button
               onClick={handleBack}
@@ -160,59 +157,17 @@ const Quiz: React.FC<QuizProps> = ({ questions }) => {
   );
 };
 
-const apiQuestions: Question[] = [
-  {
-    id: '7fa60683-ce1b-4777-bc6c-d8779f72ce28',
-    question: 'Instruktur menerangkan konsep pada modul dengan jelas',
-    type: 'OPTION',
-    answers: 1,
-  },
-  {
-    id: 'b0e95b0d-fbbe-45e7-978a-1d82bf1a489a',
-    question: 'Alur penjelasan instruktur runut dan mudah dipahami',
-    type: 'OPTION',
-    answers: 1,
-  },
-  {
-    id: 'd0fe54ed-ff2a-4c19-8b3d-f68f7687dfc0',
-    question: 'Instruktur memberikan contoh praktis nyata yang mudah dipahami',
-    type: 'OPTION',
-    answers: 1,
-  },
-  {
-    id: '56e5bcc1-483b-4cfb-ba64-c7804c22ccde',
-    question:
-      'Instruktur menyampaikan materi dengan detail, didukung gambar, video dan animasi yang tepat',
-    type: 'OPTION',
-    answers: 1,
-  },
-  {
-    id: '5ce09560-030a-4367-8a34-b799d384012b',
-    question: 'Kualitas Materi Ajar',
-    type: 'OPTION',
-    answers: 1,
-  },
-  {
-    id: 'cfe19978-2918-45bd-9ae5-7d8dd0c037e3',
-    question: 'Kualitas Pengajar',
-    type: 'OPTION',
-    answers: 1,
-  },
-];
-
-// Map the API data to match the structure expected by the Quiz component
 const formattedQuestions: Question[] = apiQuestions.map((q) => ({
   ...q,
   options: [
-    { value: 'Sangat baik', label: 'Sangat baik' },
-    { value: 'Baik', label: 'Baik' },
-    { value: 'Cukup', label: 'Cukup' },
-    { value: 'Buruk', label: 'Buruk' },
-    { value: 'Sangat Buruk', label: 'Sangat Buruk' },
+    { value: '1', label: 'Sangat baik' },
+    { value: '2', label: 'Baik' },
+    { value: '3', label: 'Cukup' },
+    { value: '4', label: 'Buruk' },
+    { value: '5', label: 'Sangat Buruk' },
   ],
 }));
 
-// Render the Quiz component with the formatted data
 const App: React.FC = () => {
   return (
     <div>

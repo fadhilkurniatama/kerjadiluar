@@ -12,20 +12,40 @@ const DeskripsiSection: FC<any> = ({ data }) => {
       </div>
       <div className="flex flex-col gap-3 border-b-2 border-gray-200 pb-6 ">
         <h2 className="text-2xl font-bold">Detail Mata Kuliah</h2>
-        <div className="flex gap-10 pt-1">
+        <div className="flex gap-3 md:gap-10 pt-1">
           <span>
-            <p className="font-normal">Prodi</p>
-            <p className="font-normal">Semester</p>
-            <p className="font-normal">Jenis</p>
-            <p className="font-normal">Total SKS</p>
-            <p className="font-normal">Persentase Penilaian</p>
+            <p className="font-medium md:font-normal text-sm md:text-base">
+              Prodi
+            </p>
+            <p className="font-medium md:font-normal text-sm md:text-base">
+              Semester
+            </p>
+            <p className="font-medium md:font-normal text-sm md:text-base">
+              Jenis
+            </p>
+            <p className="font-medium md:font-normal text-sm md:text-base">
+              Total SKS
+            </p>
+            <p className="font-medium md:font-normal text-sm md:text-base">
+              Persentase Penilaian
+            </p>
           </span>
           <span>
-            <p className="text-gray-500">: {data?.detail.major_name}</p>
-            <p className="text-gray-500">: {data?.detail.semester}</p>
-            <p className="text-gray-500">: {data?.detail.type}</p>
-            <p className="text-gray-500">: {data?.detail.credit} SKS</p>
-            <p className="text-gray-500">: {data?.detail.indicator}</p>
+            <p className="text-gray-500 text-sm md:text-base">
+              : {data?.detail.major_name}
+            </p>
+            <p className="text-gray-500 text-sm md:text-base">
+              : {data?.detail.semester}
+            </p>
+            <p className="text-gray-500 text-sm md:text-base">
+              : {data?.detail.type}
+            </p>
+            <p className="text-gray-500 text-sm md:text-base">
+              : {data?.detail.credit} SKS
+            </p>
+            <p className="text-gray-500 text-sm md:text-base">
+              : {data?.detail.indicator}
+            </p>
           </span>
         </div>
       </div>

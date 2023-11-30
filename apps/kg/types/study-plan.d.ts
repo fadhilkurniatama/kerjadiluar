@@ -148,3 +148,5 @@ export type DataPenugasan = {
   rejected: Rejected;
   total_plan_credit: number;
 };
+
+

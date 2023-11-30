@@ -62,7 +62,7 @@ const Features: FC = (): ReactElement => {
           return (
             <div
               key={fitur.id}
-              className="lg:col-span-3 md:col-span-6 col-span-12 lg:py-[8px] md:py-[25px] py-[15px] rounded-lg bg-white z-10 shadow-md"
+              className="lg:col-span-3 md:col-span-6 col-span-12 rounded-lg bg-white z-10 shadow-md relative"
             >
               <CardSemuaFitur
                 className="items-start justify-start flex "

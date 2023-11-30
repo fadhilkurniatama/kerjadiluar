@@ -91,7 +91,7 @@ const Quiz: React.FC<QuizProps> = ({ questions }) => {
             </button>
             <button
               onClick={handleNextQuestion}
-              className="px-5 py-1 bg-primary-400 hover:bg-primary-700 hover:transition rounded-md text-white"
+              className="px-5 py-1 bg-primary-600 hover:bg-primary-700 hover:transition rounded-md text-white"
             >
               Selanjutnya
             </button>
@@ -104,8 +104,8 @@ const Quiz: React.FC<QuizProps> = ({ questions }) => {
           </h2>
           <p className="text-sm text-slate-500">*Tuliskan dengan jelas</p>
           <textarea
-            className="border rounded w-full h-[200px] px-2 py-2 mt-5"
-            placeholder="Masukkan Tanggapan Anda"
+            className="border-4 bg-slate-200 rounded w-full h-[200px] px-2 py-2 mt-5"
+            placeholder="Masukkan Tanggapan Anda ..."
           ></textarea>
           <div className="flex justify-between py-10">
             <button
@@ -116,7 +116,7 @@ const Quiz: React.FC<QuizProps> = ({ questions }) => {
             </button>
             <button
               onClick={handleShowPopup}
-              className="px-5 py-1 bg-primary-400 hover:bg-primary-700 hover:transition rounded-md text-white"
+              className="px-5 py-1 bg-primary-600 hover:bg-primary-700 hover:transition rounded-md text-white"
             >
               Selesai
             </button>

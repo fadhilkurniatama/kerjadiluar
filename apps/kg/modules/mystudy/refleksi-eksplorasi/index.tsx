@@ -68,9 +68,12 @@ const ReflesiEksplorasiModule = ({
                 memastikan pertumbuhan yang berkelanjutan.
               </p>
               <span className="w-full flex gap-5 justify-between items-center">
-                <button className="w-full border-2 border-blue-400  py-2 rounded-lg text-blue-400">
+                <Link
+                  href={`${pathName}/riwayat`}
+                  className="w-full border-2 border-blue-400  py-2 rounded-lg text-blue-400 text-center"
+                >
                   Riwayat Refleksi Eksplorasi
-                </button>
+                </Link>
                 <Link
                   href={`${pathName}/refleksi`}
                   className=" text-center w-full py-2 bg-blue-400 rounded-lg text-white hover:bg-blue-400/90"

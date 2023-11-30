@@ -21,7 +21,7 @@ const PertemuanSection: FC<any> = ({ id }) => {
                 {({ open }) => (
                   <>
                     <Disclosure.Button className="flex w-full justify-between rounded-lg bg-primary-100 p-4 text-left text-sm font-medium text-primary-900 border border-primary-200">
-                      <div>
+                      <div className='flex flex-col gap-2'>
                         <h3 className="font-semibold">
                           Pertemuan {item.number}
                         </h3>

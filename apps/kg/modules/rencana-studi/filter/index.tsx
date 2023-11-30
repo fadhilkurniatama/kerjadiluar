@@ -1,7 +1,7 @@
 import { Button } from '@kampus-gratis/components/atoms';
 import { useGetFilter } from '../../../hooks/rencana-studi/hooks';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import React from 'react';
+import React, { useEffect } from 'react';
 
 const Filter = () => {
   const query = useSearchParams();
@@ -36,18 +36,26 @@ const Filter = () => {
 
   const onFilterMajors = (majorId: string) => {
     setFilter((prev) => ({ ...prev, major_id: majorId }));
+    newQuery.set('major', filter.major_id || '');
+    router.push(`${pathName}?${newQuery.toString()}`);
   };
 
   const onFilterSemesters = (semester: number) => {
     setFilter((prev) => ({ ...prev, semester: semester }));
+    newQuery.set('semester', filter.semester?.toString() || '');
+    router.push(`${pathName}?${newQuery.toString()}`);
   };
 
   const onFilterCredits = (credit: number) => {
     setFilter((prev) => ({ ...prev, credit: credit }));
+    newQuery.set('credit', filter.credit?.toString() || '');
+    router.push(`${pathName}?${newQuery.toString()}`);
   };
 
   const onFilterLevels = (level: number) => {
     setFilter((prev) => ({ ...prev, level: level }));
+    newQuery.set('level', filter.level?.toString() || '');
+    router.push(`${pathName}?${newQuery.toString()}`);
   };
 
   const onFilterApply = () => {
@@ -57,6 +65,10 @@ const Filter = () => {
     newQuery.set('level', filter.level?.toString() || '');
     router.push(`${pathName}?${newQuery.toString()}`);
   };
+
+  useEffect(() => {
+    onFilterApply();
+  }, [filter, pathName, newQuery, router]);
 
   return (
     <div className="bg-white rounded-lg shadow-md">
@@ -163,7 +175,7 @@ const Filter = () => {
           >
             Hapus
           </Button>
-          <Button
+          {/* <Button
             type="button"
             className={` w-full flex px-2 py-3 gap-2 items-center outline-none rounded-md justify-center bg-gray-200 text-black hover:bg-gray-200/70
             ${
@@ -176,7 +188,7 @@ const Filter = () => {
             onClick={() => onFilterApply()}
           >
             Terapkan
-          </Button>
+          </Button> */}
         </section>
       </div>
     </div>

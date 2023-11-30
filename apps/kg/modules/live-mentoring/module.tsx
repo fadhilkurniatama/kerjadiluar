@@ -32,6 +32,10 @@ export const LiveMentoringModul:React.FC<Params> = ({sessionId}) => {
       name: decodedSubjectName,
       link: `/studi-ku/${subjectName}/${subjectId}`,
     },
+    {
+      name: 'Live Mentoring',
+      link: `/studi-ku/${subjectName}/${subjectId}/live-mentoring/${sessionId}`,
+    },
   ];
 
   return (

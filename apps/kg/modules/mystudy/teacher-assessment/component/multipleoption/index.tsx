@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { IoMdArrowBack } from 'react-icons/io';
 import { toast } from 'react-toastify';
-
-// Define types
+import { PopupModal } from '@kampus-gratis/components/molecules';
+import { AiFillInfoCircle } from 'react-icons/ai';
+import Link from 'next/link';
+import { Button } from '@kampus-gratis/components/atoms';
 interface Option {
   value: string;
   label: string;
@@ -24,6 +26,7 @@ const Quiz: React.FC<QuizProps> = ({ questions }) => {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [answers, setAnswers] = useState<string[]>([]);
+  const [getPopupStatus, setPopupStatus] = useState(false);
 
   const handleOptionSelect = (value: string) => {
     setSelectedOption(value);
@@ -47,6 +50,10 @@ const Quiz: React.FC<QuizProps> = ({ questions }) => {
   };
 
   const currentQuestion = questions[currentQuestionIndex];
+
+  const handleShowPopup = () => {
+    setPopupStatus(true);
+  };
 
   return (
     <div>
@@ -92,15 +99,67 @@ const Quiz: React.FC<QuizProps> = ({ questions }) => {
         </div>
       ) : (
         <div>
-          <h2>Quiz Completed!</h2>
-          <p>Answers: {answers.join(', ')}</p>
+          <h2 className="text-xl font-semibold pt-5">
+            Tuliskan Hal Hal yang ingin Anda sampaikan pada istruktur tersebut
+          </h2>
+          <p className="text-sm text-slate-500">*Tuliskan dengan jelas</p>
+          <textarea
+            className="border rounded w-full h-[200px] px-2 py-2 mt-5"
+            placeholder="Masukkan Tanggapan Anda"
+          ></textarea>
+          <div className="flex justify-between py-10">
+            <button
+              onClick={handleBack}
+              className="flex place-items-center gap-3 text-blue-600"
+            >
+              <IoMdArrowBack /> Back
+            </button>
+            <button
+              onClick={handleShowPopup}
+              className="px-5 py-1 bg-primary-400 hover:bg-primary-700 hover:transition rounded-md text-white"
+            >
+              Selesai
+            </button>
+          </div>
         </div>
       )}
+      <PopupModal
+        lookup={getPopupStatus}
+        popupTitle={'Apakah Anda yakin Ingin Submit Penilaian Pengajar ?'}
+        description={'Cek kembali Jawaban Anda  dengan benar'}
+        className={''}
+      >
+        <div className="flex items-center justify-center w-full gap-10">
+          <Button
+            onClick={() => {
+              setPopupStatus(false);
+            }}
+            type="button"
+            className={
+              'bg-white hover:bg-neutral-100 transition-colors ease-in-out duration-300 py-3 w-72 text-primary-500 font-bold border-2 border-primary-500 rounded-md'
+            }
+          >
+            Tinjau Ulang
+          </Button>
+
+          <Button
+            type="button"
+            className={
+              'text-white hover:bg-primary-600 transition-colors ease-in-out duration-300 py-3 w-72 bg-primary-500 font-bold border-2 border-primary-500 rounded-md'
+            }
+            onClick={() => {
+              setPopupStatus(false);
+            }}
+          >
+            Selesai
+          </Button>
+        </div>
+      </PopupModal>
+      ;
     </div>
   );
 };
 
-// Sample data
 const apiQuestions: Question[] = [
   {
     id: '7fa60683-ce1b-4777-bc6c-d8779f72ce28',
@@ -137,13 +196,6 @@ const apiQuestions: Question[] = [
     id: 'cfe19978-2918-45bd-9ae5-7d8dd0c037e3',
     question: 'Kualitas Pengajar',
     type: 'OPTION',
-    answers: 1,
-  },
-  {
-    id: '58f3f426-285f-4516-a7a5-a1f4635e1759',
-    question:
-      'Tuliskan hal-hal yang ingin Anda sampaikan pada instruktur tersebut',
-    type: 'ESSAY',
     answers: 1,
   },
 ];

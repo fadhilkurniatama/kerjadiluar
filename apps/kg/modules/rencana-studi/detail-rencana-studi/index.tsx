@@ -44,7 +44,7 @@ const DetailStudyplanModule: FC<PropsType> = ({ id }) => {
     },
     {
       name: `${detailSubjects?.name}`,
-      link: `/detail-rencana-studi/${detailSubjects?.id}`,
+      link: `/rencana-studi/detail-rencana-studi/${detailSubjects?.id}`,
     },
   ];
   const query = useSearchParams();
@@ -109,9 +109,9 @@ const DetailStudyplanModule: FC<PropsType> = ({ id }) => {
   return (
     <>
       <BreadCrumb bgColor="bg-neutral-50" items={detailStudyPlanBreadcrumb} />
-      <main className="py-2 px-6 md:px-14 lg:px-16 bg-neutral-50 min-h-[calc(100vh-193px)] w-full overflow-hidden">
+      <main className="py-2 px-1 md:px-7 lg:px-16 bg-neutral-50 min-h-[calc(100vh-193px)] w-full overflow-hidden">
         <div className="max-w-[1440px] mx-auto">
-          <div className="flex gap-5 max-h-max">
+          <div className="flex flex-col md:flex-row gap-5 max-h-max">
             <section className="w-full bg-white rounded-lg p-6">
               <Image
                 src={detailSubjects?.detail?.thumbnail ?? UndefinedImg}
@@ -122,13 +122,13 @@ const DetailStudyplanModule: FC<PropsType> = ({ id }) => {
                 priority
                 quality={100}
               />
-              <div className="flex mt-10">
+              <div className="flex flex-col lg:flex-row mt-10">
                 <section className="w-full flex flex-col gap-1">
-                  <h1 className="text-xl font-semibold">
+                  <h1 className="text-2xl md:text-xl font-semibold">
                     {detailSubjects?.name}
                   </h1>
                 </section>
-                <section className="basis-1/2 flex gap-2 justify-end items-center">
+                <section className="basis-1/2 flex gap-2 lg:justify-end items-center my-7 lg:my-0">
                   <Button
                     type="button"
                     onClick={openModal}

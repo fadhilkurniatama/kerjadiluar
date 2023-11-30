@@ -17,10 +17,10 @@ const SideSectionDetail = () => {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex justify-between items-center gap-2">
-        <h2 className="text-xl font-medium">Pelatihan Lainnya</h2>
+        <h2 className="text-xs lg:text-xl max-md:text-lg font-medium">Pelatihan Lainnya</h2>
         <Link
           href={'/rencana-studi'}
-          className="flex gap-3 items-center text-primary-500"
+          className="flex gap-1 max-md:gap-2 lg:gap-3 text-xs lg:text-xl max-md:text-lg items-center text-primary-500"
         >
           {' '}
           <p className="leading-none">Selengkapnya</p>
@@ -41,16 +41,16 @@ const SideSectionDetail = () => {
                 />
               </div>
               <div className="w-2/3">
-                <div className="w-full p-5">
-                  <div className="flex flex-col gap-2">
-                    <h3 className="text-sm font-semibold">{item.name}</h3>
-                    <p className="text-sm text-gray-500">{item.major_name}</p>
+                <div className="w-full lg:p-5 max-md:p-5 p-3">
+                  <div className="flex flex-col lg:gap-2 max-md:gap-2 gap-1">
+                    <h3 className="lg:text-sm max-md:text-sm text-[8px] font-semibold">{item.name}</h3>
+                    <p className="lg:text-sm max-md:text-sm text-[8px] text-gray-500">{item.major_name}</p>
                     <div className="flex gap-5">
-                      <span className="flex items-center gap-2 text-xs">
+                      <span className="flex items-center gap-2 lg:text-sm max-md:text-sm text-[8px]">
                         <SiGooglemeet className="text-primary-600" />
                         <p>{item.total_session} Pert</p>
                       </span>
-                      <span className="flex items-center gap-2 text-xs">
+                      <span className="flex items-center gap-2 lg:text-sm max-md:text-sm text-[8px]">
                         <FaBookReader className="text-green-600" />
                         <p>{item.semester} Sem</p>
                       </span>

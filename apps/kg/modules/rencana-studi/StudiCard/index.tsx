@@ -1,13 +1,55 @@
 import Image from 'next/image';
 import { TSubject } from '../../../types/rencana-studi';
-import React, { FC } from 'react';
+import React, { FC, Fragment, useState } from 'react';
 import Link from 'next/link';
-import { BsBookHalf } from 'react-icons/bs';
+import { BsBookHalf, BsCheckCircleFill } from 'react-icons/bs';
 import { MdStickyNote2 } from 'react-icons/md';
 import { MdAvTimer } from 'react-icons/md';
 import { Button } from '@kampus-gratis/components/atoms';
+import { useTakeSubjectPlan } from '../../../hooks/rencana-studi/hooks';
+import { toast } from 'react-toastify';
+import { Dialog, Transition } from '@headlessui/react';
 
 export const StudiCard: FC<{ subject: TSubject }> = ({ subject }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const { mutate } = useTakeSubjectPlan();
+
+  const handlTakeSubject = () => {
+    try {
+      if (subject?.id) {
+        mutate(subject?.id, {
+          onSuccess: () => {
+            toast.success('Berhasil Mengajukan Matakuliah', {
+              position: 'top-right',
+              autoClose: 2000,
+              hideProgressBar: false,
+              closeOnClick: true,
+              pauseOnHover: true,
+              draggable: true,
+              progress: undefined,
+              theme: 'light',
+            });
+          },
+          onError: (error) => {
+            toast.error(error && 'Gagal Mengajukan Matakuliah', {
+              position: 'top-right',
+              autoClose: 2000,
+              hideProgressBar: false,
+              closeOnClick: true,
+              pauseOnHover: true,
+              draggable: true,
+              progress: undefined,
+              theme: 'light',
+            });
+          },
+        });
+
+        setIsOpen(false);
+      }
+    } catch (err) {
+      console.log(err);
+    }
+  };
   return (
     <div className="max-w-sm bg-white border border-gray-200 rounded-xl shadow-lg  flex flex-col justify-between">
       <div className="w-full p-4 relative">
@@ -77,10 +119,76 @@ export const StudiCard: FC<{ subject: TSubject }> = ({ subject }) => {
           <button
             type="button"
             className="inline-flex justify-center items-center w-full px-3 py-2 text-sm font-medium text-center text-white bg-primary-500 rounded-lg hover:bg-primary-600 focus:ring-4 focus:outline-none focus:ring-blue-300"
-            // onClick={() => setFilterOpen(!filterOpen)}
+            onClick={() => setIsOpen(true)}
           >
             Ambil
           </button>
+          <Transition appear show={isOpen} as={Fragment}>
+            <Dialog
+              as="div"
+              className="relative z-[100]"
+              onClose={() => setIsOpen(false)}
+            >
+              <Transition.Child
+                as={Fragment}
+                enter="ease-out duration-300"
+                enterFrom="opacity-0"
+                enterTo="opacity-100"
+                leave="ease-in duration-200"
+                leaveFrom="opacity-100"
+                leaveTo="opacity-0"
+              >
+                <div className="fixed inset-0 bg-black bg-opacity-25" />
+              </Transition.Child>
+
+              <div className="fixed inset-0 overflow-y-auto">
+                <div className="flex min-h-full items-center justify-center p-4 text-center">
+                  <Transition.Child
+                    as={Fragment}
+                    enter="ease-out duration-300"
+                    enterFrom="opacity-0 scale-95"
+                    enterTo="opacity-100 scale-100"
+                    leave="ease-in duration-200"
+                    leaveFrom="opacity-100 scale-100"
+                    leaveTo="opacity-0 scale-95"
+                  >
+                    <Dialog.Panel className="w-full sm:min-w-[600px] max-w-md transform overflow-hidden rounded-2xl bg-white p-6 text-center align-middle shadow-xl transition-all flex justify-center items-center flex-col">
+                      <BsCheckCircleFill
+                        size={30}
+                        color="#3EB449"
+                        className="mb-3"
+                      />
+                      <Dialog.Title
+                        as="h3"
+                        className="text-lg font-semibold leading-6 text-gray-900 mb-3"
+                      >
+                        Apakah Anda yakin ingin mengajukan Mata Kuliah ini ?
+                      </Dialog.Title>
+                      <p className="text-sm text-gray-500">
+                        Cek kembali pengajuan dengan benar!
+                      </p>
+                      <div className="flex gap-3 justify-center w-full mt-6">
+                        <button
+                          type="button"
+                          onClick={() => setIsOpen(false)}
+                          className="text-primary-500 px-5 py-1 bg-white rounded-lg border-2 border-primary-500 border-solid"
+                        >
+                          Batal
+                        </button>
+                        <button
+                          type="button"
+                          onClick={handlTakeSubject}
+                          className="text-white px-5 py-1 bg-primary-500 rounded-lg border-2 border-transparent border-solid"
+                        >
+                          Ajukan
+                        </button>
+                      </div>
+                    </Dialog.Panel>
+                  </Transition.Child>
+                </div>
+              </div>
+            </Dialog>
+          </Transition>
         </div>
       </div>
     </div>

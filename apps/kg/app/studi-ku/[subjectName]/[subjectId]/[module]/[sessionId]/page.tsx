@@ -54,11 +54,14 @@ const MyStudyModulePage = ({ params }: Tparams): ReactElement => {
     <BaseLayout title="Studi-ku">
       <div className="w-full bg-neutral-50 px-6  md:px-14 lg:px-16">
         <div className="max-w-[1440px] mx-auto bg-white rounded-lg mb-10 pb-10 shadow-sm">
-
-      <BreadCrumb className='px-5' items={myStudyModuleBreadcrumb} bgColor="bg-white" />
-      <ModuleMyStudyModule dataParams={dataParams} />
+          <BreadCrumb
+            className="px-5"
+            items={myStudyModuleBreadcrumb}
+            bgColor="bg-white"
+          />
+          <ModuleMyStudyModule dataParams={dataParams} />
         </div>
-        </div>
+      </div>
       <FooterCredit />
     </BaseLayout>
   );

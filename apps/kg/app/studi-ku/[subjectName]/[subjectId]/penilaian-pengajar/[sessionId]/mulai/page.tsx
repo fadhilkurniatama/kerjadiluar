@@ -2,7 +2,7 @@
 import { BreadCrumb } from '@kampus-gratis/components/atoms';
 import { BaseLayout } from '../../../../../../../components';
 import React from 'react';
-import PenilaianPengajarStartModule from '../../../../../../../modules/mystudy/teacher-assessment/question';
+import PenilaianPengajarStartModule from '../../../../../../../modules/mystudy/teacher-assessment/assessment';
 
 type TParams = {
   params: {

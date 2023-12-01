@@ -4,14 +4,17 @@ import { useGetQuizTeacherAssessment } from '../../../../hooks/mystudy/teacher-a
 import { useParams } from 'next/navigation';
 
 import Image, { StaticImageData } from 'next/image';
-import Quiz from '../component/multipleoption';
+import QuizComponent from '../component/question2';
+import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 
 const PenilaianPengajarStartModule = () => {
   const params = useParams();
   const { subjectName, subjectId, sessionId } = params;
   console.log(params);
-  const { data } = useGetQuizTeacherAssessment(subjectId, sessionId);
-  console.log(data);
+  const { data, isLoading } = useGetQuizTeacherAssessment(subjectId, sessionId);
+  console.log(data?.data?.questions);
+
+  const AssessmentQuestion = data?.data?.questions;
 
   return (
     <div className="flex flex-col px-[80px]">
@@ -28,7 +31,12 @@ const PenilaianPengajarStartModule = () => {
           <p className="text-xs text-slate-500">Pengajar</p>
         </div>
       </div>
-      <Quiz />
+
+      {isLoading ? (
+        <LoadingSpinner />
+      ) : (
+        <QuizComponent questions={AssessmentQuestion} />
+      )}
     </div>
   );
 };

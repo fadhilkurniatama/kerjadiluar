@@ -17,7 +17,7 @@ export interface Data {
 export interface Question {
   id: string;
   question: string;
-  type: string;
+  type: 'OPTION' | 'SCORE' | 'ESSAY';
   answers: number[];
 }
 

@@ -9,7 +9,7 @@ import UndefinedImg from '../../../public/images/mystudy/mystudy-module/orang-bi
 import Image from 'next/image';
 import { Tab } from '@headlessui/react';
 import { toast } from 'react-toastify';
-import { BreadCrumb, Button } from '@kampus-gratis/components/atoms';
+import { BreadCrumb, Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { IoShareSocial } from 'react-icons/io5';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import DeskripsiSection from './section/deskripsi';
@@ -27,7 +27,7 @@ type PropsType = {
 
 const DetailStudyplanModule: FC<PropsType> = ({ id }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const { data } = useGetDetailStudyPlan(id);
+  const { data, isLoading } = useGetDetailStudyPlan(id);
 
   const { mutate } = useTakeSubjectPlan();
 
@@ -105,6 +105,10 @@ const DetailStudyplanModule: FC<PropsType> = ({ id }) => {
       console.log(err);
     }
   };
+
+  if (isLoading) {
+    return <LoadingSpinner />;
+  }
 
   return (
     <>

@@ -28,8 +28,10 @@ const ProgramSection = () => {
         setScreenWidth(1);
       } else if (width >= 640 && width < 1028) {
         setScreenWidth(2);
-      } else {
+      } else if (width >= 1028 && width < 1279) {
         setScreenWidth(3);
+      } else {
+        setScreenWidth(4);
       }
     };
 
@@ -72,22 +74,24 @@ const ProgramSection = () => {
           ))}
         </Swiper>
       </div>
-      <div className=" w-full h-full flex items-center justify-end gap-2 z-10">
-        <button
-          className=" text-tertiary-hz-20 font-bold text-5xl px-4 py-2 hover:opacity-70 bg-white"
-          onClick={() => swiperRef.current?.slidePrev()}
-        >
-          {/* prev symbol */}
-          <FaCircleChevronLeft className="text-primary-500" />
-        </button>
-        {/* <div className=" w-full flex justify-end gap-3 pr-5" id="contact"></div> */}
-        <button
-          className=" text-tertiary-hz-20 font-bold text-5xl px-4 py-2 hover:opacity-70"
-          onClick={() => swiperRef.current?.slideNext()}
-        >
-          <FaCircleChevronRight className="text-primary-500" />
-        </button>
-      </div>
+      {screenWidth < 4 && (
+        <div className=" w-full h-full flex items-center justify-end gap-2 z-10">
+          <button
+            className=" text-tertiary-hz-20 font-bold text-5xl px-4 py-2 hover:opacity-70 bg-white"
+            onClick={() => swiperRef.current?.slidePrev()}
+          >
+            {/* prev symbol */}
+            <FaCircleChevronLeft className="text-primary-500" />
+          </button>
+          {/* <div className=" w-full flex justify-end gap-3 pr-5" id="contact"></div> */}
+          <button
+            className=" text-tertiary-hz-20 font-bold text-5xl px-4 py-2 hover:opacity-70"
+            onClick={() => swiperRef.current?.slideNext()}
+          >
+            <FaCircleChevronRight className="text-primary-500" />
+          </button>
+        </div>
+      )}
       {/* <div className="flex justify-center">
         <Button
           type="button"

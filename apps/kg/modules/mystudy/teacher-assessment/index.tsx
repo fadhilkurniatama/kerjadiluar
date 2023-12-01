@@ -2,7 +2,7 @@ import React from 'react';
 import Content from './assets/content.svg';
 import Image from 'next/image';
 import { Button } from '@kampus-gratis/components/atoms';
-import QuestionOfAssesment from './question';
+import QuestionOfAssesment from './assessment';
 import { useParams, usePathname, useRouter } from 'next/navigation';
 const PenilaianPengajarModule: React.FC = () => {
   const router = useRouter();

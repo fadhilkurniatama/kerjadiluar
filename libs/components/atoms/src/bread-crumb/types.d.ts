@@ -8,4 +8,5 @@ export type TBreadCrumbProps = {
   bgColor?: string;
   style?: React.CSSProperties;
   items: CrumbItem[];
+  className?: string;
 };

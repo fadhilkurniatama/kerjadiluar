@@ -20,7 +20,7 @@ export const ChoiceProgramCard: FC<TChoiceProgramCardProps> = (
       />
       <div className="flex flex-col p-[17px]">
         <div className="flex flex-col gap-y-4">
-          <p className="w-1/2 text-xs px-2 py-1 text-center rounded-md bg-blue-base text-white ">
+          <p className="w-fit text-xs px-2 py-1 text-center rounded-md bg-blue-base text-white ">
             {props.tag}
           </p>
           <h1 className="text-black font-semibold text-[20px] mb-2">

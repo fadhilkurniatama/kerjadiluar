@@ -87,10 +87,6 @@ export const StudiCard: FC<{ subject: TSubject }> = ({ subject }) => {
             </span>
           </div>
 
-          {/* <span className="border border-gray-400 text-xs font-medium me-2 px-2.5 py-0.5 rounded-md w-fit">
-            Semester {subject.semester}
-          </span> */}
-
           <h5 className="my-2 text-lg font-bold tracking-tight text-gray-900">
             {subject.name}
           </h5>

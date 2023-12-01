@@ -26,7 +26,6 @@ export function useDebounce(
   dependencies: DependencyList,
   delay: number
 ): void {
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   const callback = useCallback(effect, dependencies);
 
   useEffect(() => {
@@ -55,8 +54,6 @@ export const RencanaStudiModule = () => {
     level: credit,
     search: '',
   });
-
-  console.log(option);
 
   const { data, isLoading } = useGetAllSubject(
     option.major_id,
@@ -118,8 +115,6 @@ export const RencanaStudiModule = () => {
     setCurrentPage(page);
   };
 
-  console.log(filterOpen);
-
   return (
     <div className="py-2 px-2 md:px-14 lg:px-16 bg-neutral-50 min-h-[calc(100vh-193px)] w-full overflow-hidden">
       <div className="max-w-[1440px] mx-auto">
@@ -162,12 +157,6 @@ export const RencanaStudiModule = () => {
                     </div>
                   </div>
                 </section>
-                {/* <Button
-                  className="p-3 bg-primary-500 text-white rounded-md"
-                  type="button"
-                >
-                  <AiOutlineSearch size={20} />
-                </Button> */}
               </div>
 
               {isLoading ? (

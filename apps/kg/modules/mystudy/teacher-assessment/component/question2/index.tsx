@@ -171,10 +171,10 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
           Selanjutnya
         </button>
       </div>
-      <div>
+      {/* <div>
         <h3>Hasil Jawaban:</h3>
         <pre>{JSON.stringify(answers, null, 2)}</pre>
-      </div>
+      </div> */}
     </>
   );
 };

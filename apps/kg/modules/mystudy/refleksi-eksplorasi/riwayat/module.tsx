@@ -6,8 +6,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { MdArrowDropDown } from 'react-icons/md';
 import { dataRiwayatRefleksi } from './constant';
-import { useGetRiwayatRefleksi } from 'apps/kg/hooks/mystudy/riwayat-refleksi/hooks';
+import { useGetRiwayatRefleksi } from '../../../../hooks/mystudy/riwayat-refleksi/hooks';
 import { usePathname } from 'next/navigation';
+import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 
 export const RiwayatRefleksiEksplorasiModule: FC<any> = ({
   dataParams,
@@ -20,6 +21,10 @@ export const RiwayatRefleksiEksplorasiModule: FC<any> = ({
   const { data, isLoading, refetch } = useGetRiwayatRefleksi(
     dataParams.sessionId
   );
+
+  if (isLoading) {
+    return <LoadingSpinner />;
+  }
 
   console.log(data);
 

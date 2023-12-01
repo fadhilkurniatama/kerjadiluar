@@ -25,8 +25,16 @@ const MyStudyPage: NextPage = (): ReactElement => {
 
   return (
     <BaseLayout title="Studi-ku">
-      <BreadCrumb items={studyBreadcrumb} bgColor="bg-white" />
-      <MyStudyModule />
+      <div className="w-full bg-neutral-50">
+        <div className="max-w-[1440px] mx-auto bg-white rounded-lg">
+          <BreadCrumb
+            className="px-5"
+            items={studyBreadcrumb}
+            bgColor="bg-white"
+          />
+          <MyStudyModule />
+        </div>
+      </div>
       <FooterCredit />
     </BaseLayout>
   );

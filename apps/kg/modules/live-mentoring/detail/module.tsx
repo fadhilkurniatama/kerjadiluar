@@ -6,10 +6,17 @@ import { DetailLive } from './components/details';
 import { BreadCrumb } from '@kampus-gratis/components/atoms';
 
 export const DetailLiveModule = () => {
-  const { subjectName, subjectId,sessionId, liveId } = useParams<{ subjectName: string; subjectId: string ;sessionId:string;liveId:string;}>();
+  const { subjectName, subjectId, sessionId, liveId } = useParams<{
+    subjectName: string;
+    subjectId: string;
+    sessionId: string;
+    liveId: string;
+  }>();
   const { data: Detail } = useDetailLiveMentoring(`${sessionId}`, `${liveId}`);
 
-  const decodedSubjectName = decodeURIComponent(subjectName.replace(/\+/g, ' '));
+  const decodedSubjectName = decodeURIComponent(
+    subjectName.replace(/\+/g, ' ')
+  );
 
   const DetailData = Detail?.data;
   const studyBreadcrumb = [
@@ -32,28 +39,25 @@ export const DetailLiveModule = () => {
     {
       name: 'Detail Live Mentoring',
       link: `/studi-ku/${subjectName}/${subjectId}/live-mentoring/${sessionId}/detail/${liveId}`,
-    }
-
+    },
   ];
-  
+
   if (!DetailData) {
-    return 
+    return;
     <div>
-        <BaseLayout title="Detail">
+      <BaseLayout title="Detail">
         <div className=" bg-neutral-100">
-          <BreadCrumb items={studyBreadcrumb}/>
-        <div className="w-full  py-5 md:px-8 lg:px-[60px] min-h-[calc(100vh-140px)]">
-      <div className="bg-white p-10 rounded-md">
-      <div>Loading...</div>
-      </div>
-      </div>
-      </div>
-        </BaseLayout>
-    </div>
-   
+          <BreadCrumb items={studyBreadcrumb} />
+          <div className="w-full  py-5 md:px-8 lg:px-[60px] min-h-[calc(100vh-140px)]">
+            <div className="bg-white p-10 rounded-md">
+              <div>Loading...</div>
+            </div>
+          </div>
+        </div>
+      </BaseLayout>
+    </div>;
   }
 
-  
   const {
     id,
     session,
@@ -68,7 +72,7 @@ export const DetailLiveModule = () => {
   } = DetailData;
 
   const detailProps: DetailProps = {
-    id: id || '', 
+    id: id || '',
     session: session || 0,
     title: title || '',
     content: content || '',
@@ -81,16 +85,16 @@ export const DetailLiveModule = () => {
   };
   return (
     <div>
-        <BaseLayout title="Detail">
+      <BaseLayout title="Detail">
         <div className=" bg-neutral-100">
-          <BreadCrumb items={studyBreadcrumb}/>
-        <div className="w-full  py-5 md:px-8 lg:px-[60px] min-h-[calc(100vh-140px)]">
-      <div className="bg-white p-10 rounded-md">
-      <DetailLive {...detailProps} />
-      </div>
-      </div>
-      </div>
-        </BaseLayout>
+          <BreadCrumb items={studyBreadcrumb} />
+          <div className="w-full  py-5 md:px-8 lg:px-[60px] min-h-[calc(100vh-140px)]">
+            <div className="bg-white p-10 rounded-md max-w-[1440px] mx-auto">
+              <DetailLive {...detailProps} />
+            </div>
+          </div>
+        </div>
+      </BaseLayout>
     </div>
   );
 };

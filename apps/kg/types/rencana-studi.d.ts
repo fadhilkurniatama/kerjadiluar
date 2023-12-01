@@ -28,3 +28,76 @@ export type TFilterData = {
 
 export type TRencanaStudiResponse = TMetaResponse<TSubject>;
 export type TStudyPlanFilter = TMetaResponseSingle<TFilterData>;
+
+export interface TDetailStudyPlan {
+  id: string;
+  name: string;
+  description: string;
+  detail: SubjectDetail;
+  goals: string;
+  outputs: string;
+  criterias: string;
+}
+
+export interface SubjectDetail {
+  major_id: string;
+  major_name: string;
+  thumbnail: string,
+  semester: number;
+  credit: number;
+  type: string;
+  indicator: string;
+}
+
+export type TDetailStudyPlanResponse = TMetaResponseSingle<TDetailStudyPlan>;
+
+export interface TDetailStudyPlanSessions {
+  id: string;
+  number: number;
+  title: any;
+  description: string;
+}
+
+export type TDetailStudyPlanSessionsResponse = TMetaResponse<TDetailStudyPlanSessions>;
+
+export interface TDataTakeStudyPlan {
+  pending: Pending
+  ongoing: Ongoing
+  draft: Draft
+  rejected: Rejected
+  total_plan_credit: number
+}
+
+export interface Pending {
+  subjects: any[]
+  total_credit: number
+}
+
+export interface Ongoing {
+  subjects: Subject[]
+  total_credit: number
+}
+
+export interface Subject {
+  id: string
+  name: string
+  thumbnail: string
+  subject_code: string
+  credit: number
+  current_semester: number
+  date_taken: any
+  date_finished: string
+  proof: any
+}
+
+export interface Draft {
+  subjects: any[]
+  total_credit: number
+}
+
+export interface Rejected {
+  subjects: any[]
+  total_credit: number
+}
+
+export type TDataTakeStudyPlanResponse = TMetaResponse<TDataTakeStudyPlan>;

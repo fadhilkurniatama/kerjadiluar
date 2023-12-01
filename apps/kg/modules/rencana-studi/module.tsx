@@ -16,7 +16,10 @@ import { StudiCard } from './StudiCard';
 import { useGetAllSubject } from '../../hooks/rencana-studi/hooks';
 import { TSubject } from '../../types/rencana-studi';
 import Pagination from '../../components/general/pagination';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import Image from 'next/image';
+import { FaFilter } from 'react-icons/fa6';
+import { fi } from 'date-fns/locale';
 
 export function useDebounce(
   effect: VoidFunction,
@@ -36,15 +39,24 @@ export const RencanaStudiModule = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const page = searchParams.get('page') || '1';
-  const majorIdFilter = searchParams.get('filter') || '';
-  console.log('majorIdFilter', majorIdFilter);
+  const majorId = searchParams.get('major') || '';
+  const semester = searchParams.get('semester') || '';
+  const credit = searchParams.get('credit') || '';
+  const level = searchParams.get('level') || '';
+  const pathName = usePathname();
+  const query = useSearchParams();
+  const newQuery = new URLSearchParams(query);
+  const [filterOpen, setFilterOpen] = useState(false);
+
   const [option, setOption] = useState({
-    major_id: majorIdFilter,
-    semester: '',
-    credit: '',
-    level: '',
+    major_id: majorId,
+    semester: semester,
+    credit: level,
+    level: credit,
     search: '',
   });
+
+  console.log(option);
 
   const { data, isLoading } = useGetAllSubject(
     option.major_id,
@@ -59,19 +71,38 @@ export const RencanaStudiModule = () => {
   useDebounce(
     () => {
       setOption((prev) => ({ ...prev, search: deb, page: '1' }));
-      router.replace(`/rencana-studi?page=1&search=${deb}`);
+      newQuery.set('search', deb || '');
+      newQuery.set('page', '1');
+      router.push(`${pathName}?${newQuery.toString()}`);
+
+      // router.replace(`/rencana-studi?page=1&search=${deb}`);
     },
     [deb],
     1000
   );
 
   useEffect(() => {
-    if (majorIdFilter) {
-      setOption((prev) => ({ ...prev, major_id: majorIdFilter, page: '1' }));
-    } else if (majorIdFilter === '') {
-      setOption((prev) => ({ ...prev, major_id: '', page: '1' }));
+    if (majorId || semester || credit || level !== '') {
+      setOption((prev) => ({
+        ...prev,
+        major_id: majorId,
+        semester: semester,
+        credit: credit,
+        level: level,
+        search: deb,
+        page: '1',
+      }));
+    } else {
+      setOption((prev) => ({
+        ...prev,
+        major_id: '',
+        semester: '',
+        credit: '',
+        level: '',
+        page: '1',
+      }));
     }
-  }, [majorIdFilter]);
+  }, [majorId, semester, credit, level]);
 
   const itemsPerPage = 9;
   const totalPages = Math.ceil((data?.data?.length || 0) / itemsPerPage);
@@ -87,21 +118,35 @@ export const RencanaStudiModule = () => {
     setCurrentPage(page);
   };
 
+  console.log(filterOpen);
+
   return (
-    <div className="py-2 px-6 md:px-14 lg:px-16 bg-neutral-50 min-h-[calc(100vh-193px)] w-full overflow-hidden">
+    <div className="py-2 px-2 md:px-14 lg:px-16 bg-neutral-50 min-h-[calc(100vh-193px)] w-full overflow-hidden">
       <div className="max-w-[1440px] mx-auto">
-        <div className="flex w-full min-h-screen gap-5">
-          <div className="basis-1/3">
-            <Filter />
+        <div className="flex flex-col md:flex-row w-full min-h-screen gap-5">
+          <div className="basis-full md:basis-1/3 ">
+            <Button
+              type="button"
+              className="shadow-md p-3 rounded-md md:sr-only"
+              onClick={() => setFilterOpen(!filterOpen)}
+            >
+              <FaFilter size={20} className="text-gray-400" />
+            </Button>
+            <div
+              className={`w-full ${filterOpen ? 'block' : 'hidden md:block'}`}
+            >
+              <Filter />
+            </div>
           </div>
+
           <div className="w-full flex flex-col gap-5">
-            <section className="bg-white h-max rounded-lg  flex flex-col gap-1 p-8">
+            <section className="bg-white h-max rounded-lg  flex flex-col gap-1 px-8 py-0 md:p-8">
               <h1 className="text-[30px] font-semibold">Pilih Studimu</h1>
               <p className="text-lg text-gray-500 font-normal">
                 Pilihlah Rencana Studimu
               </p>
             </section>
-            <section className="bg-white h-max p-8 rounded-lg">
+            <section className="bg-white h-full p-8 rounded-lg">
               <div className="w-full flex gap-4 items-center">
                 <section className="w-full">
                   <div className="relative text-gray-500">
@@ -124,19 +169,29 @@ export const RencanaStudiModule = () => {
                   <AiOutlineSearch size={20} />
                 </Button> */}
               </div>
-              {isLoading && <LoadingSpinner />}
 
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-5 mt-8">
-                {data?.data && !isLoading ? (
-                  currentPageData?.map((item: TSubject) => (
+              {isLoading ? (
+                <LoadingSpinner />
+              ) : currentPageData?.length !== 0 ? (
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-8">
+                  {currentPageData?.map((item: TSubject) => (
                     <StudiCard key={item.id} subject={item} />
-                  ))
-                ) : (
+                  ))}
+                </div>
+              ) : (
+                <div className="flex flex-col items-center justify-center">
+                  <Image
+                    src="/images/dashboard/emptyMatkul.svg"
+                    alt="empty"
+                    className="w-1/2"
+                    width={300}
+                    height={300}
+                  />
                   <p className="text-center text-gray-500">
                     Tidak ada Mata Kuliah
                   </p>
-                )}
-              </div>
+                </div>
+              )}
             </section>
             <section>
               <Pagination

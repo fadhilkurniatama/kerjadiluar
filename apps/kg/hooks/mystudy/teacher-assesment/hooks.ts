@@ -4,11 +4,11 @@ import { TMetaErrorResponse } from '@kampus-gratis/utils';
 import { teacherAssesnentQuizRequest } from './request';
 
 export const useGetQuizTeacherAssessment = (
-  subjectName: string | string[],
-  subjectId: string | string[]
+  subjectId: string | string[],
+  sessionId: string | string[]
 ): UseQueryResult<any, TMetaErrorResponse> =>
   useQuery({
     queryKey: ['subject-details-get'],
     queryFn: async () =>
-      await teacherAssesnentQuizRequest(subjectName, subjectId),
+      await teacherAssesnentQuizRequest(subjectId, sessionId),
   });

@@ -124,7 +124,7 @@ const DetailStudyplanModule: FC<PropsType> = ({ id }) => {
               />
               <div className="flex flex-col lg:flex-row mt-10">
                 <section className="w-full flex flex-col gap-1">
-                  <h1 className="text-2xl md:text-xl font-semibold">
+                  <h1 className="text-xl md:text-2xl font-semibold">
                     {detailSubjects?.name}
                   </h1>
                 </section>

@@ -8,7 +8,7 @@ const DeskripsiSection: FC<any> = ({ data }) => {
     <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-2 border-b-2 border-gray-200 pb-6">
         <h2 className="text-2xl font-bold">Tentang Mata Kuliah</h2>
-        <p className="text-justify text-gray-500">{data?.description}</p>
+        <p className="text-justify text-sm md:text-base text-gray-500">{data?.description}</p>
       </div>
       <div className="flex flex-col gap-3 border-b-2 border-gray-200 pb-6 ">
         <h2 className="text-2xl font-bold">Detail Mata Kuliah</h2>
@@ -53,35 +53,41 @@ const DeskripsiSection: FC<any> = ({ data }) => {
         <Disclosure>
           {({ open }) => (
             <>
-              <Disclosure.Button className="flex w-full justify-between rounded-t-lg bg-primary-100 p-4 text-left text-sm font-medium text-primary-900 border border-primary-200">
-                <span className="font-semibold">Tujuan</span>
+              <Disclosure.Button className="flex w-full justify-between rounded-lg bg-primary-500 p-4 text-left text-sm md:text-base font-medium text-white">
+                <span>Tujuan</span>
                 <RiArrowUpSLine
                   className={`${
                     open ? 'rotate-180 transform' : ''
-                  } h-5 w-5 text-primary-800`}
+                  } h-5 w-5 text-white`}
                 />
               </Disclosure.Button>
-              <Disclosure.Panel className="px-4 pb-2 pt-4 text-sm text-gray-500 border border-primary-200">
-                {data?.goals}
+              <Disclosure.Panel className="px-4 pb-2 pt-4 text-sm md:text-base text-gray-500">
+                {data?.goals.split('\n').map((item: string, index: number) => (
+                  <p key={index}>{item}</p>
+                ))}
               </Disclosure.Panel>
             </>
           )}
         </Disclosure>
-        <Disclosure>
+        <Disclosure as="div" className="my-2">
           {({ open }) => (
             <>
-              <Disclosure.Button className="flex w-full justify-between bg-primary-100 p-4 text-left text-sm font-medium text-primary-900 border border-primary-200">
-                <span className="font-semibold">
+              <Disclosure.Button className="flex w-full rounded-lg justify-between bg-primary-500 p-4 text-left text-sm md:text-base font-medium text-white">
+                <span>
                   Output (Portofolio Penugasan)
                 </span>
                 <RiArrowUpSLine
                   className={`${
                     open ? 'rotate-180 transform' : ''
-                  } h-5 w-5 text-primary-800`}
+                  } h-5 w-5 text-white`}
                 />
               </Disclosure.Button>
-              <Disclosure.Panel className="px-4 pb-2 pt-4 text-sm text-gray-500 border border-primary-200">
-                {data?.outputs}
+              <Disclosure.Panel className="px-4 pb-2 pt-4 text-sm md:text-base text-gray-500">
+                {data?.outputs
+                  .split('\n')
+                  .map((item: string, index: number) => (
+                    <p key={index}>{item}</p>
+                  ))}
               </Disclosure.Panel>
             </>
           )}
@@ -89,20 +95,20 @@ const DeskripsiSection: FC<any> = ({ data }) => {
         <Disclosure>
           {({ open }) => (
             <>
-              <Disclosure.Button
-                className={`flex w-full justify-between ${
-                  open ? 'rounded-none' : 'rounded-b-lg'
-                } bg-primary-100 p-4 text-left text-sm font-medium text-primary-900 border border-primary-200`}
-              >
-                <span className="font-semibold">Kriteria Kelulusan</span>
+              <Disclosure.Button className="flex w-full rounded-lg justify-between bg-primary-500 p-4 text-left text-sm md:text-base font-medium text-white">
+                <span>Kriteria Kelulusan</span>
                 <RiArrowUpSLine
                   className={`${
                     open ? 'rotate-180 transform' : ''
-                  } h-5 w-5 text-primary-800`}
+                  } h-5 w-5 text-white`}
                 />
               </Disclosure.Button>
-              <Disclosure.Panel className="px-4 pb-2 pt-4 rounded-b-lg text-sm text-gray-500 border border-primary-200">
-                {data?.criterias}
+              <Disclosure.Panel className="px-4 pb-2 pt-4 rounded-lg text-sm md:text-base text-gray-500">
+                {data?.criterias
+                  .split('\n')
+                  .map((item: string, index: number) => (
+                    <p key={index}>{item}</p>
+                  ))}
               </Disclosure.Panel>
             </>
           )}

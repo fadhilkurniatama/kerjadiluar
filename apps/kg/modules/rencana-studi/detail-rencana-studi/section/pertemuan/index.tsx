@@ -20,7 +20,7 @@ const PertemuanSection: FC<any> = ({ id }) => {
               <Disclosure>
                 {({ open }) => (
                   <>
-                    <Disclosure.Button className="flex w-full justify-between rounded-lg bg-primary-100 p-4 text-left text-sm font-medium text-primary-900 border border-primary-200">
+                    <Disclosure.Button className="flex w-full rounded-lg justify-between bg-primary-500 p-4 text-left text-sm md:text-base font-medium text-white">
                       <div className='flex flex-col gap-2'>
                         <h3 className="font-semibold">
                           Pertemuan {item.number}
@@ -30,10 +30,10 @@ const PertemuanSection: FC<any> = ({ id }) => {
                       <RiArrowUpSLine
                         className={`${
                           open ? 'rotate-180 transform' : ''
-                        } h-5 w-5 text-primary-800`}
+                        } h-5 w-5 text-white`}
                       />
                     </Disclosure.Button>
-                    <Disclosure.Panel className="px-4 pb-2 pt-4 text-sm text-gray-500">
+                    <Disclosure.Panel className="px-4 pb-2 pt-4 text-sm md:text-base text-gray-500">
                       {item.description}
                     </Disclosure.Panel>
                   </>

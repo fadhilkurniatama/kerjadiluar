@@ -14,7 +14,6 @@ import {
   Button,
   LoadingSpinner,
 } from '@kampus-gratis/components/atoms';
-import { IoShareSocial } from 'react-icons/io5';
 import DeskripsiSection from './section/deskripsi';
 import PertemuanSection from './section/pertemuan';
 import SideSectionDetail from './section/side';
@@ -139,7 +138,7 @@ const DetailStudyplanModule: FC<PropsType> = ({ id }) => {
       <main className="py-2 px-1 md:px-7 lg:px-16 bg-neutral-50 min-h-[calc(100vh-193px)] w-full overflow-hidden">
         <div className="max-w-[1440px] mx-auto">
           <div className="flex flex-col md:flex-row gap-5 max-h-max">
-            <section className="w-full bg-white rounded-lg p-6">
+            <section className="w-full h-max bg-white rounded-lg p-6">
               <Image
                 src={detailSubjects?.detail?.thumbnail ?? UndefinedImg}
                 alt="detail-matakuliah"
@@ -155,7 +154,7 @@ const DetailStudyplanModule: FC<PropsType> = ({ id }) => {
                     {detailSubjects?.name}
                   </h1>
                 </section>
-                <section className="basis-1/2 flex gap-2 lg:justify-end items-center my-7 lg:my-0">
+                <section className="flex gap-2 lg:justify-end items-center my-7 lg:my-0">
                   <Button
                     type="button"
                     onClick={detailSubjects?.detail?.is_taken ? undefined : openModal}
@@ -240,17 +239,9 @@ const DetailStudyplanModule: FC<PropsType> = ({ id }) => {
                     </Dialog>
                   </Transition>
                   {/* End Modal */}
-
-                  <Button
-                    type="button"
-                    className="flex py-2 px-3 rounded-md gap-2 justify-center items-center border-2 border-primary-500 text-primary-500"
-                  >
-                    <p>Bagikan</p>
-                    <IoShareSocial size={20} />
-                  </Button>
                 </section>
               </div>
-              <div className="my-5">
+              <div className="my-3">
                 <Tab.Group>
                   <Tab.List
                     as={'div'}

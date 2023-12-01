@@ -1,6 +1,6 @@
 'use client';
 
-import React, { FC, Fragment, Suspense, useEffect, useState } from 'react';
+import React, { FC, Fragment, useState } from 'react';
 
 import { Dialog, Transition } from '@headlessui/react';
 
@@ -9,9 +9,12 @@ import UndefinedImg from '../../../public/images/mystudy/mystudy-module/orang-bi
 import Image from 'next/image';
 import { Tab } from '@headlessui/react';
 import { toast } from 'react-toastify';
-import { BreadCrumb, Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
+import {
+  BreadCrumb,
+  Button,
+  LoadingSpinner,
+} from '@kampus-gratis/components/atoms';
 import { IoShareSocial } from 'react-icons/io5';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import DeskripsiSection from './section/deskripsi';
 import PertemuanSection from './section/pertemuan';
 import SideSectionDetail from './section/side';
@@ -47,18 +50,8 @@ const DetailStudyplanModule: FC<PropsType> = ({ id }) => {
       link: `/rencana-studi/detail-rencana-studi/${detailSubjects?.id}`,
     },
   ];
-  const query = useSearchParams();
-  const router = useRouter();
-  const pathName = usePathname();
-  const [active, setactive] = useState('deskripsi');
 
-  useEffect(() => {
-    if (query.get('tab') === 'deskripsi') {
-      setactive('deskripsi');
-    } else if (query.get('tab') === 'pertemuan') {
-      setactive('pertemuan');
-    }
-  }, [query, router, active]);
+  const [active, setactive] = useState('deskripsi');
 
   function closeModal() {
     setIsOpen(false);
@@ -86,20 +79,50 @@ const DetailStudyplanModule: FC<PropsType> = ({ id }) => {
             });
           },
           onError: (error) => {
-            toast.error(error && 'Gagal Mengajukan Matakuliah', {
-              position: 'top-right',
-              autoClose: 2000,
-              hideProgressBar: false,
-              closeOnClick: true,
-              pauseOnHover: true,
-              draggable: true,
-              progress: undefined,
-              theme: 'light',
-            });
+            if (
+              error.response?.data &&
+              error.response?.data.message === 'Subject cannot be taken yet'
+            ) {
+              toast.error('Kuliah Ini Belum Tersedia', {
+                position: 'top-right',
+                autoClose: 2000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+                progress: undefined,
+                theme: 'light',
+              });
+            } else if (
+              error.response?.data &&
+              error.response?.data.message === 'You already enroll this Subject'
+            ) {
+              toast.error('Kamu Telah Memilih Mata Kuliah Ini', {
+                position: 'top-right',
+                autoClose: 2000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+                progress: undefined,
+                theme: 'light',
+              });
+            } else {
+              const errorMessage = error.response?.data.message;
+              toast.error(`Error: ${errorMessage}`, {
+                position: 'top-right',
+                autoClose: 2000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+                progress: undefined,
+                theme: 'light',
+              });
+            }
           },
         });
-
-        closeModal()
+        closeModal();
       }
     } catch (err) {
       console.log(err);
@@ -200,7 +223,7 @@ const DetailStudyplanModule: FC<PropsType> = ({ id }) => {
                                   onClick={handleClick}
                                   className="text-white px-5 py-1 bg-primary-500 rounded-lg border-2 border-transparent border-solid"
                                 >
-                                  Selesai
+                                  Ajukan
                                 </button>
                               </div>
                             </Dialog.Panel>
@@ -232,10 +255,8 @@ const DetailStudyplanModule: FC<PropsType> = ({ id }) => {
                           ? 'border-b-2 outline-none  border-primary-500 text-primary-500'
                           : ''
                       } py-2 px-4 cursor-pointer`}
-                      as={'div'}
                       onClick={() => {
                         setactive('deskripsi');
-                        router.push(`${pathName}?tab=deskripsi`);
                       }}
                     >
                       Deskripsi
@@ -246,24 +267,20 @@ const DetailStudyplanModule: FC<PropsType> = ({ id }) => {
                           ? 'border-b-2 outline-none  border-primary-500 text-primary-500'
                           : ''
                       } py-2 px-4 cursor-pointer`}
-                      as={'div'}
                       onClick={() => {
                         setactive('pertemuan');
-                        router.push(`${pathName}?tab=pertemuan`);
                       }}
                     >
                       Pertemuan
                     </Tab>
                   </Tab.List>
                   <Tab.Panels>
-                    <Suspense fallback={'Loading...'}>
-                      {active === 'deskripsi' && (
-                        <DeskripsiSection data={detailSubjects} />
-                      )}
-                    </Suspense>
-                    <Suspense fallback={'Loading...'}>
-                      {active === 'pertemuan' && <PertemuanSection id={id} />}
-                    </Suspense>
+                    <Tab.Panel>
+                      <DeskripsiSection data={detailSubjects} />
+                    </Tab.Panel>
+                    <Tab.Panel>
+                      <PertemuanSection id={id} />
+                    </Tab.Panel>
                   </Tab.Panels>
                 </Tab.Group>
               </div>

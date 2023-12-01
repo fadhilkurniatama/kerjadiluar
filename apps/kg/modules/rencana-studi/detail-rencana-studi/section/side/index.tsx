@@ -83,7 +83,7 @@ const SideSectionDetail = () => {
                           </span>
                           <span className="flex items-center gap-2 lg:text-sm max-md:text-sm text-[8px]">
                             <FaBookReader className="text-green-600" />
-                            <p>{item.semester} Sem</p>
+                            <p>{item.credit} SKS</p>
                           </span>
                         </div>
                       </div>

@@ -1,3 +1,5 @@
+import { TMetaResponseSingle } from "@kampus-gratis/utils"
+
 export interface TRiwayatRefleksi {
     session_id: string
   session_no: number

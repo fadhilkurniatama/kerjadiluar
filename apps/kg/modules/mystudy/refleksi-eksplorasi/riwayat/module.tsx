@@ -6,8 +6,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { MdArrowDropDown } from 'react-icons/md';
 import { dataRiwayatRefleksi } from './constant';
-import { useGetRiwayatRefleksi } from 'apps/kg/hooks/mystudy/riwayat-refleksi/hooks';
+import { useGetRiwayatRefleksi } from '../../../../hooks/mystudy/riwayat-refleksi/hooks';
 import { usePathname } from 'next/navigation';
+import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 
 export const RiwayatRefleksiEksplorasiModule: FC<any> = ({
   dataParams,
@@ -15,13 +16,17 @@ export const RiwayatRefleksiEksplorasiModule: FC<any> = ({
   const pathName = usePathname();
 
   const [isOpen, setIsOpen] = useState('');
-  console.log(dataParams);
+  // console.log(dataParams);
 
   const { data, isLoading, refetch } = useGetRiwayatRefleksi(
     dataParams.sessionId
   );
 
-  console.log(data);
+  if (isLoading) {
+    return <LoadingSpinner />;
+  }
+
+  // console.log(data);
 
   return (
     <main className="bg-neutral-100">
@@ -82,7 +87,7 @@ export const RiwayatRefleksiEksplorasiModule: FC<any> = ({
           </div>
           <div className="w-full md:w-2/3 bg-white p-6 rounded-md">
             <div className="w-full flex gap-4 py-2">
-              {data?.data.reflection === 'no reflection message' ? (
+              {data?.data.reflection_at === null ? (
                 <div className="mx-auto">
                   <Image
                     src={'/no-refleksi.png'}

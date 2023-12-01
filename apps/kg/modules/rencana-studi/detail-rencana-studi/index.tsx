@@ -158,10 +158,17 @@ const DetailStudyplanModule: FC<PropsType> = ({ id }) => {
                 <section className="basis-1/2 flex gap-2 lg:justify-end items-center my-7 lg:my-0">
                   <Button
                     type="button"
-                    onClick={openModal}
-                    className="flex py-2 px-3 rounded-md gap-2 justify-center items-center bg-primary-500 text-white"
+                    onClick={detailSubjects?.detail?.is_taken ? undefined : openModal}
+                    disabled={detailSubjects?.detail?.is_taken}
+                    className={`flex py-2 px-3 rounded-md gap-2 justify-center items-center ${
+                      detailSubjects?.detail?.is_taken
+                        ? 'bg-gray-300 text-gray-500 cursor-default'
+                        : 'bg-primary-500 text-white'
+                    }`}
                   >
-                    Mengajukan
+                    {detailSubjects?.detail?.is_taken
+                      ? 'Diambil'
+                      : 'Mengajukan'}
                   </Button>
 
                   {/* Modal */}

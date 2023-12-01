@@ -42,11 +42,12 @@ export interface TDetailStudyPlan {
 export interface SubjectDetail {
   major_id: string;
   major_name: string;
-  thumbnail: string,
+  thumbnail: string;
   semester: number;
   credit: number;
   type: string;
   indicator: string;
+  is_taken: boolean;
 }
 
 export type TDetailStudyPlanResponse = TMetaResponseSingle<TDetailStudyPlan>;
@@ -58,46 +59,47 @@ export interface TDetailStudyPlanSessions {
   description: string;
 }
 
-export type TDetailStudyPlanSessionsResponse = TMetaResponse<TDetailStudyPlanSessions>;
+export type TDetailStudyPlanSessionsResponse =
+  TMetaResponse<TDetailStudyPlanSessions>;
 
 export interface TDataTakeStudyPlan {
-  pending: Pending
-  ongoing: Ongoing
-  draft: Draft
-  rejected: Rejected
-  total_plan_credit: number
+  pending: Pending;
+  ongoing: Ongoing;
+  draft: Draft;
+  rejected: Rejected;
+  total_plan_credit: number;
 }
 
 export interface Pending {
-  subjects: any[]
-  total_credit: number
+  subjects: any[];
+  total_credit: number;
 }
 
 export interface Ongoing {
-  subjects: Subject[]
-  total_credit: number
+  subjects: Subject[];
+  total_credit: number;
 }
 
 export interface Subject {
-  id: string
-  name: string
-  thumbnail: string
-  subject_code: string
-  credit: number
-  current_semester: number
-  date_taken: any
-  date_finished: string
-  proof: any
+  id: string;
+  name: string;
+  thumbnail: string;
+  subject_code: string;
+  credit: number;
+  current_semester: number;
+  date_taken: any;
+  date_finished: string;
+  proof: any;
 }
 
 export interface Draft {
-  subjects: any[]
-  total_credit: number
+  subjects: any[];
+  total_credit: number;
 }
 
 export interface Rejected {
-  subjects: any[]
-  total_credit: number
+  subjects: any[];
+  total_credit: number;
 }
 
 export type TDataTakeStudyPlanResponse = TMetaResponse<TDataTakeStudyPlan>;

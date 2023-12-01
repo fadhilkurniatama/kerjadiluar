@@ -30,7 +30,7 @@ const nextConfig = {
       'storage.googleapis.com',
       'media.istockphoto.com',
       'i0.wp.com',
-      'dummyimage.com'
+      'dummyimage.com',
     ],
   },
 };

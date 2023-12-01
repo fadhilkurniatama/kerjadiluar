@@ -16,7 +16,7 @@ export const MyStudyModule: FC = (): ReactElement => {
   const { data: dataMyStudy } = useGetMyStudyv2();
 
   return (
-    <div className="w-full px-5 md:px-14 lg:px-16  min-h-(calc(100vh-192px)) ">
+    <div className="px-5 min-h-(calc(100vh-192px)) ">
       <div className=" max-w-[1440px] mx-auto ">
         <div className="flex flex-col gap-4 mt-5">
           <Tab.Group>
@@ -29,7 +29,7 @@ export const MyStudyModule: FC = (): ReactElement => {
                   active === 'on-progress'
                     ? 'border-b-2 outline-none  border-primary-500 text-primary-500'
                     : ''
-                } py-2 px-4 cursor-pointer`}
+                } py-2 px-4 cursor-pointer font-semibold`}
                 as={'div'}
                 onClick={() => {
                   setactive('on-progress');
@@ -43,7 +43,7 @@ export const MyStudyModule: FC = (): ReactElement => {
                   active === 'finish'
                     ? 'border-b-2 outline-none  border-primary-500 text-primary-500'
                     : ''
-                } py-2 px-4 cursor-pointer`}
+                } py-2 px-4 cursor-pointer font-semibold`}
                 as={'div'}
                 onClick={() => {
                   setactive('finish');
@@ -65,20 +65,6 @@ export const MyStudyModule: FC = (): ReactElement => {
             </Tab.Panels>
           </Tab.Group>
         </div>
-
-        {/* <div className="w-fit m-auto">
-            <Image
-              src={OrangBingungIcon}
-              alt="simulasi-null"
-              style={{
-                width: 'auto',
-                height: 'auto',
-              }}
-            />
-            <h1 className="text-xl font-bold text-center">
-              Tidak Ada Data Mata Kuliah
-            </h1>
-          </div> */}
       </div>
     </div>
   );

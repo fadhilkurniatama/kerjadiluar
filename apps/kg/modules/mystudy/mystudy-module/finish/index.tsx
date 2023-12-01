@@ -3,7 +3,7 @@ import React from 'react';
 import OrangBingungIcon from '../../../../public/images/mystudy/mystudy-module/orang-bingung.svg';
 const FinishModule = () => {
   return (
-    <div className="w-full min-h-[calc(100vh-500px)] flex items-center justify-center">
+    <div className="w-full min-h-[calc(100vh-343px)] flex items-center justify-center">
       <div className="w-fitp-1 lg:p-4 bg-white dark:bg-gray-600 mb-10">
         <Image
           src={OrangBingungIcon}

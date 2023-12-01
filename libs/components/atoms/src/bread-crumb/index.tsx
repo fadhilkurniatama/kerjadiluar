@@ -8,10 +8,11 @@ export const BreadCrumb: FC<TBreadCrumbProps> = ({
   textColor = 'text-[#106FA4]',
   bgColor = 'bg-light',
   style,
+  className = 'px-8 md:px-14 lg:px-16 ',
 }): ReactElement => {
   return (
     <div
-      className={` px-8 md:px-14 lg:px-16 place-content-start w-full text-xs md:text-sm py-4 !font-extrabold  ${bgColor}`}
+      className={` ${className} place-content-start w-full text-xs md:text-sm py-4 !font-extrabold  ${bgColor}`}
       aria-label="Breadcrumb"
       style={style}
     >

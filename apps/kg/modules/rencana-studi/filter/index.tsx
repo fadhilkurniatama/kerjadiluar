@@ -175,20 +175,6 @@ const Filter = () => {
           >
             Hapus
           </Button>
-          {/* <Button
-            type="button"
-            className={` w-full flex px-2 py-3 gap-2 items-center outline-none rounded-md justify-center bg-gray-200 text-black hover:bg-gray-200/70
-            ${
-              (filter.credit ||
-                filter.level ||
-                filter.major_id ||
-                filter.semester !== null) &&
-              'bg-primary-500 text-white hover:bg-primary-500/70'
-            }`}
-            onClick={() => onFilterApply()}
-          >
-            Terapkan
-          </Button> */}
         </section>
       </div>
     </div>

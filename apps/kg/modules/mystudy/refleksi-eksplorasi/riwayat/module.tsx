@@ -16,7 +16,7 @@ export const RiwayatRefleksiEksplorasiModule: FC<any> = ({
   const pathName = usePathname();
 
   const [isOpen, setIsOpen] = useState('');
-  console.log(dataParams);
+  // console.log(dataParams);
 
   const { data, isLoading, refetch } = useGetRiwayatRefleksi(
     dataParams.sessionId
@@ -26,7 +26,7 @@ export const RiwayatRefleksiEksplorasiModule: FC<any> = ({
     return <LoadingSpinner />;
   }
 
-  console.log(data);
+  // console.log(data);
 
   return (
     <main className="bg-neutral-100">
@@ -87,7 +87,7 @@ export const RiwayatRefleksiEksplorasiModule: FC<any> = ({
           </div>
           <div className="w-full md:w-2/3 bg-white p-6 rounded-md">
             <div className="w-full flex gap-4 py-2">
-              {data?.data.reflection === 'no reflection message' ? (
+              {data?.data.reflection_at === null ? (
                 <div className="mx-auto">
                   <Image
                     src={'/no-refleksi.png'}

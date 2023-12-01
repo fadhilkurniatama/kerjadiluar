@@ -19,7 +19,7 @@ export const ModuleMyStudyModule: FC<any> = ({ dataParams }): ReactElement => {
   const dataModules: Array<TModuleItem> = data?.data as Array<TModuleItem>;
 
   return (
-    <div className='max-w-[1440px] mx-auto w-full min-h-(calc(100vh-257px))'>
+    <div className="max-w-[1440px] mx-auto w-full min-h-(calc(100vh-257px))">
       <div className="w-full justify-start md:px-10 lg:px-32 p-2 lg:p-10 mt-4">
         <div className="w-full">
           <h3 className="text-center text-lg md:text-xl lg:text-[28px] font-extrabold text-neutral-900">

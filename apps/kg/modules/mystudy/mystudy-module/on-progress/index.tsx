@@ -101,7 +101,7 @@ const OnProgressModule = ({ data }: Props) => {
                     src={thumbnailImg || OrangBingungIcon}
                     titleStyle={'text-xl font-bold mt-0 text-primary-500'}
                     icon={
-                      <div className="flex justify-between ">
+                      <div className="flex flex-wrap justify-between ">
                         <div>
                           <div className="text-green-500 py-1 px-2 my-3 text-[12px] font-semibold rounded-lg bg-green-100">
                             Semester {subject.subject_semester}

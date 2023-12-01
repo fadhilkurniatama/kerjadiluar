@@ -16,7 +16,7 @@ export const MyStudyModule: FC = (): ReactElement => {
   const { data: dataMyStudy } = useGetMyStudyv2();
 
   return (
-    <div className="px-5  min-h-(calc(100vh-192px)) ">
+    <div className="px-5 min-h-(calc(100vh-192px)) ">
       <div className=" max-w-[1440px] mx-auto ">
         <div className="flex flex-col gap-4 mt-5">
           <Tab.Group>

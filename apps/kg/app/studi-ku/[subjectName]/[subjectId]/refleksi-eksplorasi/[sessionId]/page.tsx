@@ -13,7 +13,7 @@ export default function RefleksiExplorasiPage({ params }: { params: Params }) {
       <ReflesiEksplorasiModule
         subjectName={params.subjectName}
         subjectId={params.subjectId}
-        sectionId={params.sessionId}
+        sessionId={params.sessionId}
       />
     </div>
   );

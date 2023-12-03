@@ -1,6 +1,6 @@
 'use client';
 
-import React, { FC, Fragment, Suspense, useEffect, useState } from 'react';
+import React, { FC, Fragment, useState } from 'react';
 
 import { Dialog, Transition } from '@headlessui/react';
 
@@ -9,9 +9,11 @@ import UndefinedImg from '../../../public/images/mystudy/mystudy-module/orang-bi
 import Image from 'next/image';
 import { Tab } from '@headlessui/react';
 import { toast } from 'react-toastify';
-import { BreadCrumb, Button } from '@kampus-gratis/components/atoms';
-import { IoShareSocial } from 'react-icons/io5';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import {
+  BreadCrumb,
+  Button,
+  LoadingSpinner,
+} from '@kampus-gratis/components/atoms';
 import DeskripsiSection from './section/deskripsi';
 import PertemuanSection from './section/pertemuan';
 import SideSectionDetail from './section/side';
@@ -27,7 +29,7 @@ type PropsType = {
 
 const DetailStudyplanModule: FC<PropsType> = ({ id }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const { data } = useGetDetailStudyPlan(id);
+  const { data, isLoading } = useGetDetailStudyPlan(id);
 
   const { mutate } = useTakeSubjectPlan();
 
@@ -47,18 +49,8 @@ const DetailStudyplanModule: FC<PropsType> = ({ id }) => {
       link: `/rencana-studi/detail-rencana-studi/${detailSubjects?.id}`,
     },
   ];
-  const query = useSearchParams();
-  const router = useRouter();
-  const pathName = usePathname();
-  const [active, setactive] = useState('deskripsi');
 
-  useEffect(() => {
-    if (query.get('tab') === 'deskripsi') {
-      setactive('deskripsi');
-    } else if (query.get('tab') === 'pertemuan') {
-      setactive('pertemuan');
-    }
-  }, [query, router, active]);
+  const [active, setactive] = useState('deskripsi');
 
   function closeModal() {
     setIsOpen(false);
@@ -86,25 +78,59 @@ const DetailStudyplanModule: FC<PropsType> = ({ id }) => {
             });
           },
           onError: (error) => {
-            toast.error(error && 'Gagal Mengajukan Matakuliah', {
-              position: 'top-right',
-              autoClose: 2000,
-              hideProgressBar: false,
-              closeOnClick: true,
-              pauseOnHover: true,
-              draggable: true,
-              progress: undefined,
-              theme: 'light',
-            });
+            if (
+              error.response?.data &&
+              error.response?.data.message === 'Subject cannot be taken yet'
+            ) {
+              toast.error('Kuliah Ini Belum Tersedia', {
+                position: 'top-right',
+                autoClose: 2000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+                progress: undefined,
+                theme: 'light',
+              });
+            } else if (
+              error.response?.data &&
+              error.response?.data.message === 'You already enroll this Subject'
+            ) {
+              toast.error('Kamu Telah Memilih Mata Kuliah Ini', {
+                position: 'top-right',
+                autoClose: 2000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+                progress: undefined,
+                theme: 'light',
+              });
+            } else {
+              const errorMessage = error.response?.data.message;
+              toast.error(`Error: ${errorMessage}`, {
+                position: 'top-right',
+                autoClose: 2000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+                progress: undefined,
+                theme: 'light',
+              });
+            }
           },
         });
-
-        closeModal()
+        closeModal();
       }
     } catch (err) {
       console.log(err);
     }
   };
+
+  if (isLoading) {
+    return <LoadingSpinner />;
+  }
 
   return (
     <>
@@ -112,7 +138,7 @@ const DetailStudyplanModule: FC<PropsType> = ({ id }) => {
       <main className="py-2 px-1 md:px-7 lg:px-16 bg-neutral-50 min-h-[calc(100vh-193px)] w-full overflow-hidden">
         <div className="max-w-[1440px] mx-auto">
           <div className="flex flex-col md:flex-row gap-5 max-h-max">
-            <section className="w-full bg-white rounded-lg p-6">
+            <section className="w-full h-max bg-white rounded-lg p-6">
               <Image
                 src={detailSubjects?.detail?.thumbnail ?? UndefinedImg}
                 alt="detail-matakuliah"
@@ -124,17 +150,24 @@ const DetailStudyplanModule: FC<PropsType> = ({ id }) => {
               />
               <div className="flex flex-col lg:flex-row mt-10">
                 <section className="w-full flex flex-col gap-1">
-                  <h1 className="text-2xl md:text-xl font-semibold">
+                  <h1 className="text-xl md:text-2xl font-semibold">
                     {detailSubjects?.name}
                   </h1>
                 </section>
-                <section className="basis-1/2 flex gap-2 lg:justify-end items-center my-7 lg:my-0">
+                <section className="flex gap-2 lg:justify-end items-center my-7 lg:my-0">
                   <Button
                     type="button"
-                    onClick={openModal}
-                    className="flex py-2 px-3 rounded-md gap-2 justify-center items-center bg-primary-500 text-white"
+                    onClick={detailSubjects?.detail?.is_taken ? undefined : openModal}
+                    disabled={detailSubjects?.detail?.is_taken}
+                    className={`flex py-2 px-3 rounded-md gap-2 justify-center items-center ${
+                      detailSubjects?.detail?.is_taken
+                        ? 'bg-gray-300 text-gray-500 cursor-default'
+                        : 'bg-primary-500 text-white'
+                    }`}
                   >
-                    Mengajukan
+                    {detailSubjects?.detail?.is_taken
+                      ? 'Diambil'
+                      : 'Mengajukan'}
                   </Button>
 
                   {/* Modal */}
@@ -196,7 +229,7 @@ const DetailStudyplanModule: FC<PropsType> = ({ id }) => {
                                   onClick={handleClick}
                                   className="text-white px-5 py-1 bg-primary-500 rounded-lg border-2 border-transparent border-solid"
                                 >
-                                  Selesai
+                                  Ajukan
                                 </button>
                               </div>
                             </Dialog.Panel>
@@ -206,17 +239,9 @@ const DetailStudyplanModule: FC<PropsType> = ({ id }) => {
                     </Dialog>
                   </Transition>
                   {/* End Modal */}
-
-                  <Button
-                    type="button"
-                    className="flex py-2 px-3 rounded-md gap-2 justify-center items-center border-2 border-primary-500 text-primary-500"
-                  >
-                    <p>Bagikan</p>
-                    <IoShareSocial size={20} />
-                  </Button>
                 </section>
               </div>
-              <div className="my-5">
+              <div className="my-3">
                 <Tab.Group>
                   <Tab.List
                     as={'div'}
@@ -228,10 +253,8 @@ const DetailStudyplanModule: FC<PropsType> = ({ id }) => {
                           ? 'border-b-2 outline-none  border-primary-500 text-primary-500'
                           : ''
                       } py-2 px-4 cursor-pointer`}
-                      as={'div'}
                       onClick={() => {
                         setactive('deskripsi');
-                        router.push(`${pathName}?tab=deskripsi`);
                       }}
                     >
                       Deskripsi
@@ -242,24 +265,20 @@ const DetailStudyplanModule: FC<PropsType> = ({ id }) => {
                           ? 'border-b-2 outline-none  border-primary-500 text-primary-500'
                           : ''
                       } py-2 px-4 cursor-pointer`}
-                      as={'div'}
                       onClick={() => {
                         setactive('pertemuan');
-                        router.push(`${pathName}?tab=pertemuan`);
                       }}
                     >
                       Pertemuan
                     </Tab>
                   </Tab.List>
                   <Tab.Panels>
-                    <Suspense fallback={'Loading...'}>
-                      {active === 'deskripsi' && (
-                        <DeskripsiSection data={detailSubjects} />
-                      )}
-                    </Suspense>
-                    <Suspense fallback={'Loading...'}>
-                      {active === 'pertemuan' && <PertemuanSection id={id} />}
-                    </Suspense>
+                    <Tab.Panel>
+                      <DeskripsiSection data={detailSubjects} />
+                    </Tab.Panel>
+                    <Tab.Panel>
+                      <PertemuanSection id={id} />
+                    </Tab.Panel>
                   </Tab.Panels>
                 </Tab.Group>
               </div>

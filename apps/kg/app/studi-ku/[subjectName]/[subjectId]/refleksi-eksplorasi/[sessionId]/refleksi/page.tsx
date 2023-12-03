@@ -12,7 +12,7 @@ const Refleksi = ({ params }: { params: Params }) => {
     <RefleksiModule
       subjectName={params.subjectName}
       subjectId={params.subjectId}
-      sectionId={params.sessionId}
+      sessionId={params.sessionId}
     />
   );
 };

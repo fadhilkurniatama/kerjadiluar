@@ -10,11 +10,11 @@ import Link from 'next/link';
 const ReflesiEksplorasiModule = ({
   subjectName,
   subjectId,
-  sectionId,
+  sessionId,
 }: {
   subjectName: string;
   subjectId: string;
-  sectionId: string;
+  sessionId: string;
 }) => {
   const pathName = usePathname();
 
@@ -33,14 +33,14 @@ const ReflesiEksplorasiModule = ({
     },
     {
       name: 'Refleksi Eksplorasi',
-      link: `/studi-ku/${subjectName}/${subjectId}/refleksi-eksplorasi/${sectionId}`,
+      link: `/studi-ku/${subjectName}/${subjectId}/refleksi-eksplorasi/${sessionId}`,
     },
   ];
 
   return (
     <BaseLayout>
       <BreadCrumb items={ITEMS} />
-      <main className="max-w-[1440px] mx-auto my-4 max-h-max">
+      <main className="w-full max-w-[1440px] mx-auto my-4 max-h-max">
         <div className="w-full flex flex-col gap-12">
           <section className="w-full bg-white p-8 rounded-lg shadow-md">
             <h1 className="text-3xl font-semibold">Refleksi Eksplorasi</h1>

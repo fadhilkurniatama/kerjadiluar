@@ -14,9 +14,14 @@ interface QuizProps {
   questions?: Question[]; // Make questions optional
 }
 
+export type TAnswer = {
+  question_id: string;
+  answer: string;
+};
+
 const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [answers, setAnswers] = useState<{ [key: string]: number }>({});
+  const [answers, setAnswers] = useState<Array<TAnswer>>([]);
   const [showPopup, setShowPopup] = useState(false);
 
   const handleNext = () => {
@@ -27,12 +32,33 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
     setCurrentQuestionIndex((prevIndex) => prevIndex - 1);
   };
 
-  const handleAnswer = (answer: number) => {
-    setAnswers((prevAnswers) => ({
-      ...prevAnswers,
-      [questions[currentQuestionIndex].id]: answer,
-    }));
+  const handleAnswer = (answer: number | string) => {
+    const existingAnswerIndex = answers.findIndex(
+      (ans) => ans.question_id === questions[currentQuestionIndex].id
+    );
+
+    if (existingAnswerIndex !== -1) {
+      // Update existing answer if question already answered
+      setAnswers((prevAnswers) => [
+        ...prevAnswers.slice(0, existingAnswerIndex),
+        {
+          question_id: questions[currentQuestionIndex].id,
+          answer: answer.toString(),
+        },
+        ...prevAnswers.slice(existingAnswerIndex + 1),
+      ]);
+    } else {
+      // Add a new answer if the question is not answered yet
+      setAnswers((prevAnswers) => [
+        ...prevAnswers,
+        {
+          question_id: questions[currentQuestionIndex].id,
+          answer: answer.toString(),
+        },
+      ]);
+    }
   };
+
   const handleFinish = () => {
     setShowPopup(true);
   };
@@ -61,7 +87,11 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
                     name={`${currentQuestion.id}-options`}
                     value={option}
                     onChange={() => handleAnswer(option)}
-                    checked={answers[currentQuestion.id] === option}
+                    checked={
+                      answers.find(
+                        (ans) => ans.question_id === currentQuestion.id
+                      )?.answer === option.toString()
+                    }
                   />
                   <label htmlFor={`${currentQuestion.id}-${option}`}>
                     {option === 1
@@ -91,7 +121,11 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
                     name={`${currentQuestion.id}-options`}
                     value={score}
                     onChange={() => handleAnswer(score)}
-                    checked={answers[currentQuestion.id] === score}
+                    checked={
+                      answers.find(
+                        (ans) => ans.question_id === currentQuestion.id
+                      )?.answer === score.toString()
+                    }
                     className="cursor-pointer"
                   />
                   <label htmlFor={`${currentQuestion.id}-${score}`}>
@@ -108,7 +142,10 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
             className="w-full border-4 rounded-md bg-slate-100 h-[30vh] px-2 py-2"
             placeholder="Masukkan tanggapan Anda ..."
             onChange={(e: any) => handleAnswer(e.target.value)}
-            value={answers[currentQuestion.id]}
+            value={
+              answers.find((ans) => ans.question_id === currentQuestion.id)
+                ?.answer ?? ''
+            }
           />
         )}
         <PopupModal
@@ -154,7 +191,7 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
         <button
           onClick={handlePrev}
           disabled={currentQuestionIndex === 0}
-          className="text-blue-500 flex space-x-3 place-items-center"
+          className={`text-blue-500 flex space-x-3 place-items-center`}
         >
           <IoChevronBackSharp />
           <p>Kembali</p>
@@ -171,10 +208,10 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
           Selanjutnya
         </button>
       </div>
-      {/* <div>
+      <div>
         <h3>Hasil Jawaban:</h3>
         <pre>{JSON.stringify(answers, null, 2)}</pre>
-      </div> */}
+      </div>
     </>
   );
 };

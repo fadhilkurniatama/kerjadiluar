@@ -1,11 +1,11 @@
-import { TMetaResponseSingle } from "@mknows-frontend-services/utils";
+import { TMetaResponseSingle } from '@mknows-frontend-services/utils';
 
 export type TSubjectDetails = {
   conference: number;
   status: {
-    [key: string]: "Done" | "In Progress";
+    [key: string]: 'Done' | 'In Progress';
   };
-  progress: Array<"Done" | "In Progress">;
+  progress: Array<'Done' | 'In Progress'>;
   isOpen: boolean;
 };
 
@@ -36,3 +36,41 @@ export interface TProgress {
 }
 
 export type TSubjectDetailsResponse = TMetaResponseSingle<TSubjectDetailsItem>;
+
+export type TSubjectSessionsResponse = TMetaResponseSingle<TSubjectSessions>;
+
+export interface TSubjectSessions {
+  subject: SubjectV2;
+  overview: Overviewv2;
+  sessions: SessionV2[];
+}
+
+export interface SubjectV2 {
+  id: string;
+  name: string;
+  description: string;
+  thumbnail: string;
+}
+
+export interface Overviewv2 {
+  subject_id: string;
+  session_id: string;
+  module_id: string;
+  link: string;
+  duration_seconds: number;
+  duration_minutes: number;
+}
+
+export interface SessionV2 {
+  id: string;
+  session_no: number;
+  session_type: string;
+  is_locked: boolean;
+  progress: ProgressV2[];
+}
+
+export interface ProgressV2 {
+  status: string;
+  type: string;
+  updated_at: string;
+}

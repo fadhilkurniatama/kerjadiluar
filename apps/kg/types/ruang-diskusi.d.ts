@@ -14,13 +14,13 @@ export type TDiscussion = {
 };
 
 export type TDiscussionPayload = {
-  title: string;
+  // title: string;
   content?: string;
   images?: Array<File>;
 };
 
 export type TDiscussionUpdatePayload = {
-  title: string;
+  // title: string;
   content?: string;
   images?: Array<string>;
   imagesToDelete?: string[];
@@ -30,7 +30,7 @@ export type TDiscussionItem = {
   id: string;
   user_id: string;
   session_id: string;
-  title: string;
+  // title: string;
   content: string;
   images: string[];
   is_global: boolean;

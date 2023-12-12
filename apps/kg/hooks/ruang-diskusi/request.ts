@@ -42,7 +42,7 @@ export const getDisscussionRequest = async (
       page,
       session_id,
     },
-    url: '/v1/discussion',
+    url: '/v2/discussion',
   });
   return data;
 };
@@ -50,7 +50,7 @@ export const getDisscussionRequest = async (
 export const getCommentByIdRequest = async (
   id: string
 ): Promise<TCommentResponse> => {
-  const { data } = await api.get(`v1/discussion/forum/${id}`);
+  const { data } = await api.get(`v2/discussion/forum/${id}`);
   return data;
 };
 

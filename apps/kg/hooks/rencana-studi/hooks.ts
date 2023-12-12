@@ -4,9 +4,10 @@ import {
   TDetailStudyPlanResponse,
   TDetailStudyPlanSessionsResponse,
   TRencanaStudiResponse,
+  TSemesterResponse,
   TStudyPlanFilter,
 } from '../../types/rencana-studi';
-import { detailStudyPlanRequest, getStudyPlanFilter, getSubject, sessionsStudyPlanRequest, studentSubjectPlanTake } from './request';
+import { detailStudyPlanRequest, getSemester, getStudyPlanFilter, getSubject, sessionsStudyPlanRequest, studentSubjectPlanTake } from './request';
 import { TMetaErrorResponse } from '@kampus-gratis/utils';
 
 export const useGetAllSubject = (
@@ -26,6 +27,12 @@ export const useGetFilter = (): UseQueryResult<TStudyPlanFilter> =>
   useQuery({
     queryKey: ['get-filter'],
     queryFn: async () => await getStudyPlanFilter(),
+  });
+
+  export const useGetSemester = (): UseQueryResult<TSemesterResponse> =>
+  useQuery({
+    queryKey: ['get-semester'],
+    queryFn: async () => await getSemester(),
   });
 
   export const useGetDetailStudyPlan = (

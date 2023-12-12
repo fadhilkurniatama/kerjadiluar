@@ -13,7 +13,7 @@ import Filter from './filter';
 import { AiOutlineSearch } from 'react-icons/ai';
 import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { StudiCard } from './StudiCard';
-import { useGetAllSubject } from '../../hooks/rencana-studi/hooks';
+import { useGetAllSubject, useGetSemester } from '../../hooks/rencana-studi/hooks';
 import { TSubject } from '../../types/rencana-studi';
 import Pagination from '../../components/general/pagination';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
@@ -46,6 +46,7 @@ export const RencanaStudiModule = () => {
   const query = useSearchParams();
   const newQuery = new URLSearchParams(query);
   const [filterOpen, setFilterOpen] = useState(false);
+  const {data: dataSemester} = useGetSemester()
 
   const [option, setOption] = useState({
     major_id: majorId,

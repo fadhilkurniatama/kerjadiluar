@@ -1,10 +1,10 @@
-import { STUDI_KU_SUBJECT_SESSIONS } from '@kampus-gratis/utils';
+import { STUDI_KU_SUBJECTS_v2, STUDI_KU_v2 } from '@kampus-gratis/utils';
 import { api } from '../../../config/api/apiConfig';
-import { TSubjectDetailsResponse } from "../../../types/subjectDetails";
+import { TSubjectDetailsResponse } from '../../../types/subjectDetails';
 
 export const subjectDetailsGetRequest = async (
-  id: string | number,
+  id: string | number
 ): Promise<TSubjectDetailsResponse> => {
-  const { data } = await api.get(`${STUDI_KU_SUBJECT_SESSIONS}/${id}/sessions`);
+  const { data } = await api.get(`${STUDI_KU_SUBJECTS_v2}/${id}/sessions`);
   return data;
 };

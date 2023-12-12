@@ -1,7 +1,11 @@
 'use client';
 import { PopupModal } from '@kampus-gratis/components/molecules';
+import usePostAssessment from '../../../../../hooks/mystudy/teacher-assesment/post-assessment/hook';
+import { useParams } from 'next/navigation';
 import React, { useState } from 'react';
 import { IoChevronBackSharp } from 'react-icons/io5';
+import { useForm } from 'react-hook-form';
+import { toast } from 'react-toastify';
 
 interface Question {
   id: string;
@@ -22,7 +26,13 @@ export type TAnswer = {
 const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Array<TAnswer>>([]);
+  console.log(answers);
+
   const [showPopup, setShowPopup] = useState(false);
+  const params = useParams();
+  console.log(params);
+  const { subjectName, subjectId, sessionId } = params;
+  const { mutate, isLoading } = usePostAssessment();
 
   const handleNext = () => {
     setCurrentQuestionIndex((prevIndex) => prevIndex + 1);
@@ -60,9 +70,26 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
   };
 
   const handleFinish = () => {
+    if (answers.length !== questions.length) {
+      toast.warning('Tolong isi semua pilihan!');
+      return;
+    }
     setShowPopup(true);
   };
-
+  const handleSubmit = async () => {
+    const payload = {
+      subject_id: subjectId,
+      session_id: sessionId,
+      answers: answers,
+    };
+    try {
+      console.log(payload);
+      // mutate(payload);
+    } catch (error) {
+      toast.error('Something went wrong!');
+      console.log(error);
+    }
+  };
   const renderQuestion = () => {
     const currentQuestion = questions[currentQuestionIndex];
 
@@ -151,6 +178,9 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
         <PopupModal
           lookup={showPopup}
           popupTitle={'Apakah Anda yakin Ingin Submit Penilaian Pengajar ?'}
+          onClose={() => {
+            setShowPopup(false);
+          }}
           description={'Cek kembali Jawaban Anda dengan benar'}
           className={''}
         >
@@ -172,11 +202,9 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
               className={
                 'text-white hover:bg-blue-500 transition-colors ease-in-out duration-300 py-3 w-72 bg-blue-500 font-bold border-2 hover:bg-white hover:text-blue-500 hover:border-blue-500 rounded-md'
               }
-              onClick={() => {
-                setShowPopup(false);
-              }}
+              onClick={handleSubmit}
             >
-              Selesai
+              {isLoading ? 'Loading...' : 'Selesai'}
             </button>
           </div>
         </PopupModal>
@@ -202,7 +230,6 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
               ? handleFinish
               : handleNext
           }
-          //   disabled={currentQuestionIndex === questions.length - 1}
           className="bg-blue-50 hover:bg-blue-500 hover:text-white text-blue-500 px-5 py-2 border rounded"
         >
           Selanjutnya

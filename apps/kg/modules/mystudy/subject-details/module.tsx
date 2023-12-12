@@ -63,7 +63,7 @@ export const SubjectDetailsModule: FC<any> = ({ dataParams }): ReactElement => {
               />
             </button>
             {isOpen === `pendahuluan` && (
-              <div className="w-[94%] mx-auto flex justify-center">
+              <div className="w-[94%] mx-auto flex justify-center pb-5">
                 <YouTube
                   videoId={idYoutube?.[0]}
                   iframeClassName="xl:w-[728px] md:w-[728px] xl:h-[398px] lg:h-[508px] w-[350px] h-[240px]"

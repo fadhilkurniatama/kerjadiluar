@@ -1,5 +1,6 @@
 import { api } from '../../../../config';
 import { TQuizTeacherAssessmentResponse } from '../type';
+import { Result } from './hook';
 export type TAnswer = {
   question_id: string;
   answer: string;
@@ -8,10 +9,11 @@ export type TAnswer = {
 const teacherAssesnentQuizRequest = async (
   subjectId: string | string[],
   sessionId: string | string[],
-  payload: TAnswer[]
+  payload: Result
 ): Promise<TQuizTeacherAssessmentResponse> => {
   const { data } = await api.post(
-    `/api/v1/my-study/subjects/${subjectId}/sessions/${sessionId}/teacher-assessment/submit`,
+    `/v1/my-study/subjects/${subjectId}/sessions/${sessionId}/teacher-assessment/submit`,
+
     payload
   );
   return data;

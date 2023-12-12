@@ -26,14 +26,27 @@ export type TAnswer = {
 const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Array<TAnswer>>([]);
-  console.log(answers);
+  const currentQuestion = questions[currentQuestionIndex];
 
+  const [result, setResult] = useState({
+    answers: answers,
+  });
+  React.useEffect(() => {
+    setResult({
+      answers: answers,
+    });
+  }, [answers]);
+
+  console.log(result);
+
+  console.log(result);
   const [showPopup, setShowPopup] = useState(false);
   const params = useParams();
   console.log(params);
   const { subjectName, subjectId, sessionId } = params;
   const { mutate, isLoading } = usePostAssessment();
 
+  console.log(params);
   const handleNext = () => {
     setCurrentQuestionIndex((prevIndex) => prevIndex + 1);
   };
@@ -78,21 +91,21 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
   };
   const handleSubmit = async () => {
     const payload = {
-      subject_id: subjectId,
-      session_id: sessionId,
-      answers: answers,
+      subjectId: subjectId as string,
+      sessionId: sessionId as string,
+      payload: result,
     };
     try {
+      mutate(payload);
       console.log(payload);
-      // mutate(payload);
+      setShowPopup(false);
+      toast.success('Terima kasih!');
     } catch (error) {
       toast.error('Something went wrong!');
       console.log(error);
     }
   };
   const renderQuestion = () => {
-    const currentQuestion = questions[currentQuestionIndex];
-
     if (!currentQuestion) {
       return <div>Question not found</div>;
     }
@@ -214,31 +227,38 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
 
   return (
     <>
-      {renderQuestion()}
-      <div className="flex place-items-center justify-between">
-        <button
-          onClick={handlePrev}
-          disabled={currentQuestionIndex === 0}
-          className={`text-blue-500 flex space-x-3 place-items-center`}
-        >
-          <IoChevronBackSharp />
-          <p>Kembali</p>
-        </button>
-        <button
-          onClick={
-            currentQuestionIndex === questions.length - 1
-              ? handleFinish
-              : handleNext
-          }
-          className="bg-blue-50 hover:bg-blue-500 hover:text-white text-blue-500 px-5 py-2 border rounded"
-        >
-          Selanjutnya
-        </button>
-      </div>
-      <div>
-        <h3>Hasil Jawaban:</h3>
-        <pre>{JSON.stringify(answers, null, 2)}</pre>
-      </div>
+      {currentQuestion ? (
+        <div>
+          {renderQuestion()}
+          <div className="flex place-items-center justify-between">
+            <button
+              onClick={handlePrev}
+              disabled={currentQuestionIndex === 0}
+              className={`text-blue-500 flex space-x-3 place-items-center`}
+            >
+              <IoChevronBackSharp />
+              <p>Kembali</p>
+            </button>
+            <button
+              onClick={
+                currentQuestionIndex === questions.length - 1
+                  ? handleFinish
+                  : handleNext
+              }
+              className="bg-blue-50 hover:bg-blue-500 hover:text-white text-blue-500 px-5 py-2 border rounded"
+            >
+              Selanjutnya
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div className="flex flex-col space-y-10 h-[200px] pt-10 place-items-center w-full">
+          <p className="text-2xl">Kamu Sudah Menjawab Penilaian Ini</p>
+          <button className="bg-blue-50 hover:bg-blue-500 hover:text-white text-blue-500 px-5 py-2 border rounded">
+            Kembali
+          </button>
+        </div>
+      )}
     </>
   );
 };

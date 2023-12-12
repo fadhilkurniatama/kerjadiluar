@@ -7,13 +7,18 @@ export type TAnswer = {
   question_id: string;
   answer: string;
 };
+
+export type Result = {
+  answers: TAnswer[];
+};
+
 const usePostAssessment = (): UseMutationResult<
   TQuizTeacherAssessmentResponse,
   TMetaErrorResponse,
   {
-    subjectId: string | string[];
-    sessionId: string | string[];
-    payload: TAnswer[];
+    subjectId: string;
+    sessionId: string;
+    payload: Result;
   }
 > => {
   return useMutation({

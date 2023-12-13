@@ -53,6 +53,7 @@ export const PostCreateModal: FC = (): ReactElement => {
             'hanya menerima .jpg, .jpeg, .png, .webp, dan .mp4.'
           )
       )
+      .max(5, { message: 'Maks. 5 gambar' })
       .optional(),
   });
 
@@ -156,14 +157,20 @@ export const PostCreateModal: FC = (): ReactElement => {
               />
             </section>
           </section>
-          {errors.images &&
-            (errors.images as ImagesError).map((error, index) =>
-              error && error.message ? (
-                <p key={index} className="mt-2 mb-4 text-xs text-red-500">
-                  {error.message}
-                </p>
-              ) : null
-            )}
+          {
+            errors.images && (
+              <p className="mt-2 mb-4 text-xs text-red-500">
+                {errors.images.message}
+              </p>
+            )
+            // (errors.images as ImagesError).map((error, index) =>
+            //   error && error.message ? (
+            //     <p key={index} className="mt-2 mb-4 text-xs text-red-500">
+            //       {error.message}
+            //     </p>
+            //   ) : null
+            // )}
+          }
 
           <section className="grid mt-2 place-items-end">
             <Button

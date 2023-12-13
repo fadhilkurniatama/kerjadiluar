@@ -34,10 +34,10 @@ export const PostCreateModal: FC = (): ReactElement => {
   ];
 
   const validationSchema = z.object({
-    title: z
-      .string()
-      .min(5, { message: 'Min. 5 Karakter' })
-      .max(250, { message: 'Maks. 250 Karakter' }),
+    // title: z
+    //   .string()
+    //   .min(5, { message: 'Min. 5 Karakter' })
+    //   .max(250, { message: 'Maks. 250 Karakter' }),
     content: z.string().max(1000, { message: 'Isi diskusi melebihi batas' }),
     images: z
       .array(
@@ -66,7 +66,7 @@ export const PostCreateModal: FC = (): ReactElement => {
     resolver: zodResolver(validationSchema),
     mode: 'all',
     defaultValues: {
-      title: '',
+      // title: '',
       content: '',
       images: undefined,
     },
@@ -76,7 +76,7 @@ export const PostCreateModal: FC = (): ReactElement => {
     const formData = new FormData();
 
     // Append title and content as usual
-    formData.append('title', data.title);
+    // formData.append('title', data.title);
     formData.append('content', data.content);
     // Append all image files as an array under the 'images' key
     if (data.images && data.images.length > 0) {
@@ -114,7 +114,7 @@ export const PostCreateModal: FC = (): ReactElement => {
       </header>
       <main className="px-4 py-5">
         <form onSubmit={onSubmit}>
-          <TextField
+          {/* <TextField
             required
             labelClassName="!text-sm text-left !font-normal"
             type="text"
@@ -129,7 +129,7 @@ export const PostCreateModal: FC = (): ReactElement => {
           />
           <p className="mb-5 -mt-2 text-xs text-neutral-400">
             Maks. 250 karakter
-          </p>
+          </p> */}
 
           <h1 className="mb-2 text-sm text-left">Isi Diskusi</h1>
           <section className="border-[1px] border-neutral-300 rounded-md">

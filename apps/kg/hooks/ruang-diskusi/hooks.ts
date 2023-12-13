@@ -29,6 +29,8 @@ import {
   UpdateComment,
   UpdateDiscussion,
   UpdateReply,
+  getAllCommentRequest,
+  getAllRepliesRequest,
   getCommentByIdRequest,
   getDisscussionRequest,
 } from './request';
@@ -53,6 +55,23 @@ export const useGetCommentById = (
   useQuery({
     queryKey: ['comment-get-by-id', id],
     queryFn: async () => await getCommentByIdRequest(id),
+  });
+
+export const useGetAllComment = (
+  id: string
+): UseQueryResult<TCommentResponse> =>
+  useQuery({
+    queryKey: ['get-all-comment', id],
+    queryFn: async () => await getAllCommentRequest(id),
+  });
+
+export const useGetAllReplies = (
+  id: string,
+  comment_id: string
+): UseQueryResult<TCommentResponse> =>
+  useQuery({
+    queryKey: ['get-all-replies', id, comment_id],
+    queryFn: async () => await getAllRepliesRequest(id, comment_id),
   });
 
 export const useCreateDiscussion = (): UseMutationResult<

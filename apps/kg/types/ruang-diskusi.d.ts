@@ -77,6 +77,7 @@ export interface CommentReply {
 }
 
 export interface Author {
+  id: string;
   avatar: string;
   full_name: string;
   major: string;

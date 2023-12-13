@@ -42,7 +42,7 @@ export const getDisscussionRequest = async (
       page,
       session_id,
     },
-    url: '/v2/discussion',
+    url: '/v2/discussions',
   });
   return data;
 };
@@ -50,7 +50,24 @@ export const getDisscussionRequest = async (
 export const getCommentByIdRequest = async (
   id: string
 ): Promise<TCommentResponse> => {
-  const { data } = await api.get(`v2/discussion/forum/${id}`);
+  const { data } = await api.get(`v2/discussions/${id}`);
+  return data;
+};
+
+export const getAllCommentRequest = async (
+  id: string
+): Promise<TCommentResponse> => {
+  const { data } = await api.get(`v2/discussions/${id}/comments`);
+  return data;
+};
+
+export const getAllRepliesRequest = async (
+  id: string,
+  comment_id: string
+): Promise<TCommentResponse> => {
+  const { data } = await api.get(
+    `v2/discussions/${id}/comments/${comment_id}/replies`
+  );
   return data;
 };
 
@@ -130,7 +147,7 @@ export const CreateComment = async (
 ): Promise<TCommentsPayload> => {
   const { data } = await api({
     method: 'post',
-    url: `${DISCUSSION_COMMENT}/${id}`,
+    url: `/v2/discussions/${id}/comments`,
     headers: {
       'Content-Type': 'multipart/form-data',
     },

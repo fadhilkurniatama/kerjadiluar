@@ -91,7 +91,7 @@ export const UpdateDiscussion = async (
 ): Promise<TDiscussionUpdatePayload> => {
   const { data } = await api({
     method: 'put',
-    url: `${DISCUSSION_FORUM}/${id}`,
+    url: `${DISCUSSION}/${id}`,
     headers: {
       'Content-Type': 'multipart/form-data',
     },

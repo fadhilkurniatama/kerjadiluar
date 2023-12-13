@@ -36,7 +36,7 @@ export const FileInformation: FC = (): ReactElement => {
     watch,
     reset,
   } = useForm<ValidationSchema>({
-    mode: 'all',
+    mode: 'onSubmit',
     resolver: zodResolver(validationSchemaFileInformation),
     defaultValues: {
       id_card: undefined,

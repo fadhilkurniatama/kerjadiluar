@@ -5,3 +5,4 @@ export * from './administration';
 export * from './leaderboard';
 export * from './calendar';
 export * from './consultation-and-services';
+export * from './administrative';

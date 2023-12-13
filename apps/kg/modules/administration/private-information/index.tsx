@@ -21,6 +21,7 @@ import {
 } from '../../../hooks/administration/hook';
 import { useProfile } from '../../../hooks/profile/hook';
 import { optionsGender, optionsLastEducation } from '../constant';
+import { useGetProvince } from '../../../hooks/administrative/hook';
 
 export const PrivateInformation: FC = (): ReactElement => {
   type ValidationSchema = z.infer<typeof validationSchemaPrivateInformation>;
@@ -33,6 +34,7 @@ export const PrivateInformation: FC = (): ReactElement => {
   const { data: getAll } = useGetAllAdministration();
   const administrationData = getAll?.data?.biodata;
 
+  const { data: province } = useGetProvince();
   const {
     control,
     handleSubmit,
@@ -53,6 +55,16 @@ export const PrivateInformation: FC = (): ReactElement => {
       university: '',
       major: '',
       semester: 0,
+      identity_number: '',
+      province: '',
+      province_id: '',
+      regency: '',
+      regency_id: '',
+      district: '',
+      district_id: '',
+      village: '',
+      village_id: '',
+      postal_code: '',
     },
   });
 
@@ -116,10 +128,9 @@ export const PrivateInformation: FC = (): ReactElement => {
                 control={control}
                 className="outline outline-none focus:outline-none !border-2 !border-grey-200"
                 type="text"
-                label={'Nama Lengkap'}
+                label={'Nama Lengkap Sesuai KTP'}
                 name="full_name"
                 placeholder={'Masukkan nama lengkap'}
-                // defaultValue={getUserMe?.full_name}
                 required
                 status={errors.full_name ? 'error' : 'none'}
                 message={errors.full_name?.message}
@@ -150,6 +161,19 @@ export const PrivateInformation: FC = (): ReactElement => {
                 required
                 status={errors.birthplace ? 'error' : 'none'}
                 message={errors.birthplace?.message}
+              />
+            </div>
+            <div className="form-label mb-3 ">
+              <SelectField
+                control={control}
+                label="Provinsi"
+                name="province"
+                placeholder="Pilih provinsi"
+                required={true}
+                options={optionsGender}
+                variant={'md'}
+                error={errors.province?.message}
+                styletext="!text-black text-[10px]"
               />
             </div>
             <div className="form-label mb-3">
@@ -196,15 +220,20 @@ export const PrivateInformation: FC = (): ReactElement => {
             </div>
           </div>
           <div className="w-full">
-            <div className="form-label mb-5 cursor-default">
-              <label className="text-[#000] text-[16px] font-bold">
-                Email <span className="ml-1 font-bold text-error-600">*</span>
-              </label>
-              <div className="outline outline-none focus:outline-none !border-2 !border-grey-200 bg-grey-200 py-2 w-full rounded-md mt-3 ">
-                <div className="ml-4">{getUserMe?.email}</div>
-              </div>
+            <div className="form-label mb-3">
+              <TextField
+                variant="md"
+                control={control}
+                className="outline outline-none focus:outline-none !border-2 !border-grey-200"
+                type="text"
+                label={'Nomor Induk Kependudukan'}
+                name="identity_number"
+                placeholder={'Masukkan nomor induk kependudukan'}
+                required
+                status={errors.identity_number ? 'error' : 'none'}
+                message={errors.identity_number?.message}
+              />
             </div>
-
             <div className="form-label mb-2">
               <TextField
                 variant="md"

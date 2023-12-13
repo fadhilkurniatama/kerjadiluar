@@ -20,8 +20,3 @@ export interface Question {
   type: 'OPTION' | 'SCORE' | 'ESSAY';
   answers: number[];
 }
-
-export interface Teacher {
-  full_name: string;
-  avatar: string;
-}

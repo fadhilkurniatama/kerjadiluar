@@ -33,3 +33,4 @@ export const STUDI_KU_ASSIGNMENT_TEACHER_GRADE =
 export const STUDI_KU_ASSIGNMENT_PROGRESS = '/v1/studi-ku/assignment/progress';
 
 export const STUDI_KU_v2 = '/v2/my-study';
+export const STUDI_KU_SUBJECTS_v2 = '/v2/my-study/subjects';

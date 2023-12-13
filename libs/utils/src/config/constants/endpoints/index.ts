@@ -20,3 +20,4 @@ export * from './study-plan';
 export * from './subject';
 export * from './user';
 export * from './conversion';
+export * from './administrative';

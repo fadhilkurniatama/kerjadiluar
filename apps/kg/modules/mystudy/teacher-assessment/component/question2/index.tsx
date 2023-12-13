@@ -1,7 +1,11 @@
 'use client';
 import { PopupModal } from '@kampus-gratis/components/molecules';
+import usePostAssessment from '../../../../../hooks/mystudy/teacher-assesment/post-assessment/hook';
+import { useParams } from 'next/navigation';
 import React, { useState } from 'react';
 import { IoChevronBackSharp } from 'react-icons/io5';
+import { useForm } from 'react-hook-form';
+import { toast } from 'react-toastify';
 
 interface Question {
   id: string;
@@ -14,11 +18,35 @@ interface QuizProps {
   questions?: Question[]; // Make questions optional
 }
 
+export type TAnswer = {
+  question_id: string;
+  answer: string;
+};
+
 const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [answers, setAnswers] = useState<{ [key: string]: number }>({});
-  const [showPopup, setShowPopup] = useState(false);
+  const [answers, setAnswers] = useState<Array<TAnswer>>([]);
+  const currentQuestion = questions[currentQuestionIndex];
 
+  const [result, setResult] = useState({
+    answers: answers,
+  });
+  React.useEffect(() => {
+    setResult({
+      answers: answers,
+    });
+  }, [answers]);
+
+  console.log(result);
+
+  console.log(result);
+  const [showPopup, setShowPopup] = useState(false);
+  const params = useParams();
+  console.log(params);
+  const { subjectName, subjectId, sessionId } = params;
+  const { mutate, isLoading } = usePostAssessment();
+
+  console.log(params);
   const handleNext = () => {
     setCurrentQuestionIndex((prevIndex) => prevIndex + 1);
   };
@@ -27,19 +55,57 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
     setCurrentQuestionIndex((prevIndex) => prevIndex - 1);
   };
 
-  const handleAnswer = (answer: number) => {
-    setAnswers((prevAnswers) => ({
-      ...prevAnswers,
-      [questions[currentQuestionIndex].id]: answer,
-    }));
+  const handleAnswer = (answer: number | string) => {
+    const existingAnswerIndex = answers.findIndex(
+      (ans) => ans.question_id === questions[currentQuestionIndex].id
+    );
+
+    if (existingAnswerIndex !== -1) {
+      // Update existing answer if question already answered
+      setAnswers((prevAnswers) => [
+        ...prevAnswers.slice(0, existingAnswerIndex),
+        {
+          question_id: questions[currentQuestionIndex].id,
+          answer: answer.toString(),
+        },
+        ...prevAnswers.slice(existingAnswerIndex + 1),
+      ]);
+    } else {
+      // Add a new answer if the question is not answered yet
+      setAnswers((prevAnswers) => [
+        ...prevAnswers,
+        {
+          question_id: questions[currentQuestionIndex].id,
+          answer: answer.toString(),
+        },
+      ]);
+    }
   };
+
   const handleFinish = () => {
+    if (answers.length !== questions.length) {
+      toast.warning('Tolong isi semua pilihan!');
+      return;
+    }
     setShowPopup(true);
   };
-
+  const handleSubmit = async () => {
+    const payload = {
+      subjectId: subjectId as string,
+      sessionId: sessionId as string,
+      payload: result,
+    };
+    try {
+      mutate(payload);
+      console.log(payload);
+      setShowPopup(false);
+      toast.success('Terima kasih!');
+    } catch (error) {
+      toast.error('Something went wrong!');
+      console.log(error);
+    }
+  };
   const renderQuestion = () => {
-    const currentQuestion = questions[currentQuestionIndex];
-
     if (!currentQuestion) {
       return <div>Question not found</div>;
     }
@@ -61,7 +127,11 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
                     name={`${currentQuestion.id}-options`}
                     value={option}
                     onChange={() => handleAnswer(option)}
-                    checked={answers[currentQuestion.id] === option}
+                    checked={
+                      answers.find(
+                        (ans) => ans.question_id === currentQuestion.id
+                      )?.answer === option.toString()
+                    }
                   />
                   <label htmlFor={`${currentQuestion.id}-${option}`}>
                     {option === 1
@@ -91,7 +161,11 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
                     name={`${currentQuestion.id}-options`}
                     value={score}
                     onChange={() => handleAnswer(score)}
-                    checked={answers[currentQuestion.id] === score}
+                    checked={
+                      answers.find(
+                        (ans) => ans.question_id === currentQuestion.id
+                      )?.answer === score.toString()
+                    }
                     className="cursor-pointer"
                   />
                   <label htmlFor={`${currentQuestion.id}-${score}`}>
@@ -108,12 +182,18 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
             className="w-full border-4 rounded-md bg-slate-100 h-[30vh] px-2 py-2"
             placeholder="Masukkan tanggapan Anda ..."
             onChange={(e: any) => handleAnswer(e.target.value)}
-            value={answers[currentQuestion.id]}
+            value={
+              answers.find((ans) => ans.question_id === currentQuestion.id)
+                ?.answer ?? ''
+            }
           />
         )}
         <PopupModal
           lookup={showPopup}
           popupTitle={'Apakah Anda yakin Ingin Submit Penilaian Pengajar ?'}
+          onClose={() => {
+            setShowPopup(false);
+          }}
           description={'Cek kembali Jawaban Anda dengan benar'}
           className={''}
         >
@@ -135,11 +215,9 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
               className={
                 'text-white hover:bg-blue-500 transition-colors ease-in-out duration-300 py-3 w-72 bg-blue-500 font-bold border-2 hover:bg-white hover:text-blue-500 hover:border-blue-500 rounded-md'
               }
-              onClick={() => {
-                setShowPopup(false);
-              }}
+              onClick={handleSubmit}
             >
-              Selesai
+              {isLoading ? 'Loading...' : 'Selesai'}
             </button>
           </div>
         </PopupModal>
@@ -149,32 +227,38 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
 
   return (
     <>
-      {renderQuestion()}
-      <div className="flex place-items-center justify-between">
-        <button
-          onClick={handlePrev}
-          disabled={currentQuestionIndex === 0}
-          className="text-blue-500 flex space-x-3 place-items-center"
-        >
-          <IoChevronBackSharp />
-          <p>Kembali</p>
-        </button>
-        <button
-          onClick={
-            currentQuestionIndex === questions.length - 1
-              ? handleFinish
-              : handleNext
-          }
-          //   disabled={currentQuestionIndex === questions.length - 1}
-          className="bg-blue-50 hover:bg-blue-500 hover:text-white text-blue-500 px-5 py-2 border rounded"
-        >
-          Selanjutnya
-        </button>
-      </div>
-      {/* <div>
-        <h3>Hasil Jawaban:</h3>
-        <pre>{JSON.stringify(answers, null, 2)}</pre>
-      </div> */}
+      {currentQuestion ? (
+        <div>
+          {renderQuestion()}
+          <div className="flex place-items-center justify-between">
+            <button
+              onClick={handlePrev}
+              disabled={currentQuestionIndex === 0}
+              className={`text-blue-500 flex space-x-3 place-items-center`}
+            >
+              <IoChevronBackSharp />
+              <p>Kembali</p>
+            </button>
+            <button
+              onClick={
+                currentQuestionIndex === questions.length - 1
+                  ? handleFinish
+                  : handleNext
+              }
+              className="bg-blue-50 hover:bg-blue-500 hover:text-white text-blue-500 px-5 py-2 border rounded"
+            >
+              Selanjutnya
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div className="flex flex-col space-y-10 h-[200px] pt-10 place-items-center w-full">
+          <p className="text-2xl">Kamu Sudah Menjawab Penilaian Ini</p>
+          <button className="bg-blue-50 hover:bg-blue-500 hover:text-white text-blue-500 px-5 py-2 border rounded">
+            Kembali
+          </button>
+        </div>
+      )}
     </>
   );
 };

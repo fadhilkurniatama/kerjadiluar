@@ -4,7 +4,7 @@ import { FC, ReactElement, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { MdArrowDropDown, MdMonitor } from 'react-icons/md';
-import { TDataSession } from '../../../../types/subjectDetails';
+import { Overviewv2, TDataSession } from '../../../../types/subjectDetails';
 import imgDoneIcon from '../../../../public/images/mystudy/subject-details/done-icon.svg';
 import imgLockIcon from '../../../../public/images/mystudy/subject-details/lock-icon.svg';
 import { usePathname } from 'next/navigation';
@@ -13,10 +13,11 @@ import { BsQuestionCircle } from 'react-icons/bs';
 import { FaClipboardList, FaUserEdit } from 'react-icons/fa';
 import { TbCloudSearch } from 'react-icons/tb';
 
-export const SessionSection: FC<{ session: TDataSession; index: number }> = ({
-  session,
-  index,
-}): ReactElement => {
+export const SessionSection: FC<{
+  session: TDataSession;
+  index: number;
+  overview: Overviewv2;
+}> = ({ session, index, overview }): ReactElement => {
   const [isOpen, setIsOpen] = useState('');
   const pathname = usePathname();
 

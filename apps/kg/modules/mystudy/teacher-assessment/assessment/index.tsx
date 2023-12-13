@@ -27,7 +27,7 @@ const PenilaianPengajarStartModule = () => {
           className="rounded-full"
         />
         <div>
-          <h1>Neneng Rohaye</h1>
+          <h1>{data?.data?.teacher?.full_name}</h1>
           <p className="text-xs text-slate-500">Pengajar</p>
         </div>
       </div>

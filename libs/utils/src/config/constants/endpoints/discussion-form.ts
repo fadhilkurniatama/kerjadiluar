@@ -1,7 +1,7 @@
-export const DISCUSSION = '/v2/discussion';
-export const DISCUSSION_FORUM = '/v2/discussion/forum';
-export const DISCUSSION_COMMENT = '/v2/discussion/comment';
-export const DISCUSSION_REPLY = '/v2/discussion/reply';
+export const DISCUSSION = '/v2/discussions';
+export const DISCUSSION_FORUM = '/v2/discussions/forum';
+export const DISCUSSION_COMMENT = '/v2/discussions/comments';
+export const DISCUSSION_REPLY = '/v2/discussions/reply';
 export const DISCUSSION_LIKE = '/v1/discussion/like';
 export const DISCUSSION_LIKE_COMMENT = '/v1/discussion/like/comment';
 export const DISCUSSION_LIKE_REPLY = '/v1/discussion/like/reply';

@@ -54,10 +54,10 @@ export const PostEditModal: FC = (): ReactElement => {
   const [isEdit, setIsEdit] = useState(false);
   const setOptionOpen = useSetRecoilState(isModalOpen);
   const validationSchema = z.object({
-    title: z
-      .string()
-      .min(5, { message: 'Min. 5 Karakter' })
-      .max(250, { message: 'Maks. 250 Karakter' }),
+    // title: z
+    //   .string()
+    //   .min(5, { message: 'Min. 5 Karakter' })
+    //   .max(250, { message: 'Maks. 250 Karakter' }),
     content: z.string().max(1000, { message: 'Isi diskusi melebihi batas' }),
     images: z
       .array(
@@ -96,7 +96,7 @@ export const PostEditModal: FC = (): ReactElement => {
     resolver: zodResolver(validationSchema),
     mode: 'all',
     defaultValues: {
-      title: discussionData?.title,
+      // title: discussionData?.title,
       content: discussionData?.content,
       images: [],
       imagesToDelete: [],
@@ -106,7 +106,7 @@ export const PostEditModal: FC = (): ReactElement => {
   const onSubmit = handleSubmit(async (data) => {
     const formData = new FormData();
 
-    formData.append('title', data.title);
+    // formData.append('title', data.title);
     formData.append('content', data.content);
 
     if (data.images && data.images.length > 0) {
@@ -146,7 +146,7 @@ export const PostEditModal: FC = (): ReactElement => {
       </header>
       <main className="px-4 py-8">
         <form onSubmit={onSubmit}>
-          <TextField
+          {/* <TextField
             required
             labelClassName="!text-sm text-left !font-normal"
             type="text"
@@ -161,7 +161,7 @@ export const PostEditModal: FC = (): ReactElement => {
           />
           <p className="mb-5 -mt-2 text-xs text-neutral-400 text-left">
             Maks. 250 karakter
-          </p>
+          </p> */}
 
           <h1 className="mb-2 text-sm text-left">Isi Diskusi</h1>
           <section className="border-[1px] border-neutral-300 rounded-md">

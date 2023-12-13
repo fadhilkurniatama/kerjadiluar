@@ -4,15 +4,20 @@ import { FC, Fragment, ReactElement } from 'react';
 // import { ReplySection } from "./ReplySection";
 import { DiscussionCard } from '../discussionCard';
 import { DiscussionPostOption } from '../discussionPostOption';
-import { useGetCommentById } from '../../../hooks/ruang-diskusi/hooks';
+import {
+  useGetAllComment,
+  useGetAllReplies,
+  useGetCommentById,
+} from '../../../hooks/ruang-diskusi/hooks';
 import { TDiscussionComment } from '../../../types/ruang-diskusi';
+import { ReplySection } from '../replySection';
 type TCommentProps = {
   id: string;
 };
 
 export const CommentSection: FC<TCommentProps> = ({ id }): ReactElement => {
-  const { data } = useGetCommentById(id);
-  const listCommentData = data?.data.discussion_comments;
+  const { data } = useGetAllComment(id);
+  const listCommentData = data?.data;
 
   function daysAgo(days: string) {
     const today = new Date();
@@ -56,12 +61,15 @@ export const CommentSection: FC<TCommentProps> = ({ id }): ReactElement => {
               <h1 className="mb-6 text-sm font-bold md:mb-8 lg:mb-10 text-[#106FA4]">
                 {comment?.replies} balasan
               </h1>
+              <ReplySection id={id} comment_id={comment.id} key={index} />
+
               {/* <ReplySection data={comment.comment_replies} /> */}
-              {comment.comment_replies.map((reply, index) => (
+              {/* {comment.comment_replies.map((reply, index) => (
                 <div
                   key={`reply-${index}`}
                   className="pl-6 mb-10 md:pl-8 lg:pl-14"
                 >
+
                   <DiscussionCard
                     avatar={reply.author.avatar}
                     hasImage={reply.image ? true : false}
@@ -86,7 +94,7 @@ export const CommentSection: FC<TCommentProps> = ({ id }): ReactElement => {
                     }
                   ></DiscussionCard>
                 </div>
-              ))}
+              ))} */}
             </DiscussionCard>
           </section>
         );

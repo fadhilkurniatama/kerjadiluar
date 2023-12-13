@@ -143,14 +143,14 @@ export const DiscussionContent: FC = (): ReactElement => {
                 time={discussion.time_elapsed}
                 // time={`${daysAgo(discussion.created_at)} Hari yang lalu`}
                 userName={discussion.author.full_name}
-                title={discussion.title}
+                // title={discussion.title}
                 text={discussion.content}
                 id={discussion.id}
                 option={
                   <DiscussionPostOption
                     discussion_id={discussion.id}
                     id={discussion.id as unknown as string}
-                    author_id={discussion.user_id}
+                    author_id={discussion.author.id}
                     comment_id=""
                     type="discussion"
                   />

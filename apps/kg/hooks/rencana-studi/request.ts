@@ -10,7 +10,7 @@ import {
 
 export const getSubject = async (
   major_id?: string,
-  semester?: string,
+  semester?: number | string,
   credit?: string,
   level?: string,
   search?: string

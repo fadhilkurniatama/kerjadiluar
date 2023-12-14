@@ -1,5 +1,5 @@
-import { ComponentSemester } from '../../modules/rencana-studi/component';
 import { Metadata, NextPage } from 'next';
+import { ComponentSemester } from '../../modules/rencana-studi/component-rencana-studi/component';
 
 export const metadata: Metadata = {
   title: 'Kampus Gratis - Kalender Saya',

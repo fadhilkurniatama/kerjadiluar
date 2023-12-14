@@ -12,7 +12,7 @@ import { TMetaErrorResponse } from '@kampus-gratis/utils';
 
 export const useGetAllSubject = (
   major_id?: string,
-  semester?: string,
+  semester?: number | string,
   credit?: string,
   level?: string,
   search?: string

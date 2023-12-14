@@ -1,25 +1,12 @@
 'use client';
-import React, {
-  DependencyList,
-  use,
-  useCallback,
-  useEffect,
-  useState,
-} from 'react';
-// import DiscussionHero from './hero';
-// import { DiscussionContent } from './content';
-import FooterCredit from '../../components/footer/footer-credit/footer-credit';
-import Filter from './filter';
-import { AiOutlineSearch } from 'react-icons/ai';
-import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
-import { StudiCard } from './StudiCard';
-import { useGetAllSubject, useGetSemester } from '../../hooks/rencana-studi/hooks';
-import { TSubject } from '../../types/rencana-studi';
-import Pagination from '../../components/general/pagination';
+import { Button } from '@kampus-gratis/components/atoms';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import Image from 'next/image';
+import { DependencyList, useCallback, useEffect, useState } from 'react';
+import { AiOutlineSearch } from 'react-icons/ai';
 import { FaFilter } from 'react-icons/fa6';
-import { fi } from 'date-fns/locale';
+import { useGetSemester } from '../../hooks/rencana-studi/hooks';
+import { ComponentSemester } from './component-rencana-studi/component';
+import Filter from './filter';
 
 export function useDebounce(
   effect: VoidFunction,
@@ -39,41 +26,37 @@ export const RencanaStudiModule = () => {
   const searchParams = useSearchParams();
   const page = searchParams.get('page') || '1';
   const majorId = searchParams.get('major') || '';
-  const semester = searchParams.get('semester') || '';
+  const semester: string = searchParams.get('semester') || '';
   const credit = searchParams.get('credit') || '';
   const level = searchParams.get('level') || '';
   const pathName = usePathname();
   const query = useSearchParams();
   const newQuery = new URLSearchParams(query);
   const [filterOpen, setFilterOpen] = useState(false);
-  const {data: dataSemester} = useGetSemester()
+  const { data: dataSemester } = useGetSemester();
+
+  let valueSemester: number | string = '';
+  if (semester && !isNaN(parseInt(semester))) {
+    valueSemester = parseInt(semester);
+  } else {
+    valueSemester = '';
+  }
 
   const [option, setOption] = useState({
     major_id: majorId,
-    semester: semester,
+    semester: valueSemester,
     credit: level,
     level: credit,
     search: '',
   });
 
-  const { data, isLoading } = useGetAllSubject(
-    option.major_id,
-    option.semester,
-    option.credit,
-    option.level,
-    option.search
-  );
-
   const [deb, setDeb] = useState('');
 
   useDebounce(
     () => {
-      setOption((prev) => ({ ...prev, search: deb, page: '1' }));
+      setOption((prev) => ({ ...prev, search: deb }));
       newQuery.set('search', deb || '');
-      newQuery.set('page', '1');
       router.push(`${pathName}?${newQuery.toString()}`);
-
-      // router.replace(`/rencana-studi?page=1&search=${deb}`);
     },
     [deb],
     1000
@@ -84,7 +67,7 @@ export const RencanaStudiModule = () => {
       setOption((prev) => ({
         ...prev,
         major_id: majorId,
-        semester: semester,
+        semester: valueSemester,
         credit: credit,
         level: level,
         search: deb,
@@ -101,20 +84,6 @@ export const RencanaStudiModule = () => {
       }));
     }
   }, [majorId, semester, credit, level]);
-
-  const itemsPerPage = 9;
-  const totalPages = Math.ceil((data?.data?.length || 0) / itemsPerPage);
-  const [currentPage, setCurrentPage] = React.useState(parseInt(page));
-
-  const startIndex = (currentPage - 1) * itemsPerPage;
-  const endIndex = startIndex + itemsPerPage;
-
-  const currentPageData = data?.data?.slice(startIndex, endIndex);
-
-  const handlePageChange = async (page: number) => {
-    router.push(`/rencana-studi?page=${page}`);
-    setCurrentPage(page);
-  };
 
   return (
     <div className="py-2 px-2 md:px-14 lg:px-16 bg-neutral-50 min-h-[calc(100vh-193px)] w-full overflow-hidden">
@@ -159,37 +128,15 @@ export const RencanaStudiModule = () => {
                   </div>
                 </section>
               </div>
-
-              {isLoading ? (
-                <LoadingSpinner />
-              ) : currentPageData?.length !== 0 ? (
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-8">
-                  {currentPageData?.map((item: TSubject) => (
-                    <StudiCard key={item.id} subject={item} />
-                  ))}
-                </div>
-              ) : (
-                <div className="flex flex-col items-center justify-center">
-                  <Image
-                    src="/images/dashboard/emptyMatkul.svg"
-                    alt="empty"
-                    className="w-1/2"
-                    width={300}
-                    height={300}
-                  />
-                  <p className="text-center text-gray-500">
-                    Tidak ada Mata Kuliah
-                  </p>
-                </div>
-              )}
-            </section>
-            <section>
-              <Pagination
-                onPageChange={handlePageChange}
-                totalPages={totalPages}
-                currentPage={currentPage}
+              <ComponentSemester
+                major_id={option.major_id}
+                level={option.level}
+                search={option.search}
+                credit={option.credit}
+                semester={option.semester}
               />
             </section>
+            <section></section>
           </div>
         </div>
       </div>

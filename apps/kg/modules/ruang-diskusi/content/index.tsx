@@ -156,7 +156,7 @@ export const DiscussionContent: FC = (): ReactElement => {
                     type="discussion"
                   />
                 }
-                isLiked={discussion.isLiked}
+                isLiked={discussion.is_liked}
               >
                 <section>
                   <span className="mb-3 text-sm font-bold text-[#106FA4] mx-2">

@@ -74,6 +74,7 @@ export const CommentInput: FC<TCommentInputProps> = ({
             'hanya menerima .jpg, .jpeg, .png, .webp, dan .mp4.'
           )
       )
+      .max(5, { message: 'Maksimal 5 gambar' })
       .optional(),
   });
 

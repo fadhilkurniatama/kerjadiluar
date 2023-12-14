@@ -129,6 +129,7 @@ export const DiscussionContent: FC = (): ReactElement => {
       </section>
       <section className="relative w-full py-4">
         {listDiscussionData?.map((discussion, index) => {
+          console.log(discussion);
           return (
             <div
               key={index}

@@ -1,9 +1,14 @@
 import { TMetaResponseSingle } from "@kampus-gratis/utils";
 
+export type TReturnStatusProvince = {
+    setProvinceStatus: (val: boolean) => void;
+    getProvinceStatus: boolean;
+};
+
 export type TProvince = {
     code: string;
     name: string;
-};
+}[];
 
 export type TRegency = {
     code: string;

@@ -39,6 +39,12 @@ export type TBiodataAdm = {
   university?: string;
   major?: string;
   semester?: number;
+  identity_number: string;
+  province_id: string;
+  regency_id: string;
+  district_id: string;
+  village_id: string;
+  postal_code: string;
 };
 
 export type TFamilyAdm = {
@@ -110,34 +116,34 @@ export type TGetAdmResponse = TMetaResponseSingle<TAdministrationItem>;
 // common folder
 
 export type TReturnPrivateInformation = {
-    setPrivateStatus: (val: boolean) => void;
-    getPrivateStatus: boolean;
-  };
-  
-  export type TReturnJobInformation = {
-    setJobStatus: (val: boolean) => void;
-    getJobStatus: boolean;
-  };
-  
-  export type TReturnFileInformation = {
-    setFileStatus: (val: boolean) => void;
-    getFileStatus: boolean;
-  };
-  
-  export type TStatusReturnAdministration = {
-    setAdministrationStatus: (val: string) => void;
-    getAdministrationStatus: string;
-  };
-  
-  export type TAdministrationItem = {
-    id: string;
-    user_id: string;
-    status: string;
-    type: string;
-    action_by: string;
-    biodata: TBiodataAdm;
-    familial: TFamilyAdm;
-    file: string;
-  };
-  
+  setPrivateStatus: (val: boolean) => void;
+  getPrivateStatus: boolean;
+};
+
+export type TReturnJobInformation = {
+  setJobStatus: (val: boolean) => void;
+  getJobStatus: boolean;
+};
+
+export type TReturnFileInformation = {
+  setFileStatus: (val: boolean) => void;
+  getFileStatus: boolean;
+};
+
+export type TStatusReturnAdministration = {
+  setAdministrationStatus: (val: string) => void;
+  getAdministrationStatus: string;
+};
+
+export type TAdministrationItem = {
+  id: string;
+  user_id: string;
+  status: string;
+  type: string;
+  action_by: string;
+  biodata: TBiodataAdm;
+  familial: TFamilyAdm;
+  file: string;
+};
+
 

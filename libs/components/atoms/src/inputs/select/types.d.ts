@@ -48,7 +48,7 @@ export type ISelect<T extends FieldValues> = UseControllerProps<T> & {
   variant: 'lg' | 'md' | 'sm';
   icon?: ReactNode | StaticImageData;
   hint?: string;
-  options: TOption[];
+  options: TOption[] | undefined;
   styletext?: string;
   defaultValue?: string;
 };

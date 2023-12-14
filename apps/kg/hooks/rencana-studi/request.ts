@@ -5,11 +5,12 @@ import {
   TDetailStudyPlanResponse,
   TDetailStudyPlanSessionsResponse,
   TDataTakeStudyPlanResponse,
+  TSemesterResponse,
 } from '../../types/rencana-studi';
 
 export const getSubject = async (
   major_id?: string,
-  semester?: string,
+  semester?: number | string,
   credit?: string,
   level?: string,
   search?: string
@@ -63,5 +64,17 @@ export const studentSubjectPlanTake = async (
 ): Promise<TDataTakeStudyPlanResponse> => {
   const { data } = await api.post(`/v2/study-plan/subjects/${id}/take`);
 
+  return data;
+};
+
+export const getSemester = async (): Promise<TSemesterResponse> => {
+  const { data } = await api({
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+
+    url: '/v1/studi-ku/semesters',
+  });
   return data;
 };

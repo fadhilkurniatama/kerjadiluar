@@ -103,3 +103,15 @@ export interface Rejected {
 }
 
 export type TDataTakeStudyPlanResponse = TMetaResponse<TDataTakeStudyPlan>;
+
+export interface TSemesterItem {
+  id: string
+  semester: number
+  batchyear: number
+  plan_date_start: string
+  plan_date_end: string
+  program_date_start: string
+  program_date_end: string
+}
+
+export type TSemesterResponse = TMetaResponse<TSemesterItem>;

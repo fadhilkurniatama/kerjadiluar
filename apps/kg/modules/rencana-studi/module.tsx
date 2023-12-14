@@ -33,7 +33,6 @@ export const RencanaStudiModule = () => {
   const query = useSearchParams();
   const newQuery = new URLSearchParams(query);
   const [filterOpen, setFilterOpen] = useState(false);
-  const { data: dataSemester } = useGetSemester();
 
   let valueSemester: number | string = '';
   if (semester && !isNaN(parseInt(semester))) {

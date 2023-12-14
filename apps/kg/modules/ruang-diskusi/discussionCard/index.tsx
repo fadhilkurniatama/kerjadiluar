@@ -102,8 +102,8 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
         <section className="text-sm text-neutral-900 z-20">
           {hasImage && Array.isArray(imgSource) && (
             <ImagePreview
-              imgSource={imgSource}
-              alt={`imageby${userName}`}
+              imgSource={imgSource.map((image) => image.url)}
+              alt={`imageby ${userName}`}
               type={type}
             />
           )}

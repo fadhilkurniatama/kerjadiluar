@@ -32,7 +32,7 @@ export const ImagePreview: FC<TImagePreview> = ({ imgSource, alt, type }) => {
       ) : (
         Array.isArray(imgSource) && (
           <div className="flex flex-wrap my-3">
-            {imgSource.map((image: string, index: number) => (
+            {imgSource?.map((image: string, index: number) => (
               <div
                 key={index}
                 className="relative w-[45%] md:w-[30%] m-2 h-40 overflow-hidden rounded-md shadow-md"

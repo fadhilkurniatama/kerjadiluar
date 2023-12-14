@@ -17,13 +17,9 @@ export const validationSchemaPrivateInformation = z.object({
   university: z.string().optional(),
   major: z.string().optional(),
   semester: z.number().optional(),
-  province: z.string().min(1, { message: 'Provinsi harus diisi' }),
   province_id: z.string().min(1, { message: 'Provinsi harus diisi' }),
-  regency: z.string().min(1, { message: 'Kota harus diisi' }),
   regency_id: z.string().min(1, { message: 'Kota harus diisi' }),
-  district: z.string().min(1, { message: 'Kecamatan harus diisi' }),
   district_id: z.string().min(1, { message: 'Kecamatan harus diisi' }),
-  village: z.string().min(1, { message: 'Kelurahan harus diisi' }),
   village_id: z.string().min(1, { message: 'Kelurahan harus diisi' }),
   postal_code: z.string().min(1, { message: 'Kode pos harus diisi' }),
 });

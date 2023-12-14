@@ -21,24 +21,31 @@ import {
 } from '../../../hooks/administration/hook';
 import { useProfile } from '../../../hooks/profile/hook';
 import { optionsGender, optionsLastEducation } from '../constant';
-import { useGetProvince } from '../../../hooks/administrative/hook';
+import {
+  useGetDistrict,
+  useGetProvince,
+  useGetRegency,
+  useGetVillage,
+} from '../../../hooks/administrative/hook';
 
 export const PrivateInformation: FC = (): ReactElement => {
   type ValidationSchema = z.infer<typeof validationSchemaPrivateInformation>;
 
   const { setPrivateStatus, getPrivateStatus } = usePrivateInformationStatus();
   const { setAdministrationStatus } = useAdministrationStatus();
-  const { data: getProfil } = useProfile();
-  const getUserMe = getProfil?.data?.user;
   const { mutate } = usePrivateInformation();
+  const { data: getProfil } = useProfile();
   const { data: getAll } = useGetAllAdministration();
+  const { data: province } = useGetProvince();
+
+  const getUserMe = getProfil?.data?.user;
   const administrationData = getAll?.data?.biodata;
 
-  const { data: province } = useGetProvince();
   const {
     control,
     handleSubmit,
     formState: { isValid, errors },
+    watch,
     reset,
   } = useForm<ValidationSchema>({
     resolver: zodResolver(validationSchemaPrivateInformation),
@@ -56,13 +63,9 @@ export const PrivateInformation: FC = (): ReactElement => {
       major: '',
       semester: 0,
       identity_number: '',
-      province: '',
       province_id: '',
-      regency: '',
       regency_id: '',
-      district: '',
       district_id: '',
-      village: '',
       village_id: '',
       postal_code: '',
     },
@@ -106,12 +109,43 @@ export const PrivateInformation: FC = (): ReactElement => {
       );
     } catch (err) {
       setPrivateStatus(false);
+      console.log(err);
     }
   });
   useEffect(() => {
     reset(getUserMe);
     reset(administrationData);
   }, [reset, getUserMe, administrationData]);
+
+  const watchProvince = watch('province_id');
+  const watchRegency = watch('regency_id');
+  const watchDistrict = watch('district_id');
+
+  const optionsProvince = province?.data?.map((item) => ({
+    label: item.name,
+    value: item.code,
+  }));
+
+  const { data: regency } = useGetRegency(watchProvince);
+
+  const optionsRegency = regency?.data?.map((item) => ({
+    label: item.name,
+    value: item.code,
+  }));
+
+  const { data: district } = useGetDistrict(watchRegency);
+
+  const optionsDistrict = district?.data?.map((item) => ({
+    label: item.name,
+    value: item.code,
+  }));
+
+  const { data: village } = useGetVillage(watchDistrict);
+
+  const optionsVillage = village?.data?.map((item) => ({
+    label: item.name,
+    value: item.code,
+  }));
 
   return (
     <Accordion
@@ -167,13 +201,43 @@ export const PrivateInformation: FC = (): ReactElement => {
               <SelectField
                 control={control}
                 label="Provinsi"
-                name="province"
+                name="province_id"
                 placeholder="Pilih provinsi"
                 required={true}
-                options={optionsGender}
+                options={optionsProvince}
                 variant={'md'}
-                error={errors.province?.message}
+                error={errors.province_id ? 'Provinsi harus diisi' : ''}
                 styletext="!text-black text-[10px]"
+              />
+            </div>
+            <div className="form-label mb-3 ">
+              <SelectField
+                disabled={!watchRegency}
+                control={control}
+                label="Kelurahan"
+                name="district_id"
+                placeholder="Pilih kelurahan"
+                required={true}
+                options={optionsDistrict}
+                variant={'md'}
+                error={errors.district_id ? 'Kelurahan harus diisi' : ''}
+                styletext={`${
+                  !watchRegency ? '!text-grey-400' : ''
+                } !text-black text-[10px]`}
+              />
+            </div>
+            <div className="form-label mb-3">
+              <TextField
+                variant="md"
+                control={control}
+                className="outline outline-none focus:outline-none !border-2 !border-grey-200"
+                type="text"
+                label={'Kode Pos'}
+                name={'postal_code'}
+                placeholder={'Masukkan kode pos'}
+                required={true}
+                status={errors.postal_code ? 'error' : 'none'}
+                message={errors.postal_code ? 'Kode pos harus diisi' : ''}
               />
             </div>
             <div className="form-label mb-3">
@@ -234,7 +298,7 @@ export const PrivateInformation: FC = (): ReactElement => {
                 message={errors.identity_number?.message}
               />
             </div>
-            <div className="form-label mb-2">
+            <div className="form-label mb-3">
               <TextField
                 variant="md"
                 control={control}
@@ -248,7 +312,7 @@ export const PrivateInformation: FC = (): ReactElement => {
                 message={errors.phone_number?.message}
               />
             </div>
-            <div className="form-label mb-2">
+            <div className="form-label mb-3">
               <TextField
                 variant="md"
                 control={control}
@@ -260,6 +324,38 @@ export const PrivateInformation: FC = (): ReactElement => {
                 required={true}
                 status={errors.birthdate ? 'error' : 'none'}
                 message={errors.birthdate?.message}
+              />
+            </div>
+            <div className="form-label mb-3">
+              <SelectField
+                disabled={!watchProvince}
+                control={control}
+                label="Kota"
+                name="regency_id"
+                placeholder="Pilih Kota"
+                required={true}
+                options={optionsRegency}
+                variant={'md'}
+                error={errors.regency_id ? 'Kota harus diisi' : ''}
+                styletext={`${
+                  !watchRegency ? '!text-grey-400' : ''
+                } !text-black text-[10px]`}
+              />
+            </div>
+            <div className="form-label mb-3">
+              <SelectField
+                disabled={!watchDistrict}
+                control={control}
+                label="Kecamatan"
+                name="village_id"
+                placeholder="Pilih Kecamatan"
+                required={true}
+                options={optionsVillage}
+                variant={'md'}
+                error={errors.village_id ? 'Kecamatan harus diisi' : ''}
+                styletext={`${
+                  !watchRegency ? '!text-grey-400' : ''
+                } !text-black text-[10px]`}
               />
             </div>
             <div className="form-label mb-3">

@@ -18,7 +18,7 @@ export const SelectField = <T extends FieldValues>({
     <Listbox {...props} {...field}>
       <div className="flex flex-col gap-y-1 w-auto ">
         <Listbox.Label
-          className={` ${props.labelClassName} text-black font-bold
+          className={` ${props.labelClassName} text-black font-bold 
              ${
                variant === 'lg'
                  ? 'text-[18px] font-bold'
@@ -41,9 +41,13 @@ export const SelectField = <T extends FieldValues>({
           <Listbox.Button
             as="button"
             className={` ${props.className}
+            
               px-4 outline-none focus:outline-none w-full bg-white
               
-              ${props.disabled && `bg-neutral-100 ring-neutral-400`}
+              ${
+                props.disabled &&
+                `!border-neutral-100 ring-neutral-400 !bg-neutral-100 !cursor-not-allowed`
+              }
               ${props.success && `border-success-base border-[1px]`}
               ${props.error && `border-error-base border-[1px]`}
               ${props.warning && `border-warning-base border-[1px]`}

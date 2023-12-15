@@ -12,7 +12,7 @@ export type TDiscussinCardProps = {
   children?: ReactNode;
   id: string;
   isLiked?: boolean;
-  discussionId?: string;
+  discussionId: string;
   session?: string;
   commentId?: string;
 };

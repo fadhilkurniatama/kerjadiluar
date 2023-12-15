@@ -103,23 +103,20 @@ export const CommentInput: FC<TCommentInputProps> = ({
       type === 'comment'
         ? mutate(tempData, {
             onSuccess: () => {
-              queryClient.invalidateQueries(['get-all-comment', id]);
-              toast.success('Berhasil Membuat Komentar');
-              reset({ content: '', image: undefined });
+              queryClient.invalidateQueries(['comment-get-by-id', id]);
               reset();
-              console.log('data', data);
+              toast.success('Berhasil Membuat Komentar');
               setIsImageOpen(false);
             },
           })
         : mutateReply(tempData, {
             onSuccess: () => {
               queryClient.invalidateQueries([
-                'get-all-replies',
+                'comment-get-by-id',
                 discussion_id,
-                id,
               ]);
-              toast.success('Berhasil Membuat Balasan');
-              reset({ content: '', image: undefined });
+              reset();
+              toast.success('Berhasil Membuat Komentar');
               setIsImageOpen(false);
             },
           });

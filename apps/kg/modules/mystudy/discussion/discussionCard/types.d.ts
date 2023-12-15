@@ -14,4 +14,5 @@ export type TDiscussinCardProps = {
   isLiked?: boolean;
   discussionId?: string;
   session?: string;
+  commentId?: string;
 };

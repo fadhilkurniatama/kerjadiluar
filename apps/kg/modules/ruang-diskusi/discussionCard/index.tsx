@@ -28,14 +28,18 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
   option,
   id,
   isLiked,
+  commentId,
   discussionId,
 }) => {
   const queryClient = useQueryClient();
   const { mutate, isSuccess } = useLikeDiscussion(id as string);
   const { mutate: mutateLikeComment, isSuccess: isSuccessLikeComment } =
     useLikeComment(id as string);
-  const { mutate: mutateLikeReply, isSuccess: isSuccessLikeReply } =
-    useLikeReply(id as string);
+  const {
+    mutate: mutateLikeReply,
+    isLoading: isLoadingLikeReply,
+    isSuccess: isSuccessLikeReply,
+  } = useLikeReply(id as string);
 
   const handleSubmit = async () => {
     type === 'post'
@@ -52,7 +56,11 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
         })
       : mutateLikeReply({
           onSuccess: () => {
-            queryClient.invalidateQueries(['comment-get-by-id', discussionId]);
+            queryClient.invalidateQueries([
+              'get-all-replies',
+              discussionId,
+              id,
+            ]);
           },
         });
   };
@@ -63,6 +71,11 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
 
   if (isSuccessLikeComment) {
     queryClient.invalidateQueries(['get-all-comment', discussionId]);
+  }
+
+  if (isSuccessLikeReply) {
+    queryClient.invalidateQueries(['get-all-replies', discussionId, commentId]);
+    // console.log(discussionId, id);
   }
 
   const [isCommentOpen, setCommentOpen] = useState(false);

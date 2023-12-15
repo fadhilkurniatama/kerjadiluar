@@ -47,13 +47,14 @@ export const ReplySection: FC<TReplyProps> = ({
               isLiked={comment.is_liked}
               discussionId={id}
               // time={`${daysAgo(comment.created_at)} Hari yang lalu`}
-              type="comment"
+              type="reply"
               userName={comment.author.full_name}
               text={comment.content}
               imgSource={comment.image}
+              commentId={comment_id}
               option={
                 <DiscussionPostOption
-                  type="comment"
+                  type="reply"
                   author_id={comment.user_id}
                   id={comment.id}
                   comment_id=""

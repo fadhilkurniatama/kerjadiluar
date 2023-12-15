@@ -144,6 +144,7 @@ export const DiscussionContent: FC = (): ReactElement => {
                 // time={`${daysAgo(discussion.created_at)} Hari yang lalu`}
                 userName={discussion.author.full_name}
                 // title={discussion.title}
+                discussionId={discussion.id}
                 text={discussion.content}
                 id={discussion.id}
                 option={

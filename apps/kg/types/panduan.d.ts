@@ -1,3 +1,4 @@
+import { TMetaResponse, TMetaResponseSingle } from "@kampus-gratis/utils";
 import { StaticImageData } from "next/image";
 import { ReactNode } from "react";
 
@@ -15,11 +16,27 @@ export type DictionaryType = {
   slug?: string;
 };
 
+// export type bookGuideType = {
+//   title?: string;
+//   img?: string;
+//   href?: string;
+// };
+
 export type bookGuideType = {
-  title?: string;
-  img?: string;
-  href?: string;
-};
+  id: string
+  title: string
+  description: string
+  created_at: string
+  updated_at: string
+}
+
+export type detailBookGuideType = {
+  id: string
+  title: string
+  description: string
+  created_at: string
+  updated_at: string
+}
 
 export type globalPanduanType = {
   id?: string;
@@ -61,6 +78,15 @@ export type videoDetailGuideTypes =  {
   updated_at: string
 }
 
+
+
+export type TBookGuidesResponse = TMetaResponse<bookGuideType>
+export type TBookGuidesDetailResponse = TMetaResponseSingle<detailBookGuideType>
+
+export type TuseBukuPanduan = {
+  getBookData: TBookGuidesResponse;
+  setBookData: (val: TBookGuidesResponse) => void;
+}
 
 export type TuseVideoPanduan = {
   getVideoData: videoGuideTypesResponse;

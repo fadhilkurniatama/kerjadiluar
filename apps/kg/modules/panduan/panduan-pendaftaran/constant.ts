@@ -12,8 +12,8 @@ export const guideRegistrationBreadCumbs = [
       link: "/panduan/buku-panduan",
     },
     {
-      name: "Panduan Pendafataran",
-      link: "/panduan/buku-panduan/panduan-pendaftaran",
+      name: "Detail Panduan",
+      link: "/panduan/buku-panduan",
     },
   ];
   

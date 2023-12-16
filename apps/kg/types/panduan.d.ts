@@ -9,12 +9,21 @@ import { ReactNode } from "react";
 //   imgVideo?: ReactNode | string;
 // };
 
-export type DictionaryType = {
-  id?: string;
-  title?: string;
-  description?: string;
-  slug?: string;
+export type dictionaryType = {
+  id: string
+  title: string
+  description: string
+  created_at: string
+  updated_at: string
 };
+
+export type detailDictionaryType = {
+  id: string
+  title: string
+  description: string
+  created_at: string
+  updated_at: string
+}
 
 // export type bookGuideType = {
 //   title?: string;
@@ -83,6 +92,9 @@ export type videoDetailGuideTypes =  {
 export type TBookGuidesResponse = TMetaResponse<bookGuideType>
 export type TBookGuidesDetailResponse = TMetaResponseSingle<detailBookGuideType>
 
+export type TDictionariesResponse = TMetaResponse<dictionaryType>
+export type TDictionariesDetailResponse = TMetaResponseSingle<detailDictionaryType>
+
 export type TuseBukuPanduan = {
   getBookData: TBookGuidesResponse;
   setBookData: (val: TBookGuidesResponse) => void;
@@ -91,6 +103,11 @@ export type TuseBukuPanduan = {
 export type TuseVideoPanduan = {
   getVideoData: videoGuideTypesResponse;
   setVideoData: (val: videoGuideTypesResponse) => void;
+}
+
+export type TuseKamusPanduan = {
+  getDictionariesData: TDictionariesResponse;
+  setDictionariesData: (val: TDictionariesResponse) => void;
 }
 
 export type TuseDetailVideoPanduan = {

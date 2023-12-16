@@ -1,16 +1,11 @@
 "use client"
 
-import { videoGuideState } from "../../recoil/atoms/video-panduan";
 import { bookGuideState } from "../../recoil/atoms/buku-panduan";
-import { TBookGuidesDetailResponse, TBookGuidesResponse, TuseBukuPanduan, bookGuideType, videoGuideTypesResponse } from "../../types/panduan";
+import { TBookGuidesDetailResponse, TBookGuidesResponse, TDictionariesDetailResponse, TDictionariesResponse, TuseBukuPanduan, TuseKamusPanduan} from "../../types/panduan";
 import { useRecoilState } from "recoil";
 import { UseQueryResult, useQuery } from "@tanstack/react-query";
-import { detailPanduanBukuGetRequest, panduanBukuGetRequest } from "./request";
-
-type GuideBook = {
-    setGuideVideo: (val: Array<bookGuideType>) => void;
-    getGuideVideo: Array<bookGuideType>;
-  };
+import { detailDictionaryGetRequest, detailPanduanBukuGetRequest, dictionaryGetRequest, panduanBukuGetRequest } from "./request";
+import { dictionaryState } from "../../recoil/atoms/kamus-kampus-gratis";
 
   export const useGetBukuPanduan = (
     ): UseQueryResult<TBookGuidesResponse> =>
@@ -34,3 +29,27 @@ type GuideBook = {
         queryKey: ['detail-panduan-book-get'],
         queryFn: async () => await detailPanduanBukuGetRequest(id),
       });
+
+
+      export const useGetDictionary = (
+        ): UseQueryResult<TBookGuidesResponse> =>
+          useQuery({
+            queryKey: ['panduan-kamus-get'],
+            queryFn: async () => await dictionaryGetRequest(),
+          });
+    
+      export const useDictionary = (): TuseKamusPanduan => {
+        const [get, set] = useRecoilState(dictionaryState);
+        return {
+          setDictionariesData: (val: TDictionariesResponse) => set(val),
+          getDictionariesData: get,
+        };
+      }; 
+
+      export const useGetDetailDictionary = (
+        id: string
+        ): UseQueryResult<TDictionariesDetailResponse> =>
+          useQuery({
+            queryKey: ['detail-panduan-dictionary-get'],
+            queryFn: async () => await detailDictionaryGetRequest(id),
+          });

@@ -25,8 +25,8 @@ export const ContentSection = (): ReactElement => {
 
   // const getSemuaBook = useRecoilValue(filterPanduanBook);
   return (
-    <div className="w-full px-6 md:px-8 lg:px-20 max-w-[1440px] mx-auto">
-      <div className="md:mt-8 mb-[54px] bg-[#F5F5F5] p-4">
+    <div className="w-full md:px-14 2xl:px-0 max-w-[1440px] mx-auto">
+      <div className="md:mt-8 mb-[54px] bg-[#F5F5F5] p-4 rounded-md w-full">
         {bookDataFilter?.length > 0 ? (
           bookDataFilter?.map((item, index) => (
             <Link key={index} href={`/panduan/buku-panduan/${item.id}`}>

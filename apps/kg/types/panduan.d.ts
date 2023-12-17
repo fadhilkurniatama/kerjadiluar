@@ -87,6 +87,13 @@ export type videoDetailGuideTypes =  {
   updated_at: string
 }
 
+export type TFaqItem = {
+  id: string
+  title: string
+  content: string
+  created_at: string
+  updated_at: string
+}
 
 
 export type TBookGuidesResponse = TMetaResponse<bookGuideType>
@@ -94,6 +101,8 @@ export type TBookGuidesDetailResponse = TMetaResponseSingle<detailBookGuideType>
 
 export type TDictionariesResponse = TMetaResponse<dictionaryType>
 export type TDictionariesDetailResponse = TMetaResponseSingle<detailDictionaryType>
+
+export type TFaqResponse = TMetaResponse<TFaqItem>
 
 export type TuseBukuPanduan = {
   getBookData: TBookGuidesResponse;

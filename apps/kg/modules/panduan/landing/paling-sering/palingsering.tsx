@@ -1,26 +1,52 @@
-import Link from "next/link";
-import { FC, ReactElement } from "react";
-import { dummyTopik } from "./constant";
-
+import { FC, ReactElement } from 'react';
+import { Disclosure } from '@headlessui/react';
+import { RiArrowUpSLine } from 'react-icons/ri';
+import { useGetFaq } from '../../../../hooks/panduan/hooks';
+import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 
 export const PalingSeringSection: FC = (): ReactElement => {
+  const { data, isLoading } = useGetFaq();
+
+  const faqData = data?.data;
+
+  if (isLoading) {
+    return <LoadingSpinner />;
+  }
+
   return (
-    <section className="flex flex-col items-center bg-[#106FA4]/5  w-full ">
+    <section className="flex flex-col items-center bg-[#106FA4]/5 w-full pb-8">
       <div className=" py-8 flex flex-col items-center">
-        <h1 className="text-[24px] text-slate-800 text-center dark:text-white mb-4 font-bold">
+        <h1 className="text-[24px] text-slate-800 text-center dark:text-white font-bold">
           Paling sering ditanyakan
         </h1>
       </div>
-      <div className="flex lg:w-[1000px] md:w-[800px] w-full px-4 flex-wrap items-center justify-center  mb-[50px] gap-4">
-        {dummyTopik.map((item, index) => {
-          return (
-            <Link href={item.href} key={index}>
-              <div className="lg:col-span-4 w-full px-2 md:w-[271px] h-[44px] bg-[#FFFf] dark:bg-[#232529] rounded-[8px] flex items-center justify-center">
-                <h1 className="text-[12px] md:text-[14px]">{item.title}</h1>
-              </div>
-            </Link>
-          );
-        })}
+
+      <div className="lg:px-16 px-4 md:px-8 w-full">
+        {faqData?.length ? (
+          faqData.map((item, index) => (
+            <div key={index} className="my-2">
+              <Disclosure>
+                {({ open }) => (
+                  <>
+                    <Disclosure.Button className="flex w-full justify-between bg-transparent p-4 text-left text-sm md:text-base font-medium text-black border-b-2">
+                      <span>{item.title}</span>
+                      <RiArrowUpSLine
+                        className={`${
+                          open ? 'rotate-180 transform' : ''
+                        } h-5 w-5 text-black`}
+                      />
+                    </Disclosure.Button>
+                    <Disclosure.Panel className="px-4 pb-2 pt-4 text-sm md:text-base text-gray-500">
+                      <p>{item.content}</p>
+                    </Disclosure.Panel>
+                  </>
+                )}
+              </Disclosure>
+            </div>
+          ))
+        ) : (
+          <p>Tidak Ada Data</p>
+        )}
       </div>
     </section>
   );

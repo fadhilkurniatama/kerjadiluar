@@ -1,5 +1,5 @@
 import { api } from '../../config/api/apiConfig';
-import { TBookGuidesDetailResponse, TBookGuidesResponse, TDictionariesDetailResponse, TDictionariesResponse } from "../../types/panduan";
+import { TBookGuidesDetailResponse, TBookGuidesResponse, TDictionariesDetailResponse, TDictionariesResponse, TFaqResponse } from "../../types/panduan";
 
 export const panduanBukuGetRequest =
   async (): Promise<TBookGuidesResponse> => {
@@ -27,6 +27,13 @@ export const panduanBukuGetRequest =
     id: string
   ): Promise<TDictionariesDetailResponse> => {
     const { data } = await api.get(`v1/guides/dictionaries/${id}`);
+
+    return data;
+  };
+
+  export const faqGetRequest =
+  async (): Promise<TFaqResponse> => {
+    const { data } = await api.get(`v1/guides/frequently-asked-questions`);
 
     return data;
   };

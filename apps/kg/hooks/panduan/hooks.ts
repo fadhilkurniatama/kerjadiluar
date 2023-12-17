@@ -1,10 +1,10 @@
 "use client"
 
 import { bookGuideState } from "../../recoil/atoms/buku-panduan";
-import { TBookGuidesDetailResponse, TBookGuidesResponse, TDictionariesDetailResponse, TDictionariesResponse, TuseBukuPanduan, TuseKamusPanduan} from "../../types/panduan";
+import { TBookGuidesDetailResponse, TBookGuidesResponse, TDictionariesDetailResponse, TDictionariesResponse, TFaqResponse, TuseBukuPanduan, TuseKamusPanduan} from "../../types/panduan";
 import { useRecoilState } from "recoil";
 import { UseQueryResult, useQuery } from "@tanstack/react-query";
-import { detailDictionaryGetRequest, detailPanduanBukuGetRequest, dictionaryGetRequest, panduanBukuGetRequest } from "./request";
+import { detailDictionaryGetRequest, detailPanduanBukuGetRequest, dictionaryGetRequest, faqGetRequest, panduanBukuGetRequest } from "./request";
 import { dictionaryState } from "../../recoil/atoms/kamus-kampus-gratis";
 
   export const useGetBukuPanduan = (
@@ -53,3 +53,10 @@ import { dictionaryState } from "../../recoil/atoms/kamus-kampus-gratis";
             queryKey: ['detail-panduan-dictionary-get'],
             queryFn: async () => await detailDictionaryGetRequest(id),
           });
+
+          export const useGetFaq = (
+            ): UseQueryResult<TFaqResponse> =>
+              useQuery({
+                queryKey: ['faq-get'],
+                queryFn: async () => await faqGetRequest(),
+              });

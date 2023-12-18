@@ -81,7 +81,6 @@ export const DiscussionPostOption: FC<TSelectedOptionId> = ({
 
   const setSeletedOption = useSetRecoilState(selectedOption);
   const setOptionOpen = useSetRecoilState(isModalOpen);
-  const setSelectedPosId = useSetRecoilState(selectedPostId);
   const setSelectedCommentId = useSetRecoilState(selectedCommentId);
   const setSelectedReplyId = useSetRecoilState(selectedReplyId);
   const setSelectedDiscussionId = useSetRecoilState(selectedDiscussionId);
@@ -117,17 +116,6 @@ export const DiscussionPostOption: FC<TSelectedOptionId> = ({
                   'flex gap-3 items-center px-4 py-3 cursor-pointer  hover:bg-neutral-100 transition-all duration-300 ease-in-out'
                 }
                 onClick={() => {
-                  // {
-                  //   option === 'editComment' || option === 'editReply'
-                  //     ? setSelectedPosId(discussion_id)
-                  //     : setSelectedPosId(id);
-                  // }
-                  // {
-                  //   option === 'editReply'
-                  //     ? setSelectedCommentId(comment_id)
-                  //     : setSelectedCommentId(id);
-                  // }
-                  console.log('comment_id', comment_id);
                   setSelectedReplyId(reply_id);
                   setSeletedOption(option);
                   setSelectedDiscussionId(discussion_id);

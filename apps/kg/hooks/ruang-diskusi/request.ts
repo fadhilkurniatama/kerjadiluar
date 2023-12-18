@@ -157,12 +157,13 @@ export const CreateComment = async (
 };
 
 export const UpdateComment = async (
+  discussion_id: string,
   id: string,
   payload: TCommentsPayload
 ): Promise<TCommentsPayload> => {
   const { data } = await api({
     method: 'put',
-    url: `${DISCUSSION_COMMENT}/${id}`,
+    url: `/v2/discussions/${discussion_id}/comments/${id}`,
     headers: {
       'Content-Type': 'multipart/form-data',
     },

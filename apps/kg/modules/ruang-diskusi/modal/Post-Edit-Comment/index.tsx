@@ -14,6 +14,7 @@ import { useRecoilValue, useSetRecoilState } from 'recoil';
 import {
   isModalOpen,
   selectedCommentId,
+  selectedDiscussionId,
   selectedPostId,
   selectedReplyId,
 } from '../../store';
@@ -41,7 +42,7 @@ type ImagesError = {
 export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
   type,
 }): ReactElement => {
-  const getSelectedPostId = useRecoilValue(selectedPostId);
+  const getSelectedPostId = useRecoilValue(selectedDiscussionId);
   const getSelectedCommentId = useRecoilValue(selectedCommentId);
   const getSelectedReplyId = useRecoilValue(selectedReplyId);
 
@@ -69,7 +70,10 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
     undefined,
   ];
 
-  const { mutate, isLoading } = useUpdateComment(getSelectedCommentId);
+  const { mutate, isLoading } = useUpdateComment(
+    getSelectedPostId,
+    getSelectedCommentId
+  );
   const { mutate: mutateReply, isLoading: isLoadingReply } =
     useUpdateReply(getSelectedReplyId);
 

@@ -11,7 +11,12 @@ import {
 import { RxCross1 } from 'react-icons/rx';
 import { RiSendPlaneFill } from 'react-icons/ri';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
-import { isModalOpen, selectedCommentId, selectedPostId } from '../../store';
+import {
+  isModalOpen,
+  selectedCommentId,
+  selectedDiscussionId,
+  selectedPostId,
+} from '../../store';
 import Image from 'next/image';
 import {
   useUpdateDiscussion,
@@ -32,7 +37,7 @@ type ImagesError = {
 }[];
 
 export const PostEditModal: FC = (): ReactElement => {
-  const getSelectedPostId = useRecoilValue(selectedPostId);
+  const getSelectedPostId = useRecoilValue(selectedDiscussionId);
   const queryClient = useQueryClient();
   const [deletedImages, setDeletedImages] = useState<number[]>([]);
 
@@ -48,7 +53,6 @@ export const PostEditModal: FC = (): ReactElement => {
     'video/mp4',
   ];
   const { mutate, isLoading } = useUpdateDiscussion(getSelectedPostId);
-  const { mutate: mutateComment } = useUpdateComment(getSelectedPostId);
 
   const [isEdit, setIsEdit] = useState(false);
   const setOptionOpen = useSetRecoilState(isModalOpen);

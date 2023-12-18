@@ -51,9 +51,6 @@ export const DeleteConfirmationModal: FC<TDeleteConfirmationProps> = ({
     });
   };
 
-  console.log('getSelectedDiscussionId', getSelectedDiscussionId);
-  console.log('getSelectedCommentId', getSelectedCommentId);
-  console.log('getSelectedReplyId', getSelectedReplyId);
   const handleSubmitComment = async () => {
     await mutateComment(
       { discussion_id: getSelectedDiscussionId, id: getSelectedCommentId },

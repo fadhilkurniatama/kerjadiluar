@@ -1,5 +1,5 @@
 export type TSelectedOptionId = {
-  id: string;
+  reply_id: string;
   author_id: string;
   type: string;
   discussion_id: string;

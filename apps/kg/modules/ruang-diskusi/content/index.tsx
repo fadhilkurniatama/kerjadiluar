@@ -150,7 +150,7 @@ export const DiscussionContent: FC = (): ReactElement => {
                 option={
                   <DiscussionPostOption
                     discussion_id={discussion.id}
-                    id={discussion.id as unknown as string}
+                    reply_id=""
                     author_id={discussion.author.id}
                     comment_id=""
                     type="discussion"

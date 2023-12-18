@@ -219,11 +219,12 @@ export const useUpdateReply = (
 export const useDeleteReply = (): UseMutationResult<
   TCommentResponse,
   TMetaErrorResponse,
-  string
+  { discussion_id: string; comment_id: string; id: string }
 > => {
   return useMutation({
     mutationKey: ['delete-reply'],
-    mutationFn: async (id: string) => await DeleteReply(id),
+    mutationFn: async ({ discussion_id, comment_id, id }) =>
+      await DeleteReply(discussion_id, comment_id, id),
   });
 };
 

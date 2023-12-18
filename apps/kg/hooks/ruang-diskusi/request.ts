@@ -242,10 +242,14 @@ export const UpdateReply = async (
   return data;
 };
 
-export const DeleteReply = async (id: string): Promise<TCommentResponse> => {
+export const DeleteReply = async (
+  discussion_id: string,
+  comment_id: string,
+  id: string
+): Promise<TCommentResponse> => {
   const { data } = await api({
     method: 'delete',
-    url: `${DISCUSSION_REPLY}/${id}`,
+    url: `/v2/discussions/${discussion_id}/comments/${comment_id}/replies/${id}`,
     headers: {
       'Content-Type': 'application/json',
     },

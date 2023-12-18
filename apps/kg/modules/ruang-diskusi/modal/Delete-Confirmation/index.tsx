@@ -9,15 +9,23 @@ import {
   useDeleteDiscussion,
   useDeleteReply,
 } from '../../../../hooks/ruang-diskusi/hooks';
-import { isModalOpen, selectedDiscussionId, selectedPostId } from '../../store';
+import {
+  isModalOpen,
+  selectedCommentId,
+  selectedDiscussionId,
+  selectedPostId,
+  selectedReplyId,
+} from '../../store';
 import { TDeleteConfirmationProps } from './types';
 
 export const DeleteConfirmationModal: FC<TDeleteConfirmationProps> = ({
   type,
 }): ReactElement => {
   const setOptionOpen = useSetRecoilState(isModalOpen);
-  const getSeletedPostId = useRecoilValue(selectedPostId);
-  const getSeletedDiscussionId = useRecoilValue(selectedDiscussionId);
+  const getSelectedPostId = useRecoilValue(selectedPostId);
+  const getSelectedDiscussionId = useRecoilValue(selectedDiscussionId);
+  const getSelectedCommentId = useRecoilValue(selectedCommentId);
+  const getSelectedReplyId = useRecoilValue(selectedReplyId);
   const queryClient = useQueryClient();
   const { mutate, isLoading, isSuccess } = useDeleteDiscussion();
 
@@ -34,7 +42,7 @@ export const DeleteConfirmationModal: FC<TDeleteConfirmationProps> = ({
   } = useDeleteReply();
 
   const handleSubmit = async () => {
-    await mutate(getSeletedPostId, {
+    await mutate(getSelectedDiscussionId, {
       onSuccess: () => {
         queryClient.invalidateQueries(['get-all-discussion']);
         setOptionOpen(false);
@@ -43,18 +51,21 @@ export const DeleteConfirmationModal: FC<TDeleteConfirmationProps> = ({
     });
   };
 
+  console.log('getSelectedDiscussionId', getSelectedDiscussionId);
+  console.log('getSelectedCommentId', getSelectedCommentId);
+  console.log('getSelectedReplyId', getSelectedReplyId);
   const handleSubmitComment = async () => {
     await mutateComment(
-      { discussion_id: getSeletedDiscussionId, id: getSeletedPostId },
+      { discussion_id: getSelectedDiscussionId, id: getSelectedCommentId },
       {
         onSuccess: () => {
           queryClient.invalidateQueries([
             'get-all-comment',
-            getSeletedDiscussionId,
+            getSelectedDiscussionId,
           ]);
           queryClient.invalidateQueries([
             'comment-get-by-id',
-            getSeletedDiscussionId,
+            getSelectedDiscussionId,
           ]);
 
           setOptionOpen(false);
@@ -65,16 +76,24 @@ export const DeleteConfirmationModal: FC<TDeleteConfirmationProps> = ({
   };
 
   const handleSubmitReply = async () => {
-    await mutateReply(getSeletedPostId, {
-      onSuccess: () => {
-        queryClient.invalidateQueries([
-          'comment-get-by-id',
-          getSeletedDiscussionId,
-        ]);
-        setOptionOpen(false);
-        toast.success('Komentar Berhasil Dihapus');
+    await mutateReply(
+      {
+        discussion_id: getSelectedDiscussionId,
+        comment_id: getSelectedCommentId,
+        id: getSelectedReplyId,
       },
-    });
+      {
+        onSuccess: () => {
+          queryClient.invalidateQueries([
+            'get-all-replies',
+            getSelectedDiscussionId,
+            getSelectedCommentId,
+          ]);
+          setOptionOpen(false);
+          toast.success('Komentar Berhasil Dihapus');
+        },
+      }
+    );
   };
 
   return (

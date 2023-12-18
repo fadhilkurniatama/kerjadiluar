@@ -39,7 +39,6 @@ export const PostEditModal: FC = (): ReactElement => {
   type ValidationSchema = z.infer<typeof validationSchema>;
   const { data } = useGetCommentById(getSelectedPostId as string);
   const discussionData = data?.data;
-
   const MAX_FILE_SIZE = 3 * 1024 * 1024;
   const ACCEPTED_MEDIA_TYPES = [
     'image/jpeg',
@@ -133,6 +132,10 @@ export const PostEditModal: FC = (): ReactElement => {
     }
   });
 
+  useEffect(() => {
+    discussionData && setValue('content', discussionData.content);
+  }, [discussionData]);
+
   return (
     <section className="bg-neutral-50 min-w-[200px] w-[500px] p-3 md:p-5">
       <header className="flex justify-center border-b-[0.5px] pt-2 pb-4 border-neutral-300  relative">
@@ -187,58 +190,63 @@ export const PostEditModal: FC = (): ReactElement => {
                     <IoAddCircleOutline size={20} />{' '}
                     <span>Tambah foto/video</span>
                   </div>
-                  {data?.data?.images.map((image: string, key: number) => (
-                    <div key={key} className="relative">
-                      {deletedImages.includes(key) ? null : (
-                        <div className="relative w-full h-32 my-2 overflow-hidden rounded-lg shadow-md">
-                          <Image
-                            src={image}
-                            alt="image"
-                            width={0}
-                            height={0}
-                            sizes="100vw"
-                            fill={true}
-                            style={{ objectFit: 'cover' }}
-                          />
-                        </div>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteImage(image)}
-                        className="absolute top-2 right-2 p-1 bg-white rounded-full cursor-pointer"
-                      >
-                        <AiOutlineCloseCircle color="#e63a3a" size={20} />{' '}
-                      </button>
-                    </div>
-                  ))}
+                  {data?.data?.images.map(
+                    (image: { id: string; url: string }, key: number) => (
+                      <div key={key} className="relative">
+                        {deletedImages.includes(key) ? null : (
+                          <div className="relative w-full h-32 my-2 overflow-hidden rounded-lg shadow-md">
+                            <Image
+                              src={image.url}
+                              alt="image"
+                              width={0}
+                              height={0}
+                              sizes="100vw"
+                              fill={true}
+                              style={{ objectFit: 'cover' }}
+                            />
+                          </div>
+                        )}
+
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteImage(image.url)}
+                          className="absolute top-2 right-2 p-1 bg-white rounded-full cursor-pointer"
+                        >
+                          <AiOutlineCloseCircle color="#e63a3a" size={20} />{' '}
+                        </button>
+                      </div>
+                    )
+                  )}
                 </div>
               ) : isEdit && data?.data?.images ? (
                 <div className="w-full">
-                  {data?.data?.images.map((image: string, key: number) => (
-                    <div key={key} className="relative m-2">
-                      {deletedImages.includes(key) ? null : (
-                        <div className="relative w-full h-32 overflow-hidden rounded-lg shadow-md">
-                          <Image
-                            src={image}
-                            alt="image"
-                            width={0}
-                            height={0}
-                            sizes="100vw"
-                            fill={true}
-                            style={{ objectFit: 'cover' }}
-                          />
-                        </div>
-                      )}
+                  {data?.data?.images.map(
+                    (image: { id: string; url: string }, key: number) => (
+                      <div key={key} className="relative m-2">
+                        {deletedImages.includes(key) ? null : (
+                          <div className="relative w-full h-32 overflow-hidden rounded-lg shadow-md">
+                            <Image
+                              src={image.url}
+                              alt="image"
+                              width={0}
+                              height={0}
+                              sizes="100vw"
+                              fill={true}
+                              style={{ objectFit: 'cover' }}
+                            />
+                          </div>
+                        )}
 
-                      <button
-                        type="button"
-                        className="absolute top-2 right-2 p-1 bg-white rounded-full cursor-pointer"
-                        onClick={() => handleDeleteImage(image)}
-                      >
-                        <AiOutlineCloseCircle color="#e63a3a" size={20} />{' '}
-                      </button>
-                    </div>
-                  ))}
+                        <button
+                          type="button"
+                          className="absolute top-2 right-2 p-1 bg-white rounded-full cursor-pointer"
+                          onClick={() => handleDeleteImage(image.url)}
+                        >
+                          <AiOutlineCloseCircle color="#e63a3a" size={20} />{' '}
+                        </button>
+                      </div>
+                    )
+                  )}
                   <DraggableImageInput
                     className="border-none min-h-[80px]"
                     name={'images'}

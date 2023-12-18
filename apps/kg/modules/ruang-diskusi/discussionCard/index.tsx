@@ -12,6 +12,7 @@ import {
 } from '../../../hooks/ruang-diskusi/hooks';
 import { CommentInput } from '../commentInput';
 import { ImagePreview } from '../../../components/ruang-diskusi/imagePreview';
+import { toast } from 'react-toastify';
 
 export const DiscussionCard: FC<TDiscussinCardProps> = ({
   avatar,
@@ -27,31 +28,39 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
   option,
   id,
   isLiked,
+  commentId,
   discussionId,
 }) => {
   const queryClient = useQueryClient();
   const { mutate, isSuccess } = useLikeDiscussion(id as string);
   const { mutate: mutateLikeComment, isSuccess: isSuccessLikeComment } =
     useLikeComment(id as string);
-  const { mutate: mutateLikeReply, isSuccess: isSuccessLikeReply } =
-    useLikeReply(id as string);
+  const {
+    mutate: mutateLikeReply,
+    isLoading: isLoadingLikeReply,
+    isSuccess: isSuccessLikeReply,
+  } = useLikeReply(id as string);
 
   const handleSubmit = async () => {
     type === 'post'
-      ? await mutate({
-          onSuccess: async () => {
+      ? mutate({
+          onSuccess: () => {
             queryClient.invalidateQueries(['get-all-discussion']);
           },
         })
       : type === 'comment'
-      ? await mutateLikeComment({
-          onSuccess: async () => {
-            queryClient.invalidateQueries(['comment-get-by-id', discussionId]);
+      ? mutateLikeComment({
+          onSuccess: () => {
+            queryClient.invalidateQueries(['get-all-comment', discussionId]);
           },
         })
-      : await mutateLikeReply({
-          onSuccess: async () => {
-            queryClient.invalidateQueries(['comment-get-by-id', discussionId]);
+      : mutateLikeReply({
+          onSuccess: () => {
+            queryClient.invalidateQueries([
+              'get-all-replies',
+              discussionId,
+              id,
+            ]);
           },
         });
   };
@@ -60,8 +69,13 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
     queryClient.invalidateQueries(['get-all-discussion']);
   }
 
-  if (isSuccessLikeComment || isSuccessLikeReply) {
-    queryClient.invalidateQueries(['comment-get-by-id', discussionId]);
+  if (isSuccessLikeComment) {
+    queryClient.invalidateQueries(['get-all-comment', discussionId]);
+  }
+
+  if (isSuccessLikeReply) {
+    queryClient.invalidateQueries(['get-all-replies', discussionId, commentId]);
+    // console.log(discussionId, id);
   }
 
   const [isCommentOpen, setCommentOpen] = useState(false);

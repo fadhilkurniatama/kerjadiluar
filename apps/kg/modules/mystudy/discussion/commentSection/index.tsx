@@ -39,7 +39,7 @@ export const CommentSection: FC<TCommentProps> = ({ id }): ReactElement => {
               countLikes={comment.likes}
               time={comment.time_elapsed}
               id={comment.id}
-              isLiked={comment.isLiked}
+              isLiked={comment.is_liked}
               discussionId={id}
               title={data?.data.title}
               // time={`${daysAgo(comment.created_at)} Hari yang lalu`}

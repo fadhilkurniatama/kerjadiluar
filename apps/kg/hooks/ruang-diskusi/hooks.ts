@@ -35,6 +35,7 @@ import {
   getDisscussionRequest,
 } from './request';
 import { TMetaErrorResponse, TMetaResponseSingle } from '@kampus-gratis/utils';
+import { comment } from 'postcss';
 
 export const useGetAllDiscussion = (
   limit: string,
@@ -188,15 +189,16 @@ export const useReportComment = (
 };
 
 export const useCreateReply = (
-  id: string
+  id: string,
+  comment_id: string
 ): UseMutationResult<
   TCommentResponse,
   TMetaErrorResponse,
   TCommentsPayload
 > => {
   return useMutation({
-    mutationKey: ['create-reply', id],
-    mutationFn: async (payload) => await CreateReply(id, payload),
+    mutationKey: ['create-reply', id, comment_id],
+    mutationFn: async (payload) => await CreateReply(id, comment_id, payload),
   });
 };
 

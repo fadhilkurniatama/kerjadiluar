@@ -18,7 +18,7 @@ import { toast } from 'react-toastify';
 type TCommentInputProps = {
   id: string;
   type: string;
-  discussion_id?: string;
+  discussion_id: string;
 };
 
 type ImagesError = {
@@ -36,7 +36,7 @@ export const CommentInput: FC<TCommentInputProps> = ({
     mutate: mutateReply,
     isLoading: isLoadingReply,
     isSuccess: isSuccessReply,
-  } = useCreateReply(id);
+  } = useCreateReply(discussion_id, id);
 
   const [isImageOpen, setIsImageOpen] = useRecoilState(isImageInputOpen);
   const setSelectedPosId = useSetRecoilState(selectedPostId);

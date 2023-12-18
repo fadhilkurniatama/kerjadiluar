@@ -30,6 +30,7 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
   isLiked,
   discussionId,
   session,
+  commentId,
 }) => {
   const queryClient = useQueryClient();
   const { mutate, isSuccess } = useLikeDiscussion(id as string);
@@ -63,8 +64,13 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
     queryClient.invalidateQueries(['get-all-discussion']);
   }
 
-  if (isSuccessLikeComment || isSuccessLikeReply) {
-    queryClient.invalidateQueries(['comment-get-by-id', discussionId]);
+  if (isSuccessLikeComment) {
+    queryClient.invalidateQueries(['get-all-comment', discussionId]);
+  }
+
+  if (isSuccessLikeReply) {
+    queryClient.invalidateQueries(['get-all-replies', discussionId, commentId]);
+    // console.log(discussionId, id);
   }
 
   return (

@@ -37,7 +37,7 @@ export type TDiscussionItem = {
   created_at: string;
   author: Author;
   likes: number;
-  isLiked: boolean;
+  is_liked: boolean;
   comments: number;
   time_elapsed: string;
 };
@@ -62,7 +62,7 @@ export interface TDiscussionComment {
   likes: number;
   replies: number;
   author: Author2;
-  isLiked: boolean;
+  is_liked: boolean;
 }
 
 export interface CommentReply {

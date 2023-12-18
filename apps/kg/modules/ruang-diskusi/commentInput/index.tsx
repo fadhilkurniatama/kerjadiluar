@@ -103,6 +103,7 @@ export const CommentInput: FC<TCommentInputProps> = ({
       type === 'comment'
         ? mutate(tempData, {
             onSuccess: () => {
+              queryClient.invalidateQueries(['get-all-comment', id]);
               queryClient.invalidateQueries(['comment-get-by-id', id]);
               reset();
               toast.success('Berhasil Membuat Komentar');

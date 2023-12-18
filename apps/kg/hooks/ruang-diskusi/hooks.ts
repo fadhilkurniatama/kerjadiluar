@@ -162,11 +162,12 @@ export const useUpdateComment = (
 export const useDeleteComment = (): UseMutationResult<
   TCommentResponse,
   TMetaErrorResponse,
-  string
+  { discussion_id: string; id: string }
 > => {
   return useMutation({
     mutationKey: ['delete-comment'],
-    mutationFn: async (id: string) => await DeleteComment(id),
+    mutationFn: async ({ discussion_id, id }) =>
+      await DeleteComment(discussion_id, id),
   });
 };
 

@@ -172,11 +172,12 @@ export const UpdateComment = async (
 };
 
 export const DeleteComment = async (
+  discussion_id: string,
   id: string
 ): Promise<TDiscussionResponse> => {
   const { data } = await api({
     method: 'delete',
-    url: `${DISCUSSION_COMMENT}/${id}`,
+    url: `v2/discussions/${discussion_id}/comments/${id}`,
     headers: {
       'Content-Type': 'application/json',
     },

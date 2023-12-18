@@ -44,16 +44,24 @@ export const DeleteConfirmationModal: FC<TDeleteConfirmationProps> = ({
   };
 
   const handleSubmitComment = async () => {
-    await mutateComment(getSeletedPostId, {
-      onSuccess: () => {
-        queryClient.invalidateQueries([
-          'comment-get-by-id',
-          getSeletedDiscussionId,
-        ]);
-        setOptionOpen(false);
-        toast.success('Komentar Berhasil Dihapus');
-      },
-    });
+    await mutateComment(
+      { discussion_id: getSeletedDiscussionId, id: getSeletedPostId },
+      {
+        onSuccess: () => {
+          queryClient.invalidateQueries([
+            'get-all-comment',
+            getSeletedDiscussionId,
+          ]);
+          queryClient.invalidateQueries([
+            'comment-get-by-id',
+            getSeletedDiscussionId,
+          ]);
+
+          setOptionOpen(false);
+          toast.success('Komentar Berhasil Dihapus');
+        },
+      }
+    );
   };
 
   const handleSubmitReply = async () => {

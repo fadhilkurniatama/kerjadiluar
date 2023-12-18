@@ -74,8 +74,11 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
     getSelectedPostId,
     getSelectedCommentId
   );
-  const { mutate: mutateReply, isLoading: isLoadingReply } =
-    useUpdateReply(getSelectedReplyId);
+  const { mutate: mutateReply, isLoading: isLoadingReply } = useUpdateReply(
+    getSelectedPostId,
+    getSelectedCommentId,
+    getSelectedReplyId
+  );
 
   const [isEdit, setIsEdit] = useState(false);
   const setOptionOpen = useSetRecoilState(isModalOpen);

@@ -206,6 +206,8 @@ export const useCreateReply = (
 };
 
 export const useUpdateReply = (
+  discussion_id: string,
+  comment_id: string,
   id: string
 ): UseMutationResult<
   TCommentResponse,
@@ -213,8 +215,9 @@ export const useUpdateReply = (
   TCommentsPayload
 > => {
   return useMutation({
-    mutationKey: ['update-reply', id],
-    mutationFn: async (payload) => await UpdateReply(id, payload),
+    mutationKey: ['update-reply', discussion_id, comment_id, id],
+    mutationFn: async (payload) =>
+      await UpdateReply(discussion_id, comment_id, id, payload),
   });
 };
 

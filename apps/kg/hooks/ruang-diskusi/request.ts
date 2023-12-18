@@ -105,7 +105,7 @@ export const DeleteDiscussion = async (
 ): Promise<TDiscussionResponse> => {
   const { data } = await api({
     method: 'delete',
-    url: `${DISCUSSION_FORUM}/${id}`,
+    url: `v2/discussions/${id}`,
     headers: {
       'Content-Type': 'application/json',
     },

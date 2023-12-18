@@ -51,7 +51,7 @@ export const CommentSection: FC<TCommentProps> = ({ id }): ReactElement => {
               option={
                 <DiscussionPostOption
                   type="comment"
-                  author_id={comment.user_id}
+                  author_id={comment.author.id}
                   id={comment.id}
                   comment_id=""
                   discussion_id={id}

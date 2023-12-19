@@ -24,6 +24,8 @@ import {
   useGetCommentById,
   useUpdateComment,
   useUpdateReply,
+  useGetAllComment,
+  useGetAllReplies,
 } from '../../../../hooks/ruang-diskusi/hooks';
 import { useQueryClient } from '@tanstack/react-query';
 // import { TPostEditProps } from './type';
@@ -50,16 +52,22 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
 
   type ValidationSchema = z.infer<typeof validationSchema>;
 
-  const { data } = useGetCommentById(getSelectedPostId as string);
+  // const { data } = useGetCommentById(getSelectedPostId as string);
+  const { data } = useGetAllComment(getSelectedPostId);
+  const { data: dataReplies } = useGetAllReplies(
+    getSelectedPostId,
+    getSelectedCommentId
+  );
+
   const discussionData = data?.data;
 
-  const selectedCommentData = discussionData?.discussion_comments.find(
+  const selectedCommentData = discussionData?.find(
     (comment: TCommentResponse) => comment.id === getSelectedCommentId
   );
-  const selectedReplyData = selectedCommentData?.comment_replies.find(
+
+  const selectedReplyData = dataReplies?.data?.find(
     (comment: TCommentResponse) => comment.id === getSelectedReplyId
   );
-
   const MAX_FILE_SIZE = 3 * 1024 * 1024;
   const ACCEPTED_MEDIA_TYPES = [
     'image/jpeg',

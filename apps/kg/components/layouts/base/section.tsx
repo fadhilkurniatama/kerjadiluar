@@ -164,8 +164,8 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
                   <strong>Daftarkan dirimu sekarang!</strong>
                 </p>
                 <Link
-                  href={'https://bit.ly/MagangMandiriKG'}
-                  target="_blank"
+                  href={'/internship-program'}
+                  // target="_blank"
                   className="text-white flex sm:gap-2 items-center underline"
                 >
                   Lihat Disini

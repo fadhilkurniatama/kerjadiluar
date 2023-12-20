@@ -16,9 +16,9 @@ const InternshipProgramModule = () => {
       <BaseLayout>
         <BreadCrumb items={InternshipProgramBreadcrimbs} />
         <section>
-          <div className="container mx-auto py-8">
+          <div className="container mx-auto pb-8">
             <div className="max-w-5xl mx-auto bg-white p-8 rounded">
-              <h1 className="text-3xl font-bold mb-6">
+              <h1 className="text-3xl text-center font-bold mb-6">
                 M-Knows & KAMPUS GRATIS HIRING
               </h1>
               <p className="mb-6 text-lg font-medium">

@@ -155,9 +155,9 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         <title>Kampus Gratis - {title}</title>
       </Head> */}
       {alertShow && (
-        <div className="py-4 px-5 flex gap-5 bg-[#f4f4f5]">
+        <div className="py-4 px-5 flex gap-5 bg-primary-500">
           <div className="w-full mx-auto max-w-[1080px] flex gap-1 sm:gap-5">
-            <div className="w-full text-[#7e8687] flex items-center justify-center">
+            <div className="w-full text-white flex items-center justify-center">
               <div className="w-fit flex gap-2 sm:gap-5 justify-center text-sm items-center">
                 <p className="w-fit">
                   M-Knows & Kampus Gratis HIRING,{' '}
@@ -166,10 +166,10 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
                 <Link
                   href={'https://bit.ly/MagangMandiriKG'}
                   target="_blank"
-                  className="text-blue-500 flex sm:gap-2 items-center"
+                  className="text-white flex sm:gap-2 items-center underline"
                 >
                   Lihat Disini
-                  <BsArrowRight className="text-blue-500" />
+                  <BsArrowRight className="text-white" />
                 </Link>
               </div>
             </div>
@@ -177,7 +177,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
               onClick={() => setAlertShow(false)}
               className="cursor-pointer flex items-center"
             >
-              <BiXCircle className="w-6 h-6 text-gray-600" />
+              <BiXCircle className="w-6 h-6 text-white" />
             </div>
           </div>
         </div>

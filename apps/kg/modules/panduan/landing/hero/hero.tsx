@@ -1,4 +1,4 @@
-import { ReactElement, useState } from 'react';
+import { ReactElement, useEffect, useState } from 'react';
 import Image from 'next/image';
 import { AiOutlineSearch } from 'react-icons/ai';
 import { Combobox } from '@headlessui/react';
@@ -6,12 +6,29 @@ import { useRecoilState, useRecoilValue } from 'recoil';
 import { queryGlobalPanduan } from '../../../../recoil/atoms/panduan';
 import { filterGlobalPanduan } from '../../../../recoil/selectors/panduan';
 import Link from 'next/link';
+import { TDictionariesResponse } from '../../../../types/panduan';
+import {
+  useDictionary,
+  useGetBukuPanduan,
+  useGetDictionary,
+  useGuideBook,
+} from '../../../../hooks/panduan/hooks';
+import { filterPanduanBook } from '../../../../recoil/selectors/buku-panduan';
 // import PanduanHero from "../../../public/images/panduan/panduan-hero.svg"
 
 export const HeroSection = (): ReactElement => {
   const [query, setQuery] = useRecoilState(queryGlobalPanduan);
-  const getSemuaPanduan = useRecoilValue(filterGlobalPanduan);
   const [selectedGlobal, setSelectedGlobal] = useState('');
+
+  const { data, isLoading } = useGetBukuPanduan();
+  const { setBookData, getBookData } = useGuideBook();
+
+  useEffect(() => {
+    setBookData(data as any);
+  }, [data, setBookData]);
+
+  const bookDataFilter = useRecoilValue(filterPanduanBook);
+
   return (
     <div className="md:grid md:grid-cols-2 md:gap-10 md:px-14 2xl:px-0 px-6 mb-4 bg-white max-w-[1440px] mx-auto">
       <div className="col-span-1 ">
@@ -40,20 +57,24 @@ export const HeroSection = (): ReactElement => {
             </div>
             <Combobox.Options
               className={
-                'w-full h-[300px] overflow-y-scroll scrollbar-thin scrollbar-thumb-blue-base scrollbar-thumb-rounded-lg'
+                'w-full max-h-[200px] overflow-y-scroll scrollbar-thin scrollbar-thumb-blue-base scrollbar-thumb-rounded-lg'
               }
             >
               <div className="bg-neutral-100 rounded-[8px]">
-                {getSemuaPanduan.map((dummy: any, i: any) => (
-                  <Link href={`${dummy.href}`} key={i} className={'w-full'}>
+                {bookDataFilter?.map((item, index) => (
+                  <Link
+                    href={`/panduan/buku-panduan/${item.id}`}
+                    key={index}
+                    className={'w-full'}
+                  >
                     <Combobox.Option
-                      key={i}
-                      value={dummy.title}
+                      key={index}
+                      value={item.title}
                       className={
                         'py-3 block z-10 hover:bg-neutral-200 pl-6 rounded-[8px]'
                       }
                     >
-                      {dummy.title}
+                      {item.title}
                     </Combobox.Option>
                   </Link>
                 ))}

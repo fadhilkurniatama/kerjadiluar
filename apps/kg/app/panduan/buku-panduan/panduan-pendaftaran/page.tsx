@@ -1,10 +1,10 @@
-"use client"
+'use client';
 
-import { PanduanPendaftaranModule } from "apps/kg/modules/panduan/panduan-pendaftaran/module";
-import { ReactElement } from "react";
+import { PanduanPendaftaranModule } from '../../../../modules/panduan/panduan-pendaftaran/module';
+import { ReactElement } from 'react';
 
 const BukuPanduanPages = (): ReactElement => {
-  return <PanduanPendaftaranModule/>;
+  return <PanduanPendaftaranModule />;
 };
 
 export default BukuPanduanPages;

@@ -1,5 +1,5 @@
 import { atom } from "recoil";
-import { videoGuideTypesResponse } from "apps/kg/types/panduan";
+import { videoGuideTypesResponse } from "../../types/panduan";
 
 
 // export const videoGuideState = atom<Array<videoGuideTypes>>({

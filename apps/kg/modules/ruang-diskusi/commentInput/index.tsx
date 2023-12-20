@@ -18,7 +18,7 @@ import { isImageInputOpen, selectedPostId } from '../store';
 type TCommentInputProps = {
   id: string;
   type: string;
-  discussion_id?: string;
+  discussion_id: string;
 };
 
 type ImagesError = {
@@ -36,7 +36,7 @@ export const CommentInput: FC<TCommentInputProps> = ({
     mutate: mutateReply,
     isLoading: isLoadingReply,
     isSuccess: isSuccessReply,
-  } = useCreateReply(id);
+  } = useCreateReply(discussion_id, id);
 
   const [isImageOpen, setIsImageOpen] = useRecoilState(isImageInputOpen);
   const setSelectedPosId = useSetRecoilState(selectedPostId);
@@ -104,10 +104,8 @@ export const CommentInput: FC<TCommentInputProps> = ({
         ? mutate(tempData, {
             onSuccess: () => {
               queryClient.invalidateQueries(['comment-get-by-id', id]);
-              toast.success('Berhasil Membuat Komentar');
-              reset({ content: '', image: undefined });
               reset();
-              console.log('data', data);
+              toast.success('Berhasil Membuat Komentar');
               setIsImageOpen(false);
             },
           })
@@ -117,8 +115,8 @@ export const CommentInput: FC<TCommentInputProps> = ({
                 'comment-get-by-id',
                 discussion_id,
               ]);
+              reset();
               toast.success('Berhasil Membuat Komentar');
-              reset({ content: '', image: undefined });
               setIsImageOpen(false);
             },
           });

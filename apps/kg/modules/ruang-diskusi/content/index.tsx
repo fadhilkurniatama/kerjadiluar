@@ -129,7 +129,6 @@ export const DiscussionContent: FC = (): ReactElement => {
       </section>
       <section className="relative w-full py-4">
         {listDiscussionData?.map((discussion, index) => {
-          console.log(discussion);
           return (
             <div
               key={index}
@@ -145,6 +144,7 @@ export const DiscussionContent: FC = (): ReactElement => {
                 // time={`${daysAgo(discussion.created_at)} Hari yang lalu`}
                 userName={discussion.author.full_name}
                 // title={discussion.title}
+                discussionId={discussion.id}
                 text={discussion.content}
                 id={discussion.id}
                 option={
@@ -156,7 +156,7 @@ export const DiscussionContent: FC = (): ReactElement => {
                     type="discussion"
                   />
                 }
-                isLiked={discussion.isLiked}
+                isLiked={discussion.is_liked}
               >
                 <section>
                   <span className="mb-3 text-sm font-bold text-[#106FA4] mx-2">

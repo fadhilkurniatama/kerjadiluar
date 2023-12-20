@@ -60,7 +60,11 @@ export const ContentSection = (): ReactElement => {
                 className={'w-full ml-3 bg-neutral-100 focus:outline-none'}
               />
             </div>
-            <Combobox.Options className={'w-full'}>
+            <Combobox.Options
+              className={
+                'w-full max-h-[200px] overflow-y-scroll scrollbar-thin scrollbar-thumb-blue-base scrollbar-thumb-rounded-lg'
+              }
+            >
               <div className="bg-neutral-100 rounded-[8px]">
                 {getSemuaKamus?.map((item, index) => (
                   <Link

@@ -57,7 +57,7 @@ export const HeroSection = (): ReactElement => {
             </div>
             <Combobox.Options
               className={
-                'w-full h-[300px] overflow-y-scroll scrollbar-thin scrollbar-thumb-blue-base scrollbar-thumb-rounded-lg'
+                'w-full max-h-[200px] overflow-y-scroll scrollbar-thin scrollbar-thumb-blue-base scrollbar-thumb-rounded-lg'
               }
             >
               <div className="bg-neutral-100 rounded-[8px]">

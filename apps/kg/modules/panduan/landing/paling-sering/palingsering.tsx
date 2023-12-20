@@ -37,7 +37,7 @@ export const PalingSeringSection: FC = (): ReactElement => {
                       />
                     </Disclosure.Button>
                     <Disclosure.Panel className="px-4 pb-2 pt-4 text-sm md:text-base text-gray-500">
-                      <p>{item.content}</p>
+                      <p dangerouslySetInnerHTML={{ __html: item.content }}></p>
                     </Disclosure.Panel>
                   </>
                 )}

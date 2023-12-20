@@ -19,7 +19,11 @@ export const ContentDetailPanduan = () => {
       <div className="w-full px-8 min-h-[30vh] md:px-14 lg:px-16 2xl:px-0 max-w-[1440px] mx-auto">
         <div className="w-full flex flex-col gap-y-4 text-justify my-4">
           <h1 className="text-2xl font-bold">{data?.data?.title}</h1>
-          <p>{data?.data?.description}</p>
+          <p
+            dangerouslySetInnerHTML={{
+              __html: String(data?.data?.description),
+            }}
+          ></p>
         </div>
       </div>
     </section>

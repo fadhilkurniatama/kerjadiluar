@@ -31,11 +31,11 @@ export const Sidebar = (): ReactElement => {
               key={index}
               href={`/panduan/kamus-kampus-gratis/${item.id}`}
               hasImage={false}
-              title={item.title}
+              title={item.title.substring(0, 25) + '...'}
               titleStyle="font-bold text-[16px]"
-              className="bg-neutral-100 rounded-lg max-w-xs my-2 min-h-max "
+              className="bg-neutral-100 rounded-lg max-w-xs my-2 min-h-max line-clamp-1"
             >
-              <p className="text-[12px] font-normal line-clamp-3 ">
+              <p className="text-[12px] font-normal line-clamp-2">
                 {item.description}
               </p>
             </Card>

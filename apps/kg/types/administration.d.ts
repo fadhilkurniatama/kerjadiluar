@@ -1,5 +1,4 @@
 import { TMetaResponseSingle } from "@mknows-frontend-services/utils";
-import sr from "date-fns/locale/sr";
 
 export type T = {
   title: string;

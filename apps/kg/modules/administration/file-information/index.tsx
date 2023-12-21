@@ -186,7 +186,6 @@ export const FileInformation: FC = (): ReactElement => {
             >
               Simpan Informasi Berkas
             </Button>
-            <ToastContainer />
           </div>
         </form>
       </Accordion>

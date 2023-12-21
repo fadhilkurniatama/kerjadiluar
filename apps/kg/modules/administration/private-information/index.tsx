@@ -9,7 +9,7 @@ import {
 import { Accordion } from '@kampus-gratis/components/molecules';
 import { FC, ReactElement, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
-import { ToastContainer, toast } from 'react-toastify';
+import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { z } from 'zod';
 import { validationSchemaPrivateInformation } from '../../../config/validation/administration';
@@ -36,7 +36,6 @@ export const PrivateInformation: FC = (): ReactElement => {
   const { mutate } = usePrivateInformation();
   const { data: getProfil } = useProfile();
   const { data: getAll } = useGetAllAdministration();
-  const { data: province } = useGetProvince();
 
   const getUserMe = getProfil?.data?.user;
   const administrationData = getAll?.data?.biodata;
@@ -47,6 +46,7 @@ export const PrivateInformation: FC = (): ReactElement => {
     formState: { isValid, errors },
     watch,
     reset,
+    setValue,
   } = useForm<ValidationSchema>({
     resolver: zodResolver(validationSchemaPrivateInformation),
     mode: 'all',
@@ -91,6 +91,7 @@ export const PrivateInformation: FC = (): ReactElement => {
               draggable: true,
               progress: undefined,
               theme: 'light',
+              toastId: 'biodata-administration',
             });
           },
           onError: (error) => {
@@ -112,40 +113,59 @@ export const PrivateInformation: FC = (): ReactElement => {
       console.log(err);
     }
   });
-  useEffect(() => {
-    reset(getUserMe);
-    reset(administrationData);
-  }, [reset, getUserMe, administrationData]);
 
   const watchProvince = watch('province_id');
   const watchRegency = watch('regency_id');
   const watchDistrict = watch('district_id');
+
+  const { data: province } = useGetProvince();
+  const { data: regency } = useGetRegency(watchProvince);
+  const { data: district } = useGetDistrict(watchRegency);
+  const { data: village } = useGetVillage(watchDistrict);
 
   const optionsProvince = province?.data?.map((item) => ({
     label: item.name,
     value: item.code,
   }));
 
-  const { data: regency } = useGetRegency(watchProvince);
-
   const optionsRegency = regency?.data?.map((item) => ({
     label: item.name,
     value: item.code,
   }));
-
-  const { data: district } = useGetDistrict(watchRegency);
 
   const optionsDistrict = district?.data?.map((item) => ({
     label: item.name,
     value: item.code,
   }));
 
-  const { data: village } = useGetVillage(watchDistrict);
-
   const optionsVillage = village?.data?.map((item) => ({
     label: item.name,
     value: item.code,
   }));
+
+  const resetProvince = (e: string | number) => {
+    setValue('province_id', e as string);
+    setValue('regency_id', '');
+    setValue('district_id', '');
+    setValue('village_id', '');
+
+    console.log(watchProvince, watchRegency, watchDistrict);
+  };
+
+  const resetRegency = (e: string | number) => {
+    setValue('province_id', watchProvince);
+    setValue('regency_id', e as string);
+    setValue('district_id', '');
+    setValue('village_id', '');
+  };
+
+  useEffect(() => {
+    reset(getUserMe);
+    reset({
+      ...administrationData,
+      birthdate: administrationData?.birthdate?.split('T')[0],
+    });
+  }, [reset, getUserMe, administrationData]);
 
   return (
     <Accordion
@@ -197,7 +217,7 @@ export const PrivateInformation: FC = (): ReactElement => {
                 message={errors.birthplace?.message}
               />
             </div>
-            <div className="form-label mb-3 ">
+            <div className="form-label mb-3">
               <SelectField
                 control={control}
                 label="Provinsi"
@@ -208,19 +228,20 @@ export const PrivateInformation: FC = (): ReactElement => {
                 variant={'md'}
                 error={errors.province_id ? 'Provinsi harus diisi' : ''}
                 styletext="!text-black text-[10px]"
+                helper={(e) => resetProvince(e)}
               />
             </div>
             <div className="form-label mb-3 ">
               <SelectField
                 disabled={!watchRegency}
                 control={control}
-                label="Kelurahan"
+                label="Kecamatan"
                 name="district_id"
-                placeholder="Pilih kelurahan"
+                placeholder="Pilih Kecamatan"
                 required={true}
                 options={optionsDistrict}
                 variant={'md'}
-                error={errors.district_id ? 'Kelurahan harus diisi' : ''}
+                error={errors.district_id?.message}
                 styletext={`${
                   !watchRegency ? '!text-grey-400' : ''
                 } !text-black text-[10px]`}
@@ -330,31 +351,32 @@ export const PrivateInformation: FC = (): ReactElement => {
               <SelectField
                 disabled={!watchProvince}
                 control={control}
-                label="Kota"
                 name="regency_id"
+                label="Kota"
                 placeholder="Pilih Kota"
                 required={true}
                 options={optionsRegency}
                 variant={'md'}
                 error={errors.regency_id ? 'Kota harus diisi' : ''}
                 styletext={`${
-                  !watchRegency ? '!text-grey-400' : ''
+                  !watchProvince ? '!text-grey-400' : ''
                 } !text-black text-[10px]`}
+                helper={(e) => resetRegency(e)}
               />
             </div>
             <div className="form-label mb-3">
               <SelectField
                 disabled={!watchDistrict}
                 control={control}
-                label="Kecamatan"
+                label="Kelurahan"
                 name="village_id"
-                placeholder="Pilih Kecamatan"
+                placeholder="Pilih Kelurahan"
                 required={true}
                 options={optionsVillage}
                 variant={'md'}
-                error={errors.village_id ? 'Kecamatan harus diisi' : ''}
+                error={errors.village_id ? 'Kelurahan harus diisi' : ''}
                 styletext={`${
-                  !watchRegency ? '!text-grey-400' : ''
+                  !watchDistrict ? '!text-grey-400' : ''
                 } !text-black text-[10px]`}
               />
             </div>
@@ -405,7 +427,6 @@ export const PrivateInformation: FC = (): ReactElement => {
               >
                 Simpan Informasi Pribadi
               </Button>
-              <ToastContainer />
             </div>
           </div>
         </div>

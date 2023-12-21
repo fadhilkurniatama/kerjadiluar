@@ -42,7 +42,7 @@ export type ISelect<T extends FieldValues> = UseControllerProps<T> & {
   value?: string | number;
   className?: string;
   labelClassName?: string;
-  onChange?: (value: string | number) => void;
+  onChange?: ChangeEventHandler<HTMLSelectElement>;
   success?: string | boolean;
   warning?: string;
   variant: 'lg' | 'md' | 'sm';
@@ -51,4 +51,5 @@ export type ISelect<T extends FieldValues> = UseControllerProps<T> & {
   options: TOption[] | undefined;
   styletext?: string;
   defaultValue?: string;
+  helper?: (e: string | number) => void;
 };

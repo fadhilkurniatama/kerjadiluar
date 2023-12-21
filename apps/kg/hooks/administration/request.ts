@@ -26,7 +26,6 @@ export const privateInformationRequest = async (
   payload: TBiodataAdm
 ): Promise<TBiodataResponse> => {
   const { data } = await api.post(ADMINISTRATION_BIODATA, payload);
-  console.log(data)
   return data;
 };
 

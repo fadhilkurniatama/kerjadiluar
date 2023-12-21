@@ -14,8 +14,16 @@ export const SelectField = <T extends FieldValues>({
     props.options?.find((item) => item.value === value)?.label;
 
   const { field } = useController(props);
+
   return (
-    <Listbox {...props} {...field}>
+    <Listbox
+      {...field}
+      {...props}
+      onChange={(e) => {
+        field.onChange(e);
+        props.helper && props.helper(e);
+      }}
+    >
       <div className="flex flex-col gap-y-1 w-auto ">
         <Listbox.Label
           className={` ${props.labelClassName} text-black font-bold 
@@ -41,9 +49,7 @@ export const SelectField = <T extends FieldValues>({
           <Listbox.Button
             as="button"
             className={` ${props.className}
-            
               px-4 outline-none focus:outline-none w-full bg-white
-              
               ${
                 props.disabled &&
                 `!border-neutral-100 ring-neutral-400 !bg-neutral-100 !cursor-not-allowed`

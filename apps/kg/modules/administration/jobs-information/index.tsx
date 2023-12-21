@@ -9,7 +9,7 @@ import {
 import { Accordion } from '@kampus-gratis/components/molecules';
 import { FC, ReactElement, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
-import { ToastContainer, toast } from 'react-toastify';
+import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { z } from 'zod';
 import { validationSchemaJobsInformation } from '../../../config/validation/administration';
@@ -223,7 +223,6 @@ export const JobsInformation: FC = (): ReactElement => {
               >
                 Simpan Informasi Pekerjaan
               </Button>
-              <ToastContainer />
             </div>
           </div>
         </div>

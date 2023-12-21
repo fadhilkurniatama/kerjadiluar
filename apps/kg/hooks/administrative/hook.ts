@@ -22,16 +22,19 @@ export const useGetRegency = (id: string | number): UseQueryResult<TProvinceResp
     useQuery({
         queryKey: ['get-all-regency', id],
         queryFn: async () => await getRegencyRequest(id),
+        enabled: !!id,
     });
 
 export const useGetDistrict = (id: string | number): UseQueryResult<TProvinceResponse> =>
     useQuery({
         queryKey: ['get-all-district', id],
         queryFn: async () => await getDistrictRequest(id),
+        enabled: !!id,
     });
 
 export const useGetVillage = (id: string | number): UseQueryResult<TProvinceResponse> =>
     useQuery({
         queryKey: ['get-all-village', id],
         queryFn: async () => await getVillageRequest(id),
+        enabled: !!id,
     });

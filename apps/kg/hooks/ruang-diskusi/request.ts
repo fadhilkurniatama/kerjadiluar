@@ -93,7 +93,7 @@ export const UpdateDiscussion = async (
     method: 'put',
     url: `${DISCUSSION}/${id}`,
     headers: {
-      'Content-Type': 'multipart/form-data',
+      'Content-Type': 'application/json',
     },
     data: payload,
   });
@@ -165,7 +165,7 @@ export const UpdateComment = async (
     method: 'put',
     url: `/v2/discussions/${discussion_id}/comments/${id}`,
     headers: {
-      'Content-Type': 'multipart/form-data',
+      'Content-Type': 'application/json',
     },
     data: payload,
   });
@@ -238,7 +238,7 @@ export const UpdateReply = async (
     method: 'put',
     url: `/v2/discussions/${discussion_id}/comments/${comment_id}/replies/${id}`,
     headers: {
-      'Content-Type': 'multipart/form-data',
+      'Content-Type': 'application/json',
     },
     data: payload,
   });

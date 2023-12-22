@@ -141,9 +141,16 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
     if (data.image) {
       formData.append(`image`, data.image[0]);
     }
+
+    console.log(data);
+    const payload = {
+      content: data.content,
+      // image: data.image,
+    };
+
     try {
       type === 'comment'
-        ? await mutate(formData as unknown as TCommentsPayload, {
+        ? await mutate(payload as unknown as TCommentsPayload, {
             onSuccess: () => {
               queryClient.invalidateQueries(['comment-get-by-id']);
               setOptionOpen(false);
@@ -151,7 +158,7 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
               toast.success('Berhasil mengubah komentar');
             },
           })
-        : await mutateReply(formData as unknown as TCommentsPayload, {
+        : await mutateReply(data as unknown as TCommentsPayload, {
             onSuccess: () => {
               queryClient.invalidateQueries(['comment-get-by-id']);
               setOptionOpen(false);

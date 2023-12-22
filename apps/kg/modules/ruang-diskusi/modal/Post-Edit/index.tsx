@@ -113,8 +113,9 @@ export const PostEditModal: FC = (): ReactElement => {
     formData.append('content', data.content);
 
     if (data.images && data.images.length > 0) {
-      data.images.forEach((file: string, index: number) => {
+      data.images.forEach((file: File, index: number) => {
         formData.append(`images`, file);
+        console.log(file, 'file');
       });
     }
     data.imagesToDelete &&
@@ -122,6 +123,14 @@ export const PostEditModal: FC = (): ReactElement => {
         formData.append(`imagesToDelete[${index}]`, image);
       });
 
+    // const payload = {
+    //   content: data.content,
+    //   imagesToDelete: data.imagesToDelete,
+    //   // images: data.images,
+    //   {data.images && data.images.map((image: string, index: number) => {
+    //     images: image
+    //   })}
+    // }
     try {
       await mutate(formData as unknown as TDiscussionUpdatePayload, {
         onSuccess: () => {

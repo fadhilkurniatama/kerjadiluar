@@ -200,6 +200,8 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
           id={id}
           type={type === 'post' ? 'comment' : 'reply'}
           discussion_id={discussionId}
+          subject_id={subjectId}
+          session_id={sessionId}
         />
       </section>
       {children}

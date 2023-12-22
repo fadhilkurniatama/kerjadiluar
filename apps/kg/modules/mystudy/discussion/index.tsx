@@ -220,10 +220,18 @@ export const DiskusiStudikuModule: FC<TDiskusiStudikuProps> = ({
         {getSelectedOption === 'create' && <PostCreateModal />}
         {getSelectedOption === 'editDiscussion' && <PostEditModal />}
         {getSelectedOption === 'editComment' && (
-          <PostEditCommentModal type="comment" />
+          <PostEditCommentModal
+            type="comment"
+            subject_id={subjectId}
+            session_id={selectedPertemuan}
+          />
         )}
         {getSelectedOption === 'editReply' && (
-          <PostEditCommentModal type="reply" />
+          <PostEditCommentModal
+            type="reply"
+            subject_id={subjectId}
+            session_id={selectedPertemuan}
+          />
         )}
         {getSelectedOption === 'reportDiscussion' && (
           <PostReportModal type="discussion" />

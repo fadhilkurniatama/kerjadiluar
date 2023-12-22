@@ -1,8 +1,11 @@
+import { serialize } from 'object-to-formdata';
 import { api } from '../../../config/api';
 import {
   TCommentResponse,
+  TCommentsPayload,
   TDiscussionResponse,
   TReplyResponse,
+  TSingleCommentReplyResponse,
 } from '../../../types/mystudy-discussions';
 
 export const getStudikuDisscussionRequest = async (
@@ -58,6 +61,35 @@ export const getReplies = async (
       'Content-Type': 'application/json',
     },
     url: `/v2/my-study/subjects/${subject_id}/sessions/${session_id}/discussions/${discussion_id}/comments/${comment_id}/replies`,
+  });
+  return data;
+};
+
+export const getSingleComment = async (
+  subject_id: string,
+  session_id: string,
+  discussion_id: string,
+  comment_id: string
+): Promise<TSingleCommentReplyResponse> => {
+  const { data } = await api.get(
+    `/v2/my-study/subjects/${subject_id}/sessions/${session_id}/discussions/${discussion_id}/comments/${comment_id}`
+  );
+  return data;
+};
+
+export const CreateComment = async (
+  subject_id: string,
+  session_id: string,
+  discussion_id: string,
+  payload: TCommentsPayload
+): Promise<TCommentResponse> => {
+  const { data } = await api({
+    method: 'post',
+    url: `/v2/my-study/subjects/${subject_id}/sessions/${session_id}/discussions/${discussion_id}/comments`,
+    headers: {
+      'Content-Type': 'multipart/form-data',
+    },
+    data: serialize(payload),
   });
   return data;
 };

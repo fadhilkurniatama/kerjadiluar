@@ -162,5 +162,5 @@ export type TCommentResponse = TMetaResponseSingle<TSessionComments> &
   TmetaDiscussion;
 export type TReplyResponse = TMetaResponseSingle<TSessionReplies> &
   TmetaDiscussion;
-export type TSingleCommentReply =
+export type TSingleCommentReplyResponse =
   TMetaResponseSingle<TSessionSingleCommentReply> & TmetaDiscussion;

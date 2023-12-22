@@ -8,14 +8,15 @@ import { MdCameraAlt } from 'react-icons/md';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
 import { z } from 'zod';
 import { DraggableImageInput } from '../../../../components/draggableImageInput';
-import {
-  useCreateComment,
-  useCreateReply,
-} from '../../../../hooks/ruang-diskusi/hooks';
+import { useCreateReply } from '../../../../hooks/ruang-diskusi/hooks';
+import { useCreateComment } from '../../../../hooks/mystudy/discussion/hooks';
 import { isImageInputOpen, selectedPostId } from '../store';
 import { toast } from 'react-toastify';
+import { sub } from 'date-fns';
 
 type TCommentInputProps = {
+  subject_id: string;
+  session_id: string;
   id: string;
   type: string;
   discussion_id: string;
@@ -29,9 +30,15 @@ export const CommentInput: FC<TCommentInputProps> = ({
   id,
   type,
   discussion_id,
+  subject_id,
+  session_id,
 }) => {
   type ValidationSchema = z.infer<typeof validationSchema>;
-  const { mutate, isLoading, isSuccess } = useCreateComment(id);
+  const { mutate, isLoading, isSuccess } = useCreateComment(
+    subject_id,
+    session_id,
+    discussion_id
+  );
   const {
     mutate: mutateReply,
     isLoading: isLoadingReply,
@@ -99,7 +106,12 @@ export const CommentInput: FC<TCommentInputProps> = ({
       type === 'comment'
         ? mutate(tempData, {
             onSuccess: () => {
-              queryClient.invalidateQueries(['comment-get-by-id', id]);
+              queryClient.invalidateQueries([
+                'get-sessions-discussions-comments-by-id',
+                subject_id,
+                session_id,
+                discussion_id,
+              ]);
               reset();
               toast.success('Berhasil Membuat Komentar');
               setIsImageOpen(false);

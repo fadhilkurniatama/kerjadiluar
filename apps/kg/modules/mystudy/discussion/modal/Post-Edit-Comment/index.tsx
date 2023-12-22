@@ -28,6 +28,7 @@ import {
 } from '../../../../../types/ruang-diskusi';
 import { TPostEditCommentProps } from './types';
 import { toast } from 'react-toastify';
+import { useGetSingleComment } from '../../../../../hooks/mystudy/discussion/hooks';
 
 type ImagesError = {
   message: string;
@@ -35,6 +36,8 @@ type ImagesError = {
 
 export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
   type,
+  subject_id,
+  session_id,
 }): ReactElement => {
   const getSelectedPostId = useRecoilValue(selectedPostId);
   const getSelectedCommentId = useRecoilValue(selectedCommentId);
@@ -44,10 +47,15 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
 
   type ValidationSchema = z.infer<typeof validationSchema>;
 
-  const { data } = useGetCommentById(getSelectedPostId as string);
+  const { data } = useGetSingleComment(
+    subject_id,
+    session_id,
+    getSelectedPostId,
+    getSelectedCommentId
+  );
   const discussionData = data?.data;
 
-  const selectedCommentData = discussionData?.discussion_comments.find(
+  const selectedCommentData = discussionData?.comment.find(
     (comment: TCommentResponse) => comment.id === getSelectedCommentId
   );
   const selectedReplyData = selectedCommentData?.comment_replies.find(
@@ -64,9 +72,15 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
     undefined,
   ];
 
-  const { mutate, isLoading } = useUpdateComment(getSelectedCommentId);
-  const { mutate: mutateReply, isLoading: isLoadingReply } =
-    useUpdateReply(getSelectedReplyId);
+  const { mutate, isLoading } = useUpdateComment(
+    getSelectedPostId,
+    getSelectedCommentId
+  );
+  const { mutate: mutateReply, isLoading: isLoadingReply } = useUpdateReply(
+    getSelectedPostId,
+    getSelectedCommentId,
+    getSelectedReplyId
+  );
 
   const [isEdit, setIsEdit] = useState(false);
   const setOptionOpen = useSetRecoilState(isModalOpen);
@@ -181,11 +195,12 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
                   >
                     <div className="relative w-full h-32 my-2 overflow-hidden rounded-lg shadow-md">
                       <Image
-                        src={
-                          type === 'comment'
-                            ? selectedCommentData?.image
-                            : selectedReplyData?.image
-                        }
+                        // src={
+                        //   type === 'comment'
+                        //     ? selectedCommentData?.image
+                        //     : selectedReplyData?.image
+                        // }
+                        src={''}
                         alt="image"
                         width={0}
                         height={0}

@@ -115,33 +115,31 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
           </section>
           {option}
         </div>
-        <section className="text-sm text-neutral-900">
+        <section className="text-sm text-neutral-900 z-20">
           {hasImage && Array.isArray(imgSource) && (
             <ImagePreview
-              imgSource={imgSource}
-              alt={`imageby${userName}`}
+              imgSource={imgSource.map((image) => image.url)}
+              alt={`imageby ${userName}`}
               type={type}
             />
           )}
           {(type === 'comment' || type === 'reply') && hasImage && (
             <ImagePreview
-              imgSource={imgSource}
+              imgSource={imgSource.url}
               alt={`imageby${userName}`}
               type={type}
             />
           )}
-          {title && type === 'post' && (
+          {title && (
             <h1 className="mb-3 text-sm font-bold md:text-base">{title}</h1>
           )}
-          <div className="w-full">
-            <p className="pr-0 mb-6 text-xs  text-neutral-700 md:text-sm md:pr-4 lg:pr-20 md:mb-8 lg:mb-10">
-              {text}
-            </p>
-          </div>
 
+          <p className="pr-0 mb-6 text-xs text-neutral-700 md:text-sm md:pr-4 lg:pr-20 md:mb-8 lg:mb-10">
+            {text}
+          </p>
           <div className="flex items-center gap-6">
             <div
-              className="flex items-center gap-2 text-[#106FA4] cursor-pointer z-50"
+              className="flex items-center gap-2 text-[#106FA4] cursor-pointer z-40"
               onClick={handleSubmit}
             >
               {isLiked ? <AiFillLike /> : <AiOutlineLike />}
@@ -149,7 +147,7 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
             </div>
             {type !== 'reply' && (
               <div
-                className="flex items-center gap-2 text-[#106FA4] cursor-pointer z-50"
+                className="flex items-center gap-2 text-[#106FA4] cursor-pointer z-40"
                 onClick={() => {
                   setCommentOpen(!isCommentOpen);
                 }}

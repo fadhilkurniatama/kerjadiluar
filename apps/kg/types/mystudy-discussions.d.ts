@@ -85,7 +85,7 @@ export interface Author {
 }
 
 export type TDiscussionSingleResponse = TMetaResponseSingle<TDiscussionItem>;
-export type TCommentResponse = TMetaResponseSingle<TDiscussionItem>;
+// export type TCommentResponse = TMetaResponseSingle<TDiscussionItem>;
 export type TDiscussionDetailResponse = TMetaResponseSingle<TDiscussion>;
 
 export type TmetaDiscussion = {
@@ -108,5 +108,19 @@ export type TSessionDiscussions = {
   discussions: TDiscussionItem[];
 };
 
+export type TSessionComments = {
+  detail: {
+    subject_id: string;
+    subject_name: string;
+    session_id: string;
+    session_no: number;
+    session_type: string;
+  };
+  discussions: TDiscussionItem[];
+  comments: TDiscussionComment[];
+};
+
 export type TDiscussionResponse = TMetaResponseSingle<TSessionDiscussions> &
+  TmetaDiscussion;
+export type TCommentResponse = TMetaResponseSingle<TSessionComments> &
   TmetaDiscussion;

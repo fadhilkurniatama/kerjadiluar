@@ -174,7 +174,12 @@ export const DiskusiStudikuModule: FC<TDiskusiStudikuProps> = ({
                       <span className="mb-3 text-sm font-bold text-[#106FA4] mx-2">
                         {discussion?.comments} balasan
                       </span>
-                      <CommentSection id={discussion.id} key={index} />
+                      <CommentSection
+                        subject_id={subjectId}
+                        session_id={selectedPertemuan}
+                        discussion_id={discussion.id}
+                        key={index}
+                      />
                     </section>
                   </DiscussionCard>
                 </div>

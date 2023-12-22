@@ -171,6 +171,9 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
     }
   });
 
+  console.log(selectedCommentData?.image);
+  console.log(selectedReplyData?.image);
+
   return (
     <section className="bg-neutral-50 min-w-[200px] w-[500px] p-3 md:p-5">
       <header className=" flex justify-center border-b-[0.5px] pt-2 pb-4 border-neutral-300  relative">
@@ -187,7 +190,7 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
           <h1 className="mb-2 text-sm text-left">Isi Komentar</h1>
           <section className="border-[1px] border-[#D4D4D4] rounded-md">
             <TextField
-              labelClassName="!text-sm text-left !font-normal"
+              labelClassName="!text-sm text-left !font-normal "
               type="text"
               variant="md"
               control={control}
@@ -201,20 +204,20 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
             <p className="mt-2 mb-4 text-xs text-neutral-400 text-left">
               Maks. 250 karakter
             </p>
-            <section className="border-[1px] p-2 -mt-2 border-neutral-300 rounded-md flex flex-col justify-center items-center m-4 gap-2">
+            <section className="border-[1px] p-2 -mt-2 border-neutral-300 rounded-md flex flex-col justify-center items-center m-4 gap-2 min-h-[200px]">
               {selectedCommentData?.image ||
               (selectedReplyData?.image && !isEdit) ? (
                 watchImage === undefined || watchImage === null ? (
                   <div
-                    className="w-full flex gap-2 flex-wrap min-h-[200px] justify-center"
-                    onClick={() => setIsEdit(true)}
+                    className="w-full flex gap-2 flex-wrap  justify-center"
+                    // onClick={() => setIsEdit(true)}
                   >
                     <div className="relative w-full h-32 my-2 overflow-hidden rounded-lg shadow-md">
                       <Image
                         src={
                           type === 'comment'
-                            ? selectedCommentData?.image
-                            : selectedReplyData?.image
+                            ? selectedCommentData?.image.url
+                            : selectedReplyData?.image.url
                         }
                         alt="image"
                         width={0}
@@ -224,23 +227,24 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
                         style={{ objectFit: 'cover' }}
                       />
                     </div>
-                    <DraggableImageInput
+                    {/* <DraggableImageInput
                       className="border-none min-h-[80px]"
                       name={'image'}
                       variant={'lg'}
                       control={control}
                       status={errors.image ? 'error' : undefined}
-                    />
+                    /> */}
                   </div>
                 ) : errors.image ? (
-                  <DraggableImageInput
-                    className="border-none min-h-[80px]"
-                    name={'image'}
-                    variant={'lg'}
-                    control={control}
-                    status={errors.image ? 'error' : undefined}
-                  />
+                  <div></div>
                 ) : (
+                  // <DraggableImageInput
+                  //   className="border-none min-h-[80px]"
+                  //   name={'image'}
+                  //   variant={'lg'}
+                  //   control={control}
+                  //   status={errors.image ? 'error' : undefined}
+                  // />
                   <div className="relative w-full h-32 my-2 overflow-hidden rounded-lg shadow-md">
                     <div className="w-full">
                       <Image
@@ -256,15 +260,16 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
                   </div>
                 )
               ) : (
-                <div>
-                  <DraggableImageInput
-                    className="border-none min-h-[80px]"
-                    name={'image'}
-                    variant={'lg'}
-                    control={control}
-                    status={errors.image ? 'error' : undefined}
-                  />
-                </div>
+                <div></div>
+                // <div>
+                //   <DraggableImageInput
+                //     className="border-none min-h-[80px]"
+                //     name={'image'}
+                //     variant={'lg'}
+                //     control={control}
+                //     status={errors.image ? 'error' : undefined}
+                //   />
+                // </div>
               )}
             </section>
             {errors.image &&

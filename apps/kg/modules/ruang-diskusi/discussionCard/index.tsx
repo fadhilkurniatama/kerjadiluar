@@ -123,7 +123,7 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
           )}
           {(type === 'comment' || type === 'reply') && hasImage && (
             <ImagePreview
-              imgSource={imgSource}
+              imgSource={imgSource.url}
               alt={`imageby${userName}`}
               type={type}
             />

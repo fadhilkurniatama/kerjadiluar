@@ -93,3 +93,21 @@ export const CreateComment = async (
   });
   return data;
 };
+
+export const CreateReply = async (
+  subject_id: string,
+  session_id: string,
+  discussion_id: string,
+  comment_id: string,
+  payload: TCommentsPayload
+): Promise<TCommentResponse> => {
+  const { data } = await api({
+    method: 'post',
+    url: `/v2/my-study/subjects/${subject_id}/sessions/${session_id}/discussions/${discussion_id}/comments/${comment_id}/replies`,
+    headers: {
+      'Content-Type': 'multipart/form-data',
+    },
+    data: serialize(payload),
+  });
+  return data;
+};

@@ -8,8 +8,10 @@ import { MdCameraAlt } from 'react-icons/md';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
 import { z } from 'zod';
 import { DraggableImageInput } from '../../../../components/draggableImageInput';
-import { useCreateReply } from '../../../../hooks/ruang-diskusi/hooks';
-import { useCreateComment } from '../../../../hooks/mystudy/discussion/hooks';
+import {
+  useCreateComment,
+  useCreateReply,
+} from '../../../../hooks/mystudy/discussion/hooks';
 import { isImageInputOpen, selectedPostId } from '../store';
 import { toast } from 'react-toastify';
 import { sub } from 'date-fns';
@@ -43,7 +45,7 @@ export const CommentInput: FC<TCommentInputProps> = ({
     mutate: mutateReply,
     isLoading: isLoadingReply,
     isSuccess: isSuccessReply,
-  } = useCreateReply(discussion_id, id);
+  } = useCreateReply(subject_id, session_id, discussion_id, id);
 
   const [isImageOpen, setIsImageOpen] = useRecoilState(isImageInputOpen);
   const setSelectedPosId = useSetRecoilState(selectedPostId);
@@ -120,11 +122,14 @@ export const CommentInput: FC<TCommentInputProps> = ({
         : mutateReply(tempData, {
             onSuccess: () => {
               queryClient.invalidateQueries([
-                'comment-get-by-id',
+                'get-sessions-discussions-replies-by-id',
+                subject_id,
+                session_id,
                 discussion_id,
+                id,
               ]);
               reset();
-              toast.success('Berhasil Membuat Komentar');
+              toast.success('Berhasil Membuat Balasan');
               setIsImageOpen(false);
             },
           });

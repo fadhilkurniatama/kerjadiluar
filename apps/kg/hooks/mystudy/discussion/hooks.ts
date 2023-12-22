@@ -17,8 +17,10 @@ import {
   getReplies,
   getSingleComment,
   CreateComment,
+  CreateReply,
 } from './request';
 import { TMetaErrorResponse } from '@kampus-gratis/utils';
+import { comment } from 'postcss';
 
 export const useGetAllStudikuDiscussion = (
   subject_id: string,
@@ -98,17 +100,31 @@ export const useCreateComment = (
   });
 };
 
-// export const useCreateComment = (): UseMutationResult<
-//   TCommentResponse,
-//   TMetaErrorResponse,
-//   {  subject_id: string,
-//     session_id: string,
-//     discussion_id: string, },
-//     TCommentsPayload
-// > => {
-//   return useMutation({
-//     mutationKey: ['delete-reply'],
-//     mutationFn: async ({ subject_id, session_id, discussion_id },TCommentsPayload) =>
-//       await CreateComment(subject_id, session_id, discussion_id),
-//   });
-// };
+export const useCreateReply = (
+  subject_id: string,
+  session_id: string,
+  discussion_id: string,
+  comment_id: string
+): UseMutationResult<
+  TCommentResponse,
+  TMetaErrorResponse,
+  TCommentsPayload
+> => {
+  return useMutation({
+    mutationKey: [
+      'create-comment',
+      subject_id,
+      session_id,
+      discussion_id,
+      comment_id,
+    ],
+    mutationFn: async (payload) =>
+      await CreateReply(
+        subject_id,
+        session_id,
+        discussion_id,
+        comment_id,
+        payload
+      ),
+  });
+};

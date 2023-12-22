@@ -120,7 +120,21 @@ export type TSessionComments = {
   comments: TDiscussionComment[];
 };
 
+export type TSessionReplies = {
+  detail: {
+    subject_id: string;
+    subject_name: string;
+    session_id: string;
+    session_no: number;
+    session_type: string;
+  };
+  comment: TDiscussionComment[];
+  replies: TDiscussionComment[];
+};
+
 export type TDiscussionResponse = TMetaResponseSingle<TSessionDiscussions> &
   TmetaDiscussion;
 export type TCommentResponse = TMetaResponseSingle<TSessionComments> &
+  TmetaDiscussion;
+export type TReplyResponse = TMetaResponseSingle<TSessionReplies> &
   TmetaDiscussion;

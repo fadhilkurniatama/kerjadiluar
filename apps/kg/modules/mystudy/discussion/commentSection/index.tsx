@@ -71,7 +71,9 @@ export const CommentSection: FC<TCommentProps> = ({
                 {comment?.replies} balasan
               </h1>
               <ReplySection
-                id={discussion_id}
+                subject_id={subject_id}
+                session_id={session_id}
+                discussion_id={discussion_id}
                 comment_id={comment.id}
                 key={index}
               />

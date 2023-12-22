@@ -44,7 +44,7 @@ export const useGetReplies = (
 ): UseQueryResult<TReplyResponse> =>
   useQuery({
     queryKey: [
-      'get-sessions-discussions-comments-by-id',
+      'get-sessions-discussions-replies-by-id',
       subject_id,
       session_id,
       discussion_id,

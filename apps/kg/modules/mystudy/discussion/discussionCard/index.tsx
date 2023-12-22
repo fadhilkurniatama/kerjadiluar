@@ -30,6 +30,8 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
   isLiked,
   discussionId,
   session,
+  sessionId,
+  subjectId,
   commentId,
 }) => {
   const queryClient = useQueryClient();
@@ -44,33 +46,61 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
     type === 'post'
       ? await mutate({
           onSuccess: () => {
-            queryClient.invalidateQueries(['get-all-discussion']);
+            queryClient.invalidateQueries([
+              'get-discussion-by-session',
+              subjectId,
+              sessionId,
+            ]);
           },
         })
       : type === 'comment'
       ? await mutateLikeComment({
           onSuccess: () => {
-            queryClient.invalidateQueries(['comment-get-by-id', discussionId]);
+            queryClient.invalidateQueries([
+              'get-sessions-discussions-comments-by-id',
+              subjectId,
+              sessionId,
+              discussionId,
+            ]);
           },
         })
       : await mutateLikeReply({
           onSuccess: () => {
-            queryClient.invalidateQueries(['comment-get-by-id', discussionId]);
+            queryClient.invalidateQueries([
+              'get-sessions-discussions-replies-by-id',
+              subjectId,
+              sessionId,
+              commentId,
+            ]);
           },
         });
   };
 
   if (isSuccess) {
-    queryClient.invalidateQueries(['get-all-discussion']);
+    queryClient.invalidateQueries([
+      'get-discussion-by-session',
+      subjectId,
+      sessionId,
+    ]);
   }
 
   if (isSuccessLikeComment) {
-    queryClient.invalidateQueries(['get-all-comment', discussionId]);
+    queryClient.invalidateQueries([
+      'get-sessions-discussions-comments-by-id',
+      subjectId,
+      sessionId,
+      discussionId,
+    ]);
   }
 
   if (isSuccessLikeReply) {
-    queryClient.invalidateQueries(['get-all-replies', discussionId, commentId]);
-    // console.log(discussionId, id);
+    queryClient.invalidateQueries([
+      'get-sessions-discussions-replies-by-id',
+      subjectId,
+      sessionId,
+      discussionId,
+      commentId,
+    ]);
   }
 
   return (

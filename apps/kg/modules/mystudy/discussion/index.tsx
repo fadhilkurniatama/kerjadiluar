@@ -169,6 +169,9 @@ export const DiskusiStudikuModule: FC<TDiskusiStudikuProps> = ({
                     option={<div></div>}
                     isLiked={discussion.is_liked}
                     discussionId={discussion.id}
+                    subjectId={subjectId}
+                    sessionId={selectedPertemuan}
+                    commentId=""
                   >
                     <section>
                       <span className="mb-3 text-sm font-bold text-[#106FA4] mx-2">

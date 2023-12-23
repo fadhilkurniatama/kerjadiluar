@@ -163,6 +163,18 @@ export type TSessionSingleCommentReply = {
   comment: TDiscussionComment;
 };
 
+export type TSessionSingleReply = {
+  detail: {
+    subject_id: string;
+    subject_name: string;
+    session_id: string;
+    session_no: number;
+    session_type: string;
+  };
+  comment: TDiscussionComment;
+  reply: TDiscussionComment;
+};
+
 export type TDiscussionResponse = TMetaResponseSingle<TSessionDiscussions> &
   TmetaDiscussion;
 export type TCommentResponse = TMetaResponseSingle<TSessionComments> &
@@ -171,3 +183,5 @@ export type TReplyResponse = TMetaResponseSingle<TSessionReplies> &
   TmetaDiscussion;
 export type TSingleCommentReplyResponse =
   TMetaResponseSingle<TSessionSingleCommentReply> & TmetaDiscussion;
+export type TSingleReplyResponse = TMetaResponseSingle<TSessionSingleReply> &
+  TmetaDiscussion;

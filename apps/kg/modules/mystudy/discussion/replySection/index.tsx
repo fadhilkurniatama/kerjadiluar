@@ -64,9 +64,9 @@ export const ReplySection: FC<TReplyProps> = ({
                 <DiscussionPostOption
                   type="reply"
                   author_id={comment.author.id}
-                  id={comment.id}
-                  comment_id=""
+                  comment_id={comment_id}
                   discussion_id={discussion_id}
+                  reply_id={comment.id}
                 />
               }
             >

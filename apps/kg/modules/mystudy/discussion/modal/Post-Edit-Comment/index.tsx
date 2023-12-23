@@ -28,7 +28,12 @@ import {
 } from '../../../../../types/ruang-diskusi';
 import { TPostEditCommentProps } from './types';
 import { toast } from 'react-toastify';
-import { useGetSingleComment } from '../../../../../hooks/mystudy/discussion/hooks';
+import {
+  useEditComment,
+  useEditReply,
+  useGetSingleComment,
+  useGetSingleReply,
+} from '../../../../../hooks/mystudy/discussion/hooks';
 
 type ImagesError = {
   message: string;
@@ -55,8 +60,16 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
   );
   const discussionData = data?.data;
 
+  const { data: replyData } = useGetSingleReply(
+    subject_id,
+    session_id,
+    getSelectedPostId,
+    getSelectedCommentId,
+    getSelectedReplyId
+  );
+  const replyDiscussionData = replyData?.data;
   const selectedCommentData = discussionData?.comment;
-  const selectedReplyData = discussionData?.comment;
+  const selectedReplyData = replyDiscussionData?.reply;
 
   const MAX_FILE_SIZE = 3 * 1024 * 1024;
   const ACCEPTED_MEDIA_TYPES = [
@@ -68,11 +81,15 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
     undefined,
   ];
 
-  const { mutate, isLoading } = useUpdateComment(
+  const { mutate, isLoading } = useEditComment(
+    subject_id,
+    session_id,
     getSelectedPostId,
     getSelectedCommentId
   );
-  const { mutate: mutateReply, isLoading: isLoadingReply } = useUpdateReply(
+  const { mutate: mutateReply, isLoading: isLoadingReply } = useEditReply(
+    subject_id,
+    session_id,
     getSelectedPostId,
     getSelectedCommentId,
     getSelectedReplyId
@@ -119,7 +136,6 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
     },
   });
 
-  console.log('selectedCommentData', selectedCommentData?.content);
   const watchImage = watch('image');
 
   const onSubmit = handleSubmit(async (data) => {
@@ -134,7 +150,12 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
       type === 'comment'
         ? await mutate(formData as unknown as TCommentsPayload, {
             onSuccess: () => {
-              queryClient.invalidateQueries(['comment-get-by-id']);
+              queryClient.invalidateQueries([
+                'get-sessions-discussions-comments-by-id',
+                subject_id,
+                session_id,
+                getSelectedPostId,
+              ]);
               setOptionOpen(false);
               reset(data);
               toast.success('Berhasil Mengedit Komentar');
@@ -142,7 +163,13 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
           })
         : await mutateReply(formData as unknown as TCommentsPayload, {
             onSuccess: () => {
-              queryClient.invalidateQueries(['comment-get-by-id']);
+              queryClient.invalidateQueries([
+                'get-sessions-discussions-replies-by-id',
+                subject_id,
+                session_id,
+                getSelectedPostId,
+                getSelectedCommentId,
+              ]);
               setOptionOpen(false);
               reset(data);
               toast.success('Berhasil Mengedit Komentar');
@@ -155,9 +182,13 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
 
   useEffect(() => {
     if (selectedCommentData?.content) {
-      setValue('content', selectedCommentData?.content);
+      if (type === 'comment') {
+        setValue('content', selectedCommentData?.content);
+      } else {
+        setValue('content', selectedReplyData?.content || '');
+      }
     }
-  }, [data]);
+  }, [data, replyData]);
 
   return (
     <section className="bg-neutral-50 min-w-[200px] w-[500px] p-3 md:p-5">

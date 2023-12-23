@@ -63,9 +63,9 @@ export const CommentSection: FC<TCommentProps> = ({
                 <DiscussionPostOption
                   type="comment"
                   author_id={comment.author.id}
-                  id={comment.id}
-                  comment_id=""
+                  comment_id={comment.id}
                   discussion_id={discussion_id}
+                  reply_id=""
                 />
               }
             >

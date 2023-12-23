@@ -130,7 +130,7 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
             )}
             <div className="flex flex-col justify-center ">
               <h1 className="text-xs font-bold text-neutral-800 md:text-sm">
-                {type !== 'post' && 'Komentar:'}
+                {type !== 'post' && 'Komentar: '}
                 {`${session}`}
                 {/* {type !== 'post' && 'Komentar:'}
                 {`${title} | ${session}`} */}

@@ -162,3 +162,36 @@ export const EditReply = async (
   });
   return data;
 };
+
+export const DeleteComment = async (
+  subject_id: string,
+  session_id: string,
+  discussion_id: string,
+  comment_id: string
+): Promise<TCommentResponse> => {
+  const { data } = await api({
+    method: 'delete',
+    url: `/v2/my-study/subjects/${subject_id}/sessions/${session_id}/discussions/${discussion_id}/comments/${comment_id}`,
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  });
+  return data;
+};
+
+export const DeleteReply = async (
+  subject_id: string,
+  session_id: string,
+  discussion_id: string,
+  comment_id: string,
+  reply_id: string
+): Promise<TCommentResponse> => {
+  const { data } = await api({
+    method: 'delete',
+    url: `/v2/my-study/subjects/${subject_id}/sessions/${session_id}/discussions/${discussion_id}/comments/${comment_id}/replies/${reply_id}`,
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  });
+  return data;
+};

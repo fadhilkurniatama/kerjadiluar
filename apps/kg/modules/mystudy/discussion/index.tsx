@@ -241,13 +241,25 @@ export const DiskusiStudikuModule: FC<TDiskusiStudikuProps> = ({
         )}
         {getSelectedOption === 'reportSuccess' && <ReportSuccessModal />}
         {getSelectedOption === 'deleteDiscussion' && (
-          <DeleteConfirmationModal type="discussion" />
+          <DeleteConfirmationModal
+            type="discussion"
+            subject_id={subjectId}
+            session_id={selectedPertemuan}
+          />
         )}
         {getSelectedOption === 'deleteComment' && (
-          <DeleteConfirmationModal type="comment" />
+          <DeleteConfirmationModal
+            type="comment"
+            subject_id={subjectId}
+            session_id={selectedPertemuan}
+          />
         )}
         {getSelectedOption === 'deleteReply' && (
-          <DeleteConfirmationModal type="reply" />
+          <DeleteConfirmationModal
+            type="reply"
+            subject_id={subjectId}
+            session_id={selectedPertemuan}
+          />
         )}
       </Modal>
     </div>

@@ -22,6 +22,8 @@ import {
   EditComment,
   getSingleReply,
   EditReply,
+  DeleteComment,
+  DeleteReply,
 } from './request';
 import { TMetaErrorResponse } from '@kampus-gratis/utils';
 import { comment } from 'postcss';
@@ -216,6 +218,53 @@ export const useEditReply = (
         comment_id,
         reply_id,
         payload
+      ),
+  });
+};
+
+export const useDeleteComment = (): UseMutationResult<
+  TCommentResponse,
+  TMetaErrorResponse,
+  {
+    subject_id: string;
+    session_id: string;
+    discussion_id: string;
+    comment_id: string;
+  }
+> => {
+  return useMutation({
+    mutationKey: ['delete-comment'],
+    mutationFn: async ({ subject_id, session_id, discussion_id, comment_id }) =>
+      await DeleteComment(subject_id, session_id, discussion_id, comment_id),
+  });
+};
+
+export const useDeleteReply = (): UseMutationResult<
+  TCommentResponse,
+  TMetaErrorResponse,
+  {
+    subject_id: string;
+    session_id: string;
+    discussion_id: string;
+    comment_id: string;
+    reply_id: string;
+  }
+> => {
+  return useMutation({
+    mutationKey: ['delete-reply'],
+    mutationFn: async ({
+      subject_id,
+      session_id,
+      discussion_id,
+      comment_id,
+      reply_id,
+    }) =>
+      await DeleteReply(
+        subject_id,
+        session_id,
+        discussion_id,
+        comment_id,
+        reply_id
       ),
   });
 };

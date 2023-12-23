@@ -17,7 +17,7 @@ import {
 import { useProfile } from '../../../../hooks/profile/hook';
 
 export const DiscussionPostOption: FC<TSelectedOptionId> = ({
-  id,
+  reply_id,
   discussion_id,
   comment_id,
   author_id,
@@ -119,16 +119,17 @@ export const DiscussionPostOption: FC<TSelectedOptionId> = ({
                   {
                     option === 'editComment' || option === 'editReply'
                       ? setSelectedPosId(discussion_id)
-                      : setSelectedPosId(id);
+                      : setSelectedPosId(discussion_id);
                   }
                   {
                     option === 'editReply'
                       ? setSelectedCommentId(comment_id)
-                      : setSelectedCommentId(id);
+                      : setSelectedCommentId(comment_id);
                   }
-                  setSelectedReplyId(id);
+                  setSelectedReplyId(reply_id);
                   setSeletedOption(option);
                   setSelectedDiscussionId(discussion_id);
+                  setSelectedCommentId(comment_id);
                   setOptionOpen(true);
                 }}
               >

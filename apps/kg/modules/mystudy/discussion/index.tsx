@@ -32,6 +32,7 @@ import { ReportSuccessModal } from './modal/Report-Success';
 import { DeleteConfirmationModal } from './modal/Delete-Confirmation';
 import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 import Pagination from '../../../components/general/pagination';
+import { useGetAllStudikuDiscussion } from '../../../hooks/mystudy/discussion/hooks';
 
 export function useDebounce(
   effect: VoidFunction,
@@ -51,7 +52,6 @@ export const DiskusiStudikuModule: FC<TDiskusiStudikuProps> = ({
   subjectId,
 }) => {
   const { data: dataSubject } = useGetSubjectDetailsById(subjectId);
-
   const [isOptionOpen, setOptionOpen] = useRecoilState(isModalOpen);
   const [getSelectedOption, setSelectedOption] = useRecoilState(selectedOption);
   // const [searchQuery, setSearchQuery] = useState<string>('');
@@ -72,17 +72,15 @@ export const DiskusiStudikuModule: FC<TDiskusiStudikuProps> = ({
     title: '',
     page: '1',
   });
-  const { data, refetch, isLoading } = useGetAllDiscussion(
-    option.limit,
-    option.order,
-    searchQuery,
-    page,
+  const { data, refetch, isLoading } = useGetAllStudikuDiscussion(
+    subjectId,
     selectedPertemuan
   );
 
   const [deb, setDeb] = useState('');
 
-  const listDiscussionData = data?.data;
+  const listDiscussionData = data?.data?.discussions;
+
   useEffect(() => {
     setOption(option);
   }, [option]);
@@ -123,7 +121,7 @@ export const DiskusiStudikuModule: FC<TDiskusiStudikuProps> = ({
   return (
     <div className="mx-auto md:flex-nowrap flex-wrap py-8 lg:py-14 w-full max-w-[1440px] flex  h-full md:min-h-[calc(100vh-192px)] justify-around ">
       <div className="flex flex-col rounded-md gap-3 min-w-[300px] md:w-[30%] w-full bg-neutral-50 p-5 h-fit md:min-h-[100vh]">
-        {dataSubject?.data?.dataSessions?.map((session: any, index: number) => (
+        {dataSubject?.data?.sessions?.map((session: any, index: number) => (
           <div
             key={session.id}
             className={`px-4 py-3 flex justify-between items-center rounded-md ${
@@ -171,12 +169,20 @@ export const DiskusiStudikuModule: FC<TDiskusiStudikuProps> = ({
                     option={<div></div>}
                     isLiked={discussion.is_liked}
                     discussionId={discussion.id}
+                    subjectId={subjectId}
+                    sessionId={selectedPertemuan}
+                    commentId=""
                   >
                     <section>
                       <span className="mb-3 text-sm font-bold text-[#106FA4] mx-2">
                         {discussion?.comments} balasan
                       </span>
-                      <CommentSection id={discussion.id} key={index} />
+                      <CommentSection
+                        subject_id={subjectId}
+                        session_id={selectedPertemuan}
+                        discussion_id={discussion.id}
+                        key={index}
+                      />
                     </section>
                   </DiscussionCard>
                 </div>
@@ -214,10 +220,18 @@ export const DiskusiStudikuModule: FC<TDiskusiStudikuProps> = ({
         {getSelectedOption === 'create' && <PostCreateModal />}
         {getSelectedOption === 'editDiscussion' && <PostEditModal />}
         {getSelectedOption === 'editComment' && (
-          <PostEditCommentModal type="comment" />
+          <PostEditCommentModal
+            type="comment"
+            subject_id={subjectId}
+            session_id={selectedPertemuan}
+          />
         )}
         {getSelectedOption === 'editReply' && (
-          <PostEditCommentModal type="reply" />
+          <PostEditCommentModal
+            type="reply"
+            subject_id={subjectId}
+            session_id={selectedPertemuan}
+          />
         )}
         {getSelectedOption === 'reportDiscussion' && (
           <PostReportModal type="discussion" />
@@ -227,13 +241,25 @@ export const DiskusiStudikuModule: FC<TDiskusiStudikuProps> = ({
         )}
         {getSelectedOption === 'reportSuccess' && <ReportSuccessModal />}
         {getSelectedOption === 'deleteDiscussion' && (
-          <DeleteConfirmationModal type="discussion" />
+          <DeleteConfirmationModal
+            type="discussion"
+            subject_id={subjectId}
+            session_id={selectedPertemuan}
+          />
         )}
         {getSelectedOption === 'deleteComment' && (
-          <DeleteConfirmationModal type="comment" />
+          <DeleteConfirmationModal
+            type="comment"
+            subject_id={subjectId}
+            session_id={selectedPertemuan}
+          />
         )}
         {getSelectedOption === 'deleteReply' && (
-          <DeleteConfirmationModal type="reply" />
+          <DeleteConfirmationModal
+            type="reply"
+            subject_id={subjectId}
+            session_id={selectedPertemuan}
+          />
         )}
       </Modal>
     </div>

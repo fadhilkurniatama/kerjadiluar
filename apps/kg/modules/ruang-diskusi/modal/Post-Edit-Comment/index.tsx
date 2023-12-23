@@ -14,6 +14,7 @@ import { useRecoilValue, useSetRecoilState } from 'recoil';
 import {
   isModalOpen,
   selectedCommentId,
+  selectedDiscussionId,
   selectedPostId,
   selectedReplyId,
 } from '../../store';
@@ -23,6 +24,8 @@ import {
   useGetCommentById,
   useUpdateComment,
   useUpdateReply,
+  useGetAllComment,
+  useGetAllReplies,
 } from '../../../../hooks/ruang-diskusi/hooks';
 import { useQueryClient } from '@tanstack/react-query';
 // import { TPostEditProps } from './type';
@@ -41,7 +44,7 @@ type ImagesError = {
 export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
   type,
 }): ReactElement => {
-  const getSelectedPostId = useRecoilValue(selectedPostId);
+  const getSelectedPostId = useRecoilValue(selectedDiscussionId);
   const getSelectedCommentId = useRecoilValue(selectedCommentId);
   const getSelectedReplyId = useRecoilValue(selectedReplyId);
 
@@ -49,16 +52,22 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
 
   type ValidationSchema = z.infer<typeof validationSchema>;
 
-  const { data } = useGetCommentById(getSelectedPostId as string);
+  // const { data } = useGetCommentById(getSelectedPostId as string);
+  const { data } = useGetAllComment(getSelectedPostId);
+  const { data: dataReplies } = useGetAllReplies(
+    getSelectedPostId,
+    getSelectedCommentId
+  );
+
   const discussionData = data?.data;
 
-  const selectedCommentData = discussionData?.discussion_comments.find(
+  const selectedCommentData = discussionData?.find(
     (comment: TCommentResponse) => comment.id === getSelectedCommentId
   );
-  const selectedReplyData = selectedCommentData?.comment_replies.find(
+
+  const selectedReplyData = dataReplies?.data?.find(
     (comment: TCommentResponse) => comment.id === getSelectedReplyId
   );
-
   const MAX_FILE_SIZE = 3 * 1024 * 1024;
   const ACCEPTED_MEDIA_TYPES = [
     'image/jpeg',
@@ -69,9 +78,15 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
     undefined,
   ];
 
-  const { mutate, isLoading } = useUpdateComment(getSelectedCommentId);
-  const { mutate: mutateReply, isLoading: isLoadingReply } =
-    useUpdateReply(getSelectedReplyId);
+  const { mutate, isLoading } = useUpdateComment(
+    getSelectedPostId,
+    getSelectedCommentId
+  );
+  const { mutate: mutateReply, isLoading: isLoadingReply } = useUpdateReply(
+    getSelectedPostId,
+    getSelectedCommentId,
+    getSelectedReplyId
+  );
 
   const [isEdit, setIsEdit] = useState(false);
   const setOptionOpen = useSetRecoilState(isModalOpen);
@@ -126,9 +141,16 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
     if (data.image) {
       formData.append(`image`, data.image[0]);
     }
+
+    console.log(data);
+    const payload = {
+      content: data.content,
+      // image: data.image,
+    };
+
     try {
       type === 'comment'
-        ? await mutate(formData as unknown as TCommentsPayload, {
+        ? await mutate(payload as unknown as TCommentsPayload, {
             onSuccess: () => {
               queryClient.invalidateQueries(['comment-get-by-id']);
               setOptionOpen(false);
@@ -136,7 +158,7 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
               toast.success('Berhasil mengubah komentar');
             },
           })
-        : await mutateReply(formData as unknown as TCommentsPayload, {
+        : await mutateReply(data as unknown as TCommentsPayload, {
             onSuccess: () => {
               queryClient.invalidateQueries(['comment-get-by-id']);
               setOptionOpen(false);
@@ -165,7 +187,7 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
           <h1 className="mb-2 text-sm text-left">Isi Komentar</h1>
           <section className="border-[1px] border-[#D4D4D4] rounded-md">
             <TextField
-              labelClassName="!text-sm text-left !font-normal"
+              labelClassName="!text-sm text-left !font-normal "
               type="text"
               variant="md"
               control={control}
@@ -179,20 +201,20 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
             <p className="mt-2 mb-4 text-xs text-neutral-400 text-left">
               Maks. 250 karakter
             </p>
-            <section className="border-[1px] p-2 -mt-2 border-neutral-300 rounded-md flex flex-col justify-center items-center m-4 gap-2">
+            <section className="border-[1px] p-2 -mt-2 border-neutral-300 rounded-md flex flex-col justify-center items-center m-4 gap-2 min-h-[200px]">
               {selectedCommentData?.image ||
               (selectedReplyData?.image && !isEdit) ? (
                 watchImage === undefined || watchImage === null ? (
                   <div
-                    className="w-full flex gap-2 flex-wrap min-h-[200px] justify-center"
-                    onClick={() => setIsEdit(true)}
+                    className="w-full flex gap-2 flex-wrap  justify-center"
+                    // onClick={() => setIsEdit(true)}
                   >
                     <div className="relative w-full h-32 my-2 overflow-hidden rounded-lg shadow-md">
                       <Image
                         src={
                           type === 'comment'
-                            ? selectedCommentData?.image
-                            : selectedReplyData?.image
+                            ? selectedCommentData?.image.url
+                            : selectedReplyData?.image.url
                         }
                         alt="image"
                         width={0}
@@ -202,23 +224,24 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
                         style={{ objectFit: 'cover' }}
                       />
                     </div>
-                    <DraggableImageInput
+                    {/* <DraggableImageInput
                       className="border-none min-h-[80px]"
                       name={'image'}
                       variant={'lg'}
                       control={control}
                       status={errors.image ? 'error' : undefined}
-                    />
+                    /> */}
                   </div>
                 ) : errors.image ? (
-                  <DraggableImageInput
-                    className="border-none min-h-[80px]"
-                    name={'image'}
-                    variant={'lg'}
-                    control={control}
-                    status={errors.image ? 'error' : undefined}
-                  />
+                  <div></div>
                 ) : (
+                  // <DraggableImageInput
+                  //   className="border-none min-h-[80px]"
+                  //   name={'image'}
+                  //   variant={'lg'}
+                  //   control={control}
+                  //   status={errors.image ? 'error' : undefined}
+                  // />
                   <div className="relative w-full h-32 my-2 overflow-hidden rounded-lg shadow-md">
                     <div className="w-full">
                       <Image
@@ -234,15 +257,16 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
                   </div>
                 )
               ) : (
-                <div>
-                  <DraggableImageInput
-                    className="border-none min-h-[80px]"
-                    name={'image'}
-                    variant={'lg'}
-                    control={control}
-                    status={errors.image ? 'error' : undefined}
-                  />
-                </div>
+                <div></div>
+                // <div>
+                //   <DraggableImageInput
+                //     className="border-none min-h-[80px]"
+                //     name={'image'}
+                //     variant={'lg'}
+                //     control={control}
+                //     status={errors.image ? 'error' : undefined}
+                //   />
+                // </div>
               )}
             </section>
             {errors.image &&

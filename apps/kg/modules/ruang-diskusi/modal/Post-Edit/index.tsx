@@ -11,7 +11,12 @@ import {
 import { RxCross1 } from 'react-icons/rx';
 import { RiSendPlaneFill } from 'react-icons/ri';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
-import { isModalOpen, selectedCommentId, selectedPostId } from '../../store';
+import {
+  isModalOpen,
+  selectedCommentId,
+  selectedDiscussionId,
+  selectedPostId,
+} from '../../store';
 import Image from 'next/image';
 import {
   useUpdateDiscussion,
@@ -32,7 +37,7 @@ type ImagesError = {
 }[];
 
 export const PostEditModal: FC = (): ReactElement => {
-  const getSelectedPostId = useRecoilValue(selectedPostId);
+  const getSelectedPostId = useRecoilValue(selectedDiscussionId);
   const queryClient = useQueryClient();
   const [deletedImages, setDeletedImages] = useState<number[]>([]);
 
@@ -48,7 +53,6 @@ export const PostEditModal: FC = (): ReactElement => {
     'video/mp4',
   ];
   const { mutate, isLoading } = useUpdateDiscussion(getSelectedPostId);
-  const { mutate: mutateComment } = useUpdateComment(getSelectedPostId);
 
   const [isEdit, setIsEdit] = useState(false);
   const setOptionOpen = useSetRecoilState(isModalOpen);
@@ -109,8 +113,9 @@ export const PostEditModal: FC = (): ReactElement => {
     formData.append('content', data.content);
 
     if (data.images && data.images.length > 0) {
-      data.images.forEach((file: string, index: number) => {
+      data.images.forEach((file: File, index: number) => {
         formData.append(`images`, file);
+        console.log(file, 'file');
       });
     }
     data.imagesToDelete &&
@@ -118,6 +123,14 @@ export const PostEditModal: FC = (): ReactElement => {
         formData.append(`imagesToDelete[${index}]`, image);
       });
 
+    // const payload = {
+    //   content: data.content,
+    //   imagesToDelete: data.imagesToDelete,
+    //   // images: data.images,
+    //   {data.images && data.images.map((image: string, index: number) => {
+    //     images: image
+    //   })}
+    // }
     try {
       await mutate(formData as unknown as TDiscussionUpdatePayload, {
         onSuccess: () => {
@@ -180,16 +193,16 @@ export const PostEditModal: FC = (): ReactElement => {
               status={errors.content ? 'error' : undefined}
               message={errors.content?.message}
             />
-            <section className="border-[1px] p-2 -mt-2 border-neutral-300 rounded-md flex flex-col justify-center items-center m-4 gap-2">
+            <section className="border-[1px] p-2 -mt-2 border-neutral-300 rounded-md flex flex-col justify-center items-center m-4 gap-2 min-h-[200px]">
               {data?.data?.images && !isEdit ? (
-                <div className="w-full min-h-[200px] justify-center">
-                  <div
+                <div className="w-full  justify-center">
+                  {/* <div
                     onClick={() => setIsEdit(true)}
                     className="flex py-2 px-4 border rounded-2xl justify-center items-center"
                   >
                     <IoAddCircleOutline size={20} />{' '}
                     <span>Tambah foto/video</span>
-                  </div>
+                  </div> */}
                   {data?.data?.images.map(
                     (image: { id: string; url: string }, key: number) => (
                       <div key={key} className="relative">
@@ -207,13 +220,13 @@ export const PostEditModal: FC = (): ReactElement => {
                           </div>
                         )}
 
-                        <button
+                        {/* <button
                           type="button"
                           onClick={() => handleDeleteImage(image.url)}
                           className="absolute top-2 right-2 p-1 bg-white rounded-full cursor-pointer"
                         >
                           <AiOutlineCloseCircle color="#e63a3a" size={20} />{' '}
-                        </button>
+                        </button> */}
                       </div>
                     )
                   )}
@@ -237,32 +250,33 @@ export const PostEditModal: FC = (): ReactElement => {
                           </div>
                         )}
 
-                        <button
+                        {/* <button
                           type="button"
                           className="absolute top-2 right-2 p-1 bg-white rounded-full cursor-pointer"
                           onClick={() => handleDeleteImage(image.url)}
                         >
                           <AiOutlineCloseCircle color="#e63a3a" size={20} />{' '}
-                        </button>
+                        </button> */}
                       </div>
                     )
                   )}
-                  <DraggableImageInput
+                  {/* <DraggableImageInput
                     className="border-none min-h-[80px]"
                     name={'images'}
                     variant={'lg'}
                     control={control}
                     status={errors.images ? 'error' : undefined}
-                  />
+                  /> */}
                 </div>
               ) : (
-                <DraggableImageInput
-                  className="border-none min-h-[80px]"
-                  name={'images'}
-                  variant={'lg'}
-                  control={control}
-                  status={errors.images ? 'error' : undefined}
-                />
+                <div></div>
+                // <DraggableImageInput
+                //   className="border-none min-h-[80px]"
+                //   name={'images'}
+                //   variant={'lg'}
+                //   control={control}
+                //   status={errors.images ? 'error' : undefined}
+                // />
               )}
               {errors.images &&
                 (errors.images as ImagesError).map((error, index) =>

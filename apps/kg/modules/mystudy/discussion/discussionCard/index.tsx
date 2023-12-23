@@ -30,6 +30,8 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
   isLiked,
   discussionId,
   session,
+  sessionId,
+  subjectId,
   commentId,
 }) => {
   const queryClient = useQueryClient();
@@ -44,33 +46,61 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
     type === 'post'
       ? await mutate({
           onSuccess: () => {
-            queryClient.invalidateQueries(['get-all-discussion']);
+            queryClient.invalidateQueries([
+              'get-discussion-by-session',
+              subjectId,
+              sessionId,
+            ]);
           },
         })
       : type === 'comment'
       ? await mutateLikeComment({
           onSuccess: () => {
-            queryClient.invalidateQueries(['comment-get-by-id', discussionId]);
+            queryClient.invalidateQueries([
+              'get-sessions-discussions-comments-by-id',
+              subjectId,
+              sessionId,
+              discussionId,
+            ]);
           },
         })
       : await mutateLikeReply({
           onSuccess: () => {
-            queryClient.invalidateQueries(['comment-get-by-id', discussionId]);
+            queryClient.invalidateQueries([
+              'get-sessions-discussions-replies-by-id',
+              subjectId,
+              sessionId,
+              commentId,
+            ]);
           },
         });
   };
 
   if (isSuccess) {
-    queryClient.invalidateQueries(['get-all-discussion']);
+    queryClient.invalidateQueries([
+      'get-discussion-by-session',
+      subjectId,
+      sessionId,
+    ]);
   }
 
   if (isSuccessLikeComment) {
-    queryClient.invalidateQueries(['get-all-comment', discussionId]);
+    queryClient.invalidateQueries([
+      'get-sessions-discussions-comments-by-id',
+      subjectId,
+      sessionId,
+      discussionId,
+    ]);
   }
 
   if (isSuccessLikeReply) {
-    queryClient.invalidateQueries(['get-all-replies', discussionId, commentId]);
-    // console.log(discussionId, id);
+    queryClient.invalidateQueries([
+      'get-sessions-discussions-replies-by-id',
+      subjectId,
+      sessionId,
+      discussionId,
+      commentId,
+    ]);
   }
 
   return (
@@ -100,7 +130,7 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
             )}
             <div className="flex flex-col justify-center ">
               <h1 className="text-xs font-bold text-neutral-800 md:text-sm">
-                {type !== 'post' && 'Komentar:'}
+                {type !== 'post' && 'Komentar: '}
                 {`${session}`}
                 {/* {type !== 'post' && 'Komentar:'}
                 {`${title} | ${session}`} */}
@@ -115,33 +145,31 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
           </section>
           {option}
         </div>
-        <section className="text-sm text-neutral-900">
+        <section className="text-sm text-neutral-900 z-20">
           {hasImage && Array.isArray(imgSource) && (
             <ImagePreview
-              imgSource={imgSource}
-              alt={`imageby${userName}`}
+              imgSource={imgSource.map((image) => image.url)}
+              alt={`imageby ${userName}`}
               type={type}
             />
           )}
           {(type === 'comment' || type === 'reply') && hasImage && (
             <ImagePreview
-              imgSource={imgSource}
+              imgSource={imgSource.url}
               alt={`imageby${userName}`}
               type={type}
             />
           )}
-          {title && type === 'post' && (
+          {title && (
             <h1 className="mb-3 text-sm font-bold md:text-base">{title}</h1>
           )}
-          <div className="w-full">
-            <p className="pr-0 mb-6 text-xs  text-neutral-700 md:text-sm md:pr-4 lg:pr-20 md:mb-8 lg:mb-10">
-              {text}
-            </p>
-          </div>
 
+          <p className="pr-0 mb-6 text-xs text-neutral-700 md:text-sm md:pr-4 lg:pr-20 md:mb-8 lg:mb-10">
+            {text}
+          </p>
           <div className="flex items-center gap-6">
             <div
-              className="flex items-center gap-2 text-[#106FA4] cursor-pointer z-50"
+              className="flex items-center gap-2 text-[#106FA4] cursor-pointer z-40"
               onClick={handleSubmit}
             >
               {isLiked ? <AiFillLike /> : <AiOutlineLike />}
@@ -149,7 +177,7 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
             </div>
             {type !== 'reply' && (
               <div
-                className="flex items-center gap-2 text-[#106FA4] cursor-pointer z-50"
+                className="flex items-center gap-2 text-[#106FA4] cursor-pointer z-40"
                 onClick={() => {
                   setCommentOpen(!isCommentOpen);
                 }}
@@ -172,6 +200,8 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
           id={id}
           type={type === 'post' ? 'comment' : 'reply'}
           discussion_id={discussionId}
+          subject_id={subjectId}
+          session_id={sessionId}
         />
       </section>
       {children}

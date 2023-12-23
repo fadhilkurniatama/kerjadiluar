@@ -3,21 +3,33 @@ import { useQueryClient } from '@tanstack/react-query';
 import { FC, ReactElement } from 'react';
 import { FaTrash } from 'react-icons/fa';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
+import { useDeleteDiscussion } from '../../../../../hooks/ruang-diskusi/hooks';
 import {
-  useDeleteComment,
-  useDeleteDiscussion,
-  useDeleteReply,
-} from '../../../../../hooks/ruang-diskusi/hooks';
-import { isModalOpen, selectedDiscussionId, selectedPostId } from '../../store';
+  isModalOpen,
+  selectedCommentId,
+  selectedDiscussionId,
+  selectedPostId,
+  selectedReplyId,
+} from '../../store';
 import { TDeleteConfirmationProps } from './types';
 import { toast } from 'react-toastify';
+import {
+  useDeleteComment,
+  useDeleteReply,
+} from '../../../../../hooks/mystudy/discussion/hooks';
 
 export const DeleteConfirmationModal: FC<TDeleteConfirmationProps> = ({
   type,
+  subject_id,
+  session_id,
+  // discussion_id,
+  // comment_id,
+  // reply_id,
 }): ReactElement => {
   const setOptionOpen = useSetRecoilState(isModalOpen);
-  const getSeletedPostId = useRecoilValue(selectedPostId);
-  const getSeletedDiscussionId = useRecoilValue(selectedDiscussionId);
+  const getSelectedDiscussionId = useRecoilValue(selectedDiscussionId);
+  const getSelectedCommentId = useRecoilValue(selectedCommentId);
+  const getSelectedReplyId = useRecoilValue(selectedReplyId);
   const queryClient = useQueryClient();
   const { mutate, isLoading, isSuccess } = useDeleteDiscussion();
 
@@ -34,7 +46,7 @@ export const DeleteConfirmationModal: FC<TDeleteConfirmationProps> = ({
   } = useDeleteReply();
 
   const handleSubmit = async () => {
-    await mutate(getSeletedPostId, {
+    await mutate(getSelectedDiscussionId, {
       onSuccess: () => {
         queryClient.invalidateQueries(['get-all-discussion']);
         setOptionOpen(false);
@@ -44,29 +56,51 @@ export const DeleteConfirmationModal: FC<TDeleteConfirmationProps> = ({
   };
 
   const handleSubmitComment = async () => {
-    await mutateComment(getSeletedPostId, {
-      onSuccess: () => {
-        queryClient.invalidateQueries([
-          'comment-get-by-id',
-          getSeletedDiscussionId,
-        ]);
-        setOptionOpen(false);
-        toast.success('Berhasil Menghapus Komentar');
+    await mutateComment(
+      {
+        subject_id: subject_id,
+        session_id: session_id,
+        discussion_id: getSelectedDiscussionId,
+        comment_id: getSelectedCommentId,
       },
-    });
+      {
+        onSuccess: () => {
+          queryClient.invalidateQueries([
+            'get-sessions-discussions-comments-by-id',
+            subject_id,
+            session_id,
+            getSelectedDiscussionId,
+          ]);
+          setOptionOpen(false);
+          toast.success('Berhasil Menghapus Komentar');
+        },
+      }
+    );
   };
 
   const handleSubmitReply = async () => {
-    await mutateReply(getSeletedPostId, {
-      onSuccess: () => {
-        queryClient.invalidateQueries([
-          'comment-get-by-id',
-          getSeletedDiscussionId,
-        ]);
-        setOptionOpen(false);
-        toast.success('Berhasil Menghapus Komentar');
+    await mutateReply(
+      {
+        subject_id: subject_id,
+        session_id: session_id,
+        discussion_id: getSelectedDiscussionId,
+        comment_id: getSelectedCommentId,
+        reply_id: getSelectedReplyId,
       },
-    });
+      {
+        onSuccess: () => {
+          queryClient.invalidateQueries([
+            'get-sessions-discussions-replies-by-id',
+            subject_id,
+            session_id,
+            getSelectedDiscussionId,
+            getSelectedCommentId,
+          ]);
+          setOptionOpen(false);
+          toast.success('Berhasil Menghapus Balasan');
+        },
+      }
+    );
   };
 
   return (

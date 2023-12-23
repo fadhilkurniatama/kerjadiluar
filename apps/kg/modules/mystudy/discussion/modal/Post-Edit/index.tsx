@@ -39,7 +39,7 @@ export const PostEditModal: FC = (): ReactElement => {
     'video/mp4',
   ];
   const { mutate, isLoading } = useUpdateDiscussion(getSelectedPostId);
-  const { mutate: mutateComment } = useUpdateComment(getSelectedPostId);
+  // const { mutate: mutateComment } = useUpdateComment(getSelectedPostId);
 
   const [isEdit, setIsEdit] = useState(false);
   const setOptionOpen = useSetRecoilState(isModalOpen);

@@ -22,7 +22,7 @@ export const SubjectDetailsModule: FC<any> = ({ dataParams }): ReactElement => {
     ? dataSubjectDetails.thumbnail
     : '';
 
-  const idYoutube = overview?.link.match(
+  const idYoutube = overview?.link?.match(
     /(?<=v=|v\/|vi\/|vi=|youtu\.be\/|\/v\/|\/embed\/|\/shorts\/|\/youtu.be\/|\/v=|\/e\/|\/u\/\w\/|\/embed\/|\/v\/|\/watch\?v=|youtube.com\/watch\?v=|youtu.be\/)([^#&?\n]*)/
   );
 

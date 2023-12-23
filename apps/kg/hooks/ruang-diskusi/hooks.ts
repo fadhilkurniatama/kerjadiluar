@@ -147,6 +147,7 @@ export const useCreateComment = (
 };
 
 export const useUpdateComment = (
+  discussion_id: string,
   id: string
 ): UseMutationResult<
   TCommentResponse,
@@ -154,19 +155,21 @@ export const useUpdateComment = (
   TCommentsPayload
 > => {
   return useMutation({
-    mutationKey: ['update-comment', id],
-    mutationFn: async (payload) => await UpdateComment(id, payload),
+    mutationKey: ['update-comment', discussion_id, id],
+    mutationFn: async (payload) =>
+      await UpdateComment(discussion_id, id, payload),
   });
 };
 
 export const useDeleteComment = (): UseMutationResult<
   TCommentResponse,
   TMetaErrorResponse,
-  string
+  { discussion_id: string; id: string }
 > => {
   return useMutation({
     mutationKey: ['delete-comment'],
-    mutationFn: async (id: string) => await DeleteComment(id),
+    mutationFn: async ({ discussion_id, id }) =>
+      await DeleteComment(discussion_id, id),
   });
 };
 
@@ -203,6 +206,8 @@ export const useCreateReply = (
 };
 
 export const useUpdateReply = (
+  discussion_id: string,
+  comment_id: string,
   id: string
 ): UseMutationResult<
   TCommentResponse,
@@ -210,19 +215,21 @@ export const useUpdateReply = (
   TCommentsPayload
 > => {
   return useMutation({
-    mutationKey: ['update-reply', id],
-    mutationFn: async (payload) => await UpdateReply(id, payload),
+    mutationKey: ['update-reply', discussion_id, comment_id, id],
+    mutationFn: async (payload) =>
+      await UpdateReply(discussion_id, comment_id, id, payload),
   });
 };
 
 export const useDeleteReply = (): UseMutationResult<
   TCommentResponse,
   TMetaErrorResponse,
-  string
+  { discussion_id: string; comment_id: string; id: string }
 > => {
   return useMutation({
     mutationKey: ['delete-reply'],
-    mutationFn: async (id: string) => await DeleteReply(id),
+    mutationFn: async ({ discussion_id, comment_id, id }) =>
+      await DeleteReply(discussion_id, comment_id, id),
   });
 };
 

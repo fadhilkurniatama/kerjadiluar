@@ -150,7 +150,7 @@ export const DiscussionContent: FC = (): ReactElement => {
                 option={
                   <DiscussionPostOption
                     discussion_id={discussion.id}
-                    id={discussion.id as unknown as string}
+                    reply_id=""
                     author_id={discussion.author.id}
                     comment_id=""
                     type="discussion"
@@ -160,7 +160,7 @@ export const DiscussionContent: FC = (): ReactElement => {
               >
                 <section>
                   <span className="mb-3 text-sm font-bold text-[#106FA4] mx-2">
-                    {discussion?.comments} balasan
+                    {discussion.comments} balasan
                   </span>
                   <CommentSection id={discussion.id} key={index} />
                 </section>

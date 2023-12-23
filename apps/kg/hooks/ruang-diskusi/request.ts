@@ -93,7 +93,7 @@ export const UpdateDiscussion = async (
     method: 'put',
     url: `${DISCUSSION}/${id}`,
     headers: {
-      'Content-Type': 'multipart/form-data',
+      'Content-Type': 'application/json',
     },
     data: payload,
   });
@@ -105,7 +105,7 @@ export const DeleteDiscussion = async (
 ): Promise<TDiscussionResponse> => {
   const { data } = await api({
     method: 'delete',
-    url: `${DISCUSSION_FORUM}/${id}`,
+    url: `v2/discussions/${id}`,
     headers: {
       'Content-Type': 'application/json',
     },
@@ -157,14 +157,15 @@ export const CreateComment = async (
 };
 
 export const UpdateComment = async (
+  discussion_id: string,
   id: string,
   payload: TCommentsPayload
 ): Promise<TCommentsPayload> => {
   const { data } = await api({
     method: 'put',
-    url: `${DISCUSSION_COMMENT}/${id}`,
+    url: `/v2/discussions/${discussion_id}/comments/${id}`,
     headers: {
-      'Content-Type': 'multipart/form-data',
+      'Content-Type': 'application/json',
     },
     data: payload,
   });
@@ -172,11 +173,12 @@ export const UpdateComment = async (
 };
 
 export const DeleteComment = async (
+  discussion_id: string,
   id: string
 ): Promise<TDiscussionResponse> => {
   const { data } = await api({
     method: 'delete',
-    url: `${DISCUSSION_COMMENT}/${id}`,
+    url: `v2/discussions/${discussion_id}/comments/${id}`,
     headers: {
       'Content-Type': 'application/json',
     },
@@ -227,24 +229,30 @@ export const CreateReply = async (
 };
 
 export const UpdateReply = async (
+  discussion_id: string,
+  comment_id: string,
   id: string,
   payload: TCommentsPayload
 ): Promise<TCommentsPayload> => {
   const { data } = await api({
     method: 'put',
-    url: `${DISCUSSION_REPLY}/${id}`,
+    url: `/v2/discussions/${discussion_id}/comments/${comment_id}/replies/${id}`,
     headers: {
-      'Content-Type': 'multipart/form-data',
+      'Content-Type': 'application/json',
     },
     data: payload,
   });
   return data;
 };
 
-export const DeleteReply = async (id: string): Promise<TCommentResponse> => {
+export const DeleteReply = async (
+  discussion_id: string,
+  comment_id: string,
+  id: string
+): Promise<TCommentResponse> => {
   const { data } = await api({
     method: 'delete',
-    url: `${DISCUSSION_REPLY}/${id}`,
+    url: `/v2/discussions/${discussion_id}/comments/${comment_id}/replies/${id}`,
     headers: {
       'Content-Type': 'application/json',
     },

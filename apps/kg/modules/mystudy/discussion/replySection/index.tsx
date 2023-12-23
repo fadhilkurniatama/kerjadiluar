@@ -2,25 +2,30 @@ import { FC, Fragment, ReactElement } from 'react';
 // import { DiscussionPostOption } from "./post/option";
 // import { useGetCommentById } from "./hooks";
 // import { ReplySection } from "./ReplySection";
+import { useGetReplies } from '../../../../hooks/mystudy/discussion/hooks';
+import { TDiscussionComment } from '../../../../types/mystudy-discussions';
 import { DiscussionCard } from '../discussionCard';
 import { DiscussionPostOption } from '../discussionPostOption';
-import {
-  useGetAllComment,
-  useGetAllReplies,
-  useGetCommentById,
-} from '../../../../hooks/ruang-diskusi/hooks';
-import { TDiscussionComment } from '../../../../types/ruang-diskusi';
 type TReplyProps = {
-  id: string;
+  subject_id: string;
+  session_id: string;
+  discussion_id: string;
   comment_id: string;
 };
 
 export const ReplySection: FC<TReplyProps> = ({
-  id,
+  subject_id,
+  session_id,
+  discussion_id,
   comment_id,
 }): ReactElement => {
-  const { data } = useGetAllReplies(id, comment_id);
-  const listCommentData = data?.data;
+  const { data } = useGetReplies(
+    subject_id,
+    session_id,
+    discussion_id,
+    comment_id
+  );
+  const listCommentData = data?.data?.replies;
 
   function daysAgo(days: string) {
     const today = new Date();
@@ -44,9 +49,12 @@ export const ReplySection: FC<TReplyProps> = ({
               countLikes={comment.likes}
               time={comment.time_elapsed}
               id={comment.id}
+              subjectId={subject_id}
+              sessionId={session_id}
               commentId={comment_id}
               isLiked={comment.is_liked}
-              discussionId={id}
+              discussionId={discussion_id}
+              session={`Pertemuan ${data?.data?.detail.session_no}`}
               // time={`${daysAgo(comment.created_at)} Hari yang lalu`}
               type="reply"
               userName={comment.author.full_name}
@@ -55,10 +63,10 @@ export const ReplySection: FC<TReplyProps> = ({
               option={
                 <DiscussionPostOption
                   type="reply"
-                  author_id={comment.user_id}
-                  id={comment.id}
-                  comment_id=""
-                  discussion_id={id}
+                  author_id={comment.author.id}
+                  comment_id={comment_id}
+                  discussion_id={discussion_id}
+                  reply_id={comment.id}
                 />
               }
             >

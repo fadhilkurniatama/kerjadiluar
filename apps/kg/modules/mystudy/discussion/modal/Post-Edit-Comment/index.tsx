@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { FC, ReactElement, useState } from 'react';
+import { FC, ReactElement, use, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
@@ -55,12 +55,8 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
   );
   const discussionData = data?.data;
 
-  const selectedCommentData = discussionData?.comment.find(
-    (comment: TCommentResponse) => comment.id === getSelectedCommentId
-  );
-  const selectedReplyData = selectedCommentData?.comment_replies.find(
-    (comment: TCommentResponse) => comment.id === getSelectedReplyId
-  );
+  const selectedCommentData = discussionData?.comment;
+  const selectedReplyData = discussionData?.comment;
 
   const MAX_FILE_SIZE = 3 * 1024 * 1024;
   const ACCEPTED_MEDIA_TYPES = [
@@ -109,6 +105,7 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
     handleSubmit,
     watch,
     reset,
+    setValue,
     formState: { isValid, errors },
   } = useForm<ValidationSchema>({
     resolver: zodResolver(validationSchema),
@@ -122,6 +119,7 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
     },
   });
 
+  console.log('selectedCommentData', selectedCommentData?.content);
   const watchImage = watch('image');
 
   const onSubmit = handleSubmit(async (data) => {
@@ -155,6 +153,12 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
     }
   });
 
+  useEffect(() => {
+    if (selectedCommentData?.content) {
+      setValue('content', selectedCommentData?.content);
+    }
+  }, [data]);
+
   return (
     <section className="bg-neutral-50 min-w-[200px] w-[500px] p-3 md:p-5">
       <header className=" flex justify-center border-b-[0.5px] pt-2 pb-4 border-neutral-300  relative">
@@ -185,23 +189,22 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
             <p className="mt-2 mb-4 text-xs text-neutral-400 text-left">
               Maks. 250 karakter
             </p>
-            <section className="border-[1px] p-2 -mt-2 border-neutral-300 rounded-md flex flex-col justify-center items-center m-4 gap-2">
+            <section className="border-[1px] p-2 -mt-2 border-neutral-300 rounded-md flex flex-col justify-center items-center m-4 gap-2 min-h-[200px]">
               {selectedCommentData?.image ||
               (selectedReplyData?.image && !isEdit) ? (
                 watchImage === undefined || watchImage === null ? (
                   <div
-                    className="w-full flex gap-2 flex-wrap min-h-[200px] justify-center"
-                    onClick={() => setIsEdit(true)}
+                    className="w-full flex gap-2 flex-wrap  justify-center"
+                    // onClick={() => setIsEdit(true)}
                   >
                     <div className="relative w-full h-32 my-2 overflow-hidden rounded-lg shadow-md">
                       <Image
-                        // src={
-                        //   type === 'comment'
-                        //     ? selectedCommentData?.image
-                        //     : selectedReplyData?.image
-                        // }
-                        src={''}
-                        alt="image"
+                        src={
+                          type === 'comment'
+                            ? selectedCommentData?.image?.url || ''
+                            : selectedReplyData?.image?.url || ''
+                        }
+                        alt={`imageby${selectedCommentData?.author.full_name}`}
                         width={0}
                         height={0}
                         sizes="100vw"
@@ -209,28 +212,29 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
                         style={{ objectFit: 'cover' }}
                       />
                     </div>
-                    <DraggableImageInput
+                    {/* <DraggableImageInput
                       className="border-none min-h-[80px]"
                       name={'image'}
                       variant={'lg'}
                       control={control}
                       status={errors.image ? 'error' : undefined}
-                    />
+                    /> */}
                   </div>
                 ) : errors.image ? (
-                  <DraggableImageInput
-                    className="border-none min-h-[80px]"
-                    name={'image'}
-                    variant={'lg'}
-                    control={control}
-                    status={errors.image ? 'error' : undefined}
-                  />
+                  <div></div>
                 ) : (
+                  // <DraggableImageInput
+                  //   className="border-none min-h-[80px]"
+                  //   name={'image'}
+                  //   variant={'lg'}
+                  //   control={control}
+                  //   status={errors.image ? 'error' : undefined}
+                  // />
                   <div className="relative w-full h-32 my-2 overflow-hidden rounded-lg shadow-md">
                     <div className="w-full">
                       <Image
                         src={URL.createObjectURL(watchImage[0])}
-                        alt="image"
+                        alt={`imageby${selectedCommentData?.author.full_name}`}
                         width={0}
                         height={0}
                         sizes="100vw"
@@ -242,13 +246,13 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
                 )
               ) : (
                 <div>
-                  <DraggableImageInput
+                  {/* <DraggableImageInput
                     className="border-none min-h-[80px]"
                     name={'image'}
                     variant={'lg'}
                     control={control}
                     status={errors.image ? 'error' : undefined}
-                  />
+                  /> */}
                 </div>
               )}
             </section>

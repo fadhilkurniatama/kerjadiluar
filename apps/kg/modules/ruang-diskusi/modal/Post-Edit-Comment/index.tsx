@@ -171,9 +171,6 @@ export const PostEditCommentModal: FC<TPostEditCommentProps> = ({
     }
   });
 
-  console.log(selectedCommentData?.image);
-  console.log(selectedReplyData?.image);
-
   return (
     <section className="bg-neutral-50 min-w-[200px] w-[500px] p-3 md:p-5">
       <header className=" flex justify-center border-b-[0.5px] pt-2 pb-4 border-neutral-300  relative">

@@ -3,7 +3,7 @@ import { FC, Fragment, ReactElement } from 'react';
 // import { useGetCommentById } from "./hooks";
 // import { ReplySection } from "./ReplySection";
 import { useGetReplies } from '../../../../hooks/mystudy/discussion/hooks';
-import { TDiscussionComment } from '../../../../types/ruang-diskusi';
+import { TDiscussionComment } from '../../../../types/mystudy-discussions';
 import { DiscussionCard } from '../discussionCard';
 import { DiscussionPostOption } from '../discussionPostOption';
 type TReplyProps = {

@@ -71,7 +71,7 @@ export const useGetSingleComment = (
   session_id: string,
   discussion_id: string,
   comment_id: string
-): UseQueryResult<TReplyResponse> =>
+): UseQueryResult<TSingleCommentReplyResponse> =>
   useQuery({
     queryKey: [
       'get-sessions-discussions-single-comment',

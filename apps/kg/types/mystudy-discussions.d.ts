@@ -55,7 +55,10 @@ export interface TDiscussionComment {
   id: string;
   user_id: string;
   content: string;
-  image: string[];
+  image: {
+    id: string;
+    url: string;
+  };
   created_at: string;
   comment_replies: CommentReply[];
   time_elapsed: string;
@@ -69,7 +72,10 @@ export interface CommentReply {
   id: string;
   user_id: string;
   content: string;
-  image: string[];
+  image: {
+    id: string;
+    url: string;
+  };
   created_at: string;
   likes: number;
   author: Author;

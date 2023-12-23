@@ -58,7 +58,7 @@ export const CommentSection: FC<TCommentProps> = ({
               userName={comment.author.full_name}
               text={comment.content}
               imgSource={comment.image}
-              session="Pertemuan 1"
+              session={`Pertemuan ${data?.data?.detail.session_no}`}
               option={
                 <DiscussionPostOption
                   type="comment"

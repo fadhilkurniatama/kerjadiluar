@@ -54,6 +54,7 @@ export const ReplySection: FC<TReplyProps> = ({
               commentId={comment_id}
               isLiked={comment.is_liked}
               discussionId={discussion_id}
+              session={`Pertemuan ${data?.data?.detail.session_no}`}
               // time={`${daysAgo(comment.created_at)} Hari yang lalu`}
               type="reply"
               userName={comment.author.full_name}

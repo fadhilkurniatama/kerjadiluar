@@ -115,6 +115,7 @@ export type TSessionComments = {
     session_id: string;
     session_no: number;
     session_type: string;
+    session_title: string;
   };
   discussions: TDiscussionItem[];
   comments: TDiscussionComment[];

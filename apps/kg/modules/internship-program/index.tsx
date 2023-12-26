@@ -96,11 +96,6 @@ const InternshipProgramModule = () => {
         </section>
         <FooterCredit />
       </BaseLayout>
-      <div className="bg-gray-100 p-8">
-        <h1 className="text-3xl font-bold text-blue-700 mb-6">
-          M-Knows & KAMPUS GRATIS HIRING
-        </h1>
-      </div>
     </>
   );
 };

@@ -50,12 +50,12 @@ export const SubjectDetailsModule: FC<any> = ({ dataParams }): ReactElement => {
 
       <div className="flex flex-col gap-[25px] select-none">
         <div className="flex flex-col">
-          <div className="bg-white border shadow-sm rounded-lg">
+          <div className="bg-white rounded-lg">
             <button
               onClick={() =>
                 isOpen == '' ? setIsOpen(`pendahuluan`) : setIsOpen('')
               }
-              className={`px-[30px] py-[14px] flex justify-between items-center rounded-lg text-black cursor-pointer w-full`}
+              className={`px-[30px] py-[14px] bg-primary-500 text-white flex justify-between items-center rounded-lg text-black cursor-pointer w-full`}
             >
               <p className="text-lg font-medium">Pendahuluan</p>
               <MdArrowDropDown
@@ -63,7 +63,7 @@ export const SubjectDetailsModule: FC<any> = ({ dataParams }): ReactElement => {
               />
             </button>
             {isOpen === `pendahuluan` && (
-              <div className="w-[94%] mx-auto flex justify-center pb-5">
+              <div className="w-[94%] mx-auto flex justify-center py-5">
                 <YouTube
                   videoId={idYoutube?.[0]}
                   iframeClassName="xl:w-[728px] md:w-[728px] xl:h-[398px] lg:h-[508px] w-[350px] h-[240px]"

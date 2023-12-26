@@ -18,7 +18,7 @@ export const articleGetRequest = async (
   search: string
 ): Promise<TArticleResponse> => {
   const { data } = await api.get(
-    `${ARTICLE_FILTER}?page=${page}&limit=${limit}&search=${search}&sort_by=TITLE`
+    `${ARTICLE_FILTER}?page=${page.toString()}&limit=${limit.toString()}&search=${search}&sort_by=TITLE&type=newest`
   );
   return data;
 };

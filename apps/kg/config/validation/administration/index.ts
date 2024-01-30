@@ -16,7 +16,7 @@ export const validationSchemaPrivateInformation = z.object({
   nim: z.string().optional(),
   university: z.string().optional(),
   major: z.string().optional(),
-  semester: z.number().optional(),
+  semester: z.string().optional(),
   province_id: z.string().min(1, { message: 'Provinsi harus diisi' }),
   regency_id: z.string().min(1, { message: 'Kota harus diisi' }),
   district_id: z.string().min(1, { message: 'Kecamatan harus diisi' }),

@@ -63,7 +63,7 @@ export const PrivateInformation: FC = (): ReactElement => {
       nim: '',
       university: '',
       major: '',
-      semester: 0,
+      semester: '',
       identity_number: '',
       province_id: '',
       regency_id: '',
@@ -79,6 +79,7 @@ export const PrivateInformation: FC = (): ReactElement => {
         {
           ...data,
           birthdate: new Date(data.birthdate).toISOString(),
+          semester: parseInt(data.semester as string),
         },
         {
           onSuccess: () => {
@@ -163,6 +164,7 @@ export const PrivateInformation: FC = (): ReactElement => {
     reset({
       ...administrationData,
       birthdate: administrationData?.birthdate?.split('T')[0],
+      semester: administrationData?.semester?.toString(),
     });
   }, [reset, getUserMe, administrationData]);
 

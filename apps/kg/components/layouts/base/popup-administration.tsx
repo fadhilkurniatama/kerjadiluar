@@ -1,25 +1,23 @@
 import { Button } from '@kampus-gratis/components/atoms';
 import { PopupModal } from '@kampus-gratis/components/molecules';
+import {
+  useAdministrasiKonversiModal,
+  useAdministrationKonversi,
+} from 'apps/kg/hooks/administration/hook';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import React from 'react';
 
-interface PopupAdministrationProps {
-  getAdministrasiKonversiModal: boolean;
-  setAdministrasiKonversiModal: (val: boolean) => void;
-  setAdministratsiKonversi: (val: boolean) => void;
-}
-
-export default function PopupAdministration({
-  getAdministrasiKonversiModal,
-  setAdministrasiKonversiModal,
-  setAdministratsiKonversi,
-}: PopupAdministrationProps & { children?: React.ReactNode }) {
+export default function PopupAdministration() {
   const router = useRouter();
+
+  const { setAdministratsiKonversi } = useAdministrationKonversi();
+  const { getAdministrasiKonversiModal, setAdministrasiKonversiModal } =
+    useAdministrasiKonversiModal();
+
   return (
     <PopupModal
       lookup={getAdministrasiKonversiModal}
-      onClose={setAdministrasiKonversiModal(false)}
+      onClose={() => setAdministrasiKonversiModal(false)}
     >
       <div className="flex flex-col gap-4 items-center justify-center w-[50vw]">
         <Image

@@ -16,10 +16,7 @@ import { TBaseLayoutProps } from './types';
 
 import { Button } from '@kampus-gratis/components/atoms';
 import { Navbar } from '@kampus-gratis/components/molecules';
-import {
-  useAdministrasiKonversiModal,
-  useAdministrationKonversi,
-} from 'apps/kg/hooks/administration/hook';
+import { useAdministrasiKonversiModal } from 'apps/kg/hooks/administration/hook';
 import Link from 'next/link';
 import { BiXCircle } from 'react-icons/bi';
 import { BsArrowRight } from 'react-icons/bs';
@@ -54,11 +51,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
   const router = useRouter();
   const { data } = useSession();
 
-  const { getAdministrasiKonversiModal, setAdministrasiKonversiModal } =
-    useAdministrasiKonversiModal();
-
-  const { getAdministratsiKonversi, setAdministratsiKonversi } =
-    useAdministrationKonversi();
+  const { setAdministrasiKonversiModal } = useAdministrasiKonversiModal();
 
   const _pop_up_menu = [
     {
@@ -204,11 +197,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         button={<AuthButton />}
         withSearch={addSearch}
       />
-      <PopupAdministration
-        getAdministrasiKonversiModal={getAdministrasiKonversiModal}
-        setAdministrasiKonversiModal={setAdministrasiKonversiModal}
-        setAdministratsiKonversi={setAdministratsiKonversi}
-      />
+      <PopupAdministration />
       <section className="flex flex-col h-full">{children}</section>
     </Fragment>
   );

@@ -97,6 +97,7 @@ export const FileInformation: FC = (): ReactElement => {
   });
   useEffect(() => {
     reset(administrationData);
+    console.log(administrationData);
   }, [reset, administrationData]);
 
   return (

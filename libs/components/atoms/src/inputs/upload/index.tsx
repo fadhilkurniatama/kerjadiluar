@@ -9,6 +9,7 @@ export const UploadField = <T extends FieldValues>(
 ): ReactElement => {
   const { field } = useController(props);
   const [getName, setName] = useState('');
+
   return (
     <section className="flex flex-col w-auto my-1 gap-y-2 ">
       {props.label && (
@@ -38,19 +39,19 @@ export const UploadField = <T extends FieldValues>(
           } flex overflow-hidden border mb-1 rounded-lg ${props.className}`}
         >
           <div className="w-full flex items-center ">
-            <h1 className="bg-primary-400 w-fit text-white py-2 cursor-pointer hover:bg-primary-600 transition-colors ease-in-out duration-300 px-4 rounded-l-lg">
+            <h1 className="bg-primary-400 w-fit h-full flex items-center text-white py-3 cursor-pointer hover:bg-primary-600 transition-colors ease-in-out duration-300 px-4 rounded-l-lg">
               Pilih File
             </h1>
             <p
               className={`${
                 props.status === 'error' ? 'text-error-500 italic' : ''
-              } px-4 text-xs`}
+              } px-4 text-xs max-w-[200px] line-clamp-1`}
             >
-              {getName || props.files ? (
-                <span>
-                  {getName || props.files}
+              {getName || field.value ? (
+                <>
+                  {getName || field.value}
                   {props.status === 'error' && `(${props.message})`}
-                </span>
+                </>
               ) : (
                 'Tidak ada file yang dipilih'
               )}

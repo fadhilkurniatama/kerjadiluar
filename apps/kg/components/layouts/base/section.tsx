@@ -1,26 +1,31 @@
 'use client';
 
-import { logoutRequest } from '../../../hooks/authentications/request';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 import { FC, Fragment, ReactElement, useState } from 'react';
 import { FaRegUserCircle } from 'react-icons/fa';
 import { FcDocument } from 'react-icons/fc';
 import { MdDashboard, MdLogout } from 'react-icons/md';
+import { logoutRequest } from '../../../hooks/authentications/request';
 
-import { TBaseLayoutProps } from './types';
-import { DiscussionRoomIcon } from './assets/icons/ic-disccussion-room';
 import { CareerPlanIcon } from './assets/icons/ic-career-plan';
 import { ConsultationIcon } from './assets/icons/ic-consultation';
+import { DiscussionRoomIcon } from './assets/icons/ic-disccussion-room';
 import { WorkOpportunityIcon } from './assets/icons/ic-work';
+import { TBaseLayoutProps } from './types';
 
-import { TbCategory2 } from 'react-icons/tb';
-import { Navbar } from '@kampus-gratis/components/molecules';
 import { Button } from '@kampus-gratis/components/atoms';
-import { useProfile } from '../../../hooks/profile/hook';
-import { BiXCircle } from 'react-icons/bi';
+import { Navbar, PopupModal } from '@kampus-gratis/components/molecules';
+import {
+  useAdministrasiKonversiModal,
+  useAdministrationKonversi,
+} from 'apps/kg/hooks/administration/hook';
+import Image from 'next/image';
 import Link from 'next/link';
+import { BiXCircle } from 'react-icons/bi';
 import { BsArrowRight } from 'react-icons/bs';
+import { TbCategory2 } from 'react-icons/tb';
+import { useProfile } from '../../../hooks/profile/hook';
 
 const AuthButton: FC = (): ReactElement => (
   <div className="flex gap-4">
@@ -49,6 +54,14 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
   const router = useRouter();
   const { data } = useSession();
 
+  const { getAdministrasiKonversiModal, setAdministrasiKonversiModal } =
+    useAdministrasiKonversiModal();
+
+  const { getAdministratsiKonversi, setAdministratsiKonversi } =
+    useAdministrationKonversi();
+
+  console.log(getAdministratsiKonversi);
+
   const _pop_up_menu = [
     {
       name: 'Beranda',
@@ -65,7 +78,9 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
     {
       name: 'Administrasi',
       icon: <FcDocument size={20} className="text-success-base" />,
-      onClick: () => router.push('/administrasi'),
+      onClick: () => {
+        return setAdministrasiKonversiModal(true);
+      },
     },
     {
       name: 'Logout',
@@ -151,9 +166,6 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
 
   return (
     <Fragment>
-      {/* <Head>
-        <title>Kampus Gratis - {title}</title>
-      </Head> */}
       {alertShow && (
         <div className="py-4 px-5 flex gap-5 bg-primary-500">
           <div className="w-full mx-auto max-w-[1080px] flex gap-1 sm:gap-5">
@@ -165,7 +177,6 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
                 </p>
                 <Link
                   href={'/internship-program'}
-                  // target="_blank"
                   className="text-white flex sm:gap-2 items-center underline"
                 >
                   Lihat Disini
@@ -195,6 +206,46 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         button={<AuthButton />}
         withSearch={addSearch}
       />
+      <PopupModal lookup={getAdministrasiKonversiModal}>
+        <div className="flex flex-col gap-4 items-center justify-center w-[50vw]">
+          <Image
+            src={'/images/administration.png'}
+            width={200}
+            height={200}
+            alt={'administration'}
+          />
+          <h2 className="text-center text-2xl font-semibold mt-4">
+            Administrasi
+          </h2>
+          <p className="text-center text-base">
+            Kamu bisa memilih administrasi untuk Konversi dan tidak Konversi
+          </p>
+          <div className="flex flex-col gap-2 w-full mt-4">
+            <Button
+              type="button"
+              className="bg-primary-500 py-4 w-1/2 mx-auto rounded-lg text-white font-medium"
+              onClick={() => {
+                setAdministratsiKonversi(false);
+                setAdministrasiKonversiModal(false);
+                router.push('/administrasi');
+              }}
+            >
+              Tidak Konversi
+            </Button>
+            <Button
+              type="button"
+              className="border-2 border-primary-500 py-4 w-1/2 mx-auto rounded-lg text-primary-500 font-medium"
+              onClick={() => {
+                setAdministratsiKonversi(true);
+                setAdministrasiKonversiModal(false);
+                router.push('/administrasi');
+              }}
+            >
+              Ajukan Konversi
+            </Button>
+          </div>
+        </div>
+      </PopupModal>
       <section className="flex flex-col h-full">{children}</section>
     </Fragment>
   );

@@ -770,8 +770,8 @@ export const optionOccupation = [
 
 export const optionSalary = [
   {
-    value: 'pilih',
-    label: 'Pilih penghasilan ayah',
+    value: '',
+    label: 'Pilih Penghasilan',
   },
   {
     value: 'TANPA_PENGHASILAN',

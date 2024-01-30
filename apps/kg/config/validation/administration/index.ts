@@ -16,7 +16,7 @@ export const validationSchemaPrivateInformation = z.object({
   nim: z.string().optional(),
   university: z.string().optional(),
   major: z.string().optional(),
-  semester: z.number().optional(),
+  semester: z.string().optional(),
   province_id: z.string().min(1, { message: 'Provinsi harus diisi' }),
   regency_id: z.string().min(1, { message: 'Kota harus diisi' }),
   district_id: z.string().min(1, { message: 'Kecamatan harus diisi' }),
@@ -130,7 +130,7 @@ export const validationSchemaFileInformation = z.object({
       (files: File[]) => ACCEPTED_PDF_TYPES.includes(files?.[0].type),
       'hanya menerima .pdf'
     ),
-  letter_of_recommendation: z
+  student_card: z
     .any()
     .refine(
       (files: File[]) => files !== undefined && files?.length >= 1,
@@ -142,7 +142,7 @@ export const validationSchemaFileInformation = z.object({
       'Ukuran maksimun adalah 2mb.'
     )
     .refine(
-      (files: File[]) => ACCEPTED_PDF_TYPES.includes(files?.[0].type),
+      (files: File[]) => ACCEPTED_IMAGE_TYPES.includes(files?.[0].type),
       'hanya menerima .pdf'
     ),
 });

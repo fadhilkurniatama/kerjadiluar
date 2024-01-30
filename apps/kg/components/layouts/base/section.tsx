@@ -15,17 +15,14 @@ import { WorkOpportunityIcon } from './assets/icons/ic-work';
 import { TBaseLayoutProps } from './types';
 
 import { Button } from '@kampus-gratis/components/atoms';
-import { Navbar, PopupModal } from '@kampus-gratis/components/molecules';
-import {
-  useAdministrasiKonversiModal,
-  useAdministrationKonversi,
-} from 'apps/kg/hooks/administration/hook';
-import Image from 'next/image';
+import { Navbar } from '@kampus-gratis/components/molecules';
+import { useAdministrasiKonversiModal } from 'apps/kg/hooks/administration/hook';
 import Link from 'next/link';
 import { BiXCircle } from 'react-icons/bi';
 import { BsArrowRight } from 'react-icons/bs';
 import { TbCategory2 } from 'react-icons/tb';
 import { useProfile } from '../../../hooks/profile/hook';
+import PopupAdministration from './popup-administration';
 
 const AuthButton: FC = (): ReactElement => (
   <div className="flex gap-4">
@@ -54,13 +51,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
   const router = useRouter();
   const { data } = useSession();
 
-  const { getAdministrasiKonversiModal, setAdministrasiKonversiModal } =
-    useAdministrasiKonversiModal();
-
-  const { getAdministratsiKonversi, setAdministratsiKonversi } =
-    useAdministrationKonversi();
-
-  console.log(getAdministratsiKonversi);
+  const { setAdministrasiKonversiModal } = useAdministrasiKonversiModal();
 
   const _pop_up_menu = [
     {
@@ -206,46 +197,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         button={<AuthButton />}
         withSearch={addSearch}
       />
-      <PopupModal lookup={getAdministrasiKonversiModal}>
-        <div className="flex flex-col gap-4 items-center justify-center w-[50vw]">
-          <Image
-            src={'/images/administration.png'}
-            width={200}
-            height={200}
-            alt={'administration'}
-          />
-          <h2 className="text-center text-2xl font-semibold mt-4">
-            Administrasi
-          </h2>
-          <p className="text-center text-base">
-            Kamu bisa memilih administrasi untuk Konversi dan tidak Konversi
-          </p>
-          <div className="flex flex-col gap-2 w-full mt-4">
-            <Button
-              type="button"
-              className="bg-primary-500 py-4 w-1/2 mx-auto rounded-lg text-white font-medium"
-              onClick={() => {
-                setAdministratsiKonversi(false);
-                setAdministrasiKonversiModal(false);
-                router.push('/administrasi');
-              }}
-            >
-              Tidak Konversi
-            </Button>
-            <Button
-              type="button"
-              className="border-2 border-primary-500 py-4 w-1/2 mx-auto rounded-lg text-primary-500 font-medium"
-              onClick={() => {
-                setAdministratsiKonversi(true);
-                setAdministrasiKonversiModal(false);
-                router.push('/administrasi');
-              }}
-            >
-              Ajukan Konversi
-            </Button>
-          </div>
-        </div>
-      </PopupModal>
+      <PopupAdministration />
       <section className="flex flex-col h-full">{children}</section>
     </Fragment>
   );

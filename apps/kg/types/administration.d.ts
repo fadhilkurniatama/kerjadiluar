@@ -70,6 +70,7 @@ export type TFileAdm = {
   photo?: File;
   transcript?: File;
   letter_of_recommendation?: File;
+  student_card?: File;
 };
 
 export type TConstantsAdm = {

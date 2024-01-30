@@ -130,7 +130,7 @@ export const validationSchemaFileInformation = z.object({
       (files: File[]) => ACCEPTED_PDF_TYPES.includes(files?.[0].type),
       'hanya menerima .pdf'
     ),
-  letter_of_recommendation: z
+  student_card: z
     .any()
     .refine(
       (files: File[]) => files !== undefined && files?.length >= 1,
@@ -142,7 +142,7 @@ export const validationSchemaFileInformation = z.object({
       'Ukuran maksimun adalah 2mb.'
     )
     .refine(
-      (files: File[]) => ACCEPTED_PDF_TYPES.includes(files?.[0].type),
+      (files: File[]) => ACCEPTED_IMAGE_TYPES.includes(files?.[0].type),
       'hanya menerima .pdf'
     ),
 });

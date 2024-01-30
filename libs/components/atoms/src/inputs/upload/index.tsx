@@ -39,7 +39,13 @@ export const UploadField = <T extends FieldValues>(
           } flex overflow-hidden border mb-1 rounded-lg ${props.className}`}
         >
           <div className="w-full flex items-center ">
-            <h1 className="bg-primary-400 w-fit h-full flex items-center text-white py-3 cursor-pointer hover:bg-primary-600 transition-colors ease-in-out duration-300 px-4 rounded-l-lg">
+            <h1
+              className={`w-fit h-full flex items-center text-white py-3 transition-colors ease-in-out duration-300 px-4 rounded-l-lg ${
+                field.value
+                  ? 'bg-neutral-300'
+                  : 'bg-primary-400 hover:bg-primary-600 cursor-pointer'
+              }`}
+            >
               Pilih File
             </h1>
             <p
@@ -58,7 +64,7 @@ export const UploadField = <T extends FieldValues>(
             </p>
           </div>
           <div className="min-w-[120px] lg:min-w-[150px]">
-            <p className="px-4 py-3 lg:py-3 bg-[#E9F6FD] text-neutral-600 text-xs lg:text-sm">
+            <p className="px-4 py-3 lg:py-3 bg-[#E9F6FD] text-neutral-600 text-xs lg:text-sm h-full flex items-center">
               {props.accepted}
             </p>
           </div>
@@ -87,6 +93,7 @@ export const UploadField = <T extends FieldValues>(
         }}
         id={props.name}
         type="file"
+        disabled={field.value}
         className={`
             ${
               props.status === 'error' &&

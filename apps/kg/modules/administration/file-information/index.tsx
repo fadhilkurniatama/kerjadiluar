@@ -44,7 +44,7 @@ export const FileInformation: FC = (): ReactElement => {
       family_card: undefined,
       photo: undefined,
       transcript: undefined,
-      letter_of_recommendation: undefined,
+      student_card: undefined,
     },
   });
 
@@ -58,7 +58,7 @@ export const FileInformation: FC = (): ReactElement => {
           family_card: data.family_card[0] as File,
           photo: data.photo[0] as File,
           transcript: data.transcript[0] as File,
-          letter_of_recommendation: data.letter_of_recommendation[0] as File,
+          student_card: data.student_card[0] as File,
         },
         {
           onSuccess: () => {
@@ -97,7 +97,6 @@ export const FileInformation: FC = (): ReactElement => {
   });
   useEffect(() => {
     reset(administrationData);
-    console.log(administrationData);
   }, [reset, administrationData]);
 
   return (
@@ -117,17 +116,6 @@ export const FileInformation: FC = (): ReactElement => {
             message={errors.id_card?.message?.toString()}
             status={errors.id_card ? 'error' : 'none'}
           />
-
-          <UploadField
-            variant="md"
-            control={control}
-            required
-            name={'diploma_certificate'}
-            accepted=".pdf"
-            label={'Ijazah terakhir'}
-            message={errors.diploma_certificate?.message?.toString()}
-            status={errors.diploma_certificate ? 'error' : 'none'}
-          />
           <UploadField
             variant="md"
             control={control}
@@ -138,16 +126,25 @@ export const FileInformation: FC = (): ReactElement => {
             message={errors.family_card?.message?.toString()}
             status={errors.family_card ? 'error' : 'none'}
           />
-
           <UploadField
             variant="md"
             control={control}
             required
             name={'photo'}
             accepted=".jpg, .jpeg, .pdf"
-            label={'Pas Foto'}
+            label={'Foto Diri'}
             message={errors.photo?.message?.toString()}
             status={errors.photo ? 'error' : 'none'}
+          />
+          <UploadField
+            variant="md"
+            control={control}
+            required
+            name={'student_card'}
+            accepted=".jpg, .jpeg, .pdf"
+            label={'KTM'}
+            message={errors.student_card?.message?.toString()}
+            status={errors.student_card ? 'error' : 'none'}
           />
           <UploadField
             variant="md"
@@ -163,13 +160,12 @@ export const FileInformation: FC = (): ReactElement => {
             variant="md"
             control={control}
             required
-            name={'letter_of_recommendation'}
+            name={'diploma_certificate'}
             accepted=".pdf"
-            label={'Surat Rekomendasi'}
-            message={errors.letter_of_recommendation?.message?.toString()}
-            status={errors.letter_of_recommendation ? 'error' : 'none'}
+            label={'Ijazah terakhir'}
+            message={errors.diploma_certificate?.message?.toString()}
+            status={errors.diploma_certificate ? 'error' : 'none'}
           />
-
           <div className="flex w-full my-8 justify-end">
             <Button
               disabled={!isValid}

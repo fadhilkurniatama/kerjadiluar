@@ -101,7 +101,7 @@ export const JobsInformation: FC = (): ReactElement => {
     >
       <form className="flex w-full flex-col" onSubmit={onSubmit}>
         <div className="lg:flex w-full gap-12 items-center">
-          <div className="w-full">
+          <div className="w-full space-y-4">
             <TextField
               name={'father_name'}
               control={control}
@@ -124,7 +124,7 @@ export const JobsInformation: FC = (): ReactElement => {
               className="outline outline-none focus:outline-none !border-2 !border-grey-200"
             />
           </div>
-          <div className="w-full">
+          <div className="w-full space-y-4">
             <SelectField
               variant="md"
               control={control}
@@ -146,7 +146,7 @@ export const JobsInformation: FC = (): ReactElement => {
               placeholder="Pilih pekerjaan ibu"
             />
           </div>
-          <div className="w-full">
+          <div className="w-full space-y-4">
             <SelectField
               variant="md"
               control={control}
@@ -171,15 +171,15 @@ export const JobsInformation: FC = (): ReactElement => {
         </div>
         <hr className="my-5 text-[#D9D9D9]" />
         <div className="lg:flex w-full gap-[55px]">
-          <div className="w-full">
+          <div className="w-full space-y-4">
             <SelectField
               variant="md"
               control={control}
               options={optionOccupation}
               name={'self_occupation'}
-              label={'Pekerjaan Sendiri'}
+              label={'Pekerjaan Kamu'}
               required
-              placeholder="Pilih pekerjaan sendiri"
+              placeholder="Pilih pekerjaan kamu"
               styletext="!text-black text-[10px]"
             />
             <SelectField
@@ -193,7 +193,7 @@ export const JobsInformation: FC = (): ReactElement => {
               styletext="!text-black text-[10px]"
             />
           </div>
-          <div className="w-full">
+          <div className="w-full space-y-4">
             <SelectField
               variant="md"
               control={control}
@@ -209,9 +209,9 @@ export const JobsInformation: FC = (): ReactElement => {
               control={control}
               options={optionSalary}
               name={'self_salary'}
-              label={'Penghasilan Sendiri'}
+              label={'Penghasilan Kamu'}
               required
-              placeholder="Masukan biaya kuliah ditanggung oleh"
+              placeholder="Pilih penghasilan kamu"
               styletext="!text-black text-[10px]"
             />
             <div className="flex w-full my-8 justify-end">

@@ -253,20 +253,6 @@ export const PrivateInformation: FC = (): ReactElement => {
                 control={control}
                 className="outline outline-none focus:outline-none !border-2 !border-grey-200"
                 type="text"
-                label={'Kode Pos'}
-                name={'postal_code'}
-                placeholder={'Masukkan kode pos'}
-                required={true}
-                status={errors.postal_code ? 'error' : 'none'}
-                message={errors.postal_code ? 'Kode pos harus diisi' : ''}
-              />
-            </div>
-            <div className="form-label mb-3">
-              <TextField
-                variant="md"
-                control={control}
-                className="outline outline-none focus:outline-none !border-2 !border-grey-200"
-                type="text"
                 label={'Alamat Lengkap'}
                 name={'address'}
                 placeholder={'Masukkan alamat lengkap'}
@@ -276,35 +262,48 @@ export const PrivateInformation: FC = (): ReactElement => {
               />
             </div>
             <div className="form-label mb-3">
-              <TextField
-                variant="md"
+              <SelectField
+                placeholder="Pilih pendidikan terakhir"
                 control={control}
-                type={'text'}
-                className="outline outline-none focus:outline-none !border-2 !border-grey-200"
-                name={'nim'}
-                label={`NIM atau NPM ${
-                  !getAdministratsiKonversi ? '(optional)' : ''
-                }`}
-                placeholder={'Masukkan NIM atau NPM'}
-                required={getAdministratsiKonversi}
-                status={errors.nim ? 'error' : 'none'}
-                message={errors.nim?.message}
+                label="Pendidikan Terakhir"
+                name="last_education"
+                required={true}
+                options={optionsLastEducation}
+                variant={'md'}
+                error={errors.last_education?.message}
+                styletext="!text-black text-[10px]"
               />
             </div>
             <div className="form-label mb-3">
               <TextField
-                variant="md"
                 control={control}
+                type="text"
                 className="outline outline-none focus:outline-none !border-2 !border-grey-200"
-                type={'text'}
-                label={`Program Studi ${
+                variant="md"
+                label={`Universitas Asal ${
                   !getAdministratsiKonversi ? '(optional)' : ''
                 }`}
-                name={'major'}
-                placeholder={'Masukkan Program Studi'}
+                name={'university'}
+                placeholder={'Masukkan universitas asal'}
                 required={getAdministratsiKonversi}
-                status={errors.major ? 'error' : 'none'}
-                message={errors.major?.message}
+                status={errors.university ? 'error' : 'none'}
+                message={errors.university?.message}
+              />
+            </div>
+            <div className="form-label mb-3">
+              <TextField
+                control={control}
+                type="number"
+                className="outline outline-none focus:outline-none !border-2 !border-grey-200"
+                variant="md"
+                label={` Semester ${
+                  !getAdministratsiKonversi ? '(optional)' : ''
+                }`}
+                name={'semester'}
+                placeholder={'Masukkan semester'}
+                required={getAdministratsiKonversi}
+                status={errors.semester ? 'error' : 'none'}
+                message={errors.semester?.message}
               />
             </div>
           </div>
@@ -372,7 +371,7 @@ export const PrivateInformation: FC = (): ReactElement => {
               <SelectField
                 disabled={!watchDistrict}
                 control={control}
-                label="Kelurahan"
+                label="Kelurahan / Desa"
                 name="village_id"
                 placeholder="Pilih Kelurahan"
                 required={true}
@@ -385,48 +384,49 @@ export const PrivateInformation: FC = (): ReactElement => {
               />
             </div>
             <div className="form-label mb-3">
-              <SelectField
-                placeholder="Pilih pendidikan terakhir"
-                control={control}
-                label="Pendidikan Terakhir"
-                name="last_education"
-                required={true}
-                options={optionsLastEducation}
-                variant={'md'}
-                error={errors.last_education?.message}
-                styletext="!text-black text-[10px]"
-              />
-            </div>
-            <div className="form-label mb-3">
               <TextField
+                variant="md"
                 control={control}
+                className="outline outline-none focus:outline-none !border-2 !border-grey-200"
                 type="text"
-                className="outline outline-none focus:outline-none !border-2 !border-grey-200"
-                variant="md"
-                label={`Universitas Asal ${
-                  !getAdministratsiKonversi ? '(optional)' : ''
-                }`}
-                name={'university'}
-                placeholder={'Masukkan universitas asal'}
-                required={getAdministratsiKonversi}
-                status={errors.university ? 'error' : 'none'}
-                message={errors.university?.message}
+                label={'Kode Pos'}
+                name={'postal_code'}
+                placeholder={'Masukkan kode pos'}
+                required={true}
+                status={errors.postal_code ? 'error' : 'none'}
+                message={errors.postal_code ? 'Kode pos harus diisi' : ''}
               />
             </div>
             <div className="form-label mb-3">
               <TextField
-                control={control}
-                type="number"
-                className="outline outline-none focus:outline-none !border-2 !border-grey-200"
                 variant="md"
-                label={` Semester ${
+                control={control}
+                type={'text'}
+                className="outline outline-none focus:outline-none !border-2 !border-grey-200"
+                name={'nim'}
+                label={`NIM atau NPM ${
                   !getAdministratsiKonversi ? '(optional)' : ''
                 }`}
-                name={'semester'}
-                placeholder={'Masukkan semester'}
+                placeholder={'Masukkan NIM atau NPM'}
                 required={getAdministratsiKonversi}
-                status={errors.semester ? 'error' : 'none'}
-                message={errors.semester?.message}
+                status={errors.nim ? 'error' : 'none'}
+                message={errors.nim?.message}
+              />
+            </div>
+            <div className="form-label mb-3">
+              <TextField
+                variant="md"
+                control={control}
+                className="outline outline-none focus:outline-none !border-2 !border-grey-200"
+                type={'text'}
+                label={`Program Studi ${
+                  !getAdministratsiKonversi ? '(optional)' : ''
+                }`}
+                name={'major'}
+                placeholder={'Masukkan Program Studi'}
+                required={getAdministratsiKonversi}
+                status={errors.major ? 'error' : 'none'}
+                message={errors.major?.message}
               />
             </div>
             <div className="flex w-full my-8 justify-end">

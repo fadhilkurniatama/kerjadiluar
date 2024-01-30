@@ -60,8 +60,6 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
   const { getAdministratsiKonversi, setAdministratsiKonversi } =
     useAdministrationKonversi();
 
-  console.log(getAdministratsiKonversi);
-
   const _pop_up_menu = [
     {
       name: 'Beranda',

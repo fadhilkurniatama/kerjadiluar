@@ -1,4 +1,12 @@
+import { TMetaErrorResponse } from '@kampus-gratis/utils';
+import {
+  UseMutationResult,
+  UseQueryResult,
+  useMutation,
+  useQuery,
+} from '@tanstack/react-query';
 import { useRecoilState } from 'recoil';
+import { AdministrationKonversiModalState, AdministrationKonversiState, AdministrationStatusState } from '../../recoil/atoms/administration';
 import {
   TBiodataAdm,
   TBiodataResponse,
@@ -8,16 +16,9 @@ import {
   TFileAdm,
   TFileResponse,
   TGetAdmResponse,
+  TStatusReturnAdministrasiKonversi,
   TStatusReturnAdministration,
 } from '../../types/administration';
-import { AdministrationStatusState } from '../../recoil/atoms/administration';
-import {
-  UseMutationResult,
-  UseQueryResult,
-  useMutation,
-  useQuery,
-} from '@tanstack/react-query';
-import { TMetaErrorResponse } from '@kampus-gratis/utils';
 import {
   constantsRequest,
   familyInformationRequest,
@@ -27,15 +28,31 @@ import {
 } from './request';
 
 import {
-  TReturnFileInformation,
-  TReturnJobInformation,
-  TReturnPrivateInformation,
-} from '../../types/administration';
-import {
   FileInformationState,
   JobInformationState,
   PrivateInformationState,
 } from '../../recoil/atoms/administration';
+import {
+  TReturnFileInformation,
+  TReturnJobInformation,
+  TReturnPrivateInformation,
+} from '../../types/administration';
+
+export const useAdministrasiKonversiModal = () => {
+  const [get, set] = useRecoilState(AdministrationKonversiModalState);
+  return {
+    setAdministrasiKonversiModal: (val: boolean) => set(val),
+    getAdministrasiKonversiModal: get,
+  };
+}
+
+export const useAdministrationKonversi = (): TStatusReturnAdministrasiKonversi => {
+  const [get, set] = useRecoilState(AdministrationKonversiState);
+  return {
+    setAdministratsiKonversi: (val: boolean) => set(val),
+    getAdministratsiKonversi: get,
+  };
+}
 
 export const useAdministrationStatus = (): TStatusReturnAdministration => {
   const [getStatus, setStatus] = useRecoilState(AdministrationStatusState);

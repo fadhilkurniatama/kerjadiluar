@@ -14,6 +14,11 @@ export type TStatusReturnAdministration = {
   getAdministrationStatus: string;
 };
 
+export type TStatusReturnAdministrasiKonversi = {
+  setAdministratsiKonversi: (val: boolean) => void;
+  getAdministratsiKonversi: boolean;
+};
+
 export type TAdministrationItem = {
   id: string;
   user_id: string;

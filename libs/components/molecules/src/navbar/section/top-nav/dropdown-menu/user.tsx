@@ -1,8 +1,8 @@
-import { FC, ReactElement } from 'react';
 import { Menu, Transition } from '@headlessui/react';
-import { TNavbarUserProps } from './typed';
-import Avatar from 'react-avatar';
 import Image from 'next/image';
+import { FC, ReactElement } from 'react';
+import Avatar from 'react-avatar';
+import { TNavbarUserProps } from './typed';
 
 export const NavbarUserMenu: FC<TNavbarUserProps> = ({
   items,

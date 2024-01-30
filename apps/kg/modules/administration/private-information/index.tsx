@@ -14,25 +14,27 @@ import 'react-toastify/dist/ReactToastify.css';
 import { z } from 'zod';
 import { validationSchemaPrivateInformation } from '../../../config/validation/administration';
 import {
+  useAdministrationKonversi,
   useAdministrationStatus,
   useGetAllAdministration,
   usePrivateInformation,
   usePrivateInformationStatus,
 } from '../../../hooks/administration/hook';
-import { useProfile } from '../../../hooks/profile/hook';
-import { optionsGender, optionsLastEducation } from '../constant';
 import {
   useGetDistrict,
   useGetProvince,
   useGetRegency,
   useGetVillage,
 } from '../../../hooks/administrative/hook';
+import { useProfile } from '../../../hooks/profile/hook';
+import { optionsGender, optionsLastEducation } from '../constant';
 
 export const PrivateInformation: FC = (): ReactElement => {
   type ValidationSchema = z.infer<typeof validationSchemaPrivateInformation>;
 
   const { setPrivateStatus, getPrivateStatus } = usePrivateInformationStatus();
   const { setAdministrationStatus } = useAdministrationStatus();
+  const { getAdministratsiKonversi } = useAdministrationKonversi();
   const { mutate } = usePrivateInformation();
   const { data: getProfil } = useProfile();
   const { data: getAll } = useGetAllAdministration();
@@ -110,7 +112,6 @@ export const PrivateInformation: FC = (): ReactElement => {
       );
     } catch (err) {
       setPrivateStatus(false);
-      console.log(err);
     }
   });
 
@@ -148,8 +149,6 @@ export const PrivateInformation: FC = (): ReactElement => {
     setValue('regency_id', '');
     setValue('district_id', '');
     setValue('village_id', '');
-
-    console.log(watchProvince, watchRegency, watchDistrict);
   };
 
   const resetRegency = (e: string | number) => {
@@ -281,10 +280,12 @@ export const PrivateInformation: FC = (): ReactElement => {
                 control={control}
                 type={'text'}
                 className="outline outline-none focus:outline-none !border-2 !border-grey-200"
-                label={'NIM atau NPM (optional)'}
                 name={'nim'}
-                placeholder={'Masukkan NIM atau NPM (optional)'}
-                required={false}
+                label={`NIM atau NPM ${
+                  !getAdministratsiKonversi ? '(optional)' : ''
+                }`}
+                placeholder={'Masukkan NIM atau NPM'}
+                required={getAdministratsiKonversi}
                 status={errors.nim ? 'error' : 'none'}
                 message={errors.nim?.message}
               />
@@ -295,10 +296,12 @@ export const PrivateInformation: FC = (): ReactElement => {
                 control={control}
                 className="outline outline-none focus:outline-none !border-2 !border-grey-200"
                 type={'text'}
-                label={'Program Studi (optional)'}
+                label={`Program Studi ${
+                  !getAdministratsiKonversi ? '(optional)' : ''
+                }`}
                 name={'major'}
-                placeholder={'Masukkan Program Studi (optional)'}
-                required={false}
+                placeholder={'Masukkan Program Studi'}
+                required={getAdministratsiKonversi}
                 status={errors.major ? 'error' : 'none'}
                 message={errors.major?.message}
               />
@@ -399,24 +402,30 @@ export const PrivateInformation: FC = (): ReactElement => {
                 type="text"
                 className="outline outline-none focus:outline-none !border-2 !border-grey-200"
                 variant="md"
-                label={'Universitas Asal (optional)'}
+                label={`Universitas Asal ${
+                  !getAdministratsiKonversi ? '(optional)' : ''
+                }`}
                 name={'university'}
                 placeholder={'Masukkan universitas asal'}
-                required={false}
+                required={getAdministratsiKonversi}
                 status={errors.university ? 'error' : 'none'}
                 message={errors.university?.message}
               />
             </div>
             <div className="form-label mb-3">
-              <label className="text-black text-[16px] font-bold">
-                Semester (optional)
-              </label>
-              <input
-                className="outline outline-none focus:outline-none !border-2 !border-grey-400 py-2 w-full rounded-md mt-2 px-3"
+              <TextField
+                control={control}
                 type="number"
-                name="semester"
-                required={false}
-                placeholder={'Masukkan semester terakhir'}
+                className="outline outline-none focus:outline-none !border-2 !border-grey-200"
+                variant="md"
+                label={` Semester ${
+                  !getAdministratsiKonversi ? '(optional)' : ''
+                }`}
+                name={'semester'}
+                placeholder={'Masukkan semester'}
+                required={getAdministratsiKonversi}
+                status={errors.semester ? 'error' : 'none'}
+                message={errors.semester?.message}
               />
             </div>
             <div className="flex w-full my-8 justify-end">

@@ -5,7 +5,7 @@ import { Button, UploadField } from '@kampus-gratis/components/atoms';
 import { Accordion } from '@kampus-gratis/components/molecules';
 import { FC, ReactElement, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
-import { ToastContainer, toast } from 'react-toastify';
+import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { z } from 'zod';
 import { validationSchemaFileInformation } from '../../../config/validation/administration';
@@ -104,15 +104,6 @@ export const FileInformation: FC = (): ReactElement => {
       <Accordion
         title="Informasi Berkas"
         idAccordion={getFileStatus ? '' : 'file-information'}
-        disabled={
-          getPrivateStatus
-            ? getJobStatus
-              ? getFileStatus
-                ? true
-                : false
-              : true
-            : true
-        }
       >
         <form onSubmit={onSubmit}>
           <UploadField

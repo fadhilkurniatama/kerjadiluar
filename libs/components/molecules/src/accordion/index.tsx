@@ -1,8 +1,8 @@
 'use client';
-import { FC, ReactElement, useState } from "react";
-import accordionIcon from "./assets/ic-accordion.svg";
-import Image from "next/image";
-import { TAccordionProps } from "./types";
+import Image from 'next/image';
+import { FC, ReactElement, useState } from 'react';
+import accordionIcon from './assets/ic-accordion.svg';
+import { TAccordionProps } from './types';
 
 export const Accordion: FC<TAccordionProps> = ({
   title,
@@ -17,12 +17,12 @@ export const Accordion: FC<TAccordionProps> = ({
   imgwidth,
   styleImg,
 }): ReactElement => {
-  const [isOpen, setIsOpen] = useState("");
+  const [isOpen, setIsOpen] = useState(true);
   return (
     <div data-accordion="collapse" data-testid="accordion" className="mb-8">
       <h2>
         <button
-          onClick={() => (isOpen === "" ? setIsOpen(`${idAccordion}`) : setIsOpen(""))}
+          onClick={() => setIsOpen(!isOpen)}
           type="button"
           className={`flex items-center justify-between w-full p-4 font-medium text-left rounded-xl  bg-[#F5F5F5] ${className} `}
           disabled={disabled}
@@ -37,10 +37,15 @@ export const Accordion: FC<TAccordionProps> = ({
             />
           )}
           <div className="text-[16px] font-[500] text-[#262626]">{title}</div>
-          <Image width={16} height={16} src={accordionIcon} alt={"accordion-image"} />
+          <Image
+            width={16}
+            height={16}
+            src={accordionIcon}
+            alt={'accordion-image'}
+          />
         </button>
       </h2>
-      {isOpen === `${idAccordion}` ? (
+      {isOpen ? (
         <div>
           <div
             className={`p-6 text-[14px] font-[400] text-[#262626] dark:text-[#fff] ${classNameChildren}`}
@@ -49,7 +54,7 @@ export const Accordion: FC<TAccordionProps> = ({
           </div>
         </div>
       ) : (
-        ""
+        ''
       )}
     </div>
   );

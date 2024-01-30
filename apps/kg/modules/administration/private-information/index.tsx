@@ -170,7 +170,6 @@ export const PrivateInformation: FC = (): ReactElement => {
     <Accordion
       idAccordion={getPrivateStatus ? '' : 'privat-information'}
       title="Informasi Pribadi"
-      disabled={getPrivateStatus ? true : false}
     >
       <form onSubmit={onSubmit}>
         <div className="lg:flex w-full gap-[55px]">

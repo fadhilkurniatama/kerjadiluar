@@ -1,20 +1,20 @@
 'use client';
 
-import { FC, ReactElement, useEffect, useState } from 'react';
 import Image from 'next/image';
+import { FC, ReactElement, useEffect, useState } from 'react';
 
 // Import Swiper React components
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 // Import Swiper styles
 import 'swiper/css';
-import 'swiper/css/pagination';
 import 'swiper/css/navigation';
+import 'swiper/css/pagination';
 import './index.css';
 
+import Link from 'next/link';
 import { Autoplay, Pagination } from 'swiper/modules';
 import { TAuthLayoutProps } from '../../../types/layouts';
-import Link from 'next/link';
 
 const slides = [
   {

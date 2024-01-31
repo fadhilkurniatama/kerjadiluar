@@ -41,7 +41,7 @@ export const UploadField = <T extends FieldValues>(
           <div className="w-full flex items-center ">
             <h1
               className={`w-fit h-full flex items-center text-white py-3 transition-colors ease-in-out duration-300 px-4 rounded-l-lg ${
-                field.value
+                props.disabled
                   ? 'bg-neutral-300'
                   : 'bg-primary-400 hover:bg-primary-600 cursor-pointer'
               }`}
@@ -51,7 +51,7 @@ export const UploadField = <T extends FieldValues>(
             <p
               className={`${
                 props.status === 'error' ? 'text-error-500 italic' : ''
-              } px-4 text-xs max-w-[200px] line-clamp-1`}
+              } px-4 text-xs max-w-[500px] line-clamp-1`}
             >
               {getName || field.value ? (
                 <>
@@ -93,7 +93,7 @@ export const UploadField = <T extends FieldValues>(
         }}
         id={props.name}
         type="file"
-        disabled={field.value}
+        disabled={props.disabled}
         className={`
             ${
               props.status === 'error' &&

@@ -14,15 +14,11 @@ import {
   useFileInformation,
   useFileInformationStatus,
   useGetAllAdministration,
-  useJobInformationStatus,
-  usePrivateInformationStatus,
 } from '../../../hooks/administration/hook';
 
 export const FileInformation: FC = (): ReactElement => {
   const { setAdministrationStatus } = useAdministrationStatus();
   const { setFileStatus, getFileStatus } = useFileInformationStatus();
-  const { getJobStatus } = useJobInformationStatus();
-  const { getPrivateStatus } = usePrivateInformationStatus();
 
   type ValidationSchema = z.infer<typeof validationSchemaFileInformation>;
   const { mutate } = useFileInformation();
@@ -33,7 +29,6 @@ export const FileInformation: FC = (): ReactElement => {
     control,
     handleSubmit,
     formState: { isValid, errors },
-    watch,
     reset,
   } = useForm<ValidationSchema>({
     mode: 'onSubmit',
@@ -50,15 +45,19 @@ export const FileInformation: FC = (): ReactElement => {
 
   const onSubmit = handleSubmit((data) => {
     try {
+      const payload = {
+        id_card: !administrationData.id_card && data.id_card[0],
+        diploma_certificate:
+          !administrationData.diploma_certificate &&
+          data.diploma_certificate[0],
+        family_card: !administrationData.family_card && data.family_card[0],
+        photo: !administrationData.photo && data.photo[0],
+        transcript: !administrationData.transcript && data.transcript[0],
+        student_card: !administrationData.student_card && data.student_card[0],
+      };
       mutate(
         {
-          ...data,
-          id_card: data.id_card[0] as File,
-          diploma_certificate: data.diploma_certificate[0] as File,
-          family_card: data.family_card[0] as File,
-          photo: data.photo[0] as File,
-          transcript: data.transcript[0] as File,
-          student_card: data.student_card[0] as File,
+          ...payload,
         },
         {
           onSuccess: () => {
@@ -108,9 +107,10 @@ export const FileInformation: FC = (): ReactElement => {
         <form onSubmit={onSubmit}>
           <UploadField
             control={control}
-            required
+            disabled={administrationData?.id_card ? true : false}
             name={'id_card'}
-            accepted=".jpg, .jpeg, .pdf"
+            required
+            accepted=".jpg, .jpeg, .png"
             label={'Kartu Tanda Penduduk (KTP)'}
             variant={'md'}
             message={errors.id_card?.message?.toString()}
@@ -118,36 +118,40 @@ export const FileInformation: FC = (): ReactElement => {
           />
           <UploadField
             variant="md"
+            disabled={administrationData?.family_card ? true : false}
             control={control}
             required
             name={'family_card'}
-            accepted=".jpg, .jpeg, .pdf"
+            accepted=".jpg, .jpeg, .png"
             label={'Kartu Keluarga (KK)'}
             message={errors.family_card?.message?.toString()}
             status={errors.family_card ? 'error' : 'none'}
           />
           <UploadField
             variant="md"
+            disabled={administrationData?.photo ? true : false}
             control={control}
             required
             name={'photo'}
-            accepted=".jpg, .jpeg, .pdf"
+            accepted=".jpg, .jpeg, .png"
             label={'Foto Diri'}
             message={errors.photo?.message?.toString()}
             status={errors.photo ? 'error' : 'none'}
           />
           <UploadField
             variant="md"
+            disabled={administrationData?.student_card ? true : false}
             control={control}
             required
             name={'student_card'}
-            accepted=".jpg, .jpeg, .pdf"
+            accepted=".jpg, .jpeg, .png"
             label={'KTM'}
             message={errors.student_card?.message?.toString()}
             status={errors.student_card ? 'error' : 'none'}
           />
           <UploadField
             variant="md"
+            disabled={administrationData?.transcript ? true : false}
             control={control}
             required
             name={'transcript'}
@@ -158,6 +162,7 @@ export const FileInformation: FC = (): ReactElement => {
           />
           <UploadField
             variant="md"
+            disabled={administrationData?.diploma_certificate ? true : false}
             control={control}
             required
             name={'diploma_certificate'}

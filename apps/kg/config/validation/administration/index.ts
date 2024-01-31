@@ -69,7 +69,8 @@ export const validationSchemaFileInformation = z.object({
     .refine(
       (files: File[]) => ACCEPTED_IMAGE_TYPES.includes(files?.[0].type),
       'hanya menerima .jpg, .jpeg, dan .png.'
-    ),
+    )
+    .optional(),
   diploma_certificate: z
     .any()
     .refine(
@@ -84,7 +85,8 @@ export const validationSchemaFileInformation = z.object({
     .refine(
       (files: File[]) => ACCEPTED_PDF_TYPES.includes(files?.[0].type),
       'hanya menerima .pdf'
-    ),
+    )
+    .optional(),
   family_card: z
     .any()
     .refine(
@@ -99,7 +101,8 @@ export const validationSchemaFileInformation = z.object({
     .refine(
       (files: File[]) => ACCEPTED_IMAGE_TYPES.includes(files?.[0].type),
       'hanya menerima .jpg, .jpeg, dan .png.'
-    ),
+    )
+    .optional(),
   photo: z
     .any()
     .refine(
@@ -114,7 +117,8 @@ export const validationSchemaFileInformation = z.object({
     .refine(
       (files: File[]) => ACCEPTED_IMAGE_TYPES.includes(files?.[0].type),
       'hanya menerima .jpg, .jpeg, dan .png.'
-    ),
+    )
+    .optional(),
   transcript: z
     .any()
     .refine(
@@ -129,7 +133,8 @@ export const validationSchemaFileInformation = z.object({
     .refine(
       (files: File[]) => ACCEPTED_PDF_TYPES.includes(files?.[0].type),
       'hanya menerima .pdf'
-    ),
+    )
+    .optional(),
   student_card: z
     .any()
     .refine(
@@ -143,6 +148,7 @@ export const validationSchemaFileInformation = z.object({
     )
     .refine(
       (files: File[]) => ACCEPTED_IMAGE_TYPES.includes(files?.[0].type),
-      'hanya menerima .pdf'
-    ),
+      'hanya menerima .jpg, .jpeg, dan .png.'
+    )
+    .optional(),
 });

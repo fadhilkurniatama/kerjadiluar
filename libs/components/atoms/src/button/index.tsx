@@ -1,6 +1,6 @@
+import Link from 'next/link';
 import { FC, ReactElement } from 'react';
 import { IButtonProps } from './types';
-import Link from 'next/link';
 
 export const Button: FC<IButtonProps> = ({
   children,
@@ -16,5 +16,9 @@ export const Button: FC<IButtonProps> = ({
       </Link>
     );
   }
-  return <button {...props}>{loading ? loading : children}</button>;
+  return (
+    <button {...props} disabled={disabled}>
+      {loading ? loading : children}
+    </button>
+  );
 };

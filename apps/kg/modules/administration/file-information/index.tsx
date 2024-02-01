@@ -173,8 +173,8 @@ export const FileInformation: FC = (): ReactElement => {
           />
           <div className="flex w-full my-8 justify-end">
             <Button
-              disabled={!isValid}
-              className="my-4 w-[211px] rounded-[8px] disabled:bg-grey-300 disabled:text-white bg-primary-500 text-white font-bold p-3 text-1xl"
+              disabled={true}
+              className="my-4 w-[211px] rounded-[8px] bg-primary-500 disabled:bg-grey-300  text-primary font-bold p-3 text-1xl"
               type={'submit'}
             >
               Simpan Informasi Berkas

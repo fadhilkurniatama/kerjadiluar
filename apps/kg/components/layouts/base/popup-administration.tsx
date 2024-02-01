@@ -21,7 +21,7 @@ export default function PopupAdministration() {
     >
       <div className="flex flex-col gap-4 items-center justify-center w-[50vw]">
         <Image
-          src={'/images/administration.png'}
+          src={'/images/administration.svg'}
           width={200}
           height={200}
           alt={'administration'}

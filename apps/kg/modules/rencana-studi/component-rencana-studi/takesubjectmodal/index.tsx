@@ -1,0 +1,74 @@
+import { Dialog, Transition } from '@headlessui/react';
+import { Fragment } from 'react';
+import { BsCheckCircleFill } from 'react-icons/bs';
+
+export default function TakeSubjectModal({
+  isOpen,
+  closeModal,
+  handleClick,
+}: {
+  isOpen: boolean;
+  closeModal: () => void;
+  handleClick: () => void;
+}) {
+  return (
+    <Transition appear show={isOpen} as={Fragment}>
+      <Dialog as="div" className="relative z-[100]" onClose={closeModal}>
+        <Transition.Child
+          as={Fragment}
+          enter="ease-out duration-300"
+          enterFrom="opacity-0"
+          enterTo="opacity-100"
+          leave="ease-in duration-200"
+          leaveFrom="opacity-100"
+          leaveTo="opacity-0"
+        >
+          <div className="fixed inset-0 bg-black bg-opacity-25" />
+        </Transition.Child>
+
+        <div className="fixed inset-0 overflow-y-auto">
+          <div className="flex min-h-full items-center justify-center p-4 text-center">
+            <Transition.Child
+              as={Fragment}
+              enter="ease-out duration-300"
+              enterFrom="opacity-0 scale-95"
+              enterTo="opacity-100 scale-100"
+              leave="ease-in duration-200"
+              leaveFrom="opacity-100 scale-100"
+              leaveTo="opacity-0 scale-95"
+            >
+              <Dialog.Panel className="w-full sm:min-w-[600px] max-w-md transform overflow-hidden rounded-2xl bg-white p-6 text-center align-middle shadow-xl transition-all flex justify-center items-center flex-col">
+                <BsCheckCircleFill size={30} color="#3EB449" className="mb-3" />
+                <Dialog.Title
+                  as="h3"
+                  className="text-lg font-semibold leading-6 text-gray-900 mb-3"
+                >
+                  Apakah Anda yakin ingin mengajukan Mata Kuliah ini ?
+                </Dialog.Title>
+                <p className="text-sm text-gray-500">
+                  Cek kembali pengajuan dengan benar!
+                </p>
+                <div className="flex gap-3 justify-center w-full mt-6">
+                  <button
+                    type="button"
+                    onClick={closeModal}
+                    className="text-primary-500 px-5 py-1 bg-white rounded-lg border-2 border-primary-500 border-solid"
+                  >
+                    Batal
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleClick}
+                    className="text-white px-5 py-1 bg-primary-500 rounded-lg border-2 border-transparent border-solid"
+                  >
+                    Ajukan
+                  </button>
+                </div>
+              </Dialog.Panel>
+            </Transition.Child>
+          </div>
+        </div>
+      </Dialog>
+    </Transition>
+  );
+}

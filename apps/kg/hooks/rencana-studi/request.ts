@@ -14,7 +14,8 @@ export const getSubject = async (
   semester?: number | string,
   credit?: string,
   level?: string,
-  search?: string
+  search?: string,
+  limit?: number | string
 ): Promise<TRencanaStudiResponse> => {
   const { data } = await api({
     method: 'GET',
@@ -28,6 +29,7 @@ export const getSubject = async (
       credit,
       level,
       search,
+      limit
     },
     url: '/v1/study-plan/subjects',
   });

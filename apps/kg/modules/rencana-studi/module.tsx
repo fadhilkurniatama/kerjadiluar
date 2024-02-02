@@ -89,10 +89,10 @@ export const RencanaStudiModule = () => {
   }, [majorId, semester, credit, level]);
 
   return (
-    <div className="py-2 px-2 md:px-14 lg:px-16 bg-neutral-50 min-h-[calc(100vh-193px)] w-full overflow-hidden">
-      <div className="max-w-[1440px] mx-auto">
+    <div className="py-2 px-4 md:px-14 lg:px-16 bg-neutral-50 min-h-[calc(100vh-193px)] w-full overflow-hidden">
+      <div className="!max-w-[1440px] mx-auto">
         <div className="flex flex-col md:flex-row w-full min-h-screen gap-5">
-          <div className="basis-full md:basis-1/3 ">
+          <div className="basis-full md:basis-1/4 shrink-0">
             <Button
               type="button"
               className="shadow-md p-3 rounded-md md:sr-only"
@@ -107,8 +107,8 @@ export const RencanaStudiModule = () => {
             </div>
           </div>
 
-          <div className="w-full flex flex-col gap-5">
-            <section className="bg-white h-max rounded-lg  flex flex-col gap-1 px-8 py-0 md:p-8">
+          <div className="flex flex-col gap-5 w-full overflow-scroll">
+            <section className="bg-white h-max rounded-lg  flex flex-col gap-1 px-8 py-4 md:p-8">
               <h1 className="text-[30px] font-semibold">Pilih Studimu</h1>
               <p className="text-lg text-gray-500 font-normal">
                 Pilihlah Rencana Studimu
@@ -140,7 +140,6 @@ export const RencanaStudiModule = () => {
                 semester={option.semester}
               />
             </section>
-            <section></section>
           </div>
         </div>
       </div>

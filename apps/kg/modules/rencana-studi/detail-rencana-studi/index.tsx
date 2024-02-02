@@ -1,27 +1,27 @@
 'use client';
 
-import React, { FC, Fragment, useState } from 'react';
+import { FC, Fragment, useState } from 'react';
 
 import { Dialog, Transition } from '@headlessui/react';
 
 import UndefinedImg from '../../../public/images/mystudy/mystudy-module/orang-bingung.svg';
 
-import Image from 'next/image';
 import { Tab } from '@headlessui/react';
-import { toast } from 'react-toastify';
 import {
   BreadCrumb,
   Button,
   LoadingSpinner,
 } from '@kampus-gratis/components/atoms';
-import DeskripsiSection from './section/deskripsi';
-import PertemuanSection from './section/pertemuan';
-import SideSectionDetail from './section/side';
+import Image from 'next/image';
+import { BsCheckCircleFill } from 'react-icons/bs';
+import { toast } from 'react-toastify';
 import {
   useGetDetailStudyPlan,
   useTakeSubjectPlan,
 } from '../../../hooks/rencana-studi/hooks';
-import { BsCheckCircleFill } from 'react-icons/bs';
+import DeskripsiSection from './section/deskripsi';
+import PertemuanSection from './section/pertemuan';
+import SideSectionDetail from './section/side';
 
 type PropsType = {
   id: string;
@@ -124,7 +124,7 @@ const DetailStudyplanModule: FC<PropsType> = ({ id }) => {
         closeModal();
       }
     } catch (err) {
-      console.log(err);
+      return err;
     }
   };
 
@@ -157,7 +157,9 @@ const DetailStudyplanModule: FC<PropsType> = ({ id }) => {
                 <section className="flex gap-2 lg:justify-end items-center my-7 lg:my-0">
                   <Button
                     type="button"
-                    onClick={detailSubjects?.detail?.is_taken ? undefined : openModal}
+                    onClick={
+                      detailSubjects?.detail?.is_taken ? undefined : openModal
+                    }
                     disabled={detailSubjects?.detail?.is_taken}
                     className={`flex py-2 px-3 rounded-md gap-2 justify-center items-center ${
                       detailSubjects?.detail?.is_taken

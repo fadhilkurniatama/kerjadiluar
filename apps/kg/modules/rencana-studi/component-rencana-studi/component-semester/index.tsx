@@ -30,36 +30,39 @@ export const SemesterPerComponent: FC<SemesterComponent> = ({
     search: search,
   };
 
-  const { data, isLoading } = useGetAllSubject(
+  const { data } = useGetAllSubject(
     option.faculty_id,
     option.major_id,
     option.semester,
     option.credit,
     option.level,
-    option.search
+    option.search,
+    100
   );
 
   return (
-    <>
-      {data?.data && data.data.length > 0 && <h2>Semester {semester}</h2>}
-      <div className="flex flex-col ">
-        <div className="grid grid-cols-3 mt-5 gap-5">
+    <div>
+      {data?.data && data.data.length > 0 && (
+        <h2 className="font-semibold">
+          Semester {semester} - {data.data.length} Mata Kuliah
+        </h2>
+      )}
+      <div className="flex flex-col">
+        <div className="flex mt-2 overflow-x-auto gap-5">
           {data &&
-            data?.data
-              ?.slice(0, 3)
-              .map((subject: any, index: number) => (
-                <CardStudi
-                  id={subject.id}
-                  key={index}
-                  semester={subject.semester}
-                  code={subject.code}
-                  credit={subject.credit}
-                  level={subject.level}
-                  name={subject.name}
-                />
-              ))}
+            data?.data.map((subject: any, index: number) => (
+              <CardStudi
+                id={subject.id}
+                key={index}
+                semester={subject.semester}
+                code={subject.code}
+                credit={subject.credit}
+                level={subject.level}
+                name={subject.name}
+              />
+            ))}
         </div>
       </div>
-    </>
+    </div>
   );
 };

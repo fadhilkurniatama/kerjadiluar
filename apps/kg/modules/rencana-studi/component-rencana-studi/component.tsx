@@ -23,7 +23,7 @@ export const ComponentSemester: React.FC<SemesterComponent> = ({
   }, [semester]);
 
   return (
-    <div className="flex flex-col gap-5 mt-5">
+    <div className="flex flex-col gap-12 mt-8">
       {valueSemesters.map((index) => (
         <SemesterPerComponent
           faculty_id={faculty_id}

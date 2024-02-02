@@ -4,7 +4,6 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { DependencyList, useCallback, useEffect, useState } from 'react';
 import { AiOutlineSearch } from 'react-icons/ai';
 import { FaFilter } from 'react-icons/fa6';
-import { useGetSemester } from '../../hooks/rencana-studi/hooks';
 import { ComponentSemester } from './component-rencana-studi/component';
 import Filter from './filter';
 
@@ -24,14 +23,16 @@ export function useDebounce(
 export const RencanaStudiModule = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const page = searchParams.get('page') || '1';
+  const pathName = usePathname();
+  const query = useSearchParams();
+  const newQuery = new URLSearchParams(query);
+
+  const facultyId = searchParams.get('faculty') || '';
   const majorId = searchParams.get('major') || '';
   const semester: string = searchParams.get('semester') || '';
   const credit = searchParams.get('credit') || '';
   const level = searchParams.get('level') || '';
-  const pathName = usePathname();
-  const query = useSearchParams();
-  const newQuery = new URLSearchParams(query);
+
   const [filterOpen, setFilterOpen] = useState(false);
 
   let valueSemester: number | string = '';
@@ -42,6 +43,7 @@ export const RencanaStudiModule = () => {
   }
 
   const [option, setOption] = useState({
+    faculty_id: facultyId,
     major_id: majorId,
     semester: valueSemester,
     credit: level,
@@ -62,9 +64,10 @@ export const RencanaStudiModule = () => {
   );
 
   useEffect(() => {
-    if (majorId || semester || credit || level !== '') {
+    if (facultyId || majorId || semester || credit || level !== '') {
       setOption((prev) => ({
         ...prev,
+        faculty_id: facultyId,
         major_id: majorId,
         semester: valueSemester,
         credit: credit,
@@ -75,6 +78,7 @@ export const RencanaStudiModule = () => {
     } else {
       setOption((prev) => ({
         ...prev,
+        faculty_id: '',
         major_id: '',
         semester: '',
         credit: '',
@@ -128,6 +132,7 @@ export const RencanaStudiModule = () => {
                 </section>
               </div>
               <ComponentSemester
+                faculty_id={option.faculty_id}
                 major_id={option.major_id}
                 level={option.level}
                 search={option.search}

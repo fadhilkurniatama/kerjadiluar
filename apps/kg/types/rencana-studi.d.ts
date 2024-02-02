@@ -19,7 +19,13 @@ export type Major = {
   name: string;
 };
 
+export type TFaculty = {
+  id: string;
+  name: string;
+}
+
 export type TFilterData = {
+  faculties: TFaculty[];
   majors: Major[];
   semesters: number[];
   credits: number[];

@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { SemesterComponent, SemesterPerComponent } from './component-semester';
 
 export const ComponentSemester: React.FC<SemesterComponent> = ({
+  faculty_id,
   semester,
   major_id,
   credit,
@@ -25,6 +26,7 @@ export const ComponentSemester: React.FC<SemesterComponent> = ({
     <div className="flex flex-col gap-5 mt-5">
       {valueSemesters.map((index) => (
         <SemesterPerComponent
+          faculty_id={faculty_id}
           level={level}
           search={search}
           major_id={major_id}

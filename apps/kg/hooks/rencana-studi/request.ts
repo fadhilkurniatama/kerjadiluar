@@ -1,14 +1,15 @@
 import { api } from '../../config/api';
 import {
-  TRencanaStudiResponse,
-  TStudyPlanFilter,
+  TDataTakeStudyPlanResponse,
   TDetailStudyPlanResponse,
   TDetailStudyPlanSessionsResponse,
-  TDataTakeStudyPlanResponse,
+  TRencanaStudiResponse,
   TSemesterResponse,
+  TStudyPlanFilter,
 } from '../../types/rencana-studi';
 
 export const getSubject = async (
+  faculty_id?: string,
   major_id?: string,
   semester?: number | string,
   credit?: string,
@@ -21,6 +22,7 @@ export const getSubject = async (
       'Content-Type': 'application/json',
     },
     params: {
+      faculty_id,
       major_id,
       semester,
       credit,

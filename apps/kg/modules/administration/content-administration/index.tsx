@@ -2,7 +2,7 @@
 
 import { Card } from '@kampus-gratis/components/molecules';
 import { useGetAllAdministration } from 'apps/kg/hooks/administration/hook';
-import { ReactElement, useState } from 'react';
+import { ReactElement, useEffect, useState } from 'react';
 import { FileInformation } from '../file-information';
 import { JobsInformation } from '../jobs-information';
 import PopupStudyPlan from '../popup-study-plan';
@@ -14,21 +14,25 @@ export const ContentAdministration = (): ReactElement => {
 
   const { data } = useGetAllAdministration();
 
-  if (data?.status === 'ACCEPTED') {
-    setIsOpen(true);
-  }
+  useEffect(() => {
+    if (data?.data?.status === 'ACCEPTED') {
+      setIsOpen(true);
+    }
+  }, [data]);
 
   return (
-    <div className="flex justify-center max-w-[1440px] mx-auto w-full mt-8">
-      <Card hasImage={false} className={'bg-white rounded-[8px] w-full px-8'}>
-        <div className="w-full relative">
-          <Stepper />
-          <PrivateInformation />
-          <JobsInformation />
-          <FileInformation />
-          <PopupStudyPlan lookup={isOpen} onClose={() => setIsOpen(false)} />
-        </div>
-      </Card>
-    </div>
+    <section className="px-8 md:px-14 lg:px-16 w-full">
+      <div className="flex justify-center max-w-[1440px] mx-auto w-full mt-8">
+        <Card hasImage={false} className={'bg-white rounded-[8px] w-full px-8'}>
+          <div className="w-full relative">
+            <Stepper />
+            <PrivateInformation />
+            <JobsInformation />
+            <FileInformation />
+            <PopupStudyPlan lookup={isOpen} onClose={() => setIsOpen(false)} />
+          </div>
+        </Card>
+      </div>
+    </section>
   );
 };

@@ -1,13 +1,13 @@
 'use client';
 
 import { FC, ReactElement, useEffect } from 'react';
-import {
-  usePrivateInformationStatus,
-  useJobInformationStatus,
-  useFileInformationStatus,
-} from '../../../hooks/administration/hook';
 import { BiCheck } from 'react-icons/bi';
-import { useGetAllAdministration } from '../../../hooks/administration/hook';
+import {
+  useFileInformationStatus,
+  useGetAllAdministration,
+  useJobInformationStatus,
+  usePrivateInformationStatus,
+} from '../../../hooks/administration/hook';
 
 export const Stepper: FC = (): ReactElement => {
   const { getPrivateStatus, setPrivateStatus } = usePrivateInformationStatus();
@@ -16,9 +16,13 @@ export const Stepper: FC = (): ReactElement => {
   const { data } = useGetAllAdministration();
   const getAll = data?.data;
   useEffect(() => {
-    if (getAll?.status === 'PENDING' || getAll?.status === 'ACCEPTED') {
+    if (getAll?.biodata) {
       setPrivateStatus(true);
+    }
+    if (getAll?.familial) {
       setJobStatus(true);
+    }
+    if (getAll?.file) {
       setFileStatus(true);
     }
   }, [data]);

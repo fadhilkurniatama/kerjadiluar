@@ -169,10 +169,7 @@ export const PrivateInformation: FC = (): ReactElement => {
   }, [reset, getUserMe, administrationData]);
 
   return (
-    <Accordion
-      idAccordion={getPrivateStatus ? '' : 'privat-information'}
-      title="Informasi Pribadi"
-    >
+    <Accordion idAccordion={''} title="Informasi Pribadi">
       <form onSubmit={onSubmit}>
         <div className="lg:flex w-full gap-[55px]">
           <div className="w-full">

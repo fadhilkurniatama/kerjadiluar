@@ -17,14 +17,16 @@ export const Accordion: FC<TAccordionProps> = ({
   imgwidth,
   styleImg,
 }): ReactElement => {
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState('');
   return (
     <div data-accordion="collapse" data-testid="accordion" className="mb-8">
       <h2>
         <button
-          onClick={() => setIsOpen(!isOpen)}
+          onClick={() =>
+            isOpen === '' ? setIsOpen(`${idAccordion}`) : setIsOpen('')
+          }
           type="button"
-          className={`flex items-center justify-between w-full p-4 font-medium text-left rounded-xl  bg-[#F5F5F5] ${className} `}
+          className={`flex items-center justify-between w-full p-4 font-medium text-left rounded-xl text-[#262626] bg-[#F5F5F5] disabled:text-gray-500 ${className} `}
           disabled={disabled}
         >
           {hasImage && (
@@ -36,7 +38,7 @@ export const Accordion: FC<TAccordionProps> = ({
               height={imgheight}
             />
           )}
-          <div className="text-[16px] font-[500] text-[#262626]">{title}</div>
+          <div className="text-[16px] font-[500]">{title}</div>
           <Image
             width={16}
             height={16}
@@ -45,7 +47,7 @@ export const Accordion: FC<TAccordionProps> = ({
           />
         </button>
       </h2>
-      {isOpen ? (
+      {isOpen === `${idAccordion}` ? (
         <div>
           <div
             className={`p-6 text-[14px] font-[400] text-[#262626] dark:text-[#fff] ${classNameChildren}`}

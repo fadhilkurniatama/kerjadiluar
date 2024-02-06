@@ -1,10 +1,10 @@
 'use client';
 import { FC, ReactElement } from 'react';
-import { administrationBreadCumbs } from './constant';
 import { BreadCrumb } from '../../components/bread-crumb';
 import { BaseLayout } from '../../components/layouts/base/section';
-import { TitleAdministration } from './title-administration';
+import { administrationBreadCumbs } from './constant';
 import { ContentAdministration } from './content-administration';
+import { TitleAdministration } from './title-administration';
 
 export const AdministrationModule: FC = (): ReactElement => {
   return (

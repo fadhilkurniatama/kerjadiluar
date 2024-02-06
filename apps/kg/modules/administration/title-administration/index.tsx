@@ -1,8 +1,8 @@
 'use client';
 
+import { FC, ReactElement } from 'react';
+import { RiCheckFill, RiErrorWarningFill } from 'react-icons/ri';
 import { useGetAllAdministration } from '../../../hooks/administration/hook';
-import React, { FC, ReactElement } from 'react';
-import { RiErrorWarningFill } from 'react-icons/ri';
 import { AdministrationStatus } from '../enum';
 
 export const TitleAdministration: FC = (): ReactElement => {
@@ -26,46 +26,43 @@ export const TitleAdministration: FC = (): ReactElement => {
                 AdministrationStatus.Accepted
               ? 'bg-success-100'
               : 'bg-yellow-100'
-          } w-full flex items-center gap-x-4 px-4 py-2.5 rounded-lg`}
+          } w-full flex items-center gap-x-2 px-4 py-2.5 rounded-lg`}
         >
-          <RiErrorWarningFill
-            className={`${
-              getAdministrationStatus?.status ===
-              AdministrationStatus.NotSubmitted
-                ? 'text-yellow-500'
-                : getAdministrationStatus?.status ===
-                  AdministrationStatus.Pending
-                ? 'text-primary-500'
-                : getAdministrationStatus?.status ===
-                  AdministrationStatus.Accepted
-                ? 'text-success-500'
-                : 'text-red-500'
-            } `}
-          />
-          <p
-            className={`${
-              getAdministrationStatus?.status ===
-              AdministrationStatus.NotSubmitted
-                ? 'text-yellow-500'
-                : getAdministrationStatus?.status ===
-                  AdministrationStatus.Pending
-                ? 'text-primary-500'
-                : getAdministrationStatus?.status ===
-                  AdministrationStatus.Accepted
-                ? 'text-success-500'
-                : 'text-red-500'
-            } `}
-          >
-            {getAdministrationStatus?.status ===
-            AdministrationStatus.NotSubmitted
-              ? 'Kamu harus mengisi administrasi untuk bisa mengambil rencana studi.'
-              : getAdministrationStatus?.status === AdministrationStatus.Pending
-              ? 'Menunggu Persetujuan Approve'
-              : getAdministrationStatus?.status ===
-                AdministrationStatus.Accepted
-              ? 'Kamu sudah bisa mengambil rencana studi.'
-              : 'Kamu harus mengisi administrasi untuk bisa mengambil rencana studi.'}
-          </p>
+          {getAdministrationStatus?.status ===
+          AdministrationStatus.NotSubmitted ? (
+            <RiErrorWarningFill className="text-yellow-500" size={24} />
+          ) : getAdministrationStatus?.status ===
+            AdministrationStatus.Pending ? (
+            <RiErrorWarningFill className="text-primary-500" size={24} />
+          ) : getAdministrationStatus?.status ===
+            AdministrationStatus.Accepted ? (
+            <RiCheckFill className="text-success-500" size={24} />
+          ) : (
+            <RiErrorWarningFill className="text-red-500" size={24} />
+          )}
+          {getAdministrationStatus?.status ===
+          AdministrationStatus.NotSubmitted ? (
+            <p className="text-yellow-500">
+              Kamu belum mengisi administrasi, silahkan isi administrasi
+              terlebih dahulu.
+            </p>
+          ) : getAdministrationStatus?.status ===
+            AdministrationStatus.Pending ? (
+            <p className="text-primary-500">
+              Administrasi kamu sedang dalam proses persetujuan.
+            </p>
+          ) : getAdministrationStatus?.status ===
+            AdministrationStatus.Accepted ? (
+            <p className="text-success-500">
+              Administrasi kamu sudah disetujui, kamu bisa mengambil rencana
+              studi.
+            </p>
+          ) : (
+            <p className="text-red-500">
+              Kamu belum mengisi administrasi, silahkan isi administrasi
+              terlebih dahulu.
+            </p>
+          )}
         </div>
       </div>
     </div>

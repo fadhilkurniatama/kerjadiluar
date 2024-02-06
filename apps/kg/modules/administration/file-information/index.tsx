@@ -14,11 +14,13 @@ import {
   useFileInformation,
   useFileInformationStatus,
   useGetAllAdministration,
+  useJobInformationStatus,
 } from '../../../hooks/administration/hook';
 
 export const FileInformation: FC = (): ReactElement => {
   const { setAdministrationStatus } = useAdministrationStatus();
   const { setFileStatus, getFileStatus } = useFileInformationStatus();
+  const { getJobStatus } = useJobInformationStatus();
 
   type ValidationSchema = z.infer<typeof validationSchemaFileInformation>;
   const { mutate } = useFileInformation();
@@ -46,15 +48,25 @@ export const FileInformation: FC = (): ReactElement => {
   const onSubmit = handleSubmit((data) => {
     try {
       const payload = {
-        id_card: !administrationData.id_card && data.id_card[0],
+        id_card:
+          (!administrationData || !administrationData.id_card) &&
+          data.id_card[0],
         diploma_certificate:
-          !administrationData.diploma_certificate &&
+          (!administrationData || !administrationData.diploma_certificate) &&
           data.diploma_certificate[0],
-        family_card: !administrationData.family_card && data.family_card[0],
-        photo: !administrationData.photo && data.photo[0],
-        transcript: !administrationData.transcript && data.transcript[0],
-        student_card: !administrationData.student_card && data.student_card[0],
+        family_card:
+          (!administrationData || !administrationData.family_card) &&
+          data.family_card[0],
+        photo:
+          (!administrationData || !administrationData.photo) && data.photo[0],
+        transcript:
+          (!administrationData || !administrationData.transcript) &&
+          data.transcript[0],
+        student_card:
+          (!administrationData || !administrationData.student_card) &&
+          data.student_card[0],
       };
+
       mutate(
         {
           ...payload,
@@ -63,7 +75,6 @@ export const FileInformation: FC = (): ReactElement => {
           onSuccess: () => {
             setFileStatus(true);
             setAdministrationStatus('finished');
-            setFileStatus(true);
             refetch();
             toast.success('Berhasil Menyimpan Data', {
               position: 'top-right',
@@ -102,7 +113,8 @@ export const FileInformation: FC = (): ReactElement => {
     <>
       <Accordion
         title="Informasi Berkas"
-        idAccordion={getFileStatus ? '' : 'file-information'}
+        idAccordion={'file-information'}
+        disabled={!getJobStatus}
       >
         <form onSubmit={onSubmit}>
           <UploadField
@@ -174,12 +186,13 @@ export const FileInformation: FC = (): ReactElement => {
           <div className="flex w-full my-8 justify-end">
             <Button
               disabled={
-                administrationData?.id_card &&
-                administrationData?.family_card &&
-                administrationData?.photo &&
-                administrationData?.student_card &&
-                administrationData?.transcript &&
-                administrationData?.diploma_certificate
+                !isValid ||
+                (administrationData?.id_card &&
+                  administrationData?.family_card &&
+                  administrationData?.photo &&
+                  administrationData?.student_card &&
+                  administrationData?.transcript &&
+                  administrationData?.diploma_certificate)
               }
               className="my-4 w-[211px] rounded-[8px] bg-primary-500 disabled:bg-grey-300 text-white font-bold p-3 text-1xl"
               type={'submit'}

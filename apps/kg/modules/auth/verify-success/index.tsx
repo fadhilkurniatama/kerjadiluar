@@ -13,7 +13,7 @@ export const VerifySuccessModule: FC = () => {
               width={120}
               height={120}
               alt="Logo"
-              className="absolute top-0 left-0"
+              className="md:absolute md:block top-0 left-0 hidden"
             />
           </Link>
           <div className="flex flex-col gap-3">

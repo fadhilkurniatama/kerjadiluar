@@ -10,7 +10,7 @@ import { PrivateInformation } from '../private-information';
 import { Stepper } from '../stepper';
 
 export const ContentAdministration = (): ReactElement => {
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(false);
 
   const { data } = useGetAllAdministration();
 

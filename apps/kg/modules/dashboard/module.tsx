@@ -1,15 +1,16 @@
 'use client';
 
 import { useGetAllAdministration } from 'apps/kg/hooks/administration/hook';
-import { useRouter } from 'next/navigation';
-import { FC, useEffect } from 'react';
+import { FC, useEffect, useState } from 'react';
 import { useDashboardData, useGetDashboard } from '../../hooks/dashboard/hook';
 import { TDashboardItem } from '../../types/dashboard';
+import PopupAdministration from './administration-popup';
 import { ContentSection } from './content';
 import { SideBarSection } from './sidebar';
 
 export const DashboardModule: FC = () => {
-  const router = useRouter();
+  const [isOpen, setIsOpen] = useState(false);
+
   const { data } = useGetDashboard();
   const { data: getAdministration } = useGetAllAdministration();
 
@@ -18,13 +19,16 @@ export const DashboardModule: FC = () => {
   const { setDashboardData } = useDashboardData();
 
   useEffect(() => {
-    if (biodata === 'NOT_SUBMITTED') {
-      router.push('/administrasi');
-    }
     if (data) {
       setDashboardData(data?.data as TDashboardItem);
     }
   }, [data, setDashboardData, biodata]);
+
+  useEffect(() => {
+    if (biodata === 'NOT_SUBMITTED') {
+      setIsOpen(true);
+    }
+  }, [biodata]);
 
   return (
     <>
@@ -36,6 +40,7 @@ export const DashboardModule: FC = () => {
           </div>
         </div>
       </main>
+      <PopupAdministration lookup={isOpen} onClose={() => setIsOpen(false)} />
     </>
   );
 };

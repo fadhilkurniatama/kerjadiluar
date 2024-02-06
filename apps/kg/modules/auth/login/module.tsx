@@ -1,5 +1,6 @@
 'use client';
 
+import { zodResolver } from '@hookform/resolvers/zod';
 import {
   Button,
   Checkbox,
@@ -7,16 +8,15 @@ import {
   LoadingSpinner,
   TextField,
 } from '@kampus-gratis/components/atoms';
-import { FC, Suspense, useState } from 'react';
-import { z } from 'zod';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
+import { signIn } from 'next-auth/react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { signIn } from 'next-auth/react';
-import { lazily } from 'react-lazily';
+import { FC, Suspense, useState } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
+import { useForm } from 'react-hook-form';
+import { lazily } from 'react-lazily';
+import { z } from 'zod';
 import { validationSchemaLogin } from '../../../config';
 import {
   usePopupForgotPass,

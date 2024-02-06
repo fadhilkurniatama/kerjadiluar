@@ -1,20 +1,19 @@
 'use client';
 
+import { PopupModal } from '@kampus-gratis/components/molecules';
+import clsx from 'clsx';
 import { usePathname, useRouter } from 'next/navigation';
+import { FC, useEffect, useRef, useState } from 'react';
+import OTPInput from 'react-otp-input';
+import { toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 import {
   useForgotPasswordVerify,
   useOtpRequest,
   useOtpVerify,
-  usePopupForgotPassword,
   usePopupOtp,
 } from '../../../hooks/authentications/hook';
 import { TOTPProps } from '../../../types/authentications';
-import { FC, useEffect, useRef, useState } from 'react';
-import clsx from 'clsx';
-import { PopupModal } from '@kampus-gratis/components/molecules';
-import OTPInput from 'react-otp-input';
-import { toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
 
 export const OtpModule: FC<TOTPProps> = (props) => {
   const [isError, setIsError] = useState(false);
@@ -78,7 +77,7 @@ export const OtpModule: FC<TOTPProps> = (props) => {
   }, [otp]);
 
   const inputStyle = clsx(
-    '!w-[64px] text-black focus:outline-none outline-none placeholder:text-black placeholder:p-2 !h-[64px] text-[28px] p-2 rounded-lg ',
+    '!w-[40px] !h-[48px] text-[14px] md:!w-[64px] md:!h-[64px] md:text-[28px] text-black focus:outline-none outline-none placeholder:text-black placeholder:p-2  p-2 rounded-lg ',
     {
       'border border-neutral-100  bg-neutral-200': !isError,
       'border border-error-base bg-error-100': isError,
@@ -100,12 +99,14 @@ export const OtpModule: FC<TOTPProps> = (props) => {
           numInputs={6}
           shouldAutoFocus
           inputStyle={inputStyle}
-          containerStyle={'w-full flex gap-x-6 items-center justify-center'}
+          containerStyle={
+            'w-full flex gap-x-2 md:gap-x-6 items-center justify-center overflow-scroll py-4'
+          }
           inputType="number"
           renderInput={(props) => <input {...props} />}
         />
       </div>
-      <div className="flex w-full justify-end py-2 px-20">
+      <div className="flex w-full justify-center py-2 px-4 md:px-20 text-sm md:text-base">
         <span>
           Belum menerima kode?{' '}
           <span

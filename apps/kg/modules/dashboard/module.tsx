@@ -1,20 +1,34 @@
 'use client';
 
-import { FC, useEffect } from 'react';
-import { SideBarSection } from './sidebar';
+import { useGetAllAdministration } from 'apps/kg/hooks/administration/hook';
+import { FC, useEffect, useState } from 'react';
 import { useDashboardData, useGetDashboard } from '../../hooks/dashboard/hook';
 import { TDashboardItem } from '../../types/dashboard';
+import PopupAdministration from './administration-popup';
 import { ContentSection } from './content';
+import { SideBarSection } from './sidebar';
 
 export const DashboardModule: FC = () => {
+  const [isOpen, setIsOpen] = useState(false);
+
   const { data } = useGetDashboard();
+  const { data: getAdministration } = useGetAllAdministration();
+
+  const biodata = getAdministration?.data?.status;
+
   const { setDashboardData } = useDashboardData();
 
   useEffect(() => {
     if (data) {
       setDashboardData(data?.data as TDashboardItem);
     }
-  }, [data, setDashboardData]);
+  }, [data, setDashboardData, biodata]);
+
+  useEffect(() => {
+    if (biodata === 'NOT_SUBMITTED') {
+      setIsOpen(true);
+    }
+  }, [biodata]);
 
   return (
     <>
@@ -26,6 +40,7 @@ export const DashboardModule: FC = () => {
           </div>
         </div>
       </main>
+      <PopupAdministration lookup={isOpen} onClose={() => setIsOpen(false)} />
     </>
   );
 };

@@ -25,7 +25,7 @@ export default function PopupAdministration({
           alt={'administration'}
         />
         <h2 className="text-center text-2xl font-semibold mt-4">
-          Administrasi
+          Kamu Harus Melengkapi Administrasi untuk dapat mengakses fitur lainnya
         </h2>
         <p className="text-center text-base">
           Kamu bisa memilih administrasi untuk Konversi dan tidak Konversi

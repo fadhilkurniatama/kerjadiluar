@@ -1,15 +1,15 @@
 'use client';
 
-import { ReactElement } from 'react';
-import { Stepper } from '../stepper';
 import { Card } from '@kampus-gratis/components/molecules';
-import { PrivateInformation } from '../private-information';
-import { JobsInformation } from '../jobs-information';
+import { ReactElement } from 'react';
 import { FileInformation } from '../file-information';
+import { JobsInformation } from '../jobs-information';
+import { PrivateInformation } from '../private-information';
+import { Stepper } from '../stepper';
 
 export const ContentAdministration = (): ReactElement => {
   return (
-    <section className="mt-[40px] lg:px-[70px] md:px-[60px] px-[20px] flex flex-col">
+    <section className="mt-[40px] md:px-[30px] px-[20px] flex flex-col">
       <div className="flex justify-center max-w-[1440px] mx-auto w-full">
         <Card
           hasImage={false}

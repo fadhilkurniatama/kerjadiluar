@@ -1,20 +1,30 @@
 'use client';
 
+import { useGetAllAdministration } from 'apps/kg/hooks/administration/hook';
+import { useRouter } from 'next/navigation';
 import { FC, useEffect } from 'react';
-import { SideBarSection } from './sidebar';
 import { useDashboardData, useGetDashboard } from '../../hooks/dashboard/hook';
 import { TDashboardItem } from '../../types/dashboard';
 import { ContentSection } from './content';
+import { SideBarSection } from './sidebar';
 
 export const DashboardModule: FC = () => {
+  const router = useRouter();
   const { data } = useGetDashboard();
+  const { data: getAdministration } = useGetAllAdministration();
+
+  const biodata = getAdministration?.data?.status;
+
   const { setDashboardData } = useDashboardData();
 
   useEffect(() => {
+    if (biodata === 'NOT_SUBMITTED') {
+      router.push('/administrasi');
+    }
     if (data) {
       setDashboardData(data?.data as TDashboardItem);
     }
-  }, [data, setDashboardData]);
+  }, [data, setDashboardData, biodata]);
 
   return (
     <>

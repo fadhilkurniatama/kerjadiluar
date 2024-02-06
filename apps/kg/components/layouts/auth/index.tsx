@@ -49,6 +49,7 @@ const SliderLayout: FC = () => {
         />
       </Link>
       <Swiper
+        initialSlide={0}
         spaceBetween={30}
         centeredSlides={true}
         autoplay={{

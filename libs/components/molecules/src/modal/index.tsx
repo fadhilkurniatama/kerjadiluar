@@ -2,8 +2,8 @@
 import Image from 'next/image';
 import { FC, Fragment, ReactElement } from 'react';
 import { AiOutlineClose } from 'react-icons/ai';
-import { TModalProps } from './types';
 import { Button } from '../../../atoms/src/button';
+import { TModalProps } from './types';
 
 export const Modal: FC<TModalProps> = ({
   title,
@@ -64,7 +64,9 @@ export const Modal: FC<TModalProps> = ({
                         {title}
                       </h3>
                     )}
-                    <div className="flex items-center w-full">{children}</div>
+                    <div className="flex items-center justify-center w-full">
+                      {children}
+                    </div>
                   </div>
                 </div>
                 {hasButton && (

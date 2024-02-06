@@ -16,8 +16,12 @@ export default function PopupAdministration({
   const { setAdministratsiKonversi } = useAdministrationKonversi();
 
   return (
-    <PopupModal lookup={lookup} onClose={onClose}>
-      <div className="flex flex-col gap-4 items-center justify-center w-[50vw]">
+    <PopupModal
+      lookup={lookup}
+      onClose={onClose}
+      widthModal="w-full md:w-[50vw]"
+    >
+      <div className="flex flex-col gap-4 items-center justify-center">
         <Image
           src={'/images/administration.svg'}
           width={200}

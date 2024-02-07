@@ -44,6 +44,9 @@ export const Accordion: FC<TAccordionProps> = ({
             height={16}
             src={accordionIcon}
             alt={'accordion-image'}
+            className={`transform transition-transform ${
+              isOpen === `${idAccordion}` ? 'rotate-180' : ''
+            }`}
           />
         </button>
       </h2>

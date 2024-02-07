@@ -28,18 +28,20 @@ export const TitleAdministration: FC = (): ReactElement => {
               : 'bg-yellow-100'
           } w-full flex items-center gap-x-2 px-4 py-2.5 rounded-lg`}
         >
-          {getAdministrationStatus?.status ===
-          AdministrationStatus.NotSubmitted ? (
-            <RiErrorWarningFill className="text-yellow-500" />
-          ) : getAdministrationStatus?.status ===
-            AdministrationStatus.Pending ? (
-            <RiErrorWarningFill className="text-primary-500" />
-          ) : getAdministrationStatus?.status ===
-            AdministrationStatus.Accepted ? (
-            <RiCheckFill className="text-success-500" />
-          ) : (
-            <RiErrorWarningFill className="text-red-500" />
-          )}
+          <span className="text-2xl">
+            {getAdministrationStatus?.status ===
+            AdministrationStatus.NotSubmitted ? (
+              <RiErrorWarningFill className="text-yellow-500 text-2xl" />
+            ) : getAdministrationStatus?.status ===
+              AdministrationStatus.Pending ? (
+              <RiErrorWarningFill className="text-primary-500 text-2xl" />
+            ) : getAdministrationStatus?.status ===
+              AdministrationStatus.Accepted ? (
+              <RiCheckFill className="text-success-500 text-2xl" />
+            ) : (
+              <RiErrorWarningFill className="text-red-500 text-2xl" />
+            )}
+          </span>
           {getAdministrationStatus?.status ===
           AdministrationStatus.NotSubmitted ? (
             <p className="text-yellow-500">

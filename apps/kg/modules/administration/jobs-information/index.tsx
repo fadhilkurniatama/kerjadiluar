@@ -98,7 +98,7 @@ export const JobsInformation: FC = (): ReactElement => {
     <Accordion
       title="Informasi Pekerjaan"
       idAccordion={'jobs-information'}
-      // disabled={!getPrivateStatus}
+      disabled={!getPrivateStatus}
     >
       <form className="flex w-full flex-col" onSubmit={onSubmit}>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-[55px] gap-y-3">

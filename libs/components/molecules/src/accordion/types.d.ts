@@ -10,4 +10,5 @@ export interface TAccordionProps {
   imgwidth?: number;
   imgheight?: number;
   styleImg?: string;
+  defaultOpen?: boolean;
 }

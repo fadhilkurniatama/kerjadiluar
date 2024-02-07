@@ -1,6 +1,6 @@
 'use client';
 import Image from 'next/image';
-import { FC, ReactElement, useState } from 'react';
+import { FC, ReactElement, useEffect, useState } from 'react';
 import accordionIcon from './assets/ic-accordion.svg';
 import { TAccordionProps } from './types';
 
@@ -16,8 +16,14 @@ export const Accordion: FC<TAccordionProps> = ({
   imgheight,
   imgwidth,
   styleImg,
+  defaultOpen,
 }): ReactElement => {
   const [isOpen, setIsOpen] = useState('');
+
+  useEffect(() => {
+    defaultOpen && setIsOpen(`${idAccordion}`);
+  }, [defaultOpen]);
+
   return (
     <div data-accordion="collapse" data-testid="accordion" className="mb-8">
       <h2>

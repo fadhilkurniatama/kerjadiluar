@@ -101,130 +101,117 @@ export const JobsInformation: FC = (): ReactElement => {
       disabled={!getPrivateStatus}
     >
       <form className="flex w-full flex-col" onSubmit={onSubmit}>
-        <div className="lg:flex w-full gap-12 items-center">
-          <div className="w-full space-y-4">
-            <TextField
-              name={'father_name'}
-              control={control}
-              label={'Nama Ayah'}
-              type={'text'}
-              variant="md"
-              required
-              placeholder={'Masukan nama ayah'}
-              className="outline outline-none focus:outline-none !border-2 !border-grey-200"
-            />
-
-            <TextField
-              name={'mother_name'}
-              control={control}
-              label={'Nama Ibu'}
-              variant="md"
-              type={'text'}
-              required
-              placeholder={'Masukan nama ibu'}
-              className="outline outline-none focus:outline-none !border-2 !border-grey-200"
-            />
-          </div>
-          <div className="w-full space-y-4">
-            <SelectField
-              variant="md"
-              control={control}
-              options={optionOccupation}
-              name={'father_occupation'}
-              label={'Pekerjaan Ayah'}
-              required
-              placeholder="Pilih pekerjaan ayah"
-              styletext="!text-black text-[10px]"
-            />
-
-            <SelectField
-              variant="md"
-              control={control}
-              options={optionOccupation}
-              name={'mother_occupation'}
-              label={'Pekerjaan Ibu'}
-              required
-              placeholder="Pilih pekerjaan ibu"
-            />
-          </div>
-          <div className="w-full space-y-4">
-            <SelectField
-              variant="md"
-              control={control}
-              options={optionSalary}
-              name={'father_salary'}
-              label={'Penghasilan Ayah'}
-              required
-              placeholder="Pilih penghasilan ayah"
-            />
-
-            <SelectField
-              variant="md"
-              control={control}
-              options={optionSalary}
-              name={'mother_salary'}
-              label={'Penghasilan Ibu'}
-              required
-              placeholder="Pilih penghasilan ibu"
-              styletext="!text-black text-[10px]"
-            />
-          </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-[55px] gap-y-3">
+          <TextField
+            name={'father_name'}
+            control={control}
+            label={'Nama Ayah'}
+            type={'text'}
+            variant="md"
+            required
+            placeholder={'Masukan nama ayah'}
+            className="outline outline-none focus:outline-none !border-2 !border-grey-200"
+          />
+          <SelectField
+            variant="md"
+            control={control}
+            options={optionOccupation}
+            name={'father_occupation'}
+            label={'Pekerjaan Ayah'}
+            required
+            placeholder="Pilih pekerjaan ayah"
+            styletext="!text-black text-[10px]"
+          />
+          <SelectField
+            variant="md"
+            control={control}
+            options={optionSalary}
+            name={'father_salary'}
+            label={'Penghasilan Ayah'}
+            required
+            placeholder="Pilih penghasilan ayah"
+          />
+          <TextField
+            name={'mother_name'}
+            control={control}
+            label={'Nama Ibu'}
+            variant="md"
+            type={'text'}
+            required
+            placeholder={'Masukan nama ibu'}
+            className="outline outline-none focus:outline-none !border-2 !border-grey-200"
+          />
+          <SelectField
+            variant="md"
+            control={control}
+            options={optionOccupation}
+            name={'mother_occupation'}
+            label={'Pekerjaan Ibu'}
+            required
+            placeholder="Pilih pekerjaan ibu"
+          />
+          <SelectField
+            variant="md"
+            control={control}
+            options={optionSalary}
+            name={'mother_salary'}
+            label={'Penghasilan Ibu'}
+            required
+            placeholder="Pilih penghasilan ibu"
+            styletext="!text-black text-[10px]"
+          />
         </div>
-        <hr className="my-5 text-[#D9D9D9]" />
-        <div className="lg:flex w-full gap-[55px]">
-          <div className="w-full space-y-4">
-            <SelectField
-              variant="md"
-              control={control}
-              options={optionOccupation}
-              name={'self_occupation'}
-              label={'Pekerjaan Kamu'}
-              required
-              placeholder="Pilih pekerjaan kamu"
-              styletext="!text-black text-[10px]"
-            />
-            <SelectField
-              variant="md"
-              control={control}
-              options={optionLiveWith}
-              name={'live_with'}
-              label={'Tinggal Dengan'}
-              required
-              placeholder="Pilih tinggal dengan"
-              styletext="!text-black text-[10px]"
-            />
-          </div>
-          <div className="w-full space-y-4">
-            <SelectField
-              variant="md"
-              control={control}
-              options={optionCollegeFeesPaid}
-              name={'tuition_payer'}
-              label={'Biaya Kuliah Ditanggung Oleh'}
-              required
-              placeholder="Masukan biaya kuliah ditanggung oleh"
-              styletext="!text-black text-[10px]"
-            />
-            <SelectField
-              variant="md"
-              control={control}
-              options={optionSalary}
-              name={'self_salary'}
-              label={'Penghasilan Kamu'}
-              required
-              placeholder="Pilih penghasilan kamu"
-              styletext="!text-black text-[10px]"
-            />
-            <div className="flex w-full my-8 justify-end">
-              <Button
-                disabled={!isValid}
-                className="my-4 w-[211px] rounded-[8px] disabled:bg-grey-300 disabled:text-white bg-primary-500 text-white font-bold p-3 text-1xl"
-                type={'submit'}
-              >
-                Simpan Informasi Pekerjaan
-              </Button>
-            </div>
-          </div>
+        <hr className="my-8 text-[#D9D9D9]" />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-[55px] gap-y-3">
+          <SelectField
+            variant="md"
+            control={control}
+            options={optionOccupation}
+            name={'self_occupation'}
+            label={'Pekerjaan Kamu'}
+            required
+            placeholder="Pilih pekerjaan kamu"
+            styletext="!text-black text-[10px]"
+          />
+          <SelectField
+            variant="md"
+            control={control}
+            options={optionLiveWith}
+            name={'live_with'}
+            label={'Tinggal Dengan'}
+            required
+            placeholder="Pilih tinggal dengan"
+            styletext="!text-black text-[10px]"
+          />
+          <SelectField
+            variant="md"
+            control={control}
+            options={optionSalary}
+            name={'self_salary'}
+            label={'Penghasilan Kamu'}
+            required
+            placeholder="Pilih penghasilan kamu"
+            styletext="!text-black text-[10px]"
+          />
+          <SelectField
+            variant="md"
+            control={control}
+            options={optionCollegeFeesPaid}
+            name={'tuition_payer'}
+            label={'Biaya Kuliah Ditanggung Oleh'}
+            required
+            placeholder="Pilih biaya kuliah ditanggung oleh"
+            styletext="!text-black text-[10px]"
+          />
+        </div>
+        <div className="flex w-full my-8 justify-end">
+          <Button
+            disabled={!isValid}
+            className="my-4 w-[211px] rounded-[8px] disabled:bg-grey-300 disabled:text-white bg-primary-500 text-white font-bold p-3 text-1xl"
+            type={'submit'}
+          >
+            Simpan Informasi Pekerjaan
+          </Button>
         </div>
       </form>
     </Accordion>

@@ -169,7 +169,7 @@ export const PrivateInformation: FC = (): ReactElement => {
   }, [reset, getUserMe, administrationData]);
 
   return (
-    <Accordion idAccordion={''} title="Informasi Pribadi">
+    <Accordion idAccordion={'private-information'} title="Informasi Pribadi">
       <form onSubmit={onSubmit}>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-[55px] gap-y-0">
           <div className="form-label mb-3">

@@ -26,7 +26,7 @@ export const Accordion: FC<TAccordionProps> = ({
             isOpen === '' ? setIsOpen(`${idAccordion}`) : setIsOpen('')
           }
           type="button"
-          className={`flex items-center justify-between w-full p-4 font-medium text-left rounded-xl text-[#262626] bg-[#F5F5F5] disabled:text-gray-500 ${className} `}
+          className={`flex items-center justify-between w-full p-4 font-medium text-left rounded-xl text-[#262626] bg-[#F5F5F5] disabled:text-gray-400 ${className} `}
           disabled={disabled}
         >
           {hasImage && (

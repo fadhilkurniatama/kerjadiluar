@@ -37,7 +37,7 @@ export default function PopupAdministration({
         <div className="flex flex-col gap-2 w-full mt-4">
           <Button
             type="button"
-            className="bg-primary-500 py-4 w-1/2 mx-auto rounded-lg text-white font-medium"
+            className="bg-primary-500 py-4 w-3/4 md:w-1/2 mx-auto rounded-lg text-white font-medium"
             onClick={() => {
               setAdministratsiKonversi(false);
               onClose();
@@ -48,7 +48,7 @@ export default function PopupAdministration({
           </Button>
           <Button
             type="button"
-            className="border-2 border-primary-500 py-4 w-1/2 mx-auto rounded-lg text-primary-500 font-medium"
+            className="border-2 border-primary-500 py-4 w-3/4 md:w-1/2 mx-auto rounded-lg text-primary-500 font-medium"
             onClick={() => {
               setAdministratsiKonversi(true);
               onClose();

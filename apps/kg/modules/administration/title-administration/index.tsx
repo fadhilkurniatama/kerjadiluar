@@ -30,15 +30,15 @@ export const TitleAdministration: FC = (): ReactElement => {
         >
           {getAdministrationStatus?.status ===
           AdministrationStatus.NotSubmitted ? (
-            <RiErrorWarningFill className="text-yellow-500" size={24} />
+            <RiErrorWarningFill className="text-yellow-500" />
           ) : getAdministrationStatus?.status ===
             AdministrationStatus.Pending ? (
-            <RiErrorWarningFill className="text-primary-500" size={24} />
+            <RiErrorWarningFill className="text-primary-500" />
           ) : getAdministrationStatus?.status ===
             AdministrationStatus.Accepted ? (
-            <RiCheckFill className="text-success-500" size={24} />
+            <RiCheckFill className="text-success-500" />
           ) : (
-            <RiErrorWarningFill className="text-red-500" size={24} />
+            <RiErrorWarningFill className="text-red-500" />
           )}
           {getAdministrationStatus?.status ===
           AdministrationStatus.NotSubmitted ? (

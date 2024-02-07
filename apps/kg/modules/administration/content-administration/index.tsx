@@ -23,7 +23,7 @@ export const ContentAdministration = (): ReactElement => {
   return (
     <section className="px-8 md:px-14 lg:px-16 w-full">
       <div className="flex justify-center max-w-[1440px] mx-auto w-full mt-8">
-        <Card hasImage={false} className={'bg-white rounded-[8px] w-full px-8'}>
+        <Card hasImage={false} className={'bg-white rounded-[8px] w-full'}>
           <div className="w-full relative">
             <Stepper />
             <PrivateInformation />

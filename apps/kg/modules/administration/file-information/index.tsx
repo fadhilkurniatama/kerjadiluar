@@ -3,6 +3,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button, UploadField } from '@kampus-gratis/components/atoms';
 import { Accordion } from '@kampus-gratis/components/molecules';
+import { useQueryClient } from '@tanstack/react-query';
 import { FC, ReactElement, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
@@ -19,13 +20,14 @@ import {
 
 export const FileInformation: FC = (): ReactElement => {
   const { setAdministrationStatus } = useAdministrationStatus();
-  const { setFileStatus, getFileStatus } = useFileInformationStatus();
+  const { setFileStatus } = useFileInformationStatus();
   const { getJobStatus } = useJobInformationStatus();
 
   type ValidationSchema = z.infer<typeof validationSchemaFileInformation>;
   const { mutate } = useFileInformation();
   const { data, refetch } = useGetAllAdministration();
-  const administrationData = data?.data?.file;
+  const queryClient = useQueryClient();
+  const administrationData = data?.data?.files;
 
   const {
     control,
@@ -74,6 +76,7 @@ export const FileInformation: FC = (): ReactElement => {
         {
           onSuccess: () => {
             setFileStatus(true);
+            queryClient.invalidateQueries(['get-all-administration']);
             setAdministrationStatus('finished');
             refetch();
             toast.success('Berhasil Menyimpan Data', {

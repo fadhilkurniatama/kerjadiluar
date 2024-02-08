@@ -1,8 +1,8 @@
-import { FC, ReactElement } from 'react';
-import { IcRightArrow } from '../assets/ic-arrowright';
-import { useParams } from 'next/navigation';
-import { useAdministrationrById } from '../../../hooks/user/getAdministrationUser/hook';
 import { LoadingSpinner } from '@kampus-gratis/components/atoms';
+import { useParams } from 'next/navigation';
+import { FC, ReactElement } from 'react';
+import { useAdministrationrById } from '../../../hooks/user/getAdministrationUser/hook';
+import { IcRightArrow } from '../assets/ic-arrowright';
 
 export const LihatBerkasModule: FC = (): ReactElement => {
   const genderOption = ['Laki-Laki', 'Perempuan'];

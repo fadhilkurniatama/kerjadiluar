@@ -1,5 +1,5 @@
-import { TUserDataById } from '../../../types';
 import { UseQueryResult, useQuery } from '@tanstack/react-query';
+import { TUserDataById } from '../../../types';
 import { TMetaErrorResponse } from '../../../types/Meta';
 import { getAdministrationId } from './request';
 

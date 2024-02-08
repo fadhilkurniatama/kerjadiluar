@@ -7,6 +7,7 @@ import {
   TextField,
 } from '@kampus-gratis/components/atoms';
 import { Accordion } from '@kampus-gratis/components/molecules';
+import { useQueryClient } from '@tanstack/react-query';
 import { FC, ReactElement, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
@@ -27,11 +28,12 @@ import {
 } from '../constant';
 
 export const JobsInformation: FC = (): ReactElement => {
-  const { setJobStatus, getJobStatus } = useJobInformationStatus();
+  const { setJobStatus } = useJobInformationStatus();
   const { getPrivateStatus } = usePrivateInformationStatus();
   const { mutate } = useFamilyInformation();
   const { data } = useGetAllAdministration();
-  const administrationData = data?.data?.familial;
+  const queryClient = useQueryClient();
+  const administrationData = data?.data?.familials;
 
   type ValidationSchema = z.infer<typeof validationSchemaJobsInformation>;
 
@@ -62,6 +64,7 @@ export const JobsInformation: FC = (): ReactElement => {
       mutate(data, {
         onSuccess: () => {
           setJobStatus(true);
+          queryClient.invalidateQueries(['get-all-administration']);
           toast.success('Berhasil Menyimpan Data', {
             position: 'top-right',
             autoClose: 2000,

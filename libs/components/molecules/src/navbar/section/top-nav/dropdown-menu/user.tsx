@@ -32,6 +32,7 @@ export const NavbarUserMenu: FC<TNavbarUserProps> = ({
       </Menu.Button>
 
       <Transition
+        as="div"
         enter="transition ease duration-500 transform"
         enterFrom="opacity-0 -translate-y-2"
         enterTo="opacity-100 translate-y-0"

@@ -20,35 +20,41 @@ export type TStatusReturnAdministrasiKonversi = {
 };
 
 export type TAdministrationItem = {
+  details: TDetailAdm;
+  biodatas: TBiodataAdm;
+  familials: TFamilyAdm;
+  files: TFileAdm;
+};
+
+export type TDetailAdm = {
   id: string;
   user_id: string;
   status: string;
   type: string;
   reason: string;
   action_by: string;
-  biodata: TBiodataAdm;
-  familial: TFamilyAdm;
-  file: TFileAdm;
-};
+  created_at: string;
+  updated_at: string;
+}
 
 export type TBiodataAdm = {
-  full_name: string;
-  gender: string;
-  phone_number: string;
-  birthdate: string;
-  birthplace: string;
-  address: string;
-  last_education: string;
+  full_name?: string;
+  gender?: string;
+  phone_number?: string;
+  birthdate?: string | null;
+  birthplace?: string;
+  address?: string;
+  last_education?: string;
   nim?: string;
   university?: string;
   major?: string;
-  semester?: number;
-  identity_number: string;
-  province_id: string;
-  regency_id: string;
-  district_id: string;
-  village_id: string;
-  postal_code: string;
+  semester?: number | null;
+  identity_number?: string;
+  province_id?: string;
+  regency_id?: string;
+  district_id?: string;
+  village_id?: string;
+  postal_code?: string;
 };
 
 export type TFamilyAdm = {

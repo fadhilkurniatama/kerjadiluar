@@ -5,19 +5,20 @@ import {
   ADMINISTRATION_FAMILIAL,
   ADMINISTRATION_FILE,
 } from '@kampus-gratis/utils';
+import { serialize } from 'object-to-formdata';
 import { api } from '../../config/api/apiConfig';
 import {
   TBiodataAdm,
   TBiodataResponse,
+  TConstantsResponse,
   TFamilyAdm,
   TFamilyResponse,
   TFileAdm,
   TFileResponse,
-  TConstantsResponse,
+  TGetAdmResponse,
 } from '../../types/administration';
-import { serialize } from 'object-to-formdata';
 
-export const getAdmRequest = async (): Promise<TBiodataResponse> => {
+export const getAdmRequest = async (): Promise<TGetAdmResponse> => {
   const { data } = await api.get(ADMINISTRATION);
   return data;
 };
@@ -25,7 +26,7 @@ export const getAdmRequest = async (): Promise<TBiodataResponse> => {
 export const privateInformationRequest = async (
   payload: TBiodataAdm
 ): Promise<TBiodataResponse> => {
-  const { data } = await api.post(ADMINISTRATION_BIODATA, payload);
+  const { data } = await api.put(ADMINISTRATION_BIODATA, payload);
   return data;
 };
 

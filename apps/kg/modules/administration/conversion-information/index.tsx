@@ -1,0 +1,405 @@
+'use client';
+
+import { zodResolver } from '@hookform/resolvers/zod';
+import {
+  Button,
+  SelectField,
+  TextField,
+} from '@kampus-gratis/components/atoms';
+import { useQueryClient } from '@tanstack/react-query';
+import { FC, ReactElement, useEffect } from 'react';
+import { useForm } from 'react-hook-form';
+import { toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import { z } from 'zod';
+import { validationSchemaPrivateInformation } from '../../../config/validation/administration';
+import {
+  useAdministrationStatus,
+  useGetAllAdministration,
+  usePrivateInformation,
+  usePrivateInformationStatus,
+} from '../../../hooks/administration/hook';
+import {
+  useGetDistrict,
+  useGetProvince,
+  useGetRegency,
+  useGetVillage,
+} from '../../../hooks/administrative/hook';
+import { useProfile } from '../../../hooks/profile/hook';
+import { optionsGender, optionsLastEducation } from '../constant';
+
+export const ConversionInformation: FC = (): ReactElement => {
+  type ValidationSchema = z.infer<typeof validationSchemaPrivateInformation>;
+
+  const queryClient = useQueryClient();
+  const { setPrivateStatus } = usePrivateInformationStatus();
+  const { setAdministrationStatus } = useAdministrationStatus();
+  const { mutate } = usePrivateInformation();
+  const { data: getProfil } = useProfile();
+  const { data: getAll, refetch } = useGetAllAdministration();
+
+  const getUserMe = getProfil?.data?.user;
+  const administrationData = getAll?.data?.biodatas;
+
+  const {
+    control,
+    handleSubmit,
+    formState: { isValid, errors },
+    watch,
+    reset,
+    setValue,
+  } = useForm<ValidationSchema>({
+    resolver: zodResolver(validationSchemaPrivateInformation),
+    mode: 'all',
+    defaultValues: {
+      full_name: '',
+      gender: '',
+      phone_number: '',
+      birthdate: '',
+      birthplace: '',
+      address: '',
+      last_education: '',
+      nim: '',
+      university: '',
+      major: '',
+      semester: '',
+      identity_number: '',
+      province_id: '',
+      regency_id: '',
+      district_id: '',
+      village_id: '',
+      postal_code: '',
+    },
+  });
+
+  const onSubmit = handleSubmit((data) => {
+    const payload = {
+      ...data,
+      semester: data.semester ? parseInt(data.semester) : null,
+      birthdate: data.birthdate ? new Date(data.birthdate).toISOString() : null,
+    };
+
+    try {
+      mutate(
+        {
+          ...payload,
+        },
+        {
+          onSuccess: () => {
+            refetch();
+            setPrivateStatus(true);
+            queryClient.invalidateQueries(['get-all-administration']);
+            setAdministrationStatus('onProgress');
+            toast.success('Berhasil Menyimpan Data', {
+              position: 'top-right',
+              autoClose: 2000,
+              hideProgressBar: false,
+              closeOnClick: true,
+              pauseOnHover: true,
+              draggable: true,
+              progress: undefined,
+              theme: 'light',
+              toastId: 'biodata-administration',
+            });
+          },
+          onError: (error) => {
+            toast.error(error && 'Gagal Menyimpan Data', {
+              position: 'top-right',
+              autoClose: 2000,
+              hideProgressBar: false,
+              closeOnClick: true,
+              pauseOnHover: true,
+              draggable: true,
+              progress: undefined,
+              theme: 'light',
+            });
+          },
+        }
+      );
+    } catch (err) {
+      setPrivateStatus(false);
+    }
+  });
+
+  const watchProvince = watch('province_id');
+  const watchRegency = watch('regency_id');
+  const watchDistrict = watch('district_id');
+
+  const { data: province } = useGetProvince();
+  const { data: regency } = useGetRegency(watchProvince as string);
+  const { data: district } = useGetDistrict(watchRegency as string);
+  const { data: village } = useGetVillage(watchDistrict as string);
+
+  const optionsProvince = province?.data?.map((item) => ({
+    label: item.name,
+    value: item.code,
+  }));
+
+  const optionsRegency = regency?.data?.map((item) => ({
+    label: item.name,
+    value: item.code,
+  }));
+
+  const optionsDistrict = district?.data?.map((item) => ({
+    label: item.name,
+    value: item.code,
+  }));
+
+  const optionsVillage = village?.data?.map((item) => ({
+    label: item.name,
+    value: item.code,
+  }));
+
+  const resetProvince = (e: string | number) => {
+    setValue('province_id', e as string);
+    setValue('regency_id', '');
+    setValue('district_id', '');
+    setValue('village_id', '');
+  };
+
+  const resetRegency = (e: string | number) => {
+    setValue('province_id', watchProvince);
+    setValue('regency_id', e as string);
+    setValue('district_id', '');
+    setValue('village_id', '');
+  };
+
+  useEffect(() => {
+    reset(getUserMe);
+    reset({
+      ...administrationData,
+      birthdate: administrationData?.birthdate?.split('T')[0],
+      semester: administrationData?.semester?.toString(),
+    });
+  }, [reset, getUserMe, administrationData]);
+
+  return (
+    <div className="p-4">
+      <form onSubmit={onSubmit}>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-[55px] gap-y-0 ">
+          <div className="form-label mb-3">
+            <TextField
+              variant="md"
+              control={control}
+              className="outline outline-none focus:outline-none !border-2 !border-grey-200"
+              type="text"
+              label={'Nama Lengkap Sesuai KTP'}
+              name="full_name"
+              placeholder={'Masukkan nama lengkap'}
+              status={errors.full_name ? 'error' : 'none'}
+            />
+          </div>
+          <div className="form-label mb-3">
+            <TextField
+              variant="md"
+              control={control}
+              className="outline outline-none focus:outline-none !border-2 !border-grey-200"
+              type="text"
+              label={'Nomor Induk Kependudukan'}
+              name="identity_number"
+              placeholder={'Masukkan nomor induk kependudukan'}
+              status={errors.identity_number ? 'error' : 'none'}
+            />
+          </div>
+          <div className="form-label mb-3">
+            <TextField
+              variant="md"
+              control={control}
+              className="outline outline-none focus:outline-none !border-2 !border-grey-200"
+              type={'number'}
+              label={'Nomor Handphone'}
+              name={'phone_number'}
+              placeholder={'Masukkan nomor handphone'}
+              status={errors.phone_number ? 'error' : 'none'}
+            />
+          </div>
+          <div className="form-label mb-3">
+            <TextField
+              variant="md"
+              control={control}
+              className="outline outline-none focus:outline-none !border-2 !border-grey-200"
+              type="text"
+              label={'Tempat Lahir'}
+              name="birthplace"
+              placeholder={'Masukkan tempat lahir'}
+              status={errors.birthplace ? 'error' : 'none'}
+            />
+          </div>
+          <div className="form-label mb-3">
+            <SelectField
+              control={control}
+              label="Jenis Kelamin"
+              name="gender"
+              placeholder="Pilih jenis kelamin"
+              options={optionsGender}
+              variant={'md'}
+              styletext="!text-black text-[10px]"
+            />
+          </div>
+          <div className="form-label mb-3">
+            <TextField
+              variant="md"
+              control={control}
+              className="outline outline-none focus:outline-none !border-2 !border-grey-200"
+              type={'date'}
+              label={'Tanggal Lahir'}
+              name={'birthdate'}
+              placeholder={'Masukkan tanggal lahir'}
+              status={errors.birthdate ? 'error' : 'none'}
+            />
+          </div>
+          <div className="form-label mb-3">
+            <SelectField
+              control={control}
+              label="Provinsi"
+              name="province_id"
+              placeholder="Pilih provinsi"
+              options={optionsProvince}
+              variant={'md'}
+              error={errors.province_id ? 'Provinsi harus diisi' : ''}
+              styletext="!text-black text-[10px]"
+              helper={(e) => resetProvince(e)}
+            />
+          </div>
+          <div className="form-label mb-3">
+            <SelectField
+              disabled={!watchProvince}
+              control={control}
+              name="regency_id"
+              label="Kota"
+              placeholder="Pilih Kota"
+              options={optionsRegency}
+              variant={'md'}
+              error={errors.regency_id ? 'Kota harus diisi' : ''}
+              styletext={`${
+                !watchProvince ? '!text-grey-400' : ''
+              } !text-black text-[10px]`}
+              helper={(e) => resetRegency(e)}
+            />
+          </div>
+          <div className="form-label mb-3 ">
+            <SelectField
+              disabled={!watchRegency}
+              control={control}
+              label="Kecamatan"
+              name="district_id"
+              placeholder="Pilih Kecamatan"
+              options={optionsDistrict}
+              variant={'md'}
+              styletext={`${
+                !watchRegency ? '!text-grey-400' : ''
+              } !text-black text-[10px]`}
+            />
+          </div>
+          <div className="form-label mb-3">
+            <SelectField
+              disabled={!watchDistrict}
+              control={control}
+              label="Kelurahan / Desa"
+              name="village_id"
+              placeholder="Pilih Kelurahan"
+              options={optionsVillage}
+              variant={'md'}
+              error={errors.village_id ? 'Kelurahan harus diisi' : ''}
+              styletext={`${
+                !watchDistrict ? '!text-grey-400' : ''
+              } !text-black text-[10px]`}
+            />
+          </div>
+          <div className="form-label mb-3">
+            <TextField
+              variant="md"
+              control={control}
+              className="outline outline-none focus:outline-none !border-2 !border-grey-200"
+              type="text"
+              label={'Alamat Lengkap'}
+              name={'address'}
+              placeholder={'Masukkan alamat lengkap'}
+              status={errors.address ? 'error' : 'none'}
+            />
+          </div>
+          <div className="form-label mb-3">
+            <TextField
+              variant="md"
+              control={control}
+              className="outline outline-none focus:outline-none !border-2 !border-grey-200"
+              type="text"
+              label={'Kode Pos'}
+              name={'postal_code'}
+              placeholder={'Masukkan kode pos'}
+              status={errors.postal_code ? 'error' : 'none'}
+            />
+          </div>
+          <div className="form-label mb-3">
+            <SelectField
+              placeholder="Pilih pendidikan terakhir"
+              control={control}
+              label="Pendidikan Terakhir"
+              name="last_education"
+              options={optionsLastEducation}
+              variant={'md'}
+              styletext="!text-black text-[10px]"
+            />
+          </div>
+          <div className="form-label mb-3">
+            <TextField
+              control={control}
+              type="text"
+              className="outline outline-none focus:outline-none !border-2 !border-grey-200"
+              variant="md"
+              label={`Universitas Asal`}
+              name={'university'}
+              placeholder={'Masukkan universitas asal'}
+              status={errors.university ? 'error' : 'none'}
+            />
+          </div>
+          <div className="form-label mb-3">
+            <TextField
+              variant="md"
+              control={control}
+              className="outline outline-none focus:outline-none !border-2 !border-grey-200"
+              type={'text'}
+              label={`Program Studi`}
+              name={'major'}
+              placeholder={'Masukkan Program Studi'}
+              status={errors.major ? 'error' : 'none'}
+            />
+          </div>
+          <div className="form-label mb-3">
+            <TextField
+              control={control}
+              type="number"
+              className="outline outline-none focus:outline-none !border-2 !border-grey-200"
+              variant="md"
+              label={` Semester`}
+              name={'semester'}
+              placeholder={'Masukkan semester'}
+              status={errors.semester ? 'error' : 'none'}
+            />
+          </div>
+          <div className="form-label mb-3">
+            <TextField
+              variant="md"
+              control={control}
+              type={'text'}
+              className="outline outline-none focus:outline-none !border-2 !border-grey-200"
+              name={'nim'}
+              label={`NIM atau NPM`}
+              placeholder={'Masukkan NIM atau NPM'}
+              status={errors.nim ? 'error' : 'none'}
+            />
+          </div>
+        </div>
+        <div className="flex w-full mt-4 justify-end">
+          <Button
+            disabled={!isValid}
+            className="w-[211px] rounded-[8px] disabled:bg-grey-300 disabled:text-white bg-primary-500 text-white font-bold p-3 text-1xl"
+            type={'submit'}
+          >
+            Simpan Administrasi
+          </Button>
+        </div>
+      </form>
+    </div>
+  );
+};

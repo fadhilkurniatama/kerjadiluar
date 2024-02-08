@@ -1,7 +1,7 @@
-export const ADMINISTRATION = '/v1/administration';
+export const ADMINISTRATION = '/v2/administration';
 export const ADMINISTRATION_CONSTANTS = '/v1/administration/constants';
 export const ADMINISTRATION_RESET = '/v1/administration/reset';
-export const ADMINISTRATION_BIODATA = '/v1/administration/biodata';
+export const ADMINISTRATION_BIODATA = '/v2/administration/biodatas';
 export const ADMINISTRATION_FILE = '/v1/administration/file';
 export const ADMINISTRATION_FAMILIAL = '/v1/administration/familial';
 export const ADMINISTRATION_TEACHER = '/v1/administration/teacher';

@@ -1,5 +1,5 @@
-import { TUserDataById } from '../../../types';
 import { api } from '../../../config/apiConfig';
+import { TUserDataById } from '../../../types';
 
 export const getAdministrationId = async (
   id: string | string[]

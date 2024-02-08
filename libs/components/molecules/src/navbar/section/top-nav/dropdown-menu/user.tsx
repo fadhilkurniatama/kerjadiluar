@@ -1,6 +1,6 @@
 import { Menu, Transition } from '@headlessui/react';
 import Image from 'next/image';
-import { FC, Fragment, ReactElement } from 'react';
+import { FC, ReactElement } from 'react';
 import Avatar from 'react-avatar';
 import { TNavbarUserProps } from './typed';
 
@@ -32,7 +32,7 @@ export const NavbarUserMenu: FC<TNavbarUserProps> = ({
       </Menu.Button>
 
       <Transition
-        as={Fragment}
+        as="div"
         enter="transition ease duration-500 transform"
         enterFrom="opacity-0 -translate-y-2"
         enterTo="opacity-100 translate-y-0"

@@ -7,6 +7,7 @@ import {
   TextField,
 } from '@kampus-gratis/components/atoms';
 import { Accordion } from '@kampus-gratis/components/molecules';
+import { useQueryClient } from '@tanstack/react-query';
 import { FC, ReactElement, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
@@ -32,6 +33,7 @@ import { optionsGender, optionsLastEducation } from '../constant';
 export const PrivateInformation: FC = (): ReactElement => {
   type ValidationSchema = z.infer<typeof validationSchemaPrivateInformation>;
 
+  const queryClient = useQueryClient();
   const { setPrivateStatus, getPrivateStatus } = usePrivateInformationStatus();
   const { setAdministrationStatus } = useAdministrationStatus();
   const { getAdministratsiKonversi } = useAdministrationKonversi();
@@ -84,6 +86,7 @@ export const PrivateInformation: FC = (): ReactElement => {
         {
           onSuccess: () => {
             setPrivateStatus(true);
+            queryClient.invalidateQueries(['get-all-administration']);
             setAdministrationStatus('onProgress');
             toast.success('Berhasil Menyimpan Data', {
               position: 'top-right',

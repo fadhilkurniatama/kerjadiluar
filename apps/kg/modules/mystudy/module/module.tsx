@@ -1,13 +1,17 @@
 'use client';
-import { FC, ReactElement } from 'react';
-import { useParams, usePathname } from 'next/navigation';
-import Link from 'next/link';
-import { TModuleItem } from '../../../types/module-content';
-import { useGetModuleById } from '../../../hooks/mystudy/module/hook';
 import Image from 'next/image';
+import Link from 'next/link';
+import { useParams, usePathname } from 'next/navigation';
+import { ReactElement } from 'react';
+import { useGetModuleById } from '../../../hooks/mystudy/module/hook';
 import DoneIcon from '../../../public/images/mystudy/module/done-icon.svg';
+import { TModuleItem } from '../../../types/module-content';
 
-export const ModuleMyStudyModule: FC<any> = ({ dataParams }): ReactElement => {
+export const ModuleMyStudyModule = ({
+  dataParams,
+}: {
+  dataParams: { sessionId: string };
+}): ReactElement => {
   const paramsSessionId = dataParams.sessionId;
   const params = useParams();
   const pathname = usePathname();

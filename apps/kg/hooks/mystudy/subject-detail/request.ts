@@ -1,7 +1,6 @@
-import { STUDI_KU_SUBJECTS_v2, STUDI_KU_v2 } from '@kampus-gratis/utils';
+import { STUDI_KU_SUBJECTS_v2 } from '@kampus-gratis/utils';
 import { api } from '../../../config/api/apiConfig';
 import {
-  TSubjectDetailsResponse,
   TSubjectSessionsResponse,
 } from '../../../types/subjectDetails';
 

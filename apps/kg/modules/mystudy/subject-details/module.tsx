@@ -1,18 +1,19 @@
 'use client';
 import Image from 'next/image';
 import { FC, ReactElement, useState } from 'react';
+import { MdArrowDropDown } from 'react-icons/md';
+import YouTube from 'react-youtube';
 import { useGetSubjectDetailsById } from '../../../hooks/mystudy/subject-detail/hook';
 import OrangBingungIcon from '../../../public/images/mystudy/mystudy-module/orang-bingung.svg';
 import { TDataSession } from '../../../types/subjectDetails';
 import { SessionSection } from './session';
-import { MdArrowDropDown } from 'react-icons/md';
-import YouTube from 'react-youtube';
 
-export const SubjectDetailsModule: FC<any> = ({ dataParams }): ReactElement => {
+export const SubjectDetailsModule: FC<{
+  dataParams: { subjectName: string; subjectId: string };
+}> = ({ dataParams }): ReactElement => {
   const paramsId = dataParams.subjectId;
   const { data } = useGetSubjectDetailsById(paramsId);
 
-  console.log(data);
   const [isOpen, setIsOpen] = useState('pendahuluan');
 
   const dataSubjectDetails = data?.data?.subject;

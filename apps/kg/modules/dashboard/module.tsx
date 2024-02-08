@@ -1,7 +1,7 @@
 'use client';
 
-import { useGetAllAdministration } from 'apps/kg/hooks/administration/hook';
 import { FC, useEffect, useState } from 'react';
+import { useGetAllAdministration } from '../../hooks/administration/hook';
 import { useDashboardData, useGetDashboard } from '../../hooks/dashboard/hook';
 import { TDashboardItem } from '../../types/dashboard';
 import PopupAdministration from './administration-popup';

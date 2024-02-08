@@ -28,12 +28,12 @@ import {
 } from '../constant';
 
 export const JobsInformation: FC = (): ReactElement => {
-  const { setJobStatus, getJobStatus } = useJobInformationStatus();
+  const { setJobStatus } = useJobInformationStatus();
   const { getPrivateStatus } = usePrivateInformationStatus();
   const { mutate } = useFamilyInformation();
   const { data } = useGetAllAdministration();
   const queryClient = useQueryClient();
-  const administrationData = data?.data?.familial;
+  const administrationData = data?.data?.familials;
 
   type ValidationSchema = z.infer<typeof validationSchemaJobsInformation>;
 

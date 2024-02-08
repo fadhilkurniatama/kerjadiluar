@@ -34,7 +34,7 @@ export const PrivateInformation: FC = (): ReactElement => {
   type ValidationSchema = z.infer<typeof validationSchemaPrivateInformation>;
 
   const queryClient = useQueryClient();
-  const { setPrivateStatus, getPrivateStatus } = usePrivateInformationStatus();
+  const { setPrivateStatus } = usePrivateInformationStatus();
   const { setAdministrationStatus } = useAdministrationStatus();
   const { getAdministratsiKonversi } = useAdministrationKonversi();
   const { mutate } = usePrivateInformation();
@@ -42,7 +42,7 @@ export const PrivateInformation: FC = (): ReactElement => {
   const { data: getAll } = useGetAllAdministration();
 
   const getUserMe = getProfil?.data?.user;
-  const administrationData = getAll?.data?.biodata;
+  const administrationData = getAll?.data?.biodatas;
 
   const {
     control,
@@ -190,7 +190,6 @@ export const PrivateInformation: FC = (): ReactElement => {
               placeholder={'Masukkan nama lengkap'}
               required
               status={errors.full_name ? 'error' : 'none'}
-              message={errors.full_name?.message}
             />
           </div>
           <div className="form-label mb-3">
@@ -204,7 +203,6 @@ export const PrivateInformation: FC = (): ReactElement => {
               placeholder={'Masukkan nomor induk kependudukan'}
               required
               status={errors.identity_number ? 'error' : 'none'}
-              message={errors.identity_number?.message}
             />
           </div>
           <div className="form-label mb-3">
@@ -218,7 +216,6 @@ export const PrivateInformation: FC = (): ReactElement => {
               placeholder={'Masukkan nomor handphone'}
               required
               status={errors.phone_number ? 'error' : 'none'}
-              message={errors.phone_number?.message}
             />
           </div>
           <div className="form-label mb-3">
@@ -232,7 +229,6 @@ export const PrivateInformation: FC = (): ReactElement => {
               placeholder={'Masukkan tempat lahir'}
               required
               status={errors.birthplace ? 'error' : 'none'}
-              message={errors.birthplace?.message}
             />
           </div>
           <div className="form-label mb-3">
@@ -244,7 +240,6 @@ export const PrivateInformation: FC = (): ReactElement => {
               required={true}
               options={optionsGender}
               variant={'md'}
-              error={errors.gender?.message}
               styletext="!text-black text-[10px]"
             />
           </div>
@@ -259,7 +254,6 @@ export const PrivateInformation: FC = (): ReactElement => {
               placeholder={'Masukkan tanggal lahir'}
               required={true}
               status={errors.birthdate ? 'error' : 'none'}
-              message={errors.birthdate?.message}
             />
           </div>
           <div className="form-label mb-3">
@@ -271,7 +265,6 @@ export const PrivateInformation: FC = (): ReactElement => {
               required={true}
               options={optionsProvince}
               variant={'md'}
-              error={errors.province_id ? 'Provinsi harus diisi' : ''}
               styletext="!text-black text-[10px]"
               helper={(e) => resetProvince(e)}
             />
@@ -286,7 +279,6 @@ export const PrivateInformation: FC = (): ReactElement => {
               required={true}
               options={optionsRegency}
               variant={'md'}
-              error={errors.regency_id ? 'Kota harus diisi' : ''}
               styletext={`${
                 !watchProvince ? '!text-grey-400' : ''
               } !text-black text-[10px]`}
@@ -303,7 +295,6 @@ export const PrivateInformation: FC = (): ReactElement => {
               required={true}
               options={optionsDistrict}
               variant={'md'}
-              error={errors.district_id?.message}
               styletext={`${
                 !watchRegency ? '!text-grey-400' : ''
               } !text-black text-[10px]`}
@@ -319,7 +310,6 @@ export const PrivateInformation: FC = (): ReactElement => {
               required={true}
               options={optionsVillage}
               variant={'md'}
-              error={errors.village_id ? 'Kelurahan harus diisi' : ''}
               styletext={`${
                 !watchDistrict ? '!text-grey-400' : ''
               } !text-black text-[10px]`}
@@ -336,7 +326,6 @@ export const PrivateInformation: FC = (): ReactElement => {
               placeholder={'Masukkan alamat lengkap'}
               required={true}
               status={errors.address ? 'error' : 'none'}
-              message={errors.address?.message}
             />
           </div>
           <div className="form-label mb-3">
@@ -350,7 +339,6 @@ export const PrivateInformation: FC = (): ReactElement => {
               placeholder={'Masukkan kode pos'}
               required={true}
               status={errors.postal_code ? 'error' : 'none'}
-              message={errors.postal_code ? 'Kode pos harus diisi' : ''}
             />
           </div>
           <div className="form-label mb-3">
@@ -362,7 +350,6 @@ export const PrivateInformation: FC = (): ReactElement => {
               required={true}
               options={optionsLastEducation}
               variant={'md'}
-              error={errors.last_education?.message}
               styletext="!text-black text-[10px]"
             />
           </div>
@@ -379,7 +366,6 @@ export const PrivateInformation: FC = (): ReactElement => {
               placeholder={'Masukkan universitas asal'}
               required={getAdministratsiKonversi}
               status={errors.university ? 'error' : 'none'}
-              message={errors.university?.message}
             />
           </div>
           <div className="form-label mb-3">
@@ -395,7 +381,6 @@ export const PrivateInformation: FC = (): ReactElement => {
               placeholder={'Masukkan Program Studi'}
               required={getAdministratsiKonversi}
               status={errors.major ? 'error' : 'none'}
-              message={errors.major?.message}
             />
           </div>
           <div className="form-label mb-3">
@@ -411,7 +396,6 @@ export const PrivateInformation: FC = (): ReactElement => {
               placeholder={'Masukkan semester'}
               required={getAdministratsiKonversi}
               status={errors.semester ? 'error' : 'none'}
-              message={errors.semester?.message}
             />
           </div>
           <div className="form-label mb-3">
@@ -427,7 +411,6 @@ export const PrivateInformation: FC = (): ReactElement => {
               placeholder={'Masukkan NIM atau NPM'}
               required={getAdministratsiKonversi}
               status={errors.nim ? 'error' : 'none'}
-              message={errors.nim?.message}
             />
           </div>
         </div>

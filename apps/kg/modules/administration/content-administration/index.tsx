@@ -22,7 +22,7 @@ export const ContentAdministration = (): ReactElement => {
   const { getAdministrationStatus } = useAdministrationStatus();
 
   useEffect(() => {
-    data?.data?.status === 'ACCEPTED' && setIsOpen(true);
+    data?.data?.details.status === 'ACCEPTED' && setIsOpen(true);
   }, [data, getAdministrationStatus]);
 
   return (

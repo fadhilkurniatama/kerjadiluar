@@ -62,7 +62,7 @@ export const useAdministrationStatus = (): TStatusReturnAdministration => {
   };
 };
 
-export const useGetAllAdministration = (): UseQueryResult<TGetAdmResponse> =>
+export const useGetAllAdministration = (): UseQueryResult<TGetAdmResponse, TMetaErrorResponse> =>
   useQuery({
     queryKey: ['get-all-adminitration'],
     queryFn: async () => await getAdmRequest(),

@@ -15,9 +15,10 @@ import {
   TFamilyResponse,
   TFileAdm,
   TFileResponse,
+  TGetAdmResponse,
 } from '../../types/administration';
 
-export const getAdmRequest = async (): Promise<TBiodataResponse> => {
+export const getAdmRequest = async (): Promise<TGetAdmResponse> => {
   const { data } = await api.get(ADMINISTRATION);
   return data;
 };

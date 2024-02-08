@@ -1,4 +1,4 @@
-export const ADMINISTRATION = '/v1/administration';
+export const ADMINISTRATION = '/v2/administration';
 export const ADMINISTRATION_CONSTANTS = '/v1/administration/constants';
 export const ADMINISTRATION_RESET = '/v1/administration/reset';
 export const ADMINISTRATION_BIODATA = '/v2/administration/biodatas';

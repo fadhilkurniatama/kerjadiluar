@@ -20,16 +20,22 @@ export type TStatusReturnAdministrasiKonversi = {
 };
 
 export type TAdministrationItem = {
+  details: TDetailAdm;
+  biodatas: TBiodataAdm;
+  familials: TFamilyAdm;
+  files: TFileAdm;
+};
+
+export type TDetailAdm = {
   id: string;
   user_id: string;
   status: string;
   type: string;
   reason: string;
   action_by: string;
-  biodata: TBiodataAdm;
-  familial: TFamilyAdm;
-  file: TFileAdm;
-};
+  created_at: string;
+  updated_at: string;
+}
 
 export type TBiodataAdm = {
   full_name?: string;

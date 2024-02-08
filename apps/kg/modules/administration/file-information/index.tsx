@@ -20,14 +20,14 @@ import {
 
 export const FileInformation: FC = (): ReactElement => {
   const { setAdministrationStatus } = useAdministrationStatus();
-  const { setFileStatus, getFileStatus } = useFileInformationStatus();
+  const { setFileStatus } = useFileInformationStatus();
   const { getJobStatus } = useJobInformationStatus();
 
   type ValidationSchema = z.infer<typeof validationSchemaFileInformation>;
   const { mutate } = useFileInformation();
   const { data, refetch } = useGetAllAdministration();
   const queryClient = useQueryClient();
-  const administrationData = data?.data?.file;
+  const administrationData = data?.data?.files;
 
   const {
     control,

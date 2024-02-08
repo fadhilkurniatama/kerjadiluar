@@ -1,5 +1,6 @@
 'use client';
 
+import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { Card } from '@kampus-gratis/components/molecules';
 import { ReactElement, useEffect, useState } from 'react';
 import {
@@ -17,13 +18,17 @@ import { Stepper } from '../stepper';
 export const ContentAdministration = (): ReactElement => {
   const [isOpen, setIsOpen] = useState(false);
 
-  const { data } = useGetAllAdministration();
+  const { data, isLoading } = useGetAllAdministration();
   const { getAdministratsiKonversi } = useAdministrationKonversi();
   const { getAdministrationStatus } = useAdministrationStatus();
 
   useEffect(() => {
     data?.data?.details.status === 'ACCEPTED' && setIsOpen(true);
   }, [data, getAdministrationStatus]);
+
+  if (isLoading) {
+    return <LoadingSpinner />;
+  }
 
   return (
     <section className="px-8 md:px-14 lg:px-16 w-full">

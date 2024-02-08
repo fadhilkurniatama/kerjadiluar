@@ -14,7 +14,7 @@ export const DashboardModule: FC = () => {
   const { data } = useGetDashboard();
   const { data: getAdministration } = useGetAllAdministration();
 
-  const biodata = getAdministration?.data?.status;
+  const biodata = getAdministration?.data?.details.status;
 
   const { setDashboardData } = useDashboardData();
 

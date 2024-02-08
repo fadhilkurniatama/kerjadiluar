@@ -1,8 +1,8 @@
 import { Button } from '@kampus-gratis/components/atoms';
 import { PopupModal } from '@kampus-gratis/components/molecules';
-import { useAdministrationKonversi } from 'apps/kg/hooks/administration/hook';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
+import { useAdministrationKonversi } from '../../../hooks/administration/hook';
 
 export default function PopupAdministration({
   lookup,
@@ -39,23 +39,23 @@ export default function PopupAdministration({
             type="button"
             className="bg-primary-500 py-4 w-3/4 md:w-1/2 mx-auto rounded-lg text-white font-medium"
             onClick={() => {
-              setAdministratsiKonversi(false);
-              onClose();
-              router.push('/administrasi');
-            }}
-          >
-            Tidak Konversi
-          </Button>
-          <Button
-            type="button"
-            className="border-2 border-primary-500 py-4 w-3/4 md:w-1/2 mx-auto rounded-lg text-primary-500 font-medium"
-            onClick={() => {
               setAdministratsiKonversi(true);
               onClose();
               router.push('/administrasi');
             }}
           >
             Ajukan Konversi
+          </Button>
+          <Button
+            type="button"
+            className="border-2 border-primary-500 py-4 w-3/4 md:w-1/2 mx-auto rounded-lg text-primary-500 font-medium"
+            onClick={() => {
+              setAdministratsiKonversi(false);
+              onClose();
+              router.push('/administrasi');
+            }}
+          >
+            Tidak Konversi
           </Button>
         </div>
       </div>

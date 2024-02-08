@@ -6,8 +6,12 @@ import { useGetAllAdministration } from '../../../hooks/administration/hook';
 import { AdministrationStatus } from '../enum';
 
 export const TitleAdministration: FC = (): ReactElement => {
-  const { data } = useGetAllAdministration();
+  const { data, isLoading } = useGetAllAdministration();
   const getAdministrationStatus = data?.data?.details;
+
+  if (isLoading) {
+    return <></>;
+  }
 
   return (
     <div className="title px-8 md:px-14 lg:px-16 w-full">

@@ -1,11 +1,11 @@
 import { Button } from '@kampus-gratis/components/atoms';
 import { PopupModal } from '@kampus-gratis/components/molecules';
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import {
   useAdministrasiKonversiModal,
   useAdministrationKonversi,
-} from 'apps/kg/hooks/administration/hook';
-import Image from 'next/image';
-import { useRouter } from 'next/navigation';
+} from '../../../hooks/administration/hook';
 
 export default function PopupAdministration() {
   const router = useRouter();
@@ -18,8 +18,9 @@ export default function PopupAdministration() {
     <PopupModal
       lookup={getAdministrasiKonversiModal}
       onClose={() => setAdministrasiKonversiModal(false)}
+      widthModal="w-full md:w-[50vw]"
     >
-      <div className="flex flex-col gap-4 items-center justify-center w-[50vw]">
+      <div className="flex flex-col gap-4 items-center justify-center">
         <Image
           src={'/images/administration.svg'}
           width={200}
@@ -35,18 +36,7 @@ export default function PopupAdministration() {
         <div className="flex flex-col gap-2 w-full mt-4">
           <Button
             type="button"
-            className="bg-primary-500 py-4 w-1/2 mx-auto rounded-lg text-white font-medium"
-            onClick={() => {
-              setAdministratsiKonversi(false);
-              setAdministrasiKonversiModal(false);
-              router.push('/administrasi');
-            }}
-          >
-            Tidak Konversi
-          </Button>
-          <Button
-            type="button"
-            className="border-2 border-primary-500 py-4 w-1/2 mx-auto rounded-lg text-primary-500 font-medium"
+            className="bg-primary-500 py-4 w-3/4 md:w-1/2 mx-auto rounded-lg text-white font-medium"
             onClick={() => {
               setAdministratsiKonversi(true);
               setAdministrasiKonversiModal(false);
@@ -54,6 +44,17 @@ export default function PopupAdministration() {
             }}
           >
             Ajukan Konversi
+          </Button>
+          <Button
+            type="button"
+            className="border-2 border-primary-500 py-4 w-3/4 md:w-1/2 mx-auto rounded-lg text-primary-500 font-medium"
+            onClick={() => {
+              setAdministratsiKonversi(false);
+              setAdministrasiKonversiModal(false);
+              router.push('/administrasi');
+            }}
+          >
+            Tidak Konversi
           </Button>
         </div>
       </div>

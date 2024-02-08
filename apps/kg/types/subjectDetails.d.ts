@@ -24,6 +24,7 @@ export type TDataSubject = {
 
 export interface TDataSession {
   id: string;
+  title: string;
   session_no: number;
   is_locked: boolean;
   progress: TProgress[];
@@ -63,6 +64,7 @@ export interface Overviewv2 {
 
 export interface SessionV2 {
   id: string;
+  title: string;
   session_no: number;
   session_type: string;
   is_locked: boolean;

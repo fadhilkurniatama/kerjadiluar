@@ -1,17 +1,17 @@
 'use client';
 
-import { FC, ReactElement, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { MdArrowDropDown, MdMonitor } from 'react-icons/md';
-import { Overviewv2, TDataSession } from '../../../../types/subjectDetails';
-import imgDoneIcon from '../../../../public/images/mystudy/subject-details/done-icon.svg';
-import imgLockIcon from '../../../../public/images/mystudy/subject-details/lock-icon.svg';
 import { usePathname } from 'next/navigation';
-import { IoChatboxEllipses, IoDocumentText } from 'react-icons/io5';
+import { FC, ReactElement, useState } from 'react';
 import { BsQuestionCircle } from 'react-icons/bs';
 import { FaClipboardList, FaUserEdit } from 'react-icons/fa';
+import { IoChatboxEllipses, IoDocumentText } from 'react-icons/io5';
+import { MdArrowDropDown, MdMonitor } from 'react-icons/md';
 import { TbCloudSearch } from 'react-icons/tb';
+import imgDoneIcon from '../../../../public/images/mystudy/subject-details/done-icon.svg';
+import imgLockIcon from '../../../../public/images/mystudy/subject-details/lock-icon.svg';
+import { Overviewv2, TDataSession } from '../../../../types/subjectDetails';
 
 export const SessionSection: FC<{
   session: TDataSession;
@@ -96,7 +96,10 @@ export const SessionSection: FC<{
             : 'bg-neutral-500 cursor-auto'
         }`}
       >
-        <p className="text-lg font-medium">Pertemuan {session.session_no}</p>
+        <p className="text-lg font-medium">
+          {session.session_no}
+          {'. '} {session.title}
+        </p>
         {!session.is_locked ? (
           <MdArrowDropDown
             className={`text-3xl relative ${isOpen ? 'rotate-180' : ''}`}

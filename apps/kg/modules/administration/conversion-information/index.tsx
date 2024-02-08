@@ -14,7 +14,6 @@ import 'react-toastify/dist/ReactToastify.css';
 import { z } from 'zod';
 import { validationSchemaPrivateInformation } from '../../../config/validation/administration';
 import {
-  useAdministrationKonversi,
   useAdministrationStatus,
   useGetAllAdministration,
   usePrivateInformation,
@@ -33,12 +32,11 @@ export const ConversionInformation: FC = (): ReactElement => {
   type ValidationSchema = z.infer<typeof validationSchemaPrivateInformation>;
 
   const queryClient = useQueryClient();
-  const { setPrivateStatus, getPrivateStatus } = usePrivateInformationStatus();
+  const { setPrivateStatus } = usePrivateInformationStatus();
   const { setAdministrationStatus } = useAdministrationStatus();
-  const { getAdministratsiKonversi } = useAdministrationKonversi();
   const { mutate } = usePrivateInformation();
   const { data: getProfil } = useProfile();
-  const { data: getAll } = useGetAllAdministration();
+  const { data: getAll, refetch } = useGetAllAdministration();
 
   const getUserMe = getProfil?.data?.user;
   const administrationData = getAll?.data?.biodata;
@@ -75,15 +73,20 @@ export const ConversionInformation: FC = (): ReactElement => {
   });
 
   const onSubmit = handleSubmit((data) => {
+    const payload = {
+      ...data,
+      semester: data.semester ? parseInt(data.semester) : null,
+      birthdate: data.birthdate ? new Date(data.birthdate).toISOString() : null,
+    };
+
     try {
       mutate(
         {
-          ...data,
-          birthdate: new Date(data.birthdate).toISOString(),
-          semester: parseInt(data.semester as string),
+          ...payload,
         },
         {
           onSuccess: () => {
+            refetch();
             setPrivateStatus(true);
             queryClient.invalidateQueries(['get-all-administration']);
             setAdministrationStatus('onProgress');
@@ -123,9 +126,9 @@ export const ConversionInformation: FC = (): ReactElement => {
   const watchDistrict = watch('district_id');
 
   const { data: province } = useGetProvince();
-  const { data: regency } = useGetRegency(watchProvince);
-  const { data: district } = useGetDistrict(watchRegency);
-  const { data: village } = useGetVillage(watchDistrict);
+  const { data: regency } = useGetRegency(watchProvince as string);
+  const { data: district } = useGetDistrict(watchRegency as string);
+  const { data: village } = useGetVillage(watchDistrict as string);
 
   const optionsProvince = province?.data?.map((item) => ({
     label: item.name,
@@ -184,7 +187,6 @@ export const ConversionInformation: FC = (): ReactElement => {
               name="full_name"
               placeholder={'Masukkan nama lengkap'}
               status={errors.full_name ? 'error' : 'none'}
-              message={errors.full_name?.message}
             />
           </div>
           <div className="form-label mb-3">
@@ -197,7 +199,6 @@ export const ConversionInformation: FC = (): ReactElement => {
               name="identity_number"
               placeholder={'Masukkan nomor induk kependudukan'}
               status={errors.identity_number ? 'error' : 'none'}
-              message={errors.identity_number?.message}
             />
           </div>
           <div className="form-label mb-3">
@@ -210,7 +211,6 @@ export const ConversionInformation: FC = (): ReactElement => {
               name={'phone_number'}
               placeholder={'Masukkan nomor handphone'}
               status={errors.phone_number ? 'error' : 'none'}
-              message={errors.phone_number?.message}
             />
           </div>
           <div className="form-label mb-3">
@@ -223,7 +223,6 @@ export const ConversionInformation: FC = (): ReactElement => {
               name="birthplace"
               placeholder={'Masukkan tempat lahir'}
               status={errors.birthplace ? 'error' : 'none'}
-              message={errors.birthplace?.message}
             />
           </div>
           <div className="form-label mb-3">
@@ -234,7 +233,6 @@ export const ConversionInformation: FC = (): ReactElement => {
               placeholder="Pilih jenis kelamin"
               options={optionsGender}
               variant={'md'}
-              error={errors.gender?.message}
               styletext="!text-black text-[10px]"
             />
           </div>
@@ -248,7 +246,6 @@ export const ConversionInformation: FC = (): ReactElement => {
               name={'birthdate'}
               placeholder={'Masukkan tanggal lahir'}
               status={errors.birthdate ? 'error' : 'none'}
-              message={errors.birthdate?.message}
             />
           </div>
           <div className="form-label mb-3">
@@ -289,7 +286,6 @@ export const ConversionInformation: FC = (): ReactElement => {
               placeholder="Pilih Kecamatan"
               options={optionsDistrict}
               variant={'md'}
-              error={errors.district_id?.message}
               styletext={`${
                 !watchRegency ? '!text-grey-400' : ''
               } !text-black text-[10px]`}
@@ -320,7 +316,6 @@ export const ConversionInformation: FC = (): ReactElement => {
               name={'address'}
               placeholder={'Masukkan alamat lengkap'}
               status={errors.address ? 'error' : 'none'}
-              message={errors.address?.message}
             />
           </div>
           <div className="form-label mb-3">
@@ -333,7 +328,6 @@ export const ConversionInformation: FC = (): ReactElement => {
               name={'postal_code'}
               placeholder={'Masukkan kode pos'}
               status={errors.postal_code ? 'error' : 'none'}
-              message={errors.postal_code ? 'Kode pos harus diisi' : ''}
             />
           </div>
           <div className="form-label mb-3">
@@ -344,7 +338,6 @@ export const ConversionInformation: FC = (): ReactElement => {
               name="last_education"
               options={optionsLastEducation}
               variant={'md'}
-              error={errors.last_education?.message}
               styletext="!text-black text-[10px]"
             />
           </div>
@@ -358,7 +351,6 @@ export const ConversionInformation: FC = (): ReactElement => {
               name={'university'}
               placeholder={'Masukkan universitas asal'}
               status={errors.university ? 'error' : 'none'}
-              message={errors.university?.message}
             />
           </div>
           <div className="form-label mb-3">
@@ -371,7 +363,6 @@ export const ConversionInformation: FC = (): ReactElement => {
               name={'major'}
               placeholder={'Masukkan Program Studi'}
               status={errors.major ? 'error' : 'none'}
-              message={errors.major?.message}
             />
           </div>
           <div className="form-label mb-3">
@@ -384,7 +375,6 @@ export const ConversionInformation: FC = (): ReactElement => {
               name={'semester'}
               placeholder={'Masukkan semester'}
               status={errors.semester ? 'error' : 'none'}
-              message={errors.semester?.message}
             />
           </div>
           <div className="form-label mb-3">
@@ -397,7 +387,6 @@ export const ConversionInformation: FC = (): ReactElement => {
               label={`NIM atau NPM`}
               placeholder={'Masukkan NIM atau NPM'}
               status={errors.nim ? 'error' : 'none'}
-              message={errors.nim?.message}
             />
           </div>
         </div>

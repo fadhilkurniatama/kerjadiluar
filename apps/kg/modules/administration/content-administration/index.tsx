@@ -1,11 +1,12 @@
 'use client';
 
 import { Card } from '@kampus-gratis/components/molecules';
+import { ReactElement, useEffect, useState } from 'react';
 import {
   useAdministrationKonversi,
+  useAdministrationStatus,
   useGetAllAdministration,
-} from 'apps/kg/hooks/administration/hook';
-import { ReactElement, useEffect, useState } from 'react';
+} from '../../../hooks/administration/hook';
 import { ConversionInformation } from '../conversion-information';
 import { FileInformation } from '../file-information';
 import { JobsInformation } from '../jobs-information';
@@ -18,10 +19,11 @@ export const ContentAdministration = (): ReactElement => {
 
   const { data } = useGetAllAdministration();
   const { getAdministratsiKonversi } = useAdministrationKonversi();
+  const { getAdministrationStatus } = useAdministrationStatus();
 
   useEffect(() => {
     data?.data?.status === 'ACCEPTED' && setIsOpen(true);
-  }, [data]);
+  }, [data, getAdministrationStatus]);
 
   return (
     <section className="px-8 md:px-14 lg:px-16 w-full">

@@ -40,6 +40,8 @@ export const SemesterPerComponent: FC<SemesterComponent> = ({
     100
   );
 
+  console.log(data);
+
   return (
     <div>
       {data?.data && data.data.length > 0 && (

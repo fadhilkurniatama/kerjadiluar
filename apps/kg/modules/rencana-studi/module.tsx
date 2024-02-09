@@ -1,92 +1,36 @@
 'use client';
+import { Tab } from '@headlessui/react';
 import { Button } from '@kampus-gratis/components/atoms';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { DependencyList, useCallback, useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { useEffect, useMemo, useState } from 'react';
 import { AiOutlineSearch } from 'react-icons/ai';
 import { FaFilter } from 'react-icons/fa6';
-import { ComponentSemester } from './component-rencana-studi/component';
 import Filter from './filter';
+import { SubjectSection } from './subject-section';
 
-export function useDebounce(
-  effect: VoidFunction,
-  dependencies: DependencyList,
-  delay: number
-): void {
-  const callback = useCallback(effect, dependencies);
-
-  useEffect(() => {
-    const timeout = setTimeout(callback, delay);
-    return () => clearTimeout(timeout);
-  }, [callback, delay]);
+function classNames(...classes: string[]) {
+  return classes.filter(Boolean).join(' ');
 }
 
 export const RencanaStudiModule = () => {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const pathName = usePathname();
-  const query = useSearchParams();
-  const newQuery = new URLSearchParams(query);
-
-  const facultyId = searchParams.get('faculty') || '';
-  const majorId = searchParams.get('major') || '';
-  const semester: string = searchParams.get('semester') || '';
-  const credit = searchParams.get('credit') || '';
-  const level = searchParams.get('level') || '';
-
   const [filterOpen, setFilterOpen] = useState(false);
-
-  let valueSemester: number | string = '';
-  if (semester && !isNaN(parseInt(semester))) {
-    valueSemester = parseInt(semester);
-  } else {
-    valueSemester = '';
-  }
-
-  const [option, setOption] = useState({
-    faculty_id: facultyId,
-    major_id: majorId,
-    semester: valueSemester,
-    credit: level,
-    level: credit,
-    search: '',
-  });
-
+  const [semesterList, setSemesterList] = useState<number[]>([]);
   const [deb, setDeb] = useState('');
 
-  useDebounce(
-    () => {
-      setOption((prev) => ({ ...prev, search: deb }));
-      newQuery.set('search', deb || '');
-      router.push(`${pathName}?${newQuery.toString()}`);
-    },
-    [deb],
-    1000
+  const searchParams = useSearchParams();
+
+  const params = useMemo(
+    () => new URLSearchParams(searchParams),
+    [searchParams]
   );
 
+  const semester = params.get('semester') || '';
+
   useEffect(() => {
-    if (facultyId || majorId || semester || credit || level !== '') {
-      setOption((prev) => ({
-        ...prev,
-        faculty_id: facultyId,
-        major_id: majorId,
-        semester: valueSemester,
-        credit: credit,
-        level: level,
-        search: deb,
-        page: '1',
-      }));
-    } else {
-      setOption((prev) => ({
-        ...prev,
-        faculty_id: '',
-        major_id: '',
-        semester: '',
-        credit: '',
-        level: '',
-        page: '1',
-      }));
-    }
-  }, [majorId, semester, credit, level]);
+    semester
+      ? setSemesterList([parseInt(semester)])
+      : setSemesterList([1, 2, 3, 4, 5, 6, 7]);
+  }, [semester]);
 
   return (
     <div className="py-2 px-4 md:px-14 lg:px-16 bg-neutral-50 min-h-[calc(100vh-193px)] w-full overflow-hidden">
@@ -131,14 +75,53 @@ export const RencanaStudiModule = () => {
                   </div>
                 </section>
               </div>
-              <ComponentSemester
-                faculty_id={option.faculty_id}
-                major_id={option.major_id}
-                level={option.level}
-                search={option.search}
-                credit={option.credit}
-                semester={option.semester}
-              />
+              <div className="mt-8">
+                <Tab.Group>
+                  <Tab.List
+                    as={'div'}
+                    className="flex gap-6 px-2 text-lg font-medium text-neutral-400"
+                  >
+                    <Tab
+                      className={({ selected }) =>
+                        classNames(
+                          'py-2 px-4 cursor-pointer',
+                          selected
+                            ? 'border-b-2 outline-none  border-primary-500 text-primary-500'
+                            : ''
+                        )
+                      }
+                    >
+                      Mata Kuliah
+                    </Tab>
+                    <Tab
+                      className={({ selected }) =>
+                        classNames(
+                          'py-2 px-4 cursor-pointer',
+                          selected
+                            ? 'border-b-2 outline-none  border-primary-500 text-primary-500'
+                            : ''
+                        )
+                      }
+                    >
+                      Bootcamp
+                    </Tab>
+                  </Tab.List>
+                  <Tab.Panels>
+                    <Tab.Panel>
+                      {semesterList.map((smt, i) => (
+                        <div className="flex flex-col gap-12 mt-8">
+                          <SubjectSection key={i} deb={deb} smt={smt} />
+                        </div>
+                      ))}
+                    </Tab.Panel>
+                    <Tab.Panel>
+                      <h2 className="text-lg font-semibold text-neutral-400 text-center mb-4">
+                        Bootcamp
+                      </h2>
+                    </Tab.Panel>
+                  </Tab.Panels>
+                </Tab.Group>
+              </div>
             </section>
           </div>
         </div>

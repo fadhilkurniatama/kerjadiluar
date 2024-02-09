@@ -1,7 +1,6 @@
-
-import DetailStudyplanModule from '../../../../modules/rencana-studi/detail-rencana-studi';
-import { BaseLayout } from '../../../../components/layouts/base/section';
 import { Metadata } from 'next';
+import { BaseLayout } from '../../../../components/layouts/base/section';
+import DetailStudyplanModule from '../../../../modules/rencana-studi/detail';
 
 import { ReactElement } from 'react';
 import FooterCredit from '../../../../components/footer/footer-credit/footer-credit';
@@ -12,8 +11,11 @@ export const metadata: Metadata = {
     'Platform belajar gratis pertama di Indonesia, belajar mudah dengan kampus gratis bisa diakses siapapun khususnya kaum marginal',
 };
 
-
-const DetailStudyPlanPage = ({ params }: { params: { id: string } }): ReactElement => {
+const DetailStudyPlanPage = ({
+  params,
+}: {
+  params: { id: string };
+}): ReactElement => {
   const { id } = params;
   return (
     <BaseLayout title="Detail Matakuliah">

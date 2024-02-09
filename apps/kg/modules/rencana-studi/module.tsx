@@ -1,92 +1,31 @@
 'use client';
 import { Button } from '@kampus-gratis/components/atoms';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { DependencyList, useCallback, useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { useEffect, useMemo, useState } from 'react';
 import { AiOutlineSearch } from 'react-icons/ai';
 import { FaFilter } from 'react-icons/fa6';
-import { ComponentSemester } from './component-rencana-studi/component';
 import Filter from './filter';
-
-export function useDebounce(
-  effect: VoidFunction,
-  dependencies: DependencyList,
-  delay: number
-): void {
-  const callback = useCallback(effect, dependencies);
-
-  useEffect(() => {
-    const timeout = setTimeout(callback, delay);
-    return () => clearTimeout(timeout);
-  }, [callback, delay]);
-}
+import { SubjectSection } from './subject-section';
 
 export const RencanaStudiModule = () => {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const pathName = usePathname();
-  const query = useSearchParams();
-  const newQuery = new URLSearchParams(query);
-
-  const facultyId = searchParams.get('faculty') || '';
-  const majorId = searchParams.get('major') || '';
-  const semester: string = searchParams.get('semester') || '';
-  const credit = searchParams.get('credit') || '';
-  const level = searchParams.get('level') || '';
-
   const [filterOpen, setFilterOpen] = useState(false);
-
-  let valueSemester: number | string = '';
-  if (semester && !isNaN(parseInt(semester))) {
-    valueSemester = parseInt(semester);
-  } else {
-    valueSemester = '';
-  }
-
-  const [option, setOption] = useState({
-    faculty_id: facultyId,
-    major_id: majorId,
-    semester: valueSemester,
-    credit: level,
-    level: credit,
-    search: '',
-  });
-
+  const [semesterList, setSemesterList] = useState<number[]>([]);
   const [deb, setDeb] = useState('');
 
-  useDebounce(
-    () => {
-      setOption((prev) => ({ ...prev, search: deb }));
-      newQuery.set('search', deb || '');
-      router.push(`${pathName}?${newQuery.toString()}`);
-    },
-    [deb],
-    1000
+  const searchParams = useSearchParams();
+
+  const params = useMemo(
+    () => new URLSearchParams(searchParams),
+    [searchParams]
   );
 
+  const semester = params.get('semester') || '';
+
   useEffect(() => {
-    if (facultyId || majorId || semester || credit || level !== '') {
-      setOption((prev) => ({
-        ...prev,
-        faculty_id: facultyId,
-        major_id: majorId,
-        semester: valueSemester,
-        credit: credit,
-        level: level,
-        search: deb,
-        page: '1',
-      }));
-    } else {
-      setOption((prev) => ({
-        ...prev,
-        faculty_id: '',
-        major_id: '',
-        semester: '',
-        credit: '',
-        level: '',
-        page: '1',
-      }));
-    }
-  }, [majorId, semester, credit, level]);
+    semester
+      ? setSemesterList([parseInt(semester)])
+      : setSemesterList([1, 2, 3, 4, 5, 6, 7]);
+  }, [semester]);
 
   return (
     <div className="py-2 px-4 md:px-14 lg:px-16 bg-neutral-50 min-h-[calc(100vh-193px)] w-full overflow-hidden">
@@ -131,14 +70,11 @@ export const RencanaStudiModule = () => {
                   </div>
                 </section>
               </div>
-              <ComponentSemester
-                faculty_id={option.faculty_id}
-                major_id={option.major_id}
-                level={option.level}
-                search={option.search}
-                credit={option.credit}
-                semester={option.semester}
-              />
+              <div className="flex flex-col gap-12 mt-8">
+                {semesterList.map((smt, i) => (
+                  <SubjectSection key={i} deb={deb} smt={smt} />
+                ))}
+              </div>
             </section>
           </div>
         </div>

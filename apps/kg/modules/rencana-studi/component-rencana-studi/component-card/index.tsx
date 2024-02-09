@@ -6,7 +6,7 @@ import React, { useState } from 'react';
 import { LuBookOpen } from 'react-icons/lu';
 import { MdOutlinePeopleOutline } from 'react-icons/md';
 import { toast } from 'react-toastify';
-import TakeSubjectModal from '../takesubjectmodal';
+import TakeSubjectModal from '../../subject-section/subject-card/takesubjectmodal';
 
 export interface DataCard {
   id?: string;

@@ -1,13 +1,16 @@
 import { Button } from '@kampus-gratis/components/atoms';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { useGetFilter } from '../../../hooks/rencana-studi/hooks';
 
 const Filter = () => {
-  const query = useSearchParams();
-  const router = useRouter();
+  const searchParams = useSearchParams();
+  const { replace } = useRouter();
   const pathName = usePathname();
-  const newQuery = new URLSearchParams(query);
+  const params = useMemo(
+    () => new URLSearchParams(searchParams),
+    [searchParams]
+  );
 
   const [filter, setFilter] = React.useState({
     faculty_id: null as string | null,
@@ -28,57 +31,58 @@ const Filter = () => {
       credit: null,
       level: null,
     }));
-    newQuery.delete('faculty');
-    newQuery.delete('major');
-    newQuery.delete('semester');
-    newQuery.delete('credit');
-    newQuery.delete('level');
+    params.delete('faculty');
+    params.delete('major');
+    params.delete('semester');
+    params.delete('credit');
+    params.delete('level');
 
-    router.push(`${pathName}?${newQuery.toString()}`);
+    replace(`${pathName}?${params.toString()}`);
   };
 
   const onFilterFaculties = (facultyId: string) => {
     setFilter((prev) => ({ ...prev, faculty_id: facultyId }));
-    newQuery.set('faculty', filter.faculty_id || '');
-    router.push(`${pathName}?${newQuery.toString()}`);
+    params.set('faculty', filter.faculty_id || '');
+    replace(`${pathName}?${params.toString()}`);
   };
 
   const onFilterMajors = (majorId: string) => {
     setFilter((prev) => ({ ...prev, major_id: majorId }));
-    newQuery.set('major', filter.major_id || '');
-    router.push(`${pathName}?${newQuery.toString()}`);
+    params.set('major', filter.major_id || '');
+    replace(`${pathName}?${params.toString()}`);
   };
 
   const onFilterSemesters = (semester: number) => {
     setFilter((prev) => ({ ...prev, semester: semester }));
-    newQuery.set('semester', filter.semester?.toString() || '');
-    router.push(`${pathName}?${newQuery.toString()}`);
+    params.set('semester', filter.semester?.toString() || '');
+    replace(`${pathName}?${params.toString()}`);
   };
 
   const onFilterCredits = (credit: number) => {
     setFilter((prev) => ({ ...prev, credit: credit }));
-    newQuery.set('credit', filter.credit?.toString() || '');
-    router.push(`${pathName}?${newQuery.toString()}`);
+    params.set('credit', filter.credit?.toString() || '');
+    replace(`${pathName}?${params.toString()}`);
   };
 
   const onFilterLevels = (level: number) => {
     setFilter((prev) => ({ ...prev, level: level }));
-    newQuery.set('level', filter.level?.toString() || '');
-    router.push(`${pathName}?${newQuery.toString()}`);
+    params.set('level', filter.level?.toString() || '');
+    replace(`${pathName}?${params.toString()}`);
   };
 
   const onFilterApply = () => {
-    newQuery.set('faculty', filter.faculty_id || '');
-    newQuery.set('major', filter.major_id || '');
-    newQuery.set('semester', filter.semester?.toString() || '');
-    newQuery.set('credit', filter.credit?.toString() || '');
-    newQuery.set('level', filter.level?.toString() || '');
-    router.push(`${pathName}?${newQuery.toString()}`);
+    filter.faculty_id && params.set('faculty', filter.faculty_id || '');
+    filter.major_id && params.set('major', filter.major_id || '');
+    filter.semester &&
+      params.set('semester', filter.semester?.toString() || '');
+    filter.credit && params.set('credit', filter.credit?.toString() || '');
+    filter.level && params.set('level', filter.level?.toString() || '');
+    replace(`${pathName}?${params.toString()}`);
   };
 
   useEffect(() => {
     onFilterApply();
-  }, [filter, pathName, newQuery, router]);
+  }, [filter, pathName, params, replace]);
 
   return (
     <div className="bg-white rounded-lg shadow-md">

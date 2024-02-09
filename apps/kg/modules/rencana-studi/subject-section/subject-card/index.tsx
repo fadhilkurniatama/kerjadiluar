@@ -126,7 +126,7 @@ export const SubjectCard: React.FC<DataCard> = ({
             <span className="text-gray-400 text-sm font-medium">{code}</span>
           </div>
 
-          <h5 className="my-2 text-lg font-bold tracking-tight text-gray-900">
+          <h5 className="my-2 text-lg font-bold tracking-tight text-gray-900 line-clamp-2">
             {name}
           </h5>
           <div className="flex justify-between items-center text-sm">
@@ -143,7 +143,7 @@ export const SubjectCard: React.FC<DataCard> = ({
             </div>
           </div>
         </div>
-        <div className="flex justify-between gap-2 font-medium">
+        <div className="pt-8 flex justify-between gap-2 font-medium">
           <Link
             href={`/rencana-studi/detail-rencana-studi/${id}`}
             className="w-full"

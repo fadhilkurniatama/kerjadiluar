@@ -1,10 +1,10 @@
 import { Button } from '@kampus-gratis/components/atoms';
-import { cn } from '@nextui-org/react';
 import { useTakeSubjectPlan } from 'apps/kg/hooks/rencana-studi/hooks';
+import Image from 'next/image';
 import Link from 'next/link';
 import React, { useState } from 'react';
-import { LuBookOpen } from 'react-icons/lu';
-import { MdOutlinePeopleOutline } from 'react-icons/md';
+import { BsBookHalf } from 'react-icons/bs';
+import { MdAvTimer, MdStickyNote2 } from 'react-icons/md';
 import { toast } from 'react-toastify';
 import TakeSubjectModal from './takesubjectmodal';
 
@@ -15,6 +15,7 @@ export interface DataCard {
   level: number;
   code: string;
   semester: number;
+  thumbnail: string;
 }
 
 export const SubjectCard: React.FC<DataCard> = ({
@@ -24,6 +25,7 @@ export const SubjectCard: React.FC<DataCard> = ({
   credit,
   level,
   name,
+  thumbnail,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const { mutate } = useTakeSubjectPlan();
@@ -94,84 +96,79 @@ export const SubjectCard: React.FC<DataCard> = ({
   };
 
   return (
-    <div
-      className={cn(
-        `flex flex-col p-5 gap-5 col-span-1 shadow-lg rounded-md min-w-[300px]`,
-        semester === 1
-          ? 'bg-[#F9FFEA]'
-          : semester === 2
-          ? 'bg-[#EBF5FF]'
-          : semester === 3
-          ? 'bg-[#F6F5FF]'
-          : semester === 4
-          ? 'bg-[#F3FAF7]'
-          : semester === 5
-          ? 'bg-yellow-100'
-          : semester === 6
-          ? 'bg-error-100'
-          : semester === 7
-          ? 'bg-success-100'
-          : 'bg-white'
-      )}
-    >
-      <div
-        className={cn(
-          'flex justify-between text-white text-sm items-center px-4 py-1 rounded-md',
-          semester === 1
-            ? 'bg-[#9AC827]'
-            : semester === 2
-            ? 'bg-[#3F83F8]'
-            : semester === 3
-            ? 'bg-[#9061F9]'
-            : semester === 4
-            ? 'bg-[#0E9F6E]'
-            : semester === 5
-            ? 'bg-yellow-500'
-            : semester === 6
-            ? 'bg-error-500'
-            : semester === 7
-            ? 'bg-success-500'
-            : ''
-        )}
-      >
-        <div>{code}</div>
-        <div>{level === 1 ? 'Dasar' : level === 2 ? 'Menengah' : 'Lanjut'}</div>
-      </div>
-      <div className="h-24 font-medium">{name}</div>
-      <div className="flex justify-start items-center gap-5">
-        <div className="flex justify-center items-center gap-2">
-          <LuBookOpen /> <div>{semester}</div>
-        </div>
-        <div className="flex justify-center items-center gap-2">
-          <MdOutlinePeopleOutline />
-          <div>{credit}</div>
+    <div className="bg-white border border-gray-200 rounded-xl shadow-lg flex flex-col justify-between min-w-[300px]">
+      <div className="w-full p-4 relative">
+        <Image
+          src={thumbnail}
+          alt=""
+          width={0}
+          height={0}
+          sizes="100vh"
+          style={{
+            width: 'auto',
+            minWidth: '100%',
+            height: '150px',
+            objectFit: 'cover',
+          }}
+          className="rounded-lg"
+        />
+        <div className="absolute top-6 right-6 bg-red-900 text-white px-2 py-1 text-[10px] rounded-md">
+          <span>
+            Tingkat Kesulitan:
+            {level === 1 ? ' Dasar' : level === 2 ? ' Menengah' : ' Lanjutan'}
+          </span>
         </div>
       </div>
-      <div className="flex justify-between gap-2 font-medium">
-        <Link
-          href={`/rencana-studi/detail-rencana-studi/${id}`}
-          className="w-full"
-        >
+
+      <div className=" pt-0 p-4 h-full flex flex-col justify-between">
+        <div>
+          <div>
+            <span className="text-gray-400 text-sm font-medium">{code}</span>
+          </div>
+
+          <h5 className="my-2 text-lg font-bold tracking-tight text-gray-900">
+            {name}
+          </h5>
+          <div className="flex justify-between items-center text-sm">
+            <div className="flex items-center gap-1">
+              <BsBookHalf className="text-blue-500" />
+              Semester {semester}
+            </div>
+            <div className="flex items-center gap-1">
+              <MdStickyNote2 className="text-green-500" />
+              {credit} SKS
+            </div>
+            <div className="flex items-center gap-1">
+              <MdAvTimer className="text-red-400" />0 Modul
+            </div>
+          </div>
+        </div>
+        <div className="flex justify-between gap-2 font-medium">
+          <Link
+            href={`/rencana-studi/detail-rencana-studi/${id}`}
+            className="w-full"
+          >
+            <Button
+              type="button"
+              className="inline-flex justify-center items-center w-full px-3 py-2 text-sm font-medium text-center text-primary-500 border-2 border-primary-500 rounded-lg hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-blue-300 "
+            >
+              Detail
+            </Button>
+          </Link>
           <Button
             type="button"
-            className="w-full rounded-md py-2 border-2 text-primary-500 border-primary-500 bg-white"
+            className="inline-flex justify-center items-center w-full px-3 py-2 text-sm font-medium text-center text-white bg-primary-500 rounded-lg hover:bg-primary-600 focus:ring-4 focus:outline-none focus:ring-blue-300"
+            onClick={() => setIsOpen(!isOpen)}
           >
-            Detail
+            Ambil
           </Button>
-        </Link>
-        <Button
-          type="button"
-          className="bg-primary-500 text-white w-full rounded-md py-2"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          Ambil
-        </Button>
+        </div>
+        <TakeSubjectModal
+          handleClick={handleTakeSubject}
+          closeModal={() => setIsOpen(!isOpen)}
+          isOpen={isOpen}
+        />
       </div>
-      <TakeSubjectModal
-        handleClick={handleTakeSubject}
-        closeModal={() => setIsOpen(!isOpen)}
-        isOpen={isOpen}
-      />
     </div>
   );
 };

@@ -64,6 +64,7 @@ export const SubjectSection = ({ deb, smt }: { deb: string; smt: number }) => {
                 name={subject.name}
                 credit={subject.credit}
                 semester={subject.semester}
+                thumbnail={subject.thumbnail}
                 id={subject.id}
               />
             ))}

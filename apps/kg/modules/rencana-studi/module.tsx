@@ -1,4 +1,5 @@
 'use client';
+import { Tab } from '@headlessui/react';
 import { Button } from '@kampus-gratis/components/atoms';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
@@ -6,6 +7,10 @@ import { AiOutlineSearch } from 'react-icons/ai';
 import { FaFilter } from 'react-icons/fa6';
 import Filter from './filter';
 import { SubjectSection } from './subject-section';
+
+function classNames(...classes: string[]) {
+  return classes.filter(Boolean).join(' ');
+}
 
 export const RencanaStudiModule = () => {
   const [filterOpen, setFilterOpen] = useState(false);
@@ -70,10 +75,52 @@ export const RencanaStudiModule = () => {
                   </div>
                 </section>
               </div>
-              <div className="flex flex-col gap-12 mt-8">
-                {semesterList.map((smt, i) => (
-                  <SubjectSection key={i} deb={deb} smt={smt} />
-                ))}
+              <div className="mt-8">
+                <Tab.Group>
+                  <Tab.List
+                    as={'div'}
+                    className="flex gap-6 px-2 text-lg font-medium text-neutral-400"
+                  >
+                    <Tab
+                      className={({ selected }) =>
+                        classNames(
+                          'py-2 px-4 cursor-pointer',
+                          selected
+                            ? 'border-b-2 outline-none  border-primary-500 text-primary-500'
+                            : ''
+                        )
+                      }
+                    >
+                      Mata Kuliah
+                    </Tab>
+                    <Tab
+                      className={({ selected }) =>
+                        classNames(
+                          'py-2 px-4 cursor-pointer',
+                          selected
+                            ? 'border-b-2 outline-none  border-primary-500 text-primary-500'
+                            : ''
+                        )
+                      }
+                    >
+                      Bootcamp
+                    </Tab>
+                  </Tab.List>
+                  <Tab.Panels>
+                    <Tab.Panel>
+                      {semesterList.map((smt, i) => (
+                        <div className="flex flex-col gap-12 mt-8">
+                          <SubjectSection key={i} deb={deb} smt={smt} />
+                        </div>
+                      ))}
+                    </Tab.Panel>
+                    <Tab.Panel>
+                      <h2 className="text-lg font-semibold text-neutral-400 text-center mb-4">
+                        Bootcamp
+                      </h2>
+                    </Tab.Panel>
+                  </Tab.Panels>
+                </Tab.Group>
               </div>
             </section>
           </div>

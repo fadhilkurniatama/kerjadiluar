@@ -6,7 +6,13 @@ import { useEffect, useMemo } from 'react';
 import { useGetAllSubject } from '../../../hooks/rencana-studi/hooks';
 import { SubjectCard } from './subject-card';
 
-export const SubjectSection = ({ deb, smt }: { deb: string; smt: number }) => {
+interface SubjectSectionProps {
+  deb: string;
+  smt: number;
+  type: string;
+}
+
+export const SubjectSection = ({ deb, smt, type }: SubjectSectionProps) => {
   const searchParams = useSearchParams();
   const { replace } = useRouter();
   const pathName = usePathname();
@@ -39,6 +45,7 @@ export const SubjectSection = ({ deb, smt }: { deb: string; smt: number }) => {
     credit,
     level,
     search,
+    type,
     100
   );
 

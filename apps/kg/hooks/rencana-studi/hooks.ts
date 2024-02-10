@@ -17,13 +17,14 @@ export const useGetAllSubject = (
   credit?: string,
   level?: string,
   search?: string,
+  type?: string,
   limit?: number | string
 
 ): UseQueryResult<TRencanaStudiResponse> =>
   useQuery({
-    queryKey: ['get-all-subject', faculty_id, major_id, semester, credit, level, search, limit],
+    queryKey: ['get-all-subject', faculty_id, major_id, semester, credit, level, search, type, limit],
     queryFn: async () =>
-      await getSubject(faculty_id, major_id, semester, credit, level, search, limit),
+      await getSubject(faculty_id, major_id, semester, credit, level, search, type, limit),
   });
 
 export const useGetFilter = (): UseQueryResult<TStudyPlanFilter> =>

@@ -30,7 +30,7 @@ export default function PopupStudyPlan({
         <div className="flex flex-col gap-2 w-full mt-4">
           <Button
             type="button"
-            className="bg-primary-500 py-4 w-1/2 mx-auto rounded-lg text-white font-medium"
+            className="bg-primary-500 py-4 w-3/4 md:w-1/2 mx-auto rounded-lg text-white font-medium"
             onClick={() => {
               onClose();
               router.push('/rencana-studi');

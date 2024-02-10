@@ -176,6 +176,13 @@ export const ConversionInformation: FC = (): ReactElement => {
   return (
     <div className="p-4">
       <form onSubmit={onSubmit}>
+        <div className="my-4">
+          <h2 className="text-2xl font-bold">Informasi Pribadi</h2>
+          <p className="text-sm text-error-400 font-medium">
+            <span className="mr-1 font-semibold">*</span>Wajib untuk kebutuhan
+            konversi
+          </p>
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-[55px] gap-y-0 ">
           <div className="form-label mb-3">
             <TextField
@@ -214,18 +221,6 @@ export const ConversionInformation: FC = (): ReactElement => {
             />
           </div>
           <div className="form-label mb-3">
-            <TextField
-              variant="md"
-              control={control}
-              className="outline outline-none focus:outline-none !border-2 !border-grey-200"
-              type="text"
-              label={'Tempat Lahir'}
-              name="birthplace"
-              placeholder={'Masukkan tempat lahir'}
-              status={errors.birthplace ? 'error' : 'none'}
-            />
-          </div>
-          <div className="form-label mb-3">
             <SelectField
               control={control}
               label="Jenis Kelamin"
@@ -241,6 +236,18 @@ export const ConversionInformation: FC = (): ReactElement => {
               variant="md"
               control={control}
               className="outline outline-none focus:outline-none !border-2 !border-grey-200"
+              type="text"
+              label={'Tempat Lahir'}
+              name="birthplace"
+              placeholder={'Masukkan tempat lahir'}
+              status={errors.birthplace ? 'error' : 'none'}
+            />
+          </div>
+          <div className="form-label mb-3">
+            <TextField
+              variant="md"
+              control={control}
+              className="outline outline-none focus:outline-none !border-2 !border-grey-200"
               type={'date'}
               label={'Tanggal Lahir'}
               name={'birthdate'}
@@ -248,6 +255,15 @@ export const ConversionInformation: FC = (): ReactElement => {
               status={errors.birthdate ? 'error' : 'none'}
             />
           </div>
+        </div>
+        <div className="my-4">
+          <h2 className="text-2xl font-bold">Alamat</h2>
+          <p className="text-sm text-error-400 font-medium">
+            <span className="mr-1 font-semibold">*</span>Wajib untuk kebutuhan
+            konversi
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-[55px] gap-y-0 ">
           <div className="form-label mb-3">
             <SelectField
               control={control}
@@ -330,6 +346,15 @@ export const ConversionInformation: FC = (): ReactElement => {
               status={errors.postal_code ? 'error' : 'none'}
             />
           </div>
+        </div>
+        <div className="my-4">
+          <h2 className="text-2xl font-bold">Pendidikan Terakhir</h2>
+          <p className="text-sm text-error-400 font-medium">
+            <span className="mr-1 font-semibold">*</span>Wajib untuk kebutuhan
+            konversi
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-[55px] gap-y-0 ">
           <div className="form-label mb-3">
             <SelectField
               placeholder="Pilih pendidikan terakhir"

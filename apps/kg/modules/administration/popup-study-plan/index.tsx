@@ -25,7 +25,7 @@ export default function PopupStudyPlan({
           Administrasi kamu sudah disetujui
         </h2>
         <p className="text-center text-base">
-          kamu bisa mengambil rencana studi.
+          kamu bisa mengambil judul bootcamp (rencana studi)
         </p>
         <div className="flex flex-col gap-2 w-full mt-4">
           <Button

@@ -25,12 +25,12 @@ export default function PopupStudyPlan({
           Administrasi kamu sudah disetujui
         </h2>
         <p className="text-center text-base">
-          kamu bisa mengambil rencana studi.
+          kamu bisa mengambil judul bootcamp (rencana studi)
         </p>
         <div className="flex flex-col gap-2 w-full mt-4">
           <Button
             type="button"
-            className="bg-primary-500 py-4 w-1/2 mx-auto rounded-lg text-white font-medium"
+            className="bg-primary-500 py-4 w-3/4 md:w-1/2 mx-auto rounded-lg text-white font-medium"
             onClick={() => {
               onClose();
               router.push('/rencana-studi');

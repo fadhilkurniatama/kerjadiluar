@@ -1,10 +1,10 @@
 'use client';
 
+import clsx from 'clsx';
 import { FC, ReactElement, useState } from 'react';
 import { FieldValues, useController } from 'react-hook-form';
-import { TTextFieldProps } from './types';
-import clsx from 'clsx';
 import { MdChecklist } from 'react-icons/md';
+import { TTextFieldProps } from './types';
 
 const EyeClose: FC = (): ReactElement => (
   <svg

@@ -372,7 +372,7 @@ export const ConversionInformation: FC = (): ReactElement => {
               type="text"
               className="outline outline-none focus:outline-none !border-2 !border-grey-200"
               variant="md"
-              label={`Universitas Asal`}
+              label={`Universitas Asal (Optional)`}
               name={'university'}
               placeholder={'Masukkan universitas asal'}
               status={errors.university ? 'error' : 'none'}
@@ -384,7 +384,7 @@ export const ConversionInformation: FC = (): ReactElement => {
               control={control}
               className="outline outline-none focus:outline-none !border-2 !border-grey-200"
               type={'text'}
-              label={`Program Studi`}
+              label={`Program Studi (Optional)`}
               name={'major'}
               placeholder={'Masukkan Program Studi'}
               status={errors.major ? 'error' : 'none'}
@@ -396,7 +396,7 @@ export const ConversionInformation: FC = (): ReactElement => {
               type="number"
               className="outline outline-none focus:outline-none !border-2 !border-grey-200"
               variant="md"
-              label={` Semester`}
+              label={` Semester (Optional)`}
               name={'semester'}
               placeholder={'Masukkan semester'}
               status={errors.semester ? 'error' : 'none'}
@@ -409,7 +409,7 @@ export const ConversionInformation: FC = (): ReactElement => {
               type={'text'}
               className="outline outline-none focus:outline-none !border-2 !border-grey-200"
               name={'nim'}
-              label={`NIM atau NPM`}
+              label={`NIM atau NPM (Optional)`}
               placeholder={'Masukkan NIM atau NPM'}
               status={errors.nim ? 'error' : 'none'}
             />

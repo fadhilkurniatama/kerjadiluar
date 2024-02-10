@@ -63,18 +63,17 @@ export const SubjectSection = ({ deb, smt, type }: SubjectSectionProps) => {
       <div className="flex flex-col">
         <div className="flex mt-2 overflow-x-auto gap-5">
           {data &&
-            data?.data.map((subject: TSubject, index) => (
-              <SubjectCard
-                key={index}
-                code={subject.code}
-                level={subject.level}
-                name={subject.name}
-                credit={subject.credit}
-                semester={subject.semester}
-                thumbnail={subject.thumbnail}
-                id={subject.id}
-              />
-            ))}
+            data?.data
+              .sort((a: TSubject, b: TSubject) =>
+                a.is_available === b.is_available ? 0 : a.is_available ? -1 : 1
+              )
+              .map((subject: TSubject, index: number) => (
+                <SubjectCard
+                  key={index}
+                  {...subject}
+                  start_at={'2024-10-05T14:48:00.000Z'}
+                />
+              ))}
         </div>
       </div>
     </div>

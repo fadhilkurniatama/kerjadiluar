@@ -10,6 +10,8 @@ export type TSubject = {
   semester: number;
   total_session: number;
   is_taken: boolean;
+  is_available: boolean;
+  start_at: string;
   major_id: string;
   major_name: string;
 };

@@ -3,9 +3,10 @@ import { useTakeSubjectPlan } from 'apps/kg/hooks/rencana-studi/hooks';
 import Image from 'next/image';
 import Link from 'next/link';
 import React, { useState } from 'react';
-import Countdown from 'react-countdown';
 import { BsBookHalf } from 'react-icons/bs';
-import { MdAccessTime, MdAvTimer, MdStickyNote2 } from 'react-icons/md';
+
+import { BiSolidCalendar } from 'react-icons/bi';
+import { MdAvTimer, MdStickyNote2 } from 'react-icons/md';
 import { toast } from 'react-toastify';
 import TakeSubjectModal from './takesubjectmodal';
 
@@ -134,16 +135,16 @@ export const SubjectCard: React.FC<DataCard> = ({
           <div className="flex justify-between items-center">
             <span className="text-gray-400 text-sm font-medium">{code}</span>
             {start_at && (
-              <div className="text-rose-500 px-2 py-1 text-sm rounded-md font-semibold w-max flex gap-1 items-center">
-                <MdAccessTime size={18} />
-                <Countdown
-                  date={start_at}
-                  renderer={(props) => <span>{props.days} Hari</span>}
-                />
+              <div className="text-rose-500 px-2 py-1 text-xs rounded-md font-semibold w-max flex gap-1 items-center">
+                <BiSolidCalendar size={18} className="-mt-0.5" />
+                {new Date(start_at).toLocaleDateString('id-ID', {
+                  year: 'numeric',
+                  month: 'short',
+                  day: 'numeric',
+                })}
               </div>
             )}
           </div>
-
           <h5 className="my-2 text-lg font-bold tracking-tight text-gray-900 line-clamp-2">
             {name}
           </h5>
@@ -152,7 +153,7 @@ export const SubjectCard: React.FC<DataCard> = ({
           <div className="flex justify-between items-center text-sm">
             <div className="flex items-center gap-1">
               <BsBookHalf className="text-blue-500" size={16} />
-              {type === 'GROUP' ? 'Batch ' : 'Semester '}
+              {type == 'GROUP' ? 'Batch ' : 'Semester '}
               {semester}
             </div>
             <div className="flex items-center gap-1">

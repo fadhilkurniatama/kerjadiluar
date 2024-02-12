@@ -20,6 +20,7 @@ export interface DataCard {
   is_taken?: boolean;
   is_available?: boolean;
   start_at?: string;
+  type?: string;
 }
 
 export const SubjectCard: React.FC<DataCard> = ({
@@ -33,6 +34,7 @@ export const SubjectCard: React.FC<DataCard> = ({
   is_taken,
   is_available,
   start_at,
+  type,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const { mutate } = useTakeSubjectPlan();
@@ -150,7 +152,8 @@ export const SubjectCard: React.FC<DataCard> = ({
           <div className="flex justify-between items-center text-sm">
             <div className="flex items-center gap-1">
               <BsBookHalf className="text-blue-500" size={16} />
-              Semester {semester}
+              {type === 'GROUP' ? 'Batch ' : 'Semester '}
+              {semester}
             </div>
             <div className="flex items-center gap-1">
               <MdStickyNote2 className="text-green-500" size={16} />

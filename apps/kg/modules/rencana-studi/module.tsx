@@ -106,18 +106,26 @@ export const RencanaStudiModule = () => {
                       Bootcamp
                     </Tab>
                   </Tab.List>
-                  <Tab.Panels>
-                    <Tab.Panel>
+                  <Tab.Panels className="mt-8">
+                    <Tab.Panel className="flex flex-col gap-8">
                       {semesterList.map((smt, i) => (
-                        <div className="flex flex-col gap-12 mt-8">
-                          <SubjectSection key={i} deb={deb} smt={smt} />
-                        </div>
+                        <SubjectSection
+                          key={i}
+                          deb={deb}
+                          smt={smt}
+                          type="INDIVIDUAL"
+                        />
                       ))}
                     </Tab.Panel>
-                    <Tab.Panel>
-                      <h2 className="text-lg font-semibold text-neutral-400 text-center mb-4">
-                        Bootcamp
-                      </h2>
+                    <Tab.Panel className="flex flex-col gap-8">
+                      {semesterList.map((smt, i) => (
+                        <SubjectSection
+                          key={i}
+                          deb={deb}
+                          smt={smt}
+                          type="GROUP"
+                        />
+                      ))}
                     </Tab.Panel>
                   </Tab.Panels>
                 </Tab.Group>

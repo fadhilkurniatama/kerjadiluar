@@ -4,6 +4,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import React, { useState } from 'react';
 import { BsBookHalf } from 'react-icons/bs';
+
+import { BiSolidCalendar } from 'react-icons/bi';
 import { MdAvTimer, MdStickyNote2 } from 'react-icons/md';
 import { toast } from 'react-toastify';
 import TakeSubjectModal from './takesubjectmodal';
@@ -16,6 +18,10 @@ export interface DataCard {
   code: string;
   semester: number;
   thumbnail: string;
+  is_taken?: boolean;
+  is_available?: boolean;
+  start_at?: string;
+  type?: string;
 }
 
 export const SubjectCard: React.FC<DataCard> = ({
@@ -26,6 +32,10 @@ export const SubjectCard: React.FC<DataCard> = ({
   level,
   name,
   thumbnail,
+  is_taken,
+  is_available,
+  start_at,
+  type,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const { mutate } = useTakeSubjectPlan();
@@ -112,7 +122,7 @@ export const SubjectCard: React.FC<DataCard> = ({
           }}
           className="rounded-lg"
         />
-        <div className="absolute top-6 right-6 bg-red-900 text-white px-2 py-1 text-[10px] rounded-md">
+        <div className="absolute top-6 right-6 bg-rose-900 text-white px-2 py-1 text-[10px] rounded-md">
           <span>
             Tingkat Kesulitan:
             {level === 1 ? ' Dasar' : level === 2 ? ' Menengah' : ' Lanjutan'}
@@ -122,52 +132,65 @@ export const SubjectCard: React.FC<DataCard> = ({
 
       <div className=" pt-0 p-4 h-full flex flex-col justify-between">
         <div>
-          <div>
+          <div className="flex justify-between items-center">
             <span className="text-gray-400 text-sm font-medium">{code}</span>
+            {start_at && start_at && (
+              <div className="text-rose-500 px-2 py-1 text-xs rounded-md font-semibold w-max flex gap-1 items-center">
+                <BiSolidCalendar size={18} className="-mt-0.5" />
+                {new Date(start_at).toLocaleDateString('id-ID', {
+                  year: 'numeric',
+                  month: 'short',
+                  day: 'numeric',
+                })}
+              </div>
+            )}
           </div>
-
           <h5 className="my-2 text-lg font-bold tracking-tight text-gray-900 line-clamp-2">
             {name}
           </h5>
+        </div>
+        <div className="">
           <div className="flex justify-between items-center text-sm">
             <div className="flex items-center gap-1">
-              <BsBookHalf className="text-blue-500" />
-              Semester {semester}
+              <BsBookHalf className="text-blue-500" size={16} />
+              {type == 'GROUP' ? 'Batch ' : 'Semester '}
+              {semester}
             </div>
             <div className="flex items-center gap-1">
-              <MdStickyNote2 className="text-green-500" />
+              <MdStickyNote2 className="text-green-500" size={16} />
               {credit} SKS
             </div>
             <div className="flex items-center gap-1">
-              <MdAvTimer className="text-red-400" />0 Modul
+              <MdAvTimer className="text-red-400" size={16} />0 Modul
             </div>
           </div>
-        </div>
-        <div className="pt-8 flex justify-between gap-2 font-medium">
-          <Link
-            href={`/rencana-studi/detail-rencana-studi/${id}`}
-            className="w-full"
-          >
+          <div className="flex justify-between gap-2 font-medium pt-8">
+            <Link
+              href={`/rencana-studi/detail-rencana-studi/${id}`}
+              className="w-full"
+            >
+              <Button
+                type="button"
+                className="inline-flex justify-center items-center w-full px-3 py-2 text-sm font-medium text-center text-primary-500 border-2 border-primary-500 rounded-lg hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-blue-300 "
+              >
+                Detail
+              </Button>
+            </Link>
             <Button
               type="button"
-              className="inline-flex justify-center items-center w-full px-3 py-2 text-sm font-medium text-center text-primary-500 border-2 border-primary-500 rounded-lg hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-blue-300 "
+              disabled={is_taken || !is_available}
+              className="inline-flex justify-center items-center w-full px-3 py-2 text-sm font-medium text-center text-white bg-primary-500 rounded-lg hover:bg-primary-600 focus:ring-4 focus:outline-none focus:ring-blue-300 disabled:bg-gray-300"
+              onClick={() => setIsOpen(!isOpen)}
             >
-              Detail
+              Ambil
             </Button>
-          </Link>
-          <Button
-            type="button"
-            className="inline-flex justify-center items-center w-full px-3 py-2 text-sm font-medium text-center text-white bg-primary-500 rounded-lg hover:bg-primary-600 focus:ring-4 focus:outline-none focus:ring-blue-300"
-            onClick={() => setIsOpen(!isOpen)}
-          >
-            Ambil
-          </Button>
+          </div>
+          <TakeSubjectModal
+            handleClick={handleTakeSubject}
+            closeModal={() => setIsOpen(!isOpen)}
+            isOpen={isOpen}
+          />
         </div>
-        <TakeSubjectModal
-          handleClick={handleTakeSubject}
-          closeModal={() => setIsOpen(!isOpen)}
-          isOpen={isOpen}
-        />
       </div>
     </div>
   );

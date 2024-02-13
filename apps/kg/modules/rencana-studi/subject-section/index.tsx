@@ -6,7 +6,13 @@ import { useEffect, useMemo } from 'react';
 import { useGetAllSubject } from '../../../hooks/rencana-studi/hooks';
 import { SubjectCard } from './subject-card';
 
-export const SubjectSection = ({ deb, smt }: { deb: string; smt: number }) => {
+interface SubjectSectionProps {
+  deb: string;
+  smt: number;
+  type: string;
+}
+
+export const SubjectSection = ({ deb, smt, type }: SubjectSectionProps) => {
   const searchParams = useSearchParams();
   const { replace } = useRouter();
   const pathName = usePathname();
@@ -39,6 +45,7 @@ export const SubjectSection = ({ deb, smt }: { deb: string; smt: number }) => {
     credit,
     level,
     search,
+    type,
     100
   );
 
@@ -56,18 +63,13 @@ export const SubjectSection = ({ deb, smt }: { deb: string; smt: number }) => {
       <div className="flex flex-col">
         <div className="flex mt-2 overflow-x-auto gap-5">
           {data &&
-            data?.data.map((subject: TSubject, index) => (
-              <SubjectCard
-                key={index}
-                code={subject.code}
-                level={subject.level}
-                name={subject.name}
-                credit={subject.credit}
-                semester={subject.semester}
-                thumbnail={subject.thumbnail}
-                id={subject.id}
-              />
-            ))}
+            data?.data
+              .sort((a: TSubject, b: TSubject) =>
+                a.is_available === b.is_available ? 0 : a.is_available ? -1 : 1
+              )
+              .map((subject: TSubject, index: number) => (
+                <SubjectCard key={index} {...subject} />
+              ))}
         </div>
       </div>
     </div>

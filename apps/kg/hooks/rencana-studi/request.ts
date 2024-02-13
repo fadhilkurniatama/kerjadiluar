@@ -15,6 +15,7 @@ export const getSubject = async (
   credit?: string,
   level?: string,
   search?: string,
+  type?: string,
   limit?: number | string
 ): Promise<TRencanaStudiResponse> => {
   const { data } = await api({
@@ -29,6 +30,7 @@ export const getSubject = async (
       credit,
       level,
       search,
+      type,
       limit
     },
     url: '/v1/study-plan/subjects',

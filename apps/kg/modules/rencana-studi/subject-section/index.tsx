@@ -68,11 +68,7 @@ export const SubjectSection = ({ deb, smt, type }: SubjectSectionProps) => {
                 a.is_available === b.is_available ? 0 : a.is_available ? -1 : 1
               )
               .map((subject: TSubject, index: number) => (
-                <SubjectCard
-                  key={index}
-                  {...subject}
-                  start_at={'2024-10-05T14:48:00.000Z'}
-                />
+                <SubjectCard key={index} {...subject} />
               ))}
         </div>
       </div>

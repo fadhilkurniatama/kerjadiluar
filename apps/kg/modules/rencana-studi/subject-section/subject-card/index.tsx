@@ -134,7 +134,7 @@ export const SubjectCard: React.FC<DataCard> = ({
         <div>
           <div className="flex justify-between items-center">
             <span className="text-gray-400 text-sm font-medium">{code}</span>
-            {start_at && (
+            {start_at && start_at && (
               <div className="text-rose-500 px-2 py-1 text-xs rounded-md font-semibold w-max flex gap-1 items-center">
                 <BiSolidCalendar size={18} className="-mt-0.5" />
                 {new Date(start_at).toLocaleDateString('id-ID', {

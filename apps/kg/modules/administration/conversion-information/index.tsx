@@ -194,6 +194,7 @@ export const ConversionInformation: FC = (): ReactElement => {
               name="full_name"
               placeholder={'Masukkan nama lengkap'}
               status={errors.full_name ? 'error' : 'none'}
+              required
             />
           </div>
           <div className="form-label mb-3">
@@ -206,6 +207,7 @@ export const ConversionInformation: FC = (): ReactElement => {
               name="identity_number"
               placeholder={'Masukkan nomor induk kependudukan'}
               status={errors.identity_number ? 'error' : 'none'}
+              required
             />
           </div>
           <div className="form-label mb-3">
@@ -218,6 +220,7 @@ export const ConversionInformation: FC = (): ReactElement => {
               name={'phone_number'}
               placeholder={'Masukkan nomor handphone'}
               status={errors.phone_number ? 'error' : 'none'}
+              required
             />
           </div>
           <div className="form-label mb-3">
@@ -229,6 +232,7 @@ export const ConversionInformation: FC = (): ReactElement => {
               options={optionsGender}
               variant={'md'}
               styletext="!text-black text-[10px]"
+              required
             />
           </div>
           <div className="form-label mb-3">
@@ -241,6 +245,7 @@ export const ConversionInformation: FC = (): ReactElement => {
               name="birthplace"
               placeholder={'Masukkan tempat lahir'}
               status={errors.birthplace ? 'error' : 'none'}
+              required
             />
           </div>
           <div className="form-label mb-3">
@@ -253,6 +258,7 @@ export const ConversionInformation: FC = (): ReactElement => {
               name={'birthdate'}
               placeholder={'Masukkan tanggal lahir'}
               status={errors.birthdate ? 'error' : 'none'}
+              required
             />
           </div>
         </div>
@@ -275,6 +281,7 @@ export const ConversionInformation: FC = (): ReactElement => {
               error={errors.province_id ? 'Provinsi harus diisi' : ''}
               styletext="!text-black text-[10px]"
               helper={(e) => resetProvince(e)}
+              required
             />
           </div>
           <div className="form-label mb-3">
@@ -291,6 +298,7 @@ export const ConversionInformation: FC = (): ReactElement => {
                 !watchProvince ? '!text-grey-400' : ''
               } !text-black text-[10px]`}
               helper={(e) => resetRegency(e)}
+              required
             />
           </div>
           <div className="form-label mb-3 ">
@@ -305,6 +313,7 @@ export const ConversionInformation: FC = (): ReactElement => {
               styletext={`${
                 !watchRegency ? '!text-grey-400' : ''
               } !text-black text-[10px]`}
+              required
             />
           </div>
           <div className="form-label mb-3">
@@ -320,6 +329,7 @@ export const ConversionInformation: FC = (): ReactElement => {
               styletext={`${
                 !watchDistrict ? '!text-grey-400' : ''
               } !text-black text-[10px]`}
+              required
             />
           </div>
           <div className="form-label mb-3">
@@ -332,6 +342,7 @@ export const ConversionInformation: FC = (): ReactElement => {
               name={'address'}
               placeholder={'Masukkan alamat lengkap'}
               status={errors.address ? 'error' : 'none'}
+              required
             />
           </div>
           <div className="form-label mb-3">
@@ -344,6 +355,7 @@ export const ConversionInformation: FC = (): ReactElement => {
               name={'postal_code'}
               placeholder={'Masukkan kode pos'}
               status={errors.postal_code ? 'error' : 'none'}
+              required
             />
           </div>
         </div>
@@ -364,6 +376,7 @@ export const ConversionInformation: FC = (): ReactElement => {
               options={optionsLastEducation}
               variant={'md'}
               styletext="!text-black text-[10px]"
+              required
             />
           </div>
           <div className="form-label mb-3">

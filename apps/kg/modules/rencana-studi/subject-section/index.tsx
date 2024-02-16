@@ -3,7 +3,7 @@ import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { TSubject } from 'apps/kg/types/rencana-studi';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useMemo } from 'react';
-import { useGetAllSubject } from '../../../hooks/rencana-studi/hooks';
+import { useGetAllSubject, useStudyPlanCardStatus } from '../../../hooks/rencana-studi/hooks';
 import { SubjectCard } from './subject-card';
 
 interface SubjectSectionProps {
@@ -14,8 +14,11 @@ interface SubjectSectionProps {
 
 export const SubjectSection = ({ deb, smt, type }: SubjectSectionProps) => {
   const searchParams = useSearchParams();
-  const { replace } = useRouter();
   const pathName = usePathname();
+  const { replace } = useRouter();
+  const {
+    setStudyPlanLoading
+  } =useStudyPlanCardStatus();
 
   const params = useMemo(
     () => new URLSearchParams(searchParams),
@@ -46,7 +49,7 @@ export const SubjectSection = ({ deb, smt, type }: SubjectSectionProps) => {
     level,
     search,
     type,
-    100
+    10
   );
 
   if (isLoading) {
@@ -57,7 +60,8 @@ export const SubjectSection = ({ deb, smt, type }: SubjectSectionProps) => {
     <div>
       {data?.data && data.data.length > 0 && (
         <h2 className="font-semibold">
-          Semester {smt} - {data.data.length} Mata Kuliah
+          {type == 'GROUP' ? 'Batch ' : 'Semester '}
+          {smt} - {data.data.length} Mata Kuliah
         </h2>
       )}
       <div className="flex flex-col">

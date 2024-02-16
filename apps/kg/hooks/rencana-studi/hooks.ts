@@ -1,14 +1,26 @@
 import { TMetaErrorResponse } from '@kampus-gratis/utils';
 import { UseMutationResult, UseQueryResult, useMutation, useQuery } from '@tanstack/react-query';
+import { useRecoilState } from 'recoil';
 import {
   TDataTakeStudyPlanResponse,
   TDetailStudyPlanResponse,
   TDetailStudyPlanSessionsResponse,
   TRencanaStudiResponse,
   TSemesterResponse,
+  TStatusReturnStudyPlanCard,
   TStudyPlanFilter,
 } from '../../types/rencana-studi';
+import { CardStudyPlanState } from './atom';
 import { detailStudyPlanRequest, getSemester, getStudyPlanFilter, getSubject, sessionsStudyPlanRequest, studentSubjectPlanTake } from './request';
+
+export const useStudyPlanCardStatus = (): TStatusReturnStudyPlanCard => {
+  const [getLoading, setLoading] = useRecoilState(CardStudyPlanState);
+
+  return {
+    setStudyPlanLoading: (val: any) => setLoading(val),
+    getStudyPlanLoading: getLoading,
+  };
+};
 
 export const useGetAllSubject = (
   faculty_id?: string,
@@ -19,7 +31,6 @@ export const useGetAllSubject = (
   search?: string,
   type?: string,
   limit?: number | string
-
 ): UseQueryResult<TRencanaStudiResponse> =>
   useQuery({
     queryKey: ['get-all-subject', faculty_id, major_id, semester, credit, level, search, type, limit],

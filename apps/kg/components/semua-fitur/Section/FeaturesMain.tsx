@@ -1,11 +1,11 @@
 'use client';
-import { FC, ReactElement } from 'react';
 import Image from 'next/image';
+import { FC, ReactElement } from 'react';
 import { useRecoilState, useRecoilValue } from 'recoil';
 
-import CardSemuaFitur from '../Card/CardSemuaFitur';
 import { querySemuaFitur } from '../../../recoil/atoms/semuafitur';
 import { filterSemuaFitur } from '../../../recoil/selectors/semuafitur';
+import CardSemuaFitur from '../Card/CardSemuaFitur';
 
 const Features: FC = (): ReactElement => {
   const [query, setQuery] = useRecoilState(querySemuaFitur);
@@ -70,8 +70,6 @@ const Features: FC = (): ReactElement => {
                 hasImage={true}
                 src={fitur.icon}
                 imgStyle="ml-3 mb-2"
-                // imgwidth={80}
-                // imgheight={80}
               >
                 <div className="flex flex-col px-4">
                   <h1 className="font-bold text-left dark:text-black lg:text-[16px] md:text-[16px] text-[16px]">

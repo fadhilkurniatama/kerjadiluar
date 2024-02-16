@@ -1,6 +1,7 @@
 'use client';
 import { Tab } from '@headlessui/react';
-import { Button } from '@kampus-gratis/components/atoms';
+import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
+import { useStudyPlanCardStatus } from 'apps/kg/hooks/rencana-studi/hooks';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
 import { AiOutlineSearch } from 'react-icons/ai';
@@ -16,6 +17,7 @@ export const RencanaStudiModule = () => {
   const [filterOpen, setFilterOpen] = useState(false);
   const [semesterList, setSemesterList] = useState<number[]>([]);
   const [deb, setDeb] = useState('');
+  const { getStudyPlanLoading } = useStudyPlanCardStatus();
 
   const searchParams = useSearchParams();
 
@@ -108,24 +110,36 @@ export const RencanaStudiModule = () => {
                   </Tab.List>
                   <Tab.Panels className="mt-8">
                     <Tab.Panel className="flex flex-col gap-8">
-                      {semesterList.map((smt, i) => (
-                        <SubjectSection
-                          key={i}
-                          deb={deb}
-                          smt={smt}
-                          type="INDIVIDUAL"
-                        />
-                      ))}
+                      {getStudyPlanLoading ? (
+                        <LoadingSpinner />
+                      ) : (
+                        <>
+                          {semesterList.map((smt, i) => (
+                            <SubjectSection
+                              key={i}
+                              deb={deb}
+                              smt={smt}
+                              type="INDIVIDUAL"
+                            />
+                          ))}
+                        </>
+                      )}
                     </Tab.Panel>
                     <Tab.Panel className="flex flex-col gap-8">
-                      {semesterList.map((smt, i) => (
-                        <SubjectSection
-                          key={i}
-                          deb={deb}
-                          smt={smt}
-                          type="GROUP"
-                        />
-                      ))}
+                      {getStudyPlanLoading ? (
+                        <LoadingSpinner />
+                      ) : (
+                        <>
+                          {semesterList.map((smt, i) => (
+                            <SubjectSection
+                              key={i}
+                              deb={deb}
+                              smt={smt}
+                              type="GROUP"
+                            />
+                          ))}
+                        </>
+                      )}
                     </Tab.Panel>
                   </Tab.Panels>
                 </Tab.Group>

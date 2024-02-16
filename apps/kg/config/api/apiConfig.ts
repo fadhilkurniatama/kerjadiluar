@@ -14,7 +14,7 @@ type Session = {
 };
 
 const apiConfig: AxiosRequestConfig = {
-  baseURL: process.env.NEXT_PUBLIC_API_URL,
+  baseURL: process.env.NEXT_PUBLIC_API_URL_PRODUCTION,
 };
 
 const api = axios.create(apiConfig);

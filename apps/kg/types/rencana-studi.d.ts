@@ -1,5 +1,10 @@
 import { TMetaResponse, TMetaResponseSingle } from '@kampus-gratis/utils';
 
+export type TStatusReturnStudyPlanCard = {
+  setStudyPlanLoading: (val: boolean) => void;
+  getStudyPlanLoading: any;
+};
+
 export type TSubject = {
   id: string;
   name: string;

@@ -9,11 +9,20 @@ import { api } from '../../../config';
 import {
   TQuizDescResponse,
   TQuizHistoryResponse,
+  TQuizResponse,
   TQuizScoreResponse,
   TQuizSubmitPayload,
   TQuizSubmitResponse,
   TQuizTakeResponse,
 } from '../../../types/quiz';
+
+export const quizListRequest = async (
+  subject_id: string,
+  session_id: string
+): Promise<TQuizResponse> => {
+  const { data } = await api.get(`v2/my-study/subjects/${subject_id}/sessions/${session_id}/quizzes`);
+  return data;
+}
 
 export const quizDescGetRequest = async (
   id: string | number

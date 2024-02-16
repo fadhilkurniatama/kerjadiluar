@@ -1,9 +1,9 @@
 import { BreadCrumb } from '@kampus-gratis/components/atoms';
-import { BaseLayout } from '../../../../../../components/layouts/base/section';
 import { Metadata } from 'next';
 import { ReactElement } from 'react';
-import { QuizModule } from '../../../../../../modules/mystudy/quiz';
 import FooterCredit from '../../../../../../components/footer/footer-credit/footer-credit';
+import { BaseLayout } from '../../../../../../components/layouts/base/section';
+import { QuizModule } from '../../../../../../modules/mystudy/quiz';
 
 type TParams = {
   params: {
@@ -52,7 +52,7 @@ const QuizPage = ({ params }: TParams): ReactElement => {
           />
 
           <div className="max-w-[1440px] mx-auto">
-            <QuizModule id={sessionId} />
+            <QuizModule />
           </div>
         </div>
       </div>

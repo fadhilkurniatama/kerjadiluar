@@ -7,10 +7,13 @@ import {
   useMutation,
   useQuery,
 } from '@tanstack/react-query';
+import { useRecoilState } from 'recoil';
+import { quizQuitPopupState, remainingTime } from '../../../recoil/atoms/quiz';
 import {
   TQuizDescResponse,
   TQuizHistoryResponse,
   TQuizQuitPopup,
+  TQuizResponse,
   TQuizScoreResponse,
   TQuizSubmitPayload,
   TQuizSubmitResponse,
@@ -20,12 +23,20 @@ import {
 import {
   quizDescGetRequest,
   quizHistoryGetRequest,
+  quizListRequest,
   quizScoreGetRequest,
   quizSubmitRequest,
   quizTakeGetRequest,
 } from './request';
-import { useRecoilState } from 'recoil';
-import { quizQuitPopupState, remainingTime } from '../../../recoil/atoms/quiz';
+
+export const useGetQuizList = (
+  subject_id: string,
+  session_id: string
+): UseQueryResult<TQuizResponse, TMetaErrorResponse> =>
+  useQuery({
+    queryKey: ['quiz-list', subject_id, session_id],
+    queryFn: async () => await quizListRequest(subject_id, session_id),
+  });
 
 export const useGetQuizDescById = (
   id: string | number

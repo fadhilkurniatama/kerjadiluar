@@ -1,111 +1,23 @@
 'use client';
 
-import Link from 'next/link';
-import { useGetQuizDescById } from '../../../hooks/mystudy/quiz/hook';
-import { FC } from 'react';
-import Image from 'next/image';
-import { usePathname } from 'next/navigation';
+import { TQuizData } from 'apps/kg/types/quiz';
+import { useParams } from 'next/navigation';
+import { useGetQuizList } from '../../../hooks/mystudy/quiz/hook';
 
-type TId = {
-  id: string;
-};
+export const QuizModule = () => {
+  const { subjectId, sessionId } = useParams();
 
-export const QuizModule: FC<TId> = ({ id }) => {
-  const { data } = useGetQuizDescById(id);
-  const pathname = usePathname();
-  const quizDesc = data?.data;
+  const { data } = useGetQuizList(subjectId as string, sessionId as string);
+
+  const quizList: TQuizData = data?.data;
 
   return (
-    <div className="flex flex-col items-center gap-y-4 min-h-[calc(100vh-192px)] h-full mt-8">
-      <div className="flex flex-col items-center gap-y-[18px] text-center">
-        <h1 className="text-4xl font-semibold text-neutral-900">
-          {quizDesc?.title}
-        </h1>
-        <p className="text-2xl font-normal text-neutral-500">Pertemuan 1</p>
-      </div>
-      <div className="flex flex-col md:flex-row min-h-[550px] items-center gap-11 text-neutral-900">
-        <div className="h-[220px] md:h-[550px] w-[220px] md:w-[550px] relative overflow-hidden">
-          <Image
-            src={'/images/mystudy/quiz-home-person.svg'}
-            width={0}
-            height={0}
-            priority
-            alt=""
-            style={{ width: '550px', height: 'auto' }}
-            className="m-auto h-full w-full scale-125 left-0 absolute top-0"
-          />
-        </div>
-        <div className="flex flex-col gap-y-[39px] h-[475px]">
-          <div className="flex flex-col justify-between text-sm h-[380px] gap-2">
-            <p>
-              Quiz ini bertujuan untuk menguji pengetahuan Anda tentang materi
-              yang telah dipelajari di pertemuan ini.
-            </p>
-            <p>Beberapa ketentuannya sebagai berikut:</p>
-            <p>
-              Terdapat{' '}
-              <span className="font-bold">
-                {quizDesc?.total_questions} pertanyaan
-              </span>{' '}
-              yang harus dikerjakan dalam Quiz ini dan Setiap pertanyaan
-              mempunyai bobot Nilai{' '}
-              <span className="font-bold">{quizDesc?.question_point} Poin</span>
-            </p>
-            <p className="font-bold">
-              Syarat Nilai Kelulusan : {quizDesc?.kkm} Poin
-            </p>
-            <p className="font-bold">
-              Durasi Ujian : {quizDesc?.duration / 60} menit
-            </p>
-            <p>
-              Setelah dimulai, quiz tidak dapat dihentikan, anda harus
-              menyelesaikan quiz hingga selesai
-            </p>
-            <p>
-              Anda mempunyai{' '}
-              <span className="font-bold">
-                {quizDesc?.remaining_attempt} kali kesempatan
-              </span>{' '}
-              mengulang quiz
-            </p>
-            <p>
-              Apabila tidak memenuhi syarat kelulusan, maka Anda harus menunggu
-              selama 1 menit untuk mengulang pengerjaan Quiz kembali.
-            </p>
-            <p>Selamat Mengerjakan!</p>
-          </div>
-
-          <div className="w-full flex flex-col gap-y-2">
-            {quizDesc?.remaining_attempt > 0 && (
-              <Link
-                href={`${pathname}/mulai/${quizDesc?.id}?total_question=${quizDesc?.total_questions}`}
-              >
-                <button className="w-full h-[42px] lg:w-[328px] lg:h-[48px] text-[16px] font-medium bg-[#106FA4] text-white  flex gap-x-2 rounded justify-center items-center hover:opacity-75 duration-200">
-                  Mulai Quiz (Sisa {quizDesc?.remaining_attempt})
-                </button>
-              </Link>
-            )}
-
-            {quizDesc?.remaining_attempt === 0 && (
-              <button
-                disabled={quizDesc?.remaining_attempt === 0}
-                className="w-full h-[42px] lg:w-[328px] lg:h-[48px] text-[16px] font-medium bg-neutral-400 text-white  flex gap-x-2 rounded justify-center items-center hover:opacity-75 duration-200"
-              >
-                Mulai Quiz (Sisa {quizDesc?.remaining_attempt})
-              </button>
-            )}
-
-            {quizDesc?.remaining_attempt < 20 && (
-              <Link
-                href={`${pathname}/mulai/${quizDesc?.id}/riwayat-quiz?total_question=${quizDesc?.total_questions}`}
-              >
-                <button className="w-full h-[42px] lg:w-[328px] lg:h-[48px] text-[16px] font-medium border-2 border-[#106FA4] text-[#106FA4] flex gap-x-2 rounded justify-center items-center hover:opacity-75 duration-200">
-                  Lihat Riwayat
-                </button>
-              </Link>
-            )}
-          </div>
-        </div>
+    <div className="max-w-[1440px] mx-auto w-full min-h-(calc(100vh-257px)) mt-8 px-4">
+      <div className="flex flex-col gap-y-[18px]">
+        <h1 className="text-4xl font-semibold">Quiz</h1>
+        <p className="text-md font-normal text-neutral-500">
+          Pertemuan {quizList.detail.session_no}
+        </p>
       </div>
     </div>
   );

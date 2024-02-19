@@ -15,28 +15,22 @@ const HeroSection: FC = () => {
           priority={true}
         />
         <div className="max-w-[1440px] mx-auto relative">
-          <div className="pt-12 px-6 lg:px-0">
+          <div className="pt-4 px-8 pb-12 2xl:pb-20 2xl:px-0">
             <div className="flex flex-wrap">
               <div className="w-full md:w-1/2 self-center px-6 2xl:px-0">
-                <h1 className="w-full md:w-[751px] md:text-[44px] md:leading-[54px] text-center md:text-start text-white text-2xl font-bold leading-[34px]">
+                <h1 className="w-full xl:min-w-[720px] md:text-[44px] md:leading-[54px] text-center md:text-start text-white text-2xl font-bold leading-[34px]">
                   Pendidikan Berkualitas Tanpa Biaya
                 </h1>
-                <h2 className="w-full md:w-[751px] md:text-[28px] md:leading-[38px] text-center md:text-start text-orange-base text-xl font-bold leading-[27px] pt-6">
+                <h2 className="w-full md:text-[28px] md:leading-[38px] text-center md:text-start text-orange-base text-xl font-bold leading-[27px] pt-6">
                   Kuliah, Pelatihan, Magang, dan Kerja Part Time
                 </h2>
-                <div className="w-full md:w-[720px] text-center md:text-start text-neutral-50 text-xl font-normal leading-relaxed pt-6">
-                  Platform Pendidikan Tinggi Gratis Pertama di Indonesia
+                <div className="w-full text-center md:text-start text-neutral-50 text-xl font-normal leading-relaxed pt-6">
+                  Platform Pendidikan Tinggi Gratis Pertama di Indonesia.
                 </div>
-                <div className="w-full md:w-[720px] text-center md:text-start text-neutral-50 text-xl font-normal leading-relaxed pt-6">
+                <div className="w-full text-center md:text-start text-neutral-50 text-xl font-normal leading-relaxed">
                   Akses Bebas Belajar Bagi Semua, TANPA SYARAT.
                 </div>
                 <div className="justify-center flex mt-6 md:justify-start">
-                  {/* <Button
-                    type="button"
-                    className="text-white bg-orange-base py-3 px-12 text-lg font-semibold rounded-lg"
-                  >
-                    Coba Sekarang - Gratis
-                  </Button> */}
                   <Link
                     href="/semua-fitur"
                     className="text-white flex justify-center items-center bg-orange-base py-3 px-8  text-lg font-semibold rounded-lg"

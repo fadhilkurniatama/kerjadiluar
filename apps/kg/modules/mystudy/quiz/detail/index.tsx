@@ -2,18 +2,21 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { FC } from 'react';
+import { useParams, usePathname } from 'next/navigation';
 import { useGetQuizDescById } from '../../../../hooks/mystudy/quiz/hook';
+import { TQuizDescItem } from '../../../../types/quiz';
 
-type TId = {
-  id: string;
-};
-
-export const QuizDetailModule: FC<TId> = ({ id }) => {
-  const { data } = useGetQuizDescById(id);
+export const QuizDetailModule = () => {
+  const { subjectId, sessionId, quizId } = useParams();
+  const { data } = useGetQuizDescById(
+    subjectId as string,
+    sessionId as string,
+    quizId as string
+  );
   const pathname = usePathname();
-  const quizDesc = data?.data;
+  const quizDesc: TQuizDescItem = data?.data?.quiz;
+
+  console.log(quizDesc);
 
   return (
     <div className="flex flex-col items-center gap-y-4 min-h-[calc(100vh-192px)] h-full mt-8">
@@ -21,7 +24,9 @@ export const QuizDetailModule: FC<TId> = ({ id }) => {
         <h1 className="text-4xl font-semibold text-neutral-900">
           {quizDesc?.title}
         </h1>
-        <p className="text-2xl font-normal text-neutral-500">Pertemuan 1</p>
+        <p className="text-2xl font-normal text-neutral-500">
+          Pertemuan {data?.data?.session?.session_no}
+        </p>
       </div>
       <div className="flex flex-col md:flex-row min-h-[550px] items-center gap-11 text-neutral-900">
         <div className="h-[220px] md:h-[550px] w-[220px] md:w-[550px] relative overflow-hidden">
@@ -52,7 +57,7 @@ export const QuizDetailModule: FC<TId> = ({ id }) => {
               <span className="font-bold">{quizDesc?.question_point} Poin</span>
             </p>
             <p className="font-bold">
-              Syarat Nilai Kelulusan : {quizDesc?.kkm} Poin
+              Syarat Nilai Kelulusan : {quizDesc?.last_score} Poin
             </p>
             <p className="font-bold">
               Durasi Ujian : {quizDesc?.duration / 60} menit
@@ -64,7 +69,7 @@ export const QuizDetailModule: FC<TId> = ({ id }) => {
             <p>
               Anda mempunyai{' '}
               <span className="font-bold">
-                {quizDesc?.remaining_attempt} kali kesempatan
+                {quizDesc?.remaining_attempts} kali kesempatan
               </span>{' '}
               mengulang quiz
             </p>
@@ -76,26 +81,26 @@ export const QuizDetailModule: FC<TId> = ({ id }) => {
           </div>
 
           <div className="w-full flex flex-col gap-y-2">
-            {quizDesc?.remaining_attempt > 0 && (
+            {quizDesc?.remaining_attempts > 0 && (
               <Link
                 href={`${pathname}/mulai/${quizDesc?.id}?total_question=${quizDesc?.total_questions}`}
               >
                 <button className="w-full h-[42px] lg:w-[328px] lg:h-[48px] text-[16px] font-medium bg-[#106FA4] text-white  flex gap-x-2 rounded justify-center items-center hover:opacity-75 duration-200">
-                  Mulai Quiz (Sisa {quizDesc?.remaining_attempt})
+                  Mulai Quiz (Sisa {quizDesc?.remaining_attempts})
                 </button>
               </Link>
             )}
 
-            {quizDesc?.remaining_attempt === 0 && (
+            {quizDesc?.remaining_attempts === 0 && (
               <button
-                disabled={quizDesc?.remaining_attempt === 0}
+                disabled={quizDesc?.remaining_attempts === 0}
                 className="w-full h-[42px] lg:w-[328px] lg:h-[48px] text-[16px] font-medium bg-neutral-400 text-white  flex gap-x-2 rounded justify-center items-center hover:opacity-75 duration-200"
               >
-                Mulai Quiz (Sisa {quizDesc?.remaining_attempt})
+                Mulai Quiz (Sisa {quizDesc?.remaining_attempts})
               </button>
             )}
 
-            {quizDesc?.remaining_attempt < 20 && (
+            {quizDesc?.remaining_attempts < 20 && (
               <Link
                 href={`${pathname}/mulai/${quizDesc?.id}/riwayat-quiz?total_question=${quizDesc?.total_questions}`}
               >

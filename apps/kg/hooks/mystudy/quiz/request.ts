@@ -1,9 +1,8 @@
 import {
-  STUDI_KU_QUIZ_DESCRIPTION,
   STUDI_KU_QUIZ_HISTORY,
   STUDI_KU_QUIZ_RESULT,
   STUDI_KU_QUIZ_SUBMIT,
-  STUDI_KU_QUIZ_TAKE,
+  STUDI_KU_QUIZ_TAKE
 } from '@kampus-gratis/utils';
 import { api } from '../../../config';
 import {
@@ -25,9 +24,11 @@ export const quizListRequest = async (
 }
 
 export const quizDescGetRequest = async (
+  subject_id: string,
+  session_id: string,
   id: string | number
 ): Promise<TQuizDescResponse> => {
-  const { data } = await api.get(`${STUDI_KU_QUIZ_DESCRIPTION}/${id}`);
+  const { data } = await api.get(`v2/my-study/subjects/${subject_id}/sessions/${session_id}/quizzes/${id}`);
   return data;
 };
 

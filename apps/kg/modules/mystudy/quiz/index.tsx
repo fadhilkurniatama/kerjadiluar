@@ -1,5 +1,6 @@
 'use client';
 
+import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { TQuizData } from 'apps/kg/types/quiz';
 import Link from 'next/link';
 import { useParams, usePathname } from 'next/navigation';
@@ -11,9 +12,16 @@ export const QuizModule = () => {
   const { subjectId, sessionId } = useParams();
   const pathname = usePathname();
 
-  const { data } = useGetQuizList(subjectId as string, sessionId as string);
+  const { data, isLoading } = useGetQuizList(
+    subjectId as string,
+    sessionId as string
+  );
 
   const quizList: TQuizData = data?.data;
+
+  if (isLoading) {
+    return <LoadingSpinner />;
+  }
 
   return (
     <div className="max-w-[1440px] mx-auto w-full min-h-(calc(100vh-257px)) mt-8 px-8 ">
@@ -24,7 +32,7 @@ export const QuizModule = () => {
           </h1>
         </div>
         <div className="flex flex-col gap-y-8 my-12">
-          {quizList.quizzes?.map((quiz, index) => (
+          {quizList?.quizzes?.map((quiz, index) => (
             <Link
               key={index}
               href={`${pathname}/${quiz?.id}`}
@@ -42,7 +50,7 @@ export const QuizModule = () => {
                   Quiz {index + 1}
                   <span className="max-md:hidden block">|</span>
                   <span className="text-gray-400">
-                    {quizList.detail.subject_name}
+                    {quizList?.detail.subject_name}
                   </span>
                 </p>
                 <div className="flex gap-3">

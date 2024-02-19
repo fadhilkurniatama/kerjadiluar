@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 const QuizDetailPage = ({ params }: TParams): ReactElement => {
-  const { subjectName, subjectId, sessionId, quizId } = params;
+  const { subjectName, subjectId, sessionId } = params;
 
   const quizDetailBreadCumbs = [
     {
@@ -57,7 +57,7 @@ const QuizDetailPage = ({ params }: TParams): ReactElement => {
           />
 
           <div className="max-w-[1440px] mx-auto">
-            <QuizDetailModule id={quizId} />
+            <QuizDetailModule />
           </div>
         </div>
       </div>

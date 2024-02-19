@@ -39,11 +39,13 @@ export const useGetQuizList = (
   });
 
 export const useGetQuizDescById = (
+  subject_id: string,
+  session_id: string,
   id: string | number
 ): UseQueryResult<TQuizDescResponse, TMetaErrorResponse> =>
   useQuery({
     queryKey: ['quiz-description-get', id],
-    queryFn: async () => await quizDescGetRequest(id),
+    queryFn: async () => await quizDescGetRequest(subject_id, session_id, id),
   });
 
 // SERVICE API HOOKS

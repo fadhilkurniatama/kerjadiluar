@@ -42,17 +42,34 @@ export type TQuizData = {
 
 export type TQuizResponse = TMetaResponseSingle<TQuizData>
 
-export type TQuizDescItem = {
-  id: string;
-  title: string;
-  total_questions: number;
-  kkm: number;
-  duration: number;
-  remaining_attempt: number;
-  question_point: string;
-};
+export interface TQuizDescSubject {
+  id: string
+  name: string
+}
 
-export type TQuizDescResponse = TMetaResponseSingle<TQuizDescItem>;
+export interface TQuizDescSession {
+  id: string
+  session_no: number
+  session_type: string
+}
+
+export interface TQuizDescItem {
+  id: string
+  title: string
+  duration: number
+  question_point: string
+  total_questions: number
+  remaining_attempts: number
+  last_score: string
+}
+
+export interface TQuizDescData {
+  subject: TQuizDescSubject
+  session: TQuizDescSession
+  quiz: TQuizDescItem
+}
+
+export type TQuizDescResponse = TMetaResponseSingle<TQuizDescData>;
 
 export type TQuizTakeItem = {
   type: string;

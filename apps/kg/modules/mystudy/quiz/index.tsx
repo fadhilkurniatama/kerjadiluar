@@ -1,23 +1,71 @@
 'use client';
 
+import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { TQuizData } from 'apps/kg/types/quiz';
-import { useParams } from 'next/navigation';
+import Link from 'next/link';
+import { useParams, usePathname } from 'next/navigation';
+import { FaHourglassStart } from 'react-icons/fa6';
+import { MdOutlineAccessTimeFilled } from 'react-icons/md';
 import { useGetQuizList } from '../../../hooks/mystudy/quiz/hook';
 
 export const QuizModule = () => {
   const { subjectId, sessionId } = useParams();
+  const pathname = usePathname();
 
-  const { data } = useGetQuizList(subjectId as string, sessionId as string);
+  const { data, isLoading } = useGetQuizList(
+    subjectId as string,
+    sessionId as string
+  );
 
   const quizList: TQuizData = data?.data;
 
+  if (isLoading) {
+    return <LoadingSpinner />;
+  }
+
   return (
-    <div className="max-w-[1440px] mx-auto w-full min-h-(calc(100vh-257px)) mt-8 px-8">
-      <div className="flex flex-col gap-y-[18px]">
-        <h1 className="text-4xl font-semibold">Quiz</h1>
-        <p className="text-md font-normal text-neutral-500">
-          Pertemuan {quizList?.detail?.session_no}
-        </p>
+    <div className="max-w-[1440px] mx-auto w-full min-h-(calc(100vh-257px)) mt-8 px-8 ">
+      <div className="w-full justify-start md:px-10 lg:px-32 p-2 lg:p-10 mt-4">
+        <div className="flex flex-col gap-y-[18px] text-center">
+          <h1 className="text-4xl font-bold">
+            Quiz Pertemuan {quizList?.detail?.session_no}
+          </h1>
+        </div>
+        <div className="flex flex-col gap-y-8 my-12">
+          {quizList?.quizzes?.map((quiz, index) => (
+            <Link
+              key={index}
+              href={`${pathname}/${quiz?.id}`}
+              className="relative flex auto p-4 m-2 lg:m-0 flex-col bg-white shadow-lg text-start rounded-lg"
+            >
+              {quiz?.progress.status === 'ONGOING' && (
+                <div className="absolute top-7 right-7 w-5 h-5">
+                  <FaHourglassStart size={18} className="text-yellow-600" />
+                </div>
+              )}
+              <div className="flex flex-col p-4">
+                <h1 className="font-bold text-xl">{quiz?.title}</h1>
+
+                <p className="text-md flex flex-col md:flex-row gap-2 text-gray-600 py-4">
+                  Quiz {index + 1}
+                  <span className="max-md:hidden block">|</span>
+                  <span className="text-gray-400">
+                    {quizList?.detail.subject_name}
+                  </span>
+                </p>
+                <div className="flex gap-3">
+                  <div className="flex gap-2 text-black px-4 py-2 my-[10px] text-[12px] rounded-[5px] bg-success-100 items-center">
+                    <MdOutlineAccessTimeFilled
+                      className="text-success-500"
+                      size={18}
+                    />
+                    <p>{quiz?.duration} Menit</p>
+                  </div>
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
       </div>
     </div>
   );

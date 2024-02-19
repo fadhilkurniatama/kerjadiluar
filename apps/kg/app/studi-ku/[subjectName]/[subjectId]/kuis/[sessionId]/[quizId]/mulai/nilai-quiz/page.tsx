@@ -1,7 +1,7 @@
-import { BaseLayout } from '../../../../../../../../../components/layouts/base/section';
-import { ReactElement } from 'react';
-import { LayoutScoreQuiz } from '../../../../../../../../../modules/mystudy/quiz/score/Layout';
 import { Metadata } from 'next';
+import { ReactElement } from 'react';
+import { BaseLayout } from '../../../../../../../../../components/layouts/base/section';
+import { LayoutScoreQuiz } from '../../../../../../../../../modules/mystudy/quiz/score/Layout';
 
 type TParams = {
   params: {

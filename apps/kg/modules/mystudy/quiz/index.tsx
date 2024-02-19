@@ -12,11 +12,11 @@ export const QuizModule = () => {
   const quizList: TQuizData = data?.data;
 
   return (
-    <div className="max-w-[1440px] mx-auto w-full min-h-(calc(100vh-257px)) mt-8 px-4">
+    <div className="max-w-[1440px] mx-auto w-full min-h-(calc(100vh-257px)) mt-8 px-8">
       <div className="flex flex-col gap-y-[18px]">
         <h1 className="text-4xl font-semibold">Quiz</h1>
         <p className="text-md font-normal text-neutral-500">
-          Pertemuan {quizList.detail.session_no}
+          Pertemuan {quizList?.detail?.session_no}
         </p>
       </div>
     </div>

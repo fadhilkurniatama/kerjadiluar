@@ -16,8 +16,6 @@ export const QuizDetailModule = () => {
   const pathname = usePathname();
   const quizDesc: TQuizDescItem = data?.data?.quiz;
 
-  console.log(quizDesc);
-
   return (
     <div className="flex flex-col items-center gap-y-4 min-h-[calc(100vh-192px)] h-full mt-8">
       <div className="flex flex-col items-center gap-y-[18px] text-center">
@@ -83,7 +81,7 @@ export const QuizDetailModule = () => {
           <div className="w-full flex flex-col gap-y-2">
             {quizDesc?.remaining_attempts > 0 && (
               <Link
-                href={`${pathname}/mulai/${quizDesc?.id}?total_question=${quizDesc?.total_questions}`}
+                href={`${pathname}/mulai?total_question=${quizDesc?.total_questions}`}
               >
                 <button className="w-full h-[42px] lg:w-[328px] lg:h-[48px] text-[16px] font-medium bg-[#106FA4] text-white  flex gap-x-2 rounded justify-center items-center hover:opacity-75 duration-200">
                   Mulai Quiz (Sisa {quizDesc?.remaining_attempts})
@@ -102,7 +100,7 @@ export const QuizDetailModule = () => {
 
             {quizDesc?.remaining_attempts < 20 && (
               <Link
-                href={`${pathname}/mulai/${quizDesc?.id}/riwayat-quiz?total_question=${quizDesc?.total_questions}`}
+                href={`${pathname}/mulai/riwayat-quiz?total_question=${quizDesc?.total_questions}`}
               >
                 <button className="w-full h-[42px] lg:w-[328px] lg:h-[48px] text-[16px] font-medium border-2 border-[#106FA4] text-[#106FA4] flex gap-x-2 rounded justify-center items-center hover:opacity-75 duration-200">
                   Lihat Riwayat

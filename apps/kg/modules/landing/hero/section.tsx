@@ -1,12 +1,8 @@
-import { Button } from '@kampus-gratis/components/atoms';
-import { ProdiCardHero } from '../../../components/landing-page/card-prodi';
-import { url } from 'inspector';
 import Image from 'next/image';
-import React, { FC } from 'react';
-import { MahasiswaCardHero } from '../../../components/landing-page/card-mahasiswa';
+import Link from 'next/link';
+import { FC } from 'react';
 import { AiOutlineSearch } from 'react-icons/ai';
 import HeroBg from '../../../public/images/hero-background.svg';
-import Link from 'next/link';
 
 const HeroSection: FC = () => {
   return (

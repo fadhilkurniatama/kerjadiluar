@@ -1,21 +1,19 @@
 'use client';
 
-import { FC, ReactElement } from 'react';
-import NextImage from 'next/image';
-import { TNavbarProps } from '../../types';
 import { useSession } from 'next-auth/react';
+import NextImage from 'next/image';
 import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
+import { FC, ReactElement } from 'react';
+import { useRecoilState } from 'recoil';
+import { TNavbarProps } from '../../types';
 import {
   HamburgerIcon,
   NavMenuDropDown,
   NavbarFeatureMenu,
   NavbarMobileMenu,
-  NavbarNotification,
   NavbarUserMenu,
 } from './dropdown-menu';
-import { useRouter, usePathname } from 'next/navigation';
-import { SearchInput } from '@kampus-gratis/components/atoms';
-import { useRecoilState } from 'recoil';
 import { navSearchKeyword } from './store';
 
 export const TopNav: FC<TNavbarProps> = ({
@@ -50,16 +48,6 @@ export const TopNav: FC<TNavbarProps> = ({
             priority
           />
         </Link>
-        {/* <div className="pl-8">
-          <ul className="hidden lg:flex gap-x-6 text-[#545559] font-[500]">
-            <li>
-              <Link href={"#"}>Beranda</Link>
-            </li>
-            <li>Tentang</li>
-            <li>Program</li>
-            <li>Layanan</li>
-          </ul>
-        </div> */}
         {session && props?.bottomNavRules?.includes(pathname) && (
           <NavMenuDropDown
             bottomNavItems={props.bottomNavItems}
@@ -82,18 +70,9 @@ export const TopNav: FC<TNavbarProps> = ({
             })}
           </div>
         ) : null}
-        {/* {withSearch ? (
-          <SearchInput
-            value={getSearchingKeyword}
-            onChange={(e) => {
-              setSearchingKeyword(e.target.value);
-            }}
-          />
-        ) : null} */}
         <NavbarFeatureMenu features={props.features} />
         {session ? (
           <>
-            {/* <NavbarNotification /> */}
             <NavbarUserMenu
               userData={{
                 full_name: userData?.full_name,

@@ -29,7 +29,7 @@ const MultipleChoiceQuestion = ({
               type="radio"
               name="answers"
               value={answer?.id}
-              checked={selectedAnswer.answer === answer?.id}
+              checked={selectedAnswer?.answer === answer?.id}
               onChange={() => onAnswerClick(answer?.id)}
               className="mr-2 w-0 h-0"
             />

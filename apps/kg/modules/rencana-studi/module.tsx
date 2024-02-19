@@ -110,20 +110,14 @@ export const RencanaStudiModule = () => {
                   </Tab.List>
                   <Tab.Panels className="mt-8">
                     <Tab.Panel className="flex flex-col gap-8">
-                      {getStudyPlanLoading ? (
-                        <LoadingSpinner />
-                      ) : (
-                        <>
-                          {semesterList.map((smt, i) => (
-                            <SubjectSection
-                              key={i}
-                              deb={deb}
-                              smt={smt}
-                              type="INDIVIDUAL"
-                            />
-                          ))}
-                        </>
-                      )}
+                      {semesterList.map((smt, i) => (
+                        <SubjectSection
+                          key={i}
+                          deb={deb}
+                          smt={smt}
+                          type="INDIVIDUAL"
+                        />
+                      ))}
                     </Tab.Panel>
                     <Tab.Panel className="flex flex-col gap-8">
                       {getStudyPlanLoading ? (

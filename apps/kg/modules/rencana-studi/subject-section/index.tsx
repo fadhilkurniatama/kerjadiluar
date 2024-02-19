@@ -3,7 +3,10 @@ import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { TSubject } from 'apps/kg/types/rencana-studi';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useMemo } from 'react';
-import { useGetAllSubject, useStudyPlanCardStatus } from '../../../hooks/rencana-studi/hooks';
+import {
+  useGetAllSubject,
+  useStudyPlanCardStatus,
+} from '../../../hooks/rencana-studi/hooks';
 import { SubjectCard } from './subject-card';
 
 interface SubjectSectionProps {
@@ -16,9 +19,7 @@ export const SubjectSection = ({ deb, smt, type }: SubjectSectionProps) => {
   const searchParams = useSearchParams();
   const pathName = usePathname();
   const { replace } = useRouter();
-  const {
-    setStudyPlanLoading
-  } =useStudyPlanCardStatus();
+  const { setStudyPlanLoading } = useStudyPlanCardStatus();
 
   const params = useMemo(
     () => new URLSearchParams(searchParams),

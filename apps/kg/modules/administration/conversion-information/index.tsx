@@ -179,8 +179,7 @@ export const ConversionInformation: FC = (): ReactElement => {
         <div className="my-4">
           <h2 className="text-2xl font-bold">Informasi Pribadi</h2>
           <p className="text-sm text-error-400 font-medium">
-            <span className="mr-1 font-semibold">*</span>Wajib untuk kebutuhan
-            konversi
+            <span className="mr-1 font-semibold">*</span>Wajib
           </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-[55px] gap-y-0 ">
@@ -265,8 +264,7 @@ export const ConversionInformation: FC = (): ReactElement => {
         <div className="my-4">
           <h2 className="text-2xl font-bold">Alamat</h2>
           <p className="text-sm text-error-400 font-medium">
-            <span className="mr-1 font-semibold">*</span>Wajib untuk kebutuhan
-            konversi
+            <span className="mr-1 font-semibold">*</span>Wajib
           </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-[55px] gap-y-0 ">
@@ -362,8 +360,7 @@ export const ConversionInformation: FC = (): ReactElement => {
         <div className="my-4">
           <h2 className="text-2xl font-bold">Pendidikan Terakhir</h2>
           <p className="text-sm text-error-400 font-medium">
-            <span className="mr-1 font-semibold">*</span>Wajib untuk kebutuhan
-            konversi
+            <span className="mr-1 font-semibold">*</span>Wajib
           </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-[55px] gap-y-0 ">

@@ -36,18 +36,23 @@ export const TopNav: FC<TNavbarProps> = ({
   return (
     <header className="flex w-full justify-between bg-white">
       <div className="flex gap-2 md:gap-4 items-center">
-        <Link href={'/'} className="flex items-center">
-          <NextImage
-            src={logo}
-            alt="platform-logo"
-            loading="eager"
-            width={40}
-            height={45}
-            className={`${logoStyle} w-auto h-2 md:h-8 lg:h-9`}
-            quality={75}
-            priority
-          />
-        </Link>
+        <div className="relative">
+          <Link href={'/'} className="flex items-center">
+            <NextImage
+              src={logo}
+              alt="platform-logo"
+              loading="eager"
+              width={40}
+              height={45}
+              className={`${logoStyle} w-auto h-2 md:h-8 lg:h-9`}
+              quality={75}
+              priority
+            />
+          </Link>
+          <div className="absolute top-0 right-0 font-bold text-[11px] text-white text-red-base -translate-y-2">
+            <span>BETA</span>
+          </div>
+        </div>
         {session && props?.bottomNavRules?.includes(pathname) && (
           <NavMenuDropDown
             bottomNavItems={props.bottomNavItems}

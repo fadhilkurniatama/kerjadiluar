@@ -75,18 +75,9 @@ export const TopNav: FC<TNavbarProps> = ({
             })}
           </div>
         ) : null}
-        {/* {withSearch ? (
-          <SearchInput
-            value={getSearchingKeyword}
-            onChange={(e) => {
-              setSearchingKeyword(e.target.value);
-            }}
-          />
-        ) : null} */}
         <NavbarFeatureMenu features={props.features} />
         {session ? (
           <>
-            {/* <NavbarNotification /> */}
             <NavbarUserMenu
               userData={{
                 full_name: userData?.full_name,

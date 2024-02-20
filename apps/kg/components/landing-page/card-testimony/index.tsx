@@ -1,14 +1,13 @@
+import Image from 'next/image';
 import { FC, ReactElement } from 'react';
 import { TChoiceTestimonyCardProps } from './types';
-import Image from 'next/image';
-import React, { useRef, useState } from 'react';
 // Import Swiper React components
 
 export const TestimonyCard: FC<TChoiceTestimonyCardProps> = (
   props
 ): ReactElement => {
   return (
-    <div className="flex flex-col bg-white w-auto h-[254px] rounded-md shadow-md p-6">
+    <div className="flex flex-col bg-white w-auto h-[254px] rounded-md shadow-md p-6 overflow-hidden">
       <div className="flex gap-3">
         <Image
           src={props.src}

@@ -1,10 +1,17 @@
 import Image from 'next/image';
-import React, { FC } from 'react';
+import { FC } from 'react';
+import {
+  ContentProgram,
+  ITProgram,
+  ManagementProgram,
+  VirtualProgram,
+} from '../program/constant';
+import SubPoint from '../program/sub-point';
 
 const AdvantageSection: FC = () => {
   return (
-    <section className="w-full lg:flex px-8 py-5 max-w-[1440px] mx-auto">
-      <div className="w-full lg:w-1/2 lg py-5 md:flex md:justify-center lg:justify-center">
+    <section className="w-full lg:flex px-12 2xl:px-0 py-16 max-w-[1440px] mx-auto items-start gap-2">
+      <div className="w-full lg:w-2/3 py-5 flex justify-center lg:justify-between">
         <Image
           width={500}
           height={500}
@@ -12,34 +19,52 @@ const AdvantageSection: FC = () => {
           alt="advantages images"
         />
       </div>
-      <div className="w-full lg:w-1/2 lg:block md:flex lg:my-auto">
-        <div className="w-full md:w-1/2 lg:w-full md:flex md:items-center md:justify-center lg:justify-start">
+      <div className="w-full lg:block lg:my-auto mx-auto flex flex-col justify-center">
+        <div className="w-full md:flex md:items-center md:justify-center lg:justify-start mt-8">
           <h1 className="text-2xl md:text-4xl block font-semibold">
-            Mengapa{' '}
+            Pelatihan
             <span className="lg:text-5xl text-4xl  block font-bold text-orange-base">
-              Kampus Gratis?
+              Kampus Gratis
             </span>
           </h1>
         </div>
-        <div className="mt-4 text-md w-full md:w-1/2 lg:w-full">
-          <p className="text-md text-neutral-600 lg:my-4 my-2">
+        <div className="mt-4 text-md w-full">
+          <p className="text-md text-neutral-600 lg:my-4 my-2 text-center lg:text-start">
             Ada banyak kategori pelatihan terlaris yang ada di Kampus Gratis
           </p>
-          <div className="flex gap-2 py-2">
-            <Image width={24} height={24} src="/icons/checklist.svg" alt="" />
-            <p>Belajar semua materi GRATIS</p>
-          </div>
-          <div className="flex gap-2 py-2">
-            <Image width={24} height={24} src="/icons/checklist.svg" alt="" />
-            <p>Dibimbing oleh mentor yang profesional</p>
-          </div>
-          <div className="flex gap-2 py-2">
-            <Image width={24} height={24} src="/icons/checklist.svg" alt="" />
-            <p>Dukungan untuk karir masa depan</p>
-          </div>
-          <div className="flex gap-2 py-2">
-            <Image width={24} height={24} src="/icons/checklist.svg" alt="" />
-            <p>Pembelajaran yang fleksibel</p>
+          <div className="flex flex-col gap-4">
+            <div className="">
+              <p className="font-bold">IT</p>
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+                {ITProgram.map((item, index) => (
+                  <SubPoint key={index} title={item} />
+                ))}
+              </div>
+            </div>
+            <div className="">
+              <p className="font-bold">Management</p>
+              <div className="grid grid-cols-1 md:grid-cols-2">
+                {ManagementProgram.map((item, index) => (
+                  <SubPoint key={index} title={item} />
+                ))}
+              </div>
+            </div>
+            <div className="">
+              <p className="font-bold">Content</p>
+              <div className="grid grid-cols-1 md:grid-cols-2">
+                {ContentProgram.map((item, index) => (
+                  <SubPoint key={index} title={item} />
+                ))}
+              </div>
+            </div>
+            <div className="">
+              <p className="font-bold">Virtual Reality & Game</p>
+              <div className="grid grid-cols-1 md:grid-cols-2">
+                {VirtualProgram.map((item, index) => (
+                  <SubPoint key={index} title={item} />
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>

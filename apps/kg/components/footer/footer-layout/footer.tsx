@@ -2,11 +2,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { FC, ReactElement } from 'react';
 import logo from '../assets/logo.svg';
+import FooterCredit from '../footer-credit/footer-credit';
+import { FooterAddress } from './address';
 import { FooterDesc } from './desc';
 import { FooterIcons } from './icons';
 import { FooterLinks } from './links';
-import { FooterAddress } from './address';
-import FooterCredit from '../footer-credit/footer-credit';
 
 export const LayoutFooter: FC = (): ReactElement => {
   return (

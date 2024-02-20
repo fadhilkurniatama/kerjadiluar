@@ -1,7 +1,7 @@
 import { Menu, Transition } from '@headlessui/react';
 import Link from 'next/link';
 import { FC, ReactElement } from 'react';
-import { TbCategory2 } from 'react-icons/tb';
+import { HiMiniSquaresPlus } from 'react-icons/hi2';
 import { TNavbarFeaturesProps } from './typed';
 
 export const NavbarFeatureMenu: FC<TNavbarFeaturesProps> = ({
@@ -18,8 +18,8 @@ export const NavbarFeatureMenu: FC<TNavbarFeaturesProps> = ({
         name="feature-menu"
         id="feature-menu"
       >
-        <div className="bg-neutral-100 w-9 h-9 flex items-center justify-center rounded-md shadow-sm">
-          <TbCategory2 className="text-[20px] text-neutral-600 hover:text-version3-500 transition-colors ease-in-out duration-300" />
+        <div className=" h-9 w-9 flex items-center justify-center rounded-md shadow-sm font-semibold gap-1 text-sm bg-orange-base text-white hover:bg-orange-300 transition-colors ease-in-out duration-300">
+          <HiMiniSquaresPlus className="text-[20px] transition-colors ease-in-out duration-300" />
         </div>
       </Menu.Button>
 

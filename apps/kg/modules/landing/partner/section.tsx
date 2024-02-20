@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import Partner1 from './assets/partner-1.png';
 import Partner2 from './assets/partner-2.png';
@@ -11,11 +11,11 @@ import Partner8 from './assets/partner-8.png';
 
 // Import Swiper styles
 import 'swiper/css';
-import 'swiper/css/pagination';
 import 'swiper/css/navigation';
+import 'swiper/css/pagination';
 
-import { Autoplay } from 'swiper/modules';
 import Image from 'next/image';
+import { Autoplay } from 'swiper/modules';
 
 const PartnerSection = () => {
   const _partner_logo = [
@@ -56,7 +56,7 @@ const PartnerSection = () => {
   }, []);
 
   return (
-    <section className="lg:flex flex-col pt-20 sm:px-8 text-center max-w-[1440px] mx-auto w-full">
+    <section className="lg:flex flex-col px-8 d:px-16 text-center max-w-[1440px] mx-auto w-full my-12">
       <h1 className="font-bold text-[36px] leading-none mb-8">
         Mitra <span className="text-red-base">Kampus Kami</span>
       </h1>

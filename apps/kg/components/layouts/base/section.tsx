@@ -70,7 +70,8 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
       name: 'Administrasi',
       icon: <FcDocument size={20} className="text-success-base" />,
       onClick: () => {
-        return setAdministrasiKonversiModal(true);
+        // return setAdministrasiKonversiModal(true);
+        return router.push('/administrasi');
       },
     },
     {

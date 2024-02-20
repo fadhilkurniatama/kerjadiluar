@@ -1,21 +1,19 @@
 'use client';
 
-import { FC, ReactElement } from 'react';
-import NextImage from 'next/image';
-import { TNavbarProps } from '../../types';
 import { useSession } from 'next-auth/react';
+import NextImage from 'next/image';
 import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
+import { FC, ReactElement } from 'react';
+import { useRecoilState } from 'recoil';
+import { TNavbarProps } from '../../types';
 import {
   HamburgerIcon,
   NavMenuDropDown,
   NavbarFeatureMenu,
   NavbarMobileMenu,
-  NavbarNotification,
   NavbarUserMenu,
 } from './dropdown-menu';
-import { useRouter, usePathname } from 'next/navigation';
-import { SearchInput } from '@kampus-gratis/components/atoms';
-import { useRecoilState } from 'recoil';
 import { navSearchKeyword } from './store';
 
 export const TopNav: FC<TNavbarProps> = ({
@@ -38,28 +36,23 @@ export const TopNav: FC<TNavbarProps> = ({
   return (
     <header className="flex w-full justify-between bg-white">
       <div className="flex gap-2 md:gap-4 items-center">
-        <Link href={'/'} className="flex items-center">
-          <NextImage
-            src={logo}
-            alt="platform-logo"
-            loading="eager"
-            width={40}
-            height={45}
-            className={`${logoStyle} w-auto h-2 md:h-8 lg:h-9`}
-            quality={75}
-            priority
-          />
-        </Link>
-        {/* <div className="pl-8">
-          <ul className="hidden lg:flex gap-x-6 text-[#545559] font-[500]">
-            <li>
-              <Link href={"#"}>Beranda</Link>
-            </li>
-            <li>Tentang</li>
-            <li>Program</li>
-            <li>Layanan</li>
-          </ul>
-        </div> */}
+        <div className="relative">
+          <Link href={'/'} className="flex items-center">
+            <NextImage
+              src={logo}
+              alt="platform-logo"
+              loading="eager"
+              width={40}
+              height={45}
+              className={`${logoStyle} w-auto h-2 md:h-8 lg:h-9`}
+              quality={75}
+              priority
+            />
+          </Link>
+          <div className="absolute top-0 right-0 font-bold text-[11px] text-white text-red-base -translate-y-2">
+            <span>BETA</span>
+          </div>
+        </div>
         {session && props?.bottomNavRules?.includes(pathname) && (
           <NavMenuDropDown
             bottomNavItems={props.bottomNavItems}

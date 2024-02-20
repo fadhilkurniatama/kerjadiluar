@@ -1,31 +1,30 @@
 'use client';
 
-import React, { FC } from 'react';
-import HeroSection from './hero/section';
-import FeatureSection from './feature/section';
-import GlimpseSection from './glimpse/section';
-import AdvantageSection from './advantage/section';
-import FacultySection from './faculty/section';
-import ProgramSection from './program/section';
-import PartnerSection from './partner/section';
-import ArticleSection from './article/section';
-import { TestimonySection } from './testimony';
-import BannerSection from './banner/section';
-import InvitationSection from './invitation/section';
+import { FC } from 'react';
 import { LayoutFooter } from '../../components/footer/footer-layout/footer';
+import AdvantageSection from './advantage/section';
+import ArticleSection from './article/section';
+import BannerSection from './banner/section';
+import FacultySection from './faculty/section';
+import GlimpseSection from './glimpse/section';
+import HeroSection from './hero/section';
+import InvitationSection from './invitation/section';
+import PartnerSection from './partner/section';
+import ProgramSection from './program/section';
+import { TestimonySection } from './testimony';
 
 export const LandingPageModules: FC = () => {
   return (
     <>
       <HeroSection />
-      <FeatureSection />
+      {/* <FeatureSection /> */}
       <ProgramSection />
       <BannerSection />
-      <PartnerSection />
       <GlimpseSection />
       <AdvantageSection />
       <FacultySection />
       <TestimonySection />
+      <PartnerSection />
       <ArticleSection />
       <InvitationSection />
       <LayoutFooter />

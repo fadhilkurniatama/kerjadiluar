@@ -1,26 +1,25 @@
-import { FC, ReactElement } from 'react';
 import Image from 'next/image';
-import { TChoiceProgramCardProps } from './types';
-import { Button } from '@kampus-gratis/components/atoms';
 import Link from 'next/link';
+import { FC, ReactElement } from 'react';
+import { FaArrowRight } from 'react-icons/fa';
+import { TChoiceProgramCardProps } from './types';
 
 export const ChoiceProgramCard: FC<TChoiceProgramCardProps> = (
   props
 ): ReactElement => {
   return (
-    <section className="flex flex-col border border-neutral-300 w-auto rounded-lg h-auto bg-white pb-4 my-5">
+    <div className="flex flex-col shadow-lg w-auto rounded-lg h-auto bg-white pb-4 my-5 overflow-hidden border border-neutral-200">
       <Image
         src={props.src}
         alt={'card-landing'}
-        width={325}
-        height={208}
-        loading={'lazy'}
+        width={0}
+        height={0}
         priority={false}
-        className="w-auto h-[208px] pt-4 px-4 object-cover"
+        className="w-full h-auto object-cover"
       />
       <div className="flex flex-col p-[17px]">
         <div className="flex flex-col gap-y-4">
-          <p className="w-fit text-xs px-2 py-1 text-center rounded-md bg-blue-base text-white ">
+          <p className="w-fit text-xs px-2 py-1 text-center rounded-md bg-orange-base text-white ">
             {props.tag}
           </p>
           <h1 className="text-black font-semibold text-[20px] mb-2">
@@ -30,12 +29,12 @@ export const ChoiceProgramCard: FC<TChoiceProgramCardProps> = (
         <Link
           href={props.link}
           target="_blank"
-          className="text-blue-base border-2 border-blue-base bg-transparent py-3 px-3 text-lg font-semibold rounded-lg flex justify-between items-center"
+          className="bg-blue-base py-2 px-4 text-white text-base font-semibold rounded-md flex justify-between items-center hover:bg-blue-base/90"
         >
           Telusuri Program{' '}
-          <Image src="icons/right-arrow.svg" alt="" height={16} width={16} />{' '}
+          <FaArrowRight className="text-white text-[20px] ml-2" />
         </Link>
       </div>
-    </section>
+    </div>
   );
 };

@@ -2,7 +2,7 @@ import Image from 'next/image';
 
 const GlimpseSection = () => {
   return (
-    <section className="bg-blue-base w-full mt-20 text-white 2xl:px-8 px-16 py-5 lg:py-10">
+    <section className="bg-blue-base w-full mt-20 text-white px-8 md:px-16 2xl:px-8 py-5 lg:py-10">
       <div className="lg:flex mx-auto max-w-[1440px]">
         <div className="w-full lg:w-1/2 py-5 lg:py-20">
           <h1 className="text-4xl font-bold">

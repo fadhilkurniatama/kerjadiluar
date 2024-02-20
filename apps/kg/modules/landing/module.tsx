@@ -17,7 +17,6 @@ export const LandingPageModules: FC = () => {
   return (
     <>
       <HeroSection />
-      {/* <FeatureSection /> */}
       <ProgramSection />
       <BannerSection />
       <GlimpseSection />

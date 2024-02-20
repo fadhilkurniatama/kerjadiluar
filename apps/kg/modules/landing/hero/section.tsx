@@ -15,8 +15,8 @@ const HeroSection: FC = () => {
           priority={true}
         />
         <div className="max-w-[1440px] mx-auto relative">
-          <div className="pt-4 px-8 pb-12 2xl:pb-20 2xl:px-0">
-            <div className="flex flex-wrap">
+          <div className="pt-12 md:pt-4 px-8 pb-12 2xl:pb-20 2xl:px-0">
+            <div className="flex flex-col md:flex-row">
               <div className="w-full md:w-1/2 self-center px-6 2xl:px-0">
                 <h1 className="w-full xl:min-w-[720px] md:text-[44px] md:leading-[54px] text-center md:text-start text-white text-2xl font-bold leading-[34px]">
                   Pendidikan Berkualitas Tanpa Biaya
@@ -44,10 +44,9 @@ const HeroSection: FC = () => {
                   width={0}
                   height={0}
                   src="/images/hero-image-1.png"
-                  sizes="100vw"
                   alt="hero section"
-                  priority
-                  style={{ width: '500px', height: 'auto' }}
+                  layout="responsive"
+                  quality={100}
                 />
               </div>
             </div>

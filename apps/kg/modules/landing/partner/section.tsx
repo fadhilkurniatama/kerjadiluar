@@ -56,7 +56,7 @@ const PartnerSection = () => {
   }, []);
 
   return (
-    <section className="lg:flex flex-col sm:px-8 text-center max-w-[1440px] mx-auto w-full my-12">
+    <section className="lg:flex flex-col px-8 d:px-16 text-center max-w-[1440px] mx-auto w-full my-12">
       <h1 className="font-bold text-[36px] leading-none mb-8">
         Mitra <span className="text-red-base">Kampus Kami</span>
       </h1>

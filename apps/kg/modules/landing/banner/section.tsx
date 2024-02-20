@@ -1,20 +1,19 @@
 'use client';
 
-import { ChoiceBannerCard } from '../../../components/landing-page/card-banner';
-import React, { FC } from 'react';
+import { FC } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
+import { ChoiceBannerCard } from '../../../components/landing-page/card-banner';
 import { ContentCardBanner } from './constant';
 // Import Swiper styles
 import 'swiper/css';
-import 'swiper/css/pagination';
 import 'swiper/css/navigation';
+import 'swiper/css/pagination';
 
 import { Autoplay } from 'swiper/modules';
-import Image from 'next/image';
 
 const BannerSection: FC = () => {
   return (
-    <section className="flex flex-col py-10 w-full px-2 md:px-8 justify-center">
+    <section className="flex flex-col py-4 md:py-10 w-full px-8 justify-center">
       <div className="">
         <Swiper
           slidesPerView={1}

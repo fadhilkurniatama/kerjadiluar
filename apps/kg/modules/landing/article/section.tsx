@@ -15,13 +15,10 @@ const ArticleSection = () => {
   };
 
   return (
-    <section className="lg:flex flex-col gap-y-[20px] max-w-[1440px] mx-auto px-12 2xl:px-0 my-20">
+    <section className="lg:flex flex-col gap-y-[20px] max-w-[1440px] mx-auto px-4 md:px-12 2xl:px-0 my-20">
       <div className="py-10 relative">
         <div className="relative z-10">
           <h1 className="font-bold text-4xl text-center">Sekilas Ilmu</h1>
-          <p className="font-medium text-xl text-center ">
-            Informasi untuk membantu karirmu
-          </p>
         </div>
         <Image
           src="/images/article-stars.png"

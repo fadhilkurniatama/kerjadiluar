@@ -11,7 +11,7 @@ import SubPoint from '../program/sub-point';
 const AdvantageSection: FC = () => {
   return (
     <section className="w-full lg:flex px-12 2xl:px-0 py-16 max-w-[1440px] mx-auto items-start gap-2">
-      <div className="w-2/3 py-5 md:flex md:justify-center lg:justify-between">
+      <div className="w-full lg:w-2/3 py-5 flex justify-center lg:justify-between">
         <Image
           width={500}
           height={500}
@@ -32,10 +32,10 @@ const AdvantageSection: FC = () => {
           <p className="text-md text-neutral-600 lg:my-4 my-2 text-center lg:text-start">
             Ada banyak kategori pelatihan terlaris yang ada di Kampus Gratis
           </p>
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-4">
             <div className="">
               <p className="font-bold">IT</p>
-              <div className="grid grid-cols-4">
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
                 {ITProgram.map((item, index) => (
                   <SubPoint key={index} title={item} />
                 ))}
@@ -43,7 +43,7 @@ const AdvantageSection: FC = () => {
             </div>
             <div className="">
               <p className="font-bold">Management</p>
-              <div className="grid grid-cols-2">
+              <div className="grid grid-cols-1 md:grid-cols-2">
                 {ManagementProgram.map((item, index) => (
                   <SubPoint key={index} title={item} />
                 ))}
@@ -51,7 +51,7 @@ const AdvantageSection: FC = () => {
             </div>
             <div className="">
               <p className="font-bold">Content</p>
-              <div className="grid grid-cols-2">
+              <div className="grid grid-cols-1 md:grid-cols-2">
                 {ContentProgram.map((item, index) => (
                   <SubPoint key={index} title={item} />
                 ))}
@@ -59,7 +59,7 @@ const AdvantageSection: FC = () => {
             </div>
             <div className="">
               <p className="font-bold">Virtual Reality & Game</p>
-              <div className="grid grid-cols-2">
+              <div className="grid grid-cols-1 md:grid-cols-2">
                 {VirtualProgram.map((item, index) => (
                   <SubPoint key={index} title={item} />
                 ))}

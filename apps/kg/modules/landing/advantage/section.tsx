@@ -10,7 +10,7 @@ import SubPoint from '../program/sub-point';
 
 const AdvantageSection: FC = () => {
   return (
-    <section className="w-full lg:flex px-16 2xl:px-0 py-16 max-w-[1440px] mx-auto items-start gap-2">
+    <section className="w-full lg:flex px-12 2xl:px-0 py-16 max-w-[1440px] mx-auto items-start gap-2">
       <div className="w-2/3 py-5 md:flex md:justify-center lg:justify-between">
         <Image
           width={500}

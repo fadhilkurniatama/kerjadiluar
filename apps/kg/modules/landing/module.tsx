@@ -23,10 +23,10 @@ export const LandingPageModules: FC = () => {
       <GlimpseSection />
       <AdvantageSection />
       <FacultySection />
+      <InvitationSection />
       <TestimonySection />
       <PartnerSection />
       <ArticleSection />
-      <InvitationSection />
       <LayoutFooter />
     </>
   );

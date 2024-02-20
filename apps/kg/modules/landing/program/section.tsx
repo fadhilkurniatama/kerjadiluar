@@ -44,7 +44,7 @@ const ProgramSection = () => {
   return (
     <section className="lg:flex flex-col pt-20 px-16 2xl:px-0 w-full max-w-[1440px] mx-auto pb-8 relative">
       <h1 className="text-blue-base font-bold text-[36px] leading-none lg:w-[329px]">
-        Program Kami
+        Program <span className="text-orange-base">Kampus Gratis</span>
       </h1>
 
       <div className="sm:flex justify-center items-center lg:w-full relative w-full">

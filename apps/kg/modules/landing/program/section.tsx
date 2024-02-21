@@ -14,7 +14,7 @@ import { FaCircleChevronLeft, FaCircleChevronRight } from 'react-icons/fa6';
 import { Autoplay } from 'swiper/modules';
 
 const ProgramSection = () => {
-  const [screenWidth, setScreenWidth] = useState(1);
+  const [screenWidth, setScreenWidth] = useState(5);
   const swiperRef = useRef<SwiperType>();
 
   useEffect(() => {

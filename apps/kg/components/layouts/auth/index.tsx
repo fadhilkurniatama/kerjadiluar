@@ -1,17 +1,16 @@
 'use client';
 
 import Image from 'next/image';
-import { FC, ReactElement, useEffect, useState } from 'react';
+import { FC, ReactElement, Suspense, useEffect, useState } from 'react';
 
-// Import Swiper React components
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-// Import Swiper styles
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import './index.css';
 
+import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 import Link from 'next/link';
 import { Autoplay, Pagination } from 'swiper/modules';
 import { TAuthLayoutProps } from '../../../types/layouts';
@@ -48,46 +47,48 @@ const SliderLayout: FC = () => {
           alt="Logo"
         />
       </Link>
-      <Swiper
-        initialSlide={0}
-        spaceBetween={30}
-        centeredSlides={true}
-        autoplay={{
-          delay: 3000,
-          disableOnInteraction: false,
-        }}
-        pagination={{
-          clickable: true,
-        }}
-        modules={[Autoplay, Pagination]}
-        className="flex justify-center gap-3 mt-6 items-center min-h-fit"
-      >
-        {slides.map((item, i) => (
-          <SwiperSlide key={i} className="flex justify-center">
-            <figure className="flex justify-center h-[300px]">
-              <Image
-                src={item.src}
-                width={300}
-                height={300}
-                loading="eager"
-                priority
-                alt="Auth"
-                className="transition-all max-w-[300px]s"
-              />
-            </figure>
-            <section className="min-h-[120px] w-full px-14 text-center mb-4">
-              <div className="text-[#171717] text-[22px]  font-[700]">
-                {item.title}
-              </div>
-              <div className="w-full flex justify-center">
-                <p className="text-[#737373] text-[13px] font-[500] max-w-[350px]">
-                  {item.description}
-                </p>
-              </div>
-            </section>
-          </SwiperSlide>
-        ))}
-      </Swiper>
+      <Suspense fallback={<LoadingSpinner />}>
+        <Swiper
+          initialSlide={0}
+          spaceBetween={30}
+          centeredSlides={true}
+          autoplay={{
+            delay: 3000,
+            disableOnInteraction: false,
+          }}
+          pagination={{
+            clickable: true,
+          }}
+          modules={[Autoplay, Pagination]}
+          className="flex justify-center gap-3 mt-6 items-center"
+        >
+          {slides.map((item, i) => (
+            <SwiperSlide key={i} className="flex justify-center">
+              <figure className="flex justify-center h-[300px]">
+                <Image
+                  src={item.src}
+                  width={300}
+                  height={300}
+                  loading="eager"
+                  priority
+                  alt="Auth"
+                  className="transition-all max-w-[300px]s"
+                />
+              </figure>
+              <section className="min-h-[120px] w-full px-14 text-center mb-4">
+                <div className="text-[#171717] text-[22px]  font-[700]">
+                  {item.title}
+                </div>
+                <div className="w-full flex justify-center">
+                  <p className="text-[#737373] text-[13px] font-[500] max-w-[350px]">
+                    {item.description}
+                  </p>
+                </div>
+              </section>
+            </SwiperSlide>
+          ))}
+        </Swiper>
+      </Suspense>
     </div>
   );
 };

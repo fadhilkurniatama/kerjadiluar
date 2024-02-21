@@ -1,14 +1,13 @@
 'use client';
 
-import { FC, ReactElement } from 'react';
-import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js';
-import { Doughnut } from 'react-chartjs-2';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { quizTempData, resultQuiz } from '../../../../utils/quizFunction';
-import { TQuizScoreItem } from '../../../../types/quiz';
+import { ArcElement, Chart as ChartJS, Legend, Tooltip } from 'chart.js';
 import Link from 'next/link';
-import { DetailCard } from './DetailCard';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { FC, ReactElement } from 'react';
+import { Doughnut } from 'react-chartjs-2';
 import { useGetQuizScoreById } from '../../../../hooks/mystudy/quiz/hook';
+import { TQuizScoreItem } from '../../../../types/quiz';
+import { DetailCard } from './DetailCard';
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 type Props = {
@@ -26,7 +25,7 @@ export const QuizScoreModule: FC<Props> = ({ id }): ReactElement => {
   const searchParams = useSearchParams();
 
   const totalQuestion = searchParams.get('total_question');
-  const riwayatPath = pathname.replace('nilai-quiz', 'riwayat-quiz');
+  const riwayatPath = pathname.replace('mulai/nilai-quiz', 'riwayat-quiz');
   const mulaiPath = pathname.replace('/nilai-quiz', '');
   function convertNumberToTens(num: number): number {
     const tens = (num / dataQuizScores?.total_question) * 100;

@@ -1,6 +1,6 @@
 'use client';
 import { Tab } from '@headlessui/react';
-import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
+import { Button } from '@kampus-gratis/components/atoms';
 import { useStudyPlanCardStatus } from 'apps/kg/hooks/rencana-studi/hooks';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
@@ -120,20 +120,14 @@ export const RencanaStudiModule = () => {
                       ))}
                     </Tab.Panel>
                     <Tab.Panel className="flex flex-col gap-8">
-                      {getStudyPlanLoading ? (
-                        <LoadingSpinner />
-                      ) : (
-                        <>
-                          {semesterList.map((smt, i) => (
-                            <SubjectSection
-                              key={i}
-                              deb={deb}
-                              smt={smt}
-                              type="GROUP"
-                            />
-                          ))}
-                        </>
-                      )}
+                      {semesterList.map((smt, i) => (
+                        <SubjectSection
+                          key={i}
+                          deb={deb}
+                          smt={smt}
+                          type="GROUP"
+                        />
+                      ))}
                     </Tab.Panel>
                   </Tab.Panels>
                 </Tab.Group>

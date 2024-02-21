@@ -15,7 +15,7 @@ const LoginPages: NextPage = async () => {
   const session = await getServerSession(authOptions);
 
   if (session) {
-    redirect('/administration');
+    redirect('/beranda');
   }
 
   return <LoginModule />;

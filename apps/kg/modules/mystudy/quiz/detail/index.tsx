@@ -1,5 +1,6 @@
 'use client';
 
+import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useParams, usePathname } from 'next/navigation';
@@ -8,13 +9,17 @@ import { TQuizDescItem } from '../../../../types/quiz';
 
 export const QuizDetailModule = () => {
   const { subjectId, sessionId, quizId } = useParams();
-  const { data } = useGetQuizDescById(
+  const { data, isLoading } = useGetQuizDescById(
     subjectId as string,
     sessionId as string,
     quizId as string
   );
   const pathname = usePathname();
   const quizDesc: TQuizDescItem = data?.data?.quiz;
+
+  if (isLoading) {
+    return <LoadingSpinner />;
+  }
 
   return (
     <div className="flex flex-col items-center gap-y-4 min-h-[calc(100vh-192px)] h-full mt-8">
@@ -91,7 +96,10 @@ export const QuizDetailModule = () => {
 
             {quizDesc?.remaining_attempts === 0 && (
               <button
-                disabled={quizDesc?.remaining_attempts === 0}
+                disabled={
+                  quizDesc?.remaining_attempts === 0 ||
+                  quizDesc?.total_questions === 0
+                }
                 className="w-full h-[42px] lg:w-[328px] lg:h-[48px] text-[16px] font-medium bg-neutral-400 text-white  flex gap-x-2 rounded justify-center items-center hover:opacity-75 duration-200"
               >
                 Mulai Quiz (Sisa {quizDesc?.remaining_attempts})
@@ -100,7 +108,7 @@ export const QuizDetailModule = () => {
 
             {quizDesc?.remaining_attempts < 20 && (
               <Link
-                href={`${pathname}/mulai/riwayat-quiz?total_question=${quizDesc?.total_questions}`}
+                href={`${pathname}/riwayat-quiz?total_question=${quizDesc?.total_questions}`}
               >
                 <button className="w-full h-[42px] lg:w-[328px] lg:h-[48px] text-[16px] font-medium border-2 border-[#106FA4] text-[#106FA4] flex gap-x-2 rounded justify-center items-center hover:opacity-75 duration-200">
                   Lihat Riwayat

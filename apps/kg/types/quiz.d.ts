@@ -144,6 +144,7 @@ export type DetailCardProps = {
 
 export type TQuizHistoryData = {
   id: string;
+  index: number;
   timestamp_taken: string;
   score: number;
   correct: number;

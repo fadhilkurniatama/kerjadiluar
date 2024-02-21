@@ -1,11 +1,11 @@
 'use client';
 
-import { TQuizHistoryData } from '../../../../types/quiz';
-import { useGetQuizHistoryById } from '../../../../hooks/mystudy/quiz/hook';
-import { FC, ReactElement } from 'react';
-import { usePathname, useSearchParams } from 'next/navigation';
-import { HistoryCard } from './HistoryCard';
 import Link from 'next/link';
+import { usePathname, useSearchParams } from 'next/navigation';
+import { FC, ReactElement } from 'react';
+import { useGetQuizHistoryById } from '../../../../hooks/mystudy/quiz/hook';
+import { TQuizHistoryData } from '../../../../types/quiz';
+import { HistoryCard } from './HistoryCard';
 
 type Props = {
   id: string;
@@ -25,7 +25,11 @@ export const QuizHistoryModule: FC<Props> = ({ id }): ReactElement => {
     <div className="w-[90%] md:w-[85%] min-h-screen mx-auto my-20">
       <section className="grid grid-cols-1 gap-10 lg:grid-cols-2">
         {dataQuizHistories?.map((historyData, index) => (
-          <HistoryCard key={index} dataQuizHistory={historyData} />
+          <HistoryCard
+            key={index}
+            dataQuizHistory={historyData}
+            index={index}
+          />
         ))}
       </section>
       <div className="w-full flex justify-center mt-9">

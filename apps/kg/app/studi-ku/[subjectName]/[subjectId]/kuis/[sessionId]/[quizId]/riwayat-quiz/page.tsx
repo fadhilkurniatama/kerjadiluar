@@ -1,7 +1,7 @@
-import { LayoutHistoryQuiz } from '../../../../../../../../../modules/mystudy/quiz/riwayat/Layout';
-import { BaseLayout } from '../../../../../../../../../components/layouts/base/section';
 import { Metadata } from 'next';
-import FooterCredit from '../../../../../../../../../components/footer/footer-credit/footer-credit';
+import FooterCredit from '../../../../../../../../components/footer/footer-credit/footer-credit';
+import { BaseLayout } from '../../../../../../../../components/layouts/base/section';
+import { LayoutHistoryQuiz } from '../../../../../../../../modules/mystudy/quiz/riwayat/Layout';
 
 type TParams = {
   params: {

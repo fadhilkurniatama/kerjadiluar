@@ -4,7 +4,8 @@ import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { TQuizData } from 'apps/kg/types/quiz';
 import Link from 'next/link';
 import { useParams, usePathname } from 'next/navigation';
-import { FaHourglassStart } from 'react-icons/fa6';
+import { FaCheckCircle } from 'react-icons/fa';
+import { FaRegClock } from 'react-icons/fa6';
 import { MdOutlineAccessTimeFilled } from 'react-icons/md';
 import { useGetQuizList } from '../../../hooks/mystudy/quiz/hook';
 
@@ -38,11 +39,21 @@ export const QuizModule = () => {
               href={`${pathname}/${quiz?.id}`}
               className="relative flex auto p-4 m-2 lg:m-0 flex-col bg-white shadow-lg text-start rounded-lg"
             >
-              {quiz?.progress.status === 'ONGOING' && (
-                <div className="absolute top-7 right-7 w-5 h-5">
-                  <FaHourglassStart size={18} className="text-yellow-600" />
+              {quiz?.progress.status === 'ONGOING' ? (
+                <div className="absolute top-7 right-7 bg-blue-base px-4 py-2 rounded-full uppercase text-xs text-white font-bold select-none flex items-center gap-1.5">
+                  <span>
+                    <FaRegClock size={14} />
+                  </span>
+                  {quiz?.progress.status}
                 </div>
-              )}
+              ) : quiz?.progress.status === 'FINISHED' ? (
+                <div className="absolute top-7 right-7 bg-success-base px-4 py-2 rounded-full uppercase text-xs text-white font-bold select-none flex items-center gap-1.5">
+                  <span>
+                    <FaCheckCircle size={14} />
+                  </span>
+                  {quiz?.progress.status}
+                </div>
+              ) : null}
               <div className="flex flex-col p-4">
                 <h1 className="font-bold text-xl">{quiz?.title}</h1>
 

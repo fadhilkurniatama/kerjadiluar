@@ -1,12 +1,13 @@
 import Link from 'next/link';
-import { TQuizHistoryData } from '../../../../types/quiz';
 import { usePathname } from 'next/navigation';
 import { FC, ReactElement } from 'react';
+import { TQuizHistoryData } from '../../../../types/quiz';
 import { DetailCard } from '../score/DetailCard';
 
 export const HistoryCard: FC<{
   dataQuizHistory: TQuizHistoryData;
-}> = ({ dataQuizHistory }): ReactElement => {
+  index: number;
+}> = ({ dataQuizHistory, index }): ReactElement => {
   const pathname = usePathname();
   function changeFormatByDate(iso: string): string {
     const date = new Date(iso);
@@ -47,12 +48,11 @@ export const HistoryCard: FC<{
 
   return (
     <section className="bg-white shadow-sm rounded-md px-5 py-4 w-full">
-      <section className="flex justify-between text-xs">
-        <div className="flex flex-col md:flex-row md:gap-x-1 font-bold">
-          <h1>Percobaan</h1>
-          <p>Pertama</p>
+      <section className="flex justify-between">
+        <div className="font-bold">
+          <h1>Percobaan {index + 1}</h1>
         </div>
-        <div>
+        <div className="text-xs">
           <p className="mb-1">{dateFormatted}</p>
           <p className="lg:text-end">{timeFormatted}</p>
         </div>

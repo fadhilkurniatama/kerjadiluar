@@ -4,6 +4,7 @@ import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { TQuizData } from 'apps/kg/types/quiz';
 import Link from 'next/link';
 import { useParams, usePathname } from 'next/navigation';
+import { FaCheckCircle } from 'react-icons/fa';
 import { FaRegClock } from 'react-icons/fa6';
 import { MdOutlineAccessTimeFilled } from 'react-icons/md';
 import { useGetQuizList } from '../../../hooks/mystudy/quiz/hook';
@@ -47,6 +48,9 @@ export const QuizModule = () => {
                 </div>
               ) : quiz?.progress.status === 'FINISHED' ? (
                 <div className="absolute top-7 right-7 bg-success-base px-4 py-2 rounded-full uppercase text-xs text-white font-bold select-none flex items-center gap-1.5">
+                  <span>
+                    <FaCheckCircle size={14} />
+                  </span>
                   {quiz?.progress.status}
                 </div>
               ) : null}

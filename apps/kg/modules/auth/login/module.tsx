@@ -64,7 +64,7 @@ export const LoginModule: FC = () => {
       }
 
       if (response?.ok && response?.url !== null) {
-        router.push('/administrasi');
+        router.push('/beranda');
       } else {
         setError(response?.error);
       }

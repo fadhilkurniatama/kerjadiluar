@@ -1,5 +1,6 @@
 'use client';
 
+import { redirect } from 'next/navigation';
 import { FC, useEffect, useState } from 'react';
 import { useGetAllAdministration } from '../../hooks/administration/hook';
 import { useDashboardData, useGetDashboard } from '../../hooks/dashboard/hook';
@@ -14,7 +15,7 @@ export const DashboardModule: FC = () => {
   const { data } = useGetDashboard();
   const { data: getAdministration } = useGetAllAdministration();
 
-  const biodata = getAdministration?.data?.details.status;
+  const statusAdministration = getAdministration?.data?.details.status;
 
   const { setDashboardData } = useDashboardData();
 
@@ -22,13 +23,13 @@ export const DashboardModule: FC = () => {
     if (data) {
       setDashboardData(data?.data as TDashboardItem);
     }
-  }, [data, setDashboardData, biodata]);
+  }, [data, setDashboardData]);
 
   useEffect(() => {
-    if (biodata === 'NOT_SUBMITTED') {
-      setIsOpen(true);
+    if (statusAdministration === 'NOT_SUBMITTED') {
+      redirect('/administrasi');
     }
-  }, [biodata]);
+  }, [statusAdministration]);
 
   return (
     <>

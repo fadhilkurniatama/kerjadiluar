@@ -1,7 +1,6 @@
 import { Metadata } from 'next';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import 'swiper/css';
 import Provider from '../context/provider';
 import './global.css';
 import { openGraphImage } from './image-metadata';

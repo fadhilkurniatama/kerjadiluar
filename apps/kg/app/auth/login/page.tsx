@@ -1,8 +1,9 @@
-import { LoginModule } from '../../../modules/auth/login/module';
 import { Metadata, NextPage } from 'next';
-import { authOptions } from '../../api/auth/[...nextauth]/options';
 import { getServerSession } from 'next-auth';
 import { redirect } from 'next/navigation';
+import 'swiper/css';
+import { LoginModule } from '../../../modules/auth/login/module';
+import { authOptions } from '../../api/auth/[...nextauth]/options';
 
 export const metadata: Metadata = {
   title: 'Kampus Gratis - Login',
@@ -14,7 +15,7 @@ const LoginPages: NextPage = async () => {
   const session = await getServerSession(authOptions);
 
   if (session) {
-    redirect('/beranda');
+    redirect('/administration');
   }
 
   return <LoginModule />;

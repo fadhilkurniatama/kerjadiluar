@@ -49,7 +49,7 @@ export const TopNav: FC<TNavbarProps> = ({
               priority
             />
           </Link>
-          <div className="absolute top-0 right-0 font-bold text-[10px] text-white px-2 py-0.5 rounded-full bg-warning-base -translate-y-3.5 select-none">
+          <div className="absolute top-0 right-0 font-bold text-[9px] text-white px-2 py-[1px] rounded-full bg-warning-base -translate-y-2 translate-x-10 select-none">
             <span>BETA</span>
           </div>
         </div>

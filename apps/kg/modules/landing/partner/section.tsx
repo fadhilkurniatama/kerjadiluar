@@ -28,7 +28,7 @@ const PartnerSection = () => {
     Partner7,
     Partner8,
   ];
-  const [screenWidth, setScreenWidth] = useState(1);
+  const [screenWidth, setScreenWidth] = useState(5);
 
   useEffect(() => {
     const handleResize = () => {

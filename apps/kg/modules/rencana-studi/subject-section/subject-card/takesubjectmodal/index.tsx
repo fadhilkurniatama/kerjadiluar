@@ -43,7 +43,7 @@ export default function TakeSubjectModal({
                   as="h3"
                   className="text-lg font-semibold leading-6 text-gray-900 mb-3 mt-2"
                 >
-                  Apakah Anda yakin ingin mengajukan Mata Kuliah ini ?
+                  Apakah Anda yakin ingin mengikuti bootcamp ini ?
                 </Dialog.Title>
                 <p className="text-sm text-gray-500">
                   Cek kembali pengajuan dengan benar!
@@ -52,14 +52,14 @@ export default function TakeSubjectModal({
                   <button
                     type="button"
                     onClick={closeModal}
-                    className="text-primary-500 px-5 py-2 bg-white rounded-md border-2 border-primary-500 border-solid"
+                    className="text-primary-500 px-5 py-1.5 bg-white rounded-md border-2 border-primary-500 border-solid"
                   >
                     Batal
                   </button>
                   <button
                     type="button"
                     onClick={handleClick}
-                    className="text-white px-5 py-2 bg-primary-500 rounded-md border-2 border-transparent border-solid"
+                    className="text-white px-5 py-2 bg-primary-500 rounded-md"
                   >
                     Ajukan
                   </button>

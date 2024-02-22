@@ -106,7 +106,7 @@ export const SubjectCard: React.FC<DataCard> = ({
   };
 
   return (
-    <div className="bg-white border border-gray-200 rounded-xl shadow-lg flex flex-col justify-between min-w-[300px] max-w-[300px]">
+    <div className="bg-white border border-gray-200 rounded-xl shadow-lg flex flex-col justify-between min-w-[300px] xl:max-w-[300px]">
       <div className="w-full p-4 relative">
         <Image
           src={thumbnail}

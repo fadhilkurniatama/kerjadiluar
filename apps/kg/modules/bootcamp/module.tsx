@@ -18,12 +18,10 @@ export default function BootcampModule() {
     100
   );
 
-  console.log(data);
-
   return (
-    <section className="py-1 bg-[#FAFAFA] px-6 md:px-14 lg:px-16 scroll-smooth	">
-      <main className="max-w-[1440px] mx-auto py-4 bg-white rounded-lg px-6">
-        <div className="my-6">
+    <section className="py-1 bg-[#FAFAFA] px-6 md:px-14 lg:px-16">
+      <main className="max-w-[1440px] mx-auto py-4 bg-white rounded-lg px-2 md:px-6">
+        <div className="my-20">
           <h1 className="text-5xl font-bold text-blue-base text-center">
             Program Bootcamp
           </h1>
@@ -64,11 +62,14 @@ export default function BootcampModule() {
         </div>
         <div className="" id="bootcamp">
           <div className="mb-8">
-            <h2 className="text-5xl font-bold text-blue-base text-center mt-24">
-              Daftar {data?.meta?.total_data} Bootcamp
+            <h2 className="text-3xl font-bold text-blue-base text-center mt-24">
+              Daftar Bootcamp
             </h2>
+            <p className="text-lg text-gray-500 text-center mt-2">
+              Temukan bootcamp yang sesuai dengan minat dan kebutuhan Anda.
+            </p>
           </div>
-          <div className="flex mt-2 gap-5 w-full flex-wrap justify-between">
+          <div className="flex flex-wrap justify-center lg:justify-between sm:gap-4 px-4 sm:px-0 gap-8">
             {data?.data
               .sort((a: TSubject, b: TSubject) =>
                 a.is_available === b.is_available ? 0 : a.is_available ? -1 : 1

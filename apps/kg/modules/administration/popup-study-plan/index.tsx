@@ -36,7 +36,7 @@ export default function PopupStudyPlan({
               router.push('/rencana-studi');
             }}
           >
-            Ambil Rencana Studi
+            Ambil Judul Bootcamp
           </Button>
         </div>
       </div>

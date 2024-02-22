@@ -1,6 +1,8 @@
 import { Button } from '@kampus-gratis/components/atoms';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import React, { useEffect, useMemo } from 'react';
+import Skeleton from 'react-loading-skeleton';
+import 'react-loading-skeleton/dist/skeleton.css';
 import { useGetFilter } from '../../../hooks/rencana-studi/hooks';
 
 const Filter = () => {
@@ -20,7 +22,7 @@ const Filter = () => {
     level: null as number | null,
   });
 
-  const { data } = useGetFilter();
+  const { data, isLoading } = useGetFilter();
 
   const onFilterClear = () => {
     setFilter((prev) => ({
@@ -92,107 +94,127 @@ const Filter = () => {
         <div className="border-b border-gray-200 pb-5">
           <p className="text-sm font-medium mb-3">Fakultas</p>
           <section className="flex flex-wrap gap-2">
-            {data?.data?.faculties.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                className={`flex px-2 py-3 gap-2 text-sm items-center leading-none rounded-md ${
-                  filter.faculty_id === item.id
-                    ? 'bg-blue-500 text-white'
-                    : 'border border-gray-500 text-gray-500 hover:bg-gray-200'
-                }
+            {isLoading ? (
+              <Skeleton height={22} width={180} className="!rounded-xl" />
+            ) : (
+              data?.data?.faculties.map((item) => (
+                <Button
+                  key={item.id}
+                  type="button"
+                  className={`flex px-2 py-3 gap-2 text-sm items-center leading-none rounded-md ${
+                    filter.faculty_id === item.id
+                      ? 'bg-blue-500 text-white'
+                      : 'border border-gray-500 text-gray-500 hover:bg-gray-200'
+                  }
             ${
               filter.faculty_id !== item.id && 'border-gray-500 text-gray-500'
             } `}
-                onClick={() => onFilterFaculties(item.id)}
-              >
-                {item.name}
-              </Button>
-            ))}
+                  onClick={() => onFilterFaculties(item.id)}
+                >
+                  {item.name}
+                </Button>
+              ))
+            )}
           </section>
         </div>
 
         <div className="border-b border-gray-200 pb-5">
           <p className="text-sm font-medium mb-3">Program Studi</p>
           <section className="flex flex-wrap gap-2">
-            {data?.data?.majors.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                className={`flex px-2 py-3 gap-2 text-sm items-center leading-none rounded-md ${
-                  filter.major_id === item.id
-                    ? 'bg-blue-500 text-white'
-                    : 'border border-gray-500 text-gray-500 hover:bg-gray-200'
-                }
+            {isLoading ? (
+              <Skeleton height={22} width={180} className="!rounded-xl" />
+            ) : (
+              data?.data?.majors.map((item) => (
+                <Button
+                  key={item.id}
+                  type="button"
+                  className={`flex px-2 py-3 gap-2 text-sm items-center leading-none rounded-md ${
+                    filter.major_id === item.id
+                      ? 'bg-blue-500 text-white'
+                      : 'border border-gray-500 text-gray-500 hover:bg-gray-200'
+                  }
            ${filter.major_id !== item.id && 'border-gray-500 text-gray-500'} `}
-                onClick={() => onFilterMajors(item.id)}
-              >
-                {item.name}
-              </Button>
-            ))}
+                  onClick={() => onFilterMajors(item.id)}
+                >
+                  {item.name}
+                </Button>
+              ))
+            )}
           </section>
         </div>
 
         <div className="border-b border-gray-200 pb-5">
           <p className="text-sm font-medium mb-3">Semester</p>
           <section className="flex flex-wrap gap-2">
-            {data?.data?.semesters.map((item) => (
-              <Button
-                key={item}
-                type="button"
-                className={`flex px-2 py-3 gap-2 text-sm items-center leading-none rounded-md ${
-                  filter.semester === item
-                    ? 'bg-blue-500 text-white'
-                    : 'border border-gray-500 text-gray-500 hover:bg-gray-200'
-                }
+            {isLoading ? (
+              <Skeleton height={22} width={180} className="!rounded-xl" />
+            ) : (
+              data?.data?.semesters.map((item) => (
+                <Button
+                  key={item}
+                  type="button"
+                  className={`flex px-2 py-3 gap-2 text-sm items-center leading-none rounded-md ${
+                    filter.semester === item
+                      ? 'bg-blue-500 text-white'
+                      : 'border border-gray-500 text-gray-500 hover:bg-gray-200'
+                  }
            ${filter.semester !== item && 'border-gray-500 text-gray-500'} `}
-                onClick={() => onFilterSemesters(item)}
-              >
-                Semester {item}
-              </Button>
-            ))}
+                  onClick={() => onFilterSemesters(item)}
+                >
+                  Semester {item}
+                </Button>
+              ))
+            )}
           </section>
         </div>
 
         <div className="border-b border-gray-200 pb-5">
           <p className="text-sm font-medium mb-3">SKS</p>
           <section className="flex flex-wrap gap-2">
-            {data?.data?.credits.map((item) => (
-              <Button
-                key={item}
-                type="button"
-                className={`flex px-2 py-3 gap-2 text-sm items-center leading-none rounded-md ${
-                  filter.credit === item
-                    ? 'bg-blue-500 text-white'
-                    : 'border border-gray-500 text-gray-500 hover:bg-gray-200'
-                }
+            {isLoading ? (
+              <Skeleton height={22} width={180} className="!rounded-xl" />
+            ) : (
+              data?.data?.credits.map((item) => (
+                <Button
+                  key={item}
+                  type="button"
+                  className={`flex px-2 py-3 gap-2 text-sm items-center leading-none rounded-md ${
+                    filter.credit === item
+                      ? 'bg-blue-500 text-white'
+                      : 'border border-gray-500 text-gray-500 hover:bg-gray-200'
+                  }
            ${filter.credit !== item && 'border-gray-500 text-gray-500'} `}
-                onClick={() => onFilterCredits(item)}
-              >
-                {item} SKS
-              </Button>
-            ))}
+                  onClick={() => onFilterCredits(item)}
+                >
+                  {item} SKS
+                </Button>
+              ))
+            )}
           </section>
         </div>
 
         <div className="border-b border-gray-200 pb-5">
           <p className="text-sm font-medium mb-3">Tingkatan</p>
           <section className="flex flex-wrap gap-2">
-            {data?.data?.levels.map((item) => (
-              <Button
-                key={item}
-                type="button"
-                className={`flex px-2 py-3 gap-2 text-sm items-center leading-none rounded-md ${
-                  filter.level === item
-                    ? 'bg-blue-500 text-white'
-                    : 'border border-gray-500 text-gray-500 hover:bg-gray-200'
-                }
+            {isLoading ? (
+              <Skeleton height={22} width={180} className="!rounded-xl" />
+            ) : (
+              data?.data?.levels.map((item) => (
+                <Button
+                  key={item}
+                  type="button"
+                  className={`flex px-2 py-3 gap-2 text-sm items-center leading-none rounded-md ${
+                    filter.level === item
+                      ? 'bg-blue-500 text-white'
+                      : 'border border-gray-500 text-gray-500 hover:bg-gray-200'
+                  }
            ${filter.level !== item && 'border-gray-500 text-gray-500'} `}
-                onClick={() => onFilterLevels(item)}
-              >
-                Tingkatan {item}
-              </Button>
-            ))}
+                  onClick={() => onFilterLevels(item)}
+                >
+                  Tingkatan {item}
+                </Button>
+              ))
+            )}
           </section>
         </div>
 

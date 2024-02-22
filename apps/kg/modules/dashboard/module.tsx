@@ -1,5 +1,6 @@
 'use client';
 
+import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { redirect } from 'next/navigation';
 import { FC, useEffect, useState } from 'react';
 import { useGetAllAdministration } from '../../hooks/administration/hook';
@@ -12,12 +13,18 @@ import { SideBarSection } from './sidebar';
 export const DashboardModule: FC = () => {
   const [isOpen, setIsOpen] = useState(false);
 
+  const { data: getAdministration, isLoading } = useGetAllAdministration();
   const { data } = useGetDashboard();
-  const { data: getAdministration } = useGetAllAdministration();
 
   const statusAdministration = getAdministration?.data?.details.status;
 
   const { setDashboardData } = useDashboardData();
+
+  useEffect(() => {
+    if (statusAdministration === 'NOT_SUBMITTED') {
+      redirect('/administrasi');
+    }
+  }, [statusAdministration]);
 
   useEffect(() => {
     if (data) {
@@ -25,11 +32,9 @@ export const DashboardModule: FC = () => {
     }
   }, [data, setDashboardData]);
 
-  useEffect(() => {
-    if (statusAdministration === 'NOT_SUBMITTED') {
-      redirect('/administrasi');
-    }
-  }, [statusAdministration]);
+  if (isLoading) {
+    return <LoadingSpinner />;
+  }
 
   return (
     <>

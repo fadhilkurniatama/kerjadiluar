@@ -1,4 +1,5 @@
 import { Button } from '@kampus-gratis/components/atoms';
+import { useQueryClient } from '@tanstack/react-query';
 import { useTakeSubjectPlan } from 'apps/kg/hooks/rencana-studi/hooks';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -31,13 +32,14 @@ export default function CardBootcamp({
   brochure,
 }: CardBootcampProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const queryClient = useQueryClient();
   const { mutate } = useTakeSubjectPlan();
 
   const handleTakeSubject = () => {
     try {
       mutate(id as string, {
         onSuccess: () => {
-          toast.success('Berhasil Mengajukan Matakuliah', {
+          toast.success('Berhasil Mendaftar Bootcamp', {
             position: 'top-right',
             autoClose: 2000,
             hideProgressBar: false,
@@ -47,13 +49,14 @@ export default function CardBootcamp({
             progress: undefined,
             theme: 'light',
           });
+          queryClient.invalidateQueries(['get-all-subject']);
         },
         onError: (error) => {
           if (
             error.response?.data &&
             error.response?.data.message === 'Subject cannot be taken yet'
           ) {
-            toast.error('Kuliah Ini Belum Tersedia', {
+            toast.error('Bootcamp Ini Belum Tersedia', {
               position: 'top-right',
               autoClose: 2000,
               hideProgressBar: false,
@@ -67,7 +70,7 @@ export default function CardBootcamp({
             error.response?.data &&
             error.response?.data.message === 'You already enroll this Subject'
           ) {
-            toast.error('Kamu Telah Memilih Mata Kuliah Ini', {
+            toast.error('Kamu Telah Memilih Bootcamp Ini', {
               position: 'top-right',
               autoClose: 2000,
               hideProgressBar: false,
@@ -164,7 +167,7 @@ export default function CardBootcamp({
             className="inline-flex justify-center items-center w-full px-3 py-2 text-sm font-medium text-center text-white bg-primary-500 rounded-lg hover:bg-primary-600 focus:ring-4 focus:outline-none focus:ring-blue-300 disabled:bg-gray-300"
             onClick={() => setIsOpen(!isOpen)}
           >
-            Ambil
+            Daftar
           </Button>
         </div>
       </div>

@@ -61,7 +61,7 @@ export default function TakeSubjectModal({
                     onClick={handleClick}
                     className="text-white px-5 py-2 bg-primary-500 rounded-md"
                   >
-                    Ajukan
+                    Daftar
                   </button>
                 </div>
               </Dialog.Panel>

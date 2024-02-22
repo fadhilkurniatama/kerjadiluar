@@ -1,12 +1,10 @@
 'use client';
-import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { TSubject } from 'apps/kg/types/rencana-studi';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useMemo } from 'react';
-import {
-  useGetAllSubject,
-  useStudyPlanCardStatus,
-} from '../../../hooks/rencana-studi/hooks';
+import Skeleton from 'react-loading-skeleton';
+import 'react-loading-skeleton/dist/skeleton.css';
+import { useGetAllSubject } from '../../../hooks/rencana-studi/hooks';
 import { SubjectCard } from './subject-card';
 
 interface SubjectSectionProps {
@@ -19,7 +17,6 @@ export const SubjectSection = ({ deb, smt, type }: SubjectSectionProps) => {
   const searchParams = useSearchParams();
   const pathName = usePathname();
   const { replace } = useRouter();
-  const { setStudyPlanLoading } = useStudyPlanCardStatus();
 
   const params = useMemo(
     () => new URLSearchParams(searchParams),
@@ -50,33 +47,52 @@ export const SubjectSection = ({ deb, smt, type }: SubjectSectionProps) => {
     level,
     search,
     type,
-    10
+    100
   );
 
   if (isLoading) {
-    return <LoadingSpinner />;
+    return (
+      <div>
+        <Skeleton height={22} width={180} className="!rounded-xl" />
+        <Skeleton
+          height={250}
+          count={3}
+          containerClassName="flex mt-2 overflow-x-auto gap-2 w-full"
+          className="!rounded-xl"
+        />
+      </div>
+    );
   }
 
   return (
-    <div>
-      {data?.data && data.data.length > 0 && (
-        <h2 className="font-semibold">
-          {type == 'GROUP' ? 'Batch ' : 'Semester '}
-          {smt} - {data.data.length} Mata Kuliah
-        </h2>
-      )}
-      <div className="flex flex-col">
-        <div className="flex mt-2 overflow-x-auto gap-5">
-          {data &&
-            data?.data
-              .sort((a: TSubject, b: TSubject) =>
-                a.is_available === b.is_available ? 0 : a.is_available ? -1 : 1
-              )
-              .map((subject: TSubject, index: number) => (
-                <SubjectCard key={index} {...subject} />
-              ))}
+    <>
+      {data.data.length > 0 && (
+        <div>
+          <div>
+            {data.data.length > 0 && (
+              <h2 className="font-semibold">
+                {type == 'GROUP' ? 'Batch ' : 'Semester '}
+                {smt} - {data.meta.total_data} Mata Kuliah
+              </h2>
+            )}
+          </div>
+          <div className="flex flex-col">
+            <div className="flex mt-2 overflow-x-auto gap-5">
+              {data?.data
+                .sort((a: TSubject, b: TSubject) =>
+                  a.is_available === b.is_available
+                    ? 0
+                    : a.is_available
+                    ? -1
+                    : 1
+                )
+                .map((subject: TSubject, index: number) => (
+                  <SubjectCard key={index} {...subject} />
+                ))}
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
+      )}
+    </>
   );
 };

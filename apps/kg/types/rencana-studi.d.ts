@@ -39,7 +39,7 @@ export type TFilterData = {
   levels: number[];
 };
 
-export type TRencanaStudiResponse = TMetaResponse<TSubject>;
+export type TRencanaStudiResponse = TMetaResponseWithPagination<TSubject>;
 export type TStudyPlanFilter = TMetaResponseSingle<TFilterData>;
 
 export interface TDetailStudyPlan {

@@ -1,7 +1,6 @@
 'use client';
 import { Tab } from '@headlessui/react';
 import { Button } from '@kampus-gratis/components/atoms';
-import { useStudyPlanCardStatus } from 'apps/kg/hooks/rencana-studi/hooks';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
 import { AiOutlineSearch } from 'react-icons/ai';
@@ -17,7 +16,6 @@ export const RencanaStudiModule = () => {
   const [filterOpen, setFilterOpen] = useState(false);
   const [semesterList, setSemesterList] = useState<number[]>([]);
   const [deb, setDeb] = useState('');
-  const { getStudyPlanLoading } = useStudyPlanCardStatus();
 
   const searchParams = useSearchParams();
 

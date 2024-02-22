@@ -44,7 +44,7 @@ export default function BootcampModule() {
               target="_blank"
             >
               <Button
-                className="w-full bg-yellow-base text-white rounded-md font-semibold px-4 py-2"
+                className="w-full bg-yellow-base text-white rounded-lg font-semibold px-6 py-2.5"
                 type="button"
               >
                 Informasi Lanjut
@@ -52,7 +52,7 @@ export default function BootcampModule() {
             </Link>
             <Link href="#bootcamp">
               <Button
-                className="w-full bg-blue-base text-white rounded-md font-semibold px-4 py-2"
+                className="w-full bg-blue-base text-white rounded-lg font-semibold px-6 py-2.5"
                 type="button"
               >
                 Daftar Sekarang

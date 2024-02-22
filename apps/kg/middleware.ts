@@ -32,5 +32,6 @@ export const config = {
     '/penyaluran-kerja',
     '/konversi',
     '/konversi/:path*',
+    '/bootcamp'
   ],
 };

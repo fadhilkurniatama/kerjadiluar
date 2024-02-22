@@ -13,18 +13,15 @@ import { SideBarSection } from './sidebar';
 export const DashboardModule: FC = () => {
   const [isOpen, setIsOpen] = useState(false);
 
-  const { data: getAdministration, isLoading } = useGetAllAdministration();
-  const { data } = useGetDashboard();
+  const { data, isLoading: isLoadingDashboard } = useGetDashboard();
+  const { data: getAdministration, isLoading: isLoadingAdministration } =
+    useGetAllAdministration();
 
   const statusAdministration = getAdministration?.data?.details.status;
 
   const { setDashboardData } = useDashboardData();
 
-  useEffect(() => {
-    if (statusAdministration === 'NOT_SUBMITTED') {
-      redirect('/administrasi');
-    }
-  }, [statusAdministration]);
+  console.log(getAdministration);
 
   useEffect(() => {
     if (data) {
@@ -32,7 +29,16 @@ export const DashboardModule: FC = () => {
     }
   }, [data, setDashboardData]);
 
-  if (isLoading) {
+  useEffect(() => {
+    if (
+      statusAdministration === 'NOT_SUBMITTED' ||
+      getAdministration?.data?.details === undefined
+    ) {
+      redirect('/administrasi');
+    }
+  }, [statusAdministration]);
+
+  if (isLoadingDashboard || isLoadingAdministration) {
     return <LoadingSpinner />;
   }
 

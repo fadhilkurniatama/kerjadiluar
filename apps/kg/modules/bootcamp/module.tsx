@@ -1,6 +1,6 @@
 'use client';
 
-import { Button } from '@kampus-gratis/components/atoms';
+import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { useGetAllSubject } from 'apps/kg/hooks/rencana-studi/hooks';
 import { TSubject } from 'apps/kg/types/rencana-studi';
 import Link from 'next/link';
@@ -18,9 +18,13 @@ export default function BootcampModule() {
     100
   );
 
+  if (isLoading) {
+    return <LoadingSpinner />;
+  }
+
   return (
     <section className="py-1 bg-[#FAFAFA] px-6 md:px-14 lg:px-16">
-      <main className="max-w-[1440px] mx-auto py-4 bg-white rounded-lg px-2 md:px-6">
+      <main className="max-w-[1440px] mx-auto py-4 bg-white rounded-lg px-2 md:px-6 mb-20">
         <div className="my-20">
           <h1 className="text-5xl font-bold text-blue-base text-center">
             Program Bootcamp

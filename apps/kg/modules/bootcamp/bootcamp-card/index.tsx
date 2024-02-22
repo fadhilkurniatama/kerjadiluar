@@ -150,7 +150,7 @@ export default function CardBootcamp({
           <p className="text-sm text-gray-500 line-clamp-5">{description}</p>
         </div>
         <div className="flex items-center gap-2 w-full justify-between pt-8 flex-col md:flex-row">
-          <Link href={brochure as string} target="_blank" className="w-full">
+          <Link href={brochure || ''} target="_blank" className="w-full">
             <Button
               type="button"
               className="inline-flex justify-center items-center w-full px-3 py-1.5 text-sm font-medium text-center text-primary-500 border-2 border-primary-500 rounded-lg hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-blue-300 "

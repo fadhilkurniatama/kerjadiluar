@@ -106,6 +106,10 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
       name: 'Nilai & Sertifikat',
       link: '/nilai-dan-sertifikat',
     },
+    {
+      name: 'Bootcamp',
+      link: '/bootcamp',
+    },
   ];
 
   const _features = [
@@ -137,6 +141,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
     '/penugasan',
     '/rencana-studi',
     '/nilai-dan-sertifikat',
+    '/bootcamp',
   ];
 
   const { data: profileData } = useProfile();

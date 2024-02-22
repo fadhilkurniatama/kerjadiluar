@@ -16,6 +16,10 @@ html {
     -webkit-appearance: none;
     margin: 0;
   }
+
+  html {
+    @apply scroll-smooth;
+  }
 }
 
 @layer utilities {

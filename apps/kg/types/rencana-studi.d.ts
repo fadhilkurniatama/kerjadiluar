@@ -19,6 +19,7 @@ export type TSubject = {
   start_at: string;
   major_id: string;
   major_name: string;
+  description: string;
 };
 
 export type Major = {

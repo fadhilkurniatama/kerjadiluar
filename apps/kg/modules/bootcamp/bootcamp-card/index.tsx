@@ -50,6 +50,7 @@ export default function CardBootcamp({
             theme: 'light',
           });
           queryClient.invalidateQueries(['get-all-subject']);
+          setIsOpen(!isOpen);
         },
         onError: (error) => {
           if (

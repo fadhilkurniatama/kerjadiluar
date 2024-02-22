@@ -20,6 +20,7 @@ export type TSubject = {
   major_id: string;
   major_name: string;
   description: string;
+  brochure: string;
 };
 
 export type Major = {

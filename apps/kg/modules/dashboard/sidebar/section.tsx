@@ -1,8 +1,7 @@
 import { FC } from 'react';
-import { ResumeSection } from './resume/section';
-import { LeaderboardSection } from './leaderboard';
 import { ArticleSection } from './article';
-// import ArticleSection from '../../landing/article/section';
+import { LeaderboardSection } from './leaderboard';
+import { ResumeSection } from './resume/section';
 
 export const SideBarSection: FC = () => {
   return (

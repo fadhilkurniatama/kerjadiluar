@@ -1,9 +1,9 @@
 import Image from 'next/image';
-import { useDashboardData } from '../../../../hooks/dashboard/hook';
+import Link from 'next/link';
 import { FC, ReactElement, useState } from 'react';
 import { RxDividerVertical } from 'react-icons/rx';
+import { useDashboardData } from '../../../../hooks/dashboard/hook';
 import './index.css';
-import Link from 'next/link';
 
 export const ProgressSection: FC = (): ReactElement => {
   const { getDashboardData } = useDashboardData();
@@ -26,7 +26,7 @@ export const ProgressSection: FC = (): ReactElement => {
       {subjectProgress && subjectProgress?.dataSubjects?.length > 0 ? (
         <>
           <p className="font-semibold text-xl text-neutral-900 mb-[8px] ">
-            Lanjutkan Mata Kuliah Kamu
+            Lanjutkan Bootcamp Kamu
           </p>
           <p className="text-sm font-normal text-neutral-900">Semester 1</p>
           <div className="wrapper mt-5 grid gap-y-[20px] mb-[20px]">
@@ -121,12 +121,12 @@ export const ProgressSection: FC = (): ReactElement => {
             height={280}
             alt="Empty"
           />
-          <p className="text-lg">Kamu belum mengambil mata kuliah</p>
+          <p className="text-lg">Kamu belum memulai bootcamp</p>
           <Link
-            href={'/rencana-studi'}
+            href={'/studi-ku'}
             className="bg-primary-500 text-white w-[280px] text-center py-2 rounded-md"
           >
-            Ambil Sekarang
+            Mulai Sekarang
           </Link>
         </div>
       )}

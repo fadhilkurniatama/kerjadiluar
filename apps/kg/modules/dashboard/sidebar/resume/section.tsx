@@ -1,8 +1,8 @@
 'use client';
 
 import Image from 'next/image';
-import { useDashboardData } from '../../../../hooks/dashboard/hook';
 import { FC } from 'react';
+import { useDashboardData } from '../../../../hooks/dashboard/hook';
 import { resumeItems } from '../../../../utils/constantDashboard';
 
 export const ResumeSection: FC = () => {
@@ -11,7 +11,7 @@ export const ResumeSection: FC = () => {
   const profile = getDashboardData?.profile;
 
   const ItemAmounts = [
-    profile?.finished_subjects,
+    profile?.current_subjects,
     profile?.total_certificates,
     profile?.ipk,
     profile?.poin,

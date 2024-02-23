@@ -1,12 +1,11 @@
-import { days, months } from '../../../../recoil/selectors/dashboard';
 import { Montserrat } from 'next/font/google';
-import React, { FC, ReactElement, useState } from 'react';
 import Link from 'next/link';
+import { FC, ReactElement, useState } from 'react';
+import { TCalendarItems } from '../../../../types/calendar';
 const montserrat = Montserrat({
   subsets: ['latin'],
   weight: '500',
 });
-import { TCalendarItems } from '../../../../types/calendar';
 
 interface CalendarProps {
   events: TCalendarItems[];
@@ -262,13 +261,11 @@ export const CalendarSection: FC<CalendarProps> = ({
 
     if (!selectedEvent)
       return (
-        <div className="flex flex-col mt-5 md:gap-5 lg:gap-5 gap-2 md:justify-start md:items-start md:align-start lg:justify-start lg:items-start lg:align-start justify-center items-center">
-          <span className="md:text-[25px] text-[18px] lg:text-[35px] ">
+        <div className="flex flex-col mt-5 md:justify-start md:items-start md:align-start lg:justify-start lg:items-start lg:align-start justify-center items-center">
+          <span className="text-lg text-blue-base/70">
             {currentDate.getFullYear()}
           </span>
-          <span className="md:text-[20px] text-[18px] lg:text-[27px]">
-            {currentMonthName}
-          </span>
+          <span className="text-4xl">{currentMonthName}</span>
         </div>
       );
 
@@ -334,7 +331,7 @@ export const CalendarSection: FC<CalendarProps> = ({
 
     if (eventsToRender.length === 0) {
       return (
-        <div className=" mt-4 flex justify-center items-center">
+        <div className=" mt-4 flex justify-center items-center bg-primary-500/10 py-8 w-full rounded-lg">
           Tidak ada acara hari ini.
         </div>
       );
@@ -414,17 +411,17 @@ export const CalendarSection: FC<CalendarProps> = ({
       className={`${montserrat.className} w-full text-neutral-900 bg-white h-fit px-7 py-12 rounded-md`}
     >
       <header className="flex justify-between items-center">
-        <h1 className="text-lg font-bold text-neutral-900 ">Kalender Saya</h1>
+        <h1 className="text-neutral-900 font-bold text-2xl">Kalender Saya</h1>
         <Link
           passHref
           href={'/kalender-saya'}
-          className="text-primary-500 text-sm font-bold hover:underline hover:underline-offset-2 hover:text-blue-600 transition-colors ease-in-out duration-300"
+          className="text-primary-500 text-sm font-bold hover:text-primary-400"
         >
           Lihat Detail
         </Link>
       </header>
       <div className="flex justify-center md:justify-start lg:justify-start items-start">
-        <div className="mb-4 font-bold text-base gap-4 text-yellow-600">
+        <div className="mb-4 font-bold text-blue-base">
           {renderInformationDate()}
         </div>
       </div>

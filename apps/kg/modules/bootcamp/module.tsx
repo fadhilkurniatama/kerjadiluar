@@ -73,7 +73,7 @@ export default function BootcampModule() {
               Temukan bootcamp yang sesuai dengan minat dan kebutuhan Anda.
             </p>
           </div>
-          <div className="flex flex-wrap justify-center lg:justify-between sm:gap-4 px-4 sm:px-0 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {data?.data
               .sort((a: TSubject, b: TSubject) =>
                 a.is_available === b.is_available ? 0 : a.is_available ? -1 : 1

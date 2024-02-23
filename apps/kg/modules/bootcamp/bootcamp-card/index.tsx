@@ -103,7 +103,7 @@ export default function CardBootcamp({
   };
 
   return (
-    <div className="bg-white border border-gray-200 rounded-xl shadow-lg flex flex-col justify-between w-full sm:max-w-[300px]">
+    <div className="bg-white border border-gray-200 rounded-xl shadow-lg flex flex-col justify-between">
       <div className="w-full p-4 relative">
         <Image
           src={thumbnail}
@@ -165,10 +165,16 @@ export default function CardBootcamp({
           <Button
             type="button"
             disabled={is_taken || !is_available}
-            className="inline-flex justify-center items-center w-full px-3 py-2 text-sm font-medium text-center text-white bg-primary-500 rounded-lg hover:bg-primary-600 focus:ring-4 focus:outline-none focus:ring-blue-300 disabled:bg-gray-300"
+            className={`inline-flex justify-center items-center w-full px-3 py-2 text-sm font-medium text-center text-white bg-primary-500 rounded-lg hover:bg-primary-600 focus:ring-4 focus:outline-none focus:ring-blue-300 disabled:bg-gray-300 disabled:cursor-not-allowed
+              ${is_taken ? '!bg-success-base/50' : ''}
+            `}
             onClick={() => setIsOpen(!isOpen)}
           >
-            Daftar
+            {is_taken
+              ? 'Terdaftar'
+              : !is_available
+              ? 'Tidak Tersedia'
+              : 'Daftar'}
           </Button>
         </div>
       </div>

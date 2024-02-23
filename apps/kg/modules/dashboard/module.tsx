@@ -4,7 +4,6 @@ import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { useProfile } from 'apps/kg/hooks/profile/hook';
 import { redirect } from 'next/navigation';
 import { FC, useEffect, useState } from 'react';
-import { useGetAllAdministration } from '../../hooks/administration/hook';
 import { useDashboardData, useGetDashboard } from '../../hooks/dashboard/hook';
 import { TDashboardItem } from '../../types/dashboard';
 import PopupAdministration from './administration-popup';
@@ -14,33 +13,27 @@ import { SideBarSection } from './sidebar';
 export const DashboardModule: FC = () => {
   const [isOpen, setIsOpen] = useState(false);
 
-  const { data, isLoading: isLoadingDashboard } = useGetDashboard();
-  const { data: getProfile } = useProfile();
-  const { data: getAdministration, isLoading: isLoadingAdministration } =
-    useGetAllAdministration();
+  const { data: getDashboard, isLoading: isLoadingDashboard } =
+    useGetDashboard();
+  const { data: getProfile, isLoading: isLoadingProfile } = useProfile();
 
-  const statusAdministration = getAdministration?.data?.details.status;
+  const userRole = getProfile?.data?.user?.role;
 
   const { setDashboardData } = useDashboardData();
 
-  console.log(getProfile);
-
   useEffect(() => {
-    if (data) {
-      setDashboardData(data?.data as TDashboardItem);
+    if (getDashboard) {
+      setDashboardData(getDashboard?.data as TDashboardItem);
     }
-  }, [data, setDashboardData]);
+  }, [getDashboard, setDashboardData]);
 
   useEffect(() => {
-    if (
-      statusAdministration === 'NOT_SUBMITTED' ||
-      getAdministration?.data?.details === undefined
-    ) {
+    if (userRole === 'GUEST') {
       redirect('/administrasi');
     }
-  }, [statusAdministration]);
+  }, [userRole]);
 
-  if (isLoadingDashboard || isLoadingAdministration) {
+  if (isLoadingDashboard || isLoadingProfile) {
     return <LoadingSpinner />;
   }
 

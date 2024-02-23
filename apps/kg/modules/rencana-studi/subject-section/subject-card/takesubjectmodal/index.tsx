@@ -48,18 +48,18 @@ export default function TakeSubjectModal({
                 <p className="text-sm text-gray-500">
                   Cek kembali pengajuan dengan benar!
                 </p>
-                <div className="flex gap-3 justify-center w-full mt-6 font-medium">
+                <div className="flex gap-2 justify-center flex-col md:flex-row w-full md:w-1/2 mt-6 font-medium">
                   <button
                     type="button"
                     onClick={closeModal}
-                    className="text-primary-500 px-5 py-1.5 bg-white rounded-md border-2 border-primary-500 border-solid"
+                    className="text-primary-500 py-1.5 bg-white rounded-md border-2 border-primary-500 border-solid w-full"
                   >
                     Batal
                   </button>
                   <button
                     type="button"
                     onClick={handleClick}
-                    className="text-white px-5 py-2 bg-primary-500 rounded-md"
+                    className="text-white py-2 bg-primary-500 rounded-md w-full"
                   >
                     Daftar
                   </button>

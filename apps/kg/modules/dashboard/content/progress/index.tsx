@@ -114,7 +114,7 @@ export const ProgressSection: FC = (): ReactElement => {
           </div>
         </>
       ) : (
-        <div className="lg:h-[calc(50vh-0px)] md:h-[calc(100vh-250px)] w-full flex items-center justify-center flex-col gap-8">
+        <div className="lg:h-[calc(50vh-0px)] md:h-[calc(100vh-250px)] w-full flex items-center justify-center flex-col gap-2 mb-4">
           <Image
             src="/images/dashboard/emptyMatkul.svg"
             width={280}

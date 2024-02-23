@@ -1,17 +1,13 @@
-import { useDashboardData } from '../../../../../hooks/dashboard/hook';
 import { FC, ReactElement } from 'react';
+import { useDashboardData } from '../../../../../hooks/dashboard/hook';
 
 // Import Swiper React components
-import { Swiper, SwiperSlide } from 'swiper/react';
 
 // Import Swiper styles
+import Image from 'next/image';
 import 'swiper/css';
 import 'swiper/css/pagination';
-import { Pagination } from 'swiper/modules';
-import { MdNavigateNext } from 'react-icons/md';
-import Image from 'next/image';
 import '../index.css';
-import Link from 'next/link';
 
 export const EventSection: FC = (): ReactElement => {
   const { getDashboardData } = useDashboardData();
@@ -33,7 +29,7 @@ export const EventSection: FC = (): ReactElement => {
 
   return (
     <>
-      {events !== null && events && events.length > 0 ? (
+      {/* {events !== null && events && events.length > 0 ? (
         <div className="bg-white p-7 rounded-md shadow-sm w-full flex overflow-hidden">
           <Swiper
             pagination={true}
@@ -133,27 +129,27 @@ export const EventSection: FC = (): ReactElement => {
             })}
           </Swiper>
         </div>
-      ) : (
-        <div className="bg-primary-500/10 flex  items-center justify-center dark:bg-[#1B1E21] p-7 rounded-md shadow-sm w-full">
-          <section className="flex flex-col items-center">
-            <div className="">
-              <Image
-                width={200}
-                height={190}
-                src={'/icons/emptyTask.svg'}
-                alt="emptyTask"
-                style={{
-                  width: '200px',
-                  height: '190px',
-                }}
-              />
-            </div>
-            <h1 className="text-sm text-neutral-800 dark:text-white/80 font-medium -mt-5">
-              Belum ada acara
-            </h1>
-          </section>
-        </div>
-      )}
+      ) : ( */}
+      <div className="bg-primary-500/10 flex  items-center justify-center dark:bg-[#1B1E21] p-7 rounded-md shadow-sm w-full">
+        <section className="flex flex-col items-center">
+          <div className="">
+            <Image
+              width={200}
+              height={190}
+              src={'/icons/emptyTask.svg'}
+              alt="emptyTask"
+              style={{
+                width: '200px',
+                height: '190px',
+              }}
+            />
+          </div>
+          <h1 className="text-sm text-neutral-800 dark:text-white/80 font-medium -mt-5">
+            Belum ada acara
+          </h1>
+        </section>
+      </div>
+      {/* )} */}
     </>
   );
 };

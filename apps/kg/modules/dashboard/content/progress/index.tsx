@@ -1,9 +1,9 @@
 import Image from 'next/image';
-import { useDashboardData } from '../../../../hooks/dashboard/hook';
+import Link from 'next/link';
 import { FC, ReactElement, useState } from 'react';
 import { RxDividerVertical } from 'react-icons/rx';
+import { useDashboardData } from '../../../../hooks/dashboard/hook';
 import './index.css';
-import Link from 'next/link';
 
 export const ProgressSection: FC = (): ReactElement => {
   const { getDashboardData } = useDashboardData();
@@ -26,7 +26,7 @@ export const ProgressSection: FC = (): ReactElement => {
       {subjectProgress && subjectProgress?.dataSubjects?.length > 0 ? (
         <>
           <p className="font-semibold text-xl text-neutral-900 mb-[8px] ">
-            Lanjutkan Mata Kuliah Kamu
+            Lanjutkan Bootcamp Kamu
           </p>
           <p className="text-sm font-normal text-neutral-900">Semester 1</p>
           <div className="wrapper mt-5 grid gap-y-[20px] mb-[20px]">
@@ -114,19 +114,19 @@ export const ProgressSection: FC = (): ReactElement => {
           </div>
         </>
       ) : (
-        <div className="lg:h-[calc(50vh-0px)] md:h-[calc(100vh-250px)] w-full flex items-center justify-center flex-col gap-8">
+        <div className="lg:h-[calc(50vh-0px)] md:h-[calc(100vh-250px)] w-full flex items-center justify-center flex-col gap-4 mb-4">
           <Image
             src="/images/dashboard/emptyMatkul.svg"
             width={280}
             height={280}
             alt="Empty"
           />
-          <p className="text-lg">Kamu belum mengambil mata kuliah</p>
+          <p className="text-base font-medium">Kamu belum memulai bootcamp</p>
           <Link
-            href={'/rencana-studi'}
-            className="bg-primary-500 text-white w-[280px] text-center py-2 rounded-md"
+            href={'/studi-ku'}
+            className="bg-primary-500 text-white px-8 text-center py-2 rounded-md font-semibold"
           >
-            Ambil Sekarang
+            Mulai Sekarang
           </Link>
         </div>
       )}

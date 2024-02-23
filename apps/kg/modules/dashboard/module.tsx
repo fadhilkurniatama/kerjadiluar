@@ -1,6 +1,7 @@
 'use client';
 
 import { LoadingSpinner } from '@kampus-gratis/components/atoms';
+import { useProfile } from 'apps/kg/hooks/profile/hook';
 import { redirect } from 'next/navigation';
 import { FC, useEffect, useState } from 'react';
 import { useGetAllAdministration } from '../../hooks/administration/hook';
@@ -14,6 +15,7 @@ export const DashboardModule: FC = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   const { data, isLoading: isLoadingDashboard } = useGetDashboard();
+  const { data: getProfile } = useProfile();
   const { data: getAdministration, isLoading: isLoadingAdministration } =
     useGetAllAdministration();
 
@@ -21,7 +23,7 @@ export const DashboardModule: FC = () => {
 
   const { setDashboardData } = useDashboardData();
 
-  console.log(getAdministration);
+  console.log(getProfile);
 
   useEffect(() => {
     if (data) {

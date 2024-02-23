@@ -114,17 +114,17 @@ export const ProgressSection: FC = (): ReactElement => {
           </div>
         </>
       ) : (
-        <div className="lg:h-[calc(50vh-0px)] md:h-[calc(100vh-250px)] w-full flex items-center justify-center flex-col gap-2 mb-4">
+        <div className="lg:h-[calc(50vh-0px)] md:h-[calc(100vh-250px)] w-full flex items-center justify-center flex-col gap-4 mb-4">
           <Image
             src="/images/dashboard/emptyMatkul.svg"
             width={280}
             height={280}
             alt="Empty"
           />
-          <p className="text-lg">Kamu belum memulai bootcamp</p>
+          <p className="text-base font-medium">Kamu belum memulai bootcamp</p>
           <Link
             href={'/studi-ku'}
-            className="bg-primary-500 text-white w-[280px] text-center py-2 rounded-md"
+            className="bg-primary-500 text-white px-8 text-center py-2 rounded-md font-semibold"
           >
             Mulai Sekarang
           </Link>

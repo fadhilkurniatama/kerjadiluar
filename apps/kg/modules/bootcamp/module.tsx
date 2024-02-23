@@ -24,7 +24,7 @@ export default function BootcampModule() {
 
   return (
     <section className="py-1 bg-[#FAFAFA] px-6 md:px-14 lg:px-16">
-      <main className="max-w-[1440px] mx-auto py-4 bg-white rounded-lg px-2 md:px-6 mb-20">
+      <main className="max-w-[1440px] mx-auto py-4 bg-white rounded-lg px-2 md:px-6 mb-10 pb-10">
         <div className="my-20">
           <h1 className="text-5xl font-bold text-blue-base text-center">
             Program Bootcamp
@@ -76,7 +76,15 @@ export default function BootcampModule() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {data?.data
               .sort((a: TSubject, b: TSubject) =>
-                a.is_available === b.is_available ? 0 : a.is_available ? -1 : 1
+                a.is_taken === b.is_taken
+                  ? a.is_available === b.is_available
+                    ? 0
+                    : a.is_available
+                    ? -1
+                    : 1
+                  : a.is_taken
+                  ? -1
+                  : 1
               )
               .map((subject: TSubject, index: number) => (
                 <CardBootcamp key={index} {...subject} />

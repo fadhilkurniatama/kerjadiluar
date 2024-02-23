@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { BiSolidCalendar } from 'react-icons/bi';
 import { toast } from 'react-toastify';
 import TakeSubjectModal from '../../rencana-studi/subject-section/subject-card/takesubjectmodal';
+import PopupSuccess from '../popup-success';
 
 interface CardBootcampProps {
   id?: string;
@@ -18,6 +19,7 @@ interface CardBootcampProps {
   start_at?: string;
   description?: string;
   brochure?: string;
+  total_session?: number;
 }
 
 export default function CardBootcamp({
@@ -30,8 +32,10 @@ export default function CardBootcamp({
   start_at,
   description,
   brochure,
+  total_session,
 }: CardBootcampProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
   const queryClient = useQueryClient();
   const { mutate } = useTakeSubjectPlan();
 
@@ -39,16 +43,7 @@ export default function CardBootcamp({
     try {
       mutate(id as string, {
         onSuccess: () => {
-          toast.success('Berhasil Mendaftar Bootcamp', {
-            position: 'top-right',
-            autoClose: 2000,
-            hideProgressBar: false,
-            closeOnClick: true,
-            pauseOnHover: true,
-            draggable: true,
-            progress: undefined,
-            theme: 'light',
-          });
+          setIsSuccess(!isSuccess);
           queryClient.invalidateQueries(['get-all-subject']);
           setIsOpen(!isOpen);
         },
@@ -164,7 +159,7 @@ export default function CardBootcamp({
           </Link>
           <Button
             type="button"
-            disabled={is_taken || !is_available}
+            disabled={is_taken || !is_available || total_session === 0}
             className={`inline-flex justify-center items-center w-full px-3 py-2 text-sm font-medium text-center text-white bg-primary-500 rounded-lg hover:bg-primary-600 focus:ring-4 focus:outline-none focus:ring-blue-300 disabled:bg-gray-300 disabled:cursor-not-allowed
               ${is_taken ? '!bg-success-base/50' : ''}
             `}
@@ -172,7 +167,7 @@ export default function CardBootcamp({
           >
             {is_taken
               ? 'Terdaftar'
-              : !is_available
+              : !is_available || total_session === 0
               ? 'Tidak Tersedia'
               : 'Daftar'}
           </Button>
@@ -182,6 +177,10 @@ export default function CardBootcamp({
         handleClick={handleTakeSubject}
         closeModal={() => setIsOpen(!isOpen)}
         isOpen={isOpen}
+      />
+      <PopupSuccess
+        closeModal={() => setIsSuccess(!isSuccess)}
+        isOpen={isSuccess}
       />
     </div>
   );

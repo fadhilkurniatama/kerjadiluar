@@ -38,23 +38,23 @@ export const ProgressSection: FC = (): ReactElement => {
                 return (
                   <div
                     key={i}
-                    className="progressBox bg-white w-full relative flex gap-x-4 gap-y-[20px] rounded-lg p-5 border-[#F5F5F5] border-[1px] border-solid"
+                    className="progressBox bg-white w-full relative flex gap-x-4 gap-y-[20px] rounded-lg p-5 border-[#F5F5F5] border-[1px] border-solid flex-col md:flex-row"
                   >
                     <Image
-                      className="rounded-lg h-full w-auto"
+                      className="rounded-lg w-auto"
                       src={
                         subject?.thumbnail ||
                         '/images/dashboard/dummyCourse.png'
                       }
-                      width={80}
+                      width={180}
                       height={80}
                       alt="tes"
                       priority
                       quality={100}
                     />
-                    <div className="grid grid-cols-1 md:grid-cols-2 items-center w-full">
-                      <div className="flex flex-col justify-between">
-                        <p className="text-base font-semibold mb-[12px]">
+                    <div className="flex w-full justify-between flex-col md:flex-row gap-4">
+                      <div className="flex flex-col justify-between w-full h-full">
+                        <p className="text-lg font-semibold mb-[12px]">
                           {subject?.name}
                         </p>
                         <div className="flex flex-col gap-2">
@@ -79,21 +79,22 @@ export const ProgressSection: FC = (): ReactElement => {
                           </div>
                         </div>
                       </div>
-                      {subject?.progress_percentage < 100 ? (
-                        <Link
-                          href={`/studi-ku/${subjectName}/${subjectId}`}
-                          className="bg-primary-500 w-fit h-fit text-white text-sm font-medium px-5 py-2 hover:bg-primary-600 transition-colors ease-in-out duration-300 rounded-md justify-self-end"
-                        >
-                          Lanjut Belajar
-                        </Link>
-                      ) : (
-                        <button
-                          disabled
-                          className="bg-neutral-300 w-fit h-fit text-white text-sm font-medium px-5 py-2 rounded-md justify-self-end"
-                        >
-                          Selesai
-                        </button>
-                      )}
+                      <div className="w-max min-w-fit flex justify-end">
+                        {subject?.progress_percentage < 100 ? (
+                          <Link href={`/studi-ku/${subjectName}/${subjectId}`}>
+                            <button className="bg-primary-500 w-fit h-fit text-white text-sm font-medium px-5 py-2 hover:bg-primary-600 transition-colors ease-in-out duration-300 rounded-md justify-self-end">
+                              Lanjut Belajar
+                            </button>
+                          </Link>
+                        ) : (
+                          <button
+                            disabled
+                            className="bg-neutral-300 w-fit h-fit text-white text-sm font-medium px-5 py-2 rounded-md justify-self-end"
+                          >
+                            Selesai
+                          </button>
+                        )}
+                      </div>
                     </div>
                   </div>
                 );

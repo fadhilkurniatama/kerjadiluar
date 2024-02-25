@@ -13,10 +13,10 @@ export const validationSchemaPrivateInformation = z.object({
   last_education: z
     .string()
     .min(1, { message: ' Pendidikan terakhir harus diisi' }),
-  nim: z.string().optional(),
-  university: z.string().optional(),
-  major: z.string().optional(),
-  semester: z.string().optional(),
+  nim: z.any().optional(),
+  university: z.any().optional(),
+  major: z.any().optional(),
+  semester: z.any().optional(),
   province_id: z.string().min(1, { message: 'Provinsi harus diisi' }),
   regency_id: z.string().min(1, { message: 'Kota harus diisi' }),
   district_id: z.string().min(1, { message: 'Kecamatan harus diisi' }),

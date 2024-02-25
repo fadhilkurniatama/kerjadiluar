@@ -127,7 +127,11 @@ export default function CardBootcamp({
         `}
         >
           <span>
-            {level === 1 ? ' Basic' : level === 2 ? ' Menengah' : ' Lanjutan'}
+            {level === 1
+              ? ' Basic'
+              : level === 2
+              ? ' Intermediate'
+              : ' Advance'}
           </span>
         </div>
       </div>

@@ -18,6 +18,24 @@ export default function BootcampModule() {
     100
   );
 
+  const sortedData = data?.data.sort((a: TSubject, b: TSubject) => {
+    if (a.is_taken !== b.is_taken) {
+      return a.is_taken ? -1 : 1;
+    }
+
+    if (a.is_available !== b.is_available) {
+      return a.is_available ? -1 : 1;
+    }
+
+    if (a.total_session !== b.total_session) {
+      return b.total_session - a.total_session;
+    }
+
+    return 0;
+  });
+
+  console.log('sortedData', sortedData);
+
   if (isLoading) {
     return <LoadingSpinner />;
   }
@@ -74,21 +92,9 @@ export default function BootcampModule() {
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-            {data?.data
-              .sort((a: TSubject, b: TSubject) =>
-                a.is_taken === b.is_taken
-                  ? a.is_available === b.is_available
-                    ? 0
-                    : a.is_available
-                    ? -1
-                    : 1
-                  : a.is_taken
-                  ? -1
-                  : 1
-              )
-              .map((subject: TSubject, index: number) => (
-                <CardBootcamp key={index} {...subject} />
-              ))}
+            {sortedData.map((subject: TSubject, index: number) => (
+              <CardBootcamp key={index} {...subject} />
+            ))}
           </div>
         </div>
       </main>

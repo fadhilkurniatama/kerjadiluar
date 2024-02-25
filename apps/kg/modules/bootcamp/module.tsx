@@ -34,8 +34,6 @@ export default function BootcampModule() {
     return 0;
   });
 
-  console.log('sortedData', sortedData);
-
   if (isLoading) {
     return <LoadingSpinner />;
   }

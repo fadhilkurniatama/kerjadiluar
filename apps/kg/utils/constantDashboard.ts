@@ -9,7 +9,7 @@ export const resumeItems = [
   },
   {
     src: '/images/dashboard/clockIcon.svg',
-    title: 'IPK Rata-rata',
+    title: 'Nilai Rata-rata',
   },
   {
     src: '/images/dashboard/trophyIcon.svg',

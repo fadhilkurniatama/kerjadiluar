@@ -39,6 +39,8 @@ export default function CardBootcamp({
   const queryClient = useQueryClient();
   const { mutate } = useTakeSubjectPlan();
 
+  console.log(name, total_session);
+
   const handleTakeSubject = () => {
     try {
       mutate(id as string, {
@@ -127,7 +129,11 @@ export default function CardBootcamp({
         `}
         >
           <span>
-            {level === 1 ? ' Basic' : level === 2 ? ' Menengah' : ' Lanjutan'}
+            {level === 1
+              ? ' Basic'
+              : level === 2
+              ? ' Intermediate'
+              : ' Advance'}
           </span>
         </div>
       </div>

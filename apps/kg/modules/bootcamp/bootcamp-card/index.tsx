@@ -39,8 +39,6 @@ export default function CardBootcamp({
   const queryClient = useQueryClient();
   const { mutate } = useTakeSubjectPlan();
 
-  console.log(name, total_session);
-
   const handleTakeSubject = () => {
     try {
       mutate(id as string, {

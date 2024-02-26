@@ -89,6 +89,9 @@ export const ConversionInformation: FC = (): ReactElement => {
             refetch();
             setPrivateStatus(true);
             queryClient.invalidateQueries(['get-all-administration']);
+            setTimeout(() => {
+              queryClient.invalidateQueries(['get-all-administration']);
+            }, 60000);
             setAdministrationStatus('onProgress');
             toast.success('Berhasil Menyimpan Data', {
               position: 'top-right',

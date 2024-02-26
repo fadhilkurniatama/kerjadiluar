@@ -41,11 +41,11 @@ export default function PopupSuccess({
                   as="h3"
                   className="text-lg font-semibold leading-6 text-gray-900 mb-1 mt-2"
                 >
-                  Kamu berhasil mendaftar!
+                  Selamat kamu telah berhasil mendaftar bootcamp!
                 </Dialog.Title>
                 <p className="text-sm text-gray-500">
-                  Kamu akan mendapatkan email pemberitahuan lebih lanjut dan
-                  akan dihubungi oleh tim kami melalui whatsapp.
+                  Silahkan cek email yang anda daftarkan untuk informasi lebih
+                  lanjut.
                 </p>
                 <div className="flex gap-2 justify-center flex-col md:flex-row w-full md:w-1/2 mt-6 font-medium">
                   <button
@@ -53,7 +53,7 @@ export default function PopupSuccess({
                     onClick={closeModal}
                     className="text-white py-2 bg-primary-500 rounded-md w-full"
                   >
-                    Baiklah
+                    Selesai
                   </button>
                 </div>
               </Dialog.Panel>

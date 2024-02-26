@@ -8,6 +8,15 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
   key: 'semua-fitur-state',
   default: [
     {
+      id: 0,
+      namaFitur: 'Bootcamp',
+      icon: '/icons/semua-fitur/studiku.svg',
+      warna: '#E9F6FD',
+      slug: '/bootcamp',
+      desc: 'Fitur Bootcamp unggulan kami yang dirancang khusus untuk membantu mengembangkan keterampilan dan pengetahuan Anda, dalam berbagai bidang.',
+      status: true,
+    },
+    {
       id: 1,
       namaFitur: 'Rencana Studi',
       icon: '/icons/semua-fitur/rencana-studi.svg',

@@ -1,14 +1,14 @@
 'use client';
 
+import { useSession } from 'next-auth/react';
+import Image from 'next/image';
+import Link from 'next/link';
 import { FC, ReactElement } from 'react';
+import Avatar from 'react-avatar';
+import { AiOutlineClose, AiOutlineMenu } from 'react-icons/ai';
 import { useRecoilState } from 'recoil';
 import { MobileNavbarState } from './store';
 import { TMobileMenuProps } from './typed';
-import Image from 'next/image';
-import Avatar from 'react-avatar';
-import Link from 'next/link';
-import { AiOutlineClose, AiOutlineMenu } from 'react-icons/ai';
-import { useSession } from 'next-auth/react';
 
 export const HamburgerIcon: FC = (): ReactElement => {
   const [getMobileNavbar, setMobileNavbar] = useRecoilState(MobileNavbarState);
@@ -42,8 +42,8 @@ export const NavbarMobileMenu: FC<TMobileMenuProps> = ({
   return (
     <div
       className={`${
-        getMobileNavbar ? 'top-0' : '-top-[100vh]'
-      } px-4 py-4 absolute left-0 lg:hidden right-0 bg-white transition-all ease-in-out duration-300 shadow-md border-b-2 border-neutral-300`}
+        getMobileNavbar ? 'visible' : 'invisible'
+      } px-4 py-4 absolute top-0 left-0 lg:hidden right-0 bg-white shadow-md border-b-2 border-neutral-300 z-10`}
     >
       <section className="w-full flex justify-between pr-4 py-1.5 mb-4 pl-1">
         <Image
@@ -93,6 +93,7 @@ export const NavbarMobileMenu: FC<TMobileMenuProps> = ({
               href={item.href}
               key={index}
               className="flex items-center gap-2"
+              onClick={() => setMobileNavbar(!getMobileNavbar)}
             >
               {item.icon}
               <h1 className="font-bold text-sm text-neutral-700">
@@ -107,7 +108,13 @@ export const NavbarMobileMenu: FC<TMobileMenuProps> = ({
           {items.map(({ icon, name, onClick }, index) => (
             <div key={index} className={'flex gap-3 items-center  py-3 '}>
               {icon}
-              <button type="submit" onClick={onClick}>
+              <button
+                type="submit"
+                onClick={() => {
+                  onClick();
+                  setMobileNavbar(!getMobileNavbar);
+                }}
+              >
                 <h1 className="text-[#171717]  group:hover:text-neutral-100 text-sm text-center">
                   {name}
                 </h1>

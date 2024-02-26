@@ -3,6 +3,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useTakeSubjectPlan } from 'apps/kg/hooks/rencana-studi/hooks';
 import Image from 'next/image';
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 import { useState } from 'react';
 import { BiSolidCalendar } from 'react-icons/bi';
 import { toast } from 'react-toastify';
@@ -183,7 +184,10 @@ export default function CardBootcamp({
         isOpen={isOpen}
       />
       <PopupSuccess
-        closeModal={() => setIsSuccess(!isSuccess)}
+        closeModal={() => {
+          setIsSuccess(!isSuccess);
+          redirect('/beranda');
+        }}
         isOpen={isSuccess}
       />
     </div>

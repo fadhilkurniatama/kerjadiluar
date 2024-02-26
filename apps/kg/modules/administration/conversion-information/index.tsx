@@ -90,7 +90,7 @@ export const ConversionInformation: FC = (): ReactElement => {
             setPrivateStatus(true);
             queryClient.invalidateQueries(['get-all-administration']);
             setTimeout(() => {
-              queryClient.invalidateQueries(['get-all-administration']);
+              queryClient.refetchQueries(['get-all-administration']);
             }, 60000);
             setAdministrationStatus('onProgress');
             toast.success('Berhasil Menyimpan Data', {
@@ -196,6 +196,7 @@ export const ConversionInformation: FC = (): ReactElement => {
               name="full_name"
               placeholder={'Masukkan nama lengkap'}
               status={errors.full_name ? 'error' : 'none'}
+              message={errors.full_name?.message}
               required
             />
           </div>
@@ -209,6 +210,7 @@ export const ConversionInformation: FC = (): ReactElement => {
               name="identity_number"
               placeholder={'Masukkan nomor induk kependudukan'}
               status={errors.identity_number ? 'error' : 'none'}
+              message={errors.identity_number?.message}
               required
             />
           </div>
@@ -222,6 +224,7 @@ export const ConversionInformation: FC = (): ReactElement => {
               name={'phone_number'}
               placeholder={'Masukkan nomor handphone'}
               status={errors.phone_number ? 'error' : 'none'}
+              message={errors.phone_number?.message}
               required
             />
           </div>
@@ -247,6 +250,7 @@ export const ConversionInformation: FC = (): ReactElement => {
               name="birthplace"
               placeholder={'Masukkan tempat lahir'}
               status={errors.birthplace ? 'error' : 'none'}
+              message={errors.birthplace?.message}
               required
             />
           </div>
@@ -260,6 +264,7 @@ export const ConversionInformation: FC = (): ReactElement => {
               name={'birthdate'}
               placeholder={'Masukkan tanggal lahir'}
               status={errors.birthdate ? 'error' : 'none'}
+              message={errors.birthdate?.message}
               required
             />
           </div>
@@ -343,6 +348,7 @@ export const ConversionInformation: FC = (): ReactElement => {
               name={'address'}
               placeholder={'Masukkan alamat lengkap'}
               status={errors.address ? 'error' : 'none'}
+              message={errors.address?.message}
               required
             />
           </div>
@@ -356,6 +362,7 @@ export const ConversionInformation: FC = (): ReactElement => {
               name={'postal_code'}
               placeholder={'Masukkan kode pos'}
               status={errors.postal_code ? 'error' : 'none'}
+              message={errors.postal_code?.message}
               required
             />
           </div>

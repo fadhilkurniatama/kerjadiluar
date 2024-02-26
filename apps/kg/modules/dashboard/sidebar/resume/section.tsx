@@ -24,7 +24,7 @@ export const ResumeSection: FC = () => {
           Hello, {profile?.full_name}
         </h1>
         <h2 className="text-white text-sm font-semibold my-2">
-          {profile?.role === 'STUDENT' ? profile?.major : '-'}
+          {profile?.role}
         </h2>
         <div className="flex flex-col text-sm mb-2">
           <div className="flex mb-1">

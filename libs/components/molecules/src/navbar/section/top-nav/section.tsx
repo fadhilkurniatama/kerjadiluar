@@ -3,7 +3,7 @@
 import { useSession } from 'next-auth/react';
 import NextImage from 'next/image';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { FC, ReactElement } from 'react';
 import { useRecoilState } from 'recoil';
 import { TNavbarProps } from '../../types';
@@ -26,7 +26,6 @@ export const TopNav: FC<TNavbarProps> = ({
   mobileMenuItems,
   ...props
 }): ReactElement => {
-  const router = useRouter();
   const pathname = usePathname();
   const { data: session } = useSession();
 

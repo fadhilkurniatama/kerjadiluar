@@ -38,18 +38,18 @@ export const DashboardModule: FC = () => {
         <Skeleton
           height={500}
           className="!rounded-xl"
-          containerClassName="row-span-2"
+          containerClassName="row-span-2 md:col-span-1 col-span-3"
         />
         <Skeleton
           height={300}
           className="!rounded-xl"
           count={2}
-          containerClassName="col-span-2 gap-1 flex mt-1"
+          containerClassName="gap-1 flex mt-1 md:col-span-2 col-span-3"
         />
         <Skeleton
           height={300}
           className="!rounded-xl"
-          containerClassName="col-span-2 mt-2"
+          containerClassName="mt-2 md:col-span-2 col-span-3"
         />
       </>
     );

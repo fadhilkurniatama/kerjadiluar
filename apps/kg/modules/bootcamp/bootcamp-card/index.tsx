@@ -7,8 +7,8 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { BiSolidCalendar } from 'react-icons/bi';
 import { toast } from 'react-toastify';
-import TakeSubjectModal from '../../rencana-studi/subject-section/subject-card/takesubjectmodal';
 import PopupSuccess from '../popup-success';
+import TakeBootcampModal from '../take-bootcamp';
 
 interface CardBootcampProps {
   id?: string;
@@ -154,7 +154,7 @@ export default function CardBootcamp({
           </h5>
           <p className="text-sm text-gray-500 line-clamp-5">{description}</p>
         </div>
-        <div className="flex items-center gap-2 w-full justify-between pt-8 flex-col md:flex-row">
+        <div className="flex items-center gap-2 w-full justify-between pt-8 flex-row">
           <Link href={brochure || ''} target="_blank" className="w-full">
             <Button
               type="button"
@@ -169,7 +169,9 @@ export default function CardBootcamp({
             className={`inline-flex justify-center items-center w-full px-3 py-2 text-sm font-medium text-center text-white bg-primary-500 rounded-lg hover:bg-primary-600 focus:ring-4 focus:outline-none focus:ring-blue-300 disabled:bg-gray-300 disabled:cursor-not-allowed
               ${is_taken ? '!bg-success-base/50' : ''}
             `}
-            onClick={() => setIsOpen(!isOpen)}
+            onClick={() => {
+              setIsOpen(!isOpen);
+            }}
           >
             {is_taken
               ? 'Terdaftar'
@@ -179,7 +181,7 @@ export default function CardBootcamp({
           </Button>
         </div>
       </div>
-      <TakeSubjectModal
+      <TakeBootcampModal
         handleClick={handleTakeSubject}
         closeModal={() => setIsOpen(!isOpen)}
         isOpen={isOpen}

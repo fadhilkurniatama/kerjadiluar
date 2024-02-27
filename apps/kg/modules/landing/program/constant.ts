@@ -13,9 +13,9 @@ export const ContentCardProgram: Array<TChoiceProgramCardProps> = [
   },
   {
     title: 'Pelatihan & Bootcamp',
-    tag: 'Sertifikasi Pelatihan',
+    tag: 'Sertifikasi Bootcamp',
     src: Card2,
-    link: '/pelatihan',
+    link: '/bootcamp',
   },
   {
     title: 'Magang',

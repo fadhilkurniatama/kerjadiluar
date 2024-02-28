@@ -1,8 +1,9 @@
-import { getServerSession } from 'next-auth';
-import { RegisterModule } from '../../../modules/auth/register/module';
 import { Metadata, NextPage } from 'next';
-import { authOptions } from '../../api/auth/[...nextauth]/options';
+import { getServerSession } from 'next-auth';
 import { redirect } from 'next/navigation';
+import 'swiper/css';
+import { RegisterModule } from '../../../modules/auth/register/module';
+import { authOptions } from '../../api/auth/[...nextauth]/options';
 
 export const metadata: Metadata = {
   title: 'Kampus Gratis - Register',

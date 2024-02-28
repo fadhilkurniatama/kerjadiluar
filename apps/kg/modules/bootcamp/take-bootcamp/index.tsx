@@ -70,7 +70,7 @@ export default function TakeBootcampModal({
                 </Dialog.Title>
                 <p className="text-sm text-gray-500">
                   {session
-                    ? 'Apakah Anda yakin ingin mengikuti bootcamp ini ?'
+                    ? 'Cek kembali pengajuan dengan benar!'
                     : 'Silahkan login terlebih dahulu'}
                 </p>
                 <div className="flex gap-2 justify-center flex-col md:flex-row w-full md:w-1/2 mt-6 font-medium">

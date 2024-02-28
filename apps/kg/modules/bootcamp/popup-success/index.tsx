@@ -53,7 +53,7 @@ export default function PopupSuccess({
                     onClick={closeModal}
                     className="text-white py-2 bg-primary-500 rounded-md w-full"
                   >
-                    Selesai
+                    Kembali ke Beranda
                   </button>
                 </div>
               </Dialog.Panel>

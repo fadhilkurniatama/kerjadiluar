@@ -61,13 +61,13 @@ export const LoginModule: FC = () => {
       });
 
       if (response?.url === null) {
-        setError(response?.error);
+        setError('Email atau kata sandi salah! Silahkan coba lagi.');
       }
 
       if (response?.ok && response?.url !== null) {
         router.push('/beranda');
       } else {
-        setError(response?.error);
+        setError('Terjadi kesalahan, silahkan coba lagi!');
       }
     } catch (e) {}
     setLoading(false);
@@ -103,12 +103,7 @@ export const LoginModule: FC = () => {
               placeholder="Masukkan Email"
               label="Email"
               status={errors.email ? 'error' : 'none'}
-              message={
-                errors.email?.message ===
-                'Invalid email and password combination'
-                  ? 'Email atau kata sandi salah!'
-                  : 'Terjadi kesalahan!'
-              }
+              message={errors.email?.message}
               required
             />
             <TextField
@@ -119,12 +114,7 @@ export const LoginModule: FC = () => {
               placeholder="Masukkan Kata Sandi"
               label="Kata Sandi"
               status={errors.password ? 'error' : 'none'}
-              message={
-                errors.password?.message ===
-                'Invalid email and password combination'
-                  ? 'Email atau kata sandi salah!'
-                  : 'Terjadi kesalahan!'
-              }
+              message={errors.password?.message}
               required
             />
             <div className="flex w-full justify-between my-2">

@@ -72,7 +72,7 @@ const SliderLayout: FC = () => {
                   loading="eager"
                   priority
                   alt="Auth"
-                  className="transition-all max-w-[300px]s"
+                  className="transition-all max-w-[300px]"
                 />
               </figure>
               <section className="min-h-[120px] w-full px-14 text-center mb-4">
@@ -108,11 +108,11 @@ export const AuthLayout: FC<TAuthLayoutProps> = ({
 
   return (
     <section
-      className={`w-full bg-neutral-100 flex-row justify-center lg:py-10 lg:px-14 md:p-8 sm:p-6${
-        h === 'full' ? 'h-full items-center' : 'lg:min-h-[768px]'
+      className={`w-full bg-neutral-100 flex justify-center items-center lg:py-10 lg:px-14 md:p-8 sm:p-6 ${
+        h === 'full' ? 'h-full items-center' : 'lg:min-h-screen'
       }`}
     >
-      <section className="flex bg-white max-w-7xl w-full h-full rounded-lg shadow-lg flex-col  lg:flex-row mx-auto">
+      <section className="flex bg-white max-w-7xl w-full h-full rounded-lg shadow-lg flex-col py-4 lg:flex-row mx-auto">
         <SliderLayout />
         <div className="flex-col md:gap-y-[57px] gap-y-6 items-center justify-center p-6 flex h-full w-full lg:w-1/2">
           <Link href={'/'} className="sm:hidden">

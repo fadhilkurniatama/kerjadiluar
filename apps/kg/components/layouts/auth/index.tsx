@@ -39,7 +39,7 @@ const slides = [
 const SliderLayout: FC = () => {
   return (
     <div className="sm:flex hidden justify-center items-center lg:w-1/2  relative w-full">
-      <Link href={'/'} className="absolute top-10 left-12">
+      <Link href={'/'} className="absolute top-0 left-12">
         <Image
           src={'/images/logo_nav.svg'}
           width={120}
@@ -75,11 +75,11 @@ const SliderLayout: FC = () => {
                   className="transition-all max-w-[300px]"
                 />
               </figure>
-              <section className="min-h-[120px] w-full px-14 text-center mb-4">
-                <div className="text-[#171717] text-[22px]  font-[700]">
+              <section className="min-h-[120px] w-full px-14 text-center mb-4 pb-4">
+                <div className="text-[#171717] text-[22px] font-[700]">
                   {item.title}
                 </div>
-                <div className="w-full flex justify-center">
+                <div className="w-full flex justify-center pt-2">
                   <p className="text-[#737373] text-[13px] font-[500] max-w-[350px]">
                     {item.description}
                   </p>
@@ -112,9 +112,9 @@ export const AuthLayout: FC<TAuthLayoutProps> = ({
         h === 'full' ? 'h-full items-center' : 'lg:min-h-screen'
       }`}
     >
-      <section className="flex bg-white max-w-7xl w-full h-full rounded-lg shadow-lg flex-col py-4 lg:flex-row mx-auto">
+      <section className="flex bg-white max-w-7xl w-full h-full rounded-lg shadow-lg flex-col py-12 lg:flex-row mx-auto min-h-screen sm:min-h-min">
         <SliderLayout />
-        <div className="flex-col md:gap-y-[57px] gap-y-6 items-center justify-center p-6 flex h-full w-full lg:w-1/2">
+        <div className="flex-col md:gap-y-[57px] gap-y-6 items-center justify-center px-6 flex h-full w-full lg:w-1/2 pt-[57px] lg:pt-0">
           <Link href={'/'} className="sm:hidden">
             <Image
               src={'/images/logo_nav.svg'}
@@ -124,10 +124,7 @@ export const AuthLayout: FC<TAuthLayoutProps> = ({
               className="sm:hidden absolute top-2 left-6"
             />
           </Link>
-          <div
-            className="flex flex-col
-           w-full justify-center pt-[47px] items-center md:items-start md:justify-start gap-y-1"
-          >
+          <div className="flex flex-col w-full justify-center items-center md:items-start md:justify-start gap-y-1">
             <h1 className="text-3xl md:text-4xl font-bold text-[#171717]">
               {title}
             </h1>

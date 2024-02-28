@@ -3,15 +3,18 @@ import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 import { Fragment } from 'react';
 import { BsCheckCircleFill } from 'react-icons/bs';
+import { IoIosWarning } from 'react-icons/io';
 
 export default function TakeBootcampModal({
   isOpen,
   closeModal,
   handleClick,
+  isLoading,
 }: {
   isOpen: boolean;
   closeModal: () => void;
   handleClick: () => void;
+  isLoading?: boolean;
 }) {
   const { data: session } = useSession();
   const router = useRouter();
@@ -48,15 +51,27 @@ export default function TakeBootcampModal({
               leaveTo="opacity-0 scale-95"
             >
               <Dialog.Panel className="w-full sm:min-w-[600px] max-w-md transform overflow-hidden rounded-2xl bg-white p-6 text-center align-middle shadow-xl transition-all flex justify-center items-center flex-col py-10">
-                <BsCheckCircleFill size={50} color="#3EB449" className="mb-3" />
+                {session ? (
+                  <BsCheckCircleFill
+                    size={50}
+                    color="#3EB449"
+                    className="mb-3"
+                  />
+                ) : (
+                  <IoIosWarning size={50} className="mb-1 text-yellow-base" />
+                )}
                 <Dialog.Title
                   as="h3"
-                  className="text-lg font-semibold leading-6 text-gray-900 mb-3 mt-2"
+                  className="text-lg font-semibold leading-6 text-gray-900 mb-1"
                 >
-                  Apakah Anda yakin ingin mengikuti bootcamp ini ?
+                  {session
+                    ? 'Apakah Anda yakin ingin mengikuti bootcamp ini ?'
+                    : 'Anda harus login untuk mengikuti bootcamp'}
                 </Dialog.Title>
                 <p className="text-sm text-gray-500">
-                  Cek kembali pengajuan dengan benar!
+                  {session
+                    ? 'Apakah Anda yakin ingin mengikuti bootcamp ini ?'
+                    : 'Silahkan login terlebih dahulu'}
                 </p>
                 <div className="flex gap-2 justify-center flex-col md:flex-row w-full md:w-1/2 mt-6 font-medium">
                   <button
@@ -71,7 +86,15 @@ export default function TakeBootcampModal({
                     onClick={session ? handleClick : redirectLogin}
                     className="text-white py-2 bg-primary-500 rounded-md w-full"
                   >
-                    Daftar
+                    {isLoading ? (
+                      <div className="flex justify-center items-center gap-2">
+                        <div className="w-5 h-5 border-2 border-t-2 border-white rounded-full animate-spin" />
+                      </div>
+                    ) : session ? (
+                      'Daftar'
+                    ) : (
+                      'Login '
+                    )}
                   </button>
                 </div>
               </Dialog.Panel>

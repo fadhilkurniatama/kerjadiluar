@@ -38,7 +38,7 @@ export default function CardBootcamp({
   const [isOpen, setIsOpen] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const queryClient = useQueryClient();
-  const { mutate } = useTakeSubjectPlan();
+  const { mutate, isLoading } = useTakeSubjectPlan();
   const router = useRouter();
 
   const handleTakeSubject = () => {
@@ -78,9 +78,24 @@ export default function CardBootcamp({
               progress: undefined,
               theme: 'light',
             });
+          } else if (
+            error.response?.data &&
+            error.response?.data.message ===
+              'You can only take 2 group subjects or bootcamp'
+          ) {
+            toast.error('Kamu Hanya Bisa Memilih 2 Bootcamp', {
+              position: 'top-right',
+              autoClose: 2000,
+              hideProgressBar: false,
+              closeOnClick: true,
+              pauseOnHover: true,
+              draggable: true,
+              progress: undefined,
+              theme: 'light',
+            });
           } else {
             const errorMessage = error.response?.data.message;
-            toast.error(`Error: ${errorMessage}`, {
+            toast.error(`${errorMessage}`, {
               position: 'top-right',
               autoClose: 2000,
               hideProgressBar: false,
@@ -185,6 +200,7 @@ export default function CardBootcamp({
         handleClick={handleTakeSubject}
         closeModal={() => setIsOpen(!isOpen)}
         isOpen={isOpen}
+        isLoading={isLoading}
       />
       <PopupSuccess
         closeModal={() => {

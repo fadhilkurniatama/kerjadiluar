@@ -1,10 +1,12 @@
 'use client';
 
-import React, { Suspense } from 'react';
-import { QueryClientProvider, QueryClient } from '@tanstack/react-query';
-import { RecoilEnv, RecoilRoot } from 'recoil';
 import { LoadingSpinner } from '@kampus-gratis/components/atoms';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { SessionProvider } from 'next-auth/react';
+import React, { Suspense } from 'react';
+import { Toaster } from 'react-hot-toast';
+import { RecoilEnv, RecoilRoot } from 'recoil';
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -19,6 +21,7 @@ function Provider({ children }: { children: React.ReactNode }) {
     <QueryClientProvider client={queryClient}>
       <SessionProvider>
         <RecoilRoot>
+          <Toaster position="top-center" reverseOrder={true} />
           <Suspense fallback={<LoadingSpinner />}>{children}</Suspense>
         </RecoilRoot>
       </SessionProvider>

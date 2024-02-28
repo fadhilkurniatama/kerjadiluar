@@ -5,8 +5,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { toast } from 'react-hot-toast';
 import { BiSolidCalendar } from 'react-icons/bi';
-import { toast } from 'react-toastify';
 import PopupSuccess from '../popup-success';
 import TakeBootcampModal from '../take-bootcamp';
 
@@ -38,7 +38,7 @@ export default function CardBootcamp({
   const [isOpen, setIsOpen] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const queryClient = useQueryClient();
-  const { mutate } = useTakeSubjectPlan();
+  const { mutate, isLoading } = useTakeSubjectPlan();
   const router = useRouter();
 
   const handleTakeSubject = () => {
@@ -46,6 +46,7 @@ export default function CardBootcamp({
       mutate(id as string, {
         onSuccess: () => {
           setIsSuccess(!isSuccess);
+          toast.success('Berhasil Mendaftar Bootcamp');
           queryClient.invalidateQueries(['get-all-subject']);
           setIsOpen(!isOpen);
         },
@@ -54,42 +55,21 @@ export default function CardBootcamp({
             error.response?.data &&
             error.response?.data.message === 'Subject cannot be taken yet'
           ) {
-            toast.error('Bootcamp Ini Belum Tersedia', {
-              position: 'top-right',
-              autoClose: 2000,
-              hideProgressBar: false,
-              closeOnClick: true,
-              pauseOnHover: true,
-              draggable: true,
-              progress: undefined,
-              theme: 'light',
-            });
+            toast.error('Bootcamp Ini Belum Tersedia');
           } else if (
             error.response?.data &&
             error.response?.data.message === 'You already enroll this Subject'
           ) {
-            toast.error('Kamu Telah Memilih Bootcamp Ini', {
-              position: 'top-right',
-              autoClose: 2000,
-              hideProgressBar: false,
-              closeOnClick: true,
-              pauseOnHover: true,
-              draggable: true,
-              progress: undefined,
-              theme: 'light',
-            });
+            toast.error('Kamu Telah Memilih Bootcamp Ini');
+          } else if (
+            error.response?.data &&
+            error.response?.data.message ===
+              'You can only take 2 group subjects or bootcamp'
+          ) {
+            toast.error('Hanya Bisa Memilih 2 Bootcamp');
           } else {
             const errorMessage = error.response?.data.message;
-            toast.error(`Error: ${errorMessage}`, {
-              position: 'top-right',
-              autoClose: 2000,
-              hideProgressBar: false,
-              closeOnClick: true,
-              pauseOnHover: true,
-              draggable: true,
-              progress: undefined,
-              theme: 'light',
-            });
+            toast.error(`${errorMessage}`);
           }
           setIsOpen(!isOpen);
         },
@@ -185,6 +165,7 @@ export default function CardBootcamp({
         handleClick={handleTakeSubject}
         closeModal={() => setIsOpen(!isOpen)}
         isOpen={isOpen}
+        isLoading={isLoading}
       />
       <PopupSuccess
         closeModal={() => {

@@ -60,16 +60,18 @@ export const LoginModule: FC = () => {
         redirect: false,
       });
 
-      if (response?.url === null) {
-        setError('Email atau kata sandi salah! Silahkan coba lagi.');
-      }
-
       if (response?.ok && response?.url !== null) {
         router.push('/beranda');
       } else {
         setError('Terjadi kesalahan, silahkan coba lagi!');
       }
-    } catch (e) {}
+
+      if (response?.url === null) {
+        setError('Email atau kata sandi salah! Silahkan coba lagi.');
+      }
+    } catch (e) {
+      setError('Terjadi kesalahan, silahkan coba lagi!');
+    }
     setLoading(false);
   });
 
@@ -136,7 +138,9 @@ export const LoginModule: FC = () => {
                 type="submit"
                 disabled={!isValid}
                 loading={loading && <LoadingButton />}
-                className="w-auto disabled:bg-neutral-300 h-auto text-[18px] text-white p-4 rounded-lg border-2 border-neutral-200 appearance-none bg-primary-600 font-[700]"
+                className={`w-auto disabled:bg-neutral-300 h-auto text-[18px] text-white p-4 rounded-lg border-2 border-neutral-200 appearance-none bg-primary-600 font-[700] ${
+                  loading ? 'cursor-not-allowed' : ''
+                }`}
               >
                 Masuk
               </Button>

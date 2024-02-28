@@ -16,7 +16,6 @@ import { TBaseLayoutProps } from './types';
 
 import { Button } from '@kampus-gratis/components/atoms';
 import { Navbar } from '@kampus-gratis/components/molecules';
-import { useAdministrasiKonversiModal } from 'apps/kg/hooks/administration/hook';
 import Link from 'next/link';
 import { BiXCircle } from 'react-icons/bi';
 import { BsArrowRight } from 'react-icons/bs';
@@ -50,8 +49,6 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
 }): ReactElement => {
   const router = useRouter();
   const { data } = useSession();
-
-  const { setAdministrasiKonversiModal } = useAdministrasiKonversiModal();
 
   const _pop_up_menu = [
     {
@@ -114,23 +111,23 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
 
   const _features = [
     {
-      name: 'Panduan',
-      link: '/panduan',
+      name: 'Beranda',
+      link: '/beranda',
       icon: <CareerPlanIcon />,
     },
     {
-      name: 'Konsultasi Layanan',
-      link: '/konsultasi-dan-layanan',
+      name: 'Bootcamp',
+      link: '/bootcamp',
       icon: <ConsultationIcon />,
     },
     {
-      name: 'Penyaluran Kerja',
-      link: '/penyaluran-kerja',
+      name: 'Studi Ku',
+      link: '/studi-ku',
       icon: <WorkOpportunityIcon />,
     },
     {
-      name: 'Ruang Diskusi',
-      link: '/ruang-diskusi',
+      name: 'Nilai & Sertifikat',
+      link: '/nilai-dan-sertifikat',
       icon: <DiscussionRoomIcon />,
     },
   ];

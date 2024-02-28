@@ -6,10 +6,11 @@ import {
   SelectField,
   TextField,
 } from '@kampus-gratis/components/atoms';
+import { LoadingButton } from '@kampus-gratis/components/molecules';
 import { useQueryClient } from '@tanstack/react-query';
 import { FC, ReactElement, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
-import { toast } from 'react-toastify';
+import { toast } from 'react-hot-toast';
 import 'react-toastify/dist/ReactToastify.css';
 import { z } from 'zod';
 import { validationSchemaPrivateInformation } from '../../../config/validation/administration';
@@ -34,9 +35,9 @@ export const ConversionInformation: FC = (): ReactElement => {
   const queryClient = useQueryClient();
   const { setPrivateStatus } = usePrivateInformationStatus();
   const { setAdministrationStatus } = useAdministrationStatus();
-  const { mutate } = usePrivateInformation();
+  const { mutate, isLoading } = usePrivateInformation();
   const { data: getProfil } = useProfile();
-  const { data: getAll, refetch } = useGetAllAdministration();
+  const { data: getAll } = useGetAllAdministration();
 
   const getUserMe = getProfil?.data?.user;
   const administrationData = getAll?.data?.biodatas;
@@ -86,33 +87,13 @@ export const ConversionInformation: FC = (): ReactElement => {
         },
         {
           onSuccess: () => {
-            refetch();
+            toast.success('Berhasil Menyimpan Data');
             setPrivateStatus(true);
             queryClient.invalidateQueries(['get-all-administration']);
             setAdministrationStatus('onProgress');
-            toast.success('Berhasil Menyimpan Data', {
-              position: 'top-right',
-              autoClose: 2000,
-              hideProgressBar: false,
-              closeOnClick: true,
-              pauseOnHover: true,
-              draggable: true,
-              progress: undefined,
-              theme: 'light',
-              toastId: 'biodata-administration',
-            });
           },
           onError: (error) => {
-            toast.error(error && 'Gagal Menyimpan Data', {
-              position: 'top-right',
-              autoClose: 2000,
-              hideProgressBar: false,
-              closeOnClick: true,
-              pauseOnHover: true,
-              draggable: true,
-              progress: undefined,
-              theme: 'light',
-            });
+            toast.error(error?.response?.data?.message as string);
           },
         }
       );
@@ -437,6 +418,7 @@ export const ConversionInformation: FC = (): ReactElement => {
             disabled={!isValid}
             className="w-[211px] rounded-[8px] disabled:bg-grey-300 disabled:text-white bg-primary-500 text-white font-bold p-3 text-1xl"
             type={'submit'}
+            loading={isLoading && <LoadingButton />}
           >
             Simpan Administrasi
           </Button>

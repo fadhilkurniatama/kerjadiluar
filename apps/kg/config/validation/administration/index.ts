@@ -2,11 +2,13 @@ import { z } from 'zod';
 
 export const validationSchemaPrivateInformation = z.object({
   full_name: z.string().min(1, { message: 'Nama lengkap harus valid' }),
-  identity_number: z.string().min(16).max(16, {
-    message: 'Nomor KTP harus valid',
+  identity_number: z.string().length(16, {
+    message: 'NIK harus 16 digit',
   }),
   gender: z.string().min(1, { message: 'Jenis kelamin harus valid' }),
-  phone_number: z.string().max(13).min(11, {
+  phone_number: z.string().max(13, {
+    message: 'Nomor handphone maksimal 13 digit',
+  }).min(11, {
     message: 'Nomor handphone harus valid',
   }),
   birthdate: z.string().min(1, { message: 'Tanggal lahir harus valid' }),

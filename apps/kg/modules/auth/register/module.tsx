@@ -2,27 +2,26 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
-  Button,
   Checkbox,
   DashedText,
   LoadingSpinner,
   TextField,
 } from '@kampus-gratis/components/atoms';
+import { LoadingButton } from '@kampus-gratis/components/molecules';
+import { signIn } from 'next-auth/react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { FC, Suspense, useEffect, useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { lazily } from 'react-lazily';
+import { z } from 'zod';
+import { validationSchemaRegister } from '../../../config';
 import {
   useOtpRequest,
   usePopupOtp,
   useRegister,
 } from '../../../hooks/authentications/hook';
-import Image from 'next/image';
-import Link from 'next/link';
-import { FC, Suspense, useEffect, useState } from 'react';
-import { ErrorBoundary } from 'react-error-boundary';
-import { useForm } from 'react-hook-form';
-import { lazily } from 'react-lazily';
-import { z } from 'zod';
-import { validationSchemaRegister } from '../../../config';
 import { OtpModule } from '../otp';
-import { signIn } from 'next-auth/react';
 
 const { AuthLayout } = lazily(() => import('../../../components/layouts/auth'));
 
@@ -185,10 +184,11 @@ export const RegisterModule: FC = () => {
             <button
               type="submit"
               disabled={!isValid || !watch('term_and_condition')}
-              // loading={isLoading ? 'Sedang Memuat...' : ''}
-              className="w-auto disabled:bg-neutral-300  h-auto text-[18px] text-white p-4 rounded-lg border-2 border-neutral-200 appearance-none bg-primary-600 font-[700]"
+              className={`w-auto disabled:bg-neutral-300  h-auto text-[18px] text-white p-4 rounded-lg border-2 border-neutral-200 appearance-none bg-primary-600 font-[700] ${
+                isLoading ? 'cursor-not-allowed' : ''
+              }`}
             >
-              {isLoading ? 'Sedang Memuat...' : 'Daftar Sekarang'}
+              {isLoading ? <LoadingButton /> : 'Daftar Sekarang'}
             </button>
 
             <DashedText text="Atau" />

@@ -1,43 +1,29 @@
-import Image from 'next/image';
-import Link from 'next/link';
-import { FC } from 'react';
+'use client';
+
+import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
+import { AuthLayout } from 'apps/kg/components';
+import { useRouter } from 'next/navigation';
+import { FC, Suspense } from 'react';
 
 export const VerifySuccessModule: FC = () => {
+  const router = useRouter();
   return (
-    <div className="h-screen bg-primary-500 w-full flex items-center">
-      <div className="max-w-[1280px] mx-auto w-full bg-white rounded-md p-8 flex justify-between flex-col sm:flex-row">
-        <div className="relative flex items-center">
-          <Link href={'/'}>
-            <Image
-              src={'/images/logo_nav.svg'}
-              width={120}
-              height={120}
-              alt="Logo"
-              className="md:absolute md:block top-0 left-0 hidden"
-            />
-          </Link>
-          <div className="flex flex-col gap-3">
-            <h1 className="text-5xl tracking-wider font-bold text-primary-500">
-              Verifikasi Berhasil
-            </h1>
-            <p className="text-sm text-gray-500 tracking-wider font-medium mt-1">
-              Terimakasih telah memverifikasi akun, silahkan Masuk!
-            </p>
-            <Link
-              href={'/auth/login'}
-              className="py-3 px-5 bg-primary-500 text-white font-medium w-fit rounded-lg"
-            >
-              Masuk
-            </Link>
-          </div>
+    <Suspense fallback={<LoadingSpinner />}>
+      <AuthLayout
+        h="screen"
+        title="Verifikasi Berhasil"
+        description="Terimakasih telah memverifikasi akun, silahkan Masuk!"
+      >
+        <div className="flex justify-center w-full md:justify-start">
+          <Button
+            className="w-auto h-auto text-[18px] text-white py-3 rounded-lg appearance-none bg-primary-600 font-[600] px-10 -mt-4"
+            type="button"
+            onClick={() => router.push('/auth/login')}
+          >
+            Masuk ke Kampus Gratis
+          </Button>
         </div>
-        <Image
-          src={'/images/verify_success.svg'}
-          width={350}
-          height={350}
-          alt="Verify Success"
-        />
-      </div>
-    </div>
+      </AuthLayout>
+    </Suspense>
   );
 };

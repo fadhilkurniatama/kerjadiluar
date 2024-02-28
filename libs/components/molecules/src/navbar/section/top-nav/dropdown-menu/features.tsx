@@ -26,7 +26,7 @@ export const NavbarFeatureMenu: FC<TNavbarFeaturesProps> = ({
       <Transition
         as="div"
         enter="transition ease duration-500 transform"
-        enterFrom="opacity-0 -translate-y-2"
+        enterFrom="opacity-0 -translate-y-1"
         enterTo="opacity-100 translate-y-0"
         leaveFrom="opacity-100 translate-y-0"
         leaveTo="opacity-0 -translate-y-12"

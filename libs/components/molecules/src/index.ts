@@ -1,12 +1,13 @@
 export * from './navbar';
 // export * from './date_range_picker';
 // export * from './carousel';
-export * from './pagination';
 export * from './accordion';
 export * from './card';
-export * from './popup-modal';
-export * from './modal';
-export * from './globalButton';
 export * from './card-leaderboard';
+export * from './globalButton';
+export * from './loading-button';
+export * from './modal';
+export * from './pagination';
+export * from './popup-modal';
 // export * from './card-cs';
 // export * from './admin-sidebar';

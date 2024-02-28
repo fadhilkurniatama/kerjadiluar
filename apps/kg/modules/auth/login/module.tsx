@@ -8,6 +8,7 @@ import {
   LoadingSpinner,
   TextField,
 } from '@kampus-gratis/components/atoms';
+import { LoadingButton } from '@kampus-gratis/components/molecules';
 import { signIn } from 'next-auth/react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -59,17 +60,17 @@ export const LoginModule: FC = () => {
         redirect: false,
       });
 
-      if (response?.url === null) {
-        setError(response?.error);
-      }
-
       if (response?.ok && response?.url !== null) {
         router.push('/beranda');
       } else {
-        setError(response?.error);
+        setError('Terjadi kesalahan, silahkan coba lagi!');
+      }
+
+      if (response?.url === null) {
+        setError('Email atau kata sandi salah! Silahkan coba lagi.');
       }
     } catch (e) {
-      // console.log(e);
+      setError('Terjadi kesalahan, silahkan coba lagi!');
     }
     setLoading(false);
   });
@@ -136,8 +137,10 @@ export const LoginModule: FC = () => {
               <Button
                 type="submit"
                 disabled={!isValid}
-                loading={loading ? 'Sedang Masuk..' : ''}
-                className="w-auto disabled:bg-neutral-300 h-auto text-[18px] text-white p-4 rounded-lg border-2 border-neutral-200 appearance-none bg-primary-600 font-[700]"
+                loading={loading && <LoadingButton />}
+                className={`w-auto disabled:bg-neutral-300 h-auto text-[18px] text-white p-4 rounded-lg border-2 border-neutral-200 appearance-none bg-primary-600 font-[700] ${
+                  loading ? 'cursor-not-allowed' : ''
+                }`}
               >
                 Masuk
               </Button>

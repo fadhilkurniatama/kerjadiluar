@@ -1,7 +1,7 @@
-import { ReactNode, ButtonHTMLAttributes } from "react";
+import { ButtonHTMLAttributes, ReactNode } from "react";
 
 export interface IButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  loading?: string;
+  loading?: ReactNode | string;
   href?: string;
   children: ReactNode;
   disabled?: boolean;

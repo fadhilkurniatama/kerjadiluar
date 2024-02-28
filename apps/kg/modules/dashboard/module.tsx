@@ -1,8 +1,8 @@
 'use client';
 
+import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { redirect } from 'next/navigation';
 import { FC, useEffect, useState } from 'react';
-import Skeleton from 'react-loading-skeleton';
 import 'react-loading-skeleton/dist/skeleton.css';
 import { useDashboardData, useGetDashboard } from '../../hooks/dashboard/hook';
 import { TDashboardItem } from '../../types/dashboard';
@@ -33,26 +33,7 @@ export const DashboardModule: FC = () => {
   }, [userRole]);
 
   if (isLoadingDashboard) {
-    return (
-      <>
-        <Skeleton
-          height={500}
-          className="!rounded-xl"
-          containerClassName="row-span-2 md:col-span-1 col-span-3"
-        />
-        <Skeleton
-          height={300}
-          className="!rounded-xl"
-          count={2}
-          containerClassName="gap-1 flex mt-1 md:col-span-2 col-span-3"
-        />
-        <Skeleton
-          height={300}
-          className="!rounded-xl"
-          containerClassName="mt-2 md:col-span-2 col-span-3"
-        />
-      </>
-    );
+    return <LoadingSpinner />;
   }
 
   return (

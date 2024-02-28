@@ -6,6 +6,7 @@ import {
   SelectField,
   TextField,
 } from '@kampus-gratis/components/atoms';
+import { LoadingButton } from '@kampus-gratis/components/molecules';
 import { useQueryClient } from '@tanstack/react-query';
 import { FC, ReactElement, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
@@ -34,7 +35,7 @@ export const ConversionInformation: FC = (): ReactElement => {
   const queryClient = useQueryClient();
   const { setPrivateStatus } = usePrivateInformationStatus();
   const { setAdministrationStatus } = useAdministrationStatus();
-  const { mutate } = usePrivateInformation();
+  const { mutate, isLoading } = usePrivateInformation();
   const { data: getProfil } = useProfile();
   const { data: getAll, refetch } = useGetAllAdministration();
 
@@ -437,6 +438,7 @@ export const ConversionInformation: FC = (): ReactElement => {
             disabled={!isValid}
             className="w-[211px] rounded-[8px] disabled:bg-grey-300 disabled:text-white bg-primary-500 text-white font-bold p-3 text-1xl"
             type={'submit'}
+            loading={isLoading && <LoadingButton />}
           >
             Simpan Administrasi
           </Button>

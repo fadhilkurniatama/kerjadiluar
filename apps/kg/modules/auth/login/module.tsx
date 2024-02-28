@@ -103,7 +103,12 @@ export const LoginModule: FC = () => {
               placeholder="Masukkan Email"
               label="Email"
               status={errors.email ? 'error' : 'none'}
-              message={errors.email?.message}
+              message={
+                errors.email?.message ===
+                'Invalid email and password combination'
+                  ? 'Email atau kata sandi salah!'
+                  : 'Terjadi kesalahan!'
+              }
               required
             />
             <TextField
@@ -114,7 +119,12 @@ export const LoginModule: FC = () => {
               placeholder="Masukkan Kata Sandi"
               label="Kata Sandi"
               status={errors.password ? 'error' : 'none'}
-              message={errors.password?.message}
+              message={
+                errors.password?.message ===
+                'Invalid email and password combination'
+                  ? 'Email atau kata sandi salah!'
+                  : 'Terjadi kesalahan!'
+              }
               required
             />
             <div className="flex w-full justify-between my-2">

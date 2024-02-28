@@ -131,15 +131,18 @@ export const AuthLayout: FC<TAuthLayoutProps> = ({
             <h1 className="text-3xl md:text-4xl font-bold text-[#171717]">
               {title}
             </h1>
-            <p className="text-sm  md:text-base text-[#737373] font-medium text-center md:text-left mt-1 lg:pr-36 lg:-mb-6">
+            <p className="text-sm  md:text-base text-[#737373] font-medium text-center md:text-left mt-1 lg:-mb-6">
               {description}
             </p>
           </div>
           <div className="flex flex-col w-full items-start pb-[37px] justify-start relative">
             {getError && (
               <div className="bg-error-100 mb-4 text-error-600 w-full font-[700] text-1xl p-4 rounded-lg border-2 border-error-500 flex justify-between">
-                <strong>{error}</strong>
-                <span onClick={() => setError('')} className="text-right">
+                <p className="font-semibold">{error}</p>
+                <span
+                  onClick={() => setError('')}
+                  className="text-right font-semibold cursor-pointer"
+                >
                   x
                 </span>
               </div>

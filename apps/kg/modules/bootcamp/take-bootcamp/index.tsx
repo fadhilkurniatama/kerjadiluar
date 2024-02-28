@@ -1,4 +1,5 @@
 import { Dialog, Transition } from '@headlessui/react';
+import { LoadingButton } from '@kampus-gratis/components/molecules';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 import { Fragment } from 'react';
@@ -87,9 +88,7 @@ export default function TakeBootcampModal({
                     className="text-white py-2 bg-primary-500 rounded-md w-full"
                   >
                     {isLoading ? (
-                      <div className="flex justify-center items-center gap-2">
-                        <div className="w-5 h-5 border-2 border-t-2 border-white rounded-full animate-spin" />
-                      </div>
+                      <LoadingButton />
                     ) : session ? (
                       'Daftar'
                     ) : (

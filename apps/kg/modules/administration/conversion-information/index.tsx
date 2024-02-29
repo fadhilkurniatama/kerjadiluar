@@ -37,7 +37,7 @@ export const ConversionInformation: FC = (): ReactElement => {
   const { setAdministrationStatus } = useAdministrationStatus();
   const { mutate, isLoading } = usePrivateInformation();
   const { data: getProfil } = useProfile();
-  const { data: getAll } = useGetAllAdministration();
+  const { data: getAll, refetch } = useGetAllAdministration();
 
   const getUserMe = getProfil?.data?.user;
   const administrationData = getAll?.data?.biodatas;
@@ -87,6 +87,7 @@ export const ConversionInformation: FC = (): ReactElement => {
         },
         {
           onSuccess: () => {
+            refetch();
             toast.success('Berhasil Menyimpan Data');
             setPrivateStatus(true);
             queryClient.invalidateQueries(['get-all-administration']);

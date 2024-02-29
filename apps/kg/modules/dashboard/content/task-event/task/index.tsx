@@ -1,16 +1,16 @@
 import Image from 'next/image';
-import { useDashboardData } from '../../../../../hooks/dashboard/hook';
 import { FC, ReactElement } from 'react';
+import { useDashboardData } from '../../../../../hooks/dashboard/hook';
 // Import Swiper React components
 import { Swiper, SwiperSlide } from 'swiper/react';
 import '../index.css';
 // Import Swiper styles
+import Link from 'next/link';
+import { AiFillWarning } from 'react-icons/ai';
+import { MdNavigateNext } from 'react-icons/md';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import { Pagination } from 'swiper/modules';
-import { MdNavigateNext } from 'react-icons/md';
-import { AiFillWarning } from 'react-icons/ai';
-import Link from 'next/link';
 
 export const TaskSection: FC = (): ReactElement => {
   const { getDashboardData } = useDashboardData();
@@ -39,7 +39,10 @@ export const TaskSection: FC = (): ReactElement => {
       {assignments !== null && assignments && assignments?.length > 0 ? (
         <div className="bg-white p-7 rounded-md shadow-sm w-full overflow-hidden col-span-2">
           <Swiper
-            pagination={true}
+            pagination={{
+              clickable: true,
+              enabled: true,
+            }}
             modules={[Pagination]}
             className="mySwiper relative"
             wrapperClass=" pt-5"

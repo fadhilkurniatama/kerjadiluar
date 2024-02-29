@@ -17,7 +17,7 @@ export const VerifySuccessModule: FC = () => {
       setTimer((prev) => (prev !== 0 ? prev - 1 : prev));
     }, 1000);
     if (getTimer === 0) {
-      // router.push('/auth/login');
+      router.push('/auth/login');
     }
   }, [getTimer, router]);
 

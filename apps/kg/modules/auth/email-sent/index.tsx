@@ -36,9 +36,12 @@ export const EmailSentModule: FC = () => {
                 Anda Akan Redirect ke halaman login dalam {getTimer} Detik
               </span>
 
-              <div className="flex w-full items-start justify-start my-4 gap-x-4 mb-4 font-[500] text-[18px] text-neutral-500">
+              <div className="flex w-full items-start justify-start my-4 gap-x-2 mb-4 text-sm text-neutral-500 font-semibold">
                 <span>Tidak Redirect?</span>
-                <Link className="text-primary-600" href={'/auth/login'}>
+                <Link
+                  className="text-primary-600 hover:text-primary-700"
+                  href={'/auth/login'}
+                >
                   Klik Disini
                 </Link>
               </div>

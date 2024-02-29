@@ -22,7 +22,7 @@ export const ProgressSection: FC = (): ReactElement => {
   };
 
   return (
-    <section className="bg-white w-full pt-[28px] px-[24px] rounded-md pb-[44px] mb-[48px]">
+    <section className="bg-white w-full pt-[28px] px-[24px] rounded-md pb-[44px] mb-8">
       {subjectProgress && subjectProgress?.dataSubjects?.length > 0 ? (
         <>
           <p className="font-semibold text-xl text-neutral-900 mb-[8px] ">

@@ -37,7 +37,7 @@ export const DashboardModule: FC = () => {
   }
 
   return (
-    <main className="py-2 px-6 md:px-14 lg:px-16 bg-neutral-50 min-h-[220vh] w-full overflow-hidden">
+    <main className="py-2 px-6 md:px-14 lg:px-16 bg-neutral-50 w-full overflow-hidden pb-8">
       <div className="max-w-[1440px] mx-auto">
         <div className="grid grid-cols-3 gap-x-10">
           <SideBarSection />

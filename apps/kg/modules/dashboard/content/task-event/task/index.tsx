@@ -41,6 +41,7 @@ export const TaskSection: FC = (): ReactElement => {
           <Swiper
             pagination={{
               clickable: true,
+              enabled: true,
             }}
             modules={[Pagination]}
             className="mySwiper relative"

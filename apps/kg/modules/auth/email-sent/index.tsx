@@ -1,11 +1,11 @@
 'use client';
 
 import { LoadingSpinner } from '@kampus-gratis/components/atoms';
-import { AuthLayout } from '../../../components/layouts/auth';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { FC, Suspense, useEffect, useState } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
+import { AuthLayout } from '../../../components/layouts/auth';
 
 export const EmailSentModule: FC = () => {
   const router = useRouter();

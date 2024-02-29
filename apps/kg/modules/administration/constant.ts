@@ -365,11 +365,11 @@ export const rescheduleSimulationBreadCumbs = [
 export const optionsGender = [
   {
     value: 'FEMALE',
-    label: 'Female',
+    label: 'Perempuan',
   },
   {
     value: 'MALE',
-    label: 'Male',
+    label: 'Laki Laki',
   },
 ];
 

@@ -1,19 +1,29 @@
 import { z } from 'zod';
 
 export const validationSchemaPrivateInformation = z.object({
-  full_name: z.string().min(1, { message: 'Nama lengkap harus valid' }),
-  identity_number: z.string().length(16, {
+  full_name: z.string({
+    invalid_type_error: 'Nama lengkap harus diisi',
+  }).min(1, { message: 'Nama lengkap harus valid' }),
+  identity_number: z.string({
+    invalid_type_error: 'NIK harus diisi',
+  }).length(16, {
     message: 'NIK harus 16 digit',
   }),
   gender: z.string().min(1, { message: 'Jenis kelamin harus valid' }),
-  phone_number: z.string().max(13, {
+  phone_number: z.string({
+    invalid_type_error: 'Nomor handphone harus diisi',
+  }).max(13, {
     message: 'Nomor handphone maksimal 13 digit',
   }).min(11, {
     message: 'Nomor handphone harus valid',
   }),
   birthdate: z.string().min(1, { message: 'Tanggal lahir harus valid' }),
-  birthplace: z.string().min(1, { message: 'Tempat lahir harus valid' }),
-  address: z.string().min(1, { message: ' Alamat harus valid' }),
+  birthplace: z.string({
+    invalid_type_error: 'Tempat lahir harus diisi',
+  }).min(1, { message: 'Tempat lahir harus valid' }),
+  address: z.string({
+    invalid_type_error: 'Alamat harus diisi',
+  }).min(1, { message: ' Alamat harus valid' }),
   last_education: z
     .string()
     .min(1, { message: ' Pendidikan terakhir harus valid' }),

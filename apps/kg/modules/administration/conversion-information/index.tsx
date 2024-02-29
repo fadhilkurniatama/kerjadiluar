@@ -184,7 +184,7 @@ export const ConversionInformation: FC = (): ReactElement => {
               variant="md"
               control={control}
               className="outline outline-none focus:outline-none !border-2 !border-grey-200"
-              type="text"
+              type="number"
               label={'Nomor Induk Kependudukan'}
               name="identity_number"
               placeholder={'Masukkan nomor induk kependudukan'}
@@ -336,7 +336,7 @@ export const ConversionInformation: FC = (): ReactElement => {
               variant="md"
               control={control}
               className="outline outline-none focus:outline-none !border-2 !border-grey-200"
-              type="text"
+              type="number"
               label={'Kode Pos'}
               name={'postal_code'}
               placeholder={'Masukkan kode pos'}

@@ -1,6 +1,7 @@
 'use client';
 
 import { LoadingSpinner } from '@kampus-gratis/components/atoms';
+import { useGetAllAdministration } from 'apps/kg/hooks/administration/hook';
 import { redirect } from 'next/navigation';
 import { FC, useEffect, useState } from 'react';
 import 'react-loading-skeleton/dist/skeleton.css';
@@ -16,7 +17,10 @@ export const DashboardModule: FC = () => {
   const { data: getDashboard, isLoading: isLoadingDashboard } =
     useGetDashboard();
 
-  const userRole = getDashboard?.data?.profile?.role;
+  const { data: getAdministration, isLoading: isLoadingAdministration } =
+    useGetAllAdministration();
+
+  const administrationStatus = getAdministration?.data?.details?.status;
 
   const { setDashboardData } = useDashboardData();
 
@@ -27,12 +31,12 @@ export const DashboardModule: FC = () => {
   }, [getDashboard, setDashboardData]);
 
   useEffect(() => {
-    if (userRole === 'GUEST') {
+    if (administrationStatus === 'NOT_SUBMITTED') {
       redirect('/administrasi');
     }
-  }, [userRole]);
+  }, [getDashboard]);
 
-  if (isLoadingDashboard) {
+  if (isLoadingDashboard || isLoadingAdministration) {
     return <LoadingSpinner />;
   }
 

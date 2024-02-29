@@ -74,7 +74,7 @@ export default function TakeBootcampModal({
                     ? 'Cek kembali pengajuan dengan benar!'
                     : 'Silahkan login terlebih dahulu'}
                 </p>
-                <div className="flex gap-2 justify-center flex-col md:flex-row w-full md:w-1/2 mt-6 font-medium">
+                <div className="flex gap-2 justify-center w-full md:w-1/2 mt-6 font-medium">
                   <button
                     type="button"
                     onClick={closeModal}
@@ -85,7 +85,9 @@ export default function TakeBootcampModal({
                   <button
                     type="button"
                     onClick={session ? handleClick : redirectLogin}
-                    className="text-white py-2 bg-primary-500 rounded-md w-full"
+                    className={`text-white py-2 bg-primary-500 rounded-md w-full ${
+                      isLoading ? 'cursor-not-allowed' : ''
+                    }`}
                   >
                     {isLoading ? (
                       <LoadingButton />

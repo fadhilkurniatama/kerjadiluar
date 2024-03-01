@@ -35,7 +35,11 @@ export const validationSchemaPrivateInformation = z.object({
   regency_id: z.string().min(1, { message: 'Kota harus valid' }),
   district_id: z.string().min(1, { message: 'Kecamatan harus valid' }),
   village_id: z.string().min(1, { message: 'Kelurahan harus valid' }),
-  postal_code: z.string().min(1, { message: 'Kode pos harus valid' }),
+  postal_code: z.string({
+    invalid_type_error: 'Kode pos harus diisi',
+  }).length(5, {
+    message: 'Kode pos harus 5 digit',
+  }),
 });
 
 export const validationSchemaJobsInformation = z.object({

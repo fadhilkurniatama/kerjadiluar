@@ -137,8 +137,8 @@ export type TDashboardDataSubject = {
   thumbnail: string;
   teacher_name: string;
   credit: number;
-  subject_semester: number;
-  current_session: number;
+  subject_semester: number | string;
+  current_session: number | string;
   session_count: number;
   progress_percentage: number;
 };

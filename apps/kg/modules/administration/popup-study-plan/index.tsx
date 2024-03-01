@@ -22,10 +22,11 @@ export default function PopupStudyPlan({
       <div className="flex flex-col gap-4 items-center justify-center">
         <BsCheckCircleFill size={50} color="#3EB449" className="" />
         <h2 className="text-center text-2xl font-semibold mt-4">
-          Administrasi kamu sudah disetujui
+          Administrasi kamu <span className="text-success-base">disetujui</span>
         </h2>
-        <p className="text-center text-base">
-          kamu bisa mengambil judul bootcamp
+        <p className="text-center text-base -mt-3">
+          kamu bisa mengambil judul{' '}
+          <span className="text-blue-base font-semibold">bootcamp</span>
         </p>
         <div className="flex flex-col gap-2 w-full mt-4">
           <Button

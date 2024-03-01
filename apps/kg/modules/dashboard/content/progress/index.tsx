@@ -59,9 +59,11 @@ export const ProgressSection: FC = (): ReactElement => {
                         </p>
                         <div className="flex flex-col gap-2">
                           <div className="flex items-center gap-x-2 text-neutral-500 text-sm font-normal">
-                            <p>Semester {subject?.subject_semester}</p>
+                            <p>Batch 1</p>
                             <RxDividerVertical className="scale-y-125" />
-                            <p>{subject?.subject_code}</p>
+                            <p>{subject?.credit} SKS</p>
+                            <RxDividerVertical className="scale-y-125" />
+                            <p>{subject?.session_count} Pertemuan</p>
                           </div>
                           <div className="flex justify-between lg:justify-normal lg:grid lg:grid-cols-8 gap-x-2 items-center">
                             <progress

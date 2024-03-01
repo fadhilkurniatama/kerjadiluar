@@ -72,8 +72,10 @@ export const ProgressSection: FC = (): ReactElement => {
                               value={`${subject?.progress_percentage}`}
                             />
                             <p className="col-span-1 text-[14px] text-neutral-500 font-normal inline mt-0 leading-none">
-                              {subject?.current_session}/
-                              {subject?.session_count}
+                              {subject?.current_session === '-'
+                                ? '0'
+                                : subject?.current_session}
+                              /{subject?.session_count}
                               <span className="ml-1 text-[12px]">
                                 Pertemuan
                               </span>

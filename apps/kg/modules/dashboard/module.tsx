@@ -34,7 +34,7 @@ export const DashboardModule: FC = () => {
     if (administrationStatus === 'NOT_SUBMITTED') {
       redirect('/administrasi');
     }
-  }, [getDashboard]);
+  }, [getAdministration]);
 
   if (isLoadingDashboard || isLoadingAdministration) {
     return <LoadingSpinner />;

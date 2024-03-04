@@ -87,7 +87,7 @@ export const TaskSection: FC = (): ReactElement => {
                             <MdNavigateNext className="text-primary-500" />
                           </div>
                           <p className="text-xs lg:text-sm text-neutral-400">
-                            Teacher Name
+                            {assignment?.subject_name}
                           </p>
                         </section>
                       </div>

@@ -60,8 +60,7 @@ export const LeaderboardEverDone: FC = (): ReactElement => {
                 </div>
                 <div>
                   <h1 className="text-neutral-900 font-bold capitalize text-sm">
-                    {/* {leaderBoard.author.user_name} */}
-                    Aryo Bhydoro Prihatmoko
+                    {leaderBoard.author.user_name}
                   </h1>
                   <p className="text-yellow-500 font-semibold text-xs">
                     {leaderBoard.author.poin} Poin
@@ -72,9 +71,9 @@ export const LeaderboardEverDone: FC = (): ReactElement => {
       </section>
       <Link
         href="/papan-skore"
-        className="w-full flex items-center justify-center bg-blue-base text-white font-semibold rounded-md py-2 hover:bg-blue-base/80 text-sm"
+        className="w-full flex items-center justify-center bg-blue-base text-white font-semibold rounded-md py-2 hover:bg-blue-base/95 text-sm"
       >
-        Lihat Leaderboard
+        Lihat Papan Skor
       </Link>
     </>
   );

@@ -1,11 +1,10 @@
 import Image from 'next/image';
 import { FC, ReactElement } from 'react';
-import { LeaderboardEverDone } from './ever-done';
-import { LeaderboardNeverDone } from './never-done';
+import { useDashboardData } from '../../../../hooks/dashboard/hook';
 import { useGetLeaderboard } from '../../../../hooks/leaderboard/hook';
 import { useProfile } from '../../../../hooks/profile/hook';
-import { useDashboardData } from '../../../../hooks/dashboard/hook';
-import { Filter } from '../../../../modules/leaderboard/section/filter';
+import { LeaderboardEverDone } from './ever-done';
+import { LeaderboardNeverDone } from './never-done';
 export const LeaderboardSection: FC = (): ReactElement => {
   const { getDashboardData } = useDashboardData();
   const { data: dataProfile } = useProfile();
@@ -29,7 +28,8 @@ export const LeaderboardSection: FC = (): ReactElement => {
             src={'/icons/bigTrophyIcon.svg'}
             alt="papan skor"
           />
-          {matchingRank ? (
+          <h1 className="text-xl text-neutral-900 font-bold ">Papan Skor</h1>
+          {/* {matchingRank ? (
             <div className="gap-3">
               <h1 className="text-xl text-neutral-900 font-bold ">
                 Papan Skor
@@ -47,12 +47,17 @@ export const LeaderboardSection: FC = (): ReactElement => {
               <p className="text-lg text-yellow-500 font-bold ">0</p>
               <p className="text-sm text-yellow-500">Poin Kamu</p>
             </div>
-          )}
+          )} */}
         </div>
-        <div className="justify-start items-start flex">
-          <Filter />
+        <div className="justify-start items-start text-center">
+          {/* <Filter /> */}
+          <span className="text-yellow-500 text-4xl font-bold">
+            {matchingRank.author?.poin}
+          </span>
+          <p className="text-sm text-yellow-500">Poin Kamu</p>
         </div>
       </section>
+      <p className="text-sm font-semibold text-blue-base mb-2">Batch 1</p>
       {getDashboardData?.leaderboard !== null ? (
         <LeaderboardEverDone />
       ) : (

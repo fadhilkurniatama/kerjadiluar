@@ -21,7 +21,7 @@ export const LeaderboardSection: FC = (): ReactElement => {
   return (
     <section className="w-full bg-white mb-10 px-8 py-7 rounded-md  shadow-md shadow-neutral-100">
       <section className="flex justify-between items-start mb-4">
-        <div className="flex flex-col">
+        <div className="flex flex-col items-center">
           <Image
             width={80}
             height={80}
@@ -29,6 +29,8 @@ export const LeaderboardSection: FC = (): ReactElement => {
             alt="papan skor"
           />
           <h1 className="text-xl text-neutral-900 font-bold ">Papan Skor</h1>
+          <p className="text-sm font-semibold text-blue-base">Batch 1</p>
+
           {/* {matchingRank ? (
             <div className="gap-3">
               <h1 className="text-xl text-neutral-900 font-bold ">
@@ -52,12 +54,11 @@ export const LeaderboardSection: FC = (): ReactElement => {
         <div className="justify-start items-start text-center">
           {/* <Filter /> */}
           <span className="text-yellow-500 text-4xl font-bold">
-            {matchingRank.author?.poin}
+            {matchingRank?.author?.poin}
           </span>
           <p className="text-sm text-yellow-500">Poin Kamu</p>
         </div>
       </section>
-      <p className="text-sm font-semibold text-blue-base mb-2">Batch 1</p>
       {getDashboardData?.leaderboard !== null ? (
         <LeaderboardEverDone />
       ) : (

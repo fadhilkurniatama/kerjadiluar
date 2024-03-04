@@ -58,7 +58,7 @@ export const ProgressSection: FC = (): ReactElement => {
                           {subject?.name}
                         </p>
                         <div className="flex flex-col gap-2">
-                          <div className="flex items-center gap-x-2 text-neutral-500 text-sm font-normal">
+                          <div className="flex items-center gap-x-2 text-neutral-500 font-normal text-xs md:text-sm">
                             <p>Batch 1</p>
                             <RxDividerVertical className="scale-y-125" />
                             <p>{subject?.credit} SKS</p>
@@ -71,7 +71,7 @@ export const ProgressSection: FC = (): ReactElement => {
                               max="100"
                               value={`${subject?.progress_percentage}`}
                             />
-                            <p className="col-span-1 text-[14px] text-neutral-500 font-normal inline mt-0 leading-none">
+                            <p className="col-span-1 text-neutral-500 font-normal inline mt-0 leading-none text-xs md:text-sm">
                               {subject?.current_session === '-'
                                 ? '0'
                                 : subject?.current_session}

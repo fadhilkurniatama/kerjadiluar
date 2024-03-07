@@ -1,14 +1,14 @@
 'use client';
 
+import { Card } from '@kampus-gratis/components/molecules';
 import Image from 'next/image';
+import React, { useEffect, useState } from 'react';
+import Search from '../../../../assets/drill-simulasi/search.svg';
+import OrangBingungIcon from '../../../../public/images/mystudy/mystudy-module/orang-bingung.svg';
 import {
   TMyStudyV2Item,
   TMyStudyv2Response,
 } from '../../../../types/mystudy-module';
-import React, { useEffect, useState } from 'react';
-import Search from '../../../../assets/drill-simulasi/search.svg';
-import OrangBingungIcon from '../../../../public/images/mystudy/mystudy-module/orang-bingung.svg';
-import { Card } from '@kampus-gratis/components/molecules';
 
 type Props = {
   data: TMyStudyv2Response;
@@ -128,7 +128,7 @@ const OnProgressModule = ({ data }: Props) => {
                           : '#NoSubject'}
                       </p>
                       <h1 className="text-base font-bold mt-0 text-primary-500 w-full">
-                        Matkul {subject.name}
+                        {subject.name}
                       </h1>
                       <p className="text-sm text-neutral-base pb-5">
                         {subject.teacher_name}

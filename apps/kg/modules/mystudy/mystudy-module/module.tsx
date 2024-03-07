@@ -1,11 +1,11 @@
 'use client';
-import Image from 'next/image';
-import { FC, ReactElement, Suspense, useEffect, useState } from 'react';
-import { useGetMyStudyv2 } from '../../../hooks/mystudy/mystudy-module/hook';
 import { Tab } from '@headlessui/react';
+import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { usePathname, useRouter } from 'next/navigation';
-import OnProgressModule from './on-progress';
+import { FC, ReactElement, Suspense, useState } from 'react';
+import { useGetMyStudyv2 } from '../../../hooks/mystudy/mystudy-module/hook';
 import FinishModule from './finish';
+import OnProgressModule from './on-progress';
 
 export const MyStudyModule: FC = (): ReactElement => {
   const router = useRouter();
@@ -13,7 +13,11 @@ export const MyStudyModule: FC = (): ReactElement => {
 
   const [active, setactive] = useState('on-progress');
 
-  const { data: dataMyStudy } = useGetMyStudyv2();
+  const { data: dataMyStudy, isLoading } = useGetMyStudyv2();
+
+  if (isLoading) {
+    return <LoadingSpinner />;
+  }
 
   return (
     <div className="px-5 min-h-(calc(100vh-192px)) ">

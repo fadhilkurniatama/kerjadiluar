@@ -97,7 +97,7 @@ export const SessionSection: FC<{
         }`}
       >
         <p className="text-lg font-medium">
-          {session.session_no}
+          {index + 1}
           {'. '} {session.title}
         </p>
         {!session.is_locked ? (

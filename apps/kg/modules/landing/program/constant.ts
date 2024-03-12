@@ -12,7 +12,7 @@ export const ContentCardProgram: Array<TChoiceProgramCardProps> = [
     link: '/',
   },
   {
-    title: 'Pelatihan & Bootcamp',
+    title: 'Bootcamp & Pelatihan',
     tag: 'Sertifikasi Bootcamp',
     src: Card2,
     link: '/bootcamp',
@@ -24,7 +24,7 @@ export const ContentCardProgram: Array<TChoiceProgramCardProps> = [
     link: '/magang',
   },
   {
-    title: 'Proyek Part Time',
+    title: 'Kerja Part Time',
     tag: '100+ Mitra Terhubung',
     src: Card4,
     link: '/partime',
@@ -36,7 +36,7 @@ export const ITProgram = [
   "Web programming",
   "Data science",
   "Back End",
-  "Flutter",
+  "Flutter Apps Programming",
   "Data Analyst",
   "Artificial Intelligence",
   "Quality Assurance"
@@ -53,11 +53,11 @@ export const ContentProgram = [
   "Script writing & Story Boarding for Video Learning",
   "Penyutradaraan dan Online Broadcasting",
   "Video Editing dan Animation",
-  "3D"
+  "3D Desainer"
 ];
 
 export const VirtualProgram = [
-  "Game Development",
-  "Virtual reality"
+  "Virtual reality",
+  "Game Development"
 ];
 

@@ -21,7 +21,7 @@ const AdvantageSection: FC = () => {
       </div>
       <div className="w-full lg:block lg:my-auto mx-auto flex flex-col justify-center">
         <div className="w-full md:flex md:items-center md:justify-center lg:justify-start mt-8">
-          <h1 className="text-2xl md:text-4xl block font-semibold">
+          <h1 className="text-2xl block font-bold text-blue-base">
             Pelatihan
             <span className="lg:text-5xl text-4xl  block font-bold text-orange-base">
               Kampus Gratis
@@ -29,12 +29,12 @@ const AdvantageSection: FC = () => {
           </h1>
         </div>
         <div className="mt-4 text-md w-full">
-          <p className="text-md text-neutral-600 lg:my-4 my-2 text-center lg:text-start">
+          <p className="text-md text-neutral-600 my-2 text-center lg:text-start">
             Ada banyak kategori pelatihan terlaris yang ada di Kampus Gratis
           </p>
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-1">
             <div className="">
-              <p className="font-bold">IT</p>
+              <p className="font-bold text-blue-base">IT</p>
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
                 {ITProgram.map((item, index) => (
                   <SubPoint key={index} title={item} />
@@ -42,7 +42,7 @@ const AdvantageSection: FC = () => {
               </div>
             </div>
             <div className="">
-              <p className="font-bold">Management</p>
+              <p className="font-bold text-blue-base">Management</p>
               <div className="grid grid-cols-1 md:grid-cols-2">
                 {ManagementProgram.map((item, index) => (
                   <SubPoint key={index} title={item} />
@@ -50,7 +50,7 @@ const AdvantageSection: FC = () => {
               </div>
             </div>
             <div className="">
-              <p className="font-bold">Content</p>
+              <p className="font-bold text-blue-base">Content</p>
               <div className="grid grid-cols-1 md:grid-cols-2">
                 {ContentProgram.map((item, index) => (
                   <SubPoint key={index} title={item} />
@@ -58,7 +58,7 @@ const AdvantageSection: FC = () => {
               </div>
             </div>
             <div className="">
-              <p className="font-bold">Virtual Reality & Game</p>
+              <p className="font-bold text-blue-base">Virtual Reality & Game</p>
               <div className="grid grid-cols-1 md:grid-cols-2">
                 {VirtualProgram.map((item, index) => (
                   <SubPoint key={index} title={item} />

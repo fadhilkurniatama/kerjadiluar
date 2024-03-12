@@ -5,6 +5,7 @@ import { LayoutFooter } from '../../components/footer/footer-layout/footer';
 import AdvantageSection from './advantage/section';
 import ArticleSection from './article/section';
 import BannerSection from './banner/section';
+import BootcampSection from './bootcamp/section';
 import FacultySection from './faculty/section';
 import GlimpseSection from './glimpse/section';
 import HeroSection from './hero/section';
@@ -19,6 +20,7 @@ export const LandingPageModules: FC = () => {
       <HeroSection />
       <ProgramSection />
       <BannerSection />
+      <BootcampSection />
       <GlimpseSection />
       <AdvantageSection />
       <FacultySection />

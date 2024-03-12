@@ -21,16 +21,16 @@ const GlimpseSection = () => {
             Photorealistic VR.
           </p>
           <p className="pt-6">
-            Dari itu Kampus Gratis atau disingkat KG, mengadopsi aturan baru
-            dari merdeka belajar depdikbud, seperti Magang, Studi independent
-            Bersertifikat (MSIB) dan Rekognisi Pembelajaran Lampau (RPL). Sesuai
-            Peraturan Menteri Kementerian Riset, Teknologi, Dan Pendidikan
-            Tinggi Republik Indonesia N0. 26 tahun 2016. Program MSIB telah
-            diikuti oleh team KG sejak awal peluncurannya hingga sekarang. RPL
-            adalah pengakuan atas Capaian Pembelajaran seseorang yang diperoleh
-            dari pendidikan formal, nonformal, informal, dan/atau pengalaman
-            kerja, sebagai dasar untuk melanjutkan pendidikan formal, dan untuk
-            melakukan penyetaraan akademik atas pengalaman kerja atau pelatihan
+            Kampus Gratis atau disingkat KG, mengadopsi aturan baru dari merdeka
+            belajar depdikbud, seperti Magang, Studi independent Bersertifikat
+            (MSIB) dan Rekognisi Pembelajaran Lampau (RPL). Sesuai Peraturan
+            Menteri Kementerian Riset, Teknologi, Dan Pendidikan Tinggi Republik
+            Indonesia N0. 26 tahun 2016. Program MSIB telah diikuti oleh team KG
+            sejak awal peluncurannya hingga sekarang. RPL adalah pengakuan atas
+            Capaian Pembelajaran seseorang yang diperoleh dari pendidikan
+            formal, nonformal, informal, dan/atau pengalaman kerja, sebagai
+            dasar untuk melanjutkan pendidikan formal, dan untuk melakukan
+            penyetaraan akademik atas pengalaman kerja atau pelatihan
             bersertifikasi, untuk memperoleh kualifikasi ijazah pendidikan
             tinggi.
           </p>

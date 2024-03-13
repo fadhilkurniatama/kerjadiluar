@@ -1,37 +1,5 @@
 {
   "nodes": {
-    "components-organisms": {
-      "name": "components-organisms",
-      "type": "lib",
-      "data": {
-        "name": "components-organisms",
-        "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-        "sourceRoot": "libs/components/organisms/src",
-        "projectType": "library",
-        "tags": [],
-        "targets": {
-          "lint": {
-            "inputs": [
-              "default",
-              "{workspaceRoot}/.eslintrc.json",
-              "{workspaceRoot}/.eslintignore"
-            ],
-            "executor": "@nx/linter:eslint",
-            "outputs": [
-              "{options.outputFile}"
-            ],
-            "options": {
-              "lintFilePatterns": [
-                "libs/components/organisms/**/*.{ts,tsx,js,jsx}"
-              ]
-            },
-            "configurations": {}
-          }
-        },
-        "root": "libs/components/organisms",
-        "implicitDependencies": []
-      }
-    },
     "components-molecules": {
       "name": "components-molecules",
       "type": "lib",
@@ -61,6 +29,38 @@
           }
         },
         "root": "libs/components/molecules",
+        "implicitDependencies": []
+      }
+    },
+    "components-organisms": {
+      "name": "components-organisms",
+      "type": "lib",
+      "data": {
+        "name": "components-organisms",
+        "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+        "sourceRoot": "libs/components/organisms/src",
+        "projectType": "library",
+        "tags": [],
+        "targets": {
+          "lint": {
+            "inputs": [
+              "default",
+              "{workspaceRoot}/.eslintrc.json",
+              "{workspaceRoot}/.eslintignore"
+            ],
+            "executor": "@nx/linter:eslint",
+            "outputs": [
+              "{options.outputFile}"
+            ],
+            "options": {
+              "lintFilePatterns": [
+                "libs/components/organisms/**/*.{ts,tsx,js,jsx}"
+              ]
+            },
+            "configurations": {}
+          }
+        },
+        "root": "libs/components/organisms",
         "implicitDependencies": []
       }
     },
@@ -7725,9 +7725,9 @@
         "hash": "sha512-wiSuFQLZ+urS9x2gGPl1H5drc5twabmm4m2gTR27XDFyjUHJUNsS8o/2aKyIF6IoBaR630atdher0XJ5g6OMmA=="
       }
     },
-    "npm:goober@2.1.14": {
+    "npm:goober": {
       "type": "npm",
-      "name": "npm:goober@2.1.14",
+      "name": "npm:goober",
       "data": {
         "version": "2.1.14",
         "packageName": "goober",
@@ -12983,14 +12983,12 @@
     }
   },
   "dependencies": {
-    "components-organisms": [
-      {
-        "source": "components-organisms",
-        "target": "npm:@testing-library/react",
-        "type": "static"
-      }
-    ],
     "components-molecules": [
+      {
+        "source": "components-molecules",
+        "target": "npm:next",
+        "type": "static"
+      },
       {
         "source": "components-molecules",
         "target": "npm:react",
@@ -13023,11 +13021,6 @@
       },
       {
         "source": "components-molecules",
-        "target": "npm:next",
-        "type": "static"
-      },
-      {
-        "source": "components-molecules",
         "target": "npm:react-lazily",
         "type": "static"
       },
@@ -13052,10 +13045,22 @@
         "type": "static"
       }
     ],
+    "components-organisms": [
+      {
+        "source": "components-organisms",
+        "target": "npm:@testing-library/react",
+        "type": "static"
+      }
+    ],
     "components-atoms": [
       {
         "source": "components-atoms",
         "target": "npm:react",
+        "type": "static"
+      },
+      {
+        "source": "components-atoms",
+        "target": "npm:next",
         "type": "static"
       },
       {
@@ -13120,6 +13125,11 @@
       {
         "source": "kg-admin",
         "target": "npm:next-auth",
+        "type": "static"
+      },
+      {
+        "source": "kg-admin",
+        "target": "npm:next",
         "type": "static"
       },
       {
@@ -29341,7 +29351,7 @@
     "npm:react-hot-toast": [
       {
         "source": "npm:react-hot-toast",
-        "target": "npm:goober@2.1.14",
+        "target": "npm:goober",
         "type": "static"
       }
     ],

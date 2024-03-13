@@ -7264,9 +7264,9 @@
         "hash": "sha512-wiSuFQLZ+urS9x2gGPl1H5drc5twabmm4m2gTR27XDFyjUHJUNsS8o/2aKyIF6IoBaR630atdher0XJ5g6OMmA=="
       }
     },
-    "npm:goober@2.1.14": {
+    "npm:goober": {
       "type": "npm",
-      "name": "npm:goober@2.1.14",
+      "name": "npm:goober",
       "data": {
         "version": "2.1.14",
         "packageName": "goober",
@@ -28422,7 +28422,7 @@
     "npm:react-hot-toast": [
       {
         "source": "npm:react-hot-toast",
-        "target": "npm:goober@2.1.14",
+        "target": "npm:goober",
         "type": "static"
       }
     ],

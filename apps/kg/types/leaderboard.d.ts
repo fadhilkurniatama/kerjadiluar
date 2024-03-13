@@ -45,3 +45,40 @@ type AuthorLeaderboard = {
 };
 
 export type TLeaderboardResponse = TMetaResponse<TLeaderboardItem>;
+
+
+export interface TLeaderboardDataScore {
+  my_rank_details: TMyRankDetails
+  rankings: TRanking[]
+}
+
+export interface TMyRankDetails {
+  id: string
+  code: string
+  student_id: string
+  type: string
+  current_score: number
+  current_rank: number
+  previous_score: number
+  previous_rank: number
+}
+
+export interface TRanking {
+  id: string
+  code: string
+  student_id: string
+  type: string
+  current_score: number
+  current_rank: number
+  previous_score: number
+  previous_rank: number
+  student: TStudent
+}
+
+export interface TStudent {
+  id: string
+  full_name: string
+  avatar?: string
+}
+
+export type TLeaderboardScoreResponse = TMetaResponse<TLeaderboardDataScore>;

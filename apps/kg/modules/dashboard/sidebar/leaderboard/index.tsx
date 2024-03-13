@@ -10,7 +10,7 @@ export const LeaderboardSection: FC = (): ReactElement => {
   const myRank = scoreLeaderboard?.data.my_rank_details;
 
   return (
-    <section className="w-full bg-white mb-10 px-8 py-7 rounded-md  shadow-md shadow-neutral-100">
+    <section className="w-full bg-white mb-10 px-8 py-7 rounded-md shadow-md shadow-neutral-100">
       <section className="flex justify-between items-start mb-4">
         <div className="flex flex-col items-center">
           <Image

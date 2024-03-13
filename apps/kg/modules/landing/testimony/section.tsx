@@ -41,7 +41,7 @@ export const TestimonySection: FC = (): ReactElement => {
   }, []);
 
   return (
-    <section className="bg-primary-500 my-20">
+    <section className="bg-primary-500 my-5">
       <div className="lg:flex overflow-y-hidden h-[580px] lg:h-[544px] max-w-[1440px] mx-auto justify-start px-8 md:px-16 2xl:px-0 items-center relative">
         <div className="flex flex-col text-white text-left w-full lg:w-1/2 py-10 z-10">
           <p className="text-sm tracking-wide z-10">Testimoni</p>
@@ -75,6 +75,7 @@ export const TestimonySection: FC = (): ReactElement => {
             mousewheel={true}
             centeredSlides={false}
             modules={[Mousewheel, Autoplay]}
+            loop={true}
             className="flex items-center h-screen pb-20 px-4"
           >
             {ContentCardTestimony.map((card, key) => (

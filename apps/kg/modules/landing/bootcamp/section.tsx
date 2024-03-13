@@ -1,5 +1,5 @@
-import { useGetAllSubject } from 'apps/kg/hooks/rencana-studi/hooks';
-import { TSubject } from 'apps/kg/types/rencana-studi';
+import { useGetAllSubject } from '../../../hooks/rencana-studi/hooks';
+import { TSubject } from '../../../types/rencana-studi';
 
 import { Button } from '@kampus-gratis/components/atoms';
 import Link from 'next/link';

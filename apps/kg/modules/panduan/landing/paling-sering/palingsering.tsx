@@ -14,14 +14,14 @@ export const PalingSeringSection: FC = (): ReactElement => {
   }
 
   return (
-    <section className="flex flex-col items-center bg-[#106FA4]/5 w-full pb-8">
+    <section className="flex flex-col items-center bg-white w-full pb-8">
       <div className=" py-8 flex flex-col items-center">
         <h1 className="text-[24px] text-slate-800 text-center dark:text-white font-bold">
-          Paling sering ditanyakan
+          Paling Sering Ditanyakan
         </h1>
       </div>
 
-      <div className="lg:px-16 px-4 md:px-8 w-full">
+      <div className="lg:px-16 px-4 md:px-8 w-full bg-white">
         {faqData?.length ? (
           faqData.map((item, index) => (
             <div key={index} className="my-2">

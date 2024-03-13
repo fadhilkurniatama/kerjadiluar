@@ -9,7 +9,7 @@ export const ContentCardProgram: Array<TChoiceProgramCardProps> = [
     title: 'Kuliah',
     tag: '7 Program Studi',
     src: Card1,
-    link: '/',
+    link: '/rencana-studi',
   },
   {
     title: 'Bootcamp & Pelatihan',
@@ -24,40 +24,35 @@ export const ContentCardProgram: Array<TChoiceProgramCardProps> = [
     link: '/magang',
   },
   {
-    title: 'Kerja Part Time',
-    tag: '100+ Mitra Terhubung',
+    title: 'Magang Kerja Part Time',
+    tag: '3 Mitra Terhubung (MI, MPI, Barnella)',
     src: Card4,
     link: '/partime',
   },
 ];
 
 export const ITProgram = [
-  "UI/UX",
-  "Web programming",
-  "Data science",
-  "Back End",
-  "Flutter Apps Programming",
-  "Data Analyst",
-  "Artificial Intelligence",
-  "Quality Assurance"
+  'UI/UX',
+  'Web programming',
+  'Data science',
+  'Back End',
+  'Flutter Apps Programming',
+  'Data Analyst',
+  'Artificial Intelligence',
+  'Quality Assurance',
 ];
 
 export const ManagementProgram = [
-  "Digital Marketing, E-Commerce & Social Media Selling",
-  "Event Management & sponsorship",
-  "Project Management Officer"
+  'Digital Marketing, E-Commerce & Social Media Selling',
+  'Event Management & sponsorship',
+  'Project Management Officer',
 ];
-
 
 export const ContentProgram = [
-  "Script writing & Story Boarding for Video Learning",
-  "Penyutradaraan dan Online Broadcasting",
-  "Video Editing dan Animation",
-  "3D Desainer"
+  'Script writing & Story Boarding for Video Learning',
+  'Penyutradaraan dan Online Broadcasting',
+  'Video Editing dan Animation',
+  '3D Desainer',
 ];
 
-export const VirtualProgram = [
-  "Virtual reality",
-  "Game Development"
-];
-
+export const VirtualProgram = ['Virtual reality', 'Game Development'];

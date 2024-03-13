@@ -24,8 +24,8 @@ export const TestimonyCard: FC<TChoiceTestimonyCardProps> = (
         </span>
       </div>
       <div>
-        <p className="text-neutral-500 text-[16px] pt-[24px]">
-          {props.desc.substring(0, 500)}
+        <p className="text-neutral-500 text-[16px] pt-[24px] line-clamp-5 ">
+          {props.desc}
         </p>
       </div>
     </div>

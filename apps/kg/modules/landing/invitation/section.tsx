@@ -15,12 +15,12 @@ const InvitationSection: FC = () => {
           <div className="flex gap-2 text-center font-semibold w-full flex-col lg:flex-row">
             <Link href="/auth/register" className="w-full">
               <button className="w-full bg-blue-base rounded-md p-2 text-white border-2 border-blue-base hover:bg-blue-base/90 hover:border-blue-base/90 transition-all">
-                Daftar Sekarang
+                Daftar Bootcamp
               </button>
             </Link>
             <Link href="/semua-fitur" className="w-full">
               <button className="w-full border-2 border-blue-base rounded-md p-2 text-blue-base hover:bg-blue-base hover:text-white transition-all">
-                Lihat Detail
+                Daftar Kampus Gratis
               </button>
             </Link>
           </div>

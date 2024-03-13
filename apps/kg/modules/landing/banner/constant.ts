@@ -5,7 +5,7 @@ import Card2 from '../../../public/images/banner-2.png';
 export const ContentCardBanner: Array<TChoiceBannerCardProps> = [
   {
     title: 'Program Utama Kampus Gratis',
-    desc: 'Kuliah, Pelatihan, Magang & Pengalaman Kerja',
+    desc: 'Kuliah, Pelatihan, Magang & Magang Kerja Part Time',
     bg: 'bg-white',
     hidden: 'hidden',
     color: 'text-black',

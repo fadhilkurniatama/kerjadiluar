@@ -22,7 +22,7 @@ const HeroSection: FC = () => {
                   Pendidikan Berkualitas Tanpa Biaya
                 </h1>
                 <h2 className="w-full md:text-[28px] md:leading-[38px] text-center md:text-start text-orange-base text-xl font-bold leading-[27px] pt-6">
-                  Kuliah, Pelatihan, Magang, dan Kerja Part Time
+                  Kuliah, Pelatihan, Magang, dan Magang Kerja Part Time
                 </h2>
                 <div className="w-full text-center md:text-start text-neutral-50 text-xl font-normal leading-relaxed pt-6">
                   Platform Pendidikan Tinggi Gratis Pertama di Indonesia.

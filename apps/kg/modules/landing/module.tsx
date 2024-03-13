@@ -13,6 +13,8 @@ import InvitationSection from './invitation/section';
 import PartnerSection from './partner/section';
 import ProgramSection from './program/section';
 import { TestimonySection } from './testimony';
+import { PalingSeringSection } from '../panduan/landing/paling-sering/palingsering';
+import { FaqSection } from './faq';
 
 export const LandingPageModules: FC = () => {
   return (
@@ -28,6 +30,7 @@ export const LandingPageModules: FC = () => {
       <TestimonySection />
       <PartnerSection />
       <ArticleSection />
+      <FaqSection />
       <LayoutFooter />
     </>
   );

@@ -123,655 +123,6 @@
   },
   "nxJsonPlugins": [],
   "projectFileMap": {
-    "kg-e2e": [
-      {
-        "file": "apps/kg-e2e/.eslintrc.json",
-        "hash": "14060216369337943343"
-      },
-      {
-        "file": "apps/kg-e2e/cypress.config.ts",
-        "hash": "15414076024138857470",
-        "deps": [
-          "npm:cypress",
-          "npm:@nx/cypress"
-        ]
-      },
-      {
-        "file": "apps/kg-e2e/project.json",
-        "hash": "12530405347291342846"
-      },
-      {
-        "file": "apps/kg-e2e/src/e2e/app.cy.ts",
-        "hash": "267248664584829257"
-      },
-      {
-        "file": "apps/kg-e2e/src/fixtures/example.json",
-        "hash": "11614668686582597233"
-      },
-      {
-        "file": "apps/kg-e2e/src/support/app.po.ts",
-        "hash": "11157016311132186162"
-      },
-      {
-        "file": "apps/kg-e2e/src/support/commands.ts",
-        "hash": "7314691991044890572"
-      },
-      {
-        "file": "apps/kg-e2e/src/support/e2e.ts",
-        "hash": "3666078656922506009"
-      },
-      {
-        "file": "apps/kg-e2e/tsconfig.json",
-        "hash": "1788248097864730386"
-      }
-    ],
-    "utils": [
-      {
-        "file": "libs/utils/.eslintrc.json",
-        "hash": "11012487992710232822"
-      },
-      {
-        "file": "libs/utils/README.md",
-        "hash": "14342862180974447819"
-      },
-      {
-        "file": "libs/utils/project.json",
-        "hash": "7143725113568469569"
-      },
-      {
-        "file": "libs/utils/src/config/constants/endpoints/admin.ts",
-        "hash": "5896358712586962082"
-      },
-      {
-        "file": "libs/utils/src/config/constants/endpoints/administrations.ts",
-        "hash": "5324469881452299462"
-      },
-      {
-        "file": "libs/utils/src/config/constants/endpoints/administrative.ts",
-        "hash": "3936461687677143540"
-      },
-      {
-        "file": "libs/utils/src/config/constants/endpoints/article.ts",
-        "hash": "12614578397864340032"
-      },
-      {
-        "file": "libs/utils/src/config/constants/endpoints/authentications.ts",
-        "hash": "18302773546984282142"
-      },
-      {
-        "file": "libs/utils/src/config/constants/endpoints/calendar.ts",
-        "hash": "5594172357509984994"
-      },
-      {
-        "file": "libs/utils/src/config/constants/endpoints/certificate.ts",
-        "hash": "9828547318300777616"
-      },
-      {
-        "file": "libs/utils/src/config/constants/endpoints/consultation.ts",
-        "hash": "11360401496209535431"
-      },
-      {
-        "file": "libs/utils/src/config/constants/endpoints/conversion.ts",
-        "hash": "4550556291462479038"
-      },
-      {
-        "file": "libs/utils/src/config/constants/endpoints/dashboard.ts",
-        "hash": "16597414402384165367"
-      },
-      {
-        "file": "libs/utils/src/config/constants/endpoints/discussion-form.ts",
-        "hash": "9182345691249338359"
-      },
-      {
-        "file": "libs/utils/src/config/constants/endpoints/event.ts",
-        "hash": "4549970712094835208"
-      },
-      {
-        "file": "libs/utils/src/config/constants/endpoints/faculty.ts",
-        "hash": "12218680540830639492"
-      },
-      {
-        "file": "libs/utils/src/config/constants/endpoints/grade.ts",
-        "hash": "9070570540776524478"
-      },
-      {
-        "file": "libs/utils/src/config/constants/endpoints/index.ts",
-        "hash": "15683653622199411735"
-      },
-      {
-        "file": "libs/utils/src/config/constants/endpoints/job.ts",
-        "hash": "3204578540251061990"
-      },
-      {
-        "file": "libs/utils/src/config/constants/endpoints/leaderboard.ts",
-        "hash": "5802671701768655482"
-      },
-      {
-        "file": "libs/utils/src/config/constants/endpoints/major.ts",
-        "hash": "8989743830710385008"
-      },
-      {
-        "file": "libs/utils/src/config/constants/endpoints/meeting.ts",
-        "hash": "17922997332131246259"
-      },
-      {
-        "file": "libs/utils/src/config/constants/endpoints/notifications.ts",
-        "hash": "14874958361320315837"
-      },
-      {
-        "file": "libs/utils/src/config/constants/endpoints/studi-ku.ts",
-        "hash": "17508215229550561966"
-      },
-      {
-        "file": "libs/utils/src/config/constants/endpoints/study-plan.ts",
-        "hash": "17748987412233027959"
-      },
-      {
-        "file": "libs/utils/src/config/constants/endpoints/subject.ts",
-        "hash": "12675307423527291444"
-      },
-      {
-        "file": "libs/utils/src/config/constants/endpoints/user.ts",
-        "hash": "7543660471951079879"
-      },
-      {
-        "file": "libs/utils/src/config/constants/index.ts",
-        "hash": "13248293694186704652"
-      },
-      {
-        "file": "libs/utils/src/config/index.ts",
-        "hash": "1709402518094531890"
-      },
-      {
-        "file": "libs/utils/src/index.ts",
-        "hash": "866300474878051408"
-      },
-      {
-        "file": "libs/utils/src/types/index.ts",
-        "hash": "11317517280320696118",
-        "deps": [
-          "npm:axios"
-        ]
-      },
-      {
-        "file": "libs/utils/tsconfig.json",
-        "hash": "14088618039610991405"
-      },
-      {
-        "file": "libs/utils/tsconfig.lib.json",
-        "hash": "6493571694206125818"
-      }
-    ],
-    "modules": [
-      {
-        "file": "libs/modules/.eslintrc.json",
-        "hash": "11012487992710232822"
-      },
-      {
-        "file": "libs/modules/README.md",
-        "hash": "6898958252812592876"
-      },
-      {
-        "file": "libs/modules/project.json",
-        "hash": "14323840873764020973"
-      },
-      {
-        "file": "libs/modules/src/index.ts",
-        "hash": "1074452767549162758"
-      },
-      {
-        "file": "libs/modules/src/lib/hello-server.tsx",
-        "hash": "2397568674684759047"
-      },
-      {
-        "file": "libs/modules/src/lib/modules.spec.tsx",
-        "hash": "17288156778389944272",
-        "deps": [
-          "npm:@testing-library/react"
-        ]
-      },
-      {
-        "file": "libs/modules/src/lib/modules.tsx",
-        "hash": "12688037976308524081"
-      },
-      {
-        "file": "libs/modules/src/server.ts",
-        "hash": "8912437808649717296"
-      },
-      {
-        "file": "libs/modules/tsconfig.json",
-        "hash": "14088618039610991405"
-      },
-      {
-        "file": "libs/modules/tsconfig.lib.json",
-        "hash": "6493571694206125818"
-      }
-    ],
-    "components-molecules": [
-      {
-        "file": "libs/components/molecules/.eslintrc.json",
-        "hash": "15946965712701950674"
-      },
-      {
-        "file": "libs/components/molecules/README.md",
-        "hash": "13685186682132629376"
-      },
-      {
-        "file": "libs/components/molecules/project.json",
-        "hash": "14762802919924609557"
-      },
-      {
-        "file": "libs/components/molecules/src/accordion/assets/ic-accordion.svg",
-        "hash": "16339111832693298106"
-      },
-      {
-        "file": "libs/components/molecules/src/accordion/index.tsx",
-        "hash": "13978627645671228834",
-        "deps": [
-          "npm:next/image",
-          "npm:react"
-        ]
-      },
-      {
-        "file": "libs/components/molecules/src/accordion/types.d.ts",
-        "hash": "13846540542724969744"
-      },
-      {
-        "file": "libs/components/molecules/src/admin-sidebar/index.tsx",
-        "hash": "9833758149409913157"
-      },
-      {
-        "file": "libs/components/molecules/src/admin-sidebar/type.d.ts",
-        "hash": "15740457093726539130",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "libs/components/molecules/src/card-cs/index.tsx",
-        "hash": "11578998747139470344"
-      },
-      {
-        "file": "libs/components/molecules/src/card-cs/types.d.ts",
-        "hash": "7040826210883710190",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "libs/components/molecules/src/card-leaderboard/index.tsx",
-        "hash": "16302535388379657700",
-        "deps": [
-          "npm:react",
-          "npm:next/image"
-        ]
-      },
-      {
-        "file": "libs/components/molecules/src/card/component.tsx",
-        "hash": "10572782350579094594",
-        "deps": [
-          "npm:react",
-          "npm:next/link",
-          "npm:next/image"
-        ]
-      },
-      {
-        "file": "libs/components/molecules/src/card/index.tsx",
-        "hash": "9638999773565898777",
-        "deps": [
-          "npm:react",
-          "npm:next/link",
-          "npm:next/image"
-        ]
-      },
-      {
-        "file": "libs/components/molecules/src/card/type.d.ts",
-        "hash": "15690623404630667087",
-        "deps": [
-          "npm:next/image",
-          "npm:react-hook-form",
-          "npm:react"
-        ]
-      },
-      {
-        "file": "libs/components/molecules/src/carousel/index.tsx",
-        "hash": "451713206154155334"
-      },
-      {
-        "file": "libs/components/molecules/src/date_range_picker/index.tsx",
-        "hash": "15720605624819908012"
-      },
-      {
-        "file": "libs/components/molecules/src/globalButton/index.tsx",
-        "hash": "1403671887486701778",
-        "deps": [
-          "npm:react",
-          "npm:next/link",
-          "npm:clsx",
-          "npm:next/image"
-        ]
-      },
-      {
-        "file": "libs/components/molecules/src/globalButton/type.d.ts",
-        "hash": "655980921445063188",
-        "deps": [
-          "npm:next/image",
-          "npm:react-hook-form",
-          "npm:react"
-        ]
-      },
-      {
-        "file": "libs/components/molecules/src/index.ts",
-        "hash": "16608291045488041730"
-      },
-      {
-        "file": "libs/components/molecules/src/loading-button/index.tsx",
-        "hash": "9629107457205217666"
-      },
-      {
-        "file": "libs/components/molecules/src/loading-button/type.d.ts",
-        "hash": "9019928778625270301"
-      },
-      {
-        "file": "libs/components/molecules/src/modal/index.tsx",
-        "hash": "11186956970177063572",
-        "deps": [
-          "npm:next/image",
-          "npm:react",
-          "npm:react-icons",
-          "components-atoms"
-        ]
-      },
-      {
-        "file": "libs/components/molecules/src/modal/types.d.ts",
-        "hash": "14026299833219456970"
-      },
-      {
-        "file": "libs/components/molecules/src/navbar/index.tsx",
-        "hash": "8104001265411679621",
-        "deps": [
-          "npm:next-auth",
-          "npm:next",
-          "npm:react",
-          "npm:react-lazily"
-        ]
-      },
-      {
-        "file": "libs/components/molecules/src/navbar/section/bottom-nav/index.ts",
-        "hash": "18022260157626375357"
-      },
-      {
-        "file": "libs/components/molecules/src/navbar/section/bottom-nav/loading.tsx",
-        "hash": "314329266159983796",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "libs/components/molecules/src/navbar/section/bottom-nav/section.tsx",
-        "hash": "18057359242328352248",
-        "deps": [
-          "npm:next/link",
-          "npm:react",
-          "npm:next/navigation"
-        ]
-      },
-      {
-        "file": "libs/components/molecules/src/navbar/section/bottom-nav/types.ts",
-        "hash": "1772409451292600579"
-      },
-      {
-        "file": "libs/components/molecules/src/navbar/section/icons/ic-feature.tsx",
-        "hash": "896913830177525330",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "libs/components/molecules/src/navbar/section/icons/ic-ring.tsx",
-        "hash": "2740850290497654416",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "libs/components/molecules/src/navbar/section/icons/index.ts",
-        "hash": "545815924319785424"
-      },
-      {
-        "file": "libs/components/molecules/src/navbar/section/index.ts",
-        "hash": "12660163300198102030"
-      },
-      {
-        "file": "libs/components/molecules/src/navbar/section/top-nav/dropdown-menu/features.tsx",
-        "hash": "3028541385345623393",
-        "deps": [
-          "npm:@headlessui/react",
-          "npm:next",
-          "npm:react",
-          "npm:react-icons"
-        ]
-      },
-      {
-        "file": "libs/components/molecules/src/navbar/section/top-nav/dropdown-menu/index.ts",
-        "hash": "128766646078884484"
-      },
-      {
-        "file": "libs/components/molecules/src/navbar/section/top-nav/dropdown-menu/menu.tsx",
-        "hash": "2600605087304856933",
-        "deps": [
-          "npm:react",
-          "npm:@headlessui/react",
-          "npm:react-icons",
-          "npm:next/navigation",
-          "npm:next/link"
-        ]
-      },
-      {
-        "file": "libs/components/molecules/src/navbar/section/top-nav/dropdown-menu/mobile.tsx",
-        "hash": "11390524517034868697",
-        "deps": [
-          "npm:next-auth",
-          "npm:next",
-          "npm:react",
-          "npm:react-avatar",
-          "npm:react-icons",
-          "npm:recoil"
-        ]
-      },
-      {
-        "file": "libs/components/molecules/src/navbar/section/top-nav/dropdown-menu/notification.tsx",
-        "hash": "12727763003529842581",
-        "deps": [
-          "npm:react-icons"
-        ]
-      },
-      {
-        "file": "libs/components/molecules/src/navbar/section/top-nav/dropdown-menu/store.ts",
-        "hash": "8684396210170178040",
-        "deps": [
-          "npm:recoil"
-        ]
-      },
-      {
-        "file": "libs/components/molecules/src/navbar/section/top-nav/dropdown-menu/typed.d.ts",
-        "hash": "9625822945507356177",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "libs/components/molecules/src/navbar/section/top-nav/dropdown-menu/user.tsx",
-        "hash": "3581655676372838223",
-        "deps": [
-          "npm:@headlessui/react",
-          "npm:next/image",
-          "npm:react",
-          "npm:react-avatar"
-        ]
-      },
-      {
-        "file": "libs/components/molecules/src/navbar/section/top-nav/index.ts",
-        "hash": "752254100618435267"
-      },
-      {
-        "file": "libs/components/molecules/src/navbar/section/top-nav/loading.tsx",
-        "hash": "12641097308517870192",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "libs/components/molecules/src/navbar/section/top-nav/section.tsx",
-        "hash": "9134628054914601689",
-        "deps": [
-          "npm:next-auth",
-          "npm:next",
-          "npm:react",
-          "npm:recoil"
-        ]
-      },
-      {
-        "file": "libs/components/molecules/src/navbar/section/top-nav/store.ts",
-        "hash": "14012312209570630193",
-        "deps": [
-          "npm:recoil"
-        ]
-      },
-      {
-        "file": "libs/components/molecules/src/navbar/section/top-nav/types.d.ts",
-        "hash": "8390404530158130761",
-        "deps": [
-          "utils"
-        ]
-      },
-      {
-        "file": "libs/components/molecules/src/navbar/types.ts",
-        "hash": "8413959211207311175",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "libs/components/molecules/src/pagination/index.tsx",
-        "hash": "18361861686485101111",
-        "deps": [
-          "npm:next/link",
-          "npm:react"
-        ]
-      },
-      {
-        "file": "libs/components/molecules/src/popup-modal/index.tsx",
-        "hash": "14141938495880021792",
-        "deps": [
-          "npm:react",
-          "npm:next/image"
-        ]
-      },
-      {
-        "file": "libs/components/molecules/src/popup-modal/types.d.ts",
-        "hash": "16471444913751015423"
-      },
-      {
-        "file": "libs/components/molecules/src/sidebar/index.tsx",
-        "hash": "4595979742548113990"
-      },
-      {
-        "file": "libs/components/molecules/tsconfig.json",
-        "hash": "9466653708934095578"
-      },
-      {
-        "file": "libs/components/molecules/tsconfig.lib.json",
-        "hash": "7075082269000144034"
-      }
-    ],
-    "components-organisms": [
-      {
-        "file": "libs/components/organisms/.eslintrc.json",
-        "hash": "15946965712701950674"
-      },
-      {
-        "file": "libs/components/organisms/README.md",
-        "hash": "15792490421211111704"
-      },
-      {
-        "file": "libs/components/organisms/project.json",
-        "hash": "6513503793012743114"
-      },
-      {
-        "file": "libs/components/organisms/src/index.ts",
-        "hash": "15183490003957224824"
-      },
-      {
-        "file": "libs/components/organisms/src/lib/hello-server.tsx",
-        "hash": "2397568674684759047"
-      },
-      {
-        "file": "libs/components/organisms/src/lib/organisms.spec.tsx",
-        "hash": "175893937880854262",
-        "deps": [
-          "npm:@testing-library/react"
-        ]
-      },
-      {
-        "file": "libs/components/organisms/src/lib/organisms.tsx",
-        "hash": "16423361932435894599"
-      },
-      {
-        "file": "libs/components/organisms/src/server.ts",
-        "hash": "8912437808649717296"
-      },
-      {
-        "file": "libs/components/organisms/tsconfig.json",
-        "hash": "9466653708934095578"
-      },
-      {
-        "file": "libs/components/organisms/tsconfig.lib.json",
-        "hash": "7075082269000144034"
-      }
-    ],
-    "kg-admin-e2e": [
-      {
-        "file": "apps/kg-admin-e2e/.eslintrc.json",
-        "hash": "14060216369337943343"
-      },
-      {
-        "file": "apps/kg-admin-e2e/cypress.config.ts",
-        "hash": "15414076024138857470",
-        "deps": [
-          "npm:cypress",
-          "npm:@nx/cypress"
-        ]
-      },
-      {
-        "file": "apps/kg-admin-e2e/project.json",
-        "hash": "3594280040502982485"
-      },
-      {
-        "file": "apps/kg-admin-e2e/src/e2e/app.cy.ts",
-        "hash": "14062715258911237612"
-      },
-      {
-        "file": "apps/kg-admin-e2e/src/fixtures/example.json",
-        "hash": "11614668686582597233"
-      },
-      {
-        "file": "apps/kg-admin-e2e/src/support/app.po.ts",
-        "hash": "11157016311132186162"
-      },
-      {
-        "file": "apps/kg-admin-e2e/src/support/commands.ts",
-        "hash": "7314691991044890572"
-      },
-      {
-        "file": "apps/kg-admin-e2e/src/support/e2e.ts",
-        "hash": "3666078656922506009"
-      },
-      {
-        "file": "apps/kg-admin-e2e/tsconfig.json",
-        "hash": "1788248097864730386"
-      }
-    ],
     "components-atoms": [
       {
         "file": "libs/components/atoms/.eslintrc.json",
@@ -790,7 +141,7 @@
         "hash": "3230491802276905668",
         "deps": [
           "npm:react",
-          "npm:next/link",
+          "npm:next",
           "npm:react-icons"
         ]
       },
@@ -802,7 +153,7 @@
         "file": "libs/components/atoms/src/button/index.tsx",
         "hash": "2172368605111087316",
         "deps": [
-          "npm:next/link",
+          "npm:next",
           "npm:react"
         ]
       },
@@ -1143,7 +494,7 @@
         "file": "libs/components/atoms/src/inputs/dragable/index.tsx",
         "hash": "7270751095017248121",
         "deps": [
-          "npm:next/image",
+          "npm:next",
           "npm:react",
           "npm:react-dropzone",
           "npm:react-hook-form",
@@ -1200,7 +551,7 @@
         "file": "libs/components/atoms/src/inputs/select/types.d.ts",
         "hash": "8677712771809236460",
         "deps": [
-          "npm:next/image",
+          "npm:next",
           "npm:react",
           "npm:react-hook-form"
         ]
@@ -1266,14 +617,14 @@
         "hash": "7578994488428318191",
         "deps": [
           "npm:react",
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
         "file": "libs/components/atoms/src/quiz-timer/types.d.ts",
         "hash": "13482822071326152735",
         "deps": [
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
@@ -1289,2084 +640,46 @@
         "hash": "7075082269000144034"
       }
     ],
-    "kg-admin": [
+    "kg-admin-e2e": [
       {
-        "file": "apps/kg-admin/.env.example",
-        "hash": "17386924774003024773"
+        "file": "apps/kg-admin-e2e/.eslintrc.json",
+        "hash": "14060216369337943343"
       },
       {
-        "file": "apps/kg-admin/.eslintrc.json",
-        "hash": "3816015309886308631"
-      },
-      {
-        "file": "apps/kg-admin/.gitignore",
-        "hash": "7391985654292644765"
-      },
-      {
-        "file": "apps/kg-admin/app/acara-kampus/page.tsx",
-        "hash": "17506297219354120446",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/api/auth/[...nextauth]/option.ts",
-        "hash": "11901987409595976295",
-        "deps": [
-          "npm:next-auth"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/api/auth/[...nextauth]/route.ts",
-        "hash": "6155030921310616370",
-        "deps": [
-          "npm:next-auth"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/api/session/route.ts",
-        "hash": "14175107322279830912",
-        "deps": [
-          "npm:next-auth",
-          "npm:next/server"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/auth/login.tsx",
-        "hash": "10535535452783393130",
-        "deps": [
-          "npm:next/image",
-          "npm:zod",
-          "npm:react-hook-form",
-          "npm:@hookform/resolvers",
-          "npm:next-auth",
-          "npm:react",
-          "npm:next/navigation",
-          "npm:react-error-boundary"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/dashboard/analitik/page.tsx",
-        "hash": "10335397063288697441",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/dashboard/jadwal-acara-kampus/page.tsx",
-        "hash": "13245756581907984497"
-      },
-      {
-        "file": "apps/kg-admin/app/dashboard/matakuliah/page.tsx",
-        "hash": "11275622009301075535",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/dashboard/page.tsx",
-        "hash": "5045072633901613850",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/dashboard/papan-skor/page.tsx",
-        "hash": "14332184781750272344",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/global.css",
-        "hash": "3151407638821202236"
-      },
-      {
-        "file": "apps/kg-admin/app/kalender/page.tsx",
-        "hash": "12701264428466252756",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/konsultasi-layanan/page.tsx",
-        "hash": "13732595519448024026",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/layout.tsx",
-        "hash": "3580544876753875822",
-        "deps": [
-          "npm:next/font/google",
-          "npm:react-toastify"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/nilai/detail-nilai/[nameMhs]/[idMhs]/[nameMatkul]/[idMatkul]/page.tsx",
-        "hash": "8128609499623519425",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/nilai/detail-nilai/[nameMhs]/[idMhs]/page.tsx",
-        "hash": "4810915949480239646",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/nilai/detail-nilai/page.tsx",
-        "hash": "1401000758015776305",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/nilai/page.tsx",
-        "hash": "13394335699030779182",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/page.tsx",
-        "hash": "3039916199815736645",
-        "deps": [
-          "npm:next-auth",
-          "npm:next/navigation"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/pengajuan/administrasi/informasi-diri/[id]/page.tsx",
-        "hash": "3953970999163345127",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/pengajuan/administrasi/page.tsx",
-        "hash": "2665457197679582798",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/pengajuan/konversi/page.tsx",
-        "hash": "6732747953989241841",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/pengajuan/krs/page.tsx",
-        "hash": "12907346837271228727",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/pengajuan/page.tsx",
-        "hash": "17810587018941648481",
-        "deps": [
-          "npm:react",
-          "npm:axios",
-          "npm:next/image"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/penyaluran-kerja/edit-lowongan/page.tsx",
-        "hash": "7366525701348636888",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/penyaluran-kerja/lihat-pelamar/page.tsx",
-        "hash": "4791543820225108654",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/penyaluran-kerja/page.tsx",
-        "hash": "8209273204556090125",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/penyaluran-kerja/tambah-lowongan/page.tsx",
-        "hash": "10295376682676826977",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/rencana-studi/fakultas/page.tsx",
-        "hash": "5605043023796326590",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/rencana-studi/matakuliah/page.tsx",
-        "hash": "2146772310136662658",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/rencana-studi/page.tsx",
-        "hash": "7637751036014988227",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/rencana-studi/program-studi/page.tsx",
-        "hash": "6533508632692127333",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/ruang-diskusi/page.tsx",
-        "hash": "12094451585330751784",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/sekilas-ilmu/addarticle/page.tsx",
-        "hash": "12007855704288142591",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/sekilas-ilmu/editarticle/[slug]/page.tsx",
-        "hash": "7629680389449900314",
-        "deps": [
-          "npm:react",
-          "npm:next/navigation"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/sekilas-ilmu/page.tsx",
-        "hash": "10738346501643902647"
-      },
-      {
-        "file": "apps/kg-admin/app/sekilas-ilmu/tambah-artikel/page.tsx",
-        "hash": "181424895827332359"
-      },
-      {
-        "file": "apps/kg-admin/app/user/admin/page.tsx",
-        "hash": "4580969389530530613",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/user/berkas/[id]/administration/page.tsx",
-        "hash": "13283355341976154348",
-        "deps": [
-          "npm:react",
-          "npm:react-error-boundary",
-          "npm:next/navigation"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/user/berkas/[id]/page.tsx",
-        "hash": "16985715453990487525",
-        "deps": [
-          "npm:react",
-          "npm:react-error-boundary",
-          "npm:next/navigation"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/user/dosen/page.tsx",
-        "hash": "8609347928103113397",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/user/edituser/[id]/page.tsx",
-        "hash": "8072566656855605001",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/user/mahasiswa/page.tsx",
-        "hash": "5188348984656314233",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/user/tambah-user/page.tsx",
-        "hash": "11244444874741466234",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/app/utils/Provider.tsx",
-        "hash": "7573232627886947024",
-        "deps": [
-          "npm:react",
-          "npm:@tanstack/react-query",
-          "npm:recoil",
-          "npm:next-auth"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/accordion/assets/ic-accordion.svg",
-        "hash": "6872454461559460908"
-      },
-      {
-        "file": "apps/kg-admin/components/accordion/index.tsx",
-        "hash": "1565738521843806818",
-        "deps": [
-          "npm:react",
-          "npm:next/image"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/accordion/types.d.ts",
-        "hash": "10854563182404900747"
-      },
-      {
-        "file": "apps/kg-admin/components/badge/index.tsx",
-        "hash": "12410478158675611137",
-        "deps": [
-          "npm:react",
-          "npm:clsx",
-          "npm:react-hook-form"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/breadcrumb/Breadcrumb.tsx",
-        "hash": "11875730429678549625",
-        "deps": [
-          "npm:react",
-          "npm:next/link",
-          "npm:react-icons"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/button-plus/ButtonPlus.tsx",
-        "hash": "11206493280106240433",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/button/Button.tsx",
-        "hash": "17816006499810127864",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/card/Card.tsx",
-        "hash": "3710081869269138103"
-      },
-      {
-        "file": "apps/kg-admin/components/chart-user/ChartUser.tsx",
-        "hash": "4924574030171898038",
-        "deps": [
-          "npm:chart.js",
-          "npm:react-chartjs-2"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/dropdown/Dropdown.tsx",
-        "hash": "16050664979725439059",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/fileuploader/index.tsx",
-        "hash": "5622478472902845081",
-        "deps": [
-          "npm:react",
-          "npm:react-icons"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/icons/ic-acara-kampus-2.tsx",
-        "hash": "8082901050590414416",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/icons/ic-acara-kampus.tsx",
-        "hash": "11341368865445347150",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/icons/ic-accept.tsx",
-        "hash": "2722490012949360011",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/icons/ic-arrow-down.tsx",
-        "hash": "13856908986734108276",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/icons/ic-arrow-left.tsx",
-        "hash": "16452443334736144679",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/icons/ic-arrow-right.tsx",
-        "hash": "4255537766305281708",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/icons/ic-arrowcircle-down.tsx",
-        "hash": "14016702129827114460",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/icons/ic-avatar.tsx",
-        "hash": "15532894942427979682",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/icons/ic-board.tsx",
-        "hash": "13627656918403745028",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/icons/ic-building.tsx",
-        "hash": "14572092215750380537",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/icons/ic-dashboard.tsx",
-        "hash": "6955192328197763373",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/icons/ic-delete.tsx",
-        "hash": "7740637773555382287",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/icons/ic-dosen.tsx",
-        "hash": "13794730443245925813",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/icons/ic-edit.tsx",
-        "hash": "12414117326235115464",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/icons/ic-filter.tsx",
-        "hash": "4262347279278739907",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/icons/ic-kalender.tsx",
-        "hash": "1395607468248049430",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/icons/ic-konsul-layanan.tsx",
-        "hash": "7883245292815762625",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/icons/ic-lock.tsx",
-        "hash": "9917591318817918509",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/icons/ic-medal-1.tsx",
-        "hash": "3773832429370650545",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/icons/ic-medal-2.tsx",
-        "hash": "11514782652478819860",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/icons/ic-medal-3.tsx",
-        "hash": "13617842839745288700",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/icons/ic-multiuser.tsx",
-        "hash": "11611603257563651113",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/icons/ic-nilai-sertifikat.tsx",
-        "hash": "9735119702213740149",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/icons/ic-pengajuan.tsx",
-        "hash": "12093689074658637009",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/icons/ic-prodi.tsx",
-        "hash": "13329013725159172977",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/icons/ic-reject.tsx",
-        "hash": "2011267659811664103",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/icons/ic-rencana-studi.tsx",
-        "hash": "6814624526861185315",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/icons/ic-ruang-diskusi.tsx",
-        "hash": "9649752099574520284",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/icons/ic-salur-kerja.tsx",
-        "hash": "10645527517626785895",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/icons/ic-sekilas-ilmu-2.tsx",
-        "hash": "13082803784948849171",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/icons/ic-sekilas-ilmu.tsx",
-        "hash": "16349483941836313539",
-        "deps": [
-          "npm:react",
-          "npm:react-icons"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/icons/ic-user-menu.tsx",
-        "hash": "9403292824220377443",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/icons/ic-user.tsx",
-        "hash": "5068854496147340431",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/icons/popup-confirm.svg",
-        "hash": "9962934187263094677"
-      },
-      {
-        "file": "apps/kg-admin/components/input/jpg/InputJPG.tsx",
-        "hash": "10894914442528980117",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/input/text/InputText.tsx",
-        "hash": "12818196348697698253",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/jadwal-mk/JadwalMk.tsx",
-        "hash": "10476030083095567798",
-        "deps": [
-          "npm:next/image",
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/mk/Matakuliah.tsx",
-        "hash": "3546404429144128939",
-        "deps": [
-          "npm:next/image",
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/modal/Modal.tsx",
-        "hash": "1371656942205462247",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/navbar/Navbar.tsx",
-        "hash": "1080488756382909262",
-        "deps": [
-          "npm:next/image",
-          "npm:react",
-          "npm:react-avatar"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/pagination/icon/arrow-left.svg",
-        "hash": "5408024931367696115"
-      },
-      {
-        "file": "apps/kg-admin/components/pagination/icon/arrow-right.svg",
-        "hash": "18314733095021692679"
-      },
-      {
-        "file": "apps/kg-admin/components/pagination/index.tsx",
-        "hash": "11389118985539753480",
-        "deps": [
-          "npm:next/image"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/popover/Popover.tsx",
-        "hash": "15914858780054995801",
-        "deps": [
-          "npm:next/link",
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/popup/index.tsx",
-        "hash": "9500675744601299907",
-        "deps": [
-          "npm:react",
-          "npm:next/image"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/popup/modal/index.tsx",
-        "hash": "12317266551752988654",
-        "deps": [
-          "npm:next/image",
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/popup/type.d.ts",
-        "hash": "11108456630682675126",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/reusable-table/reusable-table.tsx",
-        "hash": "14146501350004948199",
-        "deps": [
-          "npm:react",
-          "npm:react-icons"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/reusable-table/types.d.ts",
-        "hash": "3127279955764446268"
-      },
-      {
-        "file": "apps/kg-admin/components/searchbar/Searchbar.tsx",
-        "hash": "2625731391004415946",
-        "deps": [
-          "npm:next/image",
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/sidebar/Sidebar.tsx",
-        "hash": "1115009518104712153",
-        "deps": [
-          "npm:next/image",
-          "npm:next/link",
-          "npm:next/navigation",
-          "npm:react",
-          "npm:next-auth",
-          "npm:react-icons"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/table/Table.tsx",
-        "hash": "8650042947623753581",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/components/table/data.tsx",
-        "hash": "2409269699281065889"
-      },
-      {
-        "file": "apps/kg-admin/config/apiConfig.ts",
-        "hash": "7024483692511989902",
-        "deps": [
-          "npm:axios",
-          "npm:next-auth"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/config/validation/administrasi.ts",
-        "hash": "16117835035092193798",
-        "deps": [
-          "npm:zod"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/config/validation/article.ts",
-        "hash": "4816154514014873696",
-        "deps": [
-          "npm:zod"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/config/validation/rencana-studi.ts",
-        "hash": "4006017717125209021",
-        "deps": [
-          "npm:zod"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/config/validation/user.ts",
-        "hash": "11239329851068019653",
-        "deps": [
-          "npm:zod"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/hooks/article/addarticle/atom.ts",
-        "hash": "1936242221237686508",
-        "deps": [
-          "npm:recoil"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/hooks/article/addarticle/hooks.ts",
-        "hash": "6448813579929559216",
-        "deps": [
-          "npm:@tanstack/react-query",
-          "npm:recoil"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/hooks/article/addarticle/request.ts",
-        "hash": "15572098861284492061"
-      },
-      {
-        "file": "apps/kg-admin/hooks/article/addarticle/type.d.ts",
-        "hash": "16227243624202797401",
-        "deps": [
-          "utils"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/hooks/article/atom.ts",
-        "hash": "15723892644284694310",
-        "deps": [
-          "npm:recoil"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/hooks/article/categories/hook.ts",
-        "hash": "8584195125949866956",
-        "deps": [
-          "npm:@tanstack/react-query"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/hooks/article/categories/request.ts",
-        "hash": "9809175008725883526"
-      },
-      {
-        "file": "apps/kg-admin/hooks/article/deletearticle/atom.ts",
-        "hash": "5736669250646228721",
-        "deps": [
-          "npm:recoil"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/hooks/article/deletearticle/hooks.ts",
-        "hash": "1767470758935062698",
-        "deps": [
-          "npm:@tanstack/react-query",
-          "utils"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/hooks/article/deletearticle/request.ts",
-        "hash": "403940128986473733"
-      },
-      {
-        "file": "apps/kg-admin/hooks/article/editarticle/atom.ts",
-        "hash": "1135767968222885594",
-        "deps": [
-          "npm:recoil"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/hooks/article/editarticle/hooks.ts",
-        "hash": "18038730096926739004",
-        "deps": [
-          "npm:@tanstack/react-query",
-          "npm:recoil",
-          "utils"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/hooks/article/editarticle/request.ts",
-        "hash": "4337511660923628606"
-      },
-      {
-        "file": "apps/kg-admin/hooks/article/editarticle/type.d.ts",
-        "hash": "2423397107620454748"
-      },
-      {
-        "file": "apps/kg-admin/hooks/article/hook.ts",
-        "hash": "16854828611949471869",
-        "deps": [
-          "npm:@tanstack/react-query",
-          "npm:recoil"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/hooks/article/request.ts",
-        "hash": "11744624705779922791"
-      },
-      {
-        "file": "apps/kg-admin/hooks/auth/request.ts",
-        "hash": "15961741133381389036",
-        "deps": [
-          "npm:next-auth"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/hooks/dashboard/acara-kampus/hook.ts",
-        "hash": "13632693056615020483",
-        "deps": [
-          "npm:@tanstack/react-query",
-          "utils"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/hooks/dashboard/acara-kampus/request.ts",
-        "hash": "17561285522431680667"
-      },
-      {
-        "file": "apps/kg-admin/hooks/dashboard/leaderboard/hook.ts",
-        "hash": "14069611398879372827",
-        "deps": [
-          "npm:@tanstack/react-query"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/hooks/dashboard/leaderboard/request.ts",
-        "hash": "442992021270534213"
-      },
-      {
-        "file": "apps/kg-admin/hooks/nilai-sertifikat/hooks.ts",
-        "hash": "5470414709200117967",
-        "deps": [
-          "npm:@tanstack/react-query"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/hooks/nilai-sertifikat/request.ts",
-        "hash": "1023137672822069815"
-      },
-      {
-        "file": "apps/kg-admin/hooks/pengajuan/administrasi/hook.ts",
-        "hash": "9423870741974530977",
-        "deps": [
-          "npm:@tanstack/react-query",
-          "utils"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/hooks/pengajuan/administrasi/request.ts",
-        "hash": "6995728564819074179"
-      },
-      {
-        "file": "apps/kg-admin/hooks/pengajuan/konversi/hooks.ts",
-        "hash": "15261970532643132792",
-        "deps": [
-          "npm:@tanstack/react-query",
-          "utils"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/hooks/pengajuan/konversi/request.ts",
-        "hash": "840518472301334637"
-      },
-      {
-        "file": "apps/kg-admin/hooks/pengajuan/krs/hooks.ts",
-        "hash": "2864834282049145450",
-        "deps": [
-          "npm:@tanstack/react-query",
-          "utils"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/hooks/pengajuan/krs/request.ts",
-        "hash": "18432575067143868461"
-      },
-      {
-        "file": "apps/kg-admin/hooks/profile/hook.ts",
-        "hash": "2179219742396829432",
-        "deps": [
-          "npm:@tanstack/react-query",
-          "npm:next-auth",
-          "utils"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/hooks/profile/request.ts",
-        "hash": "3111782359920569031"
-      },
-      {
-        "file": "apps/kg-admin/hooks/rencana-studi/hook.ts",
-        "hash": "2268598936219062109",
-        "deps": [
-          "npm:@tanstack/react-query",
-          "npm:recoil"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/hooks/rencana-studi/request.ts",
-        "hash": "2019306438336235299"
-      },
-      {
-        "file": "apps/kg-admin/hooks/user/addUser/getRoleId/hook.ts",
-        "hash": "7354764668569943096",
-        "deps": [
-          "npm:@tanstack/react-query"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/hooks/user/addUser/getRoleId/request.ts",
-        "hash": "14140015765742866017"
-      },
-      {
-        "file": "apps/kg-admin/hooks/user/addUser/getRoleId/type.d.ts",
-        "hash": "12470597651159219766"
-      },
-      {
-        "file": "apps/kg-admin/hooks/user/addUser/hook.ts",
-        "hash": "7192552418844739599",
-        "deps": [
-          "npm:@tanstack/react-query"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/hooks/user/addUser/request.ts",
-        "hash": "745692170369496679"
-      },
-      {
-        "file": "apps/kg-admin/hooks/user/addUser/type.d.ts",
-        "hash": "3412797413005006064",
-        "deps": [
-          "utils"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/hooks/user/deleteuser/atom.ts",
-        "hash": "1834220005168158092",
-        "deps": [
-          "npm:recoil"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/hooks/user/deleteuser/hook.ts",
-        "hash": "14233665109688671171",
-        "deps": [
-          "npm:@tanstack/react-query",
-          "utils"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/hooks/user/deleteuser/request.ts",
-        "hash": "14536636865555025710"
-      },
-      {
-        "file": "apps/kg-admin/hooks/user/editUser/hook.ts",
-        "hash": "16472870620983134767",
-        "deps": [
-          "npm:@tanstack/react-query",
-          "utils"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/hooks/user/editUser/request.ts",
-        "hash": "14902835118227086927"
-      },
-      {
-        "file": "apps/kg-admin/hooks/user/editUser/type.d.ts",
-        "hash": "16288632877834089462"
-      },
-      {
-        "file": "apps/kg-admin/hooks/user/getAdministrationUser/hook.ts",
-        "hash": "11344715171766878305",
-        "deps": [
-          "npm:@tanstack/react-query"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/hooks/user/getAdministrationUser/request.ts",
-        "hash": "4100309083851996863"
-      },
-      {
-        "file": "apps/kg-admin/hooks/user/getUserById/hook.ts",
-        "hash": "10839034917602477594",
-        "deps": [
-          "npm:@tanstack/react-query"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/hooks/user/getUserById/request.ts",
-        "hash": "12833382122152551425"
-      },
-      {
-        "file": "apps/kg-admin/hooks/user/getUserById/type.d.ts",
-        "hash": "11850107699379955787"
-      },
-      {
-        "file": "apps/kg-admin/hooks/user/hook.ts",
-        "hash": "1089826762228572506",
-        "deps": [
-          "npm:@tanstack/react-query"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/hooks/user/request.ts",
-        "hash": "7607700568250992938"
-      },
-      {
-        "file": "apps/kg-admin/index.d.ts",
-        "hash": "5498222895072842432"
-      },
-      {
-        "file": "apps/kg-admin/jest.config.ts",
-        "hash": "5756364833218193865"
-      },
-      {
-        "file": "apps/kg-admin/middleware.ts",
-        "hash": "7493714421707926274",
-        "deps": [
-          "npm:next-auth"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/article/addarticle/index.tsx",
-        "hash": "850326754022380139",
-        "deps": [
-          "npm:zod",
-          "npm:react",
-          "npm:react-hook-form",
-          "npm:@hookform/resolvers",
-          "components-atoms",
-          "npm:next/navigation",
-          "npm:@tanstack/react-query",
-          "npm:next/dynamic",
-          "npm:react-toastify",
-          "npm:froala-editor",
-          [
-            "npm:react-froala-wysiwyg",
-            "dynamic"
-          ]
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/article/editarticle/index.tsx",
-        "hash": "1940323768357977399",
-        "deps": [
-          "npm:@hookform/resolvers",
-          "npm:react",
-          "npm:react-hook-form",
-          "npm:zod",
-          "npm:froala-editor",
-          "components-atoms",
-          "npm:next/dynamic",
-          [
-            "npm:react-froala-wysiwyg",
-            "dynamic"
-          ],
-          "npm:next/navigation",
-          "npm:next/image",
-          "npm:react-toastify"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/article/getarticle/index.tsx",
-        "hash": "1159040434994987413",
-        "deps": [
-          "npm:react",
-          "npm:next/navigation",
-          "kg",
-          "npm:next/link",
-          "npm:@tanstack/react-query",
-          "npm:react-toastify"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/base/BaseLayout.tsx",
-        "hash": "15346261543898234486",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/dashboard/analitik/index.tsx",
-        "hash": "5342597253334988799",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/dashboard/jadwal-kampus/index.tsx",
-        "hash": "14088830468773273007",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/dashboard/main/index.tsx",
-        "hash": "6608520958841388968",
-        "deps": [
-          "npm:next/image",
-          "npm:next/link",
-          "npm:react",
-          "npm:react-avatar"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/dashboard/matakuliah/index.tsx",
-        "hash": "7904530420947892172",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/dashboard/papan-skor/index.tsx",
-        "hash": "11268851688906319790",
-        "deps": [
-          "npm:react",
-          "npm:next/image",
-          "npm:react-avatar"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/lib/hooks/request.ts",
-        "hash": "3244421341483603138"
-      },
-      {
-        "file": "apps/kg-admin/modules/nilai-sertifikat/detail-mahasiswa/Anjay.json",
-        "hash": "3128143785365382256"
-      },
-      {
-        "file": "apps/kg-admin/modules/nilai-sertifikat/detail-mahasiswa/index.tsx",
-        "hash": "2533050680782591314",
-        "deps": [
-          "npm:react",
-          "npm:react-icons",
-          "npm:next/navigation",
-          "components-atoms"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/nilai-sertifikat/detail-nilai/Anjay.json",
-        "hash": "16792245794899591664"
-      },
-      {
-        "file": "apps/kg-admin/modules/nilai-sertifikat/detail-nilai/index.tsx",
-        "hash": "1645274841810366035",
-        "deps": [
-          "npm:react",
-          "components-atoms",
-          "npm:next/navigation"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/nilai-sertifikat/nilai/MOCK_DATA.json",
-        "hash": "897776231442954505"
-      },
-      {
-        "file": "apps/kg-admin/modules/nilai-sertifikat/nilai/index.tsx",
-        "hash": "4306624074693754496",
-        "deps": [
-          "npm:react-icons",
-          "npm:next/navigation",
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/nilai-sertifikat/sertifikat/index.tsx",
-        "hash": "9746248408954059572",
-        "deps": [
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/nilai-sertifikat/sertifikat/section/index.tsx",
-        "hash": "12471238092676682686",
-        "deps": [
-          "npm:react",
-          "components-atoms",
-          "npm:@headlessui/react",
-          "npm:react-icons"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/pengajuan/administrasi/constant.ts",
-        "hash": "17945755032745865869"
-      },
-      {
-        "file": "apps/kg-admin/modules/pengajuan/administrasi/index.tsx",
-        "hash": "12130686733717200828",
-        "deps": [
-          "npm:react",
-          "npm:next/link",
-          "npm:react-icons",
-          "npm:next/image",
-          "components-molecules",
-          "npm:next/navigation",
-          "components-atoms"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/pengajuan/administrasi/lihat-informasi/file-information/index.tsx",
-        "hash": "8957095465525554917",
-        "deps": [
-          "npm:next/image",
-          "npm:next/link"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/pengajuan/administrasi/lihat-informasi/index.tsx",
-        "hash": "4560646428582722335",
-        "deps": [
-          "npm:react",
-          "npm:next/image",
-          "components-molecules",
-          "npm:react-icons",
-          "components-atoms"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/pengajuan/administrasi/lihat-informasi/job-information/index.tsx",
-        "hash": "7885865801835038078",
-        "deps": [
-          "npm:next/image"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/pengajuan/administrasi/lihat-informasi/private-information/index.tsx",
-        "hash": "5878550311560107805",
-        "deps": [
-          "npm:next/image"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/pengajuan/konversi/index.tsx",
-        "hash": "1560530079539126561",
-        "deps": [
-          "npm:next/navigation",
-          "npm:react",
-          "npm:react-icons",
-          "npm:@headlessui/react",
-          "components-atoms",
-          "npm:recoil"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/pengajuan/konversi/modalAcc/index.tsx",
-        "hash": "8844633411838983052",
-        "deps": [
-          "npm:@headlessui/react",
-          "npm:@tanstack/react-query",
-          "npm:react",
-          "npm:react-icons",
-          "npm:recoil",
-          "npm:react-toastify"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/pengajuan/konversi/modalDetail/index.tsx",
-        "hash": "4850038158348922456",
-        "deps": [
-          "npm:@headlessui/react",
-          "components-atoms",
-          "npm:@tanstack/react-query",
-          "npm:react",
-          "npm:recoil"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/pengajuan/konversi/modalPenolakan/index.tsx",
-        "hash": "5379492944474214252",
-        "deps": [
-          "npm:@headlessui/react",
-          "npm:@tanstack/react-query",
-          "npm:react",
-          "npm:react-icons",
-          "npm:recoil",
-          "npm:react-toastify"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/pengajuan/konversi/store.ts",
-        "hash": "11703174344655462586",
-        "deps": [
-          "npm:recoil"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/pengajuan/konversi/types.d.ts",
-        "hash": "4584268061123920984"
-      },
-      {
-        "file": "apps/kg-admin/modules/pengajuan/krs/index.tsx",
-        "hash": "15248768590755246495",
-        "deps": [
-          "npm:next/navigation",
-          "npm:react",
-          "npm:react-icons",
-          "npm:@headlessui/react",
-          "components-atoms"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/pengajuan/krs/modalAcc/index.tsx",
-        "hash": "2425632685155676038",
-        "deps": [
-          "npm:@headlessui/react",
-          "npm:react",
-          "npm:react-icons",
-          "npm:react-toastify",
-          "npm:@tanstack/react-query"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/pengajuan/krs/modalDetail/MOCK_DATA.json",
-        "hash": "10166517427467504005"
-      },
-      {
-        "file": "apps/kg-admin/modules/pengajuan/krs/modalDetail/index.tsx",
-        "hash": "11511043880624286163",
-        "deps": [
-          "npm:react",
-          "components-molecules",
-          "components-atoms",
-          "npm:@headlessui/react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/pengajuan/krs/modalPenolakan/index.tsx",
-        "hash": "11873203921741401440",
-        "deps": [
-          "npm:@headlessui/react",
-          "npm:react",
-          "npm:react-icons",
-          "npm:react-toastify",
-          "npm:@tanstack/react-query"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/pengajuan/krs/types.d.ts",
-        "hash": "16065399490789430825"
-      },
-      {
-        "file": "apps/kg-admin/modules/rencana-studi/fakultas/constant.ts",
-        "hash": "17104365325640681738"
-      },
-      {
-        "file": "apps/kg-admin/modules/rencana-studi/fakultas/index.tsx",
-        "hash": "13616865232089453506",
-        "deps": [
-          "kg",
-          "npm:react",
-          "components-atoms",
-          "npm:recoil",
-          "npm:next/navigation"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/rencana-studi/fakultas/modalTambahFakultas/index.tsx",
-        "hash": "2093242342215650529",
-        "deps": [
-          "npm:react",
-          "components-atoms",
-          "npm:recoil",
-          "npm:react-hook-form",
-          "npm:zod",
-          "npm:@hookform/resolvers",
-          "npm:@tanstack/react-query"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/rencana-studi/fakultas/popUp/popUpBerhasil/index.tsx",
-        "hash": "17564807484944435307",
-        "deps": [
-          "npm:react",
-          "npm:next/image",
-          "npm:recoil",
-          "components-atoms"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/rencana-studi/fakultas/popUp/popUpConfirmation/index.tsx",
-        "hash": "7336149445532926187",
-        "deps": [
-          "npm:react",
-          "npm:next/image",
-          "components-atoms",
-          "npm:recoil"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/rencana-studi/fakultas/popUp/popUpDelete/index.tsx",
-        "hash": "18114232481751309874",
-        "deps": [
-          "npm:react",
-          "npm:next/image",
-          "components-atoms",
-          "npm:@tanstack/react-query",
-          "npm:recoil"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/rencana-studi/fakultas/popUp/popUpDeleteSuccess/index.tsx",
-        "hash": "4340698037903406892",
-        "deps": [
-          "npm:react",
-          "npm:next/image",
-          "components-atoms",
-          "npm:recoil"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/rencana-studi/fakultas/popUp/popUpEdit/index.tsx",
-        "hash": "17730029565769656941",
-        "deps": [
-          "npm:react",
-          "npm:recoil",
-          "npm:@tanstack/react-query",
-          "npm:@hookform/resolvers",
-          "components-atoms",
-          "npm:react-hook-form",
-          "npm:zod",
-          "npm:react-icons"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/rencana-studi/fakultas/popUp/popUpEditSuccess/index.tsx",
-        "hash": "9542376288955831502",
-        "deps": [
-          "npm:react",
-          "npm:next/image",
-          "components-atoms",
-          "npm:recoil"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/rencana-studi/index.tsx",
-        "hash": "2512260482344304048"
-      },
-      {
-        "file": "apps/kg-admin/modules/rencana-studi/matakuliah/constant.ts",
-        "hash": "8941752625177339116"
-      },
-      {
-        "file": "apps/kg-admin/modules/rencana-studi/matakuliah/index.tsx",
-        "hash": "7947058627913903427",
-        "deps": [
-          "npm:react",
-          "components-atoms",
-          "npm:recoil",
-          "npm:next/navigation",
-          "kg"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/rencana-studi/matakuliah/modalTambahMatkul/index.tsx",
-        "hash": "269747192030814499",
-        "deps": [
-          "npm:react",
-          "npm:recoil",
-          "components-atoms",
-          "npm:react-hook-form",
-          "npm:zod",
-          "npm:@hookform/resolvers",
-          "npm:@tanstack/react-query",
-          "npm:next/navigation"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/rencana-studi/matakuliah/popUp/popUpBerhasil/index.tsx",
-        "hash": "17654126074236718741",
-        "deps": [
-          "npm:react",
-          "npm:next/image",
-          "components-atoms",
-          "npm:recoil"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/rencana-studi/matakuliah/popUp/popUpConfirmation/index.tsx",
-        "hash": "13826958345315636802",
-        "deps": [
-          "npm:react",
-          "npm:next/image",
-          "components-atoms",
-          "npm:recoil"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/rencana-studi/matakuliah/popUp/popUpDelete/index.tsx",
-        "hash": "11996750025015121041",
-        "deps": [
-          "npm:react",
-          "npm:next/image",
-          "components-atoms",
-          "npm:@tanstack/react-query",
-          "npm:recoil"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/rencana-studi/matakuliah/popUp/popUpDeleteSuccess/index.tsx",
-        "hash": "4340698037903406892",
-        "deps": [
-          "npm:react",
-          "npm:next/image",
-          "components-atoms",
-          "npm:recoil"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/rencana-studi/matakuliah/popUp/popUpEdit/index.tsx",
-        "hash": "13805023945304594833",
-        "deps": [
-          "npm:react",
-          "npm:recoil",
-          "components-atoms",
-          "npm:react-hook-form",
-          "npm:zod",
-          "npm:@hookform/resolvers",
-          "npm:@tanstack/react-query",
-          "npm:react-icons",
-          "npm:next/image",
-          "npm:next/navigation"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/rencana-studi/matakuliah/popUp/popUpEditSuccess/index.tsx",
-        "hash": "14250083397637387749",
-        "deps": [
-          "npm:react",
-          "npm:next/image",
-          "components-atoms",
-          "npm:recoil"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/rencana-studi/programstudi/constant.ts",
-        "hash": "6276037425312543727"
-      },
-      {
-        "file": "apps/kg-admin/modules/rencana-studi/programstudi/index.tsx",
-        "hash": "7287147755965823629",
-        "deps": [
-          "kg",
-          "npm:react",
-          "components-atoms",
-          "npm:recoil",
-          "npm:next/navigation",
-          "npm:@tanstack/react-query"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/rencana-studi/programstudi/modalTambahProdi/index.tsx",
-        "hash": "12301224496161659872",
-        "deps": [
-          "npm:react",
-          "components-atoms",
-          "npm:recoil",
-          "npm:react-hook-form",
-          "npm:@tanstack/react-query",
-          "npm:zod",
-          "npm:@hookform/resolvers",
-          "npm:next/navigation"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/rencana-studi/programstudi/popUp/popUpBerhasil/index.tsx",
-        "hash": "3303679692383350678",
-        "deps": [
-          "npm:react",
-          "npm:next/image",
-          "components-atoms",
-          "npm:recoil"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/rencana-studi/programstudi/popUp/popUpConfirmation/index.tsx",
-        "hash": "4506286330897847343",
-        "deps": [
-          "npm:react",
-          "npm:next/image",
-          "components-atoms",
-          "npm:recoil"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/rencana-studi/programstudi/popUp/popUpDelete/index.tsx",
-        "hash": "17930293952495317926",
-        "deps": [
-          "npm:react",
-          "npm:next/image",
-          "components-atoms",
-          "npm:@tanstack/react-query",
-          "npm:recoil"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/rencana-studi/programstudi/popUp/popUpDeleteSuccess/index.tsx",
-        "hash": "4340698037903406892",
-        "deps": [
-          "npm:react",
-          "npm:next/image",
-          "components-atoms",
-          "npm:recoil"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/rencana-studi/programstudi/popUp/popUpEdit/index.tsx",
-        "hash": "16320188657493842732",
-        "deps": [
-          "npm:react",
-          "npm:recoil",
-          "components-atoms",
-          "npm:react-hook-form",
-          "npm:@tanstack/react-query",
-          "npm:zod",
-          "npm:@hookform/resolvers",
-          "npm:react-icons",
-          "npm:next/navigation"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/rencana-studi/programstudi/popUp/popUpEditSuccess/index.tsx",
-        "hash": "9879461804796395215",
-        "deps": [
-          "npm:react",
-          "npm:next/image",
-          "components-atoms",
-          "npm:recoil"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/user/adduser/index.tsx",
-        "hash": "9500923833421527744",
-        "deps": [
-          "npm:react",
-          "components-atoms",
-          "npm:react-hook-form",
-          "npm:zod",
-          "npm:next/navigation",
-          "npm:@tanstack/react-query",
-          "npm:react-toastify"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/user/admin/index.tsx",
-        "hash": "146050024325383510",
-        "deps": [
-          "npm:react",
-          "npm:next/navigation",
-          "components-atoms",
-          "npm:next/link",
-          "npm:react-toastify"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/user/assets/ic-arrowright.tsx",
-        "hash": "783581131868050199"
-      },
-      {
-        "file": "apps/kg-admin/modules/user/berkas/index.tsx",
-        "hash": "10969878913003545796",
-        "deps": [
-          "components-atoms",
-          "npm:next/navigation",
-          "npm:react"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/user/dosen/index.tsx",
-        "hash": "16473838499847284371",
-        "deps": [
-          "npm:react",
-          "npm:next/navigation",
-          "components-atoms",
-          "npm:next/link",
-          "npm:react-toastify"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/user/edituser/index.tsx",
-        "hash": "16150222494426105646",
-        "deps": [
-          "npm:next/navigation",
-          "npm:react",
-          "npm:zod",
-          "npm:@tanstack/react-query",
-          "npm:react-hook-form",
-          "components-atoms",
-          "npm:react-toastify"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/user/mahasiswa/index.tsx",
-        "hash": "6894905680656784385",
-        "deps": [
-          "components-atoms",
-          "npm:react",
-          "npm:next/navigation",
-          "npm:next/link",
-          "kg",
-          "npm:react-toastify"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/modules/user/type.d.ts",
-        "hash": "4629412908665779488"
-      },
-      {
-        "file": "apps/kg-admin/next-env.d.ts",
-        "hash": "5909181270615354023"
-      },
-      {
-        "file": "apps/kg-admin/next.config.js",
-        "hash": "6726006959124922335",
-        "deps": [
-          "npm:@nx/next"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/nextauth.d.ts",
-        "hash": "15851804669826381348",
-        "deps": [
-          "npm:next-auth"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/postcss.config.js",
-        "hash": "2759402739052110475",
-        "deps": [
-          "npm:path"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/project.json",
-        "hash": "9635276766510609248"
-      },
-      {
-        "file": "apps/kg-admin/public/.gitkeep",
-        "hash": "3244421341483603138"
-      },
-      {
-        "file": "apps/kg-admin/public/assets/accept.svg",
-        "hash": "11197827829723163429"
-      },
-      {
-        "file": "apps/kg-admin/public/assets/android-chrome-192x192.png",
-        "hash": "6925173301865287906"
-      },
-      {
-        "file": "apps/kg-admin/public/assets/arrow-left.svg",
-        "hash": "5408024931367696115"
-      },
-      {
-        "file": "apps/kg-admin/public/assets/arrow-right.svg",
-        "hash": "18314733095021692679"
-      },
-      {
-        "file": "apps/kg-admin/public/assets/ic-accept.svg",
-        "hash": "7637053474482136293"
-      },
-      {
-        "file": "apps/kg-admin/public/assets/ic-add-mhs.svg",
-        "hash": "7450739888282090725"
-      },
-      {
-        "file": "apps/kg-admin/public/assets/ic-avatar.svg",
-        "hash": "15443179773386867580"
-      },
-      {
-        "file": "apps/kg-admin/public/assets/ic-checklist.svg",
-        "hash": "18293731285588789159"
-      },
-      {
-        "file": "apps/kg-admin/public/assets/ic-corner.svg",
-        "hash": "17443931841889425588"
-      },
-      {
-        "file": "apps/kg-admin/public/assets/ic-data-null.svg",
-        "hash": "7510828260491824243"
-      },
-      {
-        "file": "apps/kg-admin/public/assets/ic-download.svg",
-        "hash": "15623015482172046163"
-      },
-      {
-        "file": "apps/kg-admin/public/assets/ic-junk.svg",
-        "hash": "15046931674654263238"
-      },
-      {
-        "file": "apps/kg-admin/public/assets/ic-lock-1.svg",
-        "hash": "18088379179158368194"
-      },
-      {
-        "file": "apps/kg-admin/public/assets/ic-lock.svg",
-        "hash": "13592922120151566072"
-      },
-      {
-        "file": "apps/kg-admin/public/assets/ic-login.svg",
-        "hash": "2203937421492177295"
-      },
-      {
-        "file": "apps/kg-admin/public/assets/ic-logo.svg",
-        "hash": "10681594053231527426"
-      },
-      {
-        "file": "apps/kg-admin/public/assets/ic-search-mhs.svg",
-        "hash": "8638598181767319151"
-      },
-      {
-        "file": "apps/kg-admin/public/assets/ic-trash.svg",
-        "hash": "2410384075651066289"
-      },
-      {
-        "file": "apps/kg-admin/public/assets/image-popup-berhasil.png",
-        "hash": "2450825957291490179"
-      },
-      {
-        "file": "apps/kg-admin/public/assets/pdf.svg",
-        "hash": "1785921275534520063"
-      },
-      {
-        "file": "apps/kg-admin/public/assets/pic-jmk.png",
-        "hash": "13779147163827221548"
-      },
-      {
-        "file": "apps/kg-admin/public/assets/pic-mk.png",
-        "hash": "2992567991353236336"
-      },
-      {
-        "file": "apps/kg-admin/public/assets/popup-confirm.svg",
-        "hash": "9962934187263094677"
-      },
-      {
-        "file": "apps/kg-admin/public/assets/popup-reject-1.svg",
-        "hash": "16721205058737207045"
-      },
-      {
-        "file": "apps/kg-admin/public/assets/popup-reject.svg",
-        "hash": "16257730180875382720"
-      },
-      {
-        "file": "apps/kg-admin/public/assets/popup-warning.svg",
-        "hash": "9914786117864318191"
-      },
-      {
-        "file": "apps/kg-admin/public/assets/reject.svg",
-        "hash": "12061005249593374308"
-      },
-      {
-        "file": "apps/kg-admin/public/favicon.ico",
-        "hash": "9303420814833116677"
-      },
-      {
-        "file": "apps/kg-admin/recoil/atoms/article.ts",
-        "hash": "10518255782027829995",
-        "deps": [
-          "npm:recoil"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/recoil/atoms/pengajuan-krs.ts",
-        "hash": "12134131990346896778",
-        "deps": [
-          "npm:recoil"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/recoil/atoms/rencana-studi.ts",
-        "hash": "4949674154282627378",
-        "deps": [
-          "npm:recoil"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/recoil/atoms/userAdmin.ts",
-        "hash": "5692574489960010679",
-        "deps": [
-          "npm:recoil"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/tailwind.config.js",
-        "hash": "10531605809301942456",
-        "deps": [
-          "npm:@nx/react",
-          "npm:path"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/tsconfig.json",
-        "hash": "16516021210514682843"
-      },
-      {
-        "file": "apps/kg-admin/tsconfig.spec.json",
-        "hash": "6922413205408300107"
-      },
-      {
-        "file": "apps/kg-admin/types/Meta/index.ts",
-        "hash": "14462729799356002142",
-        "deps": [
-          "npm:axios"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/types/index.d.ts",
-        "hash": "11355803100650029565",
-        "deps": [
-          "npm:react",
-          "npm:next-auth"
-        ]
-      },
-      {
-        "file": "apps/kg-admin/types/index123.ts",
-        "hash": "17081962755534331101",
+        "file": "apps/kg-admin-e2e/cypress.config.ts",
+        "hash": "15414076024138857470",
         "deps": [
-          "npm:react",
-          "npm:next-auth"
+          "npm:cypress",
+          "npm:@nx/cypress"
         ]
       },
       {
-        "file": "apps/kg-admin/types/leaderboard.d.ts",
-        "hash": "2391078429245185610",
-        "deps": [
-          "npm:@mknows-frontend-services/utils"
-        ]
+        "file": "apps/kg-admin-e2e/project.json",
+        "hash": "3594280040502982485"
       },
       {
-        "file": "apps/kg-admin/types/nilai-sertifikat/types.d.ts",
-        "hash": "12437219361359454046",
-        "deps": [
-          "utils"
-        ]
+        "file": "apps/kg-admin-e2e/src/e2e/app.cy.ts",
+        "hash": "14062715258911237612"
       },
       {
-        "file": "apps/kg-admin/types/pengajuan/administrasi/type.d.ts",
-        "hash": "10576343117248439015"
+        "file": "apps/kg-admin-e2e/src/fixtures/example.json",
+        "hash": "11614668686582597233"
       },
       {
-        "file": "apps/kg-admin/types/pengajuan/konversi/types.d.ts",
-        "hash": "13211729306457327267",
-        "deps": [
-          "utils"
-        ]
+        "file": "apps/kg-admin-e2e/src/support/app.po.ts",
+        "hash": "11157016311132186162"
       },
       {
-        "file": "apps/kg-admin/types/pengajuan/krs/types.d.ts",
-        "hash": "14815128151726616107",
-        "deps": [
-          "utils"
-        ]
+        "file": "apps/kg-admin-e2e/src/support/commands.ts",
+        "hash": "7314691991044890572"
       },
       {
-        "file": "apps/kg-admin/types/profile.d.ts",
-        "hash": "18019211648070249689",
-        "deps": [
-          "utils"
-        ]
+        "file": "apps/kg-admin-e2e/src/support/e2e.ts",
+        "hash": "3666078656922506009"
       },
       {
-        "file": "apps/kg-admin/types/rencatastudi.d.ts",
-        "hash": "12845557882560245161"
+        "file": "apps/kg-admin-e2e/tsconfig.json",
+        "hash": "1788248097864730386"
       }
     ],
     "kg": [
@@ -3454,7 +767,7 @@
         "hash": "8143806489999899031",
         "deps": [
           "npm:next-auth",
-          "npm:next/server"
+          "npm:next"
         ]
       },
       {
@@ -3477,7 +790,6 @@
         "deps": [
           "npm:next",
           "npm:next-auth",
-          "npm:next/navigation",
           "npm:swiper"
         ]
       },
@@ -3652,8 +964,7 @@
         "file": "apps/kg/app/not-found.tsx",
         "hash": "5445239456035157135",
         "deps": [
-          "npm:next/image",
-          "npm:next/link"
+          "npm:next"
         ]
       },
       {
@@ -4060,7 +1371,7 @@
         "file": "apps/kg/app/utils/scrollTopFunction.tsx",
         "hash": "9997173522171095746",
         "deps": [
-          "npm:next/navigation",
+          "npm:next",
           "npm:react"
         ]
       },
@@ -4200,7 +1511,7 @@
         "hash": "7755958311672070870",
         "deps": [
           "npm:react",
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
@@ -4208,7 +1519,7 @@
         "hash": "11164410487800860010",
         "deps": [
           "npm:react",
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
@@ -4216,8 +1527,7 @@
         "hash": "14563789527945815997",
         "deps": [
           "npm:react",
-          "npm:next/link",
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
@@ -4225,7 +1535,7 @@
         "hash": "9456108757228231497",
         "deps": [
           "npm:react",
-          "npm:next/link"
+          "npm:next"
         ]
       },
       {
@@ -4241,7 +1551,7 @@
         "deps": [
           "components-atoms",
           "components-molecules",
-          "npm:next/image",
+          "npm:next",
           "npm:react",
           "npm:react-icons"
         ]
@@ -4250,7 +1560,7 @@
         "file": "apps/kg/components/acarakampus/sidebar/popupmodal.tsx/index.d.ts",
         "hash": "7433618871834288512",
         "deps": [
-          "npm:next/image",
+          "npm:next",
           "npm:react"
         ]
       },
@@ -4259,7 +1569,7 @@
         "hash": "15386444039361385364",
         "deps": [
           "npm:react",
-          "npm:next/image",
+          "npm:next",
           "components-molecules"
         ]
       },
@@ -4268,8 +1578,7 @@
         "hash": "9487054992705045092",
         "deps": [
           "npm:react",
-          "npm:next/image",
-          "npm:next/link"
+          "npm:next"
         ]
       },
       {
@@ -4277,7 +1586,7 @@
         "hash": "2978739284148893810",
         "deps": [
           "npm:react",
-          "npm:next/link",
+          "npm:next",
           "npm:react-icons"
         ]
       },
@@ -4290,7 +1599,7 @@
         "hash": "4117310761537843144",
         "deps": [
           "npm:react",
-          "npm:next/link"
+          "npm:next"
         ]
       },
       {
@@ -4339,7 +1648,7 @@
         "hash": "8412751305523387009",
         "deps": [
           "npm:react",
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
@@ -4355,7 +1664,7 @@
         "deps": [
           "npm:react",
           "npm:react-dropzone",
-          "npm:next/image",
+          "npm:next",
           "npm:react-hook-form",
           "npm:react-icons"
         ]
@@ -4391,7 +1700,7 @@
         "file": "apps/kg/components/footer/footer-credit/footer-credit.tsx",
         "hash": "10736938617104501404",
         "deps": [
-          "npm:next/link",
+          "npm:next",
           "npm:react"
         ]
       },
@@ -4421,8 +1730,7 @@
         "file": "apps/kg/components/footer/footer-layout/footer.tsx",
         "hash": "4399006209287789536",
         "deps": [
-          "npm:next/image",
-          "npm:next/link",
+          "npm:next",
           "npm:react"
         ]
       },
@@ -4432,7 +1740,7 @@
         "deps": [
           "npm:react",
           "npm:react-icons",
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
@@ -4451,7 +1759,7 @@
         "file": "apps/kg/components/footer/footer-layout/links/links.tsx",
         "hash": "15726546666442473636",
         "deps": [
-          "npm:next/link",
+          "npm:next",
           "npm:react"
         ]
       },
@@ -4471,7 +1779,7 @@
         "file": "apps/kg/components/general/pagination/index.tsx",
         "hash": "11612857684439274245",
         "deps": [
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
@@ -4483,7 +1791,7 @@
         "hash": "7487651416351219009",
         "deps": [
           "npm:react",
-          "npm:next/image",
+          "npm:next",
           "components-atoms"
         ]
       },
@@ -4491,7 +1799,7 @@
         "file": "apps/kg/components/landing-page/card-article/types.d.ts",
         "hash": "3932105047702994256",
         "deps": [
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
@@ -4499,7 +1807,7 @@
         "hash": "4769832158111060113",
         "deps": [
           "npm:react",
-          "npm:next/image",
+          "npm:next",
           "components-atoms"
         ]
       },
@@ -4507,7 +1815,7 @@
         "file": "apps/kg/components/landing-page/card-banner/types.d.ts",
         "hash": "6725689272876278928",
         "deps": [
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
@@ -4522,14 +1830,14 @@
         "file": "apps/kg/components/landing-page/card-faculty/types.d.ts",
         "hash": "11046644597458291138",
         "deps": [
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
         "file": "apps/kg/components/landing-page/card-mahasiswa/index.tsx",
         "hash": "11528891058370177122",
         "deps": [
-          "npm:next/image",
+          "npm:next",
           "npm:react"
         ]
       },
@@ -4537,7 +1845,7 @@
         "file": "apps/kg/components/landing-page/card-prodi/index.tsx",
         "hash": "16498681874596994363",
         "deps": [
-          "npm:next/image",
+          "npm:next",
           "npm:react"
         ]
       },
@@ -4545,8 +1853,7 @@
         "file": "apps/kg/components/landing-page/card-program/index.tsx",
         "hash": "8553070319308517807",
         "deps": [
-          "npm:next/image",
-          "npm:next/link",
+          "npm:next",
           "npm:react",
           "npm:react-icons"
         ]
@@ -4555,7 +1862,7 @@
         "file": "apps/kg/components/landing-page/card-program/types.d.ts",
         "hash": "10810159492584011076",
         "deps": [
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
@@ -4570,7 +1877,7 @@
         "file": "apps/kg/components/landing-page/card-testimony/types.d.ts",
         "hash": "2004022982677206622",
         "deps": [
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
@@ -4641,8 +1948,7 @@
         "deps": [
           "components-atoms",
           "components-molecules",
-          "npm:next/image",
-          "npm:next/navigation"
+          "npm:next"
         ]
       },
       {
@@ -4673,15 +1979,14 @@
         "hash": "18349108192815106475",
         "deps": [
           "npm:react",
-          "npm:next/link",
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
         "file": "apps/kg/components/modal-leaderboard/index.tsx",
         "hash": "7853548848296492387",
         "deps": [
-          "npm:next/image",
+          "npm:next",
           "npm:react",
           "npm:react-icons"
         ]
@@ -4694,7 +1999,7 @@
         "file": "apps/kg/components/penyalurankerja/anotherjobcard/index.tsx",
         "hash": "6516596003442485083",
         "deps": [
-          "npm:next/image",
+          "npm:next",
           "npm:react"
         ]
       },
@@ -4718,8 +2023,7 @@
         "hash": "1209030967667469365",
         "deps": [
           "npm:react",
-          "npm:next/link",
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
@@ -4727,14 +2031,14 @@
         "hash": "3968639652875839637",
         "deps": [
           "npm:react",
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
         "file": "apps/kg/components/penyalurankerja/popup/modal/index.tsx",
         "hash": "1681074832621083331",
         "deps": [
-          "npm:next/image",
+          "npm:next",
           "npm:react",
           "npm:react-icons",
           "components-atoms"
@@ -4744,7 +2048,7 @@
         "file": "apps/kg/components/ruang-diskusi/imagePreview/index.tsx",
         "hash": "881430881803663911",
         "deps": [
-          "npm:next/image",
+          "npm:next",
           "npm:react",
           "components-molecules",
           "npm:swiper"
@@ -4765,8 +2069,7 @@
         "file": "apps/kg/components/sekilas-ilmu/Detail/RelatedGlimpseKnowledgeCard.tsx",
         "hash": "17738129434383746469",
         "deps": [
-          "npm:next/image",
-          "npm:next/link",
+          "npm:next",
           "npm:react",
           "npm:date-fns",
           "components-atoms"
@@ -4797,9 +2100,7 @@
           "components-atoms",
           "npm:@tanstack/react-query",
           "npm:next-auth",
-          "npm:next/image",
-          "npm:next/link",
-          "npm:next/navigation",
+          "npm:next",
           "npm:react"
         ]
       },
@@ -4808,8 +2109,7 @@
         "hash": "7601115667214508512",
         "deps": [
           "npm:react",
-          "npm:next/link",
-          "npm:next/navigation",
+          "npm:next",
           "npm:react-icons",
           "npm:next-auth",
           "components-atoms",
@@ -4821,15 +2121,14 @@
         "hash": "15489684784629609427",
         "deps": [
           "npm:react",
-          "npm:next/link",
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
         "file": "apps/kg/components/semua-fitur/Section/FeaturesMain.tsx",
         "hash": "4491703686847371860",
         "deps": [
-          "npm:next/image",
+          "npm:next",
           "npm:react",
           "npm:recoil"
         ]
@@ -5041,7 +2340,7 @@
           "utils",
           "npm:@tanstack/react-query",
           "npm:recoil",
-          "npm:next/navigation",
+          "npm:next",
           "npm:next-auth"
         ]
       },
@@ -5531,7 +2830,7 @@
         "deps": [
           "npm:@tanstack/react-query",
           "npm:recoil",
-          "npm:next/navigation"
+          "npm:next"
         ]
       },
       {
@@ -5580,13 +2879,11 @@
         "hash": "3912964403820824587",
         "deps": [
           "npm:@headlessui/react",
-          "npm:next/image",
+          "npm:next",
           "npm:react",
           "npm:react-icons",
-          "npm:next/link",
           "components-atoms",
           "components-molecules",
-          "npm:next/navigation",
           "npm:react-toastify"
         ]
       },
@@ -5610,8 +2907,7 @@
         "hash": "15914179351460051961",
         "deps": [
           "npm:react",
-          "npm:next/image",
-          "npm:next/navigation"
+          "npm:next"
         ]
       },
       {
@@ -5631,7 +2927,7 @@
         "hash": "13702702908990972891",
         "deps": [
           "npm:react",
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
@@ -5646,7 +2942,7 @@
         "file": "apps/kg/modules/acara-kampus/riwayat/index.tsx",
         "hash": "16570315396146764180",
         "deps": [
-          "npm:next/image",
+          "npm:next",
           "npm:react"
         ]
       },
@@ -5810,7 +3106,7 @@
         "hash": "8859369857344732579",
         "deps": [
           "components-atoms",
-          "npm:next/image",
+          "npm:next",
           "npm:react"
         ]
       },
@@ -5826,15 +3122,14 @@
         "hash": "16424737025662460532",
         "deps": [
           "npm:react",
-          "npm:next/link",
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
         "file": "apps/kg/modules/analitik/main/header/card/types.d.ts",
         "hash": "4295371219037072192",
         "deps": [
-          "npm:next/image",
+          "npm:next",
           "npm:react-hook-form",
           "npm:react"
         ]
@@ -5871,7 +3166,7 @@
         "hash": "13118083203077449170",
         "deps": [
           "components-atoms",
-          "npm:next/image",
+          "npm:next",
           "npm:react"
         ]
       },
@@ -5891,14 +3186,14 @@
         "hash": "14221224239021196402",
         "deps": [
           "npm:react",
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
         "file": "apps/kg/modules/analitik/sidebar/header/header.tsx",
         "hash": "9204581550936743482",
         "deps": [
-          "npm:next/image",
+          "npm:next",
           "npm:react"
         ]
       },
@@ -5950,9 +3245,7 @@
         "hash": "10195424404144785166",
         "deps": [
           "components-atoms",
-          "npm:next/image",
-          "npm:next/link",
-          "npm:next/navigation",
+          "npm:next",
           "npm:react"
         ]
       },
@@ -5961,8 +3254,7 @@
         "hash": "10088859129549144392",
         "deps": [
           "components-atoms",
-          "npm:next/image",
-          "npm:next/link",
+          "npm:next",
           "npm:react"
         ]
       },
@@ -5970,8 +3262,7 @@
         "file": "apps/kg/modules/assignment/section/content/error.tsx",
         "hash": "88044878416054591",
         "deps": [
-          "npm:next/image",
-          "npm:next/link",
+          "npm:next",
           "npm:react"
         ]
       },
@@ -5999,7 +3290,7 @@
           "npm:@hookform/resolvers",
           "components-molecules",
           "components-atoms",
-          "npm:next/link",
+          "npm:next",
           "npm:react-toastify"
         ]
       },
@@ -6037,7 +3328,7 @@
         "deps": [
           "components-molecules",
           "npm:clsx",
-          "npm:next/navigation",
+          "npm:next",
           "npm:react",
           "npm:react-otp-input",
           "npm:react-toastify"
@@ -6067,13 +3358,12 @@
         "hash": "701467972477597257",
         "deps": [
           "npm:@hookform/resolvers",
-          "npm:next/navigation",
+          "npm:next",
           "npm:react",
           "npm:react-hook-form",
           "npm:zod",
           "npm:react-error-boundary",
-          "components-atoms",
-          "npm:next/link"
+          "components-atoms"
         ]
       },
       {
@@ -6144,8 +3434,7 @@
         "deps": [
           "components-atoms",
           "components-molecules",
-          "npm:next/image",
-          "npm:next/navigation"
+          "npm:next"
         ]
       },
       {
@@ -6217,10 +3506,9 @@
         "file": "apps/kg/modules/dashboard/sidebar/article/index.tsx",
         "hash": "14497584298143209832",
         "deps": [
-          "npm:next/link",
+          "npm:next",
           "npm:react",
-          "npm:swiper",
-          "npm:next/image"
+          "npm:swiper"
         ]
       },
       {
@@ -6247,7 +3535,7 @@
         "file": "apps/kg/modules/dashboard/sidebar/leaderboard/never-done/index.tsx",
         "hash": "5910584365963104077",
         "deps": [
-          "npm:next/image",
+          "npm:next",
           "npm:react"
         ]
       },
@@ -6294,8 +3582,7 @@
         "hash": "6831593647549283905",
         "deps": [
           "npm:react",
-          "npm:next/image",
-          "npm:next/link",
+          "npm:next",
           "components-molecules"
         ]
       },
@@ -6304,8 +3591,7 @@
         "hash": "4932951054198268859",
         "deps": [
           "npm:react",
-          "npm:next/image",
-          "npm:next/link",
+          "npm:next",
           "components-atoms",
           "components-molecules"
         ]
@@ -6343,7 +3629,7 @@
         "hash": "11494928456795503171",
         "deps": [
           "npm:react",
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
@@ -6351,7 +3637,7 @@
         "hash": "13760472374783803823",
         "deps": [
           "npm:react",
-          "npm:next/image",
+          "npm:next",
           "npm:recoil"
         ]
       },
@@ -6395,7 +3681,7 @@
         "hash": "11494928456795503171",
         "deps": [
           "npm:react",
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
@@ -6481,7 +3767,7 @@
         "deps": [
           "npm:react",
           "npm:react-avatar",
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
@@ -6528,9 +3814,8 @@
         "hash": "16745498247978685910",
         "deps": [
           "npm:react",
-          "npm:next/image",
-          "components-molecules",
-          "npm:next/link"
+          "npm:next",
+          "components-molecules"
         ]
       },
       {
@@ -6545,8 +3830,7 @@
         "file": "apps/kg/modules/konsultasi-dan-layanan/status-dokumen/section.tsx",
         "hash": "17123433545425461703",
         "deps": [
-          "npm:next/link",
-          "npm:next/navigation",
+          "npm:next",
           "npm:react"
         ]
       },
@@ -6567,7 +3851,7 @@
         "deps": [
           "npm:react",
           "components-atoms",
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
@@ -6579,7 +3863,7 @@
         "hash": "18347313414301748697",
         "deps": [
           "npm:react",
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
@@ -6611,8 +3895,7 @@
         "hash": "642087858651960720",
         "deps": [
           "components-atoms",
-          "npm:next/image",
-          "npm:next/link",
+          "npm:next",
           "npm:react"
         ]
       },
@@ -6640,9 +3923,8 @@
         "file": "apps/kg/modules/konversi/program/daftar-matkul/table-matkul/index.tsx",
         "hash": "6046734004803064641",
         "deps": [
-          "npm:next/link",
+          "npm:next",
           "npm:react",
-          "npm:next/navigation",
           "components-atoms"
         ]
       },
@@ -6687,9 +3969,8 @@
         "hash": "5843120153852707146",
         "deps": [
           "components-atoms",
-          "npm:next/image",
-          "components-molecules",
-          "npm:next/link"
+          "npm:next",
+          "components-molecules"
         ]
       },
       {
@@ -6698,7 +3979,7 @@
         "deps": [
           "npm:react",
           "npm:@headlessui/react",
-          "npm:next/navigation"
+          "npm:next"
         ]
       },
       {
@@ -6712,8 +3993,7 @@
         "file": "apps/kg/modules/konversi/riwayat-konversi/section/transfer-konversi/index.tsx",
         "hash": "5474088403538428071",
         "deps": [
-          "npm:next/link",
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
@@ -6759,14 +4039,14 @@
         "deps": [
           "npm:react-icons",
           "npm:react",
-          "npm:next/navigation"
+          "npm:next"
         ]
       },
       {
         "file": "apps/kg/modules/konversi/tahapan/status-pengajuan/index.tsx",
         "hash": "18320092349431963074",
         "deps": [
-          "npm:next/link",
+          "npm:next",
           "npm:react"
         ]
       },
@@ -6839,6 +4119,18 @@
         ]
       },
       {
+        "file": "apps/kg/modules/landing/bootcamp/index.ts",
+        "hash": "4033384322756663448"
+      },
+      {
+        "file": "apps/kg/modules/landing/bootcamp/section.tsx",
+        "hash": "13986041276157739837",
+        "deps": [
+          "components-atoms",
+          "npm:next"
+        ]
+      },
+      {
         "file": "apps/kg/modules/landing/faculty/assets/card-1.png",
         "hash": "9248751126734275140"
       },
@@ -6862,8 +4154,22 @@
         "file": "apps/kg/modules/landing/faculty/section.tsx",
         "hash": "6887394012848937428",
         "deps": [
-          "npm:next/image",
+          "npm:next",
           "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg/modules/landing/faq/index.ts",
+        "hash": "9096550123626461510"
+      },
+      {
+        "file": "apps/kg/modules/landing/faq/section.tsx",
+        "hash": "12617104988374508065",
+        "deps": [
+          "npm:react",
+          "npm:@headlessui/react",
+          "npm:react-icons",
+          "components-atoms"
         ]
       },
       {
@@ -6874,7 +4180,7 @@
         "file": "apps/kg/modules/landing/feature/section.tsx",
         "hash": "11875569234073237529",
         "deps": [
-          "npm:next/image",
+          "npm:next",
           "npm:react"
         ]
       },
@@ -7084,8 +4390,7 @@
         "hash": "16564404555726124606",
         "deps": [
           "npm:react",
-          "npm:next/image",
-          "npm:next/link",
+          "npm:next",
           "npm:react-icons",
           "npm:react-avatar"
         ]
@@ -7095,7 +4400,7 @@
         "hash": "9863607653330293917",
         "deps": [
           "npm:react",
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
@@ -7103,7 +4408,7 @@
         "hash": "8766424682547363487",
         "deps": [
           "npm:@/services/Leaderboard/types",
-          "npm:next/image",
+          "npm:next",
           "npm:react"
         ]
       },
@@ -7130,7 +4435,7 @@
         "hash": "9353292477100924799",
         "deps": [
           "npm:react",
-          "npm:next/image",
+          "npm:next",
           "npm:react-icons"
         ]
       },
@@ -7143,8 +4448,7 @@
         "hash": "11498066533259384069",
         "deps": [
           "npm:react",
-          "npm:next/link",
-          "npm:next/navigation",
+          "npm:next",
           "npm:react-icons"
         ]
       },
@@ -7152,7 +4456,7 @@
         "file": "apps/kg/modules/leaderboard/section/ranking-bottom.tsx",
         "hash": "17794148531489606142",
         "deps": [
-          "npm:next/image",
+          "npm:next",
           "npm:react",
           "components-molecules"
         ]
@@ -7162,7 +4466,7 @@
         "hash": "7608328912676890268",
         "deps": [
           "npm:react",
-          "npm:next/image",
+          "npm:next",
           "npm:react-avatar"
         ]
       },
@@ -7171,7 +4475,7 @@
         "hash": "4472911944300215921",
         "deps": [
           "npm:react",
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
@@ -7192,7 +4496,7 @@
         "file": "apps/kg/modules/live-mentoring/detail/components/details/index.tsx",
         "hash": "5957814637229976316",
         "deps": [
-          "npm:next/link",
+          "npm:next",
           "npm:react",
           "npm:react-icons"
         ]
@@ -7201,7 +4505,7 @@
         "file": "apps/kg/modules/live-mentoring/detail/module.tsx",
         "hash": "4444164218808519808",
         "deps": [
-          "npm:next/navigation",
+          "npm:next",
           "components-atoms"
         ]
       },
@@ -7210,7 +4514,7 @@
         "hash": "13773170712979637441",
         "deps": [
           "npm:@nextui-org/react",
-          "npm:next/link"
+          "npm:next"
         ]
       },
       {
@@ -7218,7 +4522,7 @@
         "hash": "8621892831329624419",
         "deps": [
           "npm:react",
-          "npm:next/navigation"
+          "npm:next"
         ]
       },
       {
@@ -7237,7 +4541,7 @@
           "npm:@headlessui/react",
           "npm:react",
           "components-atoms",
-          "npm:next/navigation"
+          "npm:next"
         ]
       },
       {
@@ -7250,9 +4554,7 @@
         "deps": [
           "npm:@hookform/resolvers",
           "components-atoms",
-          "npm:next/image",
-          "npm:next/link",
-          "npm:next/navigation",
+          "npm:next",
           "npm:react",
           "npm:react-hook-form",
           "npm:react-toastify",
@@ -7287,7 +4589,7 @@
         "hash": "2634858339214506862",
         "deps": [
           "npm:react",
-          "npm:next/image",
+          "npm:next",
           "npm:react-icons",
           "npm:react-avatar",
           "npm:@tanstack/react-query"
@@ -7318,8 +4620,7 @@
           "npm:react",
           "npm:react-icons",
           "npm:recoil",
-          "npm:next/navigation",
-          "npm:next/image",
+          "npm:next",
           "components-molecules",
           "components-atoms"
         ]
@@ -7365,7 +4666,7 @@
           "npm:zod",
           "components-atoms",
           "npm:@tanstack/react-query",
-          "npm:next/image",
+          "npm:next",
           "npm:react-icons",
           "npm:recoil",
           "npm:react-toastify"
@@ -7385,7 +4686,7 @@
           "npm:zod",
           "components-atoms",
           "npm:@tanstack/react-query",
-          "npm:next/image",
+          "npm:next",
           "npm:react-icons",
           "npm:recoil",
           "npm:react-toastify"
@@ -7439,8 +4740,7 @@
         "hash": "1033146289561631373",
         "deps": [
           "npm:react",
-          "npm:next/link",
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
@@ -7463,7 +4763,7 @@
         "file": "apps/kg/modules/mystudy/module/module-content/module.tsx",
         "hash": "11740157871846368940",
         "deps": [
-          "npm:next/image",
+          "npm:next",
           "npm:react",
           "npm:react-youtube",
           "components-atoms"
@@ -7486,9 +4786,7 @@
         "file": "apps/kg/modules/mystudy/module/module.tsx",
         "hash": "14258284437107531095",
         "deps": [
-          "npm:next/image",
-          "npm:next/link",
-          "npm:next/navigation",
+          "npm:next",
           "npm:react"
         ]
       },
@@ -7496,7 +4794,7 @@
         "file": "apps/kg/modules/mystudy/mystudy-module/finish/index.tsx",
         "hash": "15929574364587209434",
         "deps": [
-          "npm:next/image",
+          "npm:next",
           "npm:react"
         ]
       },
@@ -7509,7 +4807,7 @@
         "hash": "13054615460123042683",
         "deps": [
           "npm:react",
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
@@ -7536,7 +4834,7 @@
         "hash": "16815075253038447043",
         "deps": [
           "npm:react",
-          "npm:next/image",
+          "npm:next",
           "components-molecules"
         ]
       },
@@ -7545,9 +4843,7 @@
         "hash": "6121567938390334614",
         "deps": [
           "components-atoms",
-          "npm:next/image",
-          "npm:next/link",
-          "npm:next/navigation"
+          "npm:next"
         ]
       },
       {
@@ -7555,8 +4851,7 @@
         "hash": "6988463481863332456",
         "deps": [
           "components-atoms",
-          "npm:next/link",
-          "npm:next/navigation",
+          "npm:next",
           "npm:react-icons"
         ]
       },
@@ -7564,8 +4859,7 @@
         "file": "apps/kg/modules/mystudy/quiz/riwayat/HistoryCard.tsx",
         "hash": "10825684791286948919",
         "deps": [
-          "npm:next/link",
-          "npm:next/navigation",
+          "npm:next",
           "npm:react"
         ]
       },
@@ -7580,8 +4874,7 @@
         "file": "apps/kg/modules/mystudy/quiz/riwayat/index.tsx",
         "hash": "3654814426057261832",
         "deps": [
-          "npm:next/link",
-          "npm:next/navigation",
+          "npm:next",
           "npm:react"
         ]
       },
@@ -7591,7 +4884,7 @@
         "deps": [
           "npm:react",
           "npm:react-icons",
-          "npm:next/link"
+          "npm:next"
         ]
       },
       {
@@ -7606,8 +4899,7 @@
         "hash": "6040298100058430367",
         "deps": [
           "npm:chart.js",
-          "npm:next/link",
-          "npm:next/navigation",
+          "npm:next",
           "npm:react",
           "npm:react-chartjs-2"
         ]
@@ -7616,7 +4908,7 @@
         "file": "apps/kg/modules/mystudy/quiz/take/BreadCrumb.tsx",
         "hash": "6685064841479642629",
         "deps": [
-          "npm:next/navigation",
+          "npm:next",
           "npm:react",
           "npm:react-icons"
         ]
@@ -7644,9 +4936,8 @@
           "npm:@headlessui/react",
           "npm:react",
           "npm:react-icons",
-          "npm:next/image",
-          "components-atoms",
-          "npm:next/link"
+          "npm:next",
+          "components-atoms"
         ]
       },
       {
@@ -7674,7 +4965,7 @@
         "hash": "9078824709841749977",
         "deps": [
           "npm:react",
-          "npm:next/navigation",
+          "npm:next",
           "npm:react-toastify"
         ]
       },
@@ -7684,9 +4975,7 @@
         "deps": [
           "components-atoms",
           "npm:react",
-          "npm:next/image",
-          "npm:next/navigation",
-          "npm:next/link"
+          "npm:next"
         ]
       },
       {
@@ -7694,12 +4983,10 @@
         "hash": "86078819622454486",
         "deps": [
           "components-atoms",
-          "npm:next/image",
-          "npm:next/link",
+          "npm:next",
           "npm:react",
           "npm:react-icons",
-          "npm:zod",
-          "npm:next/navigation"
+          "npm:zod"
         ]
       },
       {
@@ -7711,10 +4998,8 @@
         "hash": "136556788468796906",
         "deps": [
           "npm:react",
-          "npm:next/image",
-          "npm:next/link",
+          "npm:next",
           "npm:react-icons",
-          "npm:next/navigation",
           "components-atoms"
         ]
       },
@@ -7722,7 +5007,7 @@
         "file": "apps/kg/modules/mystudy/subject-details/module.tsx",
         "hash": "5558098222606951444",
         "deps": [
-          "npm:next/image",
+          "npm:next",
           "npm:react",
           "npm:react-icons",
           "npm:react-youtube"
@@ -7746,8 +5031,7 @@
         "hash": "6031417423085286031",
         "deps": [
           "npm:react",
-          "npm:next/navigation",
-          "npm:next/image",
+          "npm:next",
           "components-atoms"
         ]
       },
@@ -7760,7 +5044,7 @@
         "hash": "17991622597932157473",
         "deps": [
           "components-molecules",
-          "npm:next/navigation",
+          "npm:next",
           "npm:react",
           "npm:react-icons",
           "npm:react-hook-form",
@@ -7772,9 +5056,8 @@
         "hash": "1978996765693821067",
         "deps": [
           "npm:react",
-          "npm:next/image",
-          "components-atoms",
-          "npm:next/navigation"
+          "npm:next",
+          "components-atoms"
         ]
       },
       {
@@ -7790,8 +5073,7 @@
         "hash": "5793328765908465950",
         "deps": [
           "npm:react",
-          "npm:next/image",
-          "npm:next/link",
+          "npm:next",
           "npm:recoil",
           "components-atoms"
         ]
@@ -7801,7 +5083,7 @@
         "hash": "12093525936612542729",
         "deps": [
           "npm:react",
-          "npm:next/image",
+          "npm:next",
           "npm:react-icons",
           "npm:recoil"
         ]
@@ -7827,7 +5109,7 @@
         "deps": [
           "npm:react",
           "npm:recoil",
-          "npm:next/navigation",
+          "npm:next",
           "components-atoms"
         ]
       },
@@ -7843,8 +5125,7 @@
         "hash": "14917282709972177184",
         "deps": [
           "npm:react",
-          "npm:next/link",
-          "npm:next/image",
+          "npm:next",
           "components-atoms"
         ]
       },
@@ -7874,7 +5155,7 @@
           "npm:react",
           "npm:recoil",
           "npm:@headlessui/react",
-          "npm:next/link",
+          "npm:next",
           "npm:react-icons",
           "components-atoms"
         ]
@@ -7884,8 +5165,7 @@
         "hash": "18122893547469441514",
         "deps": [
           "npm:react",
-          "npm:next",
-          "npm:next/navigation"
+          "npm:next"
         ]
       },
       {
@@ -7897,11 +5177,10 @@
         "hash": "15966552714918588238",
         "deps": [
           "npm:react",
-          "npm:next/image",
+          "npm:next",
           "npm:react-icons",
           "npm:recoil",
           "npm:@headlessui/react",
-          "npm:next/link",
           "components-atoms"
         ]
       },
@@ -7933,8 +5212,7 @@
         "hash": "13453662563483395732",
         "deps": [
           "npm:react",
-          "npm:next/image",
-          "npm:next/link"
+          "npm:next"
         ]
       },
       {
@@ -7942,11 +5220,10 @@
         "hash": "4009329874564083687",
         "deps": [
           "npm:react",
-          "npm:next/image",
+          "npm:next",
           "npm:react-icons",
           "npm:@headlessui/react",
-          "npm:recoil",
-          "npm:next/link"
+          "npm:recoil"
         ]
       },
       {
@@ -7983,8 +5260,7 @@
         "hash": "16714888864143827784",
         "deps": [
           "npm:react",
-          "npm:next/image",
-          "npm:next/link"
+          "npm:next"
         ]
       },
       {
@@ -7996,15 +5272,14 @@
         "hash": "11507196305099574134",
         "deps": [
           "npm:react",
-          "npm:next/link",
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
         "file": "apps/kg/modules/panduan/panduan-pendaftaran/content/index.tsx",
         "hash": "9975814457832646735",
         "deps": [
-          "npm:next/navigation",
+          "npm:next",
           "components-atoms"
         ]
       },
@@ -8013,7 +5288,7 @@
         "hash": "5685677714539394447",
         "deps": [
           "npm:react",
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
@@ -8021,7 +5296,7 @@
         "hash": "8377052481321656185",
         "deps": [
           "npm:react",
-          "npm:next/navigation"
+          "npm:next"
         ]
       },
       {
@@ -8033,8 +5308,7 @@
         "hash": "5711558773106169038",
         "deps": [
           "npm:react",
-          "npm:next/link",
-          "npm:next/image",
+          "npm:next",
           "components-molecules",
           "npm:recoil",
           "npm:inspector",
@@ -8046,7 +5320,7 @@
         "hash": "6956941695086021219",
         "deps": [
           "npm:react",
-          "npm:next/image",
+          "npm:next",
           "npm:react-icons",
           "npm:recoil"
         ]
@@ -8141,8 +5415,7 @@
         "hash": "8414168242536621638",
         "deps": [
           "npm:react",
-          "npm:next/navigation",
-          "npm:next/image",
+          "npm:next",
           "components-atoms",
           "npm:zod",
           "npm:react-hook-form",
@@ -8160,9 +5433,8 @@
         "file": "apps/kg/modules/penyaluran-kerja/mitra/index.tsx",
         "hash": "17664124501802942331",
         "deps": [
-          "npm:next/navigation",
-          "npm:react",
-          "npm:next/image"
+          "npm:next",
+          "npm:react"
         ]
       },
       {
@@ -8170,7 +5442,7 @@
         "hash": "9597920413957549516",
         "deps": [
           "npm:react",
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
@@ -8185,7 +5457,7 @@
         "hash": "3349548113835676085",
         "deps": [
           "npm:react",
-          "npm:next/navigation",
+          "npm:next",
           "components-atoms"
         ]
       },
@@ -8214,7 +5486,7 @@
         "hash": "14709131559814766715",
         "deps": [
           "components-molecules",
-          "npm:next/image",
+          "npm:next",
           "npm:react-toastify"
         ]
       },
@@ -8227,7 +5499,7 @@
           "npm:react-hook-form",
           "npm:@hookform/resolvers",
           "components-atoms",
-          "npm:next/image",
+          "npm:next",
           "npm:react-avatar",
           "npm:react",
           "npm:react-toastify",
@@ -8238,7 +5510,7 @@
         "file": "apps/kg/modules/profile/section/view-profile/index.tsx",
         "hash": "17027001797643537265",
         "deps": [
-          "npm:next/image",
+          "npm:next",
           "npm:react",
           "npm:react-icons",
           "npm:react-avatar"
@@ -8248,8 +5520,7 @@
         "file": "apps/kg/modules/profile/sidebar/index.tsx",
         "hash": "11237537223211579431",
         "deps": [
-          "npm:next/link",
-          "npm:next/navigation",
+          "npm:next",
           "npm:react"
         ]
       },
@@ -8260,7 +5531,7 @@
           "npm:react",
           "npm:@headlessui/react",
           "components-atoms",
-          "npm:next/image",
+          "npm:next",
           "npm:react-icons",
           "npm:react-toastify"
         ]
@@ -8288,8 +5559,7 @@
         "file": "apps/kg/modules/rencana-studi/detail/section/side/index.tsx",
         "hash": "16216588437976774240",
         "deps": [
-          "npm:next/image",
-          "npm:next/link",
+          "npm:next",
           "npm:react",
           "npm:react-icons",
           "components-atoms"
@@ -8300,7 +5570,7 @@
         "hash": "15797093544415453025",
         "deps": [
           "components-atoms",
-          "npm:next/navigation",
+          "npm:next",
           "npm:react",
           "npm:react-loading-skeleton"
         ]
@@ -8315,7 +5585,7 @@
         "deps": [
           "npm:@headlessui/react",
           "components-atoms",
-          "npm:next/navigation",
+          "npm:next",
           "npm:react",
           "npm:react-icons"
         ]
@@ -8328,7 +5598,7 @@
         "file": "apps/kg/modules/rencana-studi/subject-section/index.tsx",
         "hash": "8183035346558251716",
         "deps": [
-          "npm:next/navigation",
+          "npm:next",
           "npm:react",
           "npm:react-loading-skeleton"
         ]
@@ -8338,8 +5608,7 @@
         "hash": "1939858948270175772",
         "deps": [
           "components-atoms",
-          "npm:next/image",
-          "npm:next/link",
+          "npm:next",
           "npm:react",
           "npm:react-icons",
           "npm:react-toastify"
@@ -8381,7 +5650,7 @@
         "hash": "5182647917979530802",
         "deps": [
           "components-molecules",
-          "npm:next/navigation",
+          "npm:next",
           "npm:react",
           "npm:react-icons",
           "npm:recoil"
@@ -8392,7 +5661,7 @@
         "hash": "14148509315271717458",
         "deps": [
           "npm:react",
-          "npm:next/image",
+          "npm:next",
           "npm:react-icons",
           "npm:react-avatar",
           "npm:@tanstack/react-query",
@@ -8422,7 +5691,7 @@
         "hash": "16468032343761259453",
         "deps": [
           "npm:react",
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
@@ -8471,7 +5740,7 @@
           "components-atoms",
           "npm:react-icons",
           "npm:recoil",
-          "npm:next/image",
+          "npm:next",
           "npm:@tanstack/react-query",
           "npm:react-toastify"
         ]
@@ -8491,7 +5760,7 @@
           "components-atoms",
           "npm:react-icons",
           "npm:recoil",
-          "npm:next/image",
+          "npm:next",
           "npm:@tanstack/react-query",
           "npm:react-toastify"
         ]
@@ -8553,7 +5822,7 @@
           "npm:@headlessui/react",
           "npm:react",
           "npm:recoil",
-          "npm:next/navigation"
+          "npm:next"
         ]
       },
       {
@@ -8561,8 +5830,7 @@
         "hash": "10623206630032398216",
         "deps": [
           "npm:react",
-          "npm:next/image",
-          "npm:next/link",
+          "npm:next",
           "npm:react-icons",
           "components-molecules"
         ]
@@ -8580,8 +5848,7 @@
         "deps": [
           "npm:react",
           "npm:recoil",
-          "npm:next/font/google",
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
@@ -8622,8 +5889,7 @@
         "file": "apps/kg/modules/sekilas-ilmu/detail/error.tsx",
         "hash": "12667148637490698702",
         "deps": [
-          "npm:next/image",
-          "npm:next/link",
+          "npm:next",
           "npm:react"
         ]
       },
@@ -8637,11 +5903,10 @@
         "deps": [
           "npm:react",
           "components-atoms",
-          "npm:next/image",
+          "npm:next",
           "npm:process",
           "npm:date-fns",
           "npm:recoil",
-          "npm:next/navigation",
           "npm:react-error-boundary"
         ]
       },
@@ -8678,7 +5943,7 @@
         "file": "apps/kg/modules/study-plan/choice-faculty/index.tsx",
         "hash": "11262840492728461923",
         "deps": [
-          "npm:next/image",
+          "npm:next",
           "npm:react",
           "components-molecules"
         ]
@@ -8687,7 +5952,7 @@
         "file": "apps/kg/modules/study-plan/study-program/index.tsx",
         "hash": "4897128558834741393",
         "deps": [
-          "npm:next/image",
+          "npm:next",
           "npm:react",
           "components-molecules",
           "npm:react-icons"
@@ -8699,7 +5964,7 @@
         "deps": [
           "components-atoms",
           "components-molecules",
-          "npm:next/image",
+          "npm:next",
           "npm:react",
           "npm:react-icons",
           "npm:react-toastify"
@@ -8711,7 +5976,7 @@
         "deps": [
           "npm:react",
           "npm:react-icons",
-          "npm:next/navigation"
+          "npm:next"
         ]
       },
       {
@@ -8720,7 +5985,7 @@
         "deps": [
           "components-atoms",
           "components-molecules",
-          "npm:next/image",
+          "npm:next",
           "npm:react",
           "npm:react-icons"
         ]
@@ -8729,7 +5994,7 @@
         "file": "apps/kg/modules/study-plan/submission-contract/enrolled/pengajuan/index.tsx",
         "hash": "1873472970624580477",
         "deps": [
-          "npm:next/image",
+          "npm:next",
           "npm:react",
           "npm:react-icons"
         ]
@@ -8745,7 +6010,7 @@
         "file": "apps/kg/modules/study-plan/submission-contract/not-enrolled/index.tsx",
         "hash": "953274057861202029",
         "deps": [
-          "npm:next/image",
+          "npm:next",
           "npm:react",
           "components-molecules"
         ]
@@ -9234,6 +6499,14 @@
         "hash": "10895482278793539647"
       },
       {
+        "file": "apps/kg/public/images/Clara.PNG",
+        "hash": "4746799363227078708"
+      },
+      {
+        "file": "apps/kg/public/images/Ghyas.PNG",
+        "hash": "643814098263159778"
+      },
+      {
         "file": "apps/kg/public/images/Google.svg",
         "hash": "5048542674412638933"
       },
@@ -9244,6 +6517,38 @@
       {
         "file": "apps/kg/public/images/KGB00673 3.png",
         "hash": "16521726061456880878"
+      },
+      {
+        "file": "apps/kg/public/images/Kyla.PNG",
+        "hash": "18380629748425372078"
+      },
+      {
+        "file": "apps/kg/public/images/Liza.PNG",
+        "hash": "17188918567394444267"
+      },
+      {
+        "file": "apps/kg/public/images/Nayla.PNG",
+        "hash": "10520019542227094435"
+      },
+      {
+        "file": "apps/kg/public/images/Nurul.PNG",
+        "hash": "18335042679478016584"
+      },
+      {
+        "file": "apps/kg/public/images/Rio.PNG",
+        "hash": "14620743754132167745"
+      },
+      {
+        "file": "apps/kg/public/images/Rizki.PNG",
+        "hash": "7296151992155959382"
+      },
+      {
+        "file": "apps/kg/public/images/Yoga.PNG",
+        "hash": "10953131114842744804"
+      },
+      {
+        "file": "apps/kg/public/images/Zara.PNG",
+        "hash": "14770051246936695710"
       },
       {
         "file": "apps/kg/public/images/administration.svg",
@@ -9916,7 +7221,7 @@
         "hash": "11334795667651818934",
         "deps": [
           "utils",
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
@@ -9928,7 +7233,7 @@
         "hash": "12425365773238165969",
         "deps": [
           "utils",
-          "npm:next/image"
+          "npm:next"
         ]
       },
       {
@@ -9981,7 +7286,7 @@
         "file": "apps/kg/types/layouts.d.ts",
         "hash": "12794912625980698604",
         "deps": [
-          "npm:next/image",
+          "npm:next",
           "npm:react"
         ]
       },
@@ -9997,7 +7302,7 @@
         "hash": "10653669942350869705",
         "deps": [
           "utils",
-          "npm:next/dist/shared/lib/router/router"
+          "npm:next"
         ]
       },
       {
@@ -10037,7 +7342,7 @@
         "hash": "16890357251510187745",
         "deps": [
           "utils",
-          "npm:next/image",
+          "npm:next",
           "npm:react"
         ]
       },
@@ -10102,7 +7407,7 @@
         "file": "apps/kg/types/semuafitur.d.ts",
         "hash": "12830494707349582512",
         "deps": [
-          "npm:next/image",
+          "npm:next",
           "npm:react-hook-form",
           "npm:react"
         ]
@@ -10164,72 +7469,2673 @@
       {
         "file": "apps/kg/utils/studyPlanFunc.ts",
         "hash": "15405913313715698358"
+      }
+    ],
+    "utils": [
+      {
+        "file": "libs/utils/.eslintrc.json",
+        "hash": "11012487992710232822"
       },
       {
-        "file": "apps/kg/modules/landing/bootcamp/section.tsx",
-        "hash": "13986041276157739837",
+        "file": "libs/utils/README.md",
+        "hash": "14342862180974447819"
+      },
+      {
+        "file": "libs/utils/project.json",
+        "hash": "7143725113568469569"
+      },
+      {
+        "file": "libs/utils/src/config/constants/endpoints/admin.ts",
+        "hash": "5896358712586962082"
+      },
+      {
+        "file": "libs/utils/src/config/constants/endpoints/administrations.ts",
+        "hash": "5324469881452299462"
+      },
+      {
+        "file": "libs/utils/src/config/constants/endpoints/administrative.ts",
+        "hash": "3936461687677143540"
+      },
+      {
+        "file": "libs/utils/src/config/constants/endpoints/article.ts",
+        "hash": "12614578397864340032"
+      },
+      {
+        "file": "libs/utils/src/config/constants/endpoints/authentications.ts",
+        "hash": "18302773546984282142"
+      },
+      {
+        "file": "libs/utils/src/config/constants/endpoints/calendar.ts",
+        "hash": "5594172357509984994"
+      },
+      {
+        "file": "libs/utils/src/config/constants/endpoints/certificate.ts",
+        "hash": "9828547318300777616"
+      },
+      {
+        "file": "libs/utils/src/config/constants/endpoints/consultation.ts",
+        "hash": "11360401496209535431"
+      },
+      {
+        "file": "libs/utils/src/config/constants/endpoints/conversion.ts",
+        "hash": "4550556291462479038"
+      },
+      {
+        "file": "libs/utils/src/config/constants/endpoints/dashboard.ts",
+        "hash": "16597414402384165367"
+      },
+      {
+        "file": "libs/utils/src/config/constants/endpoints/discussion-form.ts",
+        "hash": "9182345691249338359"
+      },
+      {
+        "file": "libs/utils/src/config/constants/endpoints/event.ts",
+        "hash": "4549970712094835208"
+      },
+      {
+        "file": "libs/utils/src/config/constants/endpoints/faculty.ts",
+        "hash": "12218680540830639492"
+      },
+      {
+        "file": "libs/utils/src/config/constants/endpoints/grade.ts",
+        "hash": "9070570540776524478"
+      },
+      {
+        "file": "libs/utils/src/config/constants/endpoints/index.ts",
+        "hash": "15683653622199411735"
+      },
+      {
+        "file": "libs/utils/src/config/constants/endpoints/job.ts",
+        "hash": "3204578540251061990"
+      },
+      {
+        "file": "libs/utils/src/config/constants/endpoints/leaderboard.ts",
+        "hash": "5802671701768655482"
+      },
+      {
+        "file": "libs/utils/src/config/constants/endpoints/major.ts",
+        "hash": "8989743830710385008"
+      },
+      {
+        "file": "libs/utils/src/config/constants/endpoints/meeting.ts",
+        "hash": "17922997332131246259"
+      },
+      {
+        "file": "libs/utils/src/config/constants/endpoints/notifications.ts",
+        "hash": "14874958361320315837"
+      },
+      {
+        "file": "libs/utils/src/config/constants/endpoints/studi-ku.ts",
+        "hash": "17508215229550561966"
+      },
+      {
+        "file": "libs/utils/src/config/constants/endpoints/study-plan.ts",
+        "hash": "17748987412233027959"
+      },
+      {
+        "file": "libs/utils/src/config/constants/endpoints/subject.ts",
+        "hash": "12675307423527291444"
+      },
+      {
+        "file": "libs/utils/src/config/constants/endpoints/user.ts",
+        "hash": "7543660471951079879"
+      },
+      {
+        "file": "libs/utils/src/config/constants/index.ts",
+        "hash": "13248293694186704652"
+      },
+      {
+        "file": "libs/utils/src/config/index.ts",
+        "hash": "1709402518094531890"
+      },
+      {
+        "file": "libs/utils/src/index.ts",
+        "hash": "866300474878051408"
+      },
+      {
+        "file": "libs/utils/src/types/index.ts",
+        "hash": "11317517280320696118",
         "deps": [
+          "npm:axios"
+        ]
+      },
+      {
+        "file": "libs/utils/tsconfig.json",
+        "hash": "14088618039610991405"
+      },
+      {
+        "file": "libs/utils/tsconfig.lib.json",
+        "hash": "6493571694206125818"
+      }
+    ],
+    "kg-e2e": [
+      {
+        "file": "apps/kg-e2e/.eslintrc.json",
+        "hash": "14060216369337943343"
+      },
+      {
+        "file": "apps/kg-e2e/cypress.config.ts",
+        "hash": "15414076024138857470",
+        "deps": [
+          "npm:cypress",
+          "npm:@nx/cypress"
+        ]
+      },
+      {
+        "file": "apps/kg-e2e/project.json",
+        "hash": "12530405347291342846"
+      },
+      {
+        "file": "apps/kg-e2e/src/e2e/app.cy.ts",
+        "hash": "267248664584829257"
+      },
+      {
+        "file": "apps/kg-e2e/src/fixtures/example.json",
+        "hash": "11614668686582597233"
+      },
+      {
+        "file": "apps/kg-e2e/src/support/app.po.ts",
+        "hash": "11157016311132186162"
+      },
+      {
+        "file": "apps/kg-e2e/src/support/commands.ts",
+        "hash": "7314691991044890572"
+      },
+      {
+        "file": "apps/kg-e2e/src/support/e2e.ts",
+        "hash": "3666078656922506009"
+      },
+      {
+        "file": "apps/kg-e2e/tsconfig.json",
+        "hash": "1788248097864730386"
+      }
+    ],
+    "kg-admin": [
+      {
+        "file": "apps/kg-admin/.env.example",
+        "hash": "17386924774003024773"
+      },
+      {
+        "file": "apps/kg-admin/.eslintrc.json",
+        "hash": "3816015309886308631"
+      },
+      {
+        "file": "apps/kg-admin/.gitignore",
+        "hash": "7391985654292644765"
+      },
+      {
+        "file": "apps/kg-admin/app/acara-kampus/page.tsx",
+        "hash": "17506297219354120446",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/api/auth/[...nextauth]/option.ts",
+        "hash": "11901987409595976295",
+        "deps": [
+          "npm:next-auth"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/api/auth/[...nextauth]/route.ts",
+        "hash": "6155030921310616370",
+        "deps": [
+          "npm:next-auth"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/api/session/route.ts",
+        "hash": "14175107322279830912",
+        "deps": [
+          "npm:next-auth",
+          "npm:next"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/auth/login.tsx",
+        "hash": "10535535452783393130",
+        "deps": [
+          "npm:next",
+          "npm:zod",
+          "npm:react-hook-form",
+          "npm:@hookform/resolvers",
+          "npm:next-auth",
+          "npm:react",
+          "npm:react-error-boundary"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/dashboard/analitik/page.tsx",
+        "hash": "10335397063288697441",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/dashboard/jadwal-acara-kampus/page.tsx",
+        "hash": "13245756581907984497"
+      },
+      {
+        "file": "apps/kg-admin/app/dashboard/matakuliah/page.tsx",
+        "hash": "11275622009301075535",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/dashboard/page.tsx",
+        "hash": "5045072633901613850",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/dashboard/papan-skor/page.tsx",
+        "hash": "14332184781750272344",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/global.css",
+        "hash": "3151407638821202236"
+      },
+      {
+        "file": "apps/kg-admin/app/kalender/page.tsx",
+        "hash": "12701264428466252756",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/konsultasi-layanan/page.tsx",
+        "hash": "13732595519448024026",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/layout.tsx",
+        "hash": "3580544876753875822",
+        "deps": [
+          "npm:next",
+          "npm:react-toastify"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/nilai/detail-nilai/[nameMhs]/[idMhs]/[nameMatkul]/[idMatkul]/page.tsx",
+        "hash": "8128609499623519425",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/nilai/detail-nilai/[nameMhs]/[idMhs]/page.tsx",
+        "hash": "4810915949480239646",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/nilai/detail-nilai/page.tsx",
+        "hash": "1401000758015776305",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/nilai/page.tsx",
+        "hash": "13394335699030779182",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/page.tsx",
+        "hash": "3039916199815736645",
+        "deps": [
+          "npm:next-auth",
+          "npm:next"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/pengajuan/administrasi/informasi-diri/[id]/page.tsx",
+        "hash": "3953970999163345127",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/pengajuan/administrasi/page.tsx",
+        "hash": "2665457197679582798",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/pengajuan/konversi/page.tsx",
+        "hash": "6732747953989241841",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/pengajuan/krs/page.tsx",
+        "hash": "12907346837271228727",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/pengajuan/page.tsx",
+        "hash": "17810587018941648481",
+        "deps": [
+          "npm:react",
+          "npm:axios",
+          "npm:next"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/penyaluran-kerja/edit-lowongan/page.tsx",
+        "hash": "7366525701348636888",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/penyaluran-kerja/lihat-pelamar/page.tsx",
+        "hash": "4791543820225108654",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/penyaluran-kerja/page.tsx",
+        "hash": "8209273204556090125",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/penyaluran-kerja/tambah-lowongan/page.tsx",
+        "hash": "10295376682676826977",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/rencana-studi/fakultas/page.tsx",
+        "hash": "5605043023796326590",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/rencana-studi/matakuliah/page.tsx",
+        "hash": "2146772310136662658",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/rencana-studi/page.tsx",
+        "hash": "7637751036014988227",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/rencana-studi/program-studi/page.tsx",
+        "hash": "6533508632692127333",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/ruang-diskusi/page.tsx",
+        "hash": "12094451585330751784",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/sekilas-ilmu/addarticle/page.tsx",
+        "hash": "12007855704288142591",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/sekilas-ilmu/editarticle/[slug]/page.tsx",
+        "hash": "7629680389449900314",
+        "deps": [
+          "npm:react",
+          "npm:next"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/sekilas-ilmu/page.tsx",
+        "hash": "10738346501643902647"
+      },
+      {
+        "file": "apps/kg-admin/app/sekilas-ilmu/tambah-artikel/page.tsx",
+        "hash": "181424895827332359"
+      },
+      {
+        "file": "apps/kg-admin/app/user/admin/page.tsx",
+        "hash": "4580969389530530613",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/user/berkas/[id]/administration/page.tsx",
+        "hash": "13283355341976154348",
+        "deps": [
+          "npm:react",
+          "npm:react-error-boundary",
+          "npm:next"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/user/berkas/[id]/page.tsx",
+        "hash": "16985715453990487525",
+        "deps": [
+          "npm:react",
+          "npm:react-error-boundary",
+          "npm:next"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/user/dosen/page.tsx",
+        "hash": "8609347928103113397",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/user/edituser/[id]/page.tsx",
+        "hash": "8072566656855605001",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/user/mahasiswa/page.tsx",
+        "hash": "5188348984656314233",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/user/tambah-user/page.tsx",
+        "hash": "11244444874741466234",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/app/utils/Provider.tsx",
+        "hash": "7573232627886947024",
+        "deps": [
+          "npm:react",
+          "npm:@tanstack/react-query",
+          "npm:recoil",
+          "npm:next-auth"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/accordion/assets/ic-accordion.svg",
+        "hash": "6872454461559460908"
+      },
+      {
+        "file": "apps/kg-admin/components/accordion/index.tsx",
+        "hash": "1565738521843806818",
+        "deps": [
+          "npm:react",
+          "npm:next"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/accordion/types.d.ts",
+        "hash": "10854563182404900747"
+      },
+      {
+        "file": "apps/kg-admin/components/badge/index.tsx",
+        "hash": "12410478158675611137",
+        "deps": [
+          "npm:react",
+          "npm:clsx",
+          "npm:react-hook-form"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/breadcrumb/Breadcrumb.tsx",
+        "hash": "11875730429678549625",
+        "deps": [
+          "npm:react",
+          "npm:next",
+          "npm:react-icons"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/button-plus/ButtonPlus.tsx",
+        "hash": "11206493280106240433",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/button/Button.tsx",
+        "hash": "17816006499810127864",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/card/Card.tsx",
+        "hash": "3710081869269138103"
+      },
+      {
+        "file": "apps/kg-admin/components/chart-user/ChartUser.tsx",
+        "hash": "4924574030171898038",
+        "deps": [
+          "npm:chart.js",
+          "npm:react-chartjs-2"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/dropdown/Dropdown.tsx",
+        "hash": "16050664979725439059",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/fileuploader/index.tsx",
+        "hash": "5622478472902845081",
+        "deps": [
+          "npm:react",
+          "npm:react-icons"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/icons/ic-acara-kampus-2.tsx",
+        "hash": "8082901050590414416",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/icons/ic-acara-kampus.tsx",
+        "hash": "11341368865445347150",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/icons/ic-accept.tsx",
+        "hash": "2722490012949360011",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/icons/ic-arrow-down.tsx",
+        "hash": "13856908986734108276",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/icons/ic-arrow-left.tsx",
+        "hash": "16452443334736144679",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/icons/ic-arrow-right.tsx",
+        "hash": "4255537766305281708",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/icons/ic-arrowcircle-down.tsx",
+        "hash": "14016702129827114460",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/icons/ic-avatar.tsx",
+        "hash": "15532894942427979682",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/icons/ic-board.tsx",
+        "hash": "13627656918403745028",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/icons/ic-building.tsx",
+        "hash": "14572092215750380537",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/icons/ic-dashboard.tsx",
+        "hash": "6955192328197763373",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/icons/ic-delete.tsx",
+        "hash": "7740637773555382287",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/icons/ic-dosen.tsx",
+        "hash": "13794730443245925813",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/icons/ic-edit.tsx",
+        "hash": "12414117326235115464",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/icons/ic-filter.tsx",
+        "hash": "4262347279278739907",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/icons/ic-kalender.tsx",
+        "hash": "1395607468248049430",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/icons/ic-konsul-layanan.tsx",
+        "hash": "7883245292815762625",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/icons/ic-lock.tsx",
+        "hash": "9917591318817918509",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/icons/ic-medal-1.tsx",
+        "hash": "3773832429370650545",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/icons/ic-medal-2.tsx",
+        "hash": "11514782652478819860",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/icons/ic-medal-3.tsx",
+        "hash": "13617842839745288700",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/icons/ic-multiuser.tsx",
+        "hash": "11611603257563651113",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/icons/ic-nilai-sertifikat.tsx",
+        "hash": "9735119702213740149",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/icons/ic-pengajuan.tsx",
+        "hash": "12093689074658637009",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/icons/ic-prodi.tsx",
+        "hash": "13329013725159172977",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/icons/ic-reject.tsx",
+        "hash": "2011267659811664103",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/icons/ic-rencana-studi.tsx",
+        "hash": "6814624526861185315",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/icons/ic-ruang-diskusi.tsx",
+        "hash": "9649752099574520284",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/icons/ic-salur-kerja.tsx",
+        "hash": "10645527517626785895",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/icons/ic-sekilas-ilmu-2.tsx",
+        "hash": "13082803784948849171",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/icons/ic-sekilas-ilmu.tsx",
+        "hash": "16349483941836313539",
+        "deps": [
+          "npm:react",
+          "npm:react-icons"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/icons/ic-user-menu.tsx",
+        "hash": "9403292824220377443",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/icons/ic-user.tsx",
+        "hash": "5068854496147340431",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/icons/popup-confirm.svg",
+        "hash": "9962934187263094677"
+      },
+      {
+        "file": "apps/kg-admin/components/input/jpg/InputJPG.tsx",
+        "hash": "10894914442528980117",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/input/text/InputText.tsx",
+        "hash": "12818196348697698253",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/jadwal-mk/JadwalMk.tsx",
+        "hash": "10476030083095567798",
+        "deps": [
+          "npm:next",
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/mk/Matakuliah.tsx",
+        "hash": "3546404429144128939",
+        "deps": [
+          "npm:next",
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/modal/Modal.tsx",
+        "hash": "1371656942205462247",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/navbar/Navbar.tsx",
+        "hash": "1080488756382909262",
+        "deps": [
+          "npm:next",
+          "npm:react",
+          "npm:react-avatar"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/pagination/icon/arrow-left.svg",
+        "hash": "5408024931367696115"
+      },
+      {
+        "file": "apps/kg-admin/components/pagination/icon/arrow-right.svg",
+        "hash": "18314733095021692679"
+      },
+      {
+        "file": "apps/kg-admin/components/pagination/index.tsx",
+        "hash": "11389118985539753480",
+        "deps": [
+          "npm:next"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/popover/Popover.tsx",
+        "hash": "15914858780054995801",
+        "deps": [
+          "npm:next",
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/popup/index.tsx",
+        "hash": "9500675744601299907",
+        "deps": [
+          "npm:react",
+          "npm:next"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/popup/modal/index.tsx",
+        "hash": "12317266551752988654",
+        "deps": [
+          "npm:next",
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/popup/type.d.ts",
+        "hash": "11108456630682675126",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/reusable-table/reusable-table.tsx",
+        "hash": "14146501350004948199",
+        "deps": [
+          "npm:react",
+          "npm:react-icons"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/reusable-table/types.d.ts",
+        "hash": "3127279955764446268"
+      },
+      {
+        "file": "apps/kg-admin/components/searchbar/Searchbar.tsx",
+        "hash": "2625731391004415946",
+        "deps": [
+          "npm:next",
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/sidebar/Sidebar.tsx",
+        "hash": "1115009518104712153",
+        "deps": [
+          "npm:next",
+          "npm:react",
+          "npm:next-auth",
+          "npm:react-icons"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/table/Table.tsx",
+        "hash": "8650042947623753581",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/components/table/data.tsx",
+        "hash": "2409269699281065889"
+      },
+      {
+        "file": "apps/kg-admin/config/apiConfig.ts",
+        "hash": "7024483692511989902",
+        "deps": [
+          "npm:axios",
+          "npm:next-auth"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/config/validation/administrasi.ts",
+        "hash": "16117835035092193798",
+        "deps": [
+          "npm:zod"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/config/validation/article.ts",
+        "hash": "4816154514014873696",
+        "deps": [
+          "npm:zod"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/config/validation/rencana-studi.ts",
+        "hash": "4006017717125209021",
+        "deps": [
+          "npm:zod"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/config/validation/user.ts",
+        "hash": "11239329851068019653",
+        "deps": [
+          "npm:zod"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/hooks/article/addarticle/atom.ts",
+        "hash": "1936242221237686508",
+        "deps": [
+          "npm:recoil"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/hooks/article/addarticle/hooks.ts",
+        "hash": "6448813579929559216",
+        "deps": [
+          "npm:@tanstack/react-query",
+          "npm:recoil"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/hooks/article/addarticle/request.ts",
+        "hash": "15572098861284492061"
+      },
+      {
+        "file": "apps/kg-admin/hooks/article/addarticle/type.d.ts",
+        "hash": "16227243624202797401",
+        "deps": [
+          "utils"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/hooks/article/atom.ts",
+        "hash": "15723892644284694310",
+        "deps": [
+          "npm:recoil"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/hooks/article/categories/hook.ts",
+        "hash": "8584195125949866956",
+        "deps": [
+          "npm:@tanstack/react-query"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/hooks/article/categories/request.ts",
+        "hash": "9809175008725883526"
+      },
+      {
+        "file": "apps/kg-admin/hooks/article/deletearticle/atom.ts",
+        "hash": "5736669250646228721",
+        "deps": [
+          "npm:recoil"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/hooks/article/deletearticle/hooks.ts",
+        "hash": "1767470758935062698",
+        "deps": [
+          "npm:@tanstack/react-query",
+          "utils"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/hooks/article/deletearticle/request.ts",
+        "hash": "403940128986473733"
+      },
+      {
+        "file": "apps/kg-admin/hooks/article/editarticle/atom.ts",
+        "hash": "1135767968222885594",
+        "deps": [
+          "npm:recoil"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/hooks/article/editarticle/hooks.ts",
+        "hash": "18038730096926739004",
+        "deps": [
+          "npm:@tanstack/react-query",
+          "npm:recoil",
+          "utils"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/hooks/article/editarticle/request.ts",
+        "hash": "4337511660923628606"
+      },
+      {
+        "file": "apps/kg-admin/hooks/article/editarticle/type.d.ts",
+        "hash": "2423397107620454748"
+      },
+      {
+        "file": "apps/kg-admin/hooks/article/hook.ts",
+        "hash": "16854828611949471869",
+        "deps": [
+          "npm:@tanstack/react-query",
+          "npm:recoil"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/hooks/article/request.ts",
+        "hash": "11744624705779922791"
+      },
+      {
+        "file": "apps/kg-admin/hooks/auth/request.ts",
+        "hash": "15961741133381389036",
+        "deps": [
+          "npm:next-auth"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/hooks/dashboard/acara-kampus/hook.ts",
+        "hash": "13632693056615020483",
+        "deps": [
+          "npm:@tanstack/react-query",
+          "utils"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/hooks/dashboard/acara-kampus/request.ts",
+        "hash": "17561285522431680667"
+      },
+      {
+        "file": "apps/kg-admin/hooks/dashboard/leaderboard/hook.ts",
+        "hash": "14069611398879372827",
+        "deps": [
+          "npm:@tanstack/react-query"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/hooks/dashboard/leaderboard/request.ts",
+        "hash": "442992021270534213"
+      },
+      {
+        "file": "apps/kg-admin/hooks/nilai-sertifikat/hooks.ts",
+        "hash": "5470414709200117967",
+        "deps": [
+          "npm:@tanstack/react-query"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/hooks/nilai-sertifikat/request.ts",
+        "hash": "1023137672822069815"
+      },
+      {
+        "file": "apps/kg-admin/hooks/pengajuan/administrasi/hook.ts",
+        "hash": "9423870741974530977",
+        "deps": [
+          "npm:@tanstack/react-query",
+          "utils"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/hooks/pengajuan/administrasi/request.ts",
+        "hash": "6995728564819074179"
+      },
+      {
+        "file": "apps/kg-admin/hooks/pengajuan/konversi/hooks.ts",
+        "hash": "15261970532643132792",
+        "deps": [
+          "npm:@tanstack/react-query",
+          "utils"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/hooks/pengajuan/konversi/request.ts",
+        "hash": "840518472301334637"
+      },
+      {
+        "file": "apps/kg-admin/hooks/pengajuan/krs/hooks.ts",
+        "hash": "2864834282049145450",
+        "deps": [
+          "npm:@tanstack/react-query",
+          "utils"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/hooks/pengajuan/krs/request.ts",
+        "hash": "18432575067143868461"
+      },
+      {
+        "file": "apps/kg-admin/hooks/profile/hook.ts",
+        "hash": "2179219742396829432",
+        "deps": [
+          "npm:@tanstack/react-query",
+          "npm:next-auth",
+          "utils"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/hooks/profile/request.ts",
+        "hash": "3111782359920569031"
+      },
+      {
+        "file": "apps/kg-admin/hooks/rencana-studi/hook.ts",
+        "hash": "2268598936219062109",
+        "deps": [
+          "npm:@tanstack/react-query",
+          "npm:recoil"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/hooks/rencana-studi/request.ts",
+        "hash": "2019306438336235299"
+      },
+      {
+        "file": "apps/kg-admin/hooks/user/addUser/getRoleId/hook.ts",
+        "hash": "7354764668569943096",
+        "deps": [
+          "npm:@tanstack/react-query"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/hooks/user/addUser/getRoleId/request.ts",
+        "hash": "14140015765742866017"
+      },
+      {
+        "file": "apps/kg-admin/hooks/user/addUser/getRoleId/type.d.ts",
+        "hash": "12470597651159219766"
+      },
+      {
+        "file": "apps/kg-admin/hooks/user/addUser/hook.ts",
+        "hash": "7192552418844739599",
+        "deps": [
+          "npm:@tanstack/react-query"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/hooks/user/addUser/request.ts",
+        "hash": "745692170369496679"
+      },
+      {
+        "file": "apps/kg-admin/hooks/user/addUser/type.d.ts",
+        "hash": "3412797413005006064",
+        "deps": [
+          "utils"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/hooks/user/deleteuser/atom.ts",
+        "hash": "1834220005168158092",
+        "deps": [
+          "npm:recoil"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/hooks/user/deleteuser/hook.ts",
+        "hash": "14233665109688671171",
+        "deps": [
+          "npm:@tanstack/react-query",
+          "utils"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/hooks/user/deleteuser/request.ts",
+        "hash": "14536636865555025710"
+      },
+      {
+        "file": "apps/kg-admin/hooks/user/editUser/hook.ts",
+        "hash": "16472870620983134767",
+        "deps": [
+          "npm:@tanstack/react-query",
+          "utils"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/hooks/user/editUser/request.ts",
+        "hash": "14902835118227086927"
+      },
+      {
+        "file": "apps/kg-admin/hooks/user/editUser/type.d.ts",
+        "hash": "16288632877834089462"
+      },
+      {
+        "file": "apps/kg-admin/hooks/user/getAdministrationUser/hook.ts",
+        "hash": "11344715171766878305",
+        "deps": [
+          "npm:@tanstack/react-query"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/hooks/user/getAdministrationUser/request.ts",
+        "hash": "4100309083851996863"
+      },
+      {
+        "file": "apps/kg-admin/hooks/user/getUserById/hook.ts",
+        "hash": "10839034917602477594",
+        "deps": [
+          "npm:@tanstack/react-query"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/hooks/user/getUserById/request.ts",
+        "hash": "12833382122152551425"
+      },
+      {
+        "file": "apps/kg-admin/hooks/user/getUserById/type.d.ts",
+        "hash": "11850107699379955787"
+      },
+      {
+        "file": "apps/kg-admin/hooks/user/hook.ts",
+        "hash": "1089826762228572506",
+        "deps": [
+          "npm:@tanstack/react-query"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/hooks/user/request.ts",
+        "hash": "7607700568250992938"
+      },
+      {
+        "file": "apps/kg-admin/index.d.ts",
+        "hash": "5498222895072842432"
+      },
+      {
+        "file": "apps/kg-admin/jest.config.ts",
+        "hash": "5756364833218193865"
+      },
+      {
+        "file": "apps/kg-admin/middleware.ts",
+        "hash": "7493714421707926274",
+        "deps": [
+          "npm:next-auth"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/article/addarticle/index.tsx",
+        "hash": "850326754022380139",
+        "deps": [
+          "npm:zod",
+          "npm:react",
+          "npm:react-hook-form",
+          "npm:@hookform/resolvers",
+          "components-atoms",
+          "npm:next",
+          "npm:@tanstack/react-query",
+          "npm:react-toastify",
+          "npm:froala-editor",
+          [
+            "npm:react-froala-wysiwyg",
+            "dynamic"
+          ]
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/article/editarticle/index.tsx",
+        "hash": "1940323768357977399",
+        "deps": [
+          "npm:@hookform/resolvers",
+          "npm:react",
+          "npm:react-hook-form",
+          "npm:zod",
+          "npm:froala-editor",
+          "components-atoms",
+          "npm:next",
+          [
+            "npm:react-froala-wysiwyg",
+            "dynamic"
+          ],
+          "npm:react-toastify"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/article/getarticle/index.tsx",
+        "hash": "1159040434994987413",
+        "deps": [
+          "npm:react",
+          "npm:next",
+          "kg",
+          "npm:@tanstack/react-query",
+          "npm:react-toastify"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/base/BaseLayout.tsx",
+        "hash": "15346261543898234486",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/dashboard/analitik/index.tsx",
+        "hash": "5342597253334988799",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/dashboard/jadwal-kampus/index.tsx",
+        "hash": "14088830468773273007",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/dashboard/main/index.tsx",
+        "hash": "6608520958841388968",
+        "deps": [
+          "npm:next",
+          "npm:react",
+          "npm:react-avatar"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/dashboard/matakuliah/index.tsx",
+        "hash": "7904530420947892172",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/dashboard/papan-skor/index.tsx",
+        "hash": "11268851688906319790",
+        "deps": [
+          "npm:react",
+          "npm:next",
+          "npm:react-avatar"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/lib/hooks/request.ts",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "apps/kg-admin/modules/nilai-sertifikat/detail-mahasiswa/Anjay.json",
+        "hash": "3128143785365382256"
+      },
+      {
+        "file": "apps/kg-admin/modules/nilai-sertifikat/detail-mahasiswa/index.tsx",
+        "hash": "2533050680782591314",
+        "deps": [
+          "npm:react",
+          "npm:react-icons",
+          "npm:next",
+          "components-atoms"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/nilai-sertifikat/detail-nilai/Anjay.json",
+        "hash": "16792245794899591664"
+      },
+      {
+        "file": "apps/kg-admin/modules/nilai-sertifikat/detail-nilai/index.tsx",
+        "hash": "1645274841810366035",
+        "deps": [
+          "npm:react",
           "components-atoms",
           "npm:next"
         ]
       },
       {
-        "file": "apps/kg/modules/landing/bootcamp/index.ts",
-        "hash": "4033384322756663448"
+        "file": "apps/kg-admin/modules/nilai-sertifikat/nilai/MOCK_DATA.json",
+        "hash": "897776231442954505"
       },
       {
-        "file": "apps/kg/modules/landing/faq/section.tsx",
-        "hash": "12617104988374508065",
+        "file": "apps/kg-admin/modules/nilai-sertifikat/nilai/index.tsx",
+        "hash": "4306624074693754496",
+        "deps": [
+          "npm:react-icons",
+          "npm:next",
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/nilai-sertifikat/sertifikat/index.tsx",
+        "hash": "9746248408954059572",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/nilai-sertifikat/sertifikat/section/index.tsx",
+        "hash": "12471238092676682686",
         "deps": [
           "npm:react",
+          "components-atoms",
           "npm:@headlessui/react",
+          "npm:react-icons"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/pengajuan/administrasi/constant.ts",
+        "hash": "17945755032745865869"
+      },
+      {
+        "file": "apps/kg-admin/modules/pengajuan/administrasi/index.tsx",
+        "hash": "12130686733717200828",
+        "deps": [
+          "npm:react",
+          "npm:next",
+          "npm:react-icons",
+          "components-molecules",
+          "components-atoms"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/pengajuan/administrasi/lihat-informasi/file-information/index.tsx",
+        "hash": "8957095465525554917",
+        "deps": [
+          "npm:next"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/pengajuan/administrasi/lihat-informasi/index.tsx",
+        "hash": "4560646428582722335",
+        "deps": [
+          "npm:react",
+          "npm:next",
+          "components-molecules",
           "npm:react-icons",
           "components-atoms"
         ]
       },
       {
-        "file": "apps/kg/modules/landing/faq/index.ts",
-        "hash": "9096550123626461510"
+        "file": "apps/kg-admin/modules/pengajuan/administrasi/lihat-informasi/job-information/index.tsx",
+        "hash": "7885865801835038078",
+        "deps": [
+          "npm:next"
+        ]
       },
       {
-        "file": "apps/kg/public/images/Zara.PNG",
-        "hash": "14770051246936695710"
+        "file": "apps/kg-admin/modules/pengajuan/administrasi/lihat-informasi/private-information/index.tsx",
+        "hash": "5878550311560107805",
+        "deps": [
+          "npm:next"
+        ]
       },
       {
-        "file": "apps/kg/public/images/Yoga.PNG",
-        "hash": "10953131114842744804"
+        "file": "apps/kg-admin/modules/pengajuan/konversi/index.tsx",
+        "hash": "1560530079539126561",
+        "deps": [
+          "npm:next",
+          "npm:react",
+          "npm:react-icons",
+          "npm:@headlessui/react",
+          "components-atoms",
+          "npm:recoil"
+        ]
       },
       {
-        "file": "apps/kg/public/images/Rizki.PNG",
-        "hash": "7296151992155959382"
+        "file": "apps/kg-admin/modules/pengajuan/konversi/modalAcc/index.tsx",
+        "hash": "8844633411838983052",
+        "deps": [
+          "npm:@headlessui/react",
+          "npm:@tanstack/react-query",
+          "npm:react",
+          "npm:react-icons",
+          "npm:recoil",
+          "npm:react-toastify"
+        ]
       },
       {
-        "file": "apps/kg/public/images/Rio.PNG",
-        "hash": "14620743754132167745"
+        "file": "apps/kg-admin/modules/pengajuan/konversi/modalDetail/index.tsx",
+        "hash": "4850038158348922456",
+        "deps": [
+          "npm:@headlessui/react",
+          "components-atoms",
+          "npm:@tanstack/react-query",
+          "npm:react",
+          "npm:recoil"
+        ]
       },
       {
-        "file": "apps/kg/public/images/Nurul.PNG",
-        "hash": "18335042679478016584"
+        "file": "apps/kg-admin/modules/pengajuan/konversi/modalPenolakan/index.tsx",
+        "hash": "5379492944474214252",
+        "deps": [
+          "npm:@headlessui/react",
+          "npm:@tanstack/react-query",
+          "npm:react",
+          "npm:react-icons",
+          "npm:recoil",
+          "npm:react-toastify"
+        ]
       },
       {
-        "file": "apps/kg/public/images/Nayla.PNG",
-        "hash": "10520019542227094435"
+        "file": "apps/kg-admin/modules/pengajuan/konversi/store.ts",
+        "hash": "11703174344655462586",
+        "deps": [
+          "npm:recoil"
+        ]
       },
       {
-        "file": "apps/kg/public/images/Liza.PNG",
-        "hash": "17188918567394444267"
+        "file": "apps/kg-admin/modules/pengajuan/konversi/types.d.ts",
+        "hash": "4584268061123920984"
       },
       {
-        "file": "apps/kg/public/images/Ghyas.PNG",
-        "hash": "643814098263159778"
+        "file": "apps/kg-admin/modules/pengajuan/krs/index.tsx",
+        "hash": "15248768590755246495",
+        "deps": [
+          "npm:next",
+          "npm:react",
+          "npm:react-icons",
+          "npm:@headlessui/react",
+          "components-atoms"
+        ]
       },
       {
-        "file": "apps/kg/public/images/Clara.PNG",
-        "hash": "4746799363227078708"
+        "file": "apps/kg-admin/modules/pengajuan/krs/modalAcc/index.tsx",
+        "hash": "2425632685155676038",
+        "deps": [
+          "npm:@headlessui/react",
+          "npm:react",
+          "npm:react-icons",
+          "npm:react-toastify",
+          "npm:@tanstack/react-query"
+        ]
       },
       {
-        "file": "apps/kg/public/images/Kyla.PNG",
-        "hash": "18380629748425372078"
+        "file": "apps/kg-admin/modules/pengajuan/krs/modalDetail/MOCK_DATA.json",
+        "hash": "10166517427467504005"
+      },
+      {
+        "file": "apps/kg-admin/modules/pengajuan/krs/modalDetail/index.tsx",
+        "hash": "11511043880624286163",
+        "deps": [
+          "npm:react",
+          "components-molecules",
+          "components-atoms",
+          "npm:@headlessui/react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/pengajuan/krs/modalPenolakan/index.tsx",
+        "hash": "11873203921741401440",
+        "deps": [
+          "npm:@headlessui/react",
+          "npm:react",
+          "npm:react-icons",
+          "npm:react-toastify",
+          "npm:@tanstack/react-query"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/pengajuan/krs/types.d.ts",
+        "hash": "16065399490789430825"
+      },
+      {
+        "file": "apps/kg-admin/modules/rencana-studi/fakultas/constant.ts",
+        "hash": "17104365325640681738"
+      },
+      {
+        "file": "apps/kg-admin/modules/rencana-studi/fakultas/index.tsx",
+        "hash": "13616865232089453506",
+        "deps": [
+          "kg",
+          "npm:react",
+          "components-atoms",
+          "npm:recoil",
+          "npm:next"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/rencana-studi/fakultas/modalTambahFakultas/index.tsx",
+        "hash": "2093242342215650529",
+        "deps": [
+          "npm:react",
+          "components-atoms",
+          "npm:recoil",
+          "npm:react-hook-form",
+          "npm:zod",
+          "npm:@hookform/resolvers",
+          "npm:@tanstack/react-query"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/rencana-studi/fakultas/popUp/popUpBerhasil/index.tsx",
+        "hash": "17564807484944435307",
+        "deps": [
+          "npm:react",
+          "npm:next",
+          "npm:recoil",
+          "components-atoms"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/rencana-studi/fakultas/popUp/popUpConfirmation/index.tsx",
+        "hash": "7336149445532926187",
+        "deps": [
+          "npm:react",
+          "npm:next",
+          "components-atoms",
+          "npm:recoil"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/rencana-studi/fakultas/popUp/popUpDelete/index.tsx",
+        "hash": "18114232481751309874",
+        "deps": [
+          "npm:react",
+          "npm:next",
+          "components-atoms",
+          "npm:@tanstack/react-query",
+          "npm:recoil"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/rencana-studi/fakultas/popUp/popUpDeleteSuccess/index.tsx",
+        "hash": "4340698037903406892",
+        "deps": [
+          "npm:react",
+          "npm:next",
+          "components-atoms",
+          "npm:recoil"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/rencana-studi/fakultas/popUp/popUpEdit/index.tsx",
+        "hash": "17730029565769656941",
+        "deps": [
+          "npm:react",
+          "npm:recoil",
+          "npm:@tanstack/react-query",
+          "npm:@hookform/resolvers",
+          "components-atoms",
+          "npm:react-hook-form",
+          "npm:zod",
+          "npm:react-icons"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/rencana-studi/fakultas/popUp/popUpEditSuccess/index.tsx",
+        "hash": "9542376288955831502",
+        "deps": [
+          "npm:react",
+          "npm:next",
+          "components-atoms",
+          "npm:recoil"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/rencana-studi/index.tsx",
+        "hash": "2512260482344304048"
+      },
+      {
+        "file": "apps/kg-admin/modules/rencana-studi/matakuliah/constant.ts",
+        "hash": "8941752625177339116"
+      },
+      {
+        "file": "apps/kg-admin/modules/rencana-studi/matakuliah/index.tsx",
+        "hash": "7947058627913903427",
+        "deps": [
+          "npm:react",
+          "components-atoms",
+          "npm:recoil",
+          "npm:next",
+          "kg"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/rencana-studi/matakuliah/modalTambahMatkul/index.tsx",
+        "hash": "269747192030814499",
+        "deps": [
+          "npm:react",
+          "npm:recoil",
+          "components-atoms",
+          "npm:react-hook-form",
+          "npm:zod",
+          "npm:@hookform/resolvers",
+          "npm:@tanstack/react-query",
+          "npm:next"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/rencana-studi/matakuliah/popUp/popUpBerhasil/index.tsx",
+        "hash": "17654126074236718741",
+        "deps": [
+          "npm:react",
+          "npm:next",
+          "components-atoms",
+          "npm:recoil"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/rencana-studi/matakuliah/popUp/popUpConfirmation/index.tsx",
+        "hash": "13826958345315636802",
+        "deps": [
+          "npm:react",
+          "npm:next",
+          "components-atoms",
+          "npm:recoil"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/rencana-studi/matakuliah/popUp/popUpDelete/index.tsx",
+        "hash": "11996750025015121041",
+        "deps": [
+          "npm:react",
+          "npm:next",
+          "components-atoms",
+          "npm:@tanstack/react-query",
+          "npm:recoil"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/rencana-studi/matakuliah/popUp/popUpDeleteSuccess/index.tsx",
+        "hash": "4340698037903406892",
+        "deps": [
+          "npm:react",
+          "npm:next",
+          "components-atoms",
+          "npm:recoil"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/rencana-studi/matakuliah/popUp/popUpEdit/index.tsx",
+        "hash": "13805023945304594833",
+        "deps": [
+          "npm:react",
+          "npm:recoil",
+          "components-atoms",
+          "npm:react-hook-form",
+          "npm:zod",
+          "npm:@hookform/resolvers",
+          "npm:@tanstack/react-query",
+          "npm:react-icons",
+          "npm:next"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/rencana-studi/matakuliah/popUp/popUpEditSuccess/index.tsx",
+        "hash": "14250083397637387749",
+        "deps": [
+          "npm:react",
+          "npm:next",
+          "components-atoms",
+          "npm:recoil"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/rencana-studi/programstudi/constant.ts",
+        "hash": "6276037425312543727"
+      },
+      {
+        "file": "apps/kg-admin/modules/rencana-studi/programstudi/index.tsx",
+        "hash": "7287147755965823629",
+        "deps": [
+          "kg",
+          "npm:react",
+          "components-atoms",
+          "npm:recoil",
+          "npm:next",
+          "npm:@tanstack/react-query"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/rencana-studi/programstudi/modalTambahProdi/index.tsx",
+        "hash": "12301224496161659872",
+        "deps": [
+          "npm:react",
+          "components-atoms",
+          "npm:recoil",
+          "npm:react-hook-form",
+          "npm:@tanstack/react-query",
+          "npm:zod",
+          "npm:@hookform/resolvers",
+          "npm:next"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/rencana-studi/programstudi/popUp/popUpBerhasil/index.tsx",
+        "hash": "3303679692383350678",
+        "deps": [
+          "npm:react",
+          "npm:next",
+          "components-atoms",
+          "npm:recoil"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/rencana-studi/programstudi/popUp/popUpConfirmation/index.tsx",
+        "hash": "4506286330897847343",
+        "deps": [
+          "npm:react",
+          "npm:next",
+          "components-atoms",
+          "npm:recoil"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/rencana-studi/programstudi/popUp/popUpDelete/index.tsx",
+        "hash": "17930293952495317926",
+        "deps": [
+          "npm:react",
+          "npm:next",
+          "components-atoms",
+          "npm:@tanstack/react-query",
+          "npm:recoil"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/rencana-studi/programstudi/popUp/popUpDeleteSuccess/index.tsx",
+        "hash": "4340698037903406892",
+        "deps": [
+          "npm:react",
+          "npm:next",
+          "components-atoms",
+          "npm:recoil"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/rencana-studi/programstudi/popUp/popUpEdit/index.tsx",
+        "hash": "16320188657493842732",
+        "deps": [
+          "npm:react",
+          "npm:recoil",
+          "components-atoms",
+          "npm:react-hook-form",
+          "npm:@tanstack/react-query",
+          "npm:zod",
+          "npm:@hookform/resolvers",
+          "npm:react-icons",
+          "npm:next"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/rencana-studi/programstudi/popUp/popUpEditSuccess/index.tsx",
+        "hash": "9879461804796395215",
+        "deps": [
+          "npm:react",
+          "npm:next",
+          "components-atoms",
+          "npm:recoil"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/user/adduser/index.tsx",
+        "hash": "9500923833421527744",
+        "deps": [
+          "npm:react",
+          "components-atoms",
+          "npm:react-hook-form",
+          "npm:zod",
+          "npm:next",
+          "npm:@tanstack/react-query",
+          "npm:react-toastify"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/user/admin/index.tsx",
+        "hash": "146050024325383510",
+        "deps": [
+          "npm:react",
+          "npm:next",
+          "components-atoms",
+          "npm:react-toastify"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/user/assets/ic-arrowright.tsx",
+        "hash": "783581131868050199"
+      },
+      {
+        "file": "apps/kg-admin/modules/user/berkas/index.tsx",
+        "hash": "10969878913003545796",
+        "deps": [
+          "components-atoms",
+          "npm:next",
+          "npm:react"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/user/dosen/index.tsx",
+        "hash": "16473838499847284371",
+        "deps": [
+          "npm:react",
+          "npm:next",
+          "components-atoms",
+          "npm:react-toastify"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/user/edituser/index.tsx",
+        "hash": "16150222494426105646",
+        "deps": [
+          "npm:next",
+          "npm:react",
+          "npm:zod",
+          "npm:@tanstack/react-query",
+          "npm:react-hook-form",
+          "components-atoms",
+          "npm:react-toastify"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/user/mahasiswa/index.tsx",
+        "hash": "6894905680656784385",
+        "deps": [
+          "components-atoms",
+          "npm:react",
+          "npm:next",
+          "kg",
+          "npm:react-toastify"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/modules/user/type.d.ts",
+        "hash": "4629412908665779488"
+      },
+      {
+        "file": "apps/kg-admin/next-env.d.ts",
+        "hash": "5909181270615354023"
+      },
+      {
+        "file": "apps/kg-admin/next.config.js",
+        "hash": "6726006959124922335",
+        "deps": [
+          "npm:@nx/next"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/nextauth.d.ts",
+        "hash": "15851804669826381348",
+        "deps": [
+          "npm:next-auth"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/postcss.config.js",
+        "hash": "2759402739052110475",
+        "deps": [
+          "npm:path"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/project.json",
+        "hash": "9635276766510609248"
+      },
+      {
+        "file": "apps/kg-admin/public/.gitkeep",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "apps/kg-admin/public/assets/accept.svg",
+        "hash": "11197827829723163429"
+      },
+      {
+        "file": "apps/kg-admin/public/assets/android-chrome-192x192.png",
+        "hash": "6925173301865287906"
+      },
+      {
+        "file": "apps/kg-admin/public/assets/arrow-left.svg",
+        "hash": "5408024931367696115"
+      },
+      {
+        "file": "apps/kg-admin/public/assets/arrow-right.svg",
+        "hash": "18314733095021692679"
+      },
+      {
+        "file": "apps/kg-admin/public/assets/ic-accept.svg",
+        "hash": "7637053474482136293"
+      },
+      {
+        "file": "apps/kg-admin/public/assets/ic-add-mhs.svg",
+        "hash": "7450739888282090725"
+      },
+      {
+        "file": "apps/kg-admin/public/assets/ic-avatar.svg",
+        "hash": "15443179773386867580"
+      },
+      {
+        "file": "apps/kg-admin/public/assets/ic-checklist.svg",
+        "hash": "18293731285588789159"
+      },
+      {
+        "file": "apps/kg-admin/public/assets/ic-corner.svg",
+        "hash": "17443931841889425588"
+      },
+      {
+        "file": "apps/kg-admin/public/assets/ic-data-null.svg",
+        "hash": "7510828260491824243"
+      },
+      {
+        "file": "apps/kg-admin/public/assets/ic-download.svg",
+        "hash": "15623015482172046163"
+      },
+      {
+        "file": "apps/kg-admin/public/assets/ic-junk.svg",
+        "hash": "15046931674654263238"
+      },
+      {
+        "file": "apps/kg-admin/public/assets/ic-lock-1.svg",
+        "hash": "18088379179158368194"
+      },
+      {
+        "file": "apps/kg-admin/public/assets/ic-lock.svg",
+        "hash": "13592922120151566072"
+      },
+      {
+        "file": "apps/kg-admin/public/assets/ic-login.svg",
+        "hash": "2203937421492177295"
+      },
+      {
+        "file": "apps/kg-admin/public/assets/ic-logo.svg",
+        "hash": "10681594053231527426"
+      },
+      {
+        "file": "apps/kg-admin/public/assets/ic-search-mhs.svg",
+        "hash": "8638598181767319151"
+      },
+      {
+        "file": "apps/kg-admin/public/assets/ic-trash.svg",
+        "hash": "2410384075651066289"
+      },
+      {
+        "file": "apps/kg-admin/public/assets/image-popup-berhasil.png",
+        "hash": "2450825957291490179"
+      },
+      {
+        "file": "apps/kg-admin/public/assets/pdf.svg",
+        "hash": "1785921275534520063"
+      },
+      {
+        "file": "apps/kg-admin/public/assets/pic-jmk.png",
+        "hash": "13779147163827221548"
+      },
+      {
+        "file": "apps/kg-admin/public/assets/pic-mk.png",
+        "hash": "2992567991353236336"
+      },
+      {
+        "file": "apps/kg-admin/public/assets/popup-confirm.svg",
+        "hash": "9962934187263094677"
+      },
+      {
+        "file": "apps/kg-admin/public/assets/popup-reject-1.svg",
+        "hash": "16721205058737207045"
+      },
+      {
+        "file": "apps/kg-admin/public/assets/popup-reject.svg",
+        "hash": "16257730180875382720"
+      },
+      {
+        "file": "apps/kg-admin/public/assets/popup-warning.svg",
+        "hash": "9914786117864318191"
+      },
+      {
+        "file": "apps/kg-admin/public/assets/reject.svg",
+        "hash": "12061005249593374308"
+      },
+      {
+        "file": "apps/kg-admin/public/favicon.ico",
+        "hash": "9303420814833116677"
+      },
+      {
+        "file": "apps/kg-admin/recoil/atoms/article.ts",
+        "hash": "10518255782027829995",
+        "deps": [
+          "npm:recoil"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/recoil/atoms/pengajuan-krs.ts",
+        "hash": "12134131990346896778",
+        "deps": [
+          "npm:recoil"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/recoil/atoms/rencana-studi.ts",
+        "hash": "4949674154282627378",
+        "deps": [
+          "npm:recoil"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/recoil/atoms/userAdmin.ts",
+        "hash": "5692574489960010679",
+        "deps": [
+          "npm:recoil"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/tailwind.config.js",
+        "hash": "10531605809301942456",
+        "deps": [
+          "npm:@nx/react",
+          "npm:path"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/tsconfig.json",
+        "hash": "16516021210514682843"
+      },
+      {
+        "file": "apps/kg-admin/tsconfig.spec.json",
+        "hash": "6922413205408300107"
+      },
+      {
+        "file": "apps/kg-admin/types/Meta/index.ts",
+        "hash": "14462729799356002142",
+        "deps": [
+          "npm:axios"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/types/index.d.ts",
+        "hash": "11355803100650029565",
+        "deps": [
+          "npm:react",
+          "npm:next-auth"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/types/index123.ts",
+        "hash": "17081962755534331101",
+        "deps": [
+          "npm:react",
+          "npm:next-auth"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/types/leaderboard.d.ts",
+        "hash": "2391078429245185610",
+        "deps": [
+          "npm:@mknows-frontend-services/utils"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/types/nilai-sertifikat/types.d.ts",
+        "hash": "12437219361359454046",
+        "deps": [
+          "utils"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/types/pengajuan/administrasi/type.d.ts",
+        "hash": "10576343117248439015"
+      },
+      {
+        "file": "apps/kg-admin/types/pengajuan/konversi/types.d.ts",
+        "hash": "13211729306457327267",
+        "deps": [
+          "utils"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/types/pengajuan/krs/types.d.ts",
+        "hash": "14815128151726616107",
+        "deps": [
+          "utils"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/types/profile.d.ts",
+        "hash": "18019211648070249689",
+        "deps": [
+          "utils"
+        ]
+      },
+      {
+        "file": "apps/kg-admin/types/rencatastudi.d.ts",
+        "hash": "12845557882560245161"
+      }
+    ],
+    "components-molecules": [
+      {
+        "file": "libs/components/molecules/.eslintrc.json",
+        "hash": "15946965712701950674"
+      },
+      {
+        "file": "libs/components/molecules/README.md",
+        "hash": "13685186682132629376"
+      },
+      {
+        "file": "libs/components/molecules/project.json",
+        "hash": "14762802919924609557"
+      },
+      {
+        "file": "libs/components/molecules/src/accordion/assets/ic-accordion.svg",
+        "hash": "16339111832693298106"
+      },
+      {
+        "file": "libs/components/molecules/src/accordion/index.tsx",
+        "hash": "13978627645671228834",
+        "deps": [
+          "npm:next",
+          "npm:react"
+        ]
+      },
+      {
+        "file": "libs/components/molecules/src/accordion/types.d.ts",
+        "hash": "13846540542724969744"
+      },
+      {
+        "file": "libs/components/molecules/src/admin-sidebar/index.tsx",
+        "hash": "9833758149409913157"
+      },
+      {
+        "file": "libs/components/molecules/src/admin-sidebar/type.d.ts",
+        "hash": "15740457093726539130",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "libs/components/molecules/src/card-cs/index.tsx",
+        "hash": "11578998747139470344"
+      },
+      {
+        "file": "libs/components/molecules/src/card-cs/types.d.ts",
+        "hash": "7040826210883710190",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "libs/components/molecules/src/card-leaderboard/index.tsx",
+        "hash": "16302535388379657700",
+        "deps": [
+          "npm:react",
+          "npm:next"
+        ]
+      },
+      {
+        "file": "libs/components/molecules/src/card/component.tsx",
+        "hash": "10572782350579094594",
+        "deps": [
+          "npm:react",
+          "npm:next"
+        ]
+      },
+      {
+        "file": "libs/components/molecules/src/card/index.tsx",
+        "hash": "9638999773565898777",
+        "deps": [
+          "npm:react",
+          "npm:next"
+        ]
+      },
+      {
+        "file": "libs/components/molecules/src/card/type.d.ts",
+        "hash": "15690623404630667087",
+        "deps": [
+          "npm:next",
+          "npm:react-hook-form",
+          "npm:react"
+        ]
+      },
+      {
+        "file": "libs/components/molecules/src/carousel/index.tsx",
+        "hash": "451713206154155334"
+      },
+      {
+        "file": "libs/components/molecules/src/date_range_picker/index.tsx",
+        "hash": "15720605624819908012"
+      },
+      {
+        "file": "libs/components/molecules/src/globalButton/index.tsx",
+        "hash": "1403671887486701778",
+        "deps": [
+          "npm:react",
+          "npm:next",
+          "npm:clsx"
+        ]
+      },
+      {
+        "file": "libs/components/molecules/src/globalButton/type.d.ts",
+        "hash": "655980921445063188",
+        "deps": [
+          "npm:next",
+          "npm:react-hook-form",
+          "npm:react"
+        ]
+      },
+      {
+        "file": "libs/components/molecules/src/index.ts",
+        "hash": "16608291045488041730"
+      },
+      {
+        "file": "libs/components/molecules/src/loading-button/index.tsx",
+        "hash": "9629107457205217666"
+      },
+      {
+        "file": "libs/components/molecules/src/loading-button/type.d.ts",
+        "hash": "9019928778625270301"
+      },
+      {
+        "file": "libs/components/molecules/src/modal/index.tsx",
+        "hash": "11186956970177063572",
+        "deps": [
+          "npm:next",
+          "npm:react",
+          "npm:react-icons",
+          "components-atoms"
+        ]
+      },
+      {
+        "file": "libs/components/molecules/src/modal/types.d.ts",
+        "hash": "14026299833219456970"
+      },
+      {
+        "file": "libs/components/molecules/src/navbar/index.tsx",
+        "hash": "8104001265411679621",
+        "deps": [
+          "npm:next-auth",
+          "npm:next",
+          "npm:react",
+          "npm:react-lazily"
+        ]
+      },
+      {
+        "file": "libs/components/molecules/src/navbar/section/bottom-nav/index.ts",
+        "hash": "18022260157626375357"
+      },
+      {
+        "file": "libs/components/molecules/src/navbar/section/bottom-nav/loading.tsx",
+        "hash": "314329266159983796",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "libs/components/molecules/src/navbar/section/bottom-nav/section.tsx",
+        "hash": "18057359242328352248",
+        "deps": [
+          "npm:next",
+          "npm:react"
+        ]
+      },
+      {
+        "file": "libs/components/molecules/src/navbar/section/bottom-nav/types.ts",
+        "hash": "1772409451292600579"
+      },
+      {
+        "file": "libs/components/molecules/src/navbar/section/icons/ic-feature.tsx",
+        "hash": "896913830177525330",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "libs/components/molecules/src/navbar/section/icons/ic-ring.tsx",
+        "hash": "2740850290497654416",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "libs/components/molecules/src/navbar/section/icons/index.ts",
+        "hash": "545815924319785424"
+      },
+      {
+        "file": "libs/components/molecules/src/navbar/section/index.ts",
+        "hash": "12660163300198102030"
+      },
+      {
+        "file": "libs/components/molecules/src/navbar/section/top-nav/dropdown-menu/features.tsx",
+        "hash": "3028541385345623393",
+        "deps": [
+          "npm:@headlessui/react",
+          "npm:next",
+          "npm:react",
+          "npm:react-icons"
+        ]
+      },
+      {
+        "file": "libs/components/molecules/src/navbar/section/top-nav/dropdown-menu/index.ts",
+        "hash": "128766646078884484"
+      },
+      {
+        "file": "libs/components/molecules/src/navbar/section/top-nav/dropdown-menu/menu.tsx",
+        "hash": "2600605087304856933",
+        "deps": [
+          "npm:react",
+          "npm:@headlessui/react",
+          "npm:react-icons",
+          "npm:next"
+        ]
+      },
+      {
+        "file": "libs/components/molecules/src/navbar/section/top-nav/dropdown-menu/mobile.tsx",
+        "hash": "11390524517034868697",
+        "deps": [
+          "npm:next-auth",
+          "npm:next",
+          "npm:react",
+          "npm:react-avatar",
+          "npm:react-icons",
+          "npm:recoil"
+        ]
+      },
+      {
+        "file": "libs/components/molecules/src/navbar/section/top-nav/dropdown-menu/notification.tsx",
+        "hash": "12727763003529842581",
+        "deps": [
+          "npm:react-icons"
+        ]
+      },
+      {
+        "file": "libs/components/molecules/src/navbar/section/top-nav/dropdown-menu/store.ts",
+        "hash": "8684396210170178040",
+        "deps": [
+          "npm:recoil"
+        ]
+      },
+      {
+        "file": "libs/components/molecules/src/navbar/section/top-nav/dropdown-menu/typed.d.ts",
+        "hash": "9625822945507356177",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "libs/components/molecules/src/navbar/section/top-nav/dropdown-menu/user.tsx",
+        "hash": "3581655676372838223",
+        "deps": [
+          "npm:@headlessui/react",
+          "npm:next",
+          "npm:react",
+          "npm:react-avatar"
+        ]
+      },
+      {
+        "file": "libs/components/molecules/src/navbar/section/top-nav/index.ts",
+        "hash": "752254100618435267"
+      },
+      {
+        "file": "libs/components/molecules/src/navbar/section/top-nav/loading.tsx",
+        "hash": "12641097308517870192",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "libs/components/molecules/src/navbar/section/top-nav/section.tsx",
+        "hash": "9134628054914601689",
+        "deps": [
+          "npm:next-auth",
+          "npm:next",
+          "npm:react",
+          "npm:recoil"
+        ]
+      },
+      {
+        "file": "libs/components/molecules/src/navbar/section/top-nav/store.ts",
+        "hash": "14012312209570630193",
+        "deps": [
+          "npm:recoil"
+        ]
+      },
+      {
+        "file": "libs/components/molecules/src/navbar/section/top-nav/types.d.ts",
+        "hash": "8390404530158130761",
+        "deps": [
+          "utils"
+        ]
+      },
+      {
+        "file": "libs/components/molecules/src/navbar/types.ts",
+        "hash": "8413959211207311175",
+        "deps": [
+          "npm:react"
+        ]
+      },
+      {
+        "file": "libs/components/molecules/src/pagination/index.tsx",
+        "hash": "18361861686485101111",
+        "deps": [
+          "npm:next",
+          "npm:react"
+        ]
+      },
+      {
+        "file": "libs/components/molecules/src/popup-modal/index.tsx",
+        "hash": "14141938495880021792",
+        "deps": [
+          "npm:react",
+          "npm:next"
+        ]
+      },
+      {
+        "file": "libs/components/molecules/src/popup-modal/types.d.ts",
+        "hash": "16471444913751015423"
+      },
+      {
+        "file": "libs/components/molecules/src/sidebar/index.tsx",
+        "hash": "4595979742548113990"
+      },
+      {
+        "file": "libs/components/molecules/tsconfig.json",
+        "hash": "9466653708934095578"
+      },
+      {
+        "file": "libs/components/molecules/tsconfig.lib.json",
+        "hash": "7075082269000144034"
+      }
+    ],
+    "modules": [
+      {
+        "file": "libs/modules/.eslintrc.json",
+        "hash": "11012487992710232822"
+      },
+      {
+        "file": "libs/modules/README.md",
+        "hash": "6898958252812592876"
+      },
+      {
+        "file": "libs/modules/project.json",
+        "hash": "14323840873764020973"
+      },
+      {
+        "file": "libs/modules/src/index.ts",
+        "hash": "1074452767549162758"
+      },
+      {
+        "file": "libs/modules/src/lib/hello-server.tsx",
+        "hash": "2397568674684759047"
+      },
+      {
+        "file": "libs/modules/src/lib/modules.spec.tsx",
+        "hash": "17288156778389944272",
+        "deps": [
+          "npm:@testing-library/react"
+        ]
+      },
+      {
+        "file": "libs/modules/src/lib/modules.tsx",
+        "hash": "12688037976308524081"
+      },
+      {
+        "file": "libs/modules/src/server.ts",
+        "hash": "8912437808649717296"
+      },
+      {
+        "file": "libs/modules/tsconfig.json",
+        "hash": "14088618039610991405"
+      },
+      {
+        "file": "libs/modules/tsconfig.lib.json",
+        "hash": "6493571694206125818"
+      }
+    ],
+    "components-organisms": [
+      {
+        "file": "libs/components/organisms/.eslintrc.json",
+        "hash": "15946965712701950674"
+      },
+      {
+        "file": "libs/components/organisms/README.md",
+        "hash": "15792490421211111704"
+      },
+      {
+        "file": "libs/components/organisms/project.json",
+        "hash": "6513503793012743114"
+      },
+      {
+        "file": "libs/components/organisms/src/index.ts",
+        "hash": "15183490003957224824"
+      },
+      {
+        "file": "libs/components/organisms/src/lib/hello-server.tsx",
+        "hash": "2397568674684759047"
+      },
+      {
+        "file": "libs/components/organisms/src/lib/organisms.spec.tsx",
+        "hash": "175893937880854262",
+        "deps": [
+          "npm:@testing-library/react"
+        ]
+      },
+      {
+        "file": "libs/components/organisms/src/lib/organisms.tsx",
+        "hash": "16423361932435894599"
+      },
+      {
+        "file": "libs/components/organisms/src/server.ts",
+        "hash": "8912437808649717296"
+      },
+      {
+        "file": "libs/components/organisms/tsconfig.json",
+        "hash": "9466653708934095578"
+      },
+      {
+        "file": "libs/components/organisms/tsconfig.lib.json",
+        "hash": "7075082269000144034"
       }
     ]
   }

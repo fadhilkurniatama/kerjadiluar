@@ -2,19 +2,19 @@ import { UseQueryResult, useQuery } from '@tanstack/react-query';
 import { useRecoilState } from 'recoil';
 import {
   PopupProfilLeaderborad,
-  popupGetUser,
   filteredData,
+  popupGetUser,
 } from '../../recoil';
 import {
-  ReturnTypesPopupProfil,
+  ReturnTypesFilteredData,
   ReturnTypesPopupGetUser,
-  Filtered,
+  ReturnTypesPopupProfil,
   TLeaderboardItem,
   TLeaderboardResponse,
-  ReturnTypesFilteredData,
+  TLeaderboardScoreResponse
 } from '../../types';
-import { leaderboardGetRequest } from './request';
 import { TFacultyResponse } from '../../types/study-plan';
+import { leaderboardGetRequest, leaderboardGetRequestScore } from './request';
 
 export const usePopupProfilLeaderboard = (): ReturnTypesPopupProfil => {
   const [get, set] = useRecoilState(PopupProfilLeaderborad);
@@ -53,3 +53,8 @@ export const useGetFacultyLeaderboard = (
     queryKey: ['get-leaderboard-faculty', id],
     queryFn: async () => await leaderboardGetRequest(),
   });
+
+export const useGetLeaderboardScore = (): UseQueryResult<TLeaderboardScoreResponse> => useQuery({
+  queryKey: ['get-leaderboard-score'],
+  queryFn: async () => await leaderboardGetRequestScore(),
+});

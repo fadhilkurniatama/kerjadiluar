@@ -24,7 +24,7 @@ export const ContentCardProgram: Array<TChoiceProgramCardProps> = [
     link: '/magang',
   },
   {
-    title: 'Magang Kerja Part Time',
+    title: 'Kerja Part Time',
     tag: '3 Mitra Terhubung (MI, MPI, Barnella)',
     src: Card4,
     link: '/partime',

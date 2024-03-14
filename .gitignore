@@ -9,6 +9,7 @@ tmp
 node_modules
 *yarn.lock
 package-lock.json
+.nx
 
 # IDEs and editors
 /.idea

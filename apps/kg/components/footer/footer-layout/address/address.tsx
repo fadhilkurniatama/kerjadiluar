@@ -11,14 +11,16 @@ export const FooterAddress: FC = (): ReactElement => {
             <span>Utama</span>
             <span>:</span>
           </section>
-          <span>Jl.Radio IV No.8B Barito Kebayoran Baru, Jakarta Selatan</span>
+          <span>
+            Jl.Radio IV No.8B Barito Kebayoran Baru, Jakarta Selatan 12130
+          </span>
         </li>
         <li className="flex gap-2 ">
           <section className="min-w-[70px] flex justify-between">
             <span>Produksi</span>
             <span>:</span>
           </section>
-          <span>Jl. Raya Cirendeu No.61, Cireundeu</span>
+          <span>Jl. Raya Cirendeu No.61, Tangerang Selatan 15419</span>
         </li>
         <li className="flex gap-2 ">
           <section className="min-w-[70px] flex justify-between">

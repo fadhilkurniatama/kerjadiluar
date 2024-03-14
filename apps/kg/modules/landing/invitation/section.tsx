@@ -9,7 +9,7 @@ const InvitationSection: FC = () => {
         className={`md:flex max-w-5xl mx-auto w-full justify-center items-center rounded-md md:rounded-lg bg-white mt-10 h-[350px]  relative overflow-hidden p-4`}
       >
         <div className=" px-4 pt-2 pb-2 lg:px-8 md:w-1/2 w-full">
-          <h1 className="font-bold lg:font-bold text-3xl lg:text-4xl md:py-4 pb-4">
+          <h1 className="font-bold lg:font-bold text-3xl lg:text-4xl md:py-10 pb-4">
             Segera daftarkan dirimu!
           </h1>
           <div className="flex gap-2 text-center font-semibold w-full flex-col lg:flex-row">

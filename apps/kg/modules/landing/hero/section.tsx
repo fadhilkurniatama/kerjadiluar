@@ -19,10 +19,10 @@ const HeroSection: FC = () => {
             <div className="flex flex-col md:flex-row">
               <div className="w-full md:w-1/2 self-center px-6 2xl:px-0">
                 <h1 className="w-full xl:min-w-[720px] md:text-[44px] md:leading-[54px] text-center md:text-start text-white text-2xl font-bold leading-[34px]">
-                  Pendidikan Berkualitas Tanpa Biaya
+                  Pendidikan Berkualitas Bebas Biaya
                 </h1>
                 <h2 className="w-full md:text-[28px] md:leading-[38px] text-center md:text-start text-orange-base text-xl font-bold leading-[27px] pt-6">
-                  Kuliah, Pelatihan, Magang, dan Magang Kerja Part Time
+                  Kuliah, Pelatihan, Magang, Kerja Part-Time, Bebas Konversi SKS
                 </h2>
                 <div className="w-full text-center md:text-start text-neutral-50 text-xl font-normal leading-relaxed pt-6">
                   Platform Pendidikan Tinggi Gratis Pertama di Indonesia.

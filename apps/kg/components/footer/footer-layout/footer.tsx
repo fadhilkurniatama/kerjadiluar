@@ -25,8 +25,10 @@ export const LayoutFooter: FC = (): ReactElement => {
                 quality={40}
               />
             </Link>
-            <FooterDesc />
-            <FooterIcons />
+            {/* <FooterDesc /> */}
+            <div className="pt-5">
+              <FooterIcons />
+            </div>
           </section>
           <section className="flex gap-x-20 gap-y-10 flex-wrap xl:flex-nowrap col-span-3 lg:col-span-2">
             <FooterLinks />

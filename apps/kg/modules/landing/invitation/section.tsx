@@ -20,7 +20,7 @@ const InvitationSection: FC = () => {
             </Link>
             <Link href="/semua-fitur" className="w-full">
               <button className="w-full border-2 border-blue-base rounded-md p-2 text-blue-base hover:bg-blue-base hover:text-white transition-all">
-                Daftar Kampus Gratis
+                Daftar Kuliah
               </button>
             </Link>
           </div>

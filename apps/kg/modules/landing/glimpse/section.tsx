@@ -9,30 +9,35 @@ const GlimpseSection = () => {
             Tentang <span className="text-orange-base ">Kampus Gratis</span>
           </h1>
           <p className="pt-6">
-            Kampus Gratis bekerjasama dengan perguruan tinggi yang berkualitas,
-            dimana seluruh pembelajaran di KG, baik berupa : (1) Perkuliahan,
-            (2) Pelatihan, (3) Magang maupun (4) Magang Kerja Part-time dari
-            siswa akan dikonversi menjadi SKS untuk memperoleh Ijazah Pendidikan
-            Tinggi setara S1 dan S2. Team KG didukung sepenuhnya oleh M-Knows
-            Consulting, konsultan manajemen nasional yang berumur lebih dari 20
-            tahun. Dengan kekuatan dibidang solusi manajemen dan edukasi,
-            M-Knows konsisten dalam bidang Pelatihan, LMS & LXP, Solusi
-            Artificial Intelligence bagi bisnis dan pendidikan, dan pengembangan
-            Photorealistic VR.
+            Kampus Gratis bekerjasama dengan mitra perguruan tinggi, dimana
+            seluruh pembelajaran di KG, baik berupa : (1) Perkuliahan, (2)
+            Pelatihan, (3) Magang, dan (4) Kerja Part-time dapat dikonversi
+            menjadi SKS, sebagai tabungan dan akselerasi untuk memperoleh Ijazah
+            Pendidikan Tinggi setara S1 dan S2.
           </p>
           <p className="pt-6">
-            Kampus Gratis atau disingkat KG, mengadopsi aturan baru dari merdeka
-            belajar depdikbud, seperti Magang, Studi independent Bersertifikat
-            (MSIB) dan Rekognisi Pembelajaran Lampau (RPL). Sesuai Peraturan
-            Menteri Kementerian Riset, Teknologi, dan Pendidikan Tinggi Republik
-            Indonesia No. 26 tahun 2016. Program MSIB telah diikuti oleh team KG
-            sejak awal peluncurannya hingga sekarang. RPL adalah pengakuan atas
-            Capaian Pembelajaran seseorang yang diperoleh dari pendidikan
-            formal, nonformal, informal, dan/atau pengalaman kerja, sebagai
-            dasar untuk melanjutkan pendidikan formal, dan untuk melakukan
-            penyetaraan akademik atas pengalaman kerja atau pelatihan
-            bersertifikasi, guna memperoleh kualifikasi ijazah pendidikan
-            tinggi.
+            Team KG didukung sepenuhnya oleh M-Knows Consulting, konsultan
+            manajemen nasional yang berpngalaman lebih dari 20 tahun dibidang
+            solusi manajemen dan edukasi bisnis. M-Knows konsisten dalam bidang
+            Pelatihan, LMS & LXP, Solusi Artificial Intelligence, Pengembangan
+            Game dan Virtual Reality.
+          </p>
+          <p className="pt-6">
+            Kampus Gratis atau disingkat KG, mengadopsi aturan baru merdeka
+            belajar, seperti Magang, Studi independent Bersertifikat (MSIB) dan
+            Rekognisi Pembelajaran Lampau (RPL). Sesuai Peraturan Menteri
+            Kementerian Riset, Teknologi, dan Pendidikan Tinggi Republik
+            Indonesia No. 26 tahun 2016, RPL adalah pengakuan atas Capaian
+            Pembelajaran seseorang yang diperoleh dari pendidikan formal,
+            nonformal, informal, dan/atau pengalaman kerja, sebagai dasar untuk
+            melanjutkan pendidikan formal, dan untuk melakukan penyetaraan
+            akademik atas pengalaman kerja atau pelatihan bersertifikasi, guna
+            memperoleh kualifikasi ijazah pendidikan tinggi.
+          </p>
+          <p className="pt-6">
+            Program MSIB telah diikuti oleh team KG sejak awal peluncurannya
+            hingga sekarang. KG telah mengelola pembelajaran mahasiswa dari
+            lebih 250 program studi, dari ratusan universitas di Indonesia.
           </p>
         </div>
         <div className="w-full lg:w-1/2 flex justify-center items-center ">

@@ -6,7 +6,7 @@ import Card3 from '../../../public/images/Banner-sks.png';
 export const ContentCardBanner: Array<TChoiceBannerCardProps> = [
   {
     title: 'Program Utama Kampus Gratis',
-    desc: 'Kuliah, Pelatihan, Magang & Magang Kerja Part Time',
+    desc: 'Kuliah, Pelatihan, Magang & Kerja Part-Time',
     bg: 'bg-white',
     hidden: 'hidden',
     color: 'text-black',
@@ -22,7 +22,7 @@ export const ContentCardBanner: Array<TChoiceBannerCardProps> = [
   },
   {
     title: 'Raih Konversi SKS!',
-    desc: 'Dapatkan Sertifikat Gratis dan Raih Karir Impianmu',
+    desc: 'Tabung dan Percepat Kuliahmu, Dengan Konversi Hingga 40 SKS',
     color: 'text-white',
     bg: 'bg-primary-500',
     hidden: 'hidden',

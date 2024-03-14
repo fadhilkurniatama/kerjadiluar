@@ -24,7 +24,7 @@ export const LandingPageModules: FC = () => {
       <BannerSection />
       <BootcampSection />
       <GlimpseSection />
-      <AdvantageSection />
+      {/* <AdvantageSection /> */}
       <FacultySection />
       <InvitationSection />
       <TestimonySection />

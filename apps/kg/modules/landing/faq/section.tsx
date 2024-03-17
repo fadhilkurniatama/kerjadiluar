@@ -1,6 +1,6 @@
 import { FC, ReactElement } from 'react';
 import { Disclosure } from '@headlessui/react';
-import { RiArrowUpSLine } from 'react-icons/ri';
+import { RiArrowDownSLine } from 'react-icons/ri';
 import { useGetFaq } from '../../../hooks/panduan/hooks';
 import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 
@@ -28,13 +28,15 @@ export const FaqSection: FC = (): ReactElement => {
               <Disclosure>
                 {({ open }) => (
                   <>
-                    <Disclosure.Button className="flex w-full justify-between bg-transparent p-4 text-left text-sm md:text-base text-black border-b-2 font-bold">
-                      <span>{item.title}</span>
-                      <RiArrowUpSLine
-                        className={`${
-                          open ? 'rotate-180 transform' : ''
-                        } h-5 w-5 text-black`}
-                      />
+                    <Disclosure.Button className="flex w-full justify-between bg-transparent p-4 text-sm md:text-base text-black border-b-2 font-bold">
+                      <span className="text-left">{item.title}</span>
+                      <div>
+                        <RiArrowDownSLine
+                          className={`${
+                            open ? 'rotate-180 transform' : ''
+                          } h-5 w-8 text-black`}
+                        />
+                      </div>
                     </Disclosure.Button>
                     <Disclosure.Panel className="px-4 pb-2 pt-4 text-sm md:text-base text-gray-500">
                       <p dangerouslySetInnerHTML={{ __html: item.content }}></p>

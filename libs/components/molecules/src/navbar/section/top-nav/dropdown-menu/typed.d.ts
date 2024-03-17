@@ -1,10 +1,21 @@
-import { ReactNode } from "react";
+import { ReactNode } from 'react';
 
 export type TNavbarFeaturesProps = {
   features: Array<{
     name: string;
     link: string;
     icon: ReactNode;
+  }>;
+};
+
+export type TNavbarMegaMenuProps = {
+  megaMenuItems: Array<{
+    name: string;
+    submenus: Array<{
+      name: string;
+      link: string;
+      icon: ReactNode;
+    }>;
   }>;
 };
 
@@ -24,11 +35,15 @@ export type TNavbarUserProps = {
 };
 
 export type TMobileMenuProps = {
-  mobileitems: {
+  mobileitems: Array<{
     name: string;
-    icon: ReactNode;
-    href: string;
-  }[];
+    submenus: Array<{
+      name: string;
+      link: string;
+      icon: ReactNode;
+    }>;
+  }>;
   button: ReactNode;
   logo?: string;
-} & TNavbarUserProps;
+} & TNavbarUserProps &
+  TNavbarMegaMenuProps;

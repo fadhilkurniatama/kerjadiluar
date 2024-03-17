@@ -12,6 +12,7 @@ import { CareerPlanIcon } from './assets/icons/ic-career-plan';
 import { ConsultationIcon } from './assets/icons/ic-consultation';
 import { DiscussionRoomIcon } from './assets/icons/ic-disccussion-room';
 import { WorkOpportunityIcon } from './assets/icons/ic-work';
+
 import { TBaseLayoutProps } from './types';
 
 import { Button } from '@kampus-gratis/components/atoms';
@@ -132,6 +133,209 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
     },
   ];
 
+  const _megaMenuItems = [
+    {
+      name: 'Program',
+      submenus: [
+        {
+          name: 'Kuliah',
+          link: '/rencana-studi',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Bootcamp',
+          link: '/bootcamp',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Magang',
+          link: '',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Part-Time',
+          link: '',
+          icon: <DiscussionRoomIcon />,
+        },
+      ],
+    },
+    {
+      name: 'Proses',
+      submenus: [
+        {
+          name: 'Pendaftaran',
+          link: '/auth/register',
+          icon: <FcDocument size={35} className="text-success-base" />,
+        },
+        {
+          name: 'Konversi SKS',
+          link: '/konversi',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Kurikulum dan Silabus',
+          link: '/rencana-studi',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Metode Belajar',
+          link: '/studi-ku',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Magang',
+          link: '',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Penyaluran Kerja dan Magang',
+          link: '',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Komunitas alumni',
+          link: '',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Perbandingan Bootcamp Lain',
+          link: '',
+          icon: <DiscussionRoomIcon />,
+        },
+      ],
+    },
+    {
+      name: 'Mitra',
+      submenus: [
+        {
+          name: 'CSR (Corporate Social Responsibility)',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Donor dan Hibah',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Iklan dan Sponsorship',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Kerjasama Antar Lembaga',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Penyaluran Kerja',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+      ],
+    },
+    {
+      name: 'Menjadi Pengajar',
+      submenus: [
+        {
+          name: 'Pendaftaran',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Seleksi dan Verifikasi',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Penentuan Topik Ajar',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Standarisasi Materi Ajar',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Pembuatan Materi Ajar',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Orientasi dan Persiapan',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Penjadwalan dan Penugasan',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Evaluasi dan Umpan Balik',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+      ],
+    },
+    {
+      name: 'Kepustakaan',
+      submenus: [
+        {
+          name: 'Blog',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Youtube',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Podcast',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'KG-Pedia',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+      ],
+    },
+    {
+      name: 'Lainnya',
+      submenus: [
+        {
+          name: 'Sejarah KG',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Berkarir di KG',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Magang di KG',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'FaQ',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Menjadi Kontributor dan Relawan',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+      ],
+    },
+  ];
+
   const _nav_rules = [
     '/beranda',
     '/studi-ku',
@@ -149,9 +353,204 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
 
   const _mobile_menu_item = [
     {
-      name: 'Semua Fitur',
-      icon: <TbCategory2 className="text-neutral-500 p-1 text-3xl" />,
-      href: '/semua-fitur',
+      name: 'Program',
+      submenus: [
+        {
+          name: 'Kuliah',
+          link: '/rencana-studi',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Bootcamp',
+          link: '/bootcamp',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Magang',
+          link: '',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Part-Time',
+          link: '',
+          icon: <DiscussionRoomIcon />,
+        },
+      ],
+    },
+    {
+      name: 'Proses',
+      submenus: [
+        {
+          name: 'Pendaftaran',
+          link: '/auth/register',
+          icon: <FcDocument size={35} className="text-success-base" />,
+        },
+        {
+          name: 'Konversi SKS',
+          link: '/konversi',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Kurikulum dan Silabus',
+          link: '/rencana-studi',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Metode Belajar',
+          link: '/studi-ku',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Magang',
+          link: '',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Penyaluran Kerja dan Magang',
+          link: '',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Komunitas alumni',
+          link: '',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Perbandingan Bootcamp Lain',
+          link: '',
+          icon: <DiscussionRoomIcon />,
+        },
+      ],
+    },
+    {
+      name: 'Mitra',
+      submenus: [
+        {
+          name: 'CSR (Corporate Social Responsibility)',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Donor dan Hibah',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Iklan dan Sponsorship',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Kerjasama Antar Lembaga',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Penyaluran Kerja',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+      ],
+    },
+    {
+      name: 'Menjadi Pengajar',
+      submenus: [
+        {
+          name: 'Pendaftaran',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Seleksi dan Verifikasi',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Penentuan Topik Ajar',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Standarisasi Materi Ajar',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Pembuatan Materi Ajar',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Orientasi dan Persiapan',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Penjadwalan dan Penugasan',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Evaluasi dan Umpan Balik',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+      ],
+    },
+    {
+      name: 'Kepustakaan',
+      submenus: [
+        {
+          name: 'Blog',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Youtube',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Podcast',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'KG-Pedia',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+      ],
+    },
+    {
+      name: 'Lainnya',
+      submenus: [
+        {
+          name: 'Sejarah KG',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Berkarir di KG',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Magang di KG',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'FaQ',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+        {
+          name: 'Menjadi Kontributor dan Relawan',
+          link: '/nilai-dan-sertifikat',
+          icon: <DiscussionRoomIcon />,
+        },
+      ],
     },
   ];
 
@@ -188,6 +587,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
       )}
       <Navbar
         mobileMenuItems={_mobile_menu_item}
+        megaMenuItems={_megaMenuItems}
         items={_pop_up_menu}
         features={_features}
         logo={'/images/logo-kg-new.svg'}

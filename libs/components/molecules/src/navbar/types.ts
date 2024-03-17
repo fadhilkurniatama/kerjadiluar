@@ -1,5 +1,6 @@
-import { TBottomNavProps } from "./section";
-import { MouseEventHandler, ReactNode } from "react";
+import { TBottomNavProps } from './section';
+import { MouseEventHandler, ReactNode } from 'react';
+import { TNavbarMegaMenuProps } from './section/top-nav/dropdown-menu/typed';
 
 type TNavbarItem = {
   name: string;
@@ -40,11 +41,14 @@ export type TNavbarProps = {
   button?: ReactNode;
   withSearch?: boolean;
   topNavLinks?: { name: string; href: string }[];
-  mobileMenuItems: {
+  mobileMenuItems: Array<{
     name: string;
-    icon: ReactNode;
-    href: string;
-  }[];
+    submenus: Array<{
+      name: string;
+      link: string;
+      icon: ReactNode;
+    }>;
+  }>;
   // avatar?: string;
   userData?: {
     full_name?: string;
@@ -53,4 +57,5 @@ export type TNavbarProps = {
   };
 } & TPopUpProps &
   TBottomNavProps &
-  TPopUpAllFeaturesProps;
+  TPopUpAllFeaturesProps &
+  TNavbarMegaMenuProps;

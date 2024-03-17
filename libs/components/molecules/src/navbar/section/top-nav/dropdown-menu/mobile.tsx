@@ -9,17 +9,20 @@ import { AiOutlineClose, AiOutlineMenu } from 'react-icons/ai';
 import { useRecoilState } from 'recoil';
 import { MobileNavbarState } from './store';
 import { TMobileMenuProps } from './typed';
+import { Disclosure } from '@headlessui/react';
+import { RiArrowUpSLine } from 'react-icons/ri';
+import { HiMiniSquaresPlus } from 'react-icons/hi2';
 
 export const HamburgerIcon: FC = (): ReactElement => {
   const [getMobileNavbar, setMobileNavbar] = useRecoilState(MobileNavbarState);
 
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <button
         name="mobile-menu"
         id="mobile-menu"
         aria-label="mobile-menu"
-        className="flex flex-col bg-neutral-100  h-9 w-9  p-2 rounded-md justify-center items-center group lg:hidden"
+        className="flex flex-col bg-neutral-100  h-9 w-9  p-2 rounded-md justify-center items-center group xl:hidden"
         onClick={() => setMobileNavbar(!getMobileNavbar)}
       >
         <AiOutlineMenu className="text-xl " />
@@ -43,7 +46,7 @@ export const NavbarMobileMenu: FC<TMobileMenuProps> = ({
     <div
       className={`${
         getMobileNavbar ? 'visible' : 'invisible'
-      } px-4 py-4 absolute top-0 left-0 lg:hidden right-0 bg-white shadow-md border-b-2 border-neutral-300 z-10`}
+      } px-4 py-4 absolute top-0 left-0 xl:hidden right-0 bg-white shadow-md border-b-2 border-neutral-300 z-10`}
     >
       <section className="w-full flex justify-between pr-4 py-1.5 mb-4 pl-1">
         <Image
@@ -86,20 +89,34 @@ export const NavbarMobileMenu: FC<TMobileMenuProps> = ({
           </section>
         </section>
       ) : null}
-      <section className="border-b-[1px] border-neutral-200 pb-4 flex flex-col gap-y-4">
+      <section className="border-b-[1px] border-neutral-200 pb-4 flex flex-col gap-y-2">
         {mobileitems.map((item, index) => {
           return (
-            <Link
-              href={item.href}
-              key={index}
-              className="flex items-center gap-2"
-              onClick={() => setMobileNavbar(!getMobileNavbar)}
-            >
-              {item.icon}
-              <h1 className="font-bold text-sm text-neutral-700">
-                {item.name}
-              </h1>
-            </Link>
+            <div key={index} className="my-2">
+              <Disclosure>
+                {({ open }) => (
+                  <>
+                    <Disclosure.Button className="flex w-full justify-between bg-transparent p-2 text-left text-sm md:text-base text-black border-b-2 font-bold">
+                      <span>{item.name}</span>
+                      <RiArrowUpSLine
+                        className={`${
+                          open ? 'rotate-180 transform' : ''
+                        } h-5 w-5 text-black`}
+                      />
+                    </Disclosure.Button>
+                    <Disclosure.Panel className="px-4 pb-2 pt-4 text-base text-gray-500">
+                      {item.submenus.map((submenu, idx) => (
+                        <div className="flex flex-col gap-2 border-s-4 border-primary-500 p-2 mb-1">
+                          <Link href={submenu.link} key={idx}>
+                            {submenu.name}
+                          </Link>
+                        </div>
+                      ))}
+                    </Disclosure.Panel>
+                  </>
+                )}
+              </Disclosure>
+            </div>
           );
         })}
       </section>
@@ -123,7 +140,16 @@ export const NavbarMobileMenu: FC<TMobileMenuProps> = ({
           ))}
         </section>
       ) : (
-        <section className="flex gap-2 py-4 px-1">{button}</section>
+        <section className="flex gap-2 py-4 px-1 justify-between">
+          <Link
+            href="/semua-fitur"
+            className=" h-[38px] px-4 flex items-center justify-center rounded-md shadow-sm font-semibold gap-1 text-base bg-orange-base text-white hover:bg-orange-300 transition-colors ease-in-out duration-300 me-2"
+          >
+            Semua Fitur
+            <HiMiniSquaresPlus className="text-[20px] transition-colors ease-in-out duration-300" />
+          </Link>
+          {button}
+        </section>
       )}
     </div>
   );

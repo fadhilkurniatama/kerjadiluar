@@ -15,6 +15,7 @@ import {
   NavbarUserMenu,
 } from './dropdown-menu';
 import { navSearchKeyword } from './store';
+import { NavbarMegaMenu } from './dropdown-menu/megamenu';
 
 export const TopNav: FC<TNavbarProps> = ({
   logo,
@@ -59,7 +60,7 @@ export const TopNav: FC<TNavbarProps> = ({
           />
         )}
       </div>
-
+      <NavbarMegaMenu megaMenuItems={props.megaMenuItems} />
       <div className="flex gap-2 md:gap-3 lg:gap-4 items-center ">
         {topNavLinks?.length !== 0 ? (
           <div className="gap-4 hidden lg:flex mr-2  w-full">
@@ -76,18 +77,16 @@ export const TopNav: FC<TNavbarProps> = ({
         ) : null}
         <NavbarFeatureMenu features={props.features} />
         {session ? (
-          <>
-            <NavbarUserMenu
-              userData={{
-                full_name: userData?.full_name,
-                email: userData?.email,
-                avatar: userData?.avatar,
-              }}
-              {...props}
-            />
-          </>
+          <NavbarUserMenu
+            userData={{
+              full_name: userData?.full_name,
+              email: userData?.email,
+              avatar: userData?.avatar,
+            }}
+            {...props}
+          />
         ) : (
-          <section className="lg:inline-block hidden">{button}</section>
+          <section className="xl:inline-block hidden">{button}</section>
         )}
 
         <HamburgerIcon />

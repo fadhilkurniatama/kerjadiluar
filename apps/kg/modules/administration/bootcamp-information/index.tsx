@@ -29,7 +29,7 @@ import {
 import { useProfile } from '../../../hooks/profile/hook';
 import { optionsGender, optionsLastEducation } from '../constant';
 
-export const ConversionInformation: FC = (): ReactElement => {
+export const BootcampInformation: FC = (): ReactElement => {
   type ValidationSchema = z.infer<typeof validationSchemaPrivateInformation>;
 
   const queryClient = useQueryClient();

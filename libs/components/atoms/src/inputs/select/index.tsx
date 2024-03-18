@@ -1,9 +1,9 @@
 'use client';
 
-import { Key } from 'react';
 import { Listbox } from '@headlessui/react';
-import { ISelect, TOption } from './types';
+import { Key } from 'react';
 import { FieldValues, useController } from 'react-hook-form';
+import { ISelect, TOption } from './types';
 
 export const SelectField = <T extends FieldValues>({
   variant = 'lg',
@@ -78,7 +78,7 @@ export const SelectField = <T extends FieldValues>({
             {(data) => (
               <div className="flex justify-between items-center">
                 <span
-                  className={`${props.styletext} text-neutral-600 
+                  className={`${props.styletext} 
                        ${
                          variant === 'lg'
                            ? 'text-[18px]'

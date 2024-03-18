@@ -164,7 +164,7 @@ export const BootcampInformation: FC = (): ReactElement => {
             <span className="mr-1 font-semibold">*</span>Wajib
           </p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-[55px] gap-y-0 ">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-[55px] gap-y-0">
           <div className="form-label mb-3">
             <TextField
               variant="md"
@@ -416,7 +416,6 @@ export const BootcampInformation: FC = (): ReactElement => {
         </div>
         <div className="flex w-full mt-4 justify-end">
           <Button
-            disabled={!isValid}
             className={`w-[211px] rounded-[8px] disabled:bg-grey-300 disabled:text-white bg-primary-500 text-white font-bold p-3 text-1xl 
             ${isLoading && 'cursor-not-allowed'}
             `}

@@ -14,8 +14,8 @@ import {
   NavbarMobileMenu,
   NavbarUserMenu,
 } from './dropdown-menu';
-import { navSearchKeyword } from './store';
 import { NavbarMegaMenu } from './dropdown-menu/megamenu';
+import { navSearchKeyword } from './store';
 
 export const TopNav: FC<TNavbarProps> = ({
   logo,
@@ -44,7 +44,7 @@ export const TopNav: FC<TNavbarProps> = ({
               loading="eager"
               width={40}
               height={45}
-              className={`${logoStyle} w-auto h-2 md:h-8 lg:h-9`}
+              className={`${logoStyle} w-auto h-2 md:h-8 lg:h-10`}
               quality={75}
               priority
             />

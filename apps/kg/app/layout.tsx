@@ -1,12 +1,13 @@
 import { Metadata } from 'next';
-import { Inter_Tight } from 'next/font/google';
+import { Raleway } from 'next/font/google';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import Provider from '../context/provider';
 import './global.css';
 import { openGraphImage } from './image-metadata';
 
-const font = Inter_Tight({
+const font = Raleway({
+  weight: ['500', '700', '800', '900'],
   subsets: ['latin'],
 });
 

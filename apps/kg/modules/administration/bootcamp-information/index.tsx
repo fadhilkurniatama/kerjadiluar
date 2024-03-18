@@ -215,7 +215,7 @@ export const BootcampInformation: FC = (): ReactElement => {
               placeholder="Pilih jenis kelamin"
               options={optionsGender}
               variant={'md'}
-              styletext="!text-black text-[10px]"
+              styletext=" text-[10px]"
               required
             />
           </div>
@@ -264,7 +264,7 @@ export const BootcampInformation: FC = (): ReactElement => {
               options={optionsProvince}
               variant={'md'}
               error={errors.province_id ? 'Provinsi harus diisi' : ''}
-              styletext="!text-black text-[10px]"
+              styletext=" text-[10px]"
               helper={(e) => resetProvince(e)}
               required
             />
@@ -281,7 +281,7 @@ export const BootcampInformation: FC = (): ReactElement => {
               error={errors.regency_id ? 'Kota harus diisi' : ''}
               styletext={`${
                 !watchProvince ? '!text-grey-400' : ''
-              } !text-black text-[10px]`}
+              }  text-[10px]`}
               helper={(e) => resetRegency(e)}
               required
             />
@@ -297,7 +297,7 @@ export const BootcampInformation: FC = (): ReactElement => {
               variant={'md'}
               styletext={`${
                 !watchRegency ? '!text-grey-400' : ''
-              } !text-black text-[10px]`}
+              }  text-[10px]`}
               required
             />
           </div>
@@ -313,7 +313,7 @@ export const BootcampInformation: FC = (): ReactElement => {
               error={errors.village_id ? 'Kelurahan harus diisi' : ''}
               styletext={`${
                 !watchDistrict ? '!text-grey-400' : ''
-              } !text-black text-[10px]`}
+              }  text-[10px]`}
               required
             />
           </div>
@@ -361,7 +361,7 @@ export const BootcampInformation: FC = (): ReactElement => {
               name="last_education"
               options={optionsLastEducation}
               variant={'md'}
-              styletext="!text-black text-[10px]"
+              styletext=" text-[10px]"
               required
             />
           </div>

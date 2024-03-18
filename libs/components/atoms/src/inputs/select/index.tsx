@@ -78,7 +78,11 @@ export const SelectField = <T extends FieldValues>({
             {(data) => (
               <div className="flex justify-between items-center">
                 <span
-                  className={`${props.styletext} 
+                  className={`${props.styletext} ${
+                    getLabel(data.value) || defaultValue
+                      ? 'text-black'
+                      : 'text-neutral-400'
+                  }
                        ${
                          variant === 'lg'
                            ? 'text-[18px]'

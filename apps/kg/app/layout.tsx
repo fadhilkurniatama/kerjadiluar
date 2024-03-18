@@ -1,9 +1,14 @@
 import { Metadata } from 'next';
+import { Inter_Tight } from 'next/font/google';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import Provider from '../context/provider';
 import './global.css';
 import { openGraphImage } from './image-metadata';
+
+const font = Inter_Tight({
+  subsets: ['latin'],
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://kampusgratis.id/'),
@@ -29,7 +34,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>
+      <body className={font.className}>
         <Provider>
           {children}
           <ToastContainer />

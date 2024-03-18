@@ -1,11 +1,6 @@
-import { Montserrat } from 'next/font/google';
 import Link from 'next/link';
 import { FC, ReactElement, useState } from 'react';
 import { TCalendarItems } from '../../../../types/calendar';
-const montserrat = Montserrat({
-  subsets: ['latin'],
-  weight: '500',
-});
 
 interface CalendarProps {
   events: TCalendarItems[];
@@ -408,7 +403,7 @@ export const CalendarSection: FC<CalendarProps> = ({
 
   return (
     <section
-      className={`${montserrat.className} w-full text-neutral-900 bg-white h-fit px-7 py-12 rounded-md`}
+      className={`w-full text-neutral-900 bg-white h-fit px-7 py-12 rounded-md`}
     >
       <header className="flex justify-between items-center">
         <h1 className="text-neutral-900 font-bold text-2xl">Kalender Saya</h1>

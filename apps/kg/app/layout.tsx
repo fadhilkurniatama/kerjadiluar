@@ -1,9 +1,15 @@
 import { Metadata } from 'next';
+import { Raleway } from 'next/font/google';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import Provider from '../context/provider';
 import './global.css';
 import { openGraphImage } from './image-metadata';
+
+const font = Raleway({
+  weight: ['500', '700', '800', '900'],
+  subsets: ['latin'],
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://kampusgratis.id/'),
@@ -29,7 +35,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>
+      <body className={font.className}>
         <Provider>
           {children}
           <ToastContainer />

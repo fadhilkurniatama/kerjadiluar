@@ -8,7 +8,7 @@ import {
   useAdministrationStatus,
   useGetAllAdministration,
 } from '../../../hooks/administration/hook';
-import { ConversionInformation } from '../conversion-information';
+import { BootcampInformation } from '../bootcamp-information';
 import { FileInformation } from '../file-information';
 import { JobsInformation } from '../jobs-information';
 import PopupStudyPlan from '../popup-study-plan';
@@ -43,7 +43,7 @@ export const ContentAdministration = (): ReactElement => {
                 <FileInformation />
               </>
             ) : (
-              <ConversionInformation />
+              <BootcampInformation />
             )}
             <PopupStudyPlan lookup={isOpen} onClose={() => setIsOpen(false)} />
           </div>

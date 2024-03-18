@@ -29,7 +29,7 @@ import {
 import { useProfile } from '../../../hooks/profile/hook';
 import { optionsGender, optionsLastEducation } from '../constant';
 
-export const ConversionInformation: FC = (): ReactElement => {
+export const BootcampInformation: FC = (): ReactElement => {
   type ValidationSchema = z.infer<typeof validationSchemaPrivateInformation>;
 
   const queryClient = useQueryClient();
@@ -164,7 +164,7 @@ export const ConversionInformation: FC = (): ReactElement => {
             <span className="mr-1 font-semibold">*</span>Wajib
           </p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-[55px] gap-y-0 ">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-[55px] gap-y-0">
           <div className="form-label mb-3">
             <TextField
               variant="md"
@@ -215,7 +215,7 @@ export const ConversionInformation: FC = (): ReactElement => {
               placeholder="Pilih jenis kelamin"
               options={optionsGender}
               variant={'md'}
-              styletext="!text-black text-[10px]"
+              styletext=" text-[10px]"
               required
             />
           </div>
@@ -264,7 +264,7 @@ export const ConversionInformation: FC = (): ReactElement => {
               options={optionsProvince}
               variant={'md'}
               error={errors.province_id ? 'Provinsi harus diisi' : ''}
-              styletext="!text-black text-[10px]"
+              styletext=" text-[10px]"
               helper={(e) => resetProvince(e)}
               required
             />
@@ -281,7 +281,7 @@ export const ConversionInformation: FC = (): ReactElement => {
               error={errors.regency_id ? 'Kota harus diisi' : ''}
               styletext={`${
                 !watchProvince ? '!text-grey-400' : ''
-              } !text-black text-[10px]`}
+              }  text-[10px]`}
               helper={(e) => resetRegency(e)}
               required
             />
@@ -297,7 +297,7 @@ export const ConversionInformation: FC = (): ReactElement => {
               variant={'md'}
               styletext={`${
                 !watchRegency ? '!text-grey-400' : ''
-              } !text-black text-[10px]`}
+              }  text-[10px]`}
               required
             />
           </div>
@@ -313,7 +313,7 @@ export const ConversionInformation: FC = (): ReactElement => {
               error={errors.village_id ? 'Kelurahan harus diisi' : ''}
               styletext={`${
                 !watchDistrict ? '!text-grey-400' : ''
-              } !text-black text-[10px]`}
+              }  text-[10px]`}
               required
             />
           </div>
@@ -361,7 +361,7 @@ export const ConversionInformation: FC = (): ReactElement => {
               name="last_education"
               options={optionsLastEducation}
               variant={'md'}
-              styletext="!text-black text-[10px]"
+              styletext=" text-[10px]"
               required
             />
           </div>
@@ -416,7 +416,6 @@ export const ConversionInformation: FC = (): ReactElement => {
         </div>
         <div className="flex w-full mt-4 justify-end">
           <Button
-            disabled={!isValid}
             className={`w-[211px] rounded-[8px] disabled:bg-grey-300 disabled:text-white bg-primary-500 text-white font-bold p-3 text-1xl 
             ${isLoading && 'cursor-not-allowed'}
             `}

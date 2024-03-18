@@ -13,9 +13,6 @@ module.exports = {
 
   theme: {
     extend: {
-      fontFamily: {
-        montserrat: ['Montserrat, sans-serif'],
-      },
       colors: {
         white: '#FFFF',
         black: '#000000',

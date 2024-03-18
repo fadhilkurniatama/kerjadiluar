@@ -41,14 +41,14 @@ export const ProgressSection: FC = (): ReactElement => {
                     className="progressBox bg-white w-full relative flex gap-x-4 gap-y-[20px] rounded-lg p-5 border-[#F5F5F5] border-[1px] border-solid flex-col md:flex-row"
                   >
                     <Image
-                      className="rounded-lg w-auto"
+                      className="rounded-lg w-[300px] h-[100px] object-cover"
                       src={
                         subject?.thumbnail ||
                         '/images/dashboard/dummyCourse.png'
                       }
                       width={180}
-                      height={80}
-                      alt="tes"
+                      height={180}
+                      alt={subject?.name}
                       priority
                       quality={100}
                     />

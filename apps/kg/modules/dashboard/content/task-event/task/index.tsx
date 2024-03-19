@@ -44,7 +44,7 @@ export const TaskSection: FC = (): ReactElement => {
               enabled: true,
             }}
             autoplay={{
-              delay: 500,
+              delay: 10000,
               disableOnInteraction: false,
             }}
             loop={true}

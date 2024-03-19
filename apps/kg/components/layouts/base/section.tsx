@@ -20,8 +20,18 @@ import { Navbar } from '@kampus-gratis/components/molecules';
 import Link from 'next/link';
 import { BiXCircle } from 'react-icons/bi';
 import { BsArrowRight } from 'react-icons/bs';
-import { TbCategory2 } from 'react-icons/tb';
 import { useProfile } from '../../../hooks/profile/hook';
+import BootcampIcon from './assets/icons/program/ic-bootcamp';
+import KuliahIcon from './assets/icons/program/ic-kuliah';
+import MagangIcon from './assets/icons/program/ic-magang';
+import PartTimeIcon from './assets/icons/program/ic-partTime';
+import KomunitasIcon from './assets/icons/proses/ic-komunitas';
+import KonversiIcon from './assets/icons/proses/ic-konversi';
+import KurikulumIcon from './assets/icons/proses/ic-kurikulum';
+import MetodeBelajarIcon from './assets/icons/proses/ic-metode';
+import PendaftaranIcon from './assets/icons/proses/ic-pendaftaran';
+import PenyaluranKerjaIcon from './assets/icons/proses/ic-penyaluran';
+import PerbandinganIcon from './assets/icons/proses/ic-perbandingan';
 import PopupAdministration from './popup-administration';
 
 const AuthButton: FC = (): ReactElement => (
@@ -140,22 +150,22 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         {
           name: 'Kuliah',
           link: '/rencana-studi',
-          icon: <DiscussionRoomIcon />,
+          icon: <KuliahIcon />,
         },
         {
           name: 'Bootcamp',
           link: '/bootcamp',
-          icon: <DiscussionRoomIcon />,
+          icon: <BootcampIcon />,
         },
         {
           name: 'Magang',
           link: '',
-          icon: <DiscussionRoomIcon />,
+          icon: <MagangIcon />,
         },
         {
           name: 'Part-Time',
           link: '',
-          icon: <DiscussionRoomIcon />,
+          icon: <PartTimeIcon />,
         },
       ],
     },
@@ -383,42 +393,42 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         {
           name: 'Pendaftaran',
           link: '/auth/register',
-          icon: <FcDocument size={35} className="text-success-base" />,
+          icon: <PendaftaranIcon />,
         },
         {
           name: 'Konversi SKS',
           link: '/konversi',
-          icon: <DiscussionRoomIcon />,
+          icon: <KonversiIcon />,
         },
         {
           name: 'Kurikulum dan Silabus',
           link: '/rencana-studi',
-          icon: <DiscussionRoomIcon />,
+          icon: <KurikulumIcon />,
         },
         {
           name: 'Metode Belajar',
           link: '/studi-ku',
-          icon: <DiscussionRoomIcon />,
+          icon: <MetodeBelajarIcon />,
         },
         {
           name: 'Magang',
           link: '',
-          icon: <DiscussionRoomIcon />,
+          icon: <MagangIcon />,
         },
         {
           name: 'Penyaluran Kerja dan Magang',
           link: '',
-          icon: <DiscussionRoomIcon />,
+          icon: <PenyaluranKerjaIcon />,
         },
         {
           name: 'Komunitas alumni',
           link: '',
-          icon: <DiscussionRoomIcon />,
+          icon: <KomunitasIcon />,
         },
         {
           name: 'Perbandingan Bootcamp Lain',
           link: '',
-          icon: <DiscussionRoomIcon />,
+          icon: <PerbandinganIcon />,
         },
       ],
     },

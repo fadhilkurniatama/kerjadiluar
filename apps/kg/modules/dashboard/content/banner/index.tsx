@@ -1,41 +1,36 @@
 import Image from 'next/image';
 import { Autoplay, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
+import { DashboardBanner } from './constant';
 
 export default function BannerSection() {
   return (
-    <div className="bg-white p-7 rounded-md shadow-sm w-full overflow-hidden col-span-2">
-      <Swiper
-        pagination={{
-          clickable: true,
-          enabled: true,
-        }}
-        autoplay={{
-          delay: 2500,
-          disableOnInteraction: false,
-        }}
-        loop={true}
-        modules={[Pagination, Autoplay]}
-        className="mySwiper relative"
-        wrapperClass=" pt-5"
-      >
-        <SwiperSlide>
+    // <div className="bg-white p-7 rounded-md shadow-sm w-full overflow-hidden col-span-2">
+    <Swiper
+      pagination={{
+        clickable: true,
+        enabled: true,
+      }}
+      autoplay={{
+        delay: 2500,
+        disableOnInteraction: false,
+      }}
+      loop={true}
+      modules={[Pagination, Autoplay]}
+      className="relative rounded-md shadow-sm w-full overflow-hidden col-span-2"
+    >
+      {DashboardBanner.map((banner, index) => (
+        <SwiperSlide key={index} className="relative !h-[250px] w-full">
+          {/* make image fill to container */}
           <Image
-            src="/images/banner/1.png"
-            alt="banner"
-            width={300}
-            height={200}
+            src={banner}
+            layout="fill"
+            objectFit="cover"
+            alt={`Banner ${index}`}
           />
         </SwiperSlide>
-        <SwiperSlide>
-          <Image
-            src="/images/banner/1.png"
-            alt="banner"
-            width={300}
-            height={200}
-          />
-        </SwiperSlide>
-      </Swiper>
-    </div>
+      ))}
+    </Swiper>
+    // </div>
   );
 }

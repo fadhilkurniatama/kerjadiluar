@@ -42,14 +42,30 @@ export const NavbarMegaMenu: FC<TNavbarMegaMenuProps> = ({
               <Menu.Items className="absolute -left-16 top-2 origin-top-right bg-white shadow-md rounded-md overflow-hidden h-auto w-[240px] md:w-[500px] border-s-8 border-primary-500">
                 <div className="grid grid-cols-2 text-start justify-start items-center">
                   {megaMenuItems[activeIndex].submenus.map((submenu, idx) => (
-                    <Link href={submenu.link} key={idx}>
+                    <Link href={submenu.link && submenu.link} key={idx}>
                       <Menu.Item
                         as="a"
-                        className="flex flex-col gap-2 hover:bg-neutral-200 rounded-md p-2 mx-4 my-2 cursor-pointer transition-all duration-300 ease-in-out"
+                        className={`
+                        flex flex-col gap-2 rounded-md p-2 mx-4 my-2 transition-all duration-300 ease-in-out"
+                        ${
+                          submenu.link
+                            ? 'hover:bg-neutral-200 cursor-pointer '
+                            : 'cursor-default'
+                        }
+                        `}
                       >
                         <div className="flex flex-row gap-2 items-center">
                           <div>{submenu.icon}</div>
-                          <h1 className="text-neutral-900 text-sm font-bold">
+                          <h1
+                            className={`
+                          text-sm font-bold
+                          ${
+                            submenu.link
+                              ? 'text-neutral-900'
+                              : 'text-neutral-300'
+                          }
+                          `}
+                          >
                             {submenu.name}
                           </h1>
                         </div>

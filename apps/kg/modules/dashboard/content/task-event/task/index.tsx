@@ -10,7 +10,7 @@ import { AiFillWarning } from 'react-icons/ai';
 import { MdNavigateNext } from 'react-icons/md';
 import 'swiper/css';
 import 'swiper/css/pagination';
-import { Pagination } from 'swiper/modules';
+import { Autoplay, Pagination } from 'swiper/modules';
 
 export const TaskSection: FC = (): ReactElement => {
   const { getDashboardData } = useDashboardData();
@@ -43,7 +43,12 @@ export const TaskSection: FC = (): ReactElement => {
               clickable: true,
               enabled: true,
             }}
-            modules={[Pagination]}
+            autoplay={{
+              delay: 10000,
+              disableOnInteraction: false,
+            }}
+            loop={true}
+            modules={[Pagination, Autoplay]}
             className="mySwiper relative"
             wrapperClass=" pt-5"
           >

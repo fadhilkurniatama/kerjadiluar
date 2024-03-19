@@ -7,6 +7,9 @@ import { useDashboardData } from '../../../../../hooks/dashboard/hook';
 import Image from 'next/image';
 import 'swiper/css';
 import 'swiper/css/pagination';
+import { Autoplay } from 'swiper/modules';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { SmallDashboardBanner } from '../../banner/constant';
 import '../index.css';
 
 export const EventSection: FC = (): ReactElement => {
@@ -130,25 +133,27 @@ export const EventSection: FC = (): ReactElement => {
           </Swiper>
         </div>
       ) : ( */}
-      <div className="bg-primary-500/10 flex  items-center justify-center dark:bg-[#1B1E21] p-7 rounded-md shadow-sm w-full">
-        <section className="flex flex-col items-center">
-          <div className="">
+      <Swiper
+        autoplay={{
+          delay: 3000,
+          disableOnInteraction: false,
+        }}
+        loop={true}
+        modules={[Autoplay]}
+        className="relative rounded-md shadow-sm w-full overflow-hidden col-span-2"
+      >
+        {SmallDashboardBanner.map((banner, index) => (
+          <SwiperSlide key={index} className="relative !h-full">
             <Image
-              width={200}
-              height={190}
-              src={'/icons/emptyTask.svg'}
-              alt="emptyTask"
-              style={{
-                width: '200px',
-                height: '190px',
-              }}
+              src={banner}
+              layout="fill"
+              objectFit="cover"
+              alt={`Banner ${index}`}
+              className="object-cover object-left-top"
             />
-          </div>
-          <h1 className="text-sm text-neutral-800 dark:text-white/80 font-medium -mt-5">
-            Belum ada acara
-          </h1>
-        </section>
-      </div>
+          </SwiperSlide>
+        ))}
+      </Swiper>
       {/* )} */}
     </>
   );

@@ -45,7 +45,7 @@ export const NavbarMegaMenu: FC<TNavbarMegaMenuProps> = ({
                     <Link href={submenu.link} key={idx}>
                       <Menu.Item
                         as="a"
-                        className="flex flex-col gap-2 hover:bg-neutral-200 p-2 mx-4 my-2 cursor-pointer transition-all duration-300 ease-in-out"
+                        className="flex flex-col gap-2 hover:bg-neutral-200 rounded-md p-2 mx-4 my-2 cursor-pointer transition-all duration-300 ease-in-out"
                       >
                         <div className="flex flex-row gap-2 items-center">
                           <div>{submenu.icon}</div>

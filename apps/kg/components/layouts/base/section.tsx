@@ -153,9 +153,9 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
           icon: <KuliahIcon />,
         },
         {
-          name: 'Bootcamp',
-          link: '/bootcamp',
-          icon: <BootcampIcon />,
+          name: 'Part-Time',
+          link: '',
+          icon: <PartTimeIcon />,
         },
         {
           name: 'Magang',
@@ -163,9 +163,9 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
           icon: <MagangIcon />,
         },
         {
-          name: 'Part-Time',
-          link: '',
-          icon: <PartTimeIcon />,
+          name: 'Bootcamp',
+          link: '/bootcamp',
+          icon: <BootcampIcon />,
         },
       ],
     },
@@ -175,42 +175,42 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         {
           name: 'Pendaftaran',
           link: '/auth/register',
-          icon: <FcDocument size={35} className="text-success-base" />,
+          icon: <PendaftaranIcon />,
         },
         {
           name: 'Konversi SKS',
           link: '/konversi',
-          icon: <DiscussionRoomIcon />,
+          icon: <KonversiIcon />,
         },
         {
           name: 'Kurikulum dan Silabus',
           link: '/rencana-studi',
-          icon: <DiscussionRoomIcon />,
+          icon: <KurikulumIcon />,
         },
         {
           name: 'Metode Belajar',
           link: '/studi-ku',
-          icon: <DiscussionRoomIcon />,
+          icon: <MetodeBelajarIcon />,
         },
         {
           name: 'Magang',
           link: '',
-          icon: <DiscussionRoomIcon />,
+          icon: <KuliahIcon />,
         },
         {
           name: 'Penyaluran Kerja dan Magang',
           link: '',
-          icon: <DiscussionRoomIcon />,
+          icon: <PenyaluranKerjaIcon />,
         },
         {
           name: 'Komunitas alumni',
           link: '',
-          icon: <DiscussionRoomIcon />,
+          icon: <KomunitasIcon />,
         },
         {
           name: 'Perbandingan Bootcamp Lain',
           link: '',
-          icon: <DiscussionRoomIcon />,
+          icon: <PerbandinganIcon />,
         },
       ],
     },
@@ -219,27 +219,27 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
       submenus: [
         {
           name: 'CSR (Corporate Social Responsibility)',
-          link: '/nilai-dan-sertifikat',
+          link: '',
           icon: <DiscussionRoomIcon />,
         },
         {
           name: 'Donor dan Hibah',
-          link: '/nilai-dan-sertifikat',
+          link: '',
           icon: <DiscussionRoomIcon />,
         },
         {
           name: 'Iklan dan Sponsorship',
-          link: '/nilai-dan-sertifikat',
+          link: '',
           icon: <DiscussionRoomIcon />,
         },
         {
           name: 'Kerjasama Antar Lembaga',
-          link: '/nilai-dan-sertifikat',
+          link: '',
           icon: <DiscussionRoomIcon />,
         },
         {
           name: 'Penyaluran Kerja',
-          link: '/nilai-dan-sertifikat',
+          link: '',
           icon: <DiscussionRoomIcon />,
         },
       ],
@@ -249,42 +249,42 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
       submenus: [
         {
           name: 'Pendaftaran',
-          link: '/nilai-dan-sertifikat',
+          link: '',
           icon: <DiscussionRoomIcon />,
         },
         {
           name: 'Seleksi dan Verifikasi',
-          link: '/nilai-dan-sertifikat',
+          link: '',
           icon: <DiscussionRoomIcon />,
         },
         {
           name: 'Penentuan Topik Ajar',
-          link: '/nilai-dan-sertifikat',
+          link: '',
           icon: <DiscussionRoomIcon />,
         },
         {
           name: 'Standarisasi Materi Ajar',
-          link: '/nilai-dan-sertifikat',
+          link: '',
           icon: <DiscussionRoomIcon />,
         },
         {
           name: 'Pembuatan Materi Ajar',
-          link: '/nilai-dan-sertifikat',
+          link: '',
           icon: <DiscussionRoomIcon />,
         },
         {
           name: 'Orientasi dan Persiapan',
-          link: '/nilai-dan-sertifikat',
+          link: '',
           icon: <DiscussionRoomIcon />,
         },
         {
           name: 'Penjadwalan dan Penugasan',
-          link: '/nilai-dan-sertifikat',
+          link: '',
           icon: <DiscussionRoomIcon />,
         },
         {
           name: 'Evaluasi dan Umpan Balik',
-          link: '/nilai-dan-sertifikat',
+          link: '',
           icon: <DiscussionRoomIcon />,
         },
       ],
@@ -294,22 +294,22 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
       submenus: [
         {
           name: 'Blog',
-          link: '/nilai-dan-sertifikat',
+          link: '',
           icon: <DiscussionRoomIcon />,
         },
         {
           name: 'Youtube',
-          link: '/nilai-dan-sertifikat',
+          link: '',
           icon: <DiscussionRoomIcon />,
         },
         {
           name: 'Podcast',
-          link: '/nilai-dan-sertifikat',
+          link: '',
           icon: <DiscussionRoomIcon />,
         },
         {
           name: 'KG-Pedia',
-          link: '/nilai-dan-sertifikat',
+          link: '',
           icon: <DiscussionRoomIcon />,
         },
       ],
@@ -319,27 +319,27 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
       submenus: [
         {
           name: 'Sejarah KG',
-          link: '/nilai-dan-sertifikat',
+          link: '',
           icon: <DiscussionRoomIcon />,
         },
         {
           name: 'Berkarir di KG',
-          link: '/nilai-dan-sertifikat',
+          link: '',
           icon: <DiscussionRoomIcon />,
         },
         {
           name: 'Magang di KG',
-          link: '/nilai-dan-sertifikat',
+          link: '',
           icon: <DiscussionRoomIcon />,
         },
         {
           name: 'FaQ',
-          link: '/nilai-dan-sertifikat',
+          link: '',
           icon: <DiscussionRoomIcon />,
         },
         {
           name: 'Menjadi Kontributor dan Relawan',
-          link: '/nilai-dan-sertifikat',
+          link: '',
           icon: <DiscussionRoomIcon />,
         },
       ],

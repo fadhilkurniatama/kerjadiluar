@@ -21,6 +21,25 @@ import Link from 'next/link';
 import { BiXCircle } from 'react-icons/bi';
 import { BsArrowRight } from 'react-icons/bs';
 import { useProfile } from '../../../hooks/profile/hook';
+import BlogIcon from './assets/icons/kepustakaan/ic-blog';
+import KGpediaIcon from './assets/icons/kepustakaan/ic-kgpedia';
+import PodcastIcon from './assets/icons/kepustakaan/ic-podcast';
+import YoutubeIcon from './assets/icons/kepustakaan/ic-youtube';
+import FAQIcon from './assets/icons/lainnya/ic-faq';
+import KarirIcon from './assets/icons/lainnya/ic-karir';
+import KontributorIcon from './assets/icons/lainnya/ic-kontributor';
+import SejarahIcon from './assets/icons/lainnya/ic-sejarah';
+import EvaluasiIcon from './assets/icons/menjadi-pengajar/ic-evaluasi';
+import MateriIcon from './assets/icons/menjadi-pengajar/ic-materi';
+import OrientasiIcon from './assets/icons/menjadi-pengajar/ic-orientasi';
+import PenugasanIcon from './assets/icons/menjadi-pengajar/ic-penugasan';
+import SeleksiIcon from './assets/icons/menjadi-pengajar/ic-seleksi';
+import StandarisasiIcon from './assets/icons/menjadi-pengajar/ic-standarisasi';
+import TopikIcon from './assets/icons/menjadi-pengajar/ic-topik';
+import CSRIcon from './assets/icons/mitra/ic-csr';
+import DonorIcon from './assets/icons/mitra/ic-donor';
+import IklanIcon from './assets/icons/mitra/ic-iklan';
+import KerjasamaIcon from './assets/icons/mitra/ic-kerjasama';
 import BootcampIcon from './assets/icons/program/ic-bootcamp';
 import KuliahIcon from './assets/icons/program/ic-kuliah';
 import MagangIcon from './assets/icons/program/ic-magang';
@@ -220,27 +239,27 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         {
           name: 'CSR (Corporate Social Responsibility)',
           link: '',
-          icon: <DiscussionRoomIcon />,
+          icon: <CSRIcon />,
         },
         {
           name: 'Donor dan Hibah',
           link: '',
-          icon: <DiscussionRoomIcon />,
+          icon: <DonorIcon />,
         },
         {
           name: 'Iklan dan Sponsorship',
           link: '',
-          icon: <DiscussionRoomIcon />,
+          icon: <IklanIcon />,
         },
         {
           name: 'Kerjasama Antar Lembaga',
           link: '',
-          icon: <DiscussionRoomIcon />,
+          icon: <KerjasamaIcon />,
         },
         {
           name: 'Penyaluran Kerja',
           link: '',
-          icon: <DiscussionRoomIcon />,
+          icon: <PenyaluranKerjaIcon />,
         },
       ],
     },
@@ -249,43 +268,43 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
       submenus: [
         {
           name: 'Pendaftaran',
-          link: '',
-          icon: <DiscussionRoomIcon />,
+          link: '/auth/register',
+          icon: <PendaftaranIcon />,
         },
         {
           name: 'Seleksi dan Verifikasi',
           link: '',
-          icon: <DiscussionRoomIcon />,
+          icon: <SeleksiIcon />,
         },
         {
           name: 'Penentuan Topik Ajar',
           link: '',
-          icon: <DiscussionRoomIcon />,
+          icon: <TopikIcon />,
         },
         {
           name: 'Standarisasi Materi Ajar',
           link: '',
-          icon: <DiscussionRoomIcon />,
+          icon: <StandarisasiIcon />,
         },
         {
           name: 'Pembuatan Materi Ajar',
           link: '',
-          icon: <DiscussionRoomIcon />,
+          icon: <MateriIcon />,
         },
         {
           name: 'Orientasi dan Persiapan',
           link: '',
-          icon: <DiscussionRoomIcon />,
+          icon: <OrientasiIcon />,
         },
         {
           name: 'Penjadwalan dan Penugasan',
           link: '',
-          icon: <DiscussionRoomIcon />,
+          icon: <PenugasanIcon />,
         },
         {
           name: 'Evaluasi dan Umpan Balik',
           link: '',
-          icon: <DiscussionRoomIcon />,
+          icon: <EvaluasiIcon />,
         },
       ],
     },
@@ -295,22 +314,22 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         {
           name: 'Blog',
           link: '',
-          icon: <DiscussionRoomIcon />,
+          icon: <BlogIcon />,
         },
         {
           name: 'Youtube',
           link: '',
-          icon: <DiscussionRoomIcon />,
+          icon: <YoutubeIcon />,
         },
         {
           name: 'Podcast',
           link: '',
-          icon: <DiscussionRoomIcon />,
+          icon: <PodcastIcon />,
         },
         {
           name: 'KG-Pedia',
           link: '',
-          icon: <DiscussionRoomIcon />,
+          icon: <KGpediaIcon />,
         },
       ],
     },
@@ -320,27 +339,27 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         {
           name: 'Sejarah KG',
           link: '',
-          icon: <DiscussionRoomIcon />,
+          icon: <SejarahIcon />,
         },
         {
           name: 'Berkarir di KG',
           link: '',
-          icon: <DiscussionRoomIcon />,
+          icon: <KarirIcon />,
         },
         {
           name: 'Magang di KG',
           link: '',
-          icon: <DiscussionRoomIcon />,
+          icon: <MagangIcon />,
         },
         {
           name: 'FaQ',
           link: '',
-          icon: <DiscussionRoomIcon />,
+          icon: <FAQIcon />,
         },
         {
           name: 'Menjadi Kontributor dan Relawan',
           link: '',
-          icon: <DiscussionRoomIcon />,
+          icon: <KontributorIcon />,
         },
       ],
     },
@@ -360,209 +379,6 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
     full_name: profileData?.data?.user?.full_name as string,
     avatar: profileData?.data.user.avatar as string,
   };
-
-  const _mobile_menu_item = [
-    {
-      name: 'Program',
-      submenus: [
-        {
-          name: 'Kuliah',
-          link: '/rencana-studi',
-          icon: <DiscussionRoomIcon />,
-        },
-        {
-          name: 'Bootcamp',
-          link: '/bootcamp',
-          icon: <DiscussionRoomIcon />,
-        },
-        {
-          name: 'Magang',
-          link: '',
-          icon: <DiscussionRoomIcon />,
-        },
-        {
-          name: 'Part-Time',
-          link: '',
-          icon: <DiscussionRoomIcon />,
-        },
-      ],
-    },
-    {
-      name: 'Proses',
-      submenus: [
-        {
-          name: 'Pendaftaran',
-          link: '/auth/register',
-          icon: <PendaftaranIcon />,
-        },
-        {
-          name: 'Konversi SKS',
-          link: '/konversi',
-          icon: <KonversiIcon />,
-        },
-        {
-          name: 'Kurikulum dan Silabus',
-          link: '/rencana-studi',
-          icon: <KurikulumIcon />,
-        },
-        {
-          name: 'Metode Belajar',
-          link: '/studi-ku',
-          icon: <MetodeBelajarIcon />,
-        },
-        {
-          name: 'Magang',
-          link: '',
-          icon: <MagangIcon />,
-        },
-        {
-          name: 'Penyaluran Kerja dan Magang',
-          link: '',
-          icon: <PenyaluranKerjaIcon />,
-        },
-        {
-          name: 'Komunitas alumni',
-          link: '',
-          icon: <KomunitasIcon />,
-        },
-        {
-          name: 'Perbandingan Bootcamp Lain',
-          link: '',
-          icon: <PerbandinganIcon />,
-        },
-      ],
-    },
-    {
-      name: 'Mitra',
-      submenus: [
-        {
-          name: 'CSR (Corporate Social Responsibility)',
-          link: '',
-          icon: <DiscussionRoomIcon />,
-        },
-        {
-          name: 'Donor dan Hibah',
-          link: '',
-          icon: <DiscussionRoomIcon />,
-        },
-        {
-          name: 'Iklan dan Sponsorship',
-          link: '',
-          icon: <DiscussionRoomIcon />,
-        },
-        {
-          name: 'Kerjasama Antar Lembaga',
-          link: '',
-          icon: <DiscussionRoomIcon />,
-        },
-        {
-          name: 'Penyaluran Kerja',
-          link: '',
-          icon: <DiscussionRoomIcon />,
-        },
-      ],
-    },
-    {
-      name: 'Menjadi Pengajar',
-      submenus: [
-        {
-          name: 'Pendaftaran',
-          link: '',
-          icon: <DiscussionRoomIcon />,
-        },
-        {
-          name: 'Seleksi dan Verifikasi',
-          link: '',
-          icon: <DiscussionRoomIcon />,
-        },
-        {
-          name: 'Penentuan Topik Ajar',
-          link: '',
-          icon: <DiscussionRoomIcon />,
-        },
-        {
-          name: 'Standarisasi Materi Ajar',
-          link: '',
-          icon: <DiscussionRoomIcon />,
-        },
-        {
-          name: 'Pembuatan Materi Ajar',
-          link: '',
-          icon: <DiscussionRoomIcon />,
-        },
-        {
-          name: 'Orientasi dan Persiapan',
-          link: '',
-          icon: <DiscussionRoomIcon />,
-        },
-        {
-          name: 'Penjadwalan dan Penugasan',
-          link: '',
-          icon: <DiscussionRoomIcon />,
-        },
-        {
-          name: 'Evaluasi dan Umpan Balik',
-          link: '',
-          icon: <DiscussionRoomIcon />,
-        },
-      ],
-    },
-    {
-      name: 'Kepustakaan',
-      submenus: [
-        {
-          name: 'Blog',
-          link: '',
-          icon: <DiscussionRoomIcon />,
-        },
-        {
-          name: 'Youtube',
-          link: '',
-          icon: <DiscussionRoomIcon />,
-        },
-        {
-          name: 'Podcast',
-          link: '',
-          icon: <DiscussionRoomIcon />,
-        },
-        {
-          name: 'KG-Pedia',
-          link: '',
-          icon: <DiscussionRoomIcon />,
-        },
-      ],
-    },
-    {
-      name: 'Lainnya',
-      submenus: [
-        {
-          name: 'Sejarah KG',
-          link: '',
-          icon: <DiscussionRoomIcon />,
-        },
-        {
-          name: 'Berkarir di KG',
-          link: '',
-          icon: <DiscussionRoomIcon />,
-        },
-        {
-          name: 'Magang di KG',
-          link: '',
-          icon: <DiscussionRoomIcon />,
-        },
-        {
-          name: 'FaQ',
-          link: '',
-          icon: <DiscussionRoomIcon />,
-        },
-        {
-          name: 'Menjadi Kontributor dan Relawan',
-          link: '',
-          icon: <DiscussionRoomIcon />,
-        },
-      ],
-    },
-  ];
 
   const [alertShow, setAlertShow] = useState(true);
 
@@ -596,7 +412,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         </div>
       )}
       <Navbar
-        mobileMenuItems={_mobile_menu_item}
+        mobileMenuItems={_megaMenuItems}
         megaMenuItems={_megaMenuItems}
         items={_pop_up_menu}
         features={_features}

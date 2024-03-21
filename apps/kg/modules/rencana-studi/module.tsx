@@ -33,7 +33,7 @@ export const RencanaStudiModule = () => {
   }, [semester]);
 
   return (
-    <div className="py-2 px-4 md:px-14 lg:px-16 bg-neutral-50 min-h-[calc(100vh-193px)] w-full overflow-hidden">
+    <div className="py-2 px-4 md:px-14 lg:px-16 bg-blue-base min-h-[calc(100vh-193px)] w-full overflow-hidden">
       <div className="!max-w-[1440px] mx-auto">
         <div className="flex flex-col md:flex-row w-full min-h-screen gap-5">
           <div className="basis-full md:basis-1/4 shrink-0">

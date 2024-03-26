@@ -44,8 +44,12 @@ export default function PopupSuccess({
                   Selamat kamu telah berhasil mendaftar bootcamp!
                 </Dialog.Title>
                 <p className="text-sm text-gray-500">
-                  Silahkan cek email yang anda daftarkan untuk informasi lebih
-                  lanjut.
+                  Silahkan cek
+                  <span className="font-semibold text-warning-base">
+                    {' '}
+                    email{' '}
+                  </span>
+                  yang anda daftarkan untuk informasi lebih lanjut.
                 </p>
                 <div className="flex gap-2 justify-center flex-col md:flex-row w-full md:w-1/2 mt-6 font-medium">
                   <button

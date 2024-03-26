@@ -6,8 +6,8 @@ export const DashboardBanner = [
 ]
 
 export const SmallDashboardBanner = [
-    '/images/dashboard/small-banner-1.svg',
-    '/images/dashboard/small-banner-2.svg',
-    '/images/dashboard/small-banner-3.svg',
-    '/images/dashboard/small-banner-4.svg',
+    '/images/dashboard/small-banner-1.png',
+    '/images/dashboard/small-banner-2.png',
+    '/images/dashboard/small-banner-3.png',
+    '/images/dashboard/small-banner-4.png',
 ]

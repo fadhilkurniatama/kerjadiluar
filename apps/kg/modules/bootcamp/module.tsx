@@ -19,6 +19,13 @@ export default function BootcampModule() {
   );
 
   const sortedData = data?.data.sort((a: TSubject, b: TSubject) => {
+    const isAOverdue = new Date(a.start_at) < new Date();
+    const isBOverdue = new Date(b.start_at) < new Date();
+
+    if (isAOverdue !== isBOverdue) {
+      return isAOverdue ? 1 : -1;
+    }
+
     if (a.is_taken !== b.is_taken) {
       return a.is_taken ? -1 : 1;
     }
@@ -28,10 +35,11 @@ export default function BootcampModule() {
     }
 
     if (a.total_session !== b.total_session) {
-      return b.total_session - a.total_session;
+      if (a.total_session === 0) return 1;
+      if (b.total_session === 0) return -1;
     }
 
-    return 0;
+    return new Date(a.start_at).getTime() - new Date(b.start_at).getTime();
   });
 
   if (isLoading) {

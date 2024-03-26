@@ -41,6 +41,8 @@ export default function CardBootcamp({
   const { mutate, isLoading } = useTakeSubjectPlan();
   const router = useRouter();
 
+  const isOverdue = new Date(start_at || '').getTime() < new Date().getTime();
+
   const handleTakeSubject = () => {
     try {
       mutate(id as string, {
@@ -145,7 +147,9 @@ export default function CardBootcamp({
           </Link>
           <Button
             type="button"
-            disabled={is_taken || !is_available || total_session === 0}
+            disabled={
+              is_taken || !is_available || total_session === 0 || isOverdue
+            }
             className={`inline-flex justify-center items-center w-full px-3 py-2 text-sm font-medium text-center text-white bg-primary-500 rounded-lg hover:bg-primary-600 focus:ring-4 focus:outline-none focus:ring-blue-300 disabled:bg-gray-300 disabled:cursor-not-allowed
               ${is_taken ? '!bg-success-base/50' : ''}
             `}
@@ -155,7 +159,7 @@ export default function CardBootcamp({
           >
             {is_taken
               ? 'Terdaftar'
-              : !is_available || total_session === 0
+              : !is_available || total_session === 0 || isOverdue
               ? 'Tidak Tersedia'
               : 'Daftar'}
           </Button>

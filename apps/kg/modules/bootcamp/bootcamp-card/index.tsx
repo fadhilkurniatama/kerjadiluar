@@ -159,7 +159,7 @@ export default function CardBootcamp({
           >
             {is_taken
               ? 'Terdaftar'
-              : !is_available || total_session === 0
+              : !is_available || total_session === 0 || isOverdue
               ? 'Tidak Tersedia'
               : 'Daftar'}
           </Button>

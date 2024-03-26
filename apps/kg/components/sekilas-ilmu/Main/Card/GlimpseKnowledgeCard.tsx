@@ -78,14 +78,10 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
   };
 
   return (
-    <section className="flex flex-col border border-neutral-300 w-full rounded-lg min-h-[400px] h-full bg-white justify-between">
-      <div className="w-full h-full  group">
-        <div className="p-4">
+    <Link href={`/sekilas-ilmu/${data?.slug}`}>
+      <section className="flex flex-col border border-neutral-300 w-full rounded-lg min-h-[350px] h-full hover:bg-neutral-50/80 bg-white justify-between cursor-pointer">
+        <div className="w-full h-full">
           <div className="w-full relative">
-            {/* Efek gelap saat hover */}
-            <div className="absolute inset-0 w-full h-full bg-black opacity-0 group-hover:opacity-50 transition-opacity duration-300 rounded-md"></div>
-
-            {/* Gambar thumbnail */}
             <Image
               src={data?.thumbnail}
               alt={'image-article'}
@@ -98,50 +94,37 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
                 height: '208px',
                 width: '100%',
               }}
-              className="w-full rounded-md object-cover"
+              className="w-full rounded-t-md object-cover"
             />
-
-            <div className="absolute inset-0 flex items-center justify-center w-full h-full mx-auto bg-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              <Link
-                href={`/sekilas-ilmu/${data?.slug}`}
-                className="bg-[#FAB317] rounded-md flex items-center justify-center px-6 py-2 text-white font-semibold"
-              >
-                Lihat
-              </Link>
+          </div>
+          <div className="flex flex-col py-4 px-4">
+            <div className="flex flex-wrap gap-y-3 justify-between w-full items-center">
+              <div className="flex space-x-2 ">
+                {data?.tags?.slice(0, 1).map((item) => (
+                  <p
+                    key={item as any}
+                    className="text-[12px] bg-[#E3FBDA] font-semibold px-3 py-0.5 rounded-md "
+                  >
+                    #{item.toString()}
+                  </p>
+                ))}
+              </div>
+              <p className="text-[12px] text-neutral-500">{newDay}</p>
+            </div>
+            <div>
+              <h1 className="text-black font-bold text-[18px] overflow-hidden mt-2">
+                {data.title.length > 50
+                  ? data.title.substring(0, 50) + '...'
+                  : data.title}
+              </h1>
             </div>
           </div>
         </div>
-        <div className="flex flex-col p-[10px] px-4">
-          <div className="flex flex-wrap gap-y-3  justify-between w-full">
-            <div className="flex  space-x-2 ">
-              {data?.tags?.slice(0, 1).map((item) => (
-                <p
-                  key={item as any}
-                  className="text-[12px] bg-[#E3FBDA] font-semibold px-3 rounded-md "
-                >
-                  #{item.toString()}
-                  {/* {item.toString().length > 20
-                    ? item.toString().substring(0, 20) + '...'
-                    : item.toString()} */}
-                </p>
-              ))}
-            </div>
-            <p className="text-[12px] text-neutral-500">{newDay}</p>
-          </div>
-          <div>
-            <h1 className="text-black font-bold text-[18px] overflow-hidden mt-2">
-              {data.title.length > 50
-                ? data.title.substring(0, 50) + '...'
-                : data.title}
-            </h1>
-          </div>
-        </div>
-      </div>
-      <div className="flex justify-between px-4 pt-4 pb-6">
-        <p className="flex text-[12px] text-neutral-500 justify-end items-end">
-          {data?.views} views
-        </p>
-        {/* {pathname === '/sekilas-ilmu/favorite' && (
+        <div className="flex justify-between px-4 pt-4 pb-6">
+          <p className="flex text-[12px] text-neutral-500 justify-end items-end">
+            {data?.views} views
+          </p>
+          {/* {pathname === '/sekilas-ilmu/favorite' && (
           <Button
             type="button"
             className="bg-[#D3E8F4] p-2 rounded-md"
@@ -159,43 +142,44 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
             />
           </Button>
         )} */}
-        {data?.is_favorite === true && (
-          <Button
-            type="button"
-            className="bg-[#D3E8F4] p-2 rounded-md"
-            onClick={handleDelete}
-          >
-            {' '}
-            <Image
-              src="/icons/article-saved.svg"
-              alt={'icon-favorite'}
-              width={30}
-              height={30}
-              loading={'lazy'}
-              priority={false}
-              className="w-auto h-auto"
-            />
-          </Button>
-        )}
-        {data?.is_favorite === false && (
-          <Button
-            type="button"
-            className="bg-gray-100 p-2 rounded-md"
-            onClick={handleSave}
-          >
-            {' '}
-            <Image
-              src="/icons/article-unsave.svg"
-              alt={'icon-favorite'}
-              width={30}
-              height={30}
-              loading={'lazy'}
-              priority={false}
-              className="w-auto h-auto"
-            />
-          </Button>
-        )}
-      </div>
-    </section>
+          {data?.is_favorite === true && (
+            <Button
+              type="button"
+              className="bg-[#D3E8F4] p-2 rounded-md"
+              onClick={handleDelete}
+            >
+              {' '}
+              <Image
+                src="/icons/article-saved.svg"
+                alt={'icon-favorite'}
+                width={30}
+                height={30}
+                loading={'lazy'}
+                priority={false}
+                className="w-auto h-auto"
+              />
+            </Button>
+          )}
+          {data?.is_favorite === false && (
+            <Button
+              type="button"
+              className="bg-gray-100 p-2 rounded-md"
+              onClick={handleSave}
+            >
+              {' '}
+              <Image
+                src="/icons/article-unsave.svg"
+                alt={'icon-favorite'}
+                width={30}
+                height={30}
+                loading={'lazy'}
+                priority={false}
+                className="w-auto h-auto"
+              />
+            </Button>
+          )}
+        </div>
+      </section>
+    </Link>
   );
 };

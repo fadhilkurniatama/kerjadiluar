@@ -19,33 +19,26 @@ export default function BootcampModule() {
   );
 
   const sortedData = data?.data.sort((a: TSubject, b: TSubject) => {
-    // Check if a.start_at is overdue
     const isAOverdue = new Date(a.start_at) < new Date();
     const isBOverdue = new Date(b.start_at) < new Date();
 
-    // Prioritize overdue dates to appear last
     if (isAOverdue !== isBOverdue) {
       return isAOverdue ? 1 : -1;
     }
 
-    // Sort by is_taken
     if (a.is_taken !== b.is_taken) {
       return a.is_taken ? -1 : 1;
     }
 
-    // Sort by is_available
     if (a.is_available !== b.is_available) {
       return a.is_available ? -1 : 1;
     }
 
-    // Sort by total_session
     if (a.total_session !== b.total_session) {
-      // Prioritize items with zero total_session to appear last
       if (a.total_session === 0) return 1;
       if (b.total_session === 0) return -1;
     }
 
-    // If total_session is the same or both non-zero, sort by start_at
     return new Date(a.start_at).getTime() - new Date(b.start_at).getTime();
   });
 

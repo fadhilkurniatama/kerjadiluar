@@ -7,9 +7,11 @@ export const validationSchemaRegister = z
     }),
     full_name: z.string().min(2, { message: 'Nama Lengkap harus diisi' }),
     password: z
-      .string()
-      .min(1, { message: 'Password harus diisi' })
-      .min(7, { message: 'Password harus diisi' })
+      .string(
+        {
+          invalid_type_error: 'Password harus diisi',
+        }
+      )
       .min(8, { message: 'Password setidaknya ada 8 karakter' })
       .refine((data) => data.match(/[A-Z]/g), {
         message: 'Password harus mengandung huruf besar',

@@ -2,7 +2,7 @@
 
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
-import { FC, Fragment, ReactElement, useState } from 'react';
+import { FC, Fragment, ReactElement } from 'react';
 import { FaRegUserCircle } from 'react-icons/fa';
 import { FcDocument } from 'react-icons/fc';
 import { MdDashboard, MdLogout } from 'react-icons/md';
@@ -17,9 +17,6 @@ import { TBaseLayoutProps } from './types';
 
 import { Button } from '@kampus-gratis/components/atoms';
 import { Navbar } from '@kampus-gratis/components/molecules';
-import Link from 'next/link';
-import { BiXCircle } from 'react-icons/bi';
-import { BsArrowRight } from 'react-icons/bs';
 import { useProfile } from '../../../hooks/profile/hook';
 import BlogIcon from './assets/icons/kepustakaan/ic-blog';
 import KGpediaIcon from './assets/icons/kepustakaan/ic-kgpedia';
@@ -380,37 +377,8 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
     avatar: profileData?.data.user.avatar as string,
   };
 
-  const [alertShow, setAlertShow] = useState(true);
-
   return (
     <Fragment>
-      {alertShow && (
-        <div className="py-4 px-5 flex gap-5 bg-primary-500 z-10">
-          <div className="w-full mx-auto max-w-[1080px] flex gap-1 sm:gap-5">
-            <div className="w-full text-white flex items-center justify-center">
-              <div className="w-fit flex gap-2 sm:gap-5 justify-center text-sm items-center">
-                <p className="w-fit">
-                  M-Knows & Kampus Gratis HIRING,{' '}
-                  <strong>Daftarkan dirimu sekarang!</strong>
-                </p>
-                <Link
-                  href={'/internship-program'}
-                  className="text-white flex sm:gap-2 items-center underline"
-                >
-                  Lihat Disini
-                  <BsArrowRight className="text-white" />
-                </Link>
-              </div>
-            </div>
-            <div
-              onClick={() => setAlertShow(false)}
-              className="cursor-pointer flex items-center"
-            >
-              <BiXCircle className="w-6 h-6 text-white" />
-            </div>
-          </div>
-        </div>
-      )}
       <Navbar
         mobileMenuItems={_megaMenuItems}
         megaMenuItems={_megaMenuItems}

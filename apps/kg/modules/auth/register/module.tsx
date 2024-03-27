@@ -134,7 +134,7 @@ export const RegisterModule: FC = () => {
             status={errors.password ? 'error' : 'none'}
             message={errors.password?.message}
           />
-          <h1 className="-mt-2 pb-2 text-sm text-neutral-500">
+          <h1 className="pb-2 text-sm text-neutral-500">
             Minimal 8 karakter variasi huruf besar, huruf kecil, dan angka
           </h1>
           <TextField
@@ -148,7 +148,7 @@ export const RegisterModule: FC = () => {
             message={errors.password_confirmation?.message}
           />
           <div className=" w-full">
-            <hr className="w-full h-px bg-[#D9D9D9] border-0 dark:bg-gray-700" />
+            <hr className="w-full h-px bg-[#D9D9D9] border-0 dark:bg-gray-700 mt-4" />
             <div className="my-2">
               <Checkbox
                 variant="lg"

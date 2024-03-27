@@ -30,6 +30,6 @@ export const validationSchemaRegister = z
     }),
   })
   .refine((data) => data.password === data.password_confirmation, {
-    message: 'Konfirmasi kata sandi tidak valid',
+    message: 'Konfirmasi password tidak sama dengan password',
     path: ['password_confirmation'],
   });

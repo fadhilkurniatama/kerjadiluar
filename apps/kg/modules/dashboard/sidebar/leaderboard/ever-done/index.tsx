@@ -1,6 +1,5 @@
 import { TLeaderboardDataScore } from 'apps/kg/types';
 import Image from 'next/image';
-import Link from 'next/link';
 import { ReactElement } from 'react';
 export const LeaderboardEverDone = ({
   leaderboard,
@@ -65,12 +64,15 @@ export const LeaderboardEverDone = ({
           </div>
         ))}
       </section>
-      <Link
+      {/* <Link
         href="/papan-skore"
         className="w-full flex items-center justify-center bg-blue-base text-white font-semibold rounded-md py-2 hover:bg-blue-base/95 text-sm"
       >
         Lihat Papan Skor
-      </Link>
+      </Link> */}
+      <button className="w-full flex items-center justify-center bg-neutral-base text-white font-semibold rounded-md py-2 text-sm cursor-default">
+        Lihat Papan Skor
+      </button>
     </>
   );
 };

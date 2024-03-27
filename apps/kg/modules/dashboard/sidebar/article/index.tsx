@@ -24,7 +24,7 @@ export const ArticleSection: FC = (): ReactElement => {
 
   return (
     <>
-      <div className=" w-full  ">
+      <div className="w-full">
         <div className="flex flex-row items-center justify-between mb-4">
           <h1 className="text-xl font-semibold">Sekilas Ilmu</h1>
           <Link
@@ -34,7 +34,15 @@ export const ArticleSection: FC = (): ReactElement => {
             Lihat Detail
           </Link>
         </div>
-        <Swiper slidesPerView={1} modules={[Pagination]}>
+        <Swiper
+          slidesPerView={1}
+          pagination={{
+            clickable: true,
+            enabled: true,
+          }}
+          modules={[Pagination]}
+          className="mySwiper relative"
+        >
           {articles?.map((article, i) => (
             <SwiperSlide key={i}>
               <Link href={`/sekilas-ilmu/${article?.slug}`} key={i}>

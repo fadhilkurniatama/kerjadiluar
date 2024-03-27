@@ -20,6 +20,6 @@ export const validationSchemaResetPassword = z
       .min(1, { message: 'Konfirmasi kata sandi harus disisi' }),
   })
   .refine((data) => data.password === data.password_confirmation, {
-    message: 'Password tidak sama dengan konfirmasi password',
+    message: 'Konfirmasi password tidak sama dengan password baru',
     path: ['password_confirmation'],
   });

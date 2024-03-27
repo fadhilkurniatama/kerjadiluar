@@ -5,14 +5,16 @@ export const validationSchemaRegister = z
     email: z.string().min(1, { message: 'Email harus diisi' }).email({
       message: 'Email harus valid',
     }),
-    full_name: z.string().min(2, { message: 'Nama Lengkap harus diisi' }),
+    full_name: z.string({
+      invalid_type_error: 'Nama Lengkap harus diisi',
+    }).min(2, { message: 'Nama Lengkap harus valid' }),
     password: z
       .string(
         {
           invalid_type_error: 'Password harus diisi',
         }
       )
-      .min(8, { message: 'Password setidaknya ada 8 karakter' })
+      .min(8, { message: 'Password minimal 8 karakter' })
       .refine((data) => data.match(/[A-Z]/g), {
         message: 'Password harus mengandung huruf besar',
       })

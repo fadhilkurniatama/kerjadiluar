@@ -1,45 +1,15 @@
 'use client';
 
 import Image from 'next/image';
-import { FC, ReactElement, useEffect, useState } from 'react';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { TestimonyCard } from '../../../components/landing-page/card-testimony';
-import { ContentCardTestimony } from './constant';
+import { FC, ReactElement } from 'react';
 
-// Import Swiper styles
-import 'swiper/css';
-import 'swiper/css/pagination';
+import dynamic from 'next/dynamic';
 
-import { Autoplay, Mousewheel } from 'swiper/modules';
+const SwiperTestimony = dynamic(() => import('./swiper-testimony'), {
+  ssr: false,
+});
 
 export const TestimonySection: FC = (): ReactElement => {
-  const [screenWidth, setScreenWidth] = useState(1);
-
-  useEffect(() => {
-    const handleResize = () => {
-      const width = window.innerWidth;
-
-      if (width < 640) {
-        setScreenWidth(1);
-      } else if (width >= 640 && width < 1028) {
-        setScreenWidth(1);
-      } else {
-        setScreenWidth(2);
-      }
-    };
-
-    // Inisialisasi lebar layar awal
-    handleResize();
-
-    // Tambahkan event listener untuk memantau perubahan lebar layar
-    window.addEventListener('resize', handleResize);
-
-    // Hapus event listener saat komponen tidak lagi digunakan
-    return () => {
-      window.removeEventListener('resize', handleResize);
-    };
-  }, []);
-
   return (
     <section className="bg-primary-500 my-5">
       <div className="lg:flex overflow-y-hidden h-[580px] lg:h-[544px] max-w-[1440px] mx-auto justify-start px-8 md:px-16 2xl:px-0 items-center relative">
@@ -63,28 +33,7 @@ export const TestimonySection: FC = (): ReactElement => {
             />
           </div>
         </div>
-        <div className="flex flex-col lg:w-1/2 cursor-default z-10">
-          <Swiper
-            direction={'vertical'}
-            slidesPerView={screenWidth}
-            spaceBetween={40}
-            autoplay={{
-              delay: 2500,
-              disableOnInteraction: false,
-            }}
-            mousewheel={true}
-            centeredSlides={false}
-            modules={[Mousewheel, Autoplay]}
-            loop={true}
-            className="flex items-center h-screen pb-20 px-4"
-          >
-            {ContentCardTestimony.map((card, key) => (
-              <SwiperSlide className="flex items-center" key={key}>
-                <TestimonyCard {...card} />
-              </SwiperSlide>
-            ))}
-          </Swiper>
-        </div>
+        <SwiperTestimony />
       </div>
     </section>
   );

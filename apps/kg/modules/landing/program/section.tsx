@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Swiper as SwiperType } from 'swiper';
+import { Autoplay } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { ChoiceProgramCard } from '../../../components/landing-page/card-program';
 import { ContentCardProgram } from './constant';
@@ -11,7 +12,6 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
 import { FaCircleChevronLeft, FaCircleChevronRight } from 'react-icons/fa6';
-import { Autoplay } from 'swiper/modules';
 
 const ProgramSection = () => {
   const [screenWidth, setScreenWidth] = useState(1);
@@ -70,18 +70,18 @@ const ProgramSection = () => {
       </div>
       {screenWidth < 4 && (
         <div className=" w-full h-full flex items-center justify-end z-10">
-          <button
-            className="font-bold text-3xl p-1 hover:opacity-70 bg-white"
+          <div
+            className="font-bold text-3xl p-1 hover:opacity-70 bg-white cursor-pointer"
             onClick={() => swiperRef.current?.slidePrev()}
           >
             <FaCircleChevronLeft className="text-primary-500" />
-          </button>
-          <button
-            className="font-bold text-3xl p-1 hover:opacity-70 bg-white"
+          </div>
+          <div
+            className="font-bold text-3xl p-1 hover:opacity-70 bg-white cursor-pointer"
             onClick={() => swiperRef.current?.slideNext()}
           >
             <FaCircleChevronRight className="text-primary-500" />
-          </button>
+          </div>
         </div>
       )}
     </section>

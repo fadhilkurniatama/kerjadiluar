@@ -7,7 +7,7 @@ import Card4 from './assets/program-card-4.jpg';
 export const ContentCardProgram: Array<TChoiceProgramCardProps> = [
   {
     title: 'Kuliah',
-    tag: '7 Program Studi',
+    tag: '6 Program Studi',
     src: Card1,
     link: '/rencana-studi',
   },

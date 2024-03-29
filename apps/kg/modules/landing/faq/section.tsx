@@ -1,8 +1,7 @@
-import { FC, ReactElement } from 'react';
 import { Disclosure } from '@headlessui/react';
+import { FC, ReactElement } from 'react';
 import { RiArrowDownSLine } from 'react-icons/ri';
 import { useGetFaq } from '../../../hooks/panduan/hooks';
-import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 
 export const FaqSection: FC = (): ReactElement => {
   const { data, isLoading } = useGetFaq();
@@ -10,7 +9,7 @@ export const FaqSection: FC = (): ReactElement => {
   const faqData = data?.data;
 
   if (isLoading) {
-    return <LoadingSpinner />;
+    return;
   }
 
   return (

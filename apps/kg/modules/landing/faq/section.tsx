@@ -1,16 +1,13 @@
 import { Disclosure } from '@headlessui/react';
-import { FC, ReactElement } from 'react';
 import { RiArrowDownSLine } from 'react-icons/ri';
 import { useGetFaq } from '../../../hooks/panduan/hooks';
 
-export const FaqSection: FC = (): ReactElement => {
+export const FaqSection = () => {
   const { data, isLoading } = useGetFaq();
 
   const faqData = data?.data;
 
-  if (isLoading) {
-    return;
-  }
+  if (isLoading) return;
 
   return (
     <section className="flex flex-col items-center bg-white w-full pb-8">

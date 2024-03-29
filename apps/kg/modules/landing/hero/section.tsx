@@ -15,8 +15,8 @@ const HeroSection: FC = () => {
           priority={true}
         />
         <div className="max-w-[1440px] mx-auto relative">
-          <div className="pt-12 md:pt-4 px-8 pb-12 2xl:pb-20 2xl:px-0">
-            <div className="flex flex-col md:flex-row">
+          <div className="pt-0 md:pt-4 px-8 pb-12 2xl:pb-20 2xl:px-0">
+            <div className="flex flex-col-reverse md:flex-row justify-center">
               <div className="w-full md:w-1/2 self-center px-6 2xl:px-0">
                 <h1 className="w-full xl:min-w-[720px] md:text-[44px] md:leading-[54px] text-center md:text-start text-white text-2xl font-bold leading-[34px]">
                   Pendidikan Berkualitas Bebas Biaya
@@ -39,14 +39,13 @@ const HeroSection: FC = () => {
                   </Link>
                 </div>
               </div>
-              <div className="w-full md:w-full md:flex md:justify-center lg:w-1/2">
+              <div className="w-full flex justify-center self-center">
                 <Image
-                  width={0}
-                  height={0}
+                  width={600}
+                  height={600}
                   src="/images/hero-image-1.png"
                   alt="hero section"
-                  layout="responsive"
-                  quality={100}
+                  className="w-full h-full pb-8 md:h-4/5 md:w-4/5 lg:w-full lg:h-full"
                 />
               </div>
             </div>

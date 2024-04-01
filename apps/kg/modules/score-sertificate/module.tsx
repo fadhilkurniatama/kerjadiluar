@@ -34,7 +34,7 @@ export const ScoreModule: FC = (): ReactElement => {
     <BaseLayout>
       <BreadCrumb items={scoreBreadCumbs} bgColor="bg-gray-50" />
       <section className="py-1 bg-[#FAFAFA] dark:bg-gray-900 px-6 md:px-14 lg:px-16">
-        <main className="max-w-[1440px] mx-auto min-h-[80vh] py-4">
+        <main className="max-w-[1440px] mx-auto mb-20 py-4">
           <Tab.Group>
             <Tab.List
               as={'div'}

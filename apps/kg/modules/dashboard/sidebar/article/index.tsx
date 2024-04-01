@@ -3,10 +3,7 @@ import { FC, Fragment, ReactElement } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { useDashboardData } from '../../../../hooks/dashboard/hook';
 
-// Import Swiper styles
 import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
 
 import Image from 'next/image';
 import { Pagination } from 'swiper/modules';
@@ -31,29 +28,23 @@ export const ArticleSection: FC = (): ReactElement => {
             className="text-sm text-primary-500 font-semibold"
             href={'/sekilas-ilmu'}
           >
-            Lihat Detail
+            Lihat Artikel Lainnya
           </Link>
         </div>
         <Swiper
           slidesPerView={1}
-          pagination={{
-            clickable: true,
-            enabled: true,
-          }}
-          modules={[Pagination]}
-          className="mySwiper relative"
         >
           {articles?.map((article, i) => (
             <SwiperSlide key={i}>
               <Link href={`/sekilas-ilmu/${article?.slug}`} key={i}>
-                <div className="p-4 flex flex-col shadow-md bg-white rounded-lg">
+                <div className="flex flex-col shadow-md bg-white rounded-lg">
                   <div className="block w-full h-[200px] bg-neutral-100">
                     <Image
                       width={0}
                       height={0}
                       sizes="100vw"
                       src={article?.thumbnail}
-                      className="w-full h-full object-cover rounded-lg"
+                      className="w-full h-full object-cover rounded-t-lg"
                       alt="article-thumbnail"
                       style={{
                         width: '100%',
@@ -61,11 +52,11 @@ export const ArticleSection: FC = (): ReactElement => {
                       }}
                     />
                   </div>
-                  <div className="bg-white text-start w-full py-4 flex flex-col gap-2">
+                  <div className="bg-white text-start w-full py-4 flex flex-col gap-2 p-4">
                     <h1 className="font-semibold text-black dark:text-yellow-500 text-xl">
                       {article?.title}
                     </h1>
-                    <p className="flex flex-row items-center gap-x-2 font-normal text-sm text-neutral-base flex-wrap">
+                    <p className="flex flex-row items-center gap-x-2 font-normal text-sm flex-wrap">
                       {article?.tags?.map((tag, i) => (
                         <Fragment key={i}>
                           <span>{tag}</span>

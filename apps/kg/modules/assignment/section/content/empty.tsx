@@ -5,7 +5,7 @@ import { FC, ReactElement } from 'react';
 
 export const Empty: FC = (): ReactElement => {
   return (
-    <section className="mx-auto my-auto text-center">
+    <section className="mx-auto my-20 text-center">
       <center>
         <Image
           src="/images/assigment/empty.svg"
@@ -15,14 +15,14 @@ export const Empty: FC = (): ReactElement => {
         />
       </center>
       <h1 className="font-[500] lg:text-[18px] md:text-[16px] text-[14px]">
-        Oops, Kamu belum mengambil Rencana Studi.
+        Oops, Kamu belum ada penugasan
       </h1>
-      <Link href={'/rencana-studi'}>
+      <Link href={'/studi-ku'}>
         <Button
           type={'button'}
-          className="bg-[#106FA4] text-white py-4 lg:px-20 md:px-18 px-16 rounded-md mt-5 lg:text-[16px] md:text-[14px] font-[600]"
+          className="bg-[#106FA4] text-white py-2.5 px-6 rounded-md mt-5 lg:text-[16px] md:text-[14px] font-[600]"
         >
-          Rencana Studi
+          Kembali ke Studi-ku
         </Button>
       </Link>
     </section>

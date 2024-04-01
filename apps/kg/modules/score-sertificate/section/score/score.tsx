@@ -22,7 +22,7 @@ const ScoreSection: FC = (): ReactElement => {
         <div className="col-span-12 grid place-content-center">
           <Image src={ImageNull2} alt="image-null2" />
           <p className="text-center text-neutral-900 text-[18px] font-[500] dark:text-white">
-            Kamu belum menyelesaikan matakuliah
+            Kamu belum memiliki nilai
           </p>
         </div>
       ) : (

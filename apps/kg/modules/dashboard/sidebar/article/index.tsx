@@ -46,7 +46,7 @@ export const ArticleSection: FC = (): ReactElement => {
           {articles?.map((article, i) => (
             <SwiperSlide key={i}>
               <Link href={`/sekilas-ilmu/${article?.slug}`} key={i}>
-                <div className="p-4 flex flex-col shadow-md bg-white rounded-lg">
+                <div className="flex flex-col shadow-md bg-white rounded-lg">
                   <div className="block w-full h-[200px] bg-neutral-100">
                     <Image
                       width={0}

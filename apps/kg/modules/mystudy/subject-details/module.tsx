@@ -50,6 +50,7 @@ export const SubjectDetailsModule: FC<{
       </div>
 
       <div className="flex flex-col gap-[25px] select-none">
+        {overview?.link &&  (
         <div className="flex flex-col">
           <div className="bg-white rounded-lg">
             <button
@@ -73,6 +74,7 @@ export const SubjectDetailsModule: FC<{
             )}
           </div>
         </div>
+        )}
         {dataSessions?.map((session: TDataSession, index: number) => (
           <SessionSection
             key={index}

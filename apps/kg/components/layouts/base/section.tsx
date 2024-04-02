@@ -170,7 +170,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         },
         {
           name: 'Part-Time',
-          link: '',
+          link: '/program/part-time',
           icon: <PartTimeIcon />,
         },
         {
@@ -180,7 +180,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         },
         {
           name: 'Magang',
-          link: '',
+          link: '/program/magang',
           icon: <MagangIcon />,
         },
       ],

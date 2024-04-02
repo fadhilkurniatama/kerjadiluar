@@ -1,24 +1,24 @@
 'use client';
 
+import { Button } from '@kampus-gratis/components/atoms';
 import Image from 'next/image';
 import { Fragment, ReactElement, useEffect, useMemo, useState } from 'react';
-import YouTube, { YouTubeProps, YouTubePlayer } from 'react-youtube';
-import { ModuleButton } from '../components/button';
+import { BsFillPlayCircleFill } from 'react-icons/bs';
+import YouTube, { YouTubePlayer, YouTubeProps } from 'react-youtube';
 import {
+  useConfirmModul,
   useGetModuleContentById,
   usePopupConfirmModul,
   useWatchedVideoSubmitById,
 } from '../../../../hooks/mystudy/module/hook';
-import { useConfirmModul } from '../../../../hooks/mystudy/module/hook';
-import Play from '../../../../public/images/mystudy/module/button-play.svg';
+import DoneIcon from '../../../../public/images/mystudy/module/done-icon.svg';
 import Document from '../../../../public/images/mystudy/module/iconDoc.svg';
 import {
   TModuleContentItem,
   TVideoItem,
 } from '../../../../types/module-content';
-import { Button } from '@kampus-gratis/components/atoms';
+import { ModuleButton } from '../components/button';
 import { ModulePopup } from './pop-up';
-import DoneIcon from '../../../../public/images/mystudy/module/done-icon.svg';
 
 export const ModuleContentModule = ({ dataParams }: any): ReactElement => {
   const paramsModuleId = dataParams.moduleContentId;
@@ -92,11 +92,11 @@ export const ModuleContentModule = ({ dataParams }: any): ReactElement => {
     <Fragment>
       <ModulePopup moduleId={dataModuleContents?.id as string} />
       {dataModuleContents && (
-        <div className="flex flex-col h-full w-full items-center px-4 lg:px-24 mb-10 max-w-[1440px] mx-auto">
+        <div className="flex flex-col h-full w-full items-center px-4 lg:px-8 mb-10 max-w-[1440px] mx-auto">
           <h1 className="mx-auto lg:text-3xl text-lg font-bold my-10">
             {dataModuleContents?.title}
           </h1>
-          <div className="flex lg:flex-row flex-col w-full h-full gap-8 lg:gap-16">
+          <div className="flex xl:flex-row flex-col w-full h-full gap-8 xl:gap-16">
             <section className="flex w-full">
               <div className="flex flex-col w-full h-auto gap-4 justify-center items-center">
                 <YouTube
@@ -109,14 +109,18 @@ export const ModuleContentModule = ({ dataParams }: any): ReactElement => {
                 <div className="shadow-lg rounded-lg p-5 lg:p-10 w-full h-full mt-3 md:mt-6 lg:mt-0">
                   <h1 className="font-bold text-xl">{videoItem?.title}</h1>
                   <div className="w-full border-t rounded-lg border-gray-300 my-4"></div>
-                  <p className="text-gray-500">{videoItem?.desc}</p>
+                  <p className="text-gray-500">
+                    {!videoItem?.desc || videoItem?.desc === '-'
+                      ? 'Tidak ada deskripsi'
+                      : videoItem?.desc}
+                  </p>
                 </div>
               </div>
             </section>
             <section className="flex flex-col w-full shadow-lg rounded-lg p-6">
               <section className="flex flex-col">
-                <h1 className="font-bold text-xl">Video Lainnya</h1>
-                <div className="flex flex-row lg:flex-col gap-y-4 pt-6 pb-4">
+                <h1 className="font-bold text-xl">Video</h1>
+                <div className="flex flex-col gap-y-2 pt-6 pb-4">
                   {idVideoGroup?.map((video, index) => (
                     <button
                       key={index}
@@ -128,42 +132,52 @@ export const ModuleContentModule = ({ dataParams }: any): ReactElement => {
                           youtubeId: video.youtubeId,
                         })
                       }
-                      className="w-full flex justify-between items-center gap-4 lg:gap-0"
+                      className={`w-full py-2 px-3 rounded-md shadow-sm
+                      ${
+                        video?.id === videoItem?.id
+                          ? `border-2 border-blue-base text-blue-base`
+                          : `bg-white text-gray-400 hover:bg-gray-100 hover:text-gray-500 `
+                      }
+                      `}
                     >
-                      <div className="flex items-center gap-x-2">
-                        <Image src={Play} alt="icon" />
-                        <p className="font-semibold text-start text-sm md:text-lg lg:text-base">
+                      <div className="flex items-center gap-x-3">
+                        <BsFillPlayCircleFill
+                          size={36}
+                          className="text-success-base py-1"
+                        />
+                        <p className="font-semibold text-start text-sm">
                           {video.title}
                         </p>
                       </div>
-                      {video?.id === videoItem?.id && (
-                        <div className="bg-neutral-base md:py-2 md:px-3 py-1 px-2 rounded-lg">
-                          <p className="text-white text-xs font-semibold">
-                            Sedang dibuka
-                          </p>
-                        </div>
-                      )}
                     </button>
                   ))}
                 </div>
               </section>
               <div className="w-full border-t rounded-lg border-gray-300 my-6"></div>
               <section className="flex flex-col">
-                <h1 className="font-bold text-xl">Dokumen Lainnya</h1>
+                <h1 className="font-bold text-xl">Dokumen</h1>
                 <div className="flex flex-col gap-y-4 pt-6 pb-4">
-                  {dataModuleContents.module_moduleDocuments.map((doc, i) => (
-                    <Button
-                      key={i}
-                      type="button"
-                      href={doc?.document_file}
-                      className="flex items-center gap-x-2"
-                    >
-                      <Image src={Document} alt="icon" />
-                      <p className="font-semibold text-start text-sm md:text-lg lg:text-base">
-                        {doc?.title}
-                      </p>
-                    </Button>
-                  ))}
+                  {dataModuleContents.module_moduleDocuments.length === 0 ? (
+                    <p className="text-gray-500">Tidak ada dokumen</p>
+                  ) : (
+                    <>
+                      {dataModuleContents.module_moduleDocuments.map(
+                        (doc, i) => (
+                          <Button
+                            key={i}
+                            type="button"
+                            href={doc?.document_file}
+                            className="flex items-center gap-x-2"
+                          >
+                            <Image src={Document} alt="icon" />
+                            <p className="font-semibold text-start text-sm md:text-lg lg:text-base">
+                              {doc?.title}
+                            </p>
+                          </Button>
+                        )
+                      )}
+                    </>
+                  )}
                 </div>
               </section>
               <div className="w-fit lg:mt-16 md:mt-10 mt-7 mb-5 mx-auto">
@@ -177,7 +191,7 @@ export const ModuleContentModule = ({ dataParams }: any): ReactElement => {
                 ) : (
                   <ModuleButton
                     className="px-3"
-                    color={getConfirmModul ? 'gray' : 'blue'}
+                    color={'blue'}
                     text="Selesaikan Modul"
                     size="regular"
                     onClick={() => setPopupStatus(true)}

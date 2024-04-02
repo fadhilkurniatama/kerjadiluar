@@ -1,13 +1,15 @@
 'use client';
-import { FC, ReactElement, useRef } from 'react';
-import { usePopupConfirmModul } from '../../../../../hooks/mystudy/module/hook';
-import { useConfirmModul } from '../../../../../hooks/mystudy/module/hook';
 import { PopupModal } from '@kampus-gratis/components/molecules';
-import { ModuleButton } from '../../components/button';
-import { useSubmitModuleResumeById } from '../../../../../hooks/mystudy/module/hook';
-import { TModuleResumePayload } from '../../../../../types/module-content';
-import { toast } from 'react-toastify';
+import { FC, ReactElement, useRef } from 'react';
+import { toast } from 'react-hot-toast';
 import 'react-toastify/dist/ReactToastify.css';
+import {
+  useConfirmModul,
+  usePopupConfirmModul,
+  useSubmitModuleResumeById,
+} from '../../../../../hooks/mystudy/module/hook';
+import { TModuleResumePayload } from '../../../../../types/module-content';
+import { ModuleButton } from '../../components/button';
 
 export const ModulePopup: FC<{ moduleId: string }> = ({
   moduleId,
@@ -24,28 +26,12 @@ export const ModulePopup: FC<{ moduleId: string }> = ({
     };
     mutate(payload, {
       onSuccess: () => {
-        toast.success('Selamat! Kamu Berhasil Menyelesaikan Modul', {
-          position: 'top-right',
-          autoClose: 5000,
-          hideProgressBar: false,
-          closeOnClick: true,
-          pauseOnHover: true,
-          draggable: true,
-          progress: undefined,
-          theme: 'light',
-        });
+        toast.success('Selamat! Kamu Berhasil Menyelesaikan Modul');
       },
       onError: (error) => {
-        toast.error(error?.response?.data?.message, {
-          position: 'top-right',
-          autoClose: 5000,
-          hideProgressBar: false,
-          closeOnClick: true,
-          pauseOnHover: true,
-          draggable: true,
-          theme: 'light',
-          progress: undefined,
-        });
+        toast.error(
+          'Kamu harus menonton semua video hingga selesai untuk menyelesaikan modul'
+        );
       },
     });
     setPopupStatus(false);
@@ -58,8 +44,8 @@ export const ModulePopup: FC<{ moduleId: string }> = ({
       lookup={getPopupStatus}
       className="!h-60 !w-[100%] text-md"
     >
-      <h1 className="flex p-4 pt-2 rounded-md bg-yellow-400 text-white w-full">
-        Apa Pelajaran yang kamu pelajari hari ini?
+      <h1 className="flex p-4 rounded-md bg-orange-base text-white w-full font-semibold">
+        Materi apa yang kamu pelajari dari modul ini?
       </h1>
       <div className="shadow flex justify-start p-2 w-full my-3">
         <input
@@ -69,15 +55,15 @@ export const ModulePopup: FC<{ moduleId: string }> = ({
           placeholder="Tulis materi yang kamu dapat disini..."
         />
       </div>
-      <p className="text-gray-400 lg:text-lg text-sm">
+      <p className="text-gray-400 text-sm">
         Materi kamu akan di-review oleh dosen atau pembimbing kamu. Pastikan
         kamu mengisi dengan sesuai!
       </p>
-      <div className="p-4 flex w-full justify-end items-end">
+      <div className="py-4 flex w-full justify-end items-end">
         <ModuleButton
           onClick={onSendHandler}
           text="Kirim"
-          color="yellow"
+          color="blue"
           size="base"
           disabled={false}
         />

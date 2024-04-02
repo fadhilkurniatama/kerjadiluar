@@ -1,9 +1,9 @@
 import { BreadCrumb } from '@kampus-gratis/components/atoms';
 import { Metadata } from 'next';
 import { ReactElement } from 'react';
+import FooterCredit from '../../../../../../../../components/footer/footer-credit/footer-credit';
 import { BaseLayout } from '../../../../../../../../components/layouts/base/section';
 import { ModuleContentModule } from '../../../../../../../../modules/mystudy/module/module-content/module';
-import FooterCredit from '../../../../../../../../components/footer/footer-credit/footer-credit';
 
 type Tparams = {
   params: {
@@ -59,7 +59,9 @@ const MyStudyModulePage = ({ params }: Tparams): ReactElement => {
       link: `/studi-ku/${subjectName}/${subjectId}/${module}/${sessionId}`,
     },
     {
-      name: decodeURIComponent(content.replace(/\+/g, ' ')),
+      name: decodeURIComponent(
+        content.replace(/\+/g, ' ').substring(0, 21) + '...'
+      ),
       link: `/studi-ku/${subjectName}/${subjectId}/${module}/${sessionId}/${content}/${moduleContentId}`,
     },
   ];

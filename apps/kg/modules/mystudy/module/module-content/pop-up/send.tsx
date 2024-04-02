@@ -44,8 +44,8 @@ export const ModulePopup: FC<{ moduleId: string }> = ({
       lookup={getPopupStatus}
       className="!h-60 !w-[100%] text-md"
     >
-      <h1 className="flex p-4 pt-2 rounded-md bg-yellow-400 text-white w-full">
-        Apa Pelajaran yang kamu pelajari hari ini?
+      <h1 className="flex p-4 rounded-md bg-orange-base text-white w-full font-semibold">
+        Materi apa yang kamu pelajari dari modul ini?
       </h1>
       <div className="shadow flex justify-start p-2 w-full my-3">
         <input
@@ -55,15 +55,15 @@ export const ModulePopup: FC<{ moduleId: string }> = ({
           placeholder="Tulis materi yang kamu dapat disini..."
         />
       </div>
-      <p className="text-gray-400 lg:text-base text-sm">
+      <p className="text-gray-400 text-sm">
         Materi kamu akan di-review oleh dosen atau pembimbing kamu. Pastikan
         kamu mengisi dengan sesuai!
       </p>
-      <div className="p-4 flex w-full justify-end items-end">
+      <div className="py-4 flex w-full justify-end items-end">
         <ModuleButton
           onClick={onSendHandler}
           text="Kirim"
-          color="yellow"
+          color="blue"
           size="base"
           disabled={false}
         />

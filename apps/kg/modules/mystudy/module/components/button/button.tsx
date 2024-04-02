@@ -27,7 +27,7 @@ export const ModuleButton: FC<ButtonProps> = ({
     regular: `w-full h-[42px] lg:w-[328px] lg:h-[56px] text-[16px] font-medium ${
       WFull && '!lg:w-full'
     }`,
-    base: `w-full h-[27px] lg:w-[160px] lg:h-[48px] text-[16px] font-medium ${
+    base: `w-full h-[42px] lg:w-[160px] lg:h-[48px] text-[16px] font-medium ${
       WFull && '!lg:w-full'
     }`,
     small: `w-full h-[12px] lg:w-[98px] lg:h-[36px] text-[14px] font-normal ${

@@ -12,7 +12,7 @@ export default function PartTimeModules() {
               Kerja
               <span className="text-orange-base"> Part Time</span>
             </h1>
-            <div className="w-full flex gap-8 mt-8 items-center">
+            <div className="w-full flex flex-col md:flex-row gap-8 mt-8 items-center">
               <div className="rounded-2xl shadow-lg p-8 w-full space-y-4 font-[500] text-base">
                 <p className="text-blue-base font-bold text-lg">
                   Apa itu Kerja

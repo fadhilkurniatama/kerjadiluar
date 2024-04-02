@@ -1,9 +1,8 @@
 'use client';
 
-import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { SessionProvider } from 'next-auth/react';
-import React, { Suspense } from 'react';
+import React from 'react';
 import { Toaster } from 'react-hot-toast';
 import { RecoilEnv, RecoilRoot } from 'recoil';
 
@@ -22,7 +21,7 @@ function Provider({ children }: { children: React.ReactNode }) {
       <SessionProvider>
         <RecoilRoot>
           <Toaster position="top-center" reverseOrder={true} />
-          <Suspense fallback={<LoadingSpinner />}>{children}</Suspense>
+          {children}
         </RecoilRoot>
       </SessionProvider>
     </QueryClientProvider>

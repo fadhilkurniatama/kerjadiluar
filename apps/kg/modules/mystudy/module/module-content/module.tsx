@@ -92,7 +92,7 @@ export const ModuleContentModule = ({ dataParams }: any): ReactElement => {
     <Fragment>
       <ModulePopup moduleId={dataModuleContents?.id as string} />
       {dataModuleContents && (
-        <div className="flex flex-col h-full w-full items-center px-4 lg:px-24 mb-10 max-w-[1440px] mx-auto">
+        <div className="flex flex-col h-full w-full items-center px-4 lg:px-8 mb-10 max-w-[1440px] mx-auto">
           <h1 className="mx-auto lg:text-3xl text-lg font-bold my-10">
             {dataModuleContents?.title}
           </h1>
@@ -120,7 +120,7 @@ export const ModuleContentModule = ({ dataParams }: any): ReactElement => {
             <section className="flex flex-col w-full shadow-lg rounded-lg p-6">
               <section className="flex flex-col">
                 <h1 className="font-bold text-xl">Video</h1>
-                <div className="flex flex-row lg:flex-col gap-y-2 pt-6 pb-4">
+                <div className="flex flex-col gap-y-2 pt-6 pb-4">
                   {idVideoGroup?.map((video, index) => (
                     <button
                       key={index}

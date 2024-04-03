@@ -20,6 +20,8 @@ export const QuizModule = () => {
 
   const quizList: TQuizData = data?.data;
 
+  console.log(quizList);
+
   if (isLoading) {
     return <LoadingSpinner />;
   }
@@ -65,11 +67,8 @@ export const QuizModule = () => {
                   </span>
                 </p>
                 <div className="flex gap-3">
-                  <div className="flex gap-2 text-black px-4 py-2 my-[10px] text-[12px] rounded-[5px] bg-success-100 items-center">
-                    <MdOutlineAccessTimeFilled
-                      className="text-success-500"
-                      size={18}
-                    />
+                  <div className="flex gap-2 text-white px-4 py-2 my-[10px] text-[12px] rounded-[5px] bg-blue-base items-center font-semibold">
+                    <MdOutlineAccessTimeFilled size={16} />
                     <p>{quiz?.duration} Menit</p>
                   </div>
                 </div>

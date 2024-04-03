@@ -2,7 +2,12 @@
 
 import { ArcElement, Chart as ChartJS, Legend, Tooltip } from 'chart.js';
 import Link from 'next/link';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import {
+  useParams,
+  usePathname,
+  useRouter,
+  useSearchParams,
+} from 'next/navigation';
 import { FC, ReactElement } from 'react';
 import { Doughnut } from 'react-chartjs-2';
 import { useGetQuizScoreById } from '../../../../hooks/mystudy/quiz/hook';
@@ -15,6 +20,7 @@ type Props = {
 };
 
 export const QuizScoreModule: FC<Props> = ({ id }): ReactElement => {
+  const params = useParams();
   const router = useRouter();
   const { data: quizScoreData, isLoading } = useGetQuizScoreById(id);
   // console.log(quizScoreData);
@@ -70,10 +76,10 @@ export const QuizScoreModule: FC<Props> = ({ id }): ReactElement => {
   };
 
   return (
-    <div className="px-6 md:px-8 lg:px-16 xl:px-40 py-14 w-full flex flex-col  min-h-screen">
+    <div className="px-6 md:px-8 lg:px-16 xl:px-40 py-14 w-full flex flex-col">
       {quizScoreData && (
         <>
-          <section className="bg-primary-600-500 w-full py-14 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-20 items-center justify-center">
+          <section className="w-full py-14 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-20 items-center justify-center">
             <div className="w-full h-64 relative flex items-center justify-center">
               <div className="absolute rounded-full border-8 border-neutral-200/70">
                 <Doughnut data={data} options={options} className="p-4" />
@@ -85,45 +91,49 @@ export const QuizScoreModule: FC<Props> = ({ id }): ReactElement => {
                 <p className="text-xl text-neutral-800">Point</p>
               </div>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 w-full gap-6 ">
-              <DetailCard
-                type="trueAnswer"
-                value={dataQuizScores?.right || 0}
-              />
-              <DetailCard
-                type="falseAnswer"
-                value={dataQuizScores?.wrong || 0}
-              />
-              <DetailCard type="timeFinished" value={timeElapsed || 0} />
-              <DetailCard
-                type="totalQuestions"
-                value={dataQuizScores?.total_question || 0}
-              />
-            </div>
-          </section>
-          <section className=" w-full flex justify-center gap-y-5 lg:justify-end mt-10 flex-wrap lg:flex-nowrap gap-x-5 ">
-            <div className="w-full lg:w-80 ">
-              <Link href={`${riwayatPath}?total_question=${totalQuestion}`}>
-                <button
-                  type="button"
-                  className="text-primary-500 border-2 border-primary-500 bg-white hover:bg-neutral-50 w-full h-12 rounded-md shadow-sm font-bold transition-colors ease-out duration-300"
-                >
-                  Riwayat Quiz
-                </button>
-              </Link>
-            </div>
-            {dataQuizScores?.remaining_attempt > 0 && (
-              <div className="w-full lg:w-80 ">
-                <Link href={`${mulaiPath}?total_question=${totalQuestion}`}>
-                  <button
-                    type="button"
-                    className="bg-primary-500 border-2 border-primary-500 text-white hover:bg-primary-600  w-full h-12 rounded-md shadow-sm font-bold  transition-colors ease-out duration-300"
-                  >
-                    Coba Kembali (Sisa {dataQuizScores?.remaining_attempt})
-                  </button>
-                </Link>
+            <div className="flex justify-between flex-col">
+              <div className="grid grid-cols-1 md:grid-cols-2 w-full gap-4 ">
+                <DetailCard
+                  type="trueAnswer"
+                  value={dataQuizScores?.right || 0}
+                />
+                <DetailCard
+                  type="falseAnswer"
+                  value={dataQuizScores?.wrong || 0}
+                />
+                <DetailCard type="timeFinished" value={timeElapsed || 0} />
+                <DetailCard
+                  type="totalQuestions"
+                  value={dataQuizScores?.total_question || 0}
+                />
               </div>
-            )}
+              <div className=" w-full flex justify-center gap-y-3 lg:justify-end mt-10 flex-wrap gap-x-2">
+                <div className="w-full">
+                  <Link href={`${riwayatPath}?total_question=${totalQuestion}`}>
+                    <button
+                      type="button"
+                      className="text-primary-500 border-2 border-primary-500 bg-white hover:bg-neutral-50 w-full h-12 rounded-md shadow-sm font-bold transition-colors ease-out duration-300"
+                    >
+                      Riwayat Quiz
+                    </button>
+                  </Link>
+                </div>
+                {dataQuizScores?.remaining_attempt > 0 && (
+                  <div className="w-full ">
+                    <Link
+                      href={`/studi-ku/${params.subjectName}/${params.subjectId}/kuis/${params.sessionId}/${id}`}
+                    >
+                      <button
+                        type="button"
+                        className="bg-primary-500 border-2 border-primary-500 text-white hover:bg-primary-600  w-full h-12 rounded-md shadow-sm font-bold  transition-colors ease-out duration-300"
+                      >
+                        Coba Kembali (Sisa {dataQuizScores?.remaining_attempt})
+                      </button>
+                    </Link>
+                  </div>
+                )}
+              </div>
+            </div>
           </section>
         </>
       )}

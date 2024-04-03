@@ -38,8 +38,8 @@ export const LayoutScoreQuiz = ({ params }: TParams) => {
 
   return (
     <>
-      <BreadCrumb bgColor="bg-neutral-50" items={scoreQuizBreadCrumb} />
-      <div className="bg-neutral-50 pb-8 px-8 md:px-14  lg:px-16 ">
+      <BreadCrumb items={scoreQuizBreadCrumb} />
+      <div className="pb-16 px-8 md:px-14 lg:px-16">
         <div className="max-w-[1440px] mx-auto h-[calc(100vh-190px)]">
           <QuizScoreModule id={params.quizId} />
         </div>

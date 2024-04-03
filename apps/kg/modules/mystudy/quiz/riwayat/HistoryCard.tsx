@@ -52,8 +52,9 @@ export const HistoryCard: FC<{
         <div className="font-bold">
           <h1>Percobaan {index + 1}</h1>
         </div>
-        <div className="text-xs">
+        <div className="text-xs flex gap-2">
           <p className="mb-1">{dateFormatted}</p>
+          <p>-</p>
           <p className="lg:text-end">{timeFormatted}</p>
         </div>
       </section>
@@ -63,8 +64,8 @@ export const HistoryCard: FC<{
           className="flex flex-col w-full h-auto lg:w-28 py-2 lg:py-0 mb-2 lg:mb-0 items-center justify-center rounded-md hover:bg-neutral-200/80 transition-colors ease-in duration-300"
         >
           <button>
-            <h1 className="text-3xl font-bold">{dataQuizHistory.score}</h1>
-            <p>
+            <h1 className="text-4xl font-bold">{dataQuizHistory.score}</h1>
+            <p className="text-xs">
               {dataQuizHistory.status === 'FINISHED' ? 'Lulus' : 'Tidak Lulus'}
             </p>
           </button>

@@ -1,9 +1,9 @@
 'use client';
 
 import { Dialog, Transition } from '@headlessui/react';
-import { useRemainingTimeQuiz } from '../../../../hooks/mystudy/quiz/hook';
 import { FC, Fragment } from 'react';
 import { BsExclamationCircleFill } from 'react-icons/bs';
+import { useRemainingTimeQuiz } from '../../../../hooks/mystudy/quiz/hook';
 import { TMyModal } from '../../../../types/quiz';
 
 export const PopUpSubmit: FC<TMyModal> = ({
@@ -53,33 +53,31 @@ export const PopUpSubmit: FC<TMyModal> = ({
                 leaveTo="opacity-0 scale-95"
               >
                 <Dialog.Panel className="w-full sm:min-w-[600px] max-w-md transform overflow-hidden rounded-2xl bg-white p-6 text-center align-middle shadow-xl transition-all flex justify-center items-center flex-col">
-                  <BsExclamationCircleFill className="h-8 w-8 text-yellow-500 mx-auto mb-3" />
-                  <Dialog.Title
-                    as="h3"
-                    className="text-lg font-medium leading-6 text-gray-900 mb-3"
-                  >
-                    Kirim
-                  </Dialog.Title>
-                  <div className="text-red-700 bg-red-200 flex gap-2 w-fit py-3 px-5 rounded-lg text-sm items-center">
+                  <div className="py-8">
+                    <BsExclamationCircleFill
+                      className="text-yellow-500 mx-auto"
+                      size={72}
+                    />
+                    <p className="text-lg mt-3">
+                      Apakah kamu yakin ingin menyelesaikan quiz ini?
+                    </p>
+                    {/* <div className="text-red-700 bg-red-200 flex gap-2 w-fit py-3 px-5 rounded-lg text-sm items-center">
                     <BsExclamationCircleFill className="text-red-700 w-5 h-5" />{' '}
-                    Sisa Waktu:
-                    {formatTime(getRemainingTime - 1)}
+                    Sisa Waktu {formatTime(getRemainingTime - 1)}
+                  </div> */}
                   </div>
-                  <p className="text-lg  mt-3">
-                    Kamu akan menyelesaikan quiz ini. Apakah kamu yakin?{' '}
-                  </p>
                   <div className="flex gap-3 justify-center w-full mt-3">
                     <button
                       type="button"
                       onClick={closeModal}
-                      className="w-[250px] text-primary-500 px-5 py-1 bg-white rounded-lg border-2 border-primary-500 border-solid"
+                      className="w-[250px] text-primary-500 px-5 py-2 bg-white rounded-lg border-2 border-primary-500 border-solid"
                     >
                       Batal
                     </button>
                     <button
                       type="button"
                       onClick={handleClickSubmit}
-                      className="w-[250px] text-white px-5 py-1 bg-primary-500 rounded-lg border-2 border-transparent border-solid"
+                      className="w-[250px] text-white px-5 py-2 bg-primary-500 rounded-lg border-2 border-transparent border-solid"
                     >
                       Yakin
                     </button>

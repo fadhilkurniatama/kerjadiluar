@@ -36,7 +36,8 @@ export const ModuleMyStudyModule = ({
             <Link
               key={index}
               href={`${pathname}/${module?.title}/${module?.id}`}
-              className="relative flex auto p-4 m-2 lg:m-0 flex-col bg-white shadow-lg text-start rounded-lg"
+              className={`flex auto p-4 m-2 lg:m-0 flex-col shadow-lg text-start rounded-lg 
+              `}
             >
               <div className="flex flex-col p-4">
                 <h1 className="font-bold text-xl">{module?.title}</h1>

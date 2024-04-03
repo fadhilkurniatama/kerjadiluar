@@ -1,19 +1,18 @@
 'use client';
 
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { FC, useEffect, useState } from 'react';
-import MultipleChoiceQuestion from './MultipleChoiceQuestion';
-import QuestionNavigation from './QuestionNavigation';
-import QuestionList from './QuestionList';
-import { quizTempData } from '../../../../utils/quizFunction';
-import CountdownTimer from './CountDownTimer';
+import { toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 import {
   useGetQuizTakeById,
   useSubmitQuiz,
 } from '../../../../hooks/mystudy/quiz/hook';
+import CountdownTimer from './CountDownTimer';
+import MultipleChoiceQuestion from './MultipleChoiceQuestion';
 import { PopUpSubmit } from './PopUpSubmit';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+import QuestionList from './QuestionList';
+import QuestionNavigation from './QuestionNavigation';
 
 type TId = {
   id: string;
@@ -44,22 +43,6 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
 
     return emptyArray;
   });
-
-  useEffect(() => {
-    const fetchDataSequentially = async () => {
-      if (data?.data?.duration > 20) {
-        for (let i = 0; i < 3; i++) {
-          await refetch();
-          if (i < 2) {
-            // Wait for 5 seconds before the next fetch
-            await new Promise((resolve) => setTimeout(resolve, 5000));
-          }
-        }
-      }
-    };
-
-    fetchDataSequentially();
-  }, [data?.data?.duration, refetch]);
 
   useEffect(() => {
     // get selected answers from local storage if exists

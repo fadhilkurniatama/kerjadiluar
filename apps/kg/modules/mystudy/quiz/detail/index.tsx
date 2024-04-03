@@ -23,7 +23,7 @@ export const QuizDetailModule = () => {
 
   return (
     <div className="flex flex-col items-center gap-y-4 min-h-[calc(100vh-192px)] h-full mt-8">
-      <div className="flex flex-col items-center gap-y-[18px] text-center">
+      <div className="flex flex-col items-center gap-y-2">
         <h1 className="text-4xl font-semibold text-neutral-900">
           {quizDesc?.title}
         </h1>

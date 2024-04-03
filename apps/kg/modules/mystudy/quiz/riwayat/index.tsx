@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname, useSearchParams } from 'next/navigation';
+import { useParams, usePathname, useSearchParams } from 'next/navigation';
 import { FC, ReactElement } from 'react';
 import { useGetQuizHistoryById } from '../../../../hooks/mystudy/quiz/hook';
 import { TQuizHistoryData } from '../../../../types/quiz';
@@ -12,6 +12,7 @@ type Props = {
 };
 
 export const QuizHistoryModule: FC<Props> = ({ id }): ReactElement => {
+  const params = useParams();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
@@ -34,7 +35,7 @@ export const QuizHistoryModule: FC<Props> = ({ id }): ReactElement => {
       </section>
       <div className="w-full flex justify-center mt-9">
         <Link
-          href={`${prevPath}?total_question=${totalQuestion}`}
+          href={`/studi-ku/${params.subjectName}/${params.subjectId}/kuis/${params.sessionId}/${id}`}
           className="w-full md:w-1/4 mx-auto"
         >
           {data?.data?.remaining_attempt > 0 && (

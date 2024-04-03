@@ -135,7 +135,7 @@ export const ModuleContentModule = ({ dataParams }: any): ReactElement => {
                       className={`w-full py-2 px-3 rounded-md shadow-sm
                       ${
                         video?.id === videoItem?.id
-                          ? `border-2 border-blue-base text-blue-base`
+                          ? `bg-blue-base text-white`
                           : `bg-white text-gray-400 hover:bg-gray-100 hover:text-gray-500 `
                       }
                       `}

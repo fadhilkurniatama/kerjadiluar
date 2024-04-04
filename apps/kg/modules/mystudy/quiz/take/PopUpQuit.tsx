@@ -1,15 +1,15 @@
 'use client';
 
 import { Dialog, Transition } from '@headlessui/react';
+import { Button } from '@kampus-gratis/components/atoms';
+import Image from 'next/image';
+import Link from 'next/link';
+import { FC, Fragment } from 'react';
+import { BsExclamationCircleFill } from 'react-icons/bs';
 import {
   useQuizQuitPopup,
   useRemainingTimeQuiz,
 } from '../../../../hooks/mystudy/quiz/hook';
-import { FC, Fragment } from 'react';
-import { BsExclamationCircleFill } from 'react-icons/bs';
-import Image from 'next/image';
-import { Button } from '@kampus-gratis/components/atoms';
-import Link from 'next/link';
 
 export const PopUpQuit: FC = () => {
   const { getQuizQuitPopup, setQuizQuitPopup } = useQuizQuitPopup();

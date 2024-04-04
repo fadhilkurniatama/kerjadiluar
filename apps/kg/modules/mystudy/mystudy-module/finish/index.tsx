@@ -1,10 +1,9 @@
 import Image from 'next/image';
-import React from 'react';
 import OrangBingungIcon from '../../../../public/images/mystudy/mystudy-module/orang-bingung.svg';
 const FinishModule = () => {
   return (
     <div className="w-full min-h-[calc(100vh-343px)] flex items-center justify-center">
-      <div className="w-fitp-1 lg:p-4 bg-white dark:bg-gray-600 mb-10">
+      <div className="w-fit p-1 lg:p-4 bg-white dark:bg-gray-600 mb-10">
         <Image
           src={OrangBingungIcon}
           alt="simulasi-null"
@@ -12,9 +11,10 @@ const FinishModule = () => {
             width: 'auto',
             height: 'auto',
           }}
+          className="mx-auto"
         />
-        <h1 className="text-xl font-bold text-center">
-          Tidak Ada Data Mata Kuliah Selesai
+        <h1 className="text-center">
+          Kamu belum menyelesaikan Bootcamp atau Mata Kuliah apapun.
         </h1>
       </div>
     </div>

@@ -1,9 +1,9 @@
-import { FC, ReactElement, useState } from 'react';
-import Image from 'next/image';
 import { Card } from '@kampus-gratis/components/molecules';
-import { TDataSubject } from '../../../../types/mystudy-module';
-import OrangBingungIcon from '../../../../public/images/mystudy/mystudy-module/orang-bingung.svg';
+import Image from 'next/image';
+import { FC, ReactElement, useState } from 'react';
 import Search from '../../../../assets/drill-simulasi/search.svg';
+import OrangBingungIcon from '../../../../public/images/mystudy/mystudy-module/orang-bingung.svg';
+import { TDataSubject } from '../../../../types/mystudy-module';
 
 export const SubjectSection: FC<{ dataSubjectProps: Array<TDataSubject> }> = ({
   dataSubjectProps,
@@ -37,7 +37,7 @@ export const SubjectSection: FC<{ dataSubjectProps: Array<TDataSubject> }> = ({
             <input
               type={'text'}
               className="bg-transparent w-full focus:outline-none bg-[#F5F5F5]"
-              placeholder="Cari Matakuliah"
+              placeholder="Cari Bootcamp atau Mata Kuliah"
               onChange={(e) => handleInputChange(e)}
             />
           </div>

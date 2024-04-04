@@ -8,23 +8,27 @@ export type TuseMyStudyAssignmentItem = {
 // Service API
 
 export type TMyStudyAssignmentItem = {
-  assignment: TAssignment;
-  student_progress: TStudentProgress;
+  detail: TAssignmentDetail
+  assignment: TAssignmentDetail;
 };
 
-export type TAssignment = {
-  id: string;
-  assignment_documents: TAssignmentDocument[];
-  title: string;
-  desc: string;
-  duration_days: number;
-  session_assignment: TSessionAssignment;
-  timestamp_created: string;
+export type TAssignmentDetail = {
+  id: string
+  session_id: string
+  session_no: number
+  title: string
+  desc: string
+  duration_days: number
+  documents: TAssignmentDocument[]
+  progress: TStudentProgress
 };
 
 type TAssignmentDocument = {
-  document_url: string;
-  document_filename: string;
+  id: string
+  assignment_id: string
+  document_id: any
+  document_url: string
+  document_filename: string
 };
 
 type TSessionAssignment = {
@@ -43,14 +47,23 @@ type TTeacherSubject = {
 };
 
 export type TStudentProgress = {
-  status: string;
-  type: string;
-  score: number;
-  is_late: boolean;
-  assignment_answer: TAssignmentAnswer[] | null;
-  timestamp_taken: string;
-  timestamp_submitted: string;
-  deadline: string;
+  id: string
+  student_id: string
+  quiz_id: any
+  assignment_id: string
+  session_id: string
+  subject_id: string
+  status: string
+  type: string
+  score: any
+  is_late: boolean
+  timestamp_taken: string
+  timestamp_scored: any
+  timestamp_submitted: any
+  deadline: string
+  text: any
+  files: any[]
+  total_files: number
 };
 
 type TAssignmentAnswer = {
@@ -70,3 +83,60 @@ export type TMyStudyAssignmentSubmissionPayload = {
   id: string;
   req: TPayloadRequest;
 };
+
+
+// v2
+
+export type TListAssignmentResponse = TMetaResponseSingle<TListAssignmentItem>;
+
+export interface TListAssignmentItem {
+  detail: TAssignmentDetail
+  assignments: TListAssignment[]
+}
+
+export interface TAssignmentDetail {
+  subject_id: string
+  subject_name: string
+  session_id: string
+  session_no: number
+  session_type: string
+}
+
+export interface TListAssignment {
+  id: string
+  session_id: string
+  module_id: any
+  title: string
+  desc: string
+  duration_days: number
+  documents: TAssignmentDocumentItem[]
+  progress: TProgressAssignmentItem
+}
+
+export interface TAssignmentDocumentItem {
+  id: string
+  assignment_id: string
+  document_id: any
+  document_url: string
+  document_filename: string
+}
+
+export interface TProgressAssignmentItem {
+  id: string
+  is_late: boolean
+  student_id: string
+  session_id: string
+  subject_id: string
+  assignment_id: string
+  type: string
+  status: string
+  deadline: string
+  timestamp_taken: string
+  updated_at: string
+  created_at: string
+  module_id: any
+  score: any
+  timestamp_scored: any
+  timestamp_submitted: any
+  deleted_at: any
+}

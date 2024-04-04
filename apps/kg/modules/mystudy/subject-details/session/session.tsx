@@ -6,10 +6,14 @@ import { usePathname } from 'next/navigation';
 import { FC, ReactElement, useState } from 'react';
 import { BsQuestionCircle } from 'react-icons/bs';
 import { FaClipboardList, FaUserEdit } from 'react-icons/fa';
-import { IoChatboxEllipses, IoDocumentText } from 'react-icons/io5';
+import { FaCircleCheck } from 'react-icons/fa6';
+import {
+  IoChatboxEllipses,
+  IoCloseCircle,
+  IoDocumentText,
+} from 'react-icons/io5';
 import { MdArrowDropDown, MdMonitor } from 'react-icons/md';
 import { TbCloudSearch } from 'react-icons/tb';
-import imgDoneIcon from '../../../../public/images/mystudy/subject-details/done-icon.svg';
 import imgLockIcon from '../../../../public/images/mystudy/subject-details/lock-icon.svg';
 import { Overviewv2, TDataSession } from '../../../../types/subjectDetails';
 
@@ -22,13 +26,18 @@ export const SessionSection: FC<{
   const pathname = usePathname();
 
   function isProgressFinished(status: string) {
-    let isFinished = false;
+    let isFinished = '';
     session.progress.map((progress) => {
       if (
         progress.type.includes(status) &&
         progress.status.includes('FINISHED')
       ) {
-        isFinished = true;
+        isFinished = 'FINISHED';
+      } else if (
+        progress.type.includes(status) &&
+        progress.status.includes('FAILED')
+      ) {
+        isFinished = 'FAILED';
       }
     });
 
@@ -96,7 +105,7 @@ export const SessionSection: FC<{
             : 'bg-neutral-500 cursor-auto'
         }`}
       >
-        <p className="text-lg font-medium">
+        <p className="text-lg font-medium text-start">
           {index + 1}
           {'. '} {session.title}
         </p>
@@ -131,8 +140,12 @@ export const SessionSection: FC<{
                 </Link>
               </div>
               <div>
-                {isProgressFinished(item.type) && (
-                  <Image src={imgDoneIcon} alt="done" />
+                {isProgressFinished(item.type) === 'FINISHED' ? (
+                  <FaCircleCheck className="text-green-600 mr-0.5" size={20} />
+                ) : isProgressFinished(item.type) === 'FAILED' ? (
+                  <IoCloseCircle className="text-red-500" size={24} />
+                ) : (
+                  ''
                 )}
               </div>
             </div>

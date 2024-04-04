@@ -1,10 +1,10 @@
 'use client';
+import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 import Image from 'next/image';
 import { FC, ReactElement, useState } from 'react';
 import { MdArrowDropDown } from 'react-icons/md';
 import YouTube from 'react-youtube';
 import { useGetSubjectDetailsById } from '../../../hooks/mystudy/subject-detail/hook';
-import OrangBingungIcon from '../../../public/images/mystudy/mystudy-module/orang-bingung.svg';
 import { TDataSession } from '../../../types/subjectDetails';
 import { SessionSection } from './session';
 
@@ -12,7 +12,7 @@ export const SubjectDetailsModule: FC<{
   dataParams: { subjectName: string; subjectId: string };
 }> = ({ dataParams }): ReactElement => {
   const paramsId = dataParams.subjectId;
-  const { data } = useGetSubjectDetailsById(paramsId);
+  const { data, isLoading } = useGetSubjectDetailsById(paramsId);
 
   const [isOpen, setIsOpen] = useState('pendahuluan');
 
@@ -27,6 +27,10 @@ export const SubjectDetailsModule: FC<{
     /(?<=v=|v\/|vi\/|vi=|youtu\.be\/|\/v\/|\/embed\/|\/shorts\/|\/youtu.be\/|\/v=|\/e\/|\/u\/\w\/|\/embed\/|\/v\/|\/watch\?v=|youtube.com\/watch\?v=|youtu.be\/)([^#&?\n]*)/
   );
 
+  if (isLoading) {
+    return <LoadingSpinner />;
+  }
+
   return (
     <div className="mx-auto px-[7%] my-8 flex flex-col gap-y-10 max-w-[1440px] w-full">
       <div className="flex flex-col gap-y-[30px] items-center">
@@ -35,7 +39,7 @@ export const SubjectDetailsModule: FC<{
         </h3>
         <div className="w-full h-[253px]">
           <Image
-            src={thumbnailImg || OrangBingungIcon}
+            src={thumbnailImg}
             alt={`${dataSubjectDetails?.name}-image`}
             width={1170}
             height={250}
@@ -50,30 +54,30 @@ export const SubjectDetailsModule: FC<{
       </div>
 
       <div className="flex flex-col gap-[25px] select-none">
-        {overview?.link &&  (
-        <div className="flex flex-col">
-          <div className="bg-white rounded-lg">
-            <button
-              onClick={() =>
-                isOpen == '' ? setIsOpen(`pendahuluan`) : setIsOpen('')
-              }
-              className={`px-[30px] py-[14px] bg-primary-500 text-white flex justify-between items-center rounded-lg text-black cursor-pointer w-full`}
-            >
-              <p className="text-lg font-medium">Pendahuluan</p>
-              <MdArrowDropDown
-                className={`text-3xl relative ${isOpen ? 'rotate-180' : ''}`}
-              />
-            </button>
-            {isOpen === `pendahuluan` && (
-              <div className="w-[94%] mx-auto flex justify-center py-5">
-                <YouTube
-                  videoId={idYoutube?.[0]}
-                  iframeClassName="xl:w-[728px] md:w-[728px] xl:h-[398px] lg:h-[508px] w-[350px] h-[240px]"
+        {overview?.link && (
+          <div className="flex flex-col">
+            <div className="bg-white rounded-lg">
+              <button
+                onClick={() =>
+                  isOpen == '' ? setIsOpen(`pendahuluan`) : setIsOpen('')
+                }
+                className={`px-[30px] py-[14px] bg-primary-500 text-white flex justify-between items-center rounded-lg text-black cursor-pointer w-full`}
+              >
+                <p className="text-lg font-medium">Pendahuluan</p>
+                <MdArrowDropDown
+                  className={`text-3xl relative ${isOpen ? 'rotate-180' : ''}`}
                 />
-              </div>
-            )}
+              </button>
+              {isOpen === `pendahuluan` && (
+                <div className="w-[94%] mx-auto flex justify-center py-5">
+                  <YouTube
+                    videoId={idYoutube?.[0]}
+                    iframeClassName="xl:w-[728px] md:w-[728px] xl:h-[398px] lg:h-[508px] w-[350px] h-[240px]"
+                  />
+                </div>
+              )}
+            </div>
           </div>
-        </div>
         )}
         {dataSessions?.map((session: TDataSession, index: number) => (
           <SessionSection

@@ -24,18 +24,20 @@ export const ModulePopup: FC<{ moduleId: string }> = ({
       id: moduleId,
       req: { module_answer: inputRef.current?.value as string },
     };
+
+    console.log(payload);
+
     mutate(payload, {
       onSuccess: () => {
         toast.success('Selamat! Kamu Berhasil Menyelesaikan Modul');
+        setPopupStatus(false);
       },
       onError: (error) => {
         toast.error(
-          'Kamu harus menonton semua video hingga selesai untuk menyelesaikan modul'
+          error?.response?.data?.message || 'Gagal mengirimkan jawaban'
         );
       },
     });
-    setPopupStatus(false);
-    setConfirmModul(true);
   }
 
   return (

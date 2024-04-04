@@ -51,7 +51,7 @@ const OnProgressModule = ({ data }: Props) => {
             <input
               type={'text'}
               className="bg-transparent w-full focus:outline-none bg-[#F5F5F5]"
-              placeholder="Cari Matakuliah"
+              placeholder="Cari Bootcamp atau Mata Kuliah"
               onChange={(e) => handleInputChange(e)}
             />
           </div>

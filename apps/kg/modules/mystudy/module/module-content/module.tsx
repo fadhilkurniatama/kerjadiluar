@@ -4,6 +4,7 @@ import { Button } from '@kampus-gratis/components/atoms';
 import Image from 'next/image';
 import { Fragment, ReactElement, useEffect, useMemo, useState } from 'react';
 import { BsFillPlayCircleFill } from 'react-icons/bs';
+import { IoDocumentText } from 'react-icons/io5';
 import YouTube, { YouTubePlayer, YouTubeProps } from 'react-youtube';
 import {
   useConfirmModul,
@@ -12,7 +13,6 @@ import {
   useWatchedVideoSubmitById,
 } from '../../../../hooks/mystudy/module/hook';
 import DoneIcon from '../../../../public/images/mystudy/module/done-icon.svg';
-import Document from '../../../../public/images/mystudy/module/iconDoc.svg';
 import {
   TModuleContentItem,
   TVideoItem,
@@ -117,76 +117,75 @@ export const ModuleContentModule = ({ dataParams }: any): ReactElement => {
                 </div>
               </div>
             </section>
-            <section className="flex flex-col w-full shadow-lg rounded-lg p-6">
-              <section className="flex flex-col">
-                <h1 className="font-bold text-xl">Video</h1>
-                <div className="flex flex-col gap-y-2 pt-6 pb-4">
-                  {idVideoGroup?.map((video, index) => (
-                    <button
-                      key={index}
-                      onClick={() =>
-                        handleSidebarVideosClicked({
-                          title: video.title,
-                          id: video.id,
-                          desc: video.desc,
-                          youtubeId: video.youtubeId,
-                        })
-                      }
-                      className={`w-full py-2 px-3 rounded-md shadow-sm
+            <section className="flex flex-col w-full shadow-lg rounded-lg p-6 justify-between">
+              <div className="flex flex-col w-full">
+                <section className="flex flex-col">
+                  <h1 className="font-bold text-xl">Video</h1>
+                  <div className="flex flex-col gap-y-2 pt-6 pb-4">
+                    {idVideoGroup?.map((video, index) => (
+                      <button
+                        key={index}
+                        onClick={() =>
+                          handleSidebarVideosClicked({
+                            title: video.title,
+                            id: video.id,
+                            desc: video.desc,
+                            youtubeId: video.youtubeId,
+                          })
+                        }
+                        className={`w-full py-2 px-3 rounded-md shadow-sm 
                       ${
                         video?.id === videoItem?.id
-                          ? `border-2 border-blue-base text-blue-base`
-                          : `bg-white text-gray-400 hover:bg-gray-100 hover:text-gray-500 `
+                          ? `bg-blue-base text-white`
+                          : `bg-white text-gray-400 hover:bg-gray-100 hover:text-gray-500 border border-gray-100`
                       }
                       `}
-                    >
-                      <div className="flex items-center gap-x-3">
-                        <BsFillPlayCircleFill
-                          size={36}
-                          className="text-success-base py-1"
-                        />
-                        <p className="font-semibold text-start text-sm">
-                          {video.title}
-                        </p>
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              </section>
-              <div className="w-full border-t rounded-lg border-gray-300 my-6"></div>
-              <section className="flex flex-col">
-                <h1 className="font-bold text-xl">Dokumen</h1>
-                <div className="flex flex-col gap-y-4 pt-6 pb-4">
-                  {dataModuleContents.module_moduleDocuments.length === 0 ? (
-                    <p className="text-gray-500">Tidak ada dokumen</p>
-                  ) : (
-                    <>
-                      {dataModuleContents.module_moduleDocuments.map(
-                        (doc, i) => (
-                          <Button
-                            key={i}
-                            type="button"
-                            href={doc?.document_file}
-                            className="flex items-center gap-x-2"
-                          >
-                            <Image src={Document} alt="icon" />
-                            <p className="font-semibold text-start text-sm md:text-lg lg:text-base">
-                              {doc?.title}
-                            </p>
-                          </Button>
-                        )
-                      )}
-                    </>
-                  )}
-                </div>
-              </section>
+                      >
+                        <div className="flex items-center gap-x-3">
+                          <BsFillPlayCircleFill
+                            size={36}
+                            className="text-success-base py-1"
+                          />
+                          <p className="text-sm">{video.title}</p>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </section>
+                <div className="w-full border-t rounded-lg border-gray-300 my-6"></div>
+                <section className="flex flex-col">
+                  <h1 className="font-bold text-xl">Dokumen</h1>
+                  <div className="flex flex-col gap-y-4 pt-6 pb-4">
+                    {dataModuleContents.module_moduleDocuments.length === 0 ? (
+                      <p className="text-gray-500">Tidak ada dokumen</p>
+                    ) : (
+                      <>
+                        {dataModuleContents.module_moduleDocuments.map(
+                          (doc, i) => (
+                            <Button
+                              key={i}
+                              type="button"
+                              href={doc?.document_file}
+                              className="flex items-center text-gray-400 gap-x-2 w-full py-2 px-3 rounded-md shadow-sm border border-gray-100 hover:bg-gray-100 hover:text-gray-500"
+                            >
+                              <IoDocumentText
+                                size={36}
+                                className="text-red-base py-1"
+                              />
+                              <p className="text-sm">{doc?.title}</p>
+                            </Button>
+                          )
+                        )}
+                      </>
+                    )}
+                  </div>
+                </section>
+              </div>
               <div className="w-fit lg:mt-16 md:mt-10 mt-7 mb-5 mx-auto">
                 {dataModuleContents?.status === 'FINISHED' ? (
-                  <div className="flex gap-2 items-center">
+                  <div className="flex gap-2 items-center border border-green-300 bg-green-100 p-3 rounded-lg text-green-700">
                     <Image src={DoneIcon} alt="done-icon" />
-                    <h3 className="font-semibold lg:text-lg md:text-base text-sm">
-                      Kamu sudah menyelesaikan modul ini !
-                    </h3>
+                    <h3 className="">Kamu sudah menyelesaikan modul ini !</h3>
                   </div>
                 ) : (
                   <ModuleButton

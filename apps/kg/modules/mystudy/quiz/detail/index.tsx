@@ -23,7 +23,7 @@ export const QuizDetailModule = () => {
 
   return (
     <div className="flex flex-col items-center gap-y-4 min-h-[calc(100vh-192px)] h-full mt-8">
-      <div className="flex flex-col items-center gap-y-[18px] text-center">
+      <div className="flex flex-col items-center gap-y-2">
         <h1 className="text-4xl font-semibold text-neutral-900">
           {quizDesc?.title}
         </h1>
@@ -31,7 +31,7 @@ export const QuizDetailModule = () => {
           Pertemuan {data?.data?.session?.session_no}
         </p>
       </div>
-      <div className="flex flex-col md:flex-row min-h-[550px] items-center gap-11 text-neutral-900">
+      <div className="flex flex-col md:flex-row min-h-[550px] items-center gap-11 text-neutral-900 px-8">
         <div className="h-[220px] md:h-[550px] w-[220px] md:w-[550px] relative overflow-hidden">
           <Image
             src={'/images/mystudy/quiz-home-person.svg'}
@@ -59,9 +59,9 @@ export const QuizDetailModule = () => {
               mempunyai bobot Nilai{' '}
               <span className="font-bold">{quizDesc?.question_point} Poin</span>
             </p>
-            <p className="font-bold">
+            {/* <p className="font-bold">
               Syarat Nilai Kelulusan : {quizDesc?.last_score} Poin
-            </p>
+            </p> */}
             <p className="font-bold">
               Durasi Ujian : {quizDesc?.duration / 60} menit
             </p>

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useParams, usePathname } from 'next/navigation';
 import { ReactElement } from 'react';
 import { BsFillPlayCircleFill } from 'react-icons/bs';
-import { IoIosCheckmarkCircle } from 'react-icons/io';
+import { FaCheckCircle } from 'react-icons/fa';
 import { IoDocumentText } from 'react-icons/io5';
 import { useGetModuleById } from '../../../hooks/mystudy/module/hook';
 import { TModuleItem } from '../../../types/module-content';
@@ -40,7 +40,17 @@ export const ModuleMyStudyModule = ({
               `}
             >
               <div className="flex flex-col p-4">
-                <h1 className="font-bold text-xl">{module?.title}</h1>
+                <div className="flex w-full justify-between gap-4">
+                  <h1 className="font-bold text-xl">{module?.title}</h1>
+                  {module?.submitted && (
+                    <div className="h-fit bg-green-500 px-4 py-2 rounded-full uppercase text-xs text-white font-bold select-none flex items-center gap-1.5">
+                      <span>
+                        <FaCheckCircle size={14} />
+                      </span>
+                      FINISHED
+                    </div>
+                  )}
+                </div>
 
                 <p className="text-md flex flex-col md:flex-row gap-2 text-gray-600 py-4">
                   <span className="shrink-0">Pertemuan {sessionIndex}</span>
@@ -48,20 +58,14 @@ export const ModuleMyStudyModule = ({
                   <span className="text-gray-400">{module?.description}</span>
                 </p>
                 <div className="flex gap-3">
-                  <div className=" flex gap-2 text-white px-2 py-2 my-[10px] text-[12px] rounded-[5px] bg-blue-base items-center font-semibold">
+                  <div className=" flex gap-2 text-white px-4 py-2 my-[10px] text-[12px] rounded-full bg-blue-base items-center font-semibold">
                     <BsFillPlayCircleFill size={16} />
                     <p>{module?.total_videos} Video</p>
                   </div>
-                  <div className="flex gap-2 text-white px-2 py-2 my-[10px] text-[12px] rounded-[5px] bg-orange-base items-center font-semibold">
+                  <div className="flex gap-2 text-white px-4 py-2 my-[10px] text-[12px] rounded-full bg-orange-base items-center font-semibold">
                     <IoDocumentText size={16} />
                     <p>{module?.total_documents} Dokumen</p>
                   </div>
-                  {module?.submitted && (
-                    <div className="flex gap-2 text-white px-2 py-2 my-[10px] text-[12px] rounded-[5px] bg-green-500 items-center font-semibold">
-                      <IoIosCheckmarkCircle size={16} />
-                      <p>Sudah Mengumpulkan</p>
-                    </div>
-                  )}
                 </div>
               </div>
             </Link>

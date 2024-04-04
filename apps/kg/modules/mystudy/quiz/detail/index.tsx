@@ -31,7 +31,7 @@ export const QuizDetailModule = () => {
           Pertemuan {data?.data?.session?.session_no}
         </p>
       </div>
-      <div className="flex flex-col md:flex-row min-h-[550px] items-center gap-11 text-neutral-900">
+      <div className="flex flex-col md:flex-row min-h-[550px] items-center gap-11 text-neutral-900 px-8">
         <div className="h-[220px] md:h-[550px] w-[220px] md:w-[550px] relative overflow-hidden">
           <Image
             src={'/images/mystudy/quiz-home-person.svg'}

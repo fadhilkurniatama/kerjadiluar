@@ -2,6 +2,7 @@
 
 import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { TQuizData } from 'apps/kg/types/quiz';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useParams, usePathname } from 'next/navigation';
 import { FaCheckCircle } from 'react-icons/fa';
@@ -9,6 +10,7 @@ import { FaRegClock } from 'react-icons/fa6';
 import { IoCloseCircle } from 'react-icons/io5';
 import { MdOutlineAccessTimeFilled } from 'react-icons/md';
 import { useGetQuizList } from '../../../hooks/mystudy/quiz/hook';
+import OrangBingungIcon from '../../../public/images/mystudy/mystudy-module/orang-bingung.svg';
 
 export const QuizModule = () => {
   const { subjectId, sessionId } = useParams();
@@ -21,10 +23,27 @@ export const QuizModule = () => {
 
   const quizList: TQuizData = data?.data;
 
-  console.log(quizList);
-
   if (isLoading) {
     return <LoadingSpinner />;
+  }
+
+  if (quizList?.quizzes.length === 0) {
+    return (
+      <div className="w-full min-h-[calc(100vh-343px)] flex items-center justify-center">
+        <div className="w-fit p-1 lg:p-4 bg-white dark:bg-gray-600 mb-10">
+          <Image
+            src={OrangBingungIcon}
+            alt="simulasi-null"
+            style={{
+              width: 'auto',
+              height: 'auto',
+            }}
+            className="mx-auto"
+          />
+          <h1 className="text-center">Oops! Quiz ini belum tersedia.</h1>
+        </div>
+      </div>
+    );
   }
 
   return (

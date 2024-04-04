@@ -70,3 +70,60 @@ export type TMyStudyAssignmentSubmissionPayload = {
   id: string;
   req: TPayloadRequest;
 };
+
+
+// v2
+
+export type TListAssignmentResponse = TMetaResponseSingle<TListAssignmentItem>;
+
+export interface TListAssignmentItem {
+  detail: TAssignmentDetail
+  assignments: TListAssignment[]
+}
+
+export interface TAssignmentDetail {
+  subject_id: string
+  subject_name: string
+  session_id: string
+  session_no: number
+  session_type: string
+}
+
+export interface TListAssignment {
+  id: string
+  session_id: string
+  module_id: any
+  title: string
+  desc: string
+  duration_days: number
+  documents: TAssignmentDocumentItem[]
+  progress: TProgressAssignmentItem
+}
+
+export interface TAssignmentDocumentItem {
+  id: string
+  assignment_id: string
+  document_id: any
+  document_url: string
+  document_filename: string
+}
+
+export interface TProgressAssignmentItem {
+  id: string
+  is_late: boolean
+  student_id: string
+  session_id: string
+  subject_id: string
+  assignment_id: string
+  type: string
+  status: string
+  deadline: string
+  timestamp_taken: string
+  updated_at: string
+  created_at: string
+  module_id: any
+  score: any
+  timestamp_scored: any
+  timestamp_submitted: any
+  deleted_at: any
+}

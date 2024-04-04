@@ -105,7 +105,7 @@ export const SessionSection: FC<{
             : 'bg-neutral-500 cursor-auto'
         }`}
       >
-        <p className="text-lg font-medium">
+        <p className="text-lg font-medium text-start">
           {index + 1}
           {'. '} {session.title}
         </p>

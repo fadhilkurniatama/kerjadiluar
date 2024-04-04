@@ -10,12 +10,12 @@ export type TuseMyStudyAssignmentItem = {
 export type TMyStudyAssignmentItem = {
   detail: TAssignmentDetail
   assignment: TAssignmentDetail;
-  student_progress: TStudentProgress;
 };
 
 export type TAssignmentDetail = {
   id: string
   session_id: string
+  session_no: number
   title: string
   desc: string
   duration_days: number

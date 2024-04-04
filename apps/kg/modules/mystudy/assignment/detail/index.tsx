@@ -1,12 +1,13 @@
+'use client';
+
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button, UploadDragbleField } from '@kampus-gratis/components/atoms';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { FC, Fragment, ReactElement, ReactNode, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
-import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+import { toast } from 'react-hot-toast';
+import { FaFilePdf } from 'react-icons/fa';
 import { z } from 'zod';
 import {
   useGetMyStudyAssignmentById,
@@ -19,10 +20,12 @@ import {
   TPayloadRequest,
 } from '../../../../types/mystudy-assignment';
 
-export const Status: FC = (): ReactElement => {
-  const params = useParams();
+export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
+  const { subjectId, sessionId, assignmentId } = useParams();
   const { data: beforeSubmissionData } = useGetMyStudyAssignmentById(
-    params.sessionId as string
+    subjectId as string,
+    sessionId as string,
+    assignmentId as string
   );
   const {
     data: afterSubmissionData,
@@ -86,13 +89,13 @@ export const Status: FC = (): ReactElement => {
         const payloadReq: TPayloadRequest = {
           files: files,
           filesToDelete:
-            getMyStudyAssignmentItem?.student_progress?.assignment_answer !==
-              null || undefined
-              ? getMyStudyAssignmentItem?.student_progress?.assignment_answer?.[0]?.toString()
+            getMyStudyAssignmentItem?.assignment?.progress?.files !== null ||
+            undefined
+              ? getMyStudyAssignmentItem?.assignment?.progress?.files?.[0]?.toString()
               : null,
         };
         const payload: TMyStudyAssignmentSubmissionPayload = {
-          id: params.sessionId as string,
+          id: sessionId as string,
           req: payloadReq,
         };
         await mutate(payload, {
@@ -100,19 +103,10 @@ export const Status: FC = (): ReactElement => {
             reset({ files: null });
           },
         });
-        toast.success('Berhasil Mengunggah Tugas', {
-          position: 'top-right',
-          autoClose: 5000,
-          hideProgressBar: false,
-          closeOnClick: true,
-          pauseOnHover: true,
-          draggable: true,
-          progress: undefined,
-          theme: 'light',
-        });
+        toast.success('Berhasil Mengunggah Tugas');
       }
     } catch (error) {
-      // console.log('ini error', error);
+      toast.error('Gagal Mengunggah Tugas');
     }
   });
 
@@ -139,8 +133,8 @@ export const Status: FC = (): ReactElement => {
   }
 
   const timestamp_remaining = timestampRemainingHandler(
-    getMyStudyAssignmentItem?.student_progress?.timestamp_taken as string,
-    getMyStudyAssignmentItem?.student_progress?.deadline as string
+    getMyStudyAssignmentItem?.assignment?.progress?.timestamp_taken as string,
+    getMyStudyAssignmentItem?.assignment?.progress?.deadline as string
   );
 
   const tabelState: {
@@ -150,9 +144,8 @@ export const Status: FC = (): ReactElement => {
     {
       namaTabel: 'Status Pengumpulan',
       response:
-        getMyStudyAssignmentItem?.student_progress?.assignment_answer ===
-          null ||
-        (getMyStudyAssignmentItem?.student_progress?.assignment_answer
+        getMyStudyAssignmentItem?.assignment?.progress?.files === null ||
+        (getMyStudyAssignmentItem?.assignment?.progress?.files
           .length as number) < 1
           ? 'Belum Mengumpulkan'
           : 'Terkirim',
@@ -160,28 +153,30 @@ export const Status: FC = (): ReactElement => {
     {
       namaTabel: 'Status Penilaian',
       response:
-        getMyStudyAssignmentItem?.student_progress.score === null
+        getMyStudyAssignmentItem?.assignment?.progress?.score === null
           ? 'Belum dinilai'
-          : getMyStudyAssignmentItem?.student_progress.score,
+          : getMyStudyAssignmentItem?.assignment?.progress?.score,
     },
     {
       namaTabel: 'Tanggal batas pengumpulan ',
-      response: getMyStudyAssignmentItem?.student_progress.deadline + ' WIB',
+      response:
+        getMyStudyAssignmentItem?.assignment?.progress?.deadline + ' WIB',
     },
     { namaTabel: 'Waktu tersisa', response: timestamp_remaining },
     {
       namaTabel: 'Terakhir diubah',
-      response: getMyStudyAssignmentItem?.student_progress.timestamp_submitted
-        ? getMyStudyAssignmentItem?.student_progress.timestamp_submitted +
+      response: getMyStudyAssignmentItem?.assignment?.progress
+        .timestamp_submitted
+        ? getMyStudyAssignmentItem?.assignment?.progress?.timestamp_submitted +
           ' WIB'
         : '',
     },
     {
       namaTabel: 'Pengiriman Tugas',
       response:
-        getMyStudyAssignmentItem?.student_progress.assignment_answer === null
+        getMyStudyAssignmentItem?.assignment?.progress?.files === null
           ? []
-          : getMyStudyAssignmentItem?.student_progress.assignment_answer.map(
+          : getMyStudyAssignmentItem?.assignment?.progress?.files.map(
               (link) => [link.document_url, link.document_filename]
             ),
     },
@@ -202,38 +197,35 @@ export const Status: FC = (): ReactElement => {
           </p>
           <p className="text-[16px] font-medium mb-[8px]">
             Tugas [Pertemuan ke-
-            {
-              getMyStudyAssignmentItem?.assignment?.session_assignment
-                ?.session_no
-            }
-            ]
+            {getMyStudyAssignmentItem?.detail?.session_no}]
           </p>
-          <p className="text-[16px] font-medium mb-[8px]">
-            {
-              getMyStudyAssignmentItem?.assignment.session_assignment
-                ?.subject_session?.teacher_subject?.full_name
-            }
+          <p className="text-[14px] font-medium mb-[8px] text-neutral-500">
+            {getMyStudyAssignmentItem?.assignment?.desc}
           </p>
           <p className="text-[14px] mb-[35px] font-normal">
-            {getMyStudyAssignmentItem?.assignment?.timestamp_created} WIB
+            {new Date(
+              getMyStudyAssignmentItem?.assignment?.progress?.deadline as string
+            ).toLocaleDateString('id-ID', {
+              weekday: 'long',
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+            })}{' '}
+            WIB
           </p>
-          <p className="text-[16px] font-normal">
+          <p className="text-[14px] font-normal">
             Silahkan baca dan kerjakan tugas pada modul berikut ini.
           </p>
-          <div className="flex-col gap-y-2">
-            {getMyStudyAssignmentItem?.assignment?.assignment_documents?.map(
+          <div className="flex-col gap-y-2 mt-4">
+            {getMyStudyAssignmentItem?.assignment?.documents?.map(
               (document, i) => (
-                <div key={i} className="w-full flex items-center gap-x-1">
-                  <Image
-                    src="/icons/assignmnet/pdf.svg"
-                    alt="File tugas"
-                    className="inline-block mr-[8px] scale-[0.8] lg:scale-[1]"
-                  />
+                <div key={i} className="w-full">
                   <Link
                     href={document.document_url}
                     target="_blank"
-                    className="w-fit overflow-hidden whitespace-nowrap text-ellipsis hover:underline hover:text-primary-500"
+                    className="w-fit overflow-hidden whitespace-nowrap text-ellipsis hover:underline hover:text-primary-500 flex gap-2 items-center border border-blue-base rounded-md px-4 py-2 text-sm text-blue-base"
                   >
+                    <FaFilePdf size={20} />
                     {document.document_filename}
                   </Link>
                 </div>
@@ -321,7 +313,6 @@ export const Status: FC = (): ReactElement => {
             >
               {isLoading ? 'sedang mengirim...' : 'Unggah Tugas'}
             </Button>
-            <ToastContainer />
           </form>
         </div>
       </section>

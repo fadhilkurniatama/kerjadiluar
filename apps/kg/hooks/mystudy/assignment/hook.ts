@@ -24,11 +24,13 @@ export const useMyStudyAssignmentItem = (): TuseMyStudyAssignmentItem => {
 };
 
 export const useGetMyStudyAssignmentById = (
+  subject_id: string | number,
+  session_id: string | number,
   id: string | number
 ): UseQueryResult<TMyStudyAssignmentResponse, TMetaErrorResponse> =>
   useQuery({
     queryKey: ['mystudy-assignment-get', id],
-    queryFn: async () => await assignmentGetRequest(id),
+    queryFn: async () => await assignmentGetRequest(subject_id, session_id, id),
   });
 
 export const useUpdateSubmissionMyStudyAssigment = (): UseMutationResult<

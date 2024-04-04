@@ -38,11 +38,9 @@ export const QuizHistoryModule: FC<Props> = ({ id }): ReactElement => {
           href={`/studi-ku/${params.subjectName}/${params.subjectId}/kuis/${params.sessionId}/${id}`}
           className="w-full md:w-1/4 mx-auto"
         >
-          {data?.data?.remaining_attempt > 0 && (
-            <button className="w-full bg-primary-500 py-4 rounded-lg text-base font-bold text-white">
-              Coba Kembali (Sisa {data?.data?.remaining_attempt})
-            </button>
-          )}
+          <button className="w-full bg-primary-500 py-4 rounded-lg text-base font-bold text-white">
+            Kembali (Sisa {data?.data?.remaining_attempt})
+          </button>
         </Link>
       </div>
     </div>

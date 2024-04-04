@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useParams, usePathname } from 'next/navigation';
 import { FaCheckCircle } from 'react-icons/fa';
 import { FaRegClock } from 'react-icons/fa6';
+import { IoCloseCircle } from 'react-icons/io5';
 import { MdOutlineAccessTimeFilled } from 'react-icons/md';
 import { useGetQuizList } from '../../../hooks/mystudy/quiz/hook';
 
@@ -52,6 +53,13 @@ export const QuizModule = () => {
                 <div className="absolute top-7 right-7 bg-success-base px-4 py-2 rounded-full uppercase text-xs text-white font-bold select-none flex items-center gap-1.5">
                   <span>
                     <FaCheckCircle size={14} />
+                  </span>
+                  {quiz?.progress.status}
+                </div>
+              ) : quiz?.progress.status === 'FAILED' ? (
+                <div className="absolute top-7 right-7 bg-error-base px-4 py-2 rounded-full uppercase text-xs text-white font-bold select-none flex items-center gap-1.5">
+                  <span>
+                    <IoCloseCircle size={14} />
                   </span>
                   {quiz?.progress.status}
                 </div>

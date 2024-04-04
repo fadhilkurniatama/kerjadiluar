@@ -26,7 +26,7 @@ export const moduleResumeSubmitRequest = async (
 ): Promise<TModuleResumeResponse> => {
   const { data } = await api.post(
     `${STUDI_KU_MODULE}/${payload.id}/resume`,
-    JSON.stringify(payload.req),
+    payload.req
   );
   return data;
 };

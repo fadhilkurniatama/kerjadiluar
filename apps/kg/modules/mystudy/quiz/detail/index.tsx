@@ -59,9 +59,9 @@ export const QuizDetailModule = () => {
               mempunyai bobot Nilai{' '}
               <span className="font-bold">{quizDesc?.question_point} Poin</span>
             </p>
-            <p className="font-bold">
+            {/* <p className="font-bold">
               Syarat Nilai Kelulusan : {quizDesc?.last_score} Poin
-            </p>
+            </p> */}
             <p className="font-bold">
               Durasi Ujian : {quizDesc?.duration / 60} menit
             </p>

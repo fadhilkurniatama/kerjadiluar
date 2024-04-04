@@ -16,9 +16,11 @@ export const assignmentGetListRequest = async (
 }
 
 export const assignmentGetRequest = async (
+  subject_id: string | number,
+  session_id: string | number,
   id: string | number
 ): Promise<TMyStudyAssignmentResponse> => {
-  const { data } = await api.get(`${STUDI_KU_ASSIGNMENT_SESSION}/${id}`);
+  const { data } = await api.get(`v2/my-study/subjects/${subject_id}/sessions/${session_id}/assignments/${id}`);
   return data;
 };
 

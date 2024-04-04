@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useParams, usePathname } from 'next/navigation';
 import { ReactElement } from 'react';
@@ -6,6 +7,7 @@ import { BsFillPlayCircleFill } from 'react-icons/bs';
 import { FaCheckCircle } from 'react-icons/fa';
 import { IoDocumentText } from 'react-icons/io5';
 import { useGetModuleById } from '../../../hooks/mystudy/module/hook';
+import OrangBingungIcon from '../../../public/images/mystudy/mystudy-module/orang-bingung.svg';
 import { TModuleItem } from '../../../types/module-content';
 
 export const ModuleMyStudyModule = ({
@@ -22,6 +24,25 @@ export const ModuleMyStudyModule = ({
   const sessionIndex = splitedPath[splitedPath.length - 2].split('-')[1];
 
   const dataModules: Array<TModuleItem> = data?.data as Array<TModuleItem>;
+
+  if (dataModules?.length === 0) {
+    return (
+      <div className="w-full min-h-[calc(100vh-343px)] flex items-center justify-center">
+        <div className="w-fit p-1 lg:p-4 bg-white dark:bg-gray-600 mb-10">
+          <Image
+            src={OrangBingungIcon}
+            alt="simulasi-null"
+            style={{
+              width: 'auto',
+              height: 'auto',
+            }}
+            className="mx-auto"
+          />
+          <h1 className="text-center">Oops! Modul ini belum tersedia.</h1>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-[1440px] mx-auto w-full min-h-(calc(100vh-257px))">

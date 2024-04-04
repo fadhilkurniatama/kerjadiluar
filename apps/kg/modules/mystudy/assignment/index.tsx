@@ -1,5 +1,6 @@
 'use client';
 
+import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { useGetMyStudyListAssignment } from 'apps/kg/hooks/mystudy/assignment/hook';
 import { TListAssignment } from 'apps/kg/types/mystudy-assignment';
 import Image from 'next/image';
@@ -14,7 +15,7 @@ import OrangBingungIcon from '../../../public/images/mystudy/mystudy-module/oran
 export const StudyPlanAssigmentModule = (): ReactElement => {
   const { subjectId, sessionId, subjectName } = useParams();
   const pathname = usePathname();
-  const { data } = useGetMyStudyListAssignment(
+  const { data, isLoading } = useGetMyStudyListAssignment(
     subjectId as string,
     sessionId as string
   );
@@ -31,6 +32,8 @@ export const StudyPlanAssigmentModule = (): ReactElement => {
   };
 
   const dataAssignment: TListAssignment[] = data?.data?.assignments;
+
+  if (isLoading) return <LoadingSpinner />;
 
   if (dataAssignment?.length === 0) {
     return (

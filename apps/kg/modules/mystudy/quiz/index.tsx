@@ -42,30 +42,32 @@ export const QuizModule = () => {
               href={`${pathname}/${quiz?.id}`}
               className="relative flex auto p-4 m-2 lg:m-0 flex-col bg-white shadow-lg text-start rounded-lg"
             >
-              {quiz?.progress.status === 'ONGOING' ? (
-                <div className="absolute top-7 right-7 bg-blue-base px-4 py-2 rounded-full uppercase text-xs text-white font-bold select-none flex items-center gap-1.5">
-                  <span>
-                    <FaRegClock size={14} />
-                  </span>
-                  {quiz?.progress.status}
-                </div>
-              ) : quiz?.progress.status === 'FINISHED' ? (
-                <div className="absolute top-7 right-7 bg-success-base px-4 py-2 rounded-full uppercase text-xs text-white font-bold select-none flex items-center gap-1.5">
-                  <span>
-                    <FaCheckCircle size={14} />
-                  </span>
-                  {quiz?.progress.status}
-                </div>
-              ) : quiz?.progress.status === 'FAILED' ? (
-                <div className="absolute top-7 right-7 bg-error-base px-4 py-2 rounded-full uppercase text-xs text-white font-bold select-none flex items-center gap-1.5">
-                  <span>
-                    <IoCloseCircle size={14} />
-                  </span>
-                  {quiz?.progress.status}
-                </div>
-              ) : null}
               <div className="flex flex-col p-4">
-                <h1 className="font-bold text-xl">{quiz?.title}</h1>
+                <div className="flex w-full justify-between gap-4">
+                  <h1 className="font-bold text-xl">{quiz?.title}</h1>
+                  {quiz?.progress.status === 'ONGOING' ? (
+                    <div className="h-fit bg-blue-base px-4 py-2 rounded-full uppercase text-xs text-white font-bold select-none flex items-center gap-1.5">
+                      <span>
+                        <FaRegClock size={14} />
+                      </span>
+                      {quiz?.progress.status}
+                    </div>
+                  ) : quiz?.progress.status === 'FINISHED' ? (
+                    <div className="h-fit bg-success-base px-4 py-2 rounded-full uppercase text-xs text-white font-bold select-none flex items-center gap-1.5">
+                      <span>
+                        <FaCheckCircle size={14} />
+                      </span>
+                      {quiz?.progress.status}
+                    </div>
+                  ) : quiz?.progress.status === 'FAILED' ? (
+                    <div className="h-fit bg-error-base px-4 py-2 rounded-full uppercase text-xs text-white font-bold select-none flex items-center gap-1.5">
+                      <span>
+                        <IoCloseCircle size={14} />
+                      </span>
+                      {quiz?.progress.status}
+                    </div>
+                  ) : null}
+                </div>
 
                 <p className="text-md flex flex-col md:flex-row gap-2 text-gray-600 py-4">
                   Quiz {index + 1}
@@ -75,7 +77,7 @@ export const QuizModule = () => {
                   </span>
                 </p>
                 <div className="flex gap-3">
-                  <div className="flex gap-2 text-white px-4 py-2 my-[10px] text-[12px] rounded-[5px] bg-blue-base items-center font-semibold">
+                  <div className="flex gap-2 text-white px-4 py-2 my-[10px] text-[12px] rounded-full bg-blue-base items-center font-semibold">
                     <MdOutlineAccessTimeFilled size={16} />
                     <p>{quiz?.duration} Menit</p>
                   </div>

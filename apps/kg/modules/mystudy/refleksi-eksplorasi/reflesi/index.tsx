@@ -3,13 +3,14 @@
 import { BreadCrumb } from '@kampus-gratis/components/atoms';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import React, { useState } from 'react';
+import { toast } from 'react-hot-toast';
 import { BiArrowBack } from 'react-icons/bi';
 import { z } from 'zod';
 import { BaseLayout } from '../../../../components';
 import { usePostRefleksiEksplorasi } from '../../../../hooks/mystudy/refleksi-eksplorasi/hook';
 import { useGetRiwayatRefleksi } from '../../../../hooks/mystudy/riwayat-refleksi/hooks';
-import { useRouter } from 'next/navigation';
 
 const RefleksiModule = ({
   subjectName,
@@ -34,7 +35,6 @@ const RefleksiModule = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log(e);
 
     try {
       ValidationRefleksi.parse({ inputRefleksi });
@@ -45,9 +45,13 @@ const RefleksiModule = ({
         onSuccess: () => {
           setInputRefleksi('');
           setError('');
+          toast.success('Refleksi terkirim');
           router.push(
             `/studi-ku/${subjectName}/${subjectId}/refleksi-eksplorasi/${sessionId}/riwayat`
           );
+        },
+        onError: (err) => {
+          toast.error(err.message);
         },
       });
     } catch (err) {

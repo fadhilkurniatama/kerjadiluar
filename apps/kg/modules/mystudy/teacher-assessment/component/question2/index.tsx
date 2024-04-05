@@ -1,11 +1,10 @@
 'use client';
 import { PopupModal } from '@kampus-gratis/components/molecules';
-import usePostAssessment from '../../../../../hooks/mystudy/teacher-assesment/post-assessment/hook';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import React, { useState } from 'react';
+import { toast } from 'react-hot-toast';
 import { IoChevronBackSharp } from 'react-icons/io5';
-import { useForm } from 'react-hook-form';
-import { toast } from 'react-toastify';
+import usePostAssessment from '../../../../../hooks/mystudy/teacher-assesment/post-assessment/hook';
 
 interface Question {
   id: string;
@@ -27,6 +26,7 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Array<TAnswer>>([]);
   const currentQuestion = questions[currentQuestionIndex];
+  const router = useRouter();
 
   const [result, setResult] = useState({
     answers: answers,
@@ -37,16 +37,11 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
     });
   }, [answers]);
 
-  console.log(result);
-
-  console.log(result);
   const [showPopup, setShowPopup] = useState(false);
   const params = useParams();
-  console.log(params);
   const { subjectName, subjectId, sessionId } = params;
   const { mutate, isLoading } = usePostAssessment();
 
-  console.log(params);
   const handleNext = () => {
     setCurrentQuestionIndex((prevIndex) => prevIndex + 1);
   };
@@ -84,7 +79,7 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
 
   const handleFinish = () => {
     if (answers.length !== questions.length) {
-      toast.warning('Tolong isi semua pilihan!');
+      toast.error('Kamu belum menjawab semua pertanyaan');
       return;
     }
     setShowPopup(true);
@@ -97,12 +92,13 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
     };
     try {
       mutate(payload);
-      console.log(payload);
       setShowPopup(false);
-      toast.success('Terima kasih!');
+      toast.success('Penilaian Pengajar Berhasil Dikirim!');
+      router.push(
+        `/studi-ku/${subjectName}/${subjectId}/penilaian-pengajar/${sessionId}`
+      );
     } catch (error) {
-      toast.error('Something went wrong!');
-      console.log(error);
+      toast.error('Gagal Mengirim Penilaian Pengajar');
     }
   };
   const renderQuestion = () => {
@@ -115,9 +111,9 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
         <h2 className="text-xl font-semibold pt-5">
           {currentQuestion.question}
         </h2>
-        <h3 className="text-sm text-slate-500">*Pilih salah satu</h3>
         {currentQuestion.type === 'OPTION' && (
           <div>
+            <h3 className="text-sm text-slate-500">*Pilih salah satu</h3>
             {currentQuestion.answers.map((option) => (
               <div key={option}>
                 <div className="flex space-x-5 border-2 my-4 px-3 py-2 rounded">
@@ -179,7 +175,7 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
         )}
         {currentQuestion.type === 'ESSAY' && (
           <textarea
-            className="w-full border-4 rounded-md bg-slate-100 h-[30vh] px-2 py-2"
+            className="w-full border-4 rounded-md bg-slate-100 h-[30vh] px-2 py-2 mt-4"
             placeholder="Masukkan tanggapan Anda ..."
             onChange={(e: any) => handleAnswer(e.target.value)}
             value={
@@ -197,14 +193,14 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
           description={'Cek kembali Jawaban Anda dengan benar'}
           className={''}
         >
-          <div className="flex items-center justify-center w-full gap-10">
+          <div className="flex items-center justify-center w-full gap-4">
             <button
               onClick={() => {
                 setShowPopup(false);
               }}
               type="button"
               className={
-                'bg-white hover:bg-neutral-100 transition-colors ease-in-out duration-300 py-3 w-72 text-blue-500 font-bold border-2 border-blue-500 rounded-md'
+                'bg-white hover:bg-neutral-100 transition-colors ease-in-out duration-300 py-3 w-72 text-blue-base border-blue-base border-2 rounded-md'
               }
             >
               Tinjau Ulang
@@ -213,7 +209,7 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
             <button
               type="button"
               className={
-                'text-white hover:bg-blue-500 transition-colors ease-in-out duration-300 py-3 w-72 bg-blue-500 font-bold border-2 hover:bg-white hover:text-blue-500 hover:border-blue-500 rounded-md'
+                'text-white hover:bg-blue-base/80 transition-colors ease-in-out duration-300 py-3 w-72 bg-blue-base rounded-md'
               }
               onClick={handleSubmit}
             >
@@ -245,7 +241,7 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
                   ? handleFinish
                   : handleNext
               }
-              className="bg-blue-50 hover:bg-blue-500 hover:text-white text-blue-500 px-5 py-2 border rounded"
+              className="bg-blue-base hover:bg-blue-base/80 text-white px-5 py-2 border rounded"
             >
               Selanjutnya
             </button>
@@ -254,7 +250,14 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
       ) : (
         <div className="flex flex-col space-y-10 h-[200px] pt-10 place-items-center w-full">
           <p className="text-2xl">Kamu Sudah Menjawab Penilaian Ini</p>
-          <button className="bg-blue-50 hover:bg-blue-500 hover:text-white text-blue-500 px-5 py-2 border rounded">
+          <button
+            className="bg-blue-base hover:bg-blue-base/80 text-white px-5 py-2 border rounded"
+            onClick={() =>
+              router.push(
+                `/studi-ku/${subjectName}/${subjectId}/penilaian-pengajar/${sessionId}`
+              )
+            }
+          >
             Kembali
           </button>
         </div>

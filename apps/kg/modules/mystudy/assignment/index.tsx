@@ -7,9 +7,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useParams, usePathname } from 'next/navigation';
 import { ReactElement } from 'react';
-import { BsFillPlayCircleFill } from 'react-icons/bs';
 import { FaCheckCircle } from 'react-icons/fa';
-import { IoDocumentText } from 'react-icons/io5';
+import { GiSandsOfTime } from 'react-icons/gi';
 import OrangBingungIcon from '../../../public/images/mystudy/mystudy-module/orang-bingung.svg';
 
 export const StudyPlanAssigmentModule = (): ReactElement => {
@@ -67,7 +66,7 @@ export const StudyPlanAssigmentModule = (): ReactElement => {
             <Link
               key={index}
               href={`${pathname}/${assignment?.id}`}
-              className={`flex auto p-4 m-2 lg:m-0 flex-col shadow-lg text-start rounded-lg 
+              className={`flex auto p-4 m-2 flex-col shadow-lg text-start rounded-lg w-[80%] mx-auto
               `}
             >
               <div className="flex flex-col p-4">
@@ -89,12 +88,8 @@ export const StudyPlanAssigmentModule = (): ReactElement => {
                   <span className="text-gray-400">{assignment?.desc}</span>
                 </p>
                 <div className="flex gap-3">
-                  <div className=" flex gap-2 text-white px-4 py-2 my-[10px] text-[12px] rounded-full bg-blue-base items-center font-semibold">
-                    <BsFillPlayCircleFill size={16} />
-                    <p>{assignment?.duration_days} Hari</p>
-                  </div>
-                  <div className="flex gap-2 text-white px-4 py-2 my-[10px] text-[12px] rounded-full bg-orange-base items-center font-semibold">
-                    <IoDocumentText size={16} />
+                  <div className="flex gap-2 text-white px-4 py-2 my-[10px] text-[12px] rounded-full bg-red-base items-center font-semibold">
+                    <GiSandsOfTime size={16} />
                     <p>{getDaysLeft(assignment?.progress.deadline)}</p>
                   </div>
                 </div>

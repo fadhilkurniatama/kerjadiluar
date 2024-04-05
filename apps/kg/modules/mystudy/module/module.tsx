@@ -1,4 +1,5 @@
 'use client';
+import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useParams, usePathname } from 'next/navigation';
@@ -19,11 +20,13 @@ export const ModuleMyStudyModule = ({
   const params = useParams();
   const pathname = usePathname();
   const { subjectName } = params;
-  const { data } = useGetModuleById(paramsSessionId);
+  const { data, isLoading } = useGetModuleById(paramsSessionId);
   const splitedPath = pathname.split('/');
   const sessionIndex = splitedPath[splitedPath.length - 2].split('-')[1];
 
   const dataModules: Array<TModuleItem> = data?.data as Array<TModuleItem>;
+
+  if (isLoading) return <LoadingSpinner />;
 
   if (dataModules?.length === 0) {
     return (

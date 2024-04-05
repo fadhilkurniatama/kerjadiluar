@@ -7,7 +7,7 @@ import { FC, ReactElement, useState } from 'react';
 import { BsQuestionCircle } from 'react-icons/bs';
 import { FaClipboardList, FaUserEdit } from 'react-icons/fa';
 import { FaCircleCheck } from 'react-icons/fa6';
-import { HiLockClosed } from 'react-icons/hi2';
+import { IoIosLock } from 'react-icons/io';
 import {
   IoChatboxEllipses,
   IoCloseCircle,
@@ -105,10 +105,10 @@ export const SessionSection: FC<{
             : setIsOpen('')
         }
         disabled={session.is_locked}
-        className={`px-[30px] py-[14px] flex justify-between items-center rounded-lg text-white cursor-pointer ${
+        className={`px-[30px] py-[14px] flex justify-between items-center rounded-lg text-white ${
           !session.is_locked
-            ? 'bg-primary-500 hover:opacity-80'
-            : 'bg-neutral-500 cursor-auto'
+            ? 'bg-primary-500 hover:opacity-80 cursor-pointer'
+            : 'bg-neutral-500 cursor-default'
         }`}
       >
         <p className="text-lg font-medium text-start">
@@ -160,7 +160,7 @@ export const SessionSection: FC<{
                 ) : isProgressFinished(item.type) === 'FAILED' ? (
                   <IoCloseCircle className="text-red-500" size={24} />
                 ) : isProgressFinished(item.type) === 'LOCKED' ? (
-                  <HiLockClosed className="text-gray-400" size={24} />
+                  <IoIosLock className="text-gray-400" size={24} />
                 ) : (
                   ''
                 )}

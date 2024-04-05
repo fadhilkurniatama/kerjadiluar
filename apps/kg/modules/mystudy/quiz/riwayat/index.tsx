@@ -25,7 +25,7 @@ export const QuizHistoryModule: FC<Props> = ({ id }): ReactElement => {
   return (
     <div className="w-[90%] md:w-[85%] min-h-screen mx-auto my-20">
       <section className="grid grid-cols-1 gap-10 lg:grid-cols-2">
-        {dataQuizHistories?.map((historyData, index) => (
+        {dataQuizHistories?.reverse().map((historyData, index) => (
           <HistoryCard
             key={index}
             dataQuizHistory={historyData}

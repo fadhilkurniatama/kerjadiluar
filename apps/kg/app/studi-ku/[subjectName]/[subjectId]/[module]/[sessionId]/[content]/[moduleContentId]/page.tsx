@@ -59,9 +59,7 @@ const MyStudyModulePage = ({ params }: Tparams): ReactElement => {
       link: `/studi-ku/${subjectName}/${subjectId}/${module}/${sessionId}`,
     },
     {
-      name: decodeURIComponent(
-        content.replace(/\+/g, ' ').substring(0, 21) + '...'
-      ),
+      name: decodeURIComponent(content.replace(/\+/g, ' ')),
       link: `/studi-ku/${subjectName}/${subjectId}/${module}/${sessionId}/${content}/${moduleContentId}`,
     },
   ];

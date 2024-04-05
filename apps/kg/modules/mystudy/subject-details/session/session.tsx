@@ -59,7 +59,7 @@ export const SessionSection: FC<{
       link: `${pathname}/modul-${index + 1}/${session.id}`,
     },
     {
-      title: 'Quiz',
+      title: 'Kuis',
       type: 'QUIZ',
       icon: <BsQuestionCircle className="text-yellow-500 text-xl" />,
       link: `${pathname}/kuis/${session.id}`,
@@ -84,13 +84,13 @@ export const SessionSection: FC<{
     },
     {
       title: 'Refleksi Eksplorasi',
-      type: 'EXPLORATION_REFLECTION',
+      type: 'REFLECTION',
       icon: <TbCloudSearch className="text-orange-500 text-xl" />,
       link: `${pathname}/refleksi-eksplorasi/${session.id}`,
     },
     {
       title: 'Penilaian Pengajar',
-      type: 'TEACHER_ASSESSMENT',
+      type: 'ASSESSMENT',
       icon: <FaUserEdit className="text-teal-500 text-xl" />,
       link: `${pathname}/penilaian-pengajar/${session.id}`,
     },

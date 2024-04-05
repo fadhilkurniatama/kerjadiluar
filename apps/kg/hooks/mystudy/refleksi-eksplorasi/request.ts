@@ -10,7 +10,7 @@ export const postRefleksiEksplorasi = async (
 ): Promise<TRefleksiEksplorasiSingleResponse> => {
   const { data } = await api.post(
     `v1/my-study/sessions/${seccionId}/reflection`,
-    JSON.stringify(payload)
+    payload
   );
 
   return data;

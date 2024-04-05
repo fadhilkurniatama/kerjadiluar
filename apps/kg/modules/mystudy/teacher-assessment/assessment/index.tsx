@@ -1,11 +1,9 @@
-import React, { useState } from 'react';
-
-import { useGetQuizTeacherAssessment } from '../../../../hooks/mystudy/teacher-assesment/hooks';
 import { useParams } from 'next/navigation';
+import { useGetQuizTeacherAssessment } from '../../../../hooks/mystudy/teacher-assesment/hooks';
 
+import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 import Image, { StaticImageData } from 'next/image';
 import QuizComponent from '../component/question2';
-import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 
 const PenilaianPengajarStartModule = () => {
   const params = useParams();
@@ -17,13 +15,13 @@ const PenilaianPengajarStartModule = () => {
   const AssessmentQuestion = data?.data?.questions;
 
   return (
-    <div className="flex flex-col px-[80px]">
-      <div className="bg-[#E1F0FA] flex px-5 py-5 gap-2 rounded-md mt-10">
+    <div className="flex flex-col px-[80px] mb-10">
+      <div className="bg-[#E1F0FA] flex px-5 py-5 gap-2 rounded-md mt-10 mb-4">
         <Image
           src={data?.data?.teacher?.avatar as unknown as StaticImageData}
           alt="foto"
-          width={30}
-          height={30}
+          width={40}
+          height={40}
           className="rounded-full"
         />
         <div>

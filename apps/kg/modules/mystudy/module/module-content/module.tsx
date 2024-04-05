@@ -75,6 +75,20 @@ export const ModuleContentModule = ({ dataParams }: any): ReactElement => {
   }): void => {
     if (event.data === YouTube.PlayerState.ENDED) {
       mutate(videoItem.id);
+
+      const index = idVideoGroup?.findIndex(
+        (video) => video.id === videoItem.id
+      );
+      if (index !== -1) {
+        if (index + 1 < idVideoGroup?.length) {
+          setVideoItem({
+            id: idVideoGroup[index + 1].id,
+            title: idVideoGroup[index + 1].title,
+            desc: idVideoGroup[index + 1].desc,
+            youtubeId: idVideoGroup[index + 1].youtubeId,
+          });
+        }
+      }
     }
   };
 
@@ -133,7 +147,7 @@ export const ModuleContentModule = ({ dataParams }: any): ReactElement => {
                             youtubeId: video.youtubeId,
                           })
                         }
-                        className={`w-full py-2 px-3 rounded-md shadow-sm 
+                        className={`w-full py-2 px-3 rounded-md shadow-sm text-start
                       ${
                         video?.id === videoItem?.id
                           ? `bg-blue-base text-white`
@@ -166,7 +180,7 @@ export const ModuleContentModule = ({ dataParams }: any): ReactElement => {
                               key={i}
                               type="button"
                               href={doc?.document_file}
-                              className="flex items-center text-gray-400 gap-x-2 w-full py-2 px-3 rounded-md shadow-sm border border-gray-100 hover:bg-gray-100 hover:text-gray-500"
+                              className="flex items-center text-gray-400 gap-x-2 w-full py-2 px-3 rounded-md shadow-sm border border-gray-100 hover:bg-gray-100 hover:text-gray-500 text-start"
                             >
                               <IoDocumentText
                                 size={36}

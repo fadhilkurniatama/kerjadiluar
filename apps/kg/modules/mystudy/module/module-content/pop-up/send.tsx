@@ -14,7 +14,7 @@ import { ModuleButton } from '../../components/button';
 export const ModulePopup: FC<{ moduleId: string }> = ({
   moduleId,
 }): ReactElement => {
-  const inputRef = useRef<HTMLInputElement | null>(null);
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const { setPopupStatus, getPopupStatus } = usePopupConfirmModul();
   const { setConfirmModul } = useConfirmModul();
   const { mutate } = useSubmitModuleResumeById();
@@ -22,10 +22,8 @@ export const ModulePopup: FC<{ moduleId: string }> = ({
   function onSendHandler() {
     const payload: TModuleResumePayload = {
       id: moduleId,
-      req: { module_answer: inputRef.current?.value as string },
+      req: { module_answer: textareaRef.current?.value as string },
     };
-
-    console.log(payload);
 
     mutate(payload, {
       onSuccess: () => {
@@ -44,17 +42,16 @@ export const ModulePopup: FC<{ moduleId: string }> = ({
     <PopupModal
       onClose={() => setPopupStatus(false)}
       lookup={getPopupStatus}
-      className="!h-60 !w-[100%] text-md"
+      className="!h-max !w-[100%] text-md"
     >
       <h1 className="flex p-4 rounded-md bg-orange-base text-white w-full font-semibold">
         Materi apa yang kamu pelajari dari modul ini?
       </h1>
       <div className="shadow flex justify-start p-2 w-full my-3">
-        <input
-          ref={inputRef}
+        <textarea
+          ref={textareaRef}
           className="w-full h-auto lg:p-5 p-2 rounded-md outline-none"
-          type="text"
-          placeholder="Tulis materi yang kamu dapat disini..."
+          placeholder="Tulis materi yang kamu dapat"
         />
       </div>
       <p className="text-gray-400 text-sm">

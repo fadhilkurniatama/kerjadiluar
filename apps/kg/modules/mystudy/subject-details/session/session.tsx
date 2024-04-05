@@ -7,6 +7,7 @@ import { FC, ReactElement, useState } from 'react';
 import { BsQuestionCircle } from 'react-icons/bs';
 import { FaClipboardList, FaUserEdit } from 'react-icons/fa';
 import { FaCircleCheck } from 'react-icons/fa6';
+import { IoIosLock } from 'react-icons/io';
 import {
   IoChatboxEllipses,
   IoCloseCircle,
@@ -38,6 +39,11 @@ export const SessionSection: FC<{
         progress.status.includes('FAILED')
       ) {
         isFinished = 'FAILED';
+      } else if (
+        progress.type.includes(status) &&
+        progress.status.includes('LOCKED')
+      ) {
+        isFinished = 'LOCKED';
       }
     });
 
@@ -99,10 +105,10 @@ export const SessionSection: FC<{
             : setIsOpen('')
         }
         disabled={session.is_locked}
-        className={`px-[30px] py-[14px] flex justify-between items-center rounded-lg text-white cursor-pointer ${
+        className={`px-[30px] py-[14px] flex justify-between items-center rounded-lg text-white ${
           !session.is_locked
-            ? 'bg-primary-500 hover:opacity-80'
-            : 'bg-neutral-500 cursor-auto'
+            ? 'bg-primary-500 hover:opacity-80 cursor-pointer'
+            : 'bg-neutral-500 cursor-default'
         }`}
       >
         <p className="text-lg font-medium text-start">
@@ -133,8 +139,17 @@ export const SessionSection: FC<{
               <div className="flex gap-x-6">
                 {item.icon}
                 <Link
-                  href={item.link}
-                  className="text-base text-neutral-800 hover:underline"
+                  href={
+                    isProgressFinished(item.type) === 'LOCKED' ? '' : item.link
+                  }
+                  aria-disabled={isProgressFinished(item.type) === 'LOCKED'}
+                  className={`text-base 
+                  ${
+                    isProgressFinished(item.type) === 'LOCKED'
+                      ? 'text-gray-400 cursor-default'
+                      : 'text-neutral-800 hover:underline'
+                  }
+                  `}
                 >
                   {item.title}
                 </Link>
@@ -144,6 +159,8 @@ export const SessionSection: FC<{
                   <FaCircleCheck className="text-green-600 mr-0.5" size={20} />
                 ) : isProgressFinished(item.type) === 'FAILED' ? (
                   <IoCloseCircle className="text-red-500" size={24} />
+                ) : isProgressFinished(item.type) === 'LOCKED' ? (
+                  <IoIosLock className="text-gray-400" size={24} />
                 ) : (
                   ''
                 )}

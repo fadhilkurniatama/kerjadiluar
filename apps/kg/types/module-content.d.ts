@@ -5,7 +5,7 @@ export type ConfirmModulTypes = {
   getConfirmModul: boolean;
 };
 
-export type TModuleItem = {
+export type TModuleData = {
   id: string;
   total_videos: string;
   total_documents: string;
@@ -15,18 +15,11 @@ export type TModuleItem = {
   submitted?: boolean;
 };
 
-export type TModuleResponse = TMetaResponse<TModuleItem>;
+export type TModuleResponse = TMetaResponse<TModuleData>;
 
 export type TusePopupConfirmModul = {
   setPopupStatus: (val: boolean) => void;
   getPopupStatus: boolean;
-};
-
-export type TVideoItem = {
-  id: string;
-  title: string;
-  desc: string;
-  youtubeId: string;
 };
 
 type TModuleModuleVideo = {
@@ -37,24 +30,46 @@ type TModuleModuleVideo = {
   description: string;
 };
 
-type TModuleModuleDocument = {
+type TModuleDocument = {
   id: string;
   document_file: string;
   module_id: string;
   title: string;
 };
 
-export type TModuleContentItem = {
-  id: string;
-  session_id: string;
-  document_id: string[];
-  video_id: string;
-  duration_sec: number;
-  title: string;
-  description: string;
-  module_moduleVideos: TModuleModuleVideo[];
-  module_moduleDocuments: TModuleModuleDocument[];
-  status: string;
+export interface TModuleContentDetail {
+  subject_id: string
+  subject_name: string
+  session_id: string
+  session_no: number
+  session_type: string
+}
+
+export interface TModuleContentItem {
+  id: string
+  title: string
+  description: string
+  is_all_video_seen: boolean
+  videos: TModuleVideo[]
+  documents: TModuleDocument[]
+  journals: any[]
+  articles: any[]
+  status: string
+}
+
+export interface TModuleVideo {
+  id: string
+  module_id: string
+  url: string
+  title: string
+  description: string
+  duration_in_seconds: number
+  is_video_seen: boolean
+}
+
+export type TModuleContentData = {
+  detail: TModuleContentDetail
+  module: TModuleContentItem
 };
 
 type TWatchedVideoProgressItem = {
@@ -66,7 +81,7 @@ type TWatchedVideoProgressItem = {
   deleted_at: string;
 };
 
-export type TModuleContentResponse = TMetaResponseSingle<TModuleContentItem>;
+export type TModuleContentResponse = TMetaResponseSingle<TModuleContentData>;
 export type TWatchedVideoProgressReponse =
   TMetaResponseSingle<TWatchedVideoProgressItem>;
 

@@ -3,6 +3,7 @@
 import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import EmptyState from 'apps/kg/components/empty-state';
 import Image from 'next/image';
+import { useParams } from 'next/navigation';
 import { Fragment, ReactElement, useEffect, useMemo, useState } from 'react';
 import { BsFillPlayCircleFill } from 'react-icons/bs';
 import { IoDocumentText } from 'react-icons/io5';
@@ -15,28 +16,35 @@ import {
 import DoneIcon from '../../../../public/images/mystudy/module/done-icon.svg';
 import {
   TModuleContentItem,
-  TVideoItem,
+  TModuleVideo,
 } from '../../../../types/module-content';
 import { ModuleButton } from '../components/button';
 import { ModulePopup } from './pop-up';
 
 export const ModuleContentModule = ({ dataParams }: any): ReactElement => {
-  const paramsModuleId = dataParams.moduleContentId;
-  const { data, isLoading } = useGetModuleContentById(paramsModuleId);
+  const { subjectId, moduleId, sessionId } = useParams();
+  const { data, isLoading } = useGetModuleContentById(
+    subjectId as string,
+    moduleId as string,
+    sessionId as string
+  );
   const { setPopupStatus } = usePopupConfirmModul();
   const { mutate } = useWatchedVideoSubmitById();
   const dataModuleContents: TModuleContentItem = useMemo(
-    () => data?.data as TModuleContentItem,
+    () => data?.data.module as TModuleContentItem,
     [data]
   );
 
   const idVideoGroup = useMemo(() => {
-    return dataModuleContents?.module_moduleVideos.map((video, i) => {
+    return dataModuleContents?.videos.map((video, i) => {
       return {
         id: video?.id,
         title: video?.title,
-        desc: video?.description,
-        youtubeId: video?.url.match(
+        description: video?.description,
+        duration_in_seconds: video?.duration_in_seconds,
+        is_video_seen: video?.is_video_seen,
+        module_id: video?.module_id,
+        url: video?.url.match(
           /(?<=v=|v\/|vi\/|vi=|youtu\.be\/|\/v\/|\/embed\/|\/shorts\/|\/youtu.be\/|\/v=|\/e\/|\/u\/\w\/|\/embed\/|\/v\/|\/watch\?v=|youtube.com\/watch\?v=|youtu.be\/)([^#&?\n]*)/
         )?.[0] as string,
       };
@@ -44,26 +52,32 @@ export const ModuleContentModule = ({ dataParams }: any): ReactElement => {
   }, [dataModuleContents]);
 
   const [isExecuted, setIsExecuted] = useState(false);
-  const [videoItem, setVideoItem] = useState<TVideoItem>({
+  const [videoItem, setVideoItem] = useState<TModuleVideo>({
     id: '',
     title: '',
-    desc: '',
-    youtubeId: '',
+    description: '',
+    duration_in_seconds: 0,
+    is_video_seen: false,
+    module_id: '',
+    url: '',
   });
 
   useEffect(() => {
     if (!isExecuted && idVideoGroup) {
       setVideoItem({
-        id: idVideoGroup?.[0]?.id,
-        title: idVideoGroup?.[0]?.title,
-        desc: idVideoGroup?.[0]?.desc,
-        youtubeId: idVideoGroup?.[0]?.youtubeId,
+        id: idVideoGroup[0].id,
+        title: idVideoGroup[0].title,
+        description: idVideoGroup[0].description,
+        duration_in_seconds: idVideoGroup[0].duration_in_seconds,
+        is_video_seen: idVideoGroup[0].is_video_seen,
+        module_id: idVideoGroup[0].module_id,
+        url: idVideoGroup[0].url,
       });
       setIsExecuted(true);
     }
   }, [idVideoGroup, isExecuted]);
 
-  function handleSidebarVideosClicked(val: TVideoItem) {
+  function handleSidebarVideosClicked(val: TModuleVideo) {
     setVideoItem(val);
   }
 
@@ -85,8 +99,11 @@ export const ModuleContentModule = ({ dataParams }: any): ReactElement => {
           setVideoItem({
             id: idVideoGroup[index + 1].id,
             title: idVideoGroup[index + 1].title,
-            desc: idVideoGroup[index + 1].desc,
-            youtubeId: idVideoGroup[index + 1].youtubeId,
+            description: idVideoGroup[index + 1].description,
+            duration_in_seconds: idVideoGroup[index + 1].duration_in_seconds,
+            is_video_seen: idVideoGroup[index + 1].is_video_seen,
+            module_id: idVideoGroup[index + 1].module_id,
+            url: idVideoGroup[index + 1].url,
           });
         }
       }
@@ -118,7 +135,7 @@ export const ModuleContentModule = ({ dataParams }: any): ReactElement => {
             <section className="flex w-full">
               <div className="flex flex-col w-full h-auto gap-4 justify-center items-center">
                 <YouTube
-                  videoId={videoItem.youtubeId}
+                  videoId={videoItem.url}
                   opts={opts}
                   onReady={onPlayerReady}
                   onStateChange={onPlayerStateChange}
@@ -128,9 +145,9 @@ export const ModuleContentModule = ({ dataParams }: any): ReactElement => {
                   <h1 className="font-bold text-xl">{videoItem?.title}</h1>
                   <div className="w-full border-t rounded-lg border-gray-300 my-4"></div>
                   <p className="text-gray-500">
-                    {!videoItem?.desc || videoItem?.desc === '-'
+                    {!videoItem?.description || videoItem?.description === '-'
                       ? 'Tidak ada deskripsi'
-                      : videoItem?.desc}
+                      : videoItem?.description}
                   </p>
                 </div>
               </div>
@@ -145,10 +162,13 @@ export const ModuleContentModule = ({ dataParams }: any): ReactElement => {
                         key={index}
                         onClick={() =>
                           handleSidebarVideosClicked({
-                            title: video.title,
                             id: video.id,
-                            desc: video.desc,
-                            youtubeId: video.youtubeId,
+                            title: video.title,
+                            description: video.description,
+                            duration_in_seconds: video.duration_in_seconds,
+                            is_video_seen: video.is_video_seen,
+                            module_id: video.module_id,
+                            url: video.url,
                           })
                         }
                         className={`w-full py-2 px-3 rounded-md shadow-sm text-start
@@ -174,26 +194,24 @@ export const ModuleContentModule = ({ dataParams }: any): ReactElement => {
                 <section className="flex flex-col">
                   <h1 className="font-bold text-xl">Dokumen</h1>
                   <div className="flex flex-col gap-y-4 pt-6 pb-4">
-                    {dataModuleContents.module_moduleDocuments.length === 0 ? (
+                    {dataModuleContents.documents.length === 0 ? (
                       <p className="text-gray-500">Tidak ada dokumen</p>
                     ) : (
                       <>
-                        {dataModuleContents.module_moduleDocuments.map(
-                          (doc, i) => (
-                            <Button
-                              key={i}
-                              type="button"
-                              href={doc?.document_file}
-                              className="flex items-center text-gray-400 gap-x-2 w-full py-2 px-3 rounded-md shadow-sm border border-gray-100 hover:bg-gray-100 hover:text-gray-500 text-start"
-                            >
-                              <IoDocumentText
-                                size={36}
-                                className="text-red-base py-1"
-                              />
-                              <p className="text-sm">{doc?.title}</p>
-                            </Button>
-                          )
-                        )}
+                        {dataModuleContents.documents.map((doc, i) => (
+                          <Button
+                            key={i}
+                            type="button"
+                            href={doc?.document_file}
+                            className="flex items-center text-gray-400 gap-x-2 w-full py-2 px-3 rounded-md shadow-sm border border-gray-100 hover:bg-gray-100 hover:text-gray-500 text-start"
+                          >
+                            <IoDocumentText
+                              size={36}
+                              className="text-red-base py-1"
+                            />
+                            <p className="text-sm">{doc?.title}</p>
+                          </Button>
+                        ))}
                       </>
                     )}
                   </div>

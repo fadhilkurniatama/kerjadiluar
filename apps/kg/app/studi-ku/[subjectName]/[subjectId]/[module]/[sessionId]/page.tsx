@@ -43,10 +43,7 @@ const MyStudyModulePage = ({ params }: Tparams): ReactElement => {
       link: `/studi-ku/${subjectName}/${subjectId}`,
     },
     {
-      name: `${module
-        .split('-')
-        .join(' ')
-        .replace(/^\w/, (c) => c.toUpperCase())}`,
+      name: `Daftar Modul`,
       link: `/studi-ku/${subjectName}/${subjectId}/${module}/${sessionId}`,
     },
   ];

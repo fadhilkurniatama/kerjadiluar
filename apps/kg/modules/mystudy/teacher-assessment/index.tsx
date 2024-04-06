@@ -1,9 +1,8 @@
+import { Button } from '@kampus-gratis/components/atoms';
+import Image from 'next/image';
+import { useParams, usePathname, useRouter } from 'next/navigation';
 import React from 'react';
 import Content from './assets/content.svg';
-import Image from 'next/image';
-import { Button } from '@kampus-gratis/components/atoms';
-import QuestionOfAssesment from './assessment';
-import { useParams, usePathname, useRouter } from 'next/navigation';
 const PenilaianPengajarModule: React.FC = () => {
   const router = useRouter();
   const pathname = usePathname();
@@ -13,7 +12,6 @@ const PenilaianPengajarModule: React.FC = () => {
     router.push(`${pathname}/mulai`);
   };
   const params = useParams();
-  console.log(params);
 
   return (
     <div className=" w-full max-w-[1440px] mx-auto min-h-(calc(100vh-192px))">
@@ -22,7 +20,7 @@ const PenilaianPengajarModule: React.FC = () => {
           <h1 className="text-2xl font-semibold">Penilaian Pengajar</h1>
         </div>
         <div className=" bg-white px-3 py-2 rounded">
-          <div className="bg-blue-200 text-blue-800 px-2 py-5 rounded">
+          <div className="bg-blue-200 text-blue-base px-4 py-5 rounded">
             <p>
               Pilihlah keterangan nilai yang paling mewakili penilaian Anda
               terhadap instruktur.
@@ -43,7 +41,7 @@ const PenilaianPengajarModule: React.FC = () => {
             <div className=" w-full pt-5 flex justify-center">
               <Button
                 type="button"
-                className=" bg-blue-500 w-[300px] rounded-md py-1 text-white"
+                className=" bg-blue-base w-[300px] rounded-md py-2 text-white"
                 onClick={handleStart}
               >
                 Mulai

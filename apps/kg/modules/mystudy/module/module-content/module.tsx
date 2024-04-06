@@ -103,7 +103,7 @@ export const ModuleContentModule = ({ dataParams }: any): ReactElement => {
 
   if (isLoading) return <LoadingSpinner />;
 
-  if (data?.data)
+  if (!data?.data)
     return <EmptyState text="Oops! Konten modul ini belum tersedia." />;
 
   return (

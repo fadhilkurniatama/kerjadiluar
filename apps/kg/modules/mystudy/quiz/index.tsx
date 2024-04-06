@@ -1,8 +1,8 @@
 'use client';
 
 import { LoadingSpinner } from '@kampus-gratis/components/atoms';
+import EmptyState from 'apps/kg/components/empty-state';
 import { TQuizData } from 'apps/kg/types/quiz';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useParams, usePathname } from 'next/navigation';
 import { FaCheckCircle } from 'react-icons/fa';
@@ -10,7 +10,6 @@ import { FaRegClock } from 'react-icons/fa6';
 import { IoCloseCircle } from 'react-icons/io5';
 import { MdOutlineAccessTimeFilled } from 'react-icons/md';
 import { useGetQuizList } from '../../../hooks/mystudy/quiz/hook';
-import OrangBingungIcon from '../../../public/images/mystudy/mystudy-module/orang-bingung.svg';
 
 export const QuizModule = () => {
   const { subjectId, sessionId } = useParams();
@@ -27,31 +26,15 @@ export const QuizModule = () => {
     return <LoadingSpinner />;
   }
 
-  if (quizList?.quizzes.length === 0) {
-    return (
-      <div className="w-full min-h-[calc(100vh-343px)] flex items-center justify-center">
-        <div className="w-fit p-1 lg:p-4 bg-white dark:bg-gray-600 mb-10">
-          <Image
-            src={OrangBingungIcon}
-            alt="simulasi-null"
-            style={{
-              width: 'auto',
-              height: 'auto',
-            }}
-            className="mx-auto"
-          />
-          <h1 className="text-center">Oops! Quiz ini belum tersedia.</h1>
-        </div>
-      </div>
-    );
-  }
+  if (quizList?.quizzes.length === 0)
+    return <EmptyState text="Oops! Belum ada kuis yang tersedia" />;
 
   return (
     <div className="max-w-[1440px] mx-auto w-full min-h-(calc(100vh-257px)) mt-8 px-8 ">
       <div className="w-full justify-start md:px-10 lg:px-32 p-2 lg:p-10 mt-4">
         <div className="flex flex-col gap-y-[18px] text-center">
           <h1 className="text-4xl font-bold">
-            Quiz Pertemuan {quizList?.detail?.session_no}
+            Kuis Pertemuan {quizList?.detail?.session_no}
           </h1>
         </div>
         <div className="flex flex-col gap-y-8 my-12">
@@ -89,7 +72,7 @@ export const QuizModule = () => {
                 </div>
 
                 <p className="text-md flex flex-col md:flex-row gap-2 text-gray-600 py-4">
-                  Quiz {index + 1}
+                  Kuis {index + 1}
                   <span className="max-md:hidden block">|</span>
                   <span className="text-gray-400">
                     {quizList?.detail.subject_name}

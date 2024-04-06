@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { FC, ReactElement, useState } from 'react';
 import { TCalendarItems } from '../../../../types/calendar';
 
@@ -389,12 +388,12 @@ export const CalendarSection: FC<CalendarProps> = ({
               <h1 className="font-bold text-[14px]">{event.summary}</h1>
               <h1 className="text-[14px]">{event.type}</h1>
             </div>
-            <Link
+            {/* <Link
               href={'/kalender-saya'}
               className="px-2 py-1 bg-gray-400 text-white rounded-md text-md"
             >
               Lihat
-            </Link>
+            </Link> */}
           </div>
         ))}
       </div>
@@ -407,13 +406,13 @@ export const CalendarSection: FC<CalendarProps> = ({
     >
       <header className="flex justify-between items-center">
         <h1 className="text-neutral-900 font-bold text-2xl">Kalender Saya</h1>
-        <Link
+        {/* <Link
           passHref
           href={'/kalender-saya'}
           className="text-primary-500 text-sm font-bold hover:text-primary-400"
         >
           Lihat Detail
-        </Link>
+        </Link> */}
       </header>
       <div className="flex justify-center md:justify-start lg:justify-start items-start">
         <div className="mb-4 font-bold text-blue-base">

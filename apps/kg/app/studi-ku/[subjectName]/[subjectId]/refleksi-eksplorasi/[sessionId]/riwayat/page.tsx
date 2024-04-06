@@ -2,7 +2,6 @@ import { BreadCrumb } from '@kampus-gratis/components/atoms';
 import { Metadata } from 'next';
 import { ReactElement } from 'react';
 import { BaseLayout } from '../../../../../../../components';
-import StudyPlanAssigmentModule from '../../../../../../../modules/mystudy/assignment';
 import FooterCredit from '../../../../../../../components/footer/footer-credit/footer-credit';
 import { RiwayatRefleksiEksplorasiModule } from '../../../../../../../modules/mystudy/refleksi-eksplorasi/riwayat/module';
 
@@ -28,11 +27,8 @@ export async function generateMetadata({ params }: TParams): Promise<Metadata> {
 
 const RiwayatRefleksiEkspolrasiPage = ({ params }: TParams): ReactElement => {
   const { subjectName, subjectId, sessionId } = params;
-  console.log(sessionId);
 
   const dataParams = { subjectName, subjectId, sessionId };
-
-  console.log(subjectName, subjectId);
 
   const studyAssigmentBreadcrumb = [
     {

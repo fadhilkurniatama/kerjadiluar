@@ -1,9 +1,10 @@
 'use client';
 
+import { LoadingSpinner } from '@kampus-gratis/components/atoms';
+import EmptyState from 'apps/kg/components/empty-state';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { FC, useEffect, useState } from 'react';
-import { toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+import { toast } from 'react-hot-toast';
 import {
   useGetQuizTakeById,
   useSubmitQuiz,
@@ -24,7 +25,7 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
   const pathname = usePathname();
 
   const lengthQuestion = searchParams.get('total_question');
-  const { data, refetch } = useGetQuizTakeById(id);
+  const { data, isLoading } = useGetQuizTakeById(id);
   // const data = quizTempData;
   const { mutate } = useSubmitQuiz();
 
@@ -152,19 +153,6 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
     return result;
   }
 
-  const toastNotify = (message: string) => {
-    toast.error(message as string, {
-      position: 'top-right',
-      autoClose: 5000,
-      hideProgressBar: false,
-      closeOnClick: true,
-      pauseOnHover: true,
-      draggable: true,
-      progress: undefined,
-      theme: 'light',
-    });
-  };
-
   const handleSubmit = () => {
     // submit when time is up
     if (!isAlreadySubmit) {
@@ -179,7 +167,7 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
           );
         },
         onError: (error) => {
-          toastNotify(error?.response?.data?.message as string);
+          toast.error(error?.response?.data?.message as string);
         },
       });
       setIsAlreadySubmit(true);
@@ -199,13 +187,20 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
         router.push(`${pathname}/nilai-quiz?total_question=${lengthQuestion}`);
       },
       onError: (error) => {
-        toastNotify(error?.response?.data?.message as string);
+        toast.error(error?.response?.data?.message as string);
       },
     });
     setPopUpSubmit(false);
     localStorage.removeItem(`selectedAnswers-${id}`);
     localStorage.removeItem(`endTime-${id}`);
   };
+
+  if (isLoading) {
+    return <LoadingSpinner />;
+  }
+
+  if (!data?.data)
+    return <EmptyState text="Oops! Kamu tidak dapat mengakses kuis ini" />;
 
   return (
     <div className="bg-white py-5 sm:py-7 lg:py-14 px-3 sm:px-5 lg:px-10 rounded-lg flex md:gap-5 lg:gap-10">

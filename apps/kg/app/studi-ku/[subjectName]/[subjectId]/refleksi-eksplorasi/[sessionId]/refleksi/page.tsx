@@ -1,5 +1,4 @@
-import RefleksiModule from '../../../../../../../modules/mystudy/refleksi-eksplorasi/reflesi';
-import React from 'react';
+import RefleksiModule from '../../../../../../../modules/mystudy/refleksi-eksplorasi/refleksi';
 
 interface Params {
   subjectName: string;

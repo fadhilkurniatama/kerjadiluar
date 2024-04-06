@@ -40,7 +40,7 @@ export const ProgressSection: FC = (): ReactElement => {
                     key={i}
                     className="progressBox bg-white w-full relative flex gap-x-4 gap-y-[20px] rounded-lg p-5 border-[#F5F5F5] border-[1px] border-solid flex-col md:flex-row"
                   >
-                    <div className="w-[400px] h-[150px] relative">
+                    <div className="w-full md:w-[400px] h-[150px] relative">
                       <Image
                         className="rounded-lg object-cover"
                         src={
@@ -53,7 +53,7 @@ export const ProgressSection: FC = (): ReactElement => {
                         quality={100}
                       />
                     </div>
-                    <div className="flex w-full justify-between flex-col md:flex-row gap-4">
+                    <div className="flex w-full justify-between flex-col lg:flex-row gap-4">
                       <div className="flex flex-col justify-between w-full h-full">
                         <p className="text-lg font-semibold mb-[12px]">
                           {subject?.name}

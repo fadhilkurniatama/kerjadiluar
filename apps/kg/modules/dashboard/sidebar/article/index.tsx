@@ -6,7 +6,6 @@ import { useDashboardData } from '../../../../hooks/dashboard/hook';
 import 'swiper/css';
 
 import Image from 'next/image';
-import { Pagination } from 'swiper/modules';
 
 export const ArticleSection: FC = (): ReactElement => {
   const { getDashboardData } = useDashboardData();
@@ -21,7 +20,7 @@ export const ArticleSection: FC = (): ReactElement => {
 
   return (
     <>
-      <div className="w-full">
+      <div className="w-full mb-4">
         <div className="flex flex-row items-center justify-between mb-4">
           <h1 className="text-xl font-semibold">Sekilas Ilmu</h1>
           <Link
@@ -31,13 +30,11 @@ export const ArticleSection: FC = (): ReactElement => {
             Lihat Artikel Lainnya
           </Link>
         </div>
-        <Swiper
-          slidesPerView={1}
-        >
+        <Swiper slidesPerView={1}>
           {articles?.map((article, i) => (
             <SwiperSlide key={i}>
               <Link href={`/sekilas-ilmu/${article?.slug}`} key={i}>
-                <div className="flex flex-col shadow-md bg-white rounded-lg">
+                <div className="flex flex-col shadow-sm bg-white rounded-lg overflow-hidden">
                   <div className="block w-full h-[200px] bg-neutral-100">
                     <Image
                       width={0}

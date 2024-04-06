@@ -1,13 +1,13 @@
 'use client';
 
-import { Button } from '@kampus-gratis/components/atoms';
+import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
+import EmptyState from 'apps/kg/components/empty-state';
 import Image from 'next/image';
 import { Fragment, ReactElement, useEffect, useMemo, useState } from 'react';
 import { BsFillPlayCircleFill } from 'react-icons/bs';
 import { IoDocumentText } from 'react-icons/io5';
 import YouTube, { YouTubePlayer, YouTubeProps } from 'react-youtube';
 import {
-  useConfirmModul,
   useGetModuleContentById,
   usePopupConfirmModul,
   useWatchedVideoSubmitById,
@@ -22,7 +22,8 @@ import { ModulePopup } from './pop-up';
 
 export const ModuleContentModule = ({ dataParams }: any): ReactElement => {
   const paramsModuleId = dataParams.moduleContentId;
-  const { data } = useGetModuleContentById(paramsModuleId);
+  const { data, isLoading } = useGetModuleContentById(paramsModuleId);
+  const { setPopupStatus } = usePopupConfirmModul();
   const { mutate } = useWatchedVideoSubmitById();
   const dataModuleContents: TModuleContentItem = useMemo(
     () => data?.data as TModuleContentItem,
@@ -99,8 +100,11 @@ export const ModuleContentModule = ({ dataParams }: any): ReactElement => {
       autoplay: 0,
     },
   };
-  const { setPopupStatus } = usePopupConfirmModul();
-  const { getConfirmModul } = useConfirmModul();
+
+  if (isLoading) return <LoadingSpinner />;
+
+  if (data?.data)
+    return <EmptyState text="Oops! Konten modul ini belum tersedia." />;
 
   return (
     <Fragment>

@@ -1,6 +1,7 @@
 'use client';
 
 import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
+import { useQueryClient } from '@tanstack/react-query';
 import EmptyState from 'apps/kg/components/empty-state';
 import Image from 'next/image';
 import { useParams } from 'next/navigation';
@@ -34,6 +35,7 @@ export const ModuleContentModule = (): ReactElement => {
     () => data?.data.module as TModuleContentItem,
     [data]
   );
+  const queryClient = useQueryClient();
 
   const idVideoGroup = useMemo(() => {
     return dataModuleContents?.videos.map((video, i) => {
@@ -89,7 +91,11 @@ export const ModuleContentModule = (): ReactElement => {
     data: number;
   }): void => {
     if (event.data === YouTube.PlayerState.ENDED) {
-      mutate(videoItem.id);
+      mutate(videoItem.id, {
+        onSuccess: () => {
+          queryClient.invalidateQueries(['module-content-get']);
+        },
+      });
 
       const index = idVideoGroup?.findIndex(
         (video) => video.id === videoItem.id

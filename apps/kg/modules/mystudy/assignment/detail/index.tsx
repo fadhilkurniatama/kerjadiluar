@@ -1,17 +1,21 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Button, UploadDragbleField } from '@kampus-gratis/components/atoms';
+import {
+  Button,
+  LoadingSpinner,
+  UploadDragbleField,
+} from '@kampus-gratis/components/atoms';
+import { useQueryClient } from '@tanstack/react-query';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { FC, Fragment, ReactElement, ReactNode, useEffect } from 'react';
+import { FC, Fragment, ReactElement, ReactNode } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-hot-toast';
 import { FaFilePdf } from 'react-icons/fa';
 import { z } from 'zod';
 import {
   useGetMyStudyAssignmentById,
-  useMyStudyAssignmentItem,
   useUpdateSubmissionMyStudyAssigment,
 } from '../../../../hooks/mystudy/assignment/hook';
 import {
@@ -22,32 +26,15 @@ import {
 
 export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
   const { subjectId, sessionId, assignmentId } = useParams();
-  const { data: beforeSubmissionData } = useGetMyStudyAssignmentById(
-    subjectId as string,
-    sessionId as string,
-    assignmentId as string
-  );
-  const {
-    data: afterSubmissionData,
-    mutate,
-    isLoading,
-  } = useUpdateSubmissionMyStudyAssigment();
-  const { getMyStudyAssignmentItem, setMyStudyAssignmentItem } =
-    useMyStudyAssignmentItem();
-
-  useEffect(() => {
-    setMyStudyAssignmentItem(
-      afterSubmissionData?.data as TMyStudyAssignmentItem
+  const { data, isLoading: isLoadingGetAssignment } =
+    useGetMyStudyAssignmentById(
+      subjectId as string,
+      sessionId as string,
+      assignmentId as string
     );
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [afterSubmissionData]);
-
-  useEffect(() => {
-    setMyStudyAssignmentItem(
-      beforeSubmissionData?.data as TMyStudyAssignmentItem
-    );
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [beforeSubmissionData]);
+  const { mutate, isLoading } = useUpdateSubmissionMyStudyAssigment();
+  const getMyStudyAssignmentItem = data?.data as TMyStudyAssignmentItem;
+  const queryClient = useQueryClient();
 
   const MAX_FILE_SIZE = 5 * 1024 * 1024;
   const ACCEPTED_MEDIA_TYPES = ['application/pdf'];
@@ -98,12 +85,18 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
           id: sessionId as string,
           req: payloadReq,
         };
-        await mutate(payload, {
+        mutate(payload, {
           onSuccess: () => {
             reset({ files: null });
+            queryClient.invalidateQueries(['mystudy-assignment-get']);
+            toast.success('Berhasil Mengunggah Tugas');
+          },
+          onError: (error) => {
+            toast.error(
+              error?.response?.data?.message || 'Gagal Mengunggah Tugas'
+            );
           },
         });
-        toast.success('Berhasil Mengunggah Tugas');
       }
     } catch (error) {
       toast.error('Gagal Mengunggah Tugas');
@@ -160,14 +153,45 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
     {
       namaTabel: 'Tanggal batas pengumpulan ',
       response:
-        getMyStudyAssignmentItem?.assignment?.progress?.deadline + ' WIB',
+        new Date(
+          getMyStudyAssignmentItem?.assignment?.progress?.deadline as string
+        ).toLocaleDateString('id-ID', {
+          weekday: 'long',
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+        }) +
+        ' ' +
+        new Date(
+          getMyStudyAssignmentItem?.assignment?.progress?.deadline as string
+        ).toLocaleTimeString('id-ID', {
+          hour: '2-digit',
+          minute: '2-digit',
+        }) +
+        ' WIB',
     },
     { namaTabel: 'Waktu tersisa', response: timestamp_remaining },
     {
       namaTabel: 'Terakhir diubah',
       response: getMyStudyAssignmentItem?.assignment?.progress
         .timestamp_submitted
-        ? getMyStudyAssignmentItem?.assignment?.progress?.timestamp_submitted +
+        ? new Date(
+            getMyStudyAssignmentItem?.assignment?.progress
+              .timestamp_submitted as string
+          ).toLocaleDateString('id-ID', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+          }) +
+          ' ' +
+          new Date(
+            getMyStudyAssignmentItem?.assignment?.progress
+              .timestamp_submitted as string
+          ).toLocaleTimeString('id-ID', {
+            hour: '2-digit',
+            minute: '2-digit',
+          }) +
           ' WIB'
         : '',
     },
@@ -188,6 +212,9 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
     }
     return 'bg-transparent';
   };
+
+  if (isLoadingGetAssignment) return <LoadingSpinner />;
+
   return (
     <div className="bg-neutral-50">
       <section className="max-w-[1440px] mx-auto lg:pt-12 lg:pb-20 md:py-10 py-5 lg:px-32 md:px-14 px-7">

@@ -21,12 +21,12 @@ import {
 import { ModuleButton } from '../components/button';
 import { ModulePopup } from './pop-up';
 
-export const ModuleContentModule = ({ dataParams }: any): ReactElement => {
-  const { subjectId, moduleId, sessionId } = useParams();
+export const ModuleContentModule = (): ReactElement => {
+  const { subjectId, sessionId, moduleContentId } = useParams();
   const { data, isLoading } = useGetModuleContentById(
     subjectId as string,
-    moduleId as string,
-    sessionId as string
+    sessionId as string,
+    moduleContentId as string
   );
   const { setPopupStatus } = usePopupConfirmModul();
   const { mutate } = useWatchedVideoSubmitById();
@@ -175,6 +175,8 @@ export const ModuleContentModule = ({ dataParams }: any): ReactElement => {
                       ${
                         video?.id === videoItem?.id
                           ? `bg-blue-base text-white`
+                          : video?.is_video_seen
+                          ? `border border-green-300 bg-green-100 text-green-700`
                           : `bg-white text-gray-400 hover:bg-gray-100 hover:text-gray-500 border border-gray-100`
                       }
                       `}

@@ -8,7 +8,7 @@ import { BsFillPlayCircleFill } from 'react-icons/bs';
 import { FaCheckCircle } from 'react-icons/fa';
 import { IoDocumentText } from 'react-icons/io5';
 import { useGetModuleById } from '../../../hooks/mystudy/module/hook';
-import { TModuleItem } from '../../../types/module-content';
+import { TModuleData } from '../../../types/module-content';
 
 export const ModuleMyStudyModule = ({
   dataParams,
@@ -23,7 +23,7 @@ export const ModuleMyStudyModule = ({
   const splitedPath = pathname.split('/');
   const sessionIndex = splitedPath[splitedPath.length - 2].split('-')[1];
 
-  const dataModules: Array<TModuleItem> = data?.data as Array<TModuleItem>;
+  const dataModules: Array<TModuleData> = data?.data as Array<TModuleData>;
 
   if (isLoading) return <LoadingSpinner />;
 

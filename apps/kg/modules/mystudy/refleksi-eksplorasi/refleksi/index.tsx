@@ -1,10 +1,10 @@
 'use client';
 
-import { BreadCrumb } from '@kampus-gratis/components/atoms';
+import { BreadCrumb, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import Image from 'next/image';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import React, { useState } from 'react';
+import Avatar from 'react-avatar';
 import { toast } from 'react-hot-toast';
 import { BiArrowBack } from 'react-icons/bi';
 import { z } from 'zod';
@@ -22,7 +22,7 @@ const RefleksiModule = ({
   sessionId: string;
 }) => {
   const router = useRouter();
-  const { data } = useGetRiwayatRefleksi(sessionId);
+  const { data, isLoading } = useGetRiwayatRefleksi(sessionId);
   const { mutate } = usePostRefleksiEksplorasi(sessionId);
   const teacher = data?.data?.teacher;
 
@@ -84,32 +84,40 @@ const RefleksiModule = ({
     },
   ];
 
+  if (isLoading) {
+    return <LoadingSpinner />;
+  }
+
   return (
     <BaseLayout>
       <BreadCrumb items={ITEMS} />
       <main className="w-full max-w-[1440px] mx-auto my-4 max-h-max">
-        <div className="w-full flex flex-col gap-8">
-          <section className="w-full bg-white p-8 rounded-lg shadow-md">
+        <div className="w-full flex flex-col px-8 lg:px-16 gap-8">
+          <section className="w-full bg-white rounded-lg">
             <h1 className="text-3xl font-semibold">Refleksi Eksplorasi</h1>
             <p className="mt-2 text-lg text-gray-500 font-normal">
               Pertemuan {data?.data?.session_no}
             </p>
           </section>
-          <section className="bg-white p-8 rounded-lg shadow-md">
+          <section className="bg-white rounded-lg mb-8">
             <div className="flex items-center gap-2">
-              <Image
-                src={teacher?.avatar ? teacher?.avatar : '/images/avatar.png'}
-                alt="placeholder"
-                width={50}
-                height={50}
-                className="rounded-full"
-              />
+              {!teacher?.avatar ? (
+                <Avatar name={teacher?.full_name} size="40" round={true} />
+              ) : (
+                <Image
+                  src={teacher?.avatar || ''}
+                  alt="placeholder"
+                  width={40}
+                  height={40}
+                  className="rounded-full"
+                />
+              )}
               <span>
                 <p className="font-semibold">{teacher?.full_name}</p>
                 <p className="text-xs text-green-600 font-medium">Pengajar</p>
               </span>
             </div>
-            <h3 className="text-xl font-semibold mt-5">
+            <h3 className="mt-5">
               Apa yang kamu ketahui secara keseluruhan dari pertemuan ini?
             </h3>
             <textarea
@@ -119,17 +127,21 @@ const RefleksiModule = ({
               onChange={(e) => setInputRefleksi(e.target.value)}
             />
             {error && <p className="text-red-500 text-sm">* {error}</p>}
-            <span className="flex justify-between items-center">
-              <Link
-                href={`/studi-ku/${subjectName}/${subjectId}/refleksi-eksplorasi/${sessionId}`}
-                className="mt-7 flex items-center gap-2 border-2 border-blue-400 text-blue-400 py-2 px-6 rounded-lg"
+            <span className="flex justify-between items-center mt-4">
+              <button
+                onClick={() =>
+                  router.push(
+                    `/studi-ku/${subjectName}/${subjectId}/refleksi-eksplorasi/${sessionId}`
+                  )
+                }
+                className="flex items-center gap-2 border-2 border-blue-base text-blue-base py-2 px-6 rounded-lg hover:bg-blue-base/90 hover:text-white transition-all"
               >
                 <BiArrowBack />
                 Kembali
-              </Link>
+              </button>
               <button
                 type="submit"
-                className="bg-blue-400 text-white py-2 px-6 rounded-lg hover:bg-blue-400/90"
+                className="bg-blue-base text-white py-2.5 px-6 rounded-lg hover:bg-blue-base/90"
                 onClick={handleSubmit}
               >
                 Selesai

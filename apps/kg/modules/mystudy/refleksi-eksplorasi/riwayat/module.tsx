@@ -1,14 +1,14 @@
 'use client';
 
-import { FC, ReactElement, useState } from 'react';
-import imgModuleIcon from '../../../../public/images/mystudy/subject-details/module-icon.svg';
+import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 import Image from 'next/image';
 import Link from 'next/link';
-import { MdArrowDropDown } from 'react-icons/md';
-import { dataRiwayatRefleksi } from './constant';
-import { useGetRiwayatRefleksi } from '../../../../hooks/mystudy/riwayat-refleksi/hooks';
 import { usePathname } from 'next/navigation';
-import { LoadingSpinner } from '@kampus-gratis/components/atoms';
+import { FC, ReactElement, useState } from 'react';
+import Avatar from 'react-avatar';
+import { MdArrowDropDown } from 'react-icons/md';
+import { useGetRiwayatRefleksi } from '../../../../hooks/mystudy/riwayat-refleksi/hooks';
+import imgModuleIcon from '../../../../public/images/mystudy/subject-details/module-icon.svg';
 
 export const RiwayatRefleksiEksplorasiModule: FC<any> = ({
   dataParams,
@@ -86,7 +86,7 @@ export const RiwayatRefleksiEksplorasiModule: FC<any> = ({
             </div>
           </div>
           <div className="w-full md:w-2/3 bg-white p-6 rounded-md">
-            <div className="w-full flex gap-4 py-2">
+            <div className="w-full flex gap-4 py-2 mb-12">
               {data?.data.reflection_at === null ? (
                 <div className="mx-auto">
                   <Image
@@ -95,20 +95,28 @@ export const RiwayatRefleksiEksplorasiModule: FC<any> = ({
                     width={458}
                     height={458}
                   />
-                  <p className="font-bold text-center text-xl">
+                  <p className="text-center text-xl">
                     Anda belum melakukan refleksi.
                   </p>
                 </div>
               ) : (
                 <>
                   <div className="min-w-40 rounded-full">
-                    <Image
-                      src={data?.data?.teacher?.avatar as string}
-                      alt="picture"
-                      width={50}
-                      height={50}
-                      className="object-cover rounded-full"
-                    />
+                    {data?.data?.teacher?.avatar ? (
+                      <Image
+                        src={data?.data?.teacher?.avatar || ''}
+                        alt="placeholder"
+                        width={40}
+                        height={40}
+                        className="rounded-full"
+                      />
+                    ) : (
+                      <Avatar
+                        name={data?.data?.teacher?.full_name}
+                        size="40"
+                        round={true}
+                      />
+                    )}
                   </div>
                   <div className="w-full bg-neutral-100 p-4 rounded-md">
                     <p className="pb-4 font-bold">

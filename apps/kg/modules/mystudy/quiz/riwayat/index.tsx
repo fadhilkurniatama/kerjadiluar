@@ -1,7 +1,9 @@
 'use client';
 
+import { LoadingSpinner } from '@kampus-gratis/components/atoms';
+import EmptyState from 'apps/kg/components/empty-state';
 import Link from 'next/link';
-import { useParams, usePathname, useSearchParams } from 'next/navigation';
+import { useParams } from 'next/navigation';
 import { FC, ReactElement } from 'react';
 import { useGetQuizHistoryById } from '../../../../hooks/mystudy/quiz/hook';
 import { TQuizHistoryData } from '../../../../types/quiz';
@@ -13,14 +15,16 @@ type Props = {
 
 export const QuizHistoryModule: FC<Props> = ({ id }): ReactElement => {
   const params = useParams();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
 
-  const totalQuestion = searchParams.get('total_question');
-  const { data } = useGetQuizHistoryById(id);
+  const { data, isLoading } = useGetQuizHistoryById(id);
 
   const dataQuizHistories = data?.data?.history_data as TQuizHistoryData[];
-  const prevPath = pathname.replace('/riwayat-quiz', '');
+
+  if (isLoading) {
+    return <LoadingSpinner />;
+  }
+
+  if (!data?.data) return <EmptyState text="Oops! Belum ada riwayat kuis" />;
 
   return (
     <div className="w-[90%] md:w-[85%] min-h-screen mx-auto my-20">

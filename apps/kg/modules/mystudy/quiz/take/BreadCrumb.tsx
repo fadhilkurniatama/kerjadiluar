@@ -1,7 +1,7 @@
 import { usePathname } from 'next/navigation';
-import { useQuizQuitPopup } from '../../../../hooks/mystudy/quiz/hook';
-import { FC, ReactElement, Fragment, useEffect } from 'react';
+import { FC, Fragment, ReactElement, useEffect } from 'react';
 import { MdChevronRight } from 'react-icons/md';
+import { useQuizQuitPopup } from '../../../../hooks/mystudy/quiz/hook';
 
 type TParams = {
   params: {
@@ -57,7 +57,7 @@ export const QuizTakeBreadCrumb: FC<TParams> = ({ params }): ReactElement => {
 
   return (
     <div
-      className="w-full px-8 md:px-14 lg:px-16 py-4 !font-extrabold text-xs md:text-sm bg-neutral-50"
+      className="w-full px-8 md:px-14 lg:px-16 py-4 !font-extrabold text-xs md:text-sm"
       aria-label="Breadcrumb"
     >
       <div className="w-full max-w-[1440px] mx-auto">

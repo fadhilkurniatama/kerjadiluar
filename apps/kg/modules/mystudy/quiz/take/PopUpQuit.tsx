@@ -5,7 +5,6 @@ import { Button } from '@kampus-gratis/components/atoms';
 import Image from 'next/image';
 import Link from 'next/link';
 import { FC, Fragment } from 'react';
-import { BsExclamationCircleFill } from 'react-icons/bs';
 import {
   useQuizQuitPopup,
   useRemainingTimeQuiz,
@@ -58,35 +57,34 @@ export const PopUpQuit: FC = () => {
                 leaveTo="opacity-0 scale-95"
               >
                 <Dialog.Panel className="w-full sm:min-w-[600px] max-w-md transform overflow-hidden rounded-2xl bg-white p-6 text-center align-middle shadow-xl transition-all flex justify-center items-center flex-col">
-                  <section className="flex flex-col items-center gap-y-5">
+                  <section className="flex flex-col items-center gap-y-5 my-8">
                     <Image
                       src={'/icons/rencana-studi/confirm.svg'}
                       alt="confirm-icon"
-                      width={24}
-                      height={24}
+                      width={80}
+                      height={80}
                     />
-                    <h5 className="text-xl font-semibold">Konfirmasi</h5>
-                    <div className="text-red-700 bg-red-200 flex gap-2 w-fit py-3 px-5 rounded-lg text-sm items-center">
+                    {/* <div className="text-red-700 bg-red-200 flex gap-2 w-fit py-3 px-5 rounded-lg text-sm items-center">
                       <BsExclamationCircleFill className="text-red-700 w-5 h-5" />{' '}
                       Sisa Waktu:
                       {formatTime(getRemainingTime)}
-                    </div>
-                    <h5 className="text-xl">
+                    </div> */}
+                    <h5>
                       Kamu akan meninggalkan quiz ini. waktu yang tersisa akan
                       terus berjalan.
                     </h5>
                   </section>
-                  <section className="w-full flex justify-between mt-5 px-6 py-5 text-base font-semibold">
+                  <section className="w-full flex justify-between mt-5 text-base gap-2">
                     <Button
                       onClick={onClose}
                       type="button"
-                      className="w-[48%] border-2 border-primary-500 py-3 rounded-lg text-primary-500 hover:opacity-75"
+                      className="w-full border-2 border-primary-500 py-3 rounded-lg text-primary-500 hover:opacity-75"
                     >
                       Batal
                     </Button>
                     <Link
                       href={getQuizQuitPopup.link}
-                      className="w-[48%] py-3 rounded-lg bg-primary-500 hover:opacity-75"
+                      className="w-full py-3 rounded-lg bg-primary-500 hover:opacity-75"
                     >
                       <button
                         onClick={onClose}

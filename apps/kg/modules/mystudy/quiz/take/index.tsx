@@ -1,5 +1,7 @@
 'use client';
 
+import { LoadingSpinner } from '@kampus-gratis/components/atoms';
+import EmptyState from 'apps/kg/components/empty-state';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { FC, useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
@@ -24,7 +26,7 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
   const pathname = usePathname();
 
   const lengthQuestion = searchParams.get('total_question');
-  const { data, refetch } = useGetQuizTakeById(id);
+  const { data, isLoading } = useGetQuizTakeById(id);
   // const data = quizTempData;
   const { mutate } = useSubmitQuiz();
 
@@ -206,6 +208,12 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
     localStorage.removeItem(`selectedAnswers-${id}`);
     localStorage.removeItem(`endTime-${id}`);
   };
+
+  if (isLoading) {
+    return <LoadingSpinner />;
+  }
+
+  if (data?.data) return <EmptyState text="Oops! Kuis ini belum tersedia" />;
 
   return (
     <div className="bg-white py-5 sm:py-7 lg:py-14 px-3 sm:px-5 lg:px-10 rounded-lg flex md:gap-5 lg:gap-10">

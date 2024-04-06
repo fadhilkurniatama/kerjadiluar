@@ -8,9 +8,11 @@ export const moduleGetRequest = async (id: string | number): Promise<TModuleResp
 };
 
 export const moduleContentGetRequest = async (
-  id: string | number,
+  subject_id: string | number,
+  session_id: string | number,
+  module_id: string | number,
 ): Promise<TModuleContentResponse> => {
-  const { data } = await api.get(`${STUDI_KU_MODULE}/${id}`);
+  const { data } = await api.get(`/v2/my-study/subjects/${subject_id}/sessions/${session_id}/modules/${module_id}`);
   return data;
 };
 

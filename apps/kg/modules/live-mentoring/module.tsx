@@ -62,10 +62,7 @@ export const LiveMentoringModul: React.FC<Params> = ({ sessionId }) => {
         </Tab.List>
         <Tab.Panels>
           <Tab.Panel>
-            <ListMentoring
-              className="grid grid-cols-3 flex"
-              data={DataMentoring}
-            />
+            <ListMentoring className="grid grid-cols-3" data={DataMentoring} />
           </Tab.Panel>
           {/* <Tab.Panel>aowdkoad</Tab.Panel> */}
         </Tab.Panels>

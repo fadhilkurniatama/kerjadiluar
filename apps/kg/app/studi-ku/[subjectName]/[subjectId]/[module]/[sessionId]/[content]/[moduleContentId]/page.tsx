@@ -44,7 +44,7 @@ const MyStudyModulePage = ({ params }: Tparams): ReactElement => {
       link: '/beranda',
     },
     {
-      name: 'Studi-ku',
+      name: 'Studi-Ku',
       link: '/studi-ku',
     },
     {
@@ -52,10 +52,7 @@ const MyStudyModulePage = ({ params }: Tparams): ReactElement => {
       link: `/studi-ku/${subjectName}/${subjectId}`,
     },
     {
-      name: `${module
-        .split('-')
-        .join(' ')
-        .replace(/^\w/, (c) => c.toUpperCase())}`,
+      name: `Daftar Modul`,
       link: `/studi-ku/${subjectName}/${subjectId}/${module}/${sessionId}`,
     },
     {
@@ -72,7 +69,7 @@ const MyStudyModulePage = ({ params }: Tparams): ReactElement => {
             items={moduleContentBreadcrumb}
             bgColor="bg-white"
           />
-          <ModuleContentModule dataParams={dataParams} />;
+          <ModuleContentModule />;
         </div>
       </div>
 

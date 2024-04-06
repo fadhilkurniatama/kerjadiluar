@@ -1,8 +1,15 @@
+import { TMetaErrorResponse } from '@kampus-gratis/utils';
+import {
+  UseMutationResult,
+  UseQueryResult,
+  useMutation,
+  useQuery,
+} from '@tanstack/react-query';
+import { useRecoilState } from 'recoil';
 import {
   PopupModalConfirmModul,
   confirmModuleState,
 } from '../../../recoil/atoms/module-content';
-import { useRecoilState } from 'recoil';
 import {
   ConfirmModulTypes,
   TModuleContentResponse,
@@ -12,13 +19,6 @@ import {
   TWatchedVideoProgressReponse,
   TusePopupConfirmModul,
 } from '../../../types/module-content';
-import {
-  UseMutationResult,
-  UseQueryResult,
-  useMutation,
-  useQuery,
-} from '@tanstack/react-query';
-import { TMetaErrorResponse } from '@kampus-gratis/utils';
 import {
   moduleContentGetRequest,
   moduleGetRequest,
@@ -51,11 +51,13 @@ export const usePopupConfirmModul = (): TusePopupConfirmModul => {
 };
 
 export const useGetModuleContentById = (
-  id: string | number
+  subject_id: string | number,
+  session_id: string | number,
+  module_id: string | number
 ): UseQueryResult<TModuleContentResponse, TMetaErrorResponse> =>
   useQuery({
-    queryKey: ['module-content-get', id],
-    queryFn: async () => await moduleContentGetRequest(id),
+    queryKey: ['module-content-get', subject_id, session_id, module_id],
+    queryFn: async () => await moduleContentGetRequest(subject_id, session_id, module_id),
   });
 
 export const useWatchedVideoSubmitById = (): UseMutationResult<

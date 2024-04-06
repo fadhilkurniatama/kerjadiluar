@@ -20,14 +20,17 @@ export const StudyPlanAssigmentModule = (): ReactElement => {
   );
 
   const getDaysLeft = (deadline: Date | string): string => {
-    if (!deadline) return 'Deadline not set';
-
     const deadlineDate = new Date(deadline);
     const currentDate = new Date();
-    const timeDifference = deadlineDate.getTime() - currentDate.getTime();
-    const daysLeft = Math.ceil(timeDifference / (1000 * 3600 * 24));
-
-    return `${daysLeft > 0 ? daysLeft + ' hari lagi' : 'Deadline sudah lewat'}`;
+    const diffTime = deadlineDate.getTime() - currentDate.getTime();
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    if (diffDays === 0) {
+      return 'Hari ini';
+    } else if (diffDays < 0) {
+      return 'Melewati deadline';
+    } else {
+      return `${diffDays} hari lagi`;
+    }
   };
 
   const dataAssignment: TListAssignment[] = data?.data?.assignments;

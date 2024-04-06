@@ -36,12 +36,12 @@ export const ResumeSection: FC = () => {
           </div>
           <span className="text-white/75">Pada batch ini</span>
         </div>
-        <div className="absolute md:right-[52px] lg:right-[50px] md:-bottom-[267px] lg:-bottom-[216px]  grid grid-cols-2 gap-2 lg:gap-4">
+        <div className="absolute md:right-[52px] lg:right-[50px] md:-bottom-[216px] grid grid-cols-2 gap-2 lg:gap-4">
           {resumeItems.map(({ src, title }, index) => {
             return (
               <div
                 key={index}
-                className="flex auto px-5 py-4 gap-5 flex-col bg-neutral-100 hover:bg-neutral-200 transition-colors ease-in-out duration-300 rounded-lg shadow-sm w-[140px] md:w-32 lg:w-40"
+                className="flex auto px-5 py-4 gap-5 flex-col bg-neutral-100 hover:bg-neutral-200 transition-colors ease-in-out duration-300 rounded-lg shadow-sm w-[140px] md:w-40"
               >
                 <div className="flex flex-col justify-between gap-y-4">
                   <Image

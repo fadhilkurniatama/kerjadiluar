@@ -104,30 +104,24 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
   });
 
   function timestampRemainingHandler(
-    timestamp_taken: string,
-    deadline: string
+    deadline: string 
   ) {
-    const timestamp_taken_formatted = new Date(timestamp_taken);
-    const deadline_formatted = new Date(deadline);
+    const now = new Date().getTime();
+    const countDownDate = new Date(deadline).getTime();
+    const remainingTime = countDownDate - now;
 
-    const time_difference =
-      deadline_formatted.getTime() - timestamp_taken_formatted.getTime();
-
-    if (time_difference < 0) {
+    if (remainingTime < 0) {
       return 'Telah melewati batas waktu';
-    }
+  }
+  const days = Math.floor(remainingTime / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((remainingTime % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((remainingTime % (1000 * 60 * 60)) / (1000 * 60));
 
-    const seconds = Math.floor(time_difference / 1000) % 60;
-    const minutes = Math.floor(time_difference / 1000 / 60) % 60;
-    const hours = Math.floor(time_difference / 1000 / 3600) % 24;
-    const days = Math.floor(time_difference / 1000 / 3600 / 24);
-
-    return `${days} hari ${hours} jam ${minutes} menit ${seconds} detik`;
+    return `${days} hari ${hours} jam ${minutes} menit`;
   }
 
   const timestamp_remaining = timestampRemainingHandler(
-    getMyStudyAssignmentItem?.assignment?.progress?.timestamp_taken as string,
-    getMyStudyAssignmentItem?.assignment?.progress?.deadline as string
+    getMyStudyAssignmentItem?.assignment?.progress?.timestamp_taken as string
   );
 
   const tabelState: {

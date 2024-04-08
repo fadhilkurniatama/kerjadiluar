@@ -90,12 +90,14 @@ export const StudyPlanAssigmentModule = (): ReactElement => {
                   <span className="max-md:hidden block">|</span>
                   <span className="text-gray-400">{assignment?.desc}</span>
                 </p>
+                {!assignment?.progress.status && (
                 <div className="flex gap-3">
                   <div className="flex gap-2 text-white px-4 py-2 my-[10px] text-[12px] rounded-full bg-red-base items-center font-semibold">
                     <GiSandsOfTime size={16} />
                     <p>{getDaysLeft(assignment?.progress.deadline)}</p>
                   </div>
                 </div>
+                )}
               </div>
             </Link>
           ))}

@@ -40,12 +40,14 @@ export const SubjectDetailsModule: FC = (): ReactElement => {
   }
 
   return (
-    <div className="mx-auto px-[7%] my-8 flex flex-col gap-y-10 max-w-[1440px] w-full">
-      <BreadCrumb
+    <>
+    <BreadCrumb
             className="px-5"
             items={studyBreadcrumb}
             bgColor="bg-white"
           />
+    <div className="mx-auto px-[7%] my-8 flex flex-col gap-y-10 max-w-[1440px] w-full">
+      
       <div className="flex flex-col gap-y-[30px] items-center">
         <h3 className="text-black text-[28px] text-center font-bold">
           {dataSubjectDetails?.name}
@@ -102,5 +104,6 @@ export const SubjectDetailsModule: FC = (): ReactElement => {
         ))}
       </div>
     </div>
+    </>
   );
 };

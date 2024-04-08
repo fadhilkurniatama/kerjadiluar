@@ -2,8 +2,11 @@ import { STUDI_KU_MODULE, STUDI_KU_MODULE_SESSION } from "@kampus-gratis/utils";
 import { api } from '../../../config/api/apiConfig';
 import { TModuleContentResponse, TModuleResponse, TModuleResumePayload, TModuleResumeResponse, TWatchedVideoProgressReponse } from "../../../types/module-content";
 
-export const moduleGetRequest = async (id: string | number): Promise<TModuleResponse> => {
-  const { data } = await api.get(`${STUDI_KU_MODULE_SESSION}/${id}`);
+export const moduleGetRequest = async (
+  subject_id: string | number,
+  session_id: string | number,
+): Promise<TModuleResponse> => {
+  const { data } = await api.get(`/v2/my-study/subjects/${subject_id}/sessions/${session_id}/modules`);
   return data;
 };
 

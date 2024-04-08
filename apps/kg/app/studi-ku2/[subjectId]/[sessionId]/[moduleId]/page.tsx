@@ -1,9 +1,9 @@
 import { BreadCrumb } from '@kampus-gratis/components/atoms';
+import { BaseLayout } from 'apps/kg/components';
+import FooterCredit from 'apps/kg/components/footer/footer-credit/footer-credit';
+import { ModuleContentModule } from 'apps/kg/modules/mystudy/module/module-content';
 import { Metadata } from 'next';
 import { ReactElement } from 'react';
-import FooterCredit from '../../../../../../../../components/footer/footer-credit/footer-credit';
-import { BaseLayout } from '../../../../../../../../components/layouts/base/section';
-import { ModuleContentModule } from '../../../../../../../../modules/mystudy/module/module-content/module';
 
 type Tparams = {
   params: {

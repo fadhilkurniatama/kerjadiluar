@@ -54,7 +54,7 @@ const { subjectId, sessionId } = useParams();
           {dataModules?.map((module, index) => (
             <Link
               key={index}
-              href={`${pathname}/${module?.title}/${module?.id}`}
+              href={`${pathname}/${module?.id}`}
               className={`flex auto p-4 m-2 lg:m-0 flex-col shadow-lg text-start rounded-lg 
               `}
             >

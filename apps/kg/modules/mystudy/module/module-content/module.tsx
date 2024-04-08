@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
+import { BreadCrumb, Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { useQueryClient } from '@tanstack/react-query';
 import EmptyState from 'apps/kg/components/empty-state';
 import Image from 'next/image';
@@ -21,13 +21,14 @@ import {
 } from '../../../../types/module-content';
 import { ModuleButton } from '../components/button';
 import { ModulePopup } from './pop-up';
+import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 
 export const ModuleContentModule = (): ReactElement => {
-  const { subjectId, sessionId, moduleContentId } = useParams();
+  const { subjectId, sessionId, moduleId } = useParams();
   const { data, isLoading } = useGetModuleContentById(
     subjectId as string,
     sessionId as string,
-    moduleContentId as string
+    moduleId as string
   );
   const { setPopupStatus } = usePopupConfirmModul();
   const { mutate } = useWatchedVideoSubmitById();
@@ -124,6 +125,23 @@ export const ModuleContentModule = (): ReactElement => {
     },
   };
 
+  const moduleContentBreadcrumb = [
+    ...StudiKuBreadCumbs,
+    {
+      name: data?.data.detail.subject_name,
+      link: `/studi-ku/${subjectId}`,
+    },
+    {
+      name: `Pertemuan ${data?.data.detail.session_no}`,
+      link: `/studi-ku/${subjectId}/${sessionId}`,
+    },
+    {
+      name: dataModuleContents?.title,
+      link: `/studi-ku/${subjectId}/${sessionId}/${moduleId}`,
+    },
+  ];
+
+
   if (isLoading) return <LoadingSpinner />;
 
   if (!data?.data)
@@ -131,6 +149,11 @@ export const ModuleContentModule = (): ReactElement => {
 
   return (
     <Fragment>
+      <BreadCrumb
+            className="px-5"
+            items={moduleContentBreadcrumb}
+            bgColor="bg-white"
+          />
       <ModulePopup moduleId={dataModuleContents?.id as string} />
       {dataModuleContents && (
         <div className="flex flex-col h-full w-full items-center px-4 lg:px-8 mb-10 max-w-[1440px] mx-auto">

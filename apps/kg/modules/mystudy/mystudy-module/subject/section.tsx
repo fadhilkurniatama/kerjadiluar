@@ -69,7 +69,7 @@ export const SubjectSection: FC<{ dataSubjectProps: Array<TDataSubject> }> = ({
                   : '';
                 return (
                   <Card
-                    href={`/studi-ku/${subject.name}/${subject.id}`}
+                    href={`/studi-ku/${subject.id}`}
                     key={subject.id}
                     className="rounded-lg px-6 lg:px-4 shadow-xl h-[470px] relative"
                     hasImage={true}

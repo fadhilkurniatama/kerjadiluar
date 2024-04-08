@@ -1,5 +1,5 @@
 'use client';
-import { LoadingSpinner } from '@kampus-gratis/components/atoms';
+import { BreadCrumb, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import Image from 'next/image';
 import { FC, ReactElement, useState } from 'react';
 import { MdArrowDropDown } from 'react-icons/md';
@@ -7,12 +7,12 @@ import YouTube from 'react-youtube';
 import { useGetSubjectDetailsById } from '../../../hooks/mystudy/subject-detail/hook';
 import { TDataSession } from '../../../types/subjectDetails';
 import { SessionSection } from './session';
+import { useParams } from 'next/navigation';
+import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 
-export const SubjectDetailsModule: FC<{
-  dataParams: { subjectName: string; subjectId: string };
-}> = ({ dataParams }): ReactElement => {
-  const paramsId = dataParams.subjectId;
-  const { data, isLoading } = useGetSubjectDetailsById(paramsId);
+export const SubjectDetailsModule: FC = (): ReactElement => {
+  const { subjectId } = useParams();
+  const { data, isLoading } = useGetSubjectDetailsById(subjectId as string);
 
   const [isOpen, setIsOpen] = useState('pendahuluan');
 
@@ -27,12 +27,25 @@ export const SubjectDetailsModule: FC<{
     /(?<=v=|v\/|vi\/|vi=|youtu\.be\/|\/v\/|\/embed\/|\/shorts\/|\/youtu.be\/|\/v=|\/e\/|\/u\/\w\/|\/embed\/|\/v\/|\/watch\?v=|youtube.com\/watch\?v=|youtu.be\/)([^#&?\n]*)/
   );
 
+  const studyBreadcrumb = [
+    ...StudiKuBreadCumbs,
+    {
+      name: dataSubjectDetails?.name,
+      link: `/studi-ku/${subjectId}`,
+    },
+
+  ]; 
   if (isLoading) {
     return <LoadingSpinner />;
   }
 
   return (
     <div className="mx-auto px-[7%] my-8 flex flex-col gap-y-10 max-w-[1440px] w-full">
+      <BreadCrumb
+            className="px-5"
+            items={studyBreadcrumb}
+            bgColor="bg-white"
+          />
       <div className="flex flex-col gap-y-[30px] items-center">
         <h3 className="text-black text-[28px] text-center font-bold">
           {dataSubjectDetails?.name}

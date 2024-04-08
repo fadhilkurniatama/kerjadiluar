@@ -1,6 +1,6 @@
 'use client';
 
-import { LoadingSpinner } from '@kampus-gratis/components/atoms';
+import { BreadCrumb, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import EmptyState from 'apps/kg/components/empty-state';
 import { TQuizData } from 'apps/kg/types/quiz';
 import Link from 'next/link';
@@ -10,6 +10,7 @@ import { FaRegClock } from 'react-icons/fa6';
 import { IoCloseCircle } from 'react-icons/io5';
 import { MdOutlineAccessTimeFilled } from 'react-icons/md';
 import { useGetQuizList } from '../../../hooks/mystudy/quiz/hook';
+import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 
 export const QuizModule = () => {
   const { subjectId, sessionId } = useParams();
@@ -22,6 +23,18 @@ export const QuizModule = () => {
 
   const quizList: TQuizData = data?.data;
 
+  const quizBreadCumbs = [
+    ...StudiKuBreadCumbs,
+    {
+      name: quizList?.detail.subject_name,
+      link: `/studi-ku/${subjectId}/kuis`,
+    },
+    {
+      name: `Pertemuan ${quizList?.detail.session_no}`,
+      link: `/studi-ku/${subjectId}/kuis/${sessionId}`,
+    },
+  ];
+
   if (isLoading) {
     return <LoadingSpinner />;
   }
@@ -30,6 +43,12 @@ export const QuizModule = () => {
     return <EmptyState text="Oops! Belum ada kuis yang tersedia" />;
 
   return (
+    <>
+     <BreadCrumb
+            bgColor="bg-white "
+            className="px-5 mt-10 sm:mt-0"
+            items={quizBreadCumbs}
+          />
     <div className="max-w-[1440px] mx-auto w-full min-h-(calc(100vh-257px)) mt-8 px-8 ">
       <div className="w-full justify-start md:px-10 lg:px-32 p-2 lg:p-10 mt-4">
         <div className="flex flex-col gap-y-[18px] text-center">
@@ -90,5 +109,6 @@ export const QuizModule = () => {
         </div>
       </div>
     </div>
+    </>
   );
 };

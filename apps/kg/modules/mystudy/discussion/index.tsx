@@ -116,7 +116,7 @@ const { subjectId, sessionId } = useParams();
   const DiskusiStudikuBreadcrumb = [
     ...StudiKuBreadCumbs,
     {
-      name: dataSubject?.data?.subject_name,
+      name: data?.data?.detail?.subject_name,
       link: `/studi-ku/${subjectId}`,
     },
     {

@@ -9,6 +9,7 @@ import {
   TMyStudyV2Item,
   TMyStudyv2Response,
 } from '../../../../types/mystudy-module';
+import EmptyState from 'apps/kg/components/empty-state';
 
 type Props = {
   data: TMyStudyv2Response;
@@ -20,16 +21,16 @@ const OnProgressModule = ({ data }: Props) => {
   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const name = event.target.value.toLowerCase();
     const filtered = name
-      ? data.data.filter((item: TMyStudyV2Item) =>
+      ? data.filter((item: TMyStudyV2Item) =>
           item.name.toLowerCase().includes(name)
         )
-      : data.data;
+      : data;
     setFilteredData(filtered);
   };
 
   useEffect(() => {
     if (data) {
-      setFilteredData(data.data);
+      setFilteredData(data);
     }
   }, [data]);
 
@@ -58,21 +59,7 @@ const OnProgressModule = ({ data }: Props) => {
         </div>
       </div>
       {filteredData?.length === 0 && (
-        <div className="w-full flex justify-center">
-          <div className="w-fit p-1 lg:p-4 bg-white dark:bg-gray-600 mb-10">
-            <Image
-              src={OrangBingungIcon}
-              alt="simulasi-null"
-              style={{
-                width: 'auto',
-                height: 'auto',
-              }}
-            />
-            <h1 className="text-xl font-bold text-center">
-              Tidak Ada Data Mata Kuliah
-            </h1>
-          </div>
-        </div>
+        <EmptyState text='Bootcamp atau mata kuliah tidak ditemukan' />
       )}
       <div
         className={

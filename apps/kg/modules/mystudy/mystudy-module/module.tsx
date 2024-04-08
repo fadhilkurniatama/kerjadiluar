@@ -6,6 +6,7 @@ import { FC, ReactElement, Suspense, useState } from 'react';
 import { useGetMyStudyv2 } from '../../../hooks/mystudy/mystudy-module/hook';
 import FinishModule from './finish';
 import OnProgressModule from './on-progress';
+import { TMyStudyV2Item } from 'apps/kg/types/mystudy-module';
 
 export const MyStudyModule: FC = (): ReactElement => {
   const router = useRouter();
@@ -14,6 +15,9 @@ export const MyStudyModule: FC = (): ReactElement => {
   const [active, setactive] = useState('on-progress');
 
   const { data: dataMyStudy, isLoading } = useGetMyStudyv2();
+
+  const onProgressData = dataMyStudy?.data.filter((item: TMyStudyV2Item) => item.progress_percentage !== 100);
+  const isFinishedData = dataMyStudy?.data.filter((item: TMyStudyV2Item) => item.progress_percentage === 100);
 
   if (isLoading) {
     return <LoadingSpinner />;
@@ -58,13 +62,13 @@ export const MyStudyModule: FC = (): ReactElement => {
               </Tab>
             </Tab.List>
             <Tab.Panels>
-              <Suspense fallback={'Loading...'}>
+              <Suspense fallback={<LoadingSpinner />}>
                 {active === 'on-progress' && (
-                  <OnProgressModule data={dataMyStudy} />
+                  <OnProgressModule data={onProgressData} />
                 )}
               </Suspense>
-              <Suspense fallback={'Loading...'}>
-                {active === 'finish' && <FinishModule />}
+              <Suspense fallback={<LoadingSpinner />}>
+                {active === 'finish' && <FinishModule data={isFinishedData} />}
               </Suspense>
             </Tab.Panels>
           </Tab.Group>

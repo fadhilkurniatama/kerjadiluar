@@ -6,10 +6,12 @@ import { Fragment } from 'react';
 import { useLiveMentoring } from '../../hooks/live-mentoring/hooks';
 import { ListMentoring } from './list-mentoring';
 import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
+import { useGetSubjectDetailsById } from 'apps/kg/hooks/mystudy/subject-detail/hook';
 
 export const LiveMentoringModul = () => {
   const { subjectId, sessionId } = useParams();
   const { data: mentoring, isLoading } = useLiveMentoring(sessionId as string);
+  const { data } = useGetSubjectDetailsById(subjectId as string);
   const DataMentoring = mentoring?.data;
 
   if (isLoading) {
@@ -22,6 +24,10 @@ export const LiveMentoringModul = () => {
 
   const liveMentoringBreadcrumb = [
     ...StudiKuBreadCumbs,
+    {
+      name: data?.data?.subject.name,
+      link: `/studi-ku/${subjectId}`,
+    },
     {
       name: 'Live Mentoring',
       link: `/studi-ku/${subjectId}/live-mentoring/${sessionId}`,

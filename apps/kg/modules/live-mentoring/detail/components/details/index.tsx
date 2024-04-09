@@ -40,21 +40,21 @@ export const DetailLive: React.FC<DetailProps> = ({
       <div className="font-bold text-lg text-black">{title}</div>
       <div className="flex justify-start items-start flex-col gap-2">
         <div className="flex flex-row gap-2">
-          <FaHourglassHalf size={25} className="text-primary-300" />
+          <FaHourglassHalf size={20} className="text-blue-base" />
           <div className="text-sm text-gray-500">{duration}</div>
         </div>
         <div className="flex flex-row gap-2">
-          <div className="p-1 bg-primary-300 rounded-full flex justify-center items-center">
-            <BiLogoZoom className="text-white" />
+          <div className="p-1 bg-blue-base rounded-full flex justify-center items-center">
+            <BiLogoZoom className="text-white" size={13} />
           </div>
           <div className="text-sm text-gray-500">{location}</div>
         </div>
         <div className="flex flex-row gap-2">
-          <BsCalendar2DateFill size={25} className="text-primary-300" />
+          <BsCalendar2DateFill size={20} className="text-blue-base" />
           <div className="text-sm text-gray-500">{date}</div>
         </div>
         <div className="flex flex-row gap-2">
-          <MdAccessTimeFilled size={25} className="text-primary-300" />
+          <MdAccessTimeFilled size={20} className="text-blue-base" />
           <div className="text-sm text-gray-500">{time}</div>
         </div>
       </div>
@@ -64,7 +64,7 @@ export const DetailLive: React.FC<DetailProps> = ({
         {rules.map((item, index) => (
           <div
             key={index}
-            className="flex flex-row gap-2 flex jusitfy-center items-center"
+            className="flex flex-row gap-2 jusitfy-center items-center"
           >
             <div className=" flex jusitfy-center items-end">{index + 1}.</div>
             <div className="text-sm text-gray-500 flex jusitfy-center items-center">
@@ -88,7 +88,7 @@ export const DetailLive: React.FC<DetailProps> = ({
         </div>
       </div>
       <Link
-        className="bg-primary-400 px-4 text-white rounded-lg py-2"
+        className="bg-blue-base px-4 text-white rounded-lg py-2"
         href={link}
       >
         Join Zoom

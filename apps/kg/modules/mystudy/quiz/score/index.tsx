@@ -84,7 +84,7 @@ export const QuizScoreModule = (): ReactElement => {
     ...StudiKuBreadCumbs,
     {
       name: quizDetail?.data.subject.name,
-      link: `/studi-ku/${subjectId}/kuis`,
+      link: `/studi-ku/${subjectId}`,
     },
     {
       name: `Pertemuan ${quizDetail?.data.session.session_no}`,

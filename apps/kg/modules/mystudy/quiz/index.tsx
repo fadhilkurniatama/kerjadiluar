@@ -27,7 +27,7 @@ export const QuizModule = () => {
     ...StudiKuBreadCumbs,
     {
       name: quizList?.detail.subject_name,
-      link: `/studi-ku/${subjectId}/kuis`,
+      link: `/studi-ku/${subjectId}`,
     },
     {
       name: `Pertemuan ${quizList?.detail.session_no}`,

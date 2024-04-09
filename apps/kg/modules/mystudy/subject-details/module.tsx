@@ -33,77 +33,73 @@ export const SubjectDetailsModule: FC = (): ReactElement => {
       name: dataSubjectDetails?.name,
       link: `/studi-ku/${subjectId}`,
     },
-
-  ]; 
+  ];
   if (isLoading) {
     return <LoadingSpinner />;
   }
 
   return (
     <>
-    <BreadCrumb
-            className="px-5"
-            items={studyBreadcrumb}
-            bgColor="bg-white"
-          />
-    <div className="mx-auto px-[7%] my-8 flex flex-col gap-y-10 max-w-[1440px] w-full">
-      
-      <div className="flex flex-col gap-y-[30px] items-center">
-        <h3 className="text-black text-[28px] text-center font-bold">
-          {dataSubjectDetails?.name}
-        </h3>
-        <div className="w-full h-[253px]">
-          <Image
-            src={thumbnailImg}
-            alt={`${dataSubjectDetails?.name}-image`}
-            width={1170}
-            height={250}
-            className="h-full object-cover rounded-lg mx-auto"
-          />
-        </div>
-        <p className="text-lg font-normal text-neutral-800 text-justify">
-          {dataSubjectDetails?.description
-            ? dataSubjectDetails?.description
-            : dataSubjectDetails?.name}
-        </p>
-      </div>
-
-      <div className="flex flex-col gap-[25px] select-none">
-        {overview?.link && (
-          <div className="flex flex-col">
-            <div className="bg-white rounded-lg">
-              <button
-                onClick={() =>
-                  isOpen == '' ? setIsOpen(`pendahuluan`) : setIsOpen('')
-                }
-                className={`px-[30px] py-[14px] bg-primary-500 text-white flex justify-between items-center rounded-lg text-black cursor-pointer w-full`}
-              >
-                <p className="text-lg font-medium">Pendahuluan</p>
-                <MdArrowDropDown
-                  className={`text-3xl relative ${isOpen ? 'rotate-180' : ''}`}
-                />
-              </button>
-              {isOpen === `pendahuluan` && (
-                <div className="w-[94%] mx-auto flex justify-center py-5">
-                  <YouTube
-                    videoId={idYoutube?.[0]}
-                    iframeClassName="xl:w-[728px] md:w-[728px] xl:h-[398px] lg:h-[508px] w-[350px] h-[240px]"
-                  />
-                </div>
-              )}
-            </div>
+      <BreadCrumb className="px-5" items={studyBreadcrumb} bgColor="bg-white" />
+      <div className="mx-auto px-[7%] my-8 flex flex-col gap-y-10 max-w-[1440px] w-full">
+        <div className="flex flex-col gap-y-[30px] items-center">
+          <h3 className="text-black text-[28px] text-center font-bold">
+            {dataSubjectDetails?.name}
+          </h3>
+          <div className="w-full h-[253px]">
+            <Image
+              src={thumbnailImg}
+              alt={`${dataSubjectDetails?.name}-image`}
+              width={1170}
+              height={250}
+              className="h-full object-cover rounded-lg mx-auto"
+            />
           </div>
-        )}
-        {dataSessions?.map((session: TDataSession, index: number) => (
-          <SessionSection
-            key={index}
-            index={index}
-            session={session}
-            overview={data?.overview}
-          />
-        ))}
+          <p className="text-lg font-normal text-neutral-800 text-justify">
+            {dataSubjectDetails?.description
+              ? dataSubjectDetails?.description
+              : dataSubjectDetails?.name}
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-[25px] select-none">
+          {overview?.link && (
+            <div className="flex flex-col">
+              <div className="bg-white rounded-lg">
+                <button
+                  onClick={() =>
+                    isOpen == '' ? setIsOpen(`pendahuluan`) : setIsOpen('')
+                  }
+                  className={`px-[30px] py-[14px] bg-primary-500 text-white flex justify-between items-center rounded-lg text-black cursor-pointer w-full`}
+                >
+                  <p className="text-lg font-medium">Pendahuluan</p>
+                  <MdArrowDropDown
+                    className={`text-3xl relative ${
+                      isOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+                {isOpen === `pendahuluan` && (
+                  <div className="w-[94%] mx-auto flex justify-center py-5">
+                    <YouTube
+                      videoId={idYoutube?.[0]}
+                      iframeClassName="xl:w-[728px] md:w-[728px] xl:h-[398px] lg:h-[508px] w-[350px] h-[240px]"
+                    />
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+          {dataSessions?.map((session: TDataSession, index: number) => (
+            <SessionSection
+              key={index}
+              index={index}
+              session={session}
+              overview={data?.overview}
+            />
+          ))}
+        </div>
       </div>
-    </div>
     </>
   );
 };

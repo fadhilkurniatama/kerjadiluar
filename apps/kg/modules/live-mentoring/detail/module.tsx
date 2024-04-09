@@ -1,44 +1,38 @@
+'use client';
+
 import { BaseLayout } from '../../../components';
 import { useDetailLiveMentoring } from '../../../hooks/live-mentoring/hooks';
 import { useParams } from 'next/navigation';
 import { DetailProps } from '../../../types/livementoring';
 import { DetailLive } from './components/details';
 import { BreadCrumb } from '@kampus-gratis/components/atoms';
+import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
+import { useGetSubjectDetailsById } from 'apps/kg/hooks/mystudy/subject-detail/hook';
 
 export const DetailLiveModule = () => {
-  const { subjectName, subjectId, sessionId, liveId } = useParams<{
-    subjectName: string;
+  const { subjectId, sessionId, liveId } = useParams<{
     subjectId: string;
     sessionId: string;
     liveId: string;
   }>();
   const { data: Detail } = useDetailLiveMentoring(`${sessionId}`, `${liveId}`);
-
-  const decodedSubjectName = decodeURIComponent(
-    subjectName.replace(/\+/g, ' ')
-  );
+  const { data } = useGetSubjectDetailsById(subjectId as string);
 
   const DetailData = Detail?.data;
   const studyBreadcrumb = [
+    ...StudiKuBreadCumbs,
     {
-      name: 'Beranda',
-      link: '/beranda',
-    },
-    {
-      name: 'Studi-ku',
-      link: '/studi-ku',
-    },
-    {
-      name: decodedSubjectName,
-      link: `/studi-ku/${subjectName}/${subjectId}`,
+      name: data?.data?.subject.name,
+      link: `/studi-ku/${subjectId}`,
     },
     {
       name: 'Live Mentoring',
-      link: `/studi-ku/${subjectName}/${subjectId}/live-mentoring/${sessionId}`,
+      link: `/studi-ku/${subjectId}/live-mentoring/${sessionId}`,
     },
+
     {
       name: 'Detail Live Mentoring',
-      link: `/studi-ku/${subjectName}/${subjectId}/live-mentoring/${sessionId}/detail/${liveId}`,
+      link: `/studi-ku/${subjectId}/live-mentoring/${sessionId}/detail/${liveId}`,
     },
   ];
 

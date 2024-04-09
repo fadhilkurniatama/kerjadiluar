@@ -94,9 +94,7 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
       mutate(payload);
       setShowPopup(false);
       toast.success('Penilaian Pengajar Berhasil Dikirim!');
-      router.push(
-        `/studi-ku/${subjectName}/${subjectId}/penilaian-pengajar/${sessionId}`
-      );
+      router.push(`/studi-ku/${subjectId}/penilaian-pengajar/${sessionId}`);
     } catch (error) {
       toast.error('Gagal Mengirim Penilaian Pengajar');
     }

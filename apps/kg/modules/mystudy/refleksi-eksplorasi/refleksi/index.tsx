@@ -2,7 +2,7 @@
 
 import { BreadCrumb, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import React, { useState } from 'react';
 import Avatar from 'react-avatar';
 import { toast } from 'react-hot-toast';
@@ -11,19 +11,13 @@ import { z } from 'zod';
 import { BaseLayout } from '../../../../components';
 import { usePostRefleksiEksplorasi } from '../../../../hooks/mystudy/refleksi-eksplorasi/hook';
 import { useGetRiwayatRefleksi } from '../../../../hooks/mystudy/riwayat-refleksi/hooks';
+import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 
-const RefleksiModule = ({
-  subjectName,
-  subjectId,
-  sessionId,
-}: {
-  subjectName: string;
-  subjectId: string;
-  sessionId: string;
-}) => {
+const RefleksiModule = () => {
   const router = useRouter();
-  const { data, isLoading } = useGetRiwayatRefleksi(sessionId);
-  const { mutate } = usePostRefleksiEksplorasi(sessionId);
+  const { subjectId, sessionId } = useParams();
+  const { data, isLoading } = useGetRiwayatRefleksi(sessionId as string);
+  const { mutate } = usePostRefleksiEksplorasi(sessionId as string);
   const teacher = data?.data?.teacher;
 
   const ValidationRefleksi = z.object({
@@ -47,7 +41,7 @@ const RefleksiModule = ({
           setError('');
           toast.success('Refleksi terkirim');
           router.push(
-            `/studi-ku/${subjectName}/${subjectId}/refleksi-eksplorasi/${sessionId}/riwayat`
+            `/studi-ku/${subjectId}/refleksi-eksplorasi/${sessionId}/riwayat`
           );
         },
         onError: (err) => {
@@ -62,25 +56,18 @@ const RefleksiModule = ({
   };
 
   const ITEMS = [
+    ...StudiKuBreadCumbs,
     {
-      name: 'Beranda',
-      link: '/',
-    },
-    {
-      name: 'Studi Ku',
-      link: '/studi-ku',
-    },
-    {
-      name: decodeURIComponent(subjectName.replace(/\+/g, ' ')),
-      link: `/studi-ku/${subjectName}/${subjectId}`,
+      name: data?.data?.subject_name,
+      link: `/studi-ku/${subjectId}`,
     },
     {
       name: 'Refleksi Eksplorasi',
-      link: `/studi-ku/${subjectName}/${subjectId}/refleksi-eksplorasi/${sessionId}`,
+      link: `/studi-ku/${subjectId}/refleksi-eksplorasi/${sessionId}`,
     },
     {
       name: 'Refleksi',
-      link: `/studi-ku/${subjectName}/${subjectId}/refleksi-eksplorasi/${sessionId}/refleksi`,
+      link: `/studi-ku/${subjectId}/refleksi-eksplorasi/${sessionId}/refleksi`,
     },
   ];
 
@@ -120,18 +107,24 @@ const RefleksiModule = ({
             <h3 className="mt-5">
               Apa yang kamu ketahui secara keseluruhan dari pertemuan ini?
             </h3>
-            <textarea
-              className="w-full h-40 mt-2 p-2 bg-gray-50 border border-gray-300 rounded-lg"
-              placeholder="Masukkan jawaban anda..."
-              value={inputRefleksi}
-              onChange={(e) => setInputRefleksi(e.target.value)}
-            />
+            {data?.data?.reflection ? (
+              <div className="w-full h-40 mt-2 p-2 bg-gray-50 border border-dashed border-gray-300 rounded-lg text-gray-500 flex items-center justify-center">
+                Kamu sudah mengirimkan refleksi untuk pertemuan ini
+              </div>
+            ) : (
+              <textarea
+                className="w-full h-40 mt-2 p-2 bg-gray-50 border border-gray-300 rounded-lg"
+                placeholder="Masukkan jawaban anda..."
+                value={inputRefleksi}
+                onChange={(e) => setInputRefleksi(e.target.value)}
+              />
+            )}
             {error && <p className="text-red-500 text-sm">* {error}</p>}
             <span className="flex justify-between items-center mt-4">
               <button
                 onClick={() =>
                   router.push(
-                    `/studi-ku/${subjectName}/${subjectId}/refleksi-eksplorasi/${sessionId}`
+                    `/studi-ku/${subjectId}/refleksi-eksplorasi/${sessionId}`
                   )
                 }
                 className="flex items-center gap-2 border-2 border-blue-base text-blue-base py-2 px-6 rounded-lg hover:bg-blue-base/90 hover:text-white transition-all"
@@ -139,13 +132,26 @@ const RefleksiModule = ({
                 <BiArrowBack />
                 Kembali
               </button>
-              <button
-                type="submit"
-                className="bg-blue-base text-white py-2.5 px-6 rounded-lg hover:bg-blue-base/90"
-                onClick={handleSubmit}
-              >
-                Selesai
-              </button>
+              {!data?.data?.reflection ? (
+                <button
+                  type="submit"
+                  className="bg-blue-base text-white py-2.5 px-6 rounded-lg hover:bg-blue-base/90"
+                  onClick={handleSubmit}
+                >
+                  Selesai
+                </button>
+              ) : (
+                <button
+                  onClick={() =>
+                    router.push(
+                      `/studi-ku/${subjectId}/refleksi-eksplorasi/${sessionId}/riwayat`
+                    )
+                  }
+                  className="bg-blue-base text-white py-2.5 px-6 rounded-lg hover:bg-blue-base/90"
+                >
+                  Lihat Riwayat
+                </button>
+              )}
             </span>
           </section>
         </div>

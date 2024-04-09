@@ -56,7 +56,7 @@ export const SessionSection: FC<{
       title: 'Module',
       type: 'MODULE',
       icon: <IoDocumentText className="text-primary-500 text-xl" />,
-      link: `${pathname}/modul-${index + 1}/${session.id}`,
+      link: `${pathname}/${session.id}`,
     },
     {
       title: 'Kuis',
@@ -101,7 +101,7 @@ export const SessionSection: FC<{
       <button
         onClick={() =>
           isOpen == ''
-            ? setIsOpen(`Accordion-${session.session_no}`)
+            ? setIsOpen(`Accordion-${session.no}`)
             : setIsOpen('')
         }
         disabled={session.is_locked}
@@ -129,7 +129,7 @@ export const SessionSection: FC<{
       </button>
 
       {/* CONTENT */}
-      {isOpen === `Accordion-${session.session_no}` ? (
+      {isOpen === `Accordion-${session.no}` ? (
         <div className="w-[94%] mx-auto">
           {dataModule.map((item, index) => (
             <div

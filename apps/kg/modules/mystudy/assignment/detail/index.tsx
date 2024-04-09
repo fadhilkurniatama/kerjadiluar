@@ -2,6 +2,7 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
+  BreadCrumb,
   Button,
   LoadingSpinner,
   UploadDragbleField,
@@ -23,6 +24,7 @@ import {
   TMyStudyAssignmentSubmissionPayload,
   TPayloadRequest,
 } from '../../../../types/mystudy-assignment';
+import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 
 export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
   const { subjectId, sessionId, assignmentId } = useParams();
@@ -103,31 +105,27 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
     }
   });
 
-  function timestampRemainingHandler(
-    timestamp_taken: string,
-    deadline: string
-  ) {
-    const timestamp_taken_formatted = new Date(timestamp_taken);
-    const deadline_formatted = new Date(deadline);
+  function timestampRemainingHandler(deadline: string) {
+    const now = new Date().getTime();
+    const countDownDate = new Date(deadline).getTime();
+    const remainingTime = countDownDate - now;
 
-    const time_difference =
-      deadline_formatted.getTime() - timestamp_taken_formatted.getTime();
-
-    if (time_difference < 0) {
+    if (remainingTime < 0) {
       return 'Telah melewati batas waktu';
     }
+    const days = Math.floor(remainingTime / (1000 * 60 * 60 * 24));
+    const hours = Math.floor(
+      (remainingTime % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+    );
+    const minutes = Math.floor(
+      (remainingTime % (1000 * 60 * 60)) / (1000 * 60)
+    );
 
-    const seconds = Math.floor(time_difference / 1000) % 60;
-    const minutes = Math.floor(time_difference / 1000 / 60) % 60;
-    const hours = Math.floor(time_difference / 1000 / 3600) % 24;
-    const days = Math.floor(time_difference / 1000 / 3600 / 24);
-
-    return `${days} hari ${hours} jam ${minutes} menit ${seconds} detik`;
+    return `${days} hari ${hours} jam ${minutes} menit`;
   }
 
   const timestamp_remaining = timestampRemainingHandler(
-    getMyStudyAssignmentItem?.assignment?.progress?.timestamp_taken as string,
-    getMyStudyAssignmentItem?.assignment?.progress?.deadline as string
+    getMyStudyAssignmentItem?.assignment?.progress?.timestamp_taken as string
   );
 
   const tabelState: {
@@ -213,10 +211,27 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
     return 'bg-transparent';
   };
 
+  const studyAssigmentBreadcrumb = [
+    ...StudiKuBreadCumbs,
+    {
+      name: data?.data?.detail?.subject_name,
+      link: `/studi-ku/${subjectId}`,
+    },
+    {
+      name: 'Pertemuan ' + getMyStudyAssignmentItem?.detail?.session_no,
+      link: `/studi-ku/${subjectId}/tugas/${sessionId}`,
+    },
+    {
+      name: 'Detail Tugas',
+      link: `/studi-ku/${subjectId}/tugas/${sessionId}/${assignmentId}`,
+    },
+  ];
+
   if (isLoadingGetAssignment) return <LoadingSpinner />;
 
   return (
     <div className="bg-neutral-50">
+      <BreadCrumb items={studyAssigmentBreadcrumb} bgColor="bg-neutral-50" />
       <section className="max-w-[1440px] mx-auto lg:pt-12 lg:pb-20 md:py-10 py-5 lg:px-32 md:px-14 px-7">
         <div className="bg-white w-full py-5 md:py-10 lg:py-12 px-6 md:px-12">
           <p className="text-[20px] font-semibold mb-[8px]">

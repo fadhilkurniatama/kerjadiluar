@@ -3,36 +3,25 @@
 import { BreadCrumb } from '@kampus-gratis/components/atoms';
 import Image from 'next/image';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { useParams, usePathname } from 'next/navigation';
 import { BaseLayout } from '../../../components';
+import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
+import { useGetSubjectDetailsById } from 'apps/kg/hooks/mystudy/subject-detail/hook';
 
-const ReflesiEksplorasiModule = ({
-  subjectName,
-  subjectId,
-  sessionId,
-}: {
-  subjectName: string;
-  subjectId: string;
-  sessionId: string;
-}) => {
+const ReflesiEksplorasiModule = () => {
   const pathName = usePathname();
+  const { subjectId, sessionId } = useParams();
+  const { data, isLoading } = useGetSubjectDetailsById(subjectId as string);
 
   const ITEMS = [
+    ...StudiKuBreadCumbs,
     {
-      name: 'Beranda',
-      link: '/',
-    },
-    {
-      name: 'Studi Ku',
-      link: '/studi-ku',
-    },
-    {
-      name: decodeURIComponent(subjectName.replace(/\+/g, ' ')),
-      link: `/studi-ku/${subjectName}/${subjectId}`,
+      name: data?.data?.subject.name,
+      link: `/studi-ku/${subjectId}`,
     },
     {
       name: 'Refleksi Eksplorasi',
-      link: `/studi-ku/${subjectName}/${subjectId}/refleksi-eksplorasi/${sessionId}`,
+      link: `/studi-ku/${subjectId}/refleksi-eksplorasi/${sessionId}`,
     },
   ];
 

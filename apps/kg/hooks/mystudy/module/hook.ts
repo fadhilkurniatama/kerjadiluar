@@ -35,11 +35,12 @@ export const useConfirmModul = (): ConfirmModulTypes => {
 };
 
 export const useGetModuleById = (
-  id: string | number
+  subject_id: string | number,
+  session_id: string | number
 ): UseQueryResult<TModuleResponse, TMetaErrorResponse> =>
   useQuery({
-    queryKey: ['module-get', id],
-    queryFn: async () => await moduleGetRequest(id),
+    queryKey: ['module-get', subject_id, session_id],
+    queryFn: async () => await moduleGetRequest(subject_id, session_id),
   });
 
 export const usePopupConfirmModul = (): TusePopupConfirmModul => {

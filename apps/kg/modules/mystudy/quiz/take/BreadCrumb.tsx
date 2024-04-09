@@ -1,20 +1,20 @@
-import { usePathname } from 'next/navigation';
+import { useParams, usePathname } from 'next/navigation';
 import { FC, Fragment, ReactElement, useEffect } from 'react';
 import { MdChevronRight } from 'react-icons/md';
-import { useQuizQuitPopup } from '../../../../hooks/mystudy/quiz/hook';
+import {
+  useGetQuizDescById,
+  useQuizQuitPopup,
+} from '../../../../hooks/mystudy/quiz/hook';
+import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 
-type TParams = {
-  params: {
-    quizId: string;
-    subjectName: string;
-    subjectId: string;
-    sessionId: string;
-  };
-};
-
-export const QuizTakeBreadCrumb: FC<TParams> = ({ params }): ReactElement => {
-  const { subjectName, subjectId, sessionId, quizId } = params;
+export const QuizTakeBreadCrumb = () => {
+  const { subjectId, sessionId, quizId } = useParams();
   const { getQuizQuitPopup, setQuizQuitPopup } = useQuizQuitPopup();
+  const { data, isLoading } = useGetQuizDescById(
+    subjectId as string,
+    sessionId as string,
+    quizId as string
+  );
 
   const prevPath = usePathname();
 
@@ -23,37 +23,37 @@ export const QuizTakeBreadCrumb: FC<TParams> = ({ params }): ReactElement => {
       setQuizQuitPopup({
         ...getQuizQuitPopup,
         prevPath: prevPath,
-        quizTakeId: quizId,
+        quizTakeId: quizId as string,
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [prevPath]);
 
   const quizTakeBreadCrumb = [
+    ...StudiKuBreadCumbs,
     {
-      name: 'Beranda',
-      link: '/',
+      name: data?.data.subject.name,
+      link: `/studi-ku/${subjectId}`,
     },
     {
-      name: 'Studi-ku',
-      link: '/studi-ku',
+      name: `Pertemuan ${data?.data.session.session_no}`,
+      link: `/studi-ku/${subjectId}/kuis/${sessionId}`,
     },
     {
-      name: decodeURIComponent(subjectName.replace(/\+/g, ' ')),
-      link: `/studi-ku/${subjectName}/${subjectId}`,
+      name: data?.data.quiz.title,
+      link: `/studi-ku/${subjectId}/kuis/${sessionId}/${quizId}`,
     },
     {
-      name: 'Kuis',
-      link: `/studi-ku/${subjectName}/${subjectId}/kuis/${sessionId}`,
-    },
-    {
-      name: 'Mulai',
-      link: '#',
+      name: 'Mulai Kuis',
+      link: `/studi-ku/${subjectId}/kuis/${sessionId}/${quizId}/mulai`,
     },
   ];
+
   function onClickHandler(link: string) {
     setQuizQuitPopup({ ...getQuizQuitPopup, link, status: true });
   }
+
+  if (isLoading) return;
 
   return (
     <div

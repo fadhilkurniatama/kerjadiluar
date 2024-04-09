@@ -11,29 +11,50 @@ export type TSubjectDetails = {
 
 // SERVICE API
 export type TSubjectDetailsItem = {
-  dataSubject: TDataSubject;
-  dataSessions: TDataSession[];
+  subject: TDataSubject
+  overview: Overview
+  sessions: TDataSession[]
+  progress: TDataProgress
 };
 
 export type TDataSubject = {
-  id: string;
-  name: string;
-  description: string;
-  thumbnail: string;
-};
+  id: string
+  name: string
+  type: string
+  description: string
+  thumbnail: string
+}
+
+export interface TDataOverview {
+  id: string
+  title: string
+  subject_id: string
+  module_id: string
+  video_id: string
+  link: string
+  duration_seconds: number
+  duration_minutes: number
+}
 
 export interface TDataSession {
-  id: string;
-  title: string;
-  session_no: number;
-  is_locked: boolean;
-  progress: TProgress[];
+  id: string
+  title: string
+  no: number
+  type: string
+  start_at?: string
+  is_locked: boolean
+  progress: Progress[]
 }
 
 export interface TProgress {
-  status: string;
-  type: string;
-  updated_at: string;
+  type: string
+  status: string
+}
+
+export interface TDataProgress {
+  total: number
+  finished: number
+  percentage: number
 }
 
 export type TSubjectDetailsResponse = TMetaResponseSingle<TSubjectDetailsItem>;
@@ -76,3 +97,5 @@ export interface ProgressV2 {
   type: string;
   updated_at: string;
 }
+
+

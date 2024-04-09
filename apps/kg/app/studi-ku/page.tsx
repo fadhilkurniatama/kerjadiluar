@@ -4,6 +4,7 @@ import { ReactElement } from 'react';
 import { BaseLayout } from '../../components';
 import { MyStudyModule } from '../../modules/mystudy/mystudy-module/module';
 import FooterCredit from '../../components/footer/footer-credit/footer-credit';
+import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 
 export const metadata: Metadata = {
   title: 'Kampus Gratis - Studi Ku',
@@ -12,16 +13,6 @@ export const metadata: Metadata = {
 };
 
 const MyStudyPage: NextPage = (): ReactElement => {
-  const studyBreadcrumb = [
-    {
-      name: 'Beranda',
-      link: '/beranda',
-    },
-    {
-      name: 'Studi-ku',
-      link: '/studi-ku',
-    },
-  ];
 
   return (
     <BaseLayout title="Studi-ku">
@@ -29,7 +20,7 @@ const MyStudyPage: NextPage = (): ReactElement => {
         <div className="max-w-[1440px] mx-auto bg-white rounded-lg mb-10 mt-10 sm:mt-0 shadow-sm">
           <BreadCrumb
             className="px-5"
-            items={studyBreadcrumb}
+            items={StudiKuBreadCumbs}
             bgColor="bg-white"
           />
           <MyStudyModule />

@@ -5,17 +5,24 @@ export type ConfirmModulTypes = {
   getConfirmModul: boolean;
 };
 
-export type TModuleData = {
-  id: string;
-  total_videos: string;
-  total_documents: string;
-  is_all_video_seen: boolean;
-  title: string;
-  description: string;
-  submitted?: boolean;
+export type TModuleSessionData = {
+  detail: TModuleContentDetail
+  modules: TModuleItem[]
 };
 
-export type TModuleResponse = TMetaResponse<TModuleData>;
+export type TModuleItem = {
+  id: string
+  total_videos: string
+  total_documents: string
+  total_journals: string
+  total_articles: string
+  is_all_video_seen: boolean
+  title: string
+  description: string
+  submitted: boolean
+};
+
+export type TModuleResponse = TMetaResponseSingle<TModuleSessionData>;
 
 export type TusePopupConfirmModul = {
   setPopupStatus: (val: boolean) => void;

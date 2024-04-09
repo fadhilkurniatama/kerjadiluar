@@ -2,7 +2,12 @@
 
 import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 import EmptyState from 'apps/kg/components/empty-state';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import {
+  useParams,
+  usePathname,
+  useRouter,
+  useSearchParams,
+} from 'next/navigation';
 import { FC, useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
 import {
@@ -14,17 +19,17 @@ import MultipleChoiceQuestion from './MultipleChoiceQuestion';
 import { PopUpSubmit } from './PopUpSubmit';
 import QuestionList from './QuestionList';
 import QuestionNavigation from './QuestionNavigation';
+import { PopUpQuit } from './PopUpQuit';
+import { QuizTakeBreadCrumb } from './BreadCrumb';
 
-type TId = {
-  id: string;
-};
-
-export const QuizTakeModule: FC<TId> = ({ id }) => {
+export const QuizTakeModule = () => {
   const searchParams = useSearchParams();
+  const { quizId } = useParams();
   const router = useRouter();
   const pathname = usePathname();
 
   const lengthQuestion = searchParams.get('total_question');
+  const id = quizId as string;
   const { data, isLoading } = useGetQuizTakeById(id);
   // const data = quizTempData;
   const { mutate } = useSubmitQuiz();
@@ -203,53 +208,63 @@ export const QuizTakeModule: FC<TId> = ({ id }) => {
     return <EmptyState text="Oops! Kamu tidak dapat mengakses kuis ini" />;
 
   return (
-    <div className="bg-white py-5 sm:py-7 lg:py-14 px-3 sm:px-5 lg:px-10 rounded-lg flex md:gap-5 lg:gap-10">
-      <div className="flex flex-col md:flex-row gap-8 w-full">
-        {data && (
-          <div className="md:order-1 order-2 flex flex-col p-8 border-neutral-300 border-[1px] rounded-2xl w-full md:w-[calc(100%-400px)]">
-            <MultipleChoiceQuestion
-              question={
-                data?.data?.questions_answers[currentQuestion]?.question
-              }
-              answers={data?.data?.questions_answers[currentQuestion].answers}
-              selectedAnswer={selectedAnswers[currentQuestion]}
-              onAnswerClick={handleAnswerClick}
-              currentQuestion={currentQuestion}
-            />
-            <QuestionNavigation
-              onPrevious={handlePrevious}
-              onUndecided={handleUndecided}
-              onNext={handleNext}
-              currentQuestion={currentQuestion}
-              lengthQuestions={data?.data?.questions_answers?.length}
-              handleSubmit={() => setPopUpSubmit(true)}
+    <>
+      <QuizTakeBreadCrumb />
+      <div className="pb-8 px-8 md:px-14  lg:px-16 ">
+        <div className="max-w-[1440px] mx-auto h-[calc(100vh-190px)]">
+          <PopUpQuit />
+          <div className="bg-white py-5 sm:py-7 lg:py-14 px-3 sm:px-5 lg:px-10 rounded-lg flex md:gap-5 lg:gap-10">
+            <div className="flex flex-col md:flex-row gap-8 w-full">
+              {data && (
+                <div className="md:order-1 order-2 flex flex-col p-8 border-neutral-300 border-[1px] rounded-2xl w-full md:w-[calc(100%-400px)]">
+                  <MultipleChoiceQuestion
+                    question={
+                      data?.data?.questions_answers[currentQuestion]?.question
+                    }
+                    answers={
+                      data?.data?.questions_answers[currentQuestion].answers
+                    }
+                    selectedAnswer={selectedAnswers[currentQuestion]}
+                    onAnswerClick={handleAnswerClick}
+                    currentQuestion={currentQuestion}
+                  />
+                  <QuestionNavigation
+                    onPrevious={handlePrevious}
+                    onUndecided={handleUndecided}
+                    onNext={handleNext}
+                    currentQuestion={currentQuestion}
+                    lengthQuestions={data?.data?.questions_answers?.length}
+                    handleSubmit={() => setPopUpSubmit(true)}
+                  />
+                </div>
+              )}
+              <div className="md:order-2 order-1 w-full md:w-[400px] flex flex-col gap-4 justify-center md:justify-start">
+                <QuestionList
+                  questions={data?.data?.questions_answers}
+                  selectedAnswers={selectedAnswers}
+                  currentQuestion={currentQuestion}
+                  onQuestionClick={handleQuestionClick}
+                />
+                {data && (
+                  <>
+                    <CountdownTimer
+                      duration={Number(data?.data?.duration)}
+                      onSubmit={handleSubmit}
+                      isAlreadySubmit={isAlreadySubmit}
+                      id={id}
+                    />
+                  </>
+                )}
+              </div>
+            </div>
+            <PopUpSubmit
+              isOpen={popUpSubmit}
+              closeModal={handleClosePopUpSubmit}
+              handleClickSubmit={handleClickSubmit}
             />
           </div>
-        )}
-        <div className="md:order-2 order-1 w-full md:w-[400px] flex flex-col gap-4 justify-center md:justify-start">
-          <QuestionList
-            questions={data?.data?.questions_answers}
-            selectedAnswers={selectedAnswers}
-            currentQuestion={currentQuestion}
-            onQuestionClick={handleQuestionClick}
-          />
-          {data && (
-            <>
-              <CountdownTimer
-                duration={Number(data?.data?.duration)}
-                onSubmit={handleSubmit}
-                isAlreadySubmit={isAlreadySubmit}
-                id={id}
-              />
-            </>
-          )}
         </div>
       </div>
-      <PopUpSubmit
-        isOpen={popUpSubmit}
-        closeModal={handleClosePopUpSubmit}
-        handleClickSubmit={handleClickSubmit}
-      />
-    </div>
+    </>
   );
 };

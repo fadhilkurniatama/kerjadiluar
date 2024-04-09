@@ -47,6 +47,7 @@ export const NavbarMobileMenu: FC<TMobileMenuProps> = ({
       className={`${
         getMobileNavbar ? 'visible' : 'invisible'
       } px-4 py-4 absolute top-0 left-0 xl:hidden right-0 bg-white shadow-md border-b-2 border-neutral-300 z-10`}
+      style={{ maxHeight: '100vh', overflowY: 'auto' }}
     >
       <section className="w-full flex justify-between pr-4 py-1.5 mb-4 pl-1">
         <Image
@@ -89,7 +90,7 @@ export const NavbarMobileMenu: FC<TMobileMenuProps> = ({
           </section>
         </section>
       ) : null}
-      <section className="border-b-[1px] border-neutral-200 pb-4 flex flex-col gap-y-2">
+      <section className="border-neutral-200 pb-2 flex flex-col gap-y-2">
         {mobileitems.map((item, index) => {
           return (
             <div key={index} className="my-2">
@@ -100,7 +101,7 @@ export const NavbarMobileMenu: FC<TMobileMenuProps> = ({
                       <span>{item.name}</span>
                       <RiArrowUpSLine
                         className={`${
-                          open ? 'rotate-180 transform' : ''
+                          !open ? 'rotate-180 transform' : ''
                         } h-5 w-5 text-black`}
                       />
                     </Disclosure.Button>
@@ -120,8 +121,16 @@ export const NavbarMobileMenu: FC<TMobileMenuProps> = ({
           );
         })}
       </section>
+
       {session ? (
         <section className=" px-1 py-2">
+          <Link
+            href="/semua-fitur"
+            className=" h-[38px] px-4 flex items-center justify-center rounded-md shadow-sm font-semibold gap-1 text-base bg-orange-base text-white hover:bg-orange-300 transition-colors ease-in-out duration-300 mb-4"
+          >
+            Semua Fitur
+            <HiMiniSquaresPlus className="text-[20px] transition-colors ease-in-out duration-300" />
+          </Link>
           {items.map(({ icon, name, onClick }, index) => (
             <div key={index} className={'flex gap-3 items-center  py-3 '}>
               {icon}

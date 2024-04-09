@@ -1,35 +1,50 @@
 'use client';
 
-import { LoadingSpinner } from '@kampus-gratis/components/atoms';
+import { BreadCrumb, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import Image from 'next/image';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { useParams, usePathname } from 'next/navigation';
 import { FC, ReactElement, useState } from 'react';
 import Avatar from 'react-avatar';
 import { MdArrowDropDown } from 'react-icons/md';
 import { useGetRiwayatRefleksi } from '../../../../hooks/mystudy/riwayat-refleksi/hooks';
 import imgModuleIcon from '../../../../public/images/mystudy/subject-details/module-icon.svg';
+import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
+import { useGetSubjectDetailsById } from 'apps/kg/hooks/mystudy/subject-detail/hook';
 
-export const RiwayatRefleksiEksplorasiModule: FC<any> = ({
-  dataParams,
-}): ReactElement => {
+export const RiwayatRefleksiEksplorasiModule = () => {
   const pathName = usePathname();
+  const { subjectId, sessionId } = useParams();
 
   const [isOpen, setIsOpen] = useState('');
-  // console.log(dataParams);
 
-  const { data, isLoading, refetch } = useGetRiwayatRefleksi(
-    dataParams.sessionId
-  );
+  const { data, isLoading } = useGetRiwayatRefleksi(sessionId as string);
+  const { data: subjectDetail, isLoading: subjectDetailLoading } =
+    useGetSubjectDetailsById(subjectId as string);
 
-  if (isLoading) {
+  const studyAssigmentBreadcrumb = [
+    ...StudiKuBreadCumbs,
+    {
+      name: subjectDetail?.data?.subject?.name,
+      link: `/studi-ku/${subjectId}`,
+    },
+    {
+      name: 'Refleksi Eksplorasi',
+      link: `/studi-ku/${subjectId}/refleksi-eksplorasi/${sessionId}`,
+    },
+    {
+      name: 'Riwayat',
+      link: `/studi-ku/${subjectId}/refleksi-eksplorasi/${sessionId}/riwayat`,
+    },
+  ];
+
+  if (isLoading || subjectDetailLoading) {
     return <LoadingSpinner />;
   }
 
-  // console.log(data);
-
   return (
-    <main className="bg-neutral-100">
+    <>
+      <BreadCrumb items={studyAssigmentBreadcrumb} bgColor="bg-neutral-50" />
       <section className="w-full px-8 min-h-[80vh] md:px-14 lg:px-16 2xl:px-0 max-w-[1440px] mx-auto lg:pt-6 lg:pb-6 pt-4">
         <div className="bg-white w-full p-6 rounded-md">
           <h1 className="text-lg md:text-2xl font-semibold mb-4">
@@ -130,6 +145,6 @@ export const RiwayatRefleksiEksplorasiModule: FC<any> = ({
           </div>
         </div>
       </section>
-    </main>
+    </>
   );
 };

@@ -39,7 +39,7 @@ export const QuizHistoryModule: FC<Props> = ({ id }): ReactElement => {
       </section>
       <div className="w-full flex justify-center mt-9">
         <Link
-          href={`/studi-ku/${params.subjectName}/${params.subjectId}/kuis/${params.sessionId}/${id}`}
+          href={`/studi-ku/${params.subjectId}/kuis/${params.sessionId}/${id}`}
           className="w-full md:w-1/4 mx-auto"
         >
           <button className="w-full bg-primary-500 py-4 rounded-lg text-base font-bold text-white">

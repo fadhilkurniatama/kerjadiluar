@@ -6,6 +6,7 @@ import { useRecoilState, useRecoilValue } from 'recoil';
 import { querySemuaFitur } from '../../../recoil/atoms/semuafitur';
 import { filterSemuaFitur } from '../../../recoil/selectors/semuafitur';
 import CardSemuaFitur from '../Card/CardSemuaFitur';
+import EmptyState from '../../empty-state';
 
 const Features: FC = (): ReactElement => {
   const [query, setQuery] = useRecoilState(querySemuaFitur);
@@ -58,8 +59,12 @@ const Features: FC = (): ReactElement => {
         </div>
       </div>
       <div className="grid grid-cols-12 lg:gap-x-[40px] md:gap-x-[40px] gap-x-[20px] gap-y-[34px] mx-8">
-        {getSemuafitur.map((fitur) => {
-          return (
+      {getSemuafitur.length === 0 ? (
+          <div className="col-span-12 flex justify-center items-center">
+            <EmptyState text='Oops! Fitur tidak ditemukan' />
+          </div>
+        ) : (
+          getSemuafitur.map((fitur) => (
             <div
               key={fitur.id}
               className="lg:col-span-3 md:col-span-6 col-span-12 rounded-lg bg-white z-10 shadow-md relative"
@@ -81,8 +86,8 @@ const Features: FC = (): ReactElement => {
                 </div>
               </CardSemuaFitur>
             </div>
-          );
-        })}
+          ))
+        )}
       </div>
     </section>
   );

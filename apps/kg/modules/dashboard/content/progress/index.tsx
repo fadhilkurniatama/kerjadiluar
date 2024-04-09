@@ -86,7 +86,7 @@ export const ProgressSection: FC = (): ReactElement => {
                       </div>
                       <div className="w-max min-w-fit flex justify-end">
                         {subject?.progress_percentage < 100 ? (
-                          <Link href={`/studi-ku/${subjectName}/${subjectId}`}>
+                          <Link href={`/studi-ku/${subjectId}`}>
                             <button className="bg-primary-500 w-fit h-fit text-white text-sm font-medium px-5 py-2 hover:bg-primary-600 transition-colors ease-in-out duration-300 rounded-md justify-self-end">
                               Lanjut Belajar
                             </button>

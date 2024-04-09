@@ -5,8 +5,8 @@ import {
 } from '../../../types/subjectDetails';
 
 export const subjectDetailsGetRequest = async (
-  id: string | number
+  subject_id: string | number
 ): Promise<TSubjectSessionsResponse> => {
-  const { data } = await api.get(`${STUDI_KU_SUBJECTS_v2}/${id}/sessions`);
+  const { data } = await api.get(`/v3/my-study/subjects/${subject_id}/sessions`);
   return data;
 };

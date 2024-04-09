@@ -30,9 +30,10 @@ import { PostEditCommentModal } from './modal/Post-Edit-Comment';
 import { PostReportModal } from './modal/Post-Report';
 import { ReportSuccessModal } from './modal/Report-Success';
 import { DeleteConfirmationModal } from './modal/Delete-Confirmation';
-import { LoadingSpinner } from '@kampus-gratis/components/atoms';
+import { BreadCrumb, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import Pagination from '../../../components/general/pagination';
 import { useGetAllStudikuDiscussion } from '../../../hooks/mystudy/discussion/hooks';
+import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 
 export function useDebounce(
   effect: VoidFunction,
@@ -48,23 +49,17 @@ export function useDebounce(
   }, [callback, delay]);
 }
 
-export const DiskusiStudikuModule: FC<TDiskusiStudikuProps> = ({
-  subjectId,
-}) => {
-  const { data: dataSubject } = useGetSubjectDetailsById(subjectId);
+export const DiskusiStudikuModule = () => { 
+const { subjectId, sessionId } = useParams();
+  const { data: dataSubject } = useGetSubjectDetailsById(subjectId as string);
   const [isOptionOpen, setOptionOpen] = useRecoilState(isModalOpen);
   const [getSelectedOption, setSelectedOption] = useRecoilState(selectedOption);
   // const [searchQuery, setSearchQuery] = useState<string>('');
   // const pathname = usePathname();
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const page = searchParams.get('page') || '1';
-  const searchQuery = searchParams.get('search') || '';
-  const params = useParams();
   const [pathname, setPathname] = useState(usePathname());
-  const { data: user } = useProfile();
   const [selectedPertemuan, setSelectedPertemuan] = useState<string>(
-    params.sessionId as string
+    sessionId as string
   );
   const [option, setOption] = useState({
     limit: '5',
@@ -73,7 +68,7 @@ export const DiskusiStudikuModule: FC<TDiskusiStudikuProps> = ({
     page: '1',
   });
   const { data, refetch, isLoading } = useGetAllStudikuDiscussion(
-    subjectId,
+    subjectId as string,
     selectedPertemuan
   );
 
@@ -111,14 +106,28 @@ export const DiskusiStudikuModule: FC<TDiskusiStudikuProps> = ({
   const handlePertemuanSelect = (sessionID: string) => {
     const currentUrl = pathname;
     const updatedUrl = currentUrl.replace(
-      params.sessionId as string,
+      sessionId as string,
       sessionID
     );
     setPathname(updatedUrl);
     router.push(updatedUrl);
   };
 
+  const DiskusiStudikuBreadcrumb = [
+    ...StudiKuBreadCumbs,
+    {
+      name: data?.data?.detail?.subject_name,
+      link: `/studi-ku/${subjectId}`,
+    },
+    {
+      name: 'Diskusi',
+      link: `/studi-ku/${subjectId}/diskusi/${sessionId}`,
+    },
+  ];
+
   return (
+    <>
+      <BreadCrumb items={DiskusiStudikuBreadcrumb} bgColor="bg-neutral-50" />
     <div className="mx-auto md:flex-nowrap flex-wrap py-8 lg:py-14 w-full max-w-[1440px] flex  h-full md:min-h-[calc(100vh-192px)] justify-around ">
       <div className="flex flex-col rounded-md gap-3 min-w-[300px] md:w-[30%] w-full bg-neutral-50 p-5 h-fit md:min-h-[100vh]">
         {dataSubject?.data?.sessions?.map((session: any, index: number) => (
@@ -169,7 +178,7 @@ export const DiskusiStudikuModule: FC<TDiskusiStudikuProps> = ({
                     option={<div></div>}
                     isLiked={discussion.is_liked}
                     discussionId={discussion.id}
-                    subjectId={subjectId}
+                    subjectId={subjectId as string}
                     sessionId={selectedPertemuan}
                     commentId=""
                   >
@@ -178,7 +187,7 @@ export const DiskusiStudikuModule: FC<TDiskusiStudikuProps> = ({
                         {discussion?.comments} balasan
                       </span>
                       <CommentSection
-                        subject_id={subjectId}
+                        subject_id={subjectId as string}
                         session_id={selectedPertemuan}
                         discussion_id={discussion.id}
                         key={index}
@@ -222,14 +231,14 @@ export const DiskusiStudikuModule: FC<TDiskusiStudikuProps> = ({
         {getSelectedOption === 'editComment' && (
           <PostEditCommentModal
             type="comment"
-            subject_id={subjectId}
+            subject_id={subjectId as string}
             session_id={selectedPertemuan}
           />
         )}
         {getSelectedOption === 'editReply' && (
           <PostEditCommentModal
             type="reply"
-            subject_id={subjectId}
+            subject_id={subjectId as string}
             session_id={selectedPertemuan}
           />
         )}
@@ -243,25 +252,27 @@ export const DiskusiStudikuModule: FC<TDiskusiStudikuProps> = ({
         {getSelectedOption === 'deleteDiscussion' && (
           <DeleteConfirmationModal
             type="discussion"
-            subject_id={subjectId}
+            subject_id={subjectId as string}
             session_id={selectedPertemuan}
           />
         )}
         {getSelectedOption === 'deleteComment' && (
           <DeleteConfirmationModal
             type="comment"
-            subject_id={subjectId}
+            subject_id={subjectId as string}
             session_id={selectedPertemuan}
           />
         )}
         {getSelectedOption === 'deleteReply' && (
           <DeleteConfirmationModal
             type="reply"
-            subject_id={subjectId}
+            subject_id={subjectId as string}
             session_id={selectedPertemuan}
           />
         )}
       </Modal>
     </div>
+    </>
+
   );
 };

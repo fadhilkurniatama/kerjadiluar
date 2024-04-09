@@ -99,7 +99,7 @@ export const TaskSection: FC = (): ReactElement => {
                     </section>
                     <section className="flex flex-col md:flex-row justify-between gap-4 items-center">
                       <Link
-                        href={`studi-ku/${subjectName}/${subjectId}/tugas/${sessionId}`}
+                        href={`studi-ku/${subjectId}/tugas/${sessionId}`}
                         className="text-white w-[95%] lg:w-44 mx-auto md:mx-0  mb-2  bg-primary-500 text-xs lg:text-sm py-3 px-4 rounded-md hover:bg-primary-600 transition-colors ease-in-out duration-300 text-center"
                       >
                         Kerjakan Sekarang

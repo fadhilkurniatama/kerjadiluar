@@ -39,7 +39,7 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
 
   const [showPopup, setShowPopup] = useState(false);
   const params = useParams();
-  const { subjectName, subjectId, sessionId } = params;
+  const { subjectId, sessionId } = params;
   const { mutate, isLoading } = usePostAssessment();
 
   const handleNext = () => {
@@ -94,9 +94,7 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
       mutate(payload);
       setShowPopup(false);
       toast.success('Penilaian Pengajar Berhasil Dikirim!');
-      router.push(
-        `/studi-ku/${subjectName}/${subjectId}/penilaian-pengajar/${sessionId}`
-      );
+      router.push(`/studi-ku/${subjectId}/penilaian-pengajar/${sessionId}`);
     } catch (error) {
       toast.error('Gagal Mengirim Penilaian Pengajar');
     }
@@ -129,7 +127,10 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
                       )?.answer === option.toString()
                     }
                   />
-                  <label htmlFor={`${currentQuestion.id}-${option}`}>
+                  <label
+                    htmlFor={`${currentQuestion.id}-${option}`}
+                    className="w-full cursor-pointer"
+                  >
                     {option === 1
                       ? 'Sangat Baik'
                       : option === 2
@@ -252,11 +253,7 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
           <p className="text-2xl">Kamu Sudah Menjawab Penilaian Ini</p>
           <button
             className="bg-blue-base hover:bg-blue-base/80 text-white px-5 py-2 border rounded"
-            onClick={() =>
-              router.push(
-                `/studi-ku/${subjectName}/${subjectId}/penilaian-pengajar/${sessionId}`
-              )
-            }
+            onClick={() => router.push(`/studi-ku/${subjectId}`)}
           >
             Kembali
           </button>

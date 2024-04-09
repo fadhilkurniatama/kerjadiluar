@@ -1,33 +1,20 @@
+import { BaseLayout } from 'apps/kg/components';
+import { QuizTakeModule } from 'apps/kg/modules/mystudy/quiz/take';
 import { Metadata } from 'next';
 import { ReactElement } from 'react';
-import { BaseLayout } from '../../../../../../../../components/layouts/base/section';
-import { LayoutStartQuiz } from '../../../../../../../../modules/mystudy/quiz/take/Layout';
 
-type TParams = {
-  params: {
-    quizId: string;
-    subjectName: string;
-    subjectId: string;
-    sessionId: string;
-  };
-};
-
-export async function generateMetadata({ params }: TParams): Promise<Metadata> {
-  const { subjectName, subjectId } = params;
-
+export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: `Kampus Gratis - Studi Ku - ${decodeURIComponent(
-      subjectName.replace(/\+/g, ' ')
-    )} - Kuis`,
+    title: `Kampus Gratis - Studi Ku - Mulai Kuis`,
     description:
       'Platform belajar gratis pertama di Indonesia, belajar mudah dengan kampus gratis bisa diakses siapapun khususnya kaum marginal',
   };
 }
 
-const StartQuizPage = ({ params }: TParams): ReactElement => {
+const StartQuizPage = (): ReactElement => {
   return (
     <BaseLayout>
-      <LayoutStartQuiz params={params} />
+      <QuizTakeModule />
     </BaseLayout>
   );
 };

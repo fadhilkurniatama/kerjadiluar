@@ -2,37 +2,36 @@
 
 import { BreadCrumb } from '@kampus-gratis/components/atoms';
 import { QuizHistoryModule } from '.';
+import { useParams } from 'next/navigation';
+import { useGetQuizDescById } from 'apps/kg/hooks/mystudy/quiz/hook';
+import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 
-type TParams = {
-  params: {
-    quizId: string;
-    subjectName: string;
-    subjectId: string;
-    sessionId: string;
-  };
-};
+export const LayoutHistoryQuiz = () => {
+  const { subjectId, sessionId, quizId } = useParams();
 
-export const LayoutHistoryQuiz = ({ params }: TParams) => {
+  const { data: quizDetail } = useGetQuizDescById(
+    subjectId as string,
+    sessionId as string,
+    quizId as string
+  );
+
   const scoreQuizBreadCrumb = [
+    ...StudiKuBreadCumbs,
     {
-      name: 'Beranda',
-      link: '/',
+      name: quizDetail?.data.subject.name,
+      link: `/studi-ku/${subjectId}/kuis`,
     },
     {
-      name: 'Studi-ku',
-      link: '/studi-ku',
+      name: `Pertemuan ${quizDetail?.data.session.session_no}`,
+      link: `/studi-ku/${subjectId}/kuis/${sessionId}`,
     },
     {
-      name: decodeURIComponent(params.subjectName.replace(/\+/g, ' ')),
-      link: `/studi-ku/${params.subjectName}/${params.subjectId}`,
-    },
-    {
-      name: 'Kuis',
-      link: `/studi-ku/${params.subjectName}/${params.subjectId}/kuis/${params.sessionId}`,
+      name: quizDetail?.data.quiz.title,
+      link: `/studi-ku/${subjectId}/kuis/${sessionId}/${quizId}`,
     },
     {
       name: 'Riwayat Kuis',
-      link: '#',
+      link: `/studi-ku/${subjectId}/kuis/${sessionId}/${quizId}/riwayat-quiz`,
     },
   ];
 
@@ -41,7 +40,7 @@ export const LayoutHistoryQuiz = ({ params }: TParams) => {
       <BreadCrumb items={scoreQuizBreadCrumb} />
       <div className="pb-8 px-8 md:px-14  lg:px-16 ">
         <div className="max-w-[1440px] mx-auto min-h-[calc(100vh-190px)]">
-          <QuizHistoryModule id={params.quizId} />
+          <QuizHistoryModule id={quizId as string} />
         </div>
       </div>
     </>

@@ -39,7 +39,7 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
 
   const [showPopup, setShowPopup] = useState(false);
   const params = useParams();
-  const { subjectName, subjectId, sessionId } = params;
+  const { subjectId, sessionId } = params;
   const { mutate, isLoading } = usePostAssessment();
 
   const handleNext = () => {

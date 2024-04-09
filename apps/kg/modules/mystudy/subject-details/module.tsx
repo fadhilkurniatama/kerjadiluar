@@ -50,7 +50,7 @@ export const SubjectDetailsModule: FC = (): ReactElement => {
             <Image
               src={thumbnailImg}
               alt={`${dataSubjectDetails?.name}-image`}
-              width={1170}
+              width={1400}
               height={250}
               className="h-full object-cover rounded-lg mx-auto"
             />

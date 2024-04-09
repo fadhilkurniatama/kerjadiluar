@@ -129,7 +129,10 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
                       )?.answer === option.toString()
                     }
                   />
-                  <label htmlFor={`${currentQuestion.id}-${option}`}>
+                  <label
+                    htmlFor={`${currentQuestion.id}-${option}`}
+                    className="w-full cursor-pointer"
+                  >
                     {option === 1
                       ? 'Sangat Baik'
                       : option === 2
@@ -252,11 +255,7 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
           <p className="text-2xl">Kamu Sudah Menjawab Penilaian Ini</p>
           <button
             className="bg-blue-base hover:bg-blue-base/80 text-white px-5 py-2 border rounded"
-            onClick={() =>
-              router.push(
-                `/studi-ku/${subjectName}/${subjectId}/penilaian-pengajar/${sessionId}`
-              )
-            }
+            onClick={() => router.push(`/studi-ku/${subjectId}`)}
           >
             Kembali
           </button>

@@ -15,7 +15,7 @@ export default function PerbandinganBootcampModules() {
             <div className="rounded-2xl shadow-lg p-8 w-full space-y-4 font-[500] text-base">
               <p className="text-blue-base font-bold text-lg">
                 Apa yang Anda dapatkan dari
-                <span className="text-orange-base"> Kampus Gratis?</span> ?
+                <span className="text-orange-base"> Kampus Gratis</span> ?
               </p>
               <p className="font-semibold">
                 Selamat Datang di Kampus Gratis! Kita akan membandingkan dua

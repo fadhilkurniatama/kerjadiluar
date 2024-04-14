@@ -235,7 +235,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
       submenus: [
         {
           name: 'CSR (Corporate Social Responsibility)',
-          link: '',
+          link: '/mitra/csr',
           icon: <CSRIcon />,
         },
         {

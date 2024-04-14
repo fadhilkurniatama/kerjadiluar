@@ -240,7 +240,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         },
         {
           name: 'Donor dan Hibah',
-          link: '',
+          link: '/mitra/donor-dan-hibah',
           icon: <DonorIcon />,
         },
         {

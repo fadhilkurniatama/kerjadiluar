@@ -245,7 +245,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         },
         {
           name: 'Iklan dan Sponsorship',
-          link: '',
+          link: '/mitra/iklan-dan-sponsorship',
           icon: <IklanIcon />,
         },
         {
@@ -310,12 +310,12 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
       submenus: [
         {
           name: 'Blog',
-          link: '',
+          link: '/sekilas-ilmu',
           icon: <BlogIcon />,
         },
         {
           name: 'Youtube',
-          link: '',
+          link: 'https://www.youtube.com/@KampusGratis1',
           icon: <YoutubeIcon />,
         },
         {

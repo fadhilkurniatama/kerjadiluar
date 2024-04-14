@@ -149,12 +149,12 @@ export const NavbarMobileMenu: FC<TMobileMenuProps> = ({
           ))}
         </section>
       ) : (
-        <section className="flex gap-2 py-4 px-1 justify-between">
+        <section className="flex gap-x-2 py-4 px-1 justify-between flex-wrap">
           <Link
             href="/semua-fitur"
-            className=" h-[38px] px-4 flex items-center justify-center rounded-md shadow-sm font-semibold gap-1 text-base bg-orange-base text-white hover:bg-orange-300 transition-colors ease-in-out duration-300 me-2"
+            className="h-[38px] px-4 flex items-center justify-center rounded-md shadow-sm font-semibold gap-1 text-base bg-orange-base text-white hover:bg-orange-300 transition-colors ease-in-out duration-300 mb-4"
           >
-            Semua Fitur
+            <span className="w-max">Semua Fitur</span>
             <HiMiniSquaresPlus className="text-[20px] transition-colors ease-in-out duration-300" />
           </Link>
           {button}

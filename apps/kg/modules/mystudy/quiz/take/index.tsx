@@ -1,7 +1,7 @@
 'use client';
 
 import { LoadingSpinner } from '@kampus-gratis/components/atoms';
-import EmptyState from 'apps/kg/components/empty-state';
+import EmptyState from '../../../../components/empty-state';
 import {
   useParams,
   usePathname,

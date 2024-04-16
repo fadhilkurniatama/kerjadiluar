@@ -1,5 +1,3 @@
-'use client';
-
 import { BsExclamationCircleFill } from 'react-icons/bs';
 import React, { useEffect, useRef, useState } from 'react';
 import { useRemainingTimeQuiz } from '../../../../hooks/mystudy/quiz/hook';
@@ -11,10 +9,12 @@ const CountdownTimer: React.FC<TCountdownTimer> = ({
   isAlreadySubmit,
   id,
 }) => {
-  // const [remainingTime, setRemainingTime] = useState(1800);
-  const { setRemainingTime: setGlobalRemaingTime } = useRemainingTimeQuiz();
-  const [remainingTime, setRemainingTime] = useState(duration);
-  const remainingTimeRef = useRef<number>(duration);
+  const { setRemainingTime: setGlobalRemainingTime } = useRemainingTimeQuiz();
+  const [remainingTime, setRemainingTime] = useState(() => {
+    const storedRemainingTime = localStorage.getItem('remainingTime');
+    return storedRemainingTime ? parseInt(storedRemainingTime, 10) : duration;
+  });
+  const remainingTimeRef = useRef<number>(remainingTime);
 
   const formatTime = (seconds: number) => {
     const hours = Math.floor(seconds / 3600);
@@ -31,20 +31,24 @@ const CountdownTimer: React.FC<TCountdownTimer> = ({
     remainingTimeRef.current = remainingTime;
 
     const timerInterval = setInterval(() => {
-      if (remainingTimeRef.current - 5 <= 0) {
+      if (remainingTimeRef.current - 1 <= 0) {
         clearInterval(timerInterval);
-
+        localStorage.removeItem('remainingTime');
         onSubmit();
       } else {
-        setRemainingTime((prevRemainingTime) => prevRemainingTime - 1);
-        setGlobalRemaingTime(remainingTime);
+        setRemainingTime((prevRemainingTime) => {
+          const newRemainingTime = prevRemainingTime - 1;
+          localStorage.setItem('remainingTime', newRemainingTime.toString());
+          setGlobalRemainingTime(newRemainingTime);
+          return newRemainingTime;
+        });
       }
     }, 1000);
 
     return () => {
       clearInterval(timerInterval);
     };
-  }, [remainingTime]);
+  }, []);
 
   return (
     <div className="flex justify-center md:justify-start">

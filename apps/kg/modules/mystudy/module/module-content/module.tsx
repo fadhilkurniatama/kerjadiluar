@@ -1,6 +1,10 @@
 'use client';
 
-import { BreadCrumb, Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
+import {
+  BreadCrumb,
+  Button,
+  LoadingSpinner,
+} from '@kampus-gratis/components/atoms';
 import { useQueryClient } from '@tanstack/react-query';
 import EmptyState from 'apps/kg/components/empty-state';
 import Image from 'next/image';
@@ -121,7 +125,7 @@ export const ModuleContentModule = (): ReactElement => {
     height: '300',
     width: '800',
     playerVars: {
-      autoplay: 0,
+      autoplay: 1,
     },
   };
 
@@ -141,7 +145,6 @@ export const ModuleContentModule = (): ReactElement => {
     },
   ];
 
-
   if (isLoading) return <LoadingSpinner />;
 
   if (!data?.data)
@@ -150,10 +153,10 @@ export const ModuleContentModule = (): ReactElement => {
   return (
     <Fragment>
       <BreadCrumb
-            className="px-5"
-            items={moduleContentBreadcrumb}
-            bgColor="bg-white"
-          />
+        className="px-5"
+        items={moduleContentBreadcrumb}
+        bgColor="bg-white"
+      />
       <ModulePopup moduleId={dataModuleContents?.id as string} />
       {dataModuleContents && (
         <div className="flex flex-col h-full w-full items-center px-4 lg:px-8 mb-10 max-w-[1440px] mx-auto">
@@ -185,22 +188,23 @@ export const ModuleContentModule = (): ReactElement => {
               <div className="flex flex-col w-full">
                 <section className="flex flex-col">
                   <h1 className="font-bold text-xl">Video</h1>
-                  <div className="flex flex-col gap-y-2 pt-6 pb-4">
-                    {idVideoGroup?.map((video, index) => (
-                      <button
-                        key={index}
-                        onClick={() =>
-                          handleSidebarVideosClicked({
-                            id: video.id,
-                            title: video.title,
-                            description: video.description,
-                            duration_in_seconds: video.duration_in_seconds,
-                            is_video_seen: video.is_video_seen,
-                            module_id: video.module_id,
-                            url: video.url,
-                          })
-                        }
-                        className={`w-full py-2 px-3 rounded-md shadow-sm text-start
+                  <div className="h-[355px] overflow-auto">
+                    <div className="flex flex-col gap-y-2 pt-6 pb-4">
+                      {idVideoGroup?.map((video, index) => (
+                        <button
+                          key={index}
+                          onClick={() =>
+                            handleSidebarVideosClicked({
+                              id: video.id,
+                              title: video.title,
+                              description: video.description,
+                              duration_in_seconds: video.duration_in_seconds,
+                              is_video_seen: video.is_video_seen,
+                              module_id: video.module_id,
+                              url: video.url,
+                            })
+                          }
+                          className={`w-full py-2 px-3 rounded-md shadow-sm text-start
                       ${
                         video?.id === videoItem?.id
                           ? `bg-blue-base text-white`
@@ -209,16 +213,17 @@ export const ModuleContentModule = (): ReactElement => {
                           : `bg-white text-gray-400 hover:bg-gray-100 hover:text-gray-500 border border-gray-100`
                       }
                       `}
-                      >
-                        <div className="flex items-center gap-x-3">
-                          <BsFillPlayCircleFill
-                            size={36}
-                            className="text-success-base py-1"
-                          />
-                          <p className="text-sm">{video.title}</p>
-                        </div>
-                      </button>
-                    ))}
+                        >
+                          <div className="flex items-center gap-x-3">
+                            <BsFillPlayCircleFill
+                              size={36}
+                              className="text-success-base py-1"
+                            />
+                            <p className="text-sm">{video.title}</p>
+                          </div>
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </section>
                 <div className="w-full border-t rounded-lg border-gray-300 my-6"></div>

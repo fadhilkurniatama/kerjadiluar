@@ -7,11 +7,12 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useParams, usePathname } from 'next/navigation';
 import { ReactElement } from 'react';
-import { FaCheckCircle } from 'react-icons/fa';
+import { FaCheckCircle, FaRegClock } from 'react-icons/fa';
 import { GiSandsOfTime } from 'react-icons/gi';
 import OrangBingungIcon from '../../../public/images/mystudy/mystudy-module/orang-bingung.svg';
 import EmptyState from 'apps/kg/components/empty-state';
 import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
+import { IoCloseCircle } from 'react-icons/io5';
 
 export const StudyPlanAssigmentModule = (): ReactElement => {
   const pathname = usePathname();
@@ -36,6 +37,8 @@ export const StudyPlanAssigmentModule = (): ReactElement => {
   };
 
   const dataAssignment: TListAssignment[] = data?.data?.assignments;
+
+  console.log(dataAssignment);
 
   const studyAssigmentBreadcrumb = [
     ...StudiKuBreadCumbs,
@@ -76,14 +79,28 @@ export const StudyPlanAssigmentModule = (): ReactElement => {
                 <div className="flex flex-col p-4">
                   <div className="flex w-full justify-between gap-4">
                     <h1 className="font-bold text-xl">{assignment?.title}</h1>
-                    {assignment?.progress.status && (
-                      <div className="h-fit bg-green-500 px-4 py-2 rounded-full uppercase text-xs text-white font-bold select-none flex items-center gap-1.5">
+                    {assignment?.progress.status === 'ONGOING' ? (
+                      <div className="h-fit bg-blue-base px-4 py-2 rounded-full uppercase text-xs text-white font-bold select-none flex items-center gap-1.5">
+                        <span>
+                          <FaRegClock size={14} />
+                        </span>
+                        {assignment?.progress.status}
+                      </div>
+                    ) : assignment?.progress.status === 'FINISHED' ? (
+                      <div className="h-fit bg-success-base px-4 py-2 rounded-full uppercase text-xs text-white font-bold select-none flex items-center gap-1.5">
                         <span>
                           <FaCheckCircle size={14} />
                         </span>
-                        FINISHED
+                        {assignment?.progress.status}
                       </div>
-                    )}
+                    ) : assignment?.progress.status === 'FAILED' ? (
+                      <div className="h-fit bg-error-base px-4 py-2 rounded-full uppercase text-xs text-white font-bold select-none flex items-center gap-1.5">
+                        <span>
+                          <IoCloseCircle size={14} />
+                        </span>
+                        {assignment?.progress.status}
+                      </div>
+                    ) : null}
                   </div>
 
                   <p className="text-md flex flex-col md:flex-row gap-2 text-gray-600 py-4">

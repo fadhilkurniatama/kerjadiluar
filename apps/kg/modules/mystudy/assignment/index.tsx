@@ -44,7 +44,7 @@ export const StudyPlanAssigmentModule = (): ReactElement => {
       link: `/studi-ku/${subjectId}`,
     },
     {
-      name: 'Pertemuan' + data?.data?.detail?.session_no,
+      name: 'Pertemuan ' + data?.data?.detail?.session_no,
       link: `/studi-ku/${subjectId}/penugasan`,
     },
   ];

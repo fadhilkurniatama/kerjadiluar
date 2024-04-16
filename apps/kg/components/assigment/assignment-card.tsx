@@ -14,6 +14,7 @@ export const Assigment: FC<AssigmentProps> = ({
   bgLine,
   classNameCategory,
   imgAssigment,
+  assignmentSessionId,
 }): ReactElement => {
   return (
     <div className="lg:px-12 md:px-10 px-8 pb-4">
@@ -26,7 +27,7 @@ export const Assigment: FC<AssigmentProps> = ({
           <div className="banner px-8 py-9">
             {/* belom fix */}
             <Link
-              href={`/studi-ku/${titleCourse}/${courseId}/tugas/${assignmentId}`}
+              href={`/studi-ku/${courseId}/tugas/${assignmentSessionId}/${assignmentId}`}
               className="text-[20px] font-[700] dark:text-gray-600 cursor-pointer"
             >
               {titleAssigment}

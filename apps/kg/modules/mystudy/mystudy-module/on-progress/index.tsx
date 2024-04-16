@@ -59,11 +59,11 @@ const OnProgressModule = ({ data }: Props) => {
         </div>
       </div>
       {filteredData?.length === 0 && (
-        <EmptyState text='Bootcamp atau mata kuliah tidak ditemukan' />
+        <EmptyState text="Bootcamp atau mata kuliah tidak ditemukan" />
       )}
       <div
         className={
-          'relative grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-y-7 gap-x-9 mt-[30px] pb-40 '
+          'relative grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-y-7 gap-x-9 mt-[30px] pb-40'
         }
       >
         {filteredData?.length === 0 ? (
@@ -80,7 +80,7 @@ const OnProgressModule = ({ data }: Props) => {
                   <Card
                     href={`/studi-ku/${subject.id}`}
                     key={subject.id}
-                    className="rounded-lg px-6 lg:px-4 shadow-xl h-[470px] relative"
+                    className="rounded-lg px-6 lg:px-4 shadow-xl h-full relative"
                     hasImage={true}
                     imgwidth={500}
                     imgheight={500}
@@ -108,7 +108,7 @@ const OnProgressModule = ({ data }: Props) => {
                       </div>
                     }
                   >
-                    <div className="flex flex-col w-full">
+                    <div className="flex flex-col w-full justify-center h-full">
                       <p className="text-sm text-neutral-base">
                         {subject.subject_code
                           ? subject.subject_code
@@ -120,7 +120,7 @@ const OnProgressModule = ({ data }: Props) => {
                       <p className="text-sm text-neutral-base pb-5">
                         {subject.teacher_name}
                       </p>
-                      <div className="flex items-center w-full absolute bottom-4">
+                      <div className="flex items-center w-full">
                         <div className="w-[65%] lg:w-[80%]">
                           <div className="flex w-full bg-neutral-350 rounded-full h-2.5">
                             <div

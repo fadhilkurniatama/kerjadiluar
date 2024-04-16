@@ -169,9 +169,9 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
           icon: <KuliahIcon />,
         },
         {
-          name: 'Part-Time',
-          link: '/program/part-time',
-          icon: <PartTimeIcon />,
+          name: 'Magang',
+          link: '/program/magang',
+          icon: <MagangIcon />,
         },
         {
           name: 'Bootcamp',
@@ -179,9 +179,9 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
           icon: <BootcampIcon />,
         },
         {
-          name: 'Magang',
-          link: '/program/magang',
-          icon: <MagangIcon />,
+          name: 'Part-Time',
+          link: '/program/part-time',
+          icon: <PartTimeIcon />,
         },
       ],
     },
@@ -189,7 +189,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
       name: 'Proses',
       submenus: [
         {
-          name: 'Pendaftaran',
+          name: 'Proses Pendaftaran',
           link: '/auth/register',
           icon: <PendaftaranIcon />,
         },
@@ -210,7 +210,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         },
         {
           name: 'Magang',
-          link: '',
+          link: '/program/magang',
           icon: <KuliahIcon />,
         },
         {
@@ -220,12 +220,12 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         },
         {
           name: 'Komunitas alumni',
-          link: '',
+          link: '/proses/komunitas',
           icon: <KomunitasIcon />,
         },
         {
           name: 'Perbandingan Bootcamp Lain',
-          link: '',
+          link: '/proses/perbandingan-bootcamp',
           icon: <PerbandinganIcon />,
         },
       ],
@@ -235,17 +235,17 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
       submenus: [
         {
           name: 'CSR (Corporate Social Responsibility)',
-          link: '',
+          link: '/mitra/csr',
           icon: <CSRIcon />,
         },
         {
           name: 'Donor dan Hibah',
-          link: '',
+          link: '/mitra/donor-dan-hibah',
           icon: <DonorIcon />,
         },
         {
           name: 'Iklan dan Sponsorship',
-          link: '',
+          link: '/mitra/iklan-dan-sponsorship',
           icon: <IklanIcon />,
         },
         {
@@ -310,12 +310,12 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
       submenus: [
         {
           name: 'Blog',
-          link: '',
+          link: '/sekilas-ilmu',
           icon: <BlogIcon />,
         },
         {
           name: 'Youtube',
-          link: '',
+          link: 'https://www.youtube.com/@KampusGratis1',
           icon: <YoutubeIcon />,
         },
         {
@@ -330,36 +330,36 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         },
       ],
     },
-    {
-      name: 'Lainnya',
-      submenus: [
-        {
-          name: 'Sejarah KG',
-          link: '',
-          icon: <SejarahIcon />,
-        },
-        {
-          name: 'Berkarir di KG',
-          link: '',
-          icon: <KarirIcon />,
-        },
-        {
-          name: 'Magang di KG',
-          link: '',
-          icon: <MagangIcon />,
-        },
-        {
-          name: 'FaQ',
-          link: '',
-          icon: <FAQIcon />,
-        },
-        {
-          name: 'Menjadi Kontributor dan Relawan',
-          link: '',
-          icon: <KontributorIcon />,
-        },
-      ],
-    },
+    // {
+    //   name: 'Lainnya',
+    //   submenus: [
+    //     {
+    //       name: 'Sejarah KG',
+    //       link: '',
+    //       icon: <SejarahIcon />,
+    //     },
+    //     {
+    //       name: 'Berkarir di KG',
+    //       link: '',
+    //       icon: <KarirIcon />,
+    //     },
+    //     {
+    //       name: 'Magang di KG',
+    //       link: '',
+    //       icon: <MagangIcon />,
+    //     },
+    //     {
+    //       name: 'FaQ',
+    //       link: '',
+    //       icon: <FAQIcon />,
+    //     },
+    //     {
+    //       name: 'Menjadi Kontributor dan Relawan',
+    //       link: '',
+    //       icon: <KontributorIcon />,
+    //     },
+    //   ],
+    // },
   ];
 
   const _nav_rules = [

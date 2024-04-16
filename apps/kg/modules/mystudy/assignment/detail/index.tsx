@@ -222,7 +222,7 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
       link: `/studi-ku/${subjectId}/tugas/${sessionId}`,
     },
     {
-      name: 'Detail Tugas',
+      name: getMyStudyAssignmentItem?.assignment?.title as string,
       link: `/studi-ku/${subjectId}/tugas/${sessionId}/${assignmentId}`,
     },
   ];

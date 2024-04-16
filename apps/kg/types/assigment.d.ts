@@ -27,6 +27,7 @@ export interface AssigmentProps {
   classNameCategory?: string;
   imgAssigment?: StaticImageData;
   alt?: string;
+  assignmentSessionId?: string;
 }
 
 export type CrumbItem = {

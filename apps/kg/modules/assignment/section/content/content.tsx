@@ -40,7 +40,7 @@ export const ContentSection: FC = (): ReactElement => {
             <ul className="p-2 flex flex-wrap gap-5 justify-center items-center">
               <li className="mr-2">
                 <Link
-                  href={'/penugasan/?tab=semua-tugas'}
+                  href={'/penugasan?tab=semua-tugas'}
                   className={`inline-block p-4 ${
                     query.get('tab') === 'semua-tugas' ||
                     query.get('tab') === null
@@ -55,7 +55,7 @@ export const ContentSection: FC = (): ReactElement => {
               </li>
               <li className="mr-2">
                 <Link
-                  href={'/penugasan/?tab=ditugaskan'}
+                  href={'/penugasan?tab=ditugaskan'}
                   className={`inline-block p-4 ${
                     query.get('tab') === 'ditugaskan'
                       ? 'text-[#0B568D] border-[#0B568D] dark:text-[#0B568D] dark:border-[#0B568D] border-b-2'
@@ -69,7 +69,7 @@ export const ContentSection: FC = (): ReactElement => {
               </li>
               <li className="mr-2">
                 <Link
-                  href={'/penugasan/?tab=terlambat'}
+                  href={'/penugasan?tab=terlambat'}
                   className={`inline-block p-4 ${
                     query.get('tab') === 'terlambat'
                       ? 'text-[#0B568D] border-[#0B568D] dark:text-[#0B568D] dark:border-[#0B568D] border-b-2'
@@ -83,7 +83,7 @@ export const ContentSection: FC = (): ReactElement => {
               </li>
               <li className="mr-2">
                 <Link
-                  href={'/penugasan/?tab=sedang-dinilai'}
+                  href={'/penugasan?tab=sedang-dinilai'}
                   className={`inline-block p-4 ${
                     query.get('tab') === 'sedang-dinilai'
                       ? 'text-[#0B568D] border-[#0B568D] dark:text-[#0B568D] dark:border-[#0B568D] border-b-2'
@@ -97,7 +97,7 @@ export const ContentSection: FC = (): ReactElement => {
               </li>
               <li className="mr-2">
                 <Link
-                  href={'/penugasan/?tab=selesai'}
+                  href={'/penugasan?tab=selesai'}
                   className={`inline-block p-4 ${
                     query.get('tab') === 'selesai'
                       ? 'text-[#0B568D] border-[#0B568D] dark:text-[#0B568D] dark:border-[#0B568D] border-b-2'
@@ -130,7 +130,8 @@ export const ContentSection: FC = (): ReactElement => {
                   }
                   titleCourse={item.subject_name}
                   courseId={item.subject_id}
-                  assignmentId={item.assignment_session_id}
+                  assignmentId={item.assignment_id}
+                  assignmentSessionId={item.assignment_session_id}
                   date={item.progress_deadline}
                   time={item.progress_deadline}
                   bgLine={
@@ -201,6 +202,9 @@ export const ContentSection: FC = (): ReactElement => {
                         : ''
                     }
                     titleCourse={item.subject_name}
+                    courseId={item.subject_id}
+                    assignmentId={item.assignment_id}
+                    assignmentSessionId={item.assignment_session_id}
                     date={item.progress_deadline}
                     time={item.progress_deadline}
                     bgLine={

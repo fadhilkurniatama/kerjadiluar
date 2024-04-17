@@ -58,13 +58,13 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
         'File tidak boleh kosong'
       )
       .refine(
-        (files: File) => files !== undefined && files?.size <= MAX_FILE_SIZE,
-        'Ukuran maksimum adalah 5mb.'
+        (files) => files.every((file: File) => file.size <= MAX_FILE_SIZE),
+        'Semua berkas harus memiliki ukuran maksimum 5mb.'
       )
       .refine(
-        (files: File) =>
-          files !== undefined && ACCEPTED_MEDIA_TYPES.includes(files?.type),
-        'Hanya menerima file dengan tipe .pdf'
+        (files) =>
+          files.every((file: File) => ACCEPTED_MEDIA_TYPES.includes(file.type)),
+        'Semua berkas harus memiliki tipe .pdf'
       ),
   });
 
@@ -88,9 +88,9 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
           files: files,
           text: text_answer,
         };
+        console.log(data);
         mutate(payload, {
           onSuccess: () => {
-            reset({ files: null });
             queryClient.invalidateQueries(['mystudy-assignment-get']);
             toast.success('Berhasil Mengunggah Tugas');
             reset();
@@ -349,6 +349,7 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
                 name="files"
                 className="-mt-4 rounded-t-none border-none"
                 variant={'sm'}
+                multiple
               />
             </div>
             {errors.files?.message && (

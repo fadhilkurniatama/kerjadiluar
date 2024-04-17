@@ -29,6 +29,6 @@ export const assignmentSubmissionRequest = async (
   assignment_id: string | number,
   payload: TMyStudyAssignmentSubmissionPayload
 ): Promise<TMyStudyAssignmentResponse> => {
-  const { data } = await api.post(`v2/my-study/subjects/${subject_id}/sessions/${session_id}/assignments/${assignment_id}/submission`, serialize(payload));
+  const { data } = await api.post(`v2/my-study/subjects/${subject_id}/sessions/${session_id}/assignments/${assignment_id}/submissions`, serialize(payload));
   return data;
 };

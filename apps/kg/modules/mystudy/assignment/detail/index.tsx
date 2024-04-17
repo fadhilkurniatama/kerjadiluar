@@ -8,6 +8,7 @@ import {
   UploadDragbleField,
 } from '@kampus-gratis/components/atoms';
 import { useQueryClient } from '@tanstack/react-query';
+import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { FC, Fragment, ReactElement, ReactNode } from 'react';
@@ -24,7 +25,6 @@ import {
   TMyStudyAssignmentSubmissionPayload,
   TPayloadRequest,
 } from '../../../../types/mystudy-assignment';
-import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 
 export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
   const { subjectId, sessionId, assignmentId } = useParams();
@@ -330,12 +330,18 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
             </div>
           </div>
           <form onSubmit={onSubmitHandler}>
-            <UploadDragbleField
-              control={control}
-              name="files"
-              className="border-dashed border-2 border-neutral-300 mt-7"
-              variant={'sm'}
-            />
+            <div className="border-2 border-neutral-300 w-full rounded-lg mt-[36px]">
+              <textarea
+                className="w-full h-[100px] p-4 rounded-t-lg border-b-2 border-neutral-300 border-dashed focus:outline-none focus:ring-0"
+                placeholder="Tambahkan catatan..."
+              />
+              <UploadDragbleField
+                control={control}
+                name="files"
+                className="-mt-2 rounded-t-none border-none"
+                variant={'sm'}
+              />
+            </div>
             {errors.files?.message && (
               <p className="text-[14px] text-red-500 mt-[8px] pt-2 font-semibold">
                 *{String(errors.files?.message)}

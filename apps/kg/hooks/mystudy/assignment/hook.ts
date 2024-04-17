@@ -33,7 +33,11 @@ export const useGetMyStudyAssignmentById = (
     queryFn: async () => await assignmentGetRequest(subject_id, session_id, id),
   });
 
-export const useUpdateSubmissionMyStudyAssigment = (): UseMutationResult<
+export const useUpdateSubmissionMyStudyAssigment = (
+  subject_id: string | number,
+  session_id: string | number,
+  assignment_id: string | number
+): UseMutationResult<
   TMyStudyAssignmentResponse,
   TMetaErrorResponse,
   TMyStudyAssignmentSubmissionPayload,
@@ -41,7 +45,7 @@ export const useUpdateSubmissionMyStudyAssigment = (): UseMutationResult<
 > =>
   useMutation({
     mutationKey: ['update-submission-assignment'],
-    mutationFn: async (payload) => await assignmentSubmissionRequest(payload),
+    mutationFn: async (payload) => await assignmentSubmissionRequest(subject_id, session_id, assignment_id, payload),
   });
 
 

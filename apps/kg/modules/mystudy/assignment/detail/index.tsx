@@ -5,6 +5,7 @@ import {
   BreadCrumb,
   Button,
   LoadingSpinner,
+  TextField,
   UploadDragbleField,
 } from '@kampus-gratis/components/atoms';
 import { useQueryClient } from '@tanstack/react-query';
@@ -23,7 +24,6 @@ import {
 import {
   TMyStudyAssignmentItem,
   TMyStudyAssignmentSubmissionPayload,
-  TPayloadRequest,
 } from '../../../../types/mystudy-assignment';
 
 export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
@@ -34,7 +34,11 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
       sessionId as string,
       assignmentId as string
     );
-  const { mutate, isLoading } = useUpdateSubmissionMyStudyAssigment();
+  const { mutate, isLoading } = useUpdateSubmissionMyStudyAssigment(
+    subjectId as string,
+    sessionId as string,
+    assignmentId as string
+  );
   const getMyStudyAssignmentItem = data?.data as TMyStudyAssignmentItem;
   const queryClient = useQueryClient();
 
@@ -42,6 +46,11 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
   const ACCEPTED_MEDIA_TYPES = ['application/pdf'];
 
   const validationSchema = z.object({
+    text_answer: z
+      .string({
+        required_error: 'Jawaban tidak boleh kosong',
+      })
+      .min(1, { message: 'Jawaban tidak boleh kosong' }),
     files: z
       .any()
       .refine(
@@ -72,26 +81,19 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
   });
 
   const onSubmitHandler = handleSubmit(async (data) => {
-    const { files } = data;
+    const { files, text_answer } = data;
     try {
-      if (files) {
-        const payloadReq: TPayloadRequest = {
-          files: files,
-          filesToDelete:
-            getMyStudyAssignmentItem?.assignment?.progress?.files !== null ||
-            undefined
-              ? getMyStudyAssignmentItem?.assignment?.progress?.files?.[0]?.toString()
-              : null,
-        };
+      if (files && text_answer) {
         const payload: TMyStudyAssignmentSubmissionPayload = {
-          id: sessionId as string,
-          req: payloadReq,
+          files: files,
+          text: text_answer,
         };
         mutate(payload, {
           onSuccess: () => {
             reset({ files: null });
             queryClient.invalidateQueries(['mystudy-assignment-get']);
             toast.success('Berhasil Mengunggah Tugas');
+            reset();
           },
           onError: (error) => {
             toast.error(
@@ -331,20 +333,32 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
           </div>
           <form onSubmit={onSubmitHandler}>
             <div className="border-2 border-neutral-300 w-full rounded-lg mt-[36px]">
-              <textarea
-                className="w-full h-[100px] p-4 rounded-t-lg border-b-2 border-neutral-300 border-dashed focus:outline-none focus:ring-0"
-                placeholder="Tambahkan catatan..."
+              <TextField
+                variant="md"
+                control={control}
+                className="w-full h-[100px] p-4 rounded-t-lg border-none focus:outline-none focus:ring-0"
+                type="text"
+                isTextArea
+                name="text_answer"
+                placeholder={'Masukan jawaban... '}
+                required
               />
+              <div className="border border-b-2 border-neutral-300 border-dashed" />
               <UploadDragbleField
                 control={control}
                 name="files"
-                className="-mt-2 rounded-t-none border-none"
+                className="-mt-4 rounded-t-none border-none"
                 variant={'sm'}
               />
             </div>
             {errors.files?.message && (
-              <p className="text-[14px] text-red-500 mt-[8px] pt-2 font-semibold">
+              <p className="text-[14px] text-red-500 mt-[8px] pt-2">
                 *{String(errors.files?.message)}
+              </p>
+            )}
+            {errors.text_answer?.message && (
+              <p className="text-[14px] text-red-500 mt-[8px] pt-2">
+                *{String(errors.text_answer?.message)}
               </p>
             )}
             <p className="text-neutral-base text-[14px] font-medium my-[24px]">

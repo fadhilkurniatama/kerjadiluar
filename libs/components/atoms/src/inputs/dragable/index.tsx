@@ -86,10 +86,12 @@ export const UploadDragbleField = <T extends FieldValues>(
             {...getInputProps(props)}
             {...props}
             onChange={(event) => {
+              console.log(event.target.files);
               field.onChange(event.target.files);
             }}
             className="hidden"
             type="file"
+            multiple
           />
         </div>
       ) : null}

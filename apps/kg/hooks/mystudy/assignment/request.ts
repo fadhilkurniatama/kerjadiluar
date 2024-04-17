@@ -1,4 +1,3 @@
-import { STUDI_KU_ASSIGNMENT_SESSION } from '@kampus-gratis/utils';
 import { serialize } from 'object-to-formdata';
 import { api } from '../../../config/api/apiConfig';
 import {
@@ -25,11 +24,11 @@ export const assignmentGetRequest = async (
 };
 
 export const assignmentSubmissionRequest = async (
+  subject_id: string | number,
+  session_id: string | number,
+  assignment_id: string | number,
   payload: TMyStudyAssignmentSubmissionPayload
 ): Promise<TMyStudyAssignmentResponse> => {
-  const { data } = await api.put(
-    `${STUDI_KU_ASSIGNMENT_SESSION}/${payload.id}/submission`,
-    serialize(payload.req)
-  );
+  const { data } = await api.post(`v2/my-study/subjects/${subject_id}/sessions/${session_id}/assignments/${assignment_id}/submission`, serialize(payload));
   return data;
 };

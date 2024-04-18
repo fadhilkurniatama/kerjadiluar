@@ -1,17 +1,15 @@
 'use client';
 
 import { BreadCrumb, LoadingSpinner } from '@kampus-gratis/components/atoms';
+import EmptyState from 'apps/kg/components/empty-state';
 import { useGetMyStudyListAssignment } from 'apps/kg/hooks/mystudy/assignment/hook';
 import { TListAssignment } from 'apps/kg/types/mystudy-assignment';
-import Image from 'next/image';
+import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 import Link from 'next/link';
 import { useParams, usePathname } from 'next/navigation';
 import { ReactElement } from 'react';
 import { FaCheckCircle, FaRegClock } from 'react-icons/fa';
 import { GiSandsOfTime } from 'react-icons/gi';
-import OrangBingungIcon from '../../../public/images/mystudy/mystudy-module/orang-bingung.svg';
-import EmptyState from 'apps/kg/components/empty-state';
-import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 import { IoCloseCircle } from 'react-icons/io5';
 
 export const StudyPlanAssigmentModule = (): ReactElement => {
@@ -38,8 +36,6 @@ export const StudyPlanAssigmentModule = (): ReactElement => {
 
   const dataAssignment: TListAssignment[] = data?.data?.assignments;
 
-  console.log(dataAssignment);
-
   const studyAssigmentBreadcrumb = [
     ...StudiKuBreadCumbs,
     {
@@ -60,7 +56,11 @@ export const StudyPlanAssigmentModule = (): ReactElement => {
 
   return (
     <>
-      <BreadCrumb items={studyAssigmentBreadcrumb} bgColor="bg-neutral-50" />
+      <BreadCrumb
+        items={studyAssigmentBreadcrumb}
+        bgColor="bg-white"
+        className="!px-5"
+      />
       <div className="max-w-[1440px] mx-auto w-full min-h-(calc(100vh-257px))">
         <div className="w-full justify-start md:px-10 lg:px-32 p-2 lg:p-10 mt-4">
           <div className="w-full">

@@ -1,12 +1,12 @@
 'use client';
 import { Tab } from '@headlessui/react';
 import { LoadingSpinner } from '@kampus-gratis/components/atoms';
+import { TMyStudyV2Item } from 'apps/kg/types/mystudy-module';
 import { usePathname, useRouter } from 'next/navigation';
 import { FC, ReactElement, Suspense, useState } from 'react';
 import { useGetMyStudyv2 } from '../../../hooks/mystudy/mystudy-module/hook';
 import FinishModule from './finish';
 import OnProgressModule from './on-progress';
-import { TMyStudyV2Item } from 'apps/kg/types/mystudy-module';
 
 export const MyStudyModule: FC = (): ReactElement => {
   const router = useRouter();
@@ -16,16 +16,20 @@ export const MyStudyModule: FC = (): ReactElement => {
 
   const { data: dataMyStudy, isLoading } = useGetMyStudyv2();
 
-  const onProgressData = dataMyStudy?.data.filter((item: TMyStudyV2Item) => item.progress_percentage !== 100);
-  const isFinishedData = dataMyStudy?.data.filter((item: TMyStudyV2Item) => item.progress_percentage === 100);
+  const onProgressData = dataMyStudy?.data.filter(
+    (item: TMyStudyV2Item) => item.progress_percentage !== 100
+  );
+  const isFinishedData = dataMyStudy?.data.filter(
+    (item: TMyStudyV2Item) => item.progress_percentage === 100
+  );
 
   if (isLoading) {
     return <LoadingSpinner />;
   }
 
   return (
-    <div className="px-5 min-h-(calc(100vh-192px)) ">
-      <div className=" max-w-[1440px] mx-auto ">
+    <div className="min-h-(calc(100vh-192px)) bg-white px-6 pt-2 md:px-14 lg:px-16">
+      <div className=" max-w-[1440px] mx-auto">
         <div className="flex flex-col gap-4 mt-5">
           <Tab.Group>
             <Tab.List

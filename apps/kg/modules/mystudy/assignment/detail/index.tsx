@@ -5,9 +5,12 @@ import {
   BreadCrumb,
   Button,
   LoadingSpinner,
+  TextField,
   UploadDragbleField,
 } from '@kampus-gratis/components/atoms';
+import { LoadingButton } from '@kampus-gratis/components/molecules';
 import { useQueryClient } from '@tanstack/react-query';
+import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { FC, Fragment, ReactElement, ReactNode } from 'react';
@@ -22,9 +25,7 @@ import {
 import {
   TMyStudyAssignmentItem,
   TMyStudyAssignmentSubmissionPayload,
-  TPayloadRequest,
 } from '../../../../types/mystudy-assignment';
-import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 
 export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
   const { subjectId, sessionId, assignmentId } = useParams();
@@ -34,7 +35,11 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
       sessionId as string,
       assignmentId as string
     );
-  const { mutate, isLoading } = useUpdateSubmissionMyStudyAssigment();
+  const { mutate, isLoading } = useUpdateSubmissionMyStudyAssigment(
+    subjectId as string,
+    sessionId as string,
+    assignmentId as string
+  );
   const getMyStudyAssignmentItem = data?.data as TMyStudyAssignmentItem;
   const queryClient = useQueryClient();
 
@@ -42,6 +47,11 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
   const ACCEPTED_MEDIA_TYPES = ['application/pdf'];
 
   const validationSchema = z.object({
+    text_answer: z
+      .string({
+        required_error: 'Text jawaban tidak boleh kosong',
+      })
+      .min(1, { message: 'Text jawaban tidak boleh kosong' }),
     files: z
       .any()
       .refine(
@@ -49,13 +59,15 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
         'File tidak boleh kosong'
       )
       .refine(
-        (files: File) => files !== undefined && files?.size <= MAX_FILE_SIZE,
-        'Ukuran maksimum adalah 5mb.'
+        (files) => files?.every((file: File) => file.size <= MAX_FILE_SIZE),
+        'Semua berkas harus memiliki ukuran maksimum 5mb.'
       )
       .refine(
-        (files: File) =>
-          files !== undefined && ACCEPTED_MEDIA_TYPES.includes(files?.type),
-        'Hanya menerima file dengan tipe .pdf'
+        (files) =>
+          files?.every((file: File) =>
+            ACCEPTED_MEDIA_TYPES.includes(file.type)
+          ),
+        'Semua berkas harus memiliki tipe .pdf'
       ),
   });
 
@@ -72,26 +84,20 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
   });
 
   const onSubmitHandler = handleSubmit(async (data) => {
-    const { files } = data;
+    const { files, text_answer } = data;
     try {
-      if (files) {
-        const payloadReq: TPayloadRequest = {
-          files: files,
-          filesToDelete:
-            getMyStudyAssignmentItem?.assignment?.progress?.files !== null ||
-            undefined
-              ? getMyStudyAssignmentItem?.assignment?.progress?.files?.[0]?.toString()
-              : null,
-        };
+      if (files.length > 0 && text_answer) {
         const payload: TMyStudyAssignmentSubmissionPayload = {
-          id: sessionId as string,
-          req: payloadReq,
+          files,
+          text: text_answer,
         };
+
+        console.log(payload);
         mutate(payload, {
           onSuccess: () => {
-            reset({ files: null });
             queryClient.invalidateQueries(['mystudy-assignment-get']);
             toast.success('Berhasil Mengunggah Tugas');
+            reset();
           },
           onError: (error) => {
             toast.error(
@@ -330,15 +336,33 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
             </div>
           </div>
           <form onSubmit={onSubmitHandler}>
-            <UploadDragbleField
-              control={control}
-              name="files"
-              className="border-dashed border-2 border-neutral-300 mt-7"
-              variant={'sm'}
-            />
+            <div className="border-2 border-neutral-300 w-full rounded-lg mt-[36px]">
+              <TextField
+                variant="md"
+                control={control}
+                className="w-full h-[100px] p-4 rounded-t-lg border-none focus:outline-none focus:ring-0"
+                type="text"
+                isTextArea
+                name="text_answer"
+                placeholder={'Masukan jawaban... '}
+                required
+              />
+              <UploadDragbleField
+                control={control}
+                name="files"
+                className="-mt-4 rounded-t-none !border-x-0 !border-b-0 !border-t-2 border-dashed border-neutral-300"
+                variant={'sm'}
+                multiple
+              />
+            </div>
             {errors.files?.message && (
-              <p className="text-[14px] text-red-500 mt-[8px] pt-2 font-semibold">
+              <p className="text-[14px] text-red-500 mt-[8px] pt-2">
                 *{String(errors.files?.message)}
+              </p>
+            )}
+            {errors.text_answer?.message && (
+              <p className="text-[14px] text-red-500 mt-[8px] pt-2">
+                *{String(errors.text_answer?.message)}
               </p>
             )}
             <p className="text-neutral-base text-[14px] font-medium my-[24px]">
@@ -352,8 +376,9 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
                   ? 'bg-neutral-300 cursor-not-allowed'
                   : 'bg-primary-500 cursor-pointer'
               }`}
+              loading={isLoading && <LoadingButton />}
             >
-              {isLoading ? 'sedang mengirim...' : 'Unggah Tugas'}
+              Kirim Tugas
             </Button>
           </form>
         </div>

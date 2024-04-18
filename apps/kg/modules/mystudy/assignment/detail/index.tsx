@@ -8,6 +8,7 @@ import {
   TextField,
   UploadDragbleField,
 } from '@kampus-gratis/components/atoms';
+import { LoadingButton } from '@kampus-gratis/components/molecules';
 import { useQueryClient } from '@tanstack/react-query';
 import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 import Link from 'next/link';
@@ -48,9 +49,9 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
   const validationSchema = z.object({
     text_answer: z
       .string({
-        required_error: 'Jawaban tidak boleh kosong',
+        required_error: 'Text jawaban tidak boleh kosong',
       })
-      .min(1, { message: 'Jawaban tidak boleh kosong' }),
+      .min(1, { message: 'Text jawaban tidak boleh kosong' }),
     files: z
       .any()
       .refine(
@@ -58,12 +59,14 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
         'File tidak boleh kosong'
       )
       .refine(
-        (files) => files.every((file: File) => file.size <= MAX_FILE_SIZE),
+        (files) => files?.every((file: File) => file.size <= MAX_FILE_SIZE),
         'Semua berkas harus memiliki ukuran maksimum 5mb.'
       )
       .refine(
         (files) =>
-          files.every((file: File) => ACCEPTED_MEDIA_TYPES.includes(file.type)),
+          files?.every((file: File) =>
+            ACCEPTED_MEDIA_TYPES.includes(file.type)
+          ),
         'Semua berkas harus memiliki tipe .pdf'
       ),
   });
@@ -83,12 +86,13 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
   const onSubmitHandler = handleSubmit(async (data) => {
     const { files, text_answer } = data;
     try {
-      if (files && text_answer) {
+      if (files.length > 0 && text_answer) {
         const payload: TMyStudyAssignmentSubmissionPayload = {
-          files: files,
+          files,
           text: text_answer,
         };
-        console.log(data);
+
+        console.log(payload);
         mutate(payload, {
           onSuccess: () => {
             queryClient.invalidateQueries(['mystudy-assignment-get']);
@@ -373,8 +377,9 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
                   ? 'bg-neutral-300 cursor-not-allowed'
                   : 'bg-primary-500 cursor-pointer'
               }`}
+              loading={isLoading && <LoadingButton />}
             >
-              {isLoading ? 'sedang mengirim...' : 'Unggah Tugas'}
+              Kirim Tugas
             </Button>
           </form>
         </div>

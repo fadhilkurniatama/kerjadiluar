@@ -28,7 +28,7 @@ export const MyStudyModule: FC = (): ReactElement => {
   }
 
   return (
-    <div className="min-h-(calc(100vh-192px)) rounded-lg shadow-sm bg-white px-6 pt-1">
+    <div className="min-h-(calc(100vh-192px)) bg-white px-6 pt-2 md:px-14 lg:px-16">
       <div className=" max-w-[1440px] mx-auto">
         <div className="flex flex-col gap-4 mt-5">
           <Tab.Group>

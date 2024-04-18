@@ -347,11 +347,10 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
                 placeholder={'Masukan jawaban... '}
                 required
               />
-              <div className="border border-b-2 border-neutral-300 border-dashed" />
               <UploadDragbleField
                 control={control}
                 name="files"
-                className="-mt-4 rounded-t-none border-none"
+                className="-mt-4 rounded-t-none !border-x-0 !border-b-0 !border-t-2 border-dashed border-neutral-300"
                 variant={'sm'}
                 multiple
               />

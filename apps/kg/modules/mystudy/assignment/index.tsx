@@ -56,7 +56,11 @@ export const StudyPlanAssigmentModule = (): ReactElement => {
 
   return (
     <>
-      <BreadCrumb items={studyAssigmentBreadcrumb} bgColor="bg-white" />
+      <BreadCrumb
+        items={studyAssigmentBreadcrumb}
+        bgColor="bg-white"
+        className="!px-5"
+      />
       <div className="max-w-[1440px] mx-auto w-full min-h-(calc(100vh-257px))">
         <div className="w-full justify-start md:px-10 lg:px-32 p-2 lg:p-10 mt-4">
           <div className="w-full">

@@ -72,7 +72,10 @@ export const LoginModule: FC = () => {
         setError('Terjadi kesalahan, silahkan coba lagi!');
       }
 
-      if (response?.url === null) {
+      if (
+        response?.url === null &&
+        response?.error === 'Invalid email and password combination'
+      ) {
         setError('Email atau kata sandi salah! Silahkan coba lagi.');
       }
     } catch (e) {

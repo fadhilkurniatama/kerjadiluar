@@ -107,7 +107,10 @@ export const NavbarMobileMenu: FC<TMobileMenuProps> = ({
                     </Disclosure.Button>
                     <Disclosure.Panel className="px-4 pb-2 pt-4 text-base text-gray-500">
                       {item.submenus.map((submenu, idx) => (
-                        <div className="flex flex-col gap-2 border-s-4 border-primary-500 p-2 mb-1">
+                        <div
+                          key={idx}
+                          className="flex flex-col gap-2 border-s-4 border-primary-500 p-2 mb-1"
+                        >
                           <Link href={submenu.link} key={idx}>
                             {submenu.name}
                           </Link>

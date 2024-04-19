@@ -1,17 +1,17 @@
 'use client';
 
+import { Disclosure } from '@headlessui/react';
 import { useSession } from 'next-auth/react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { FC, ReactElement } from 'react';
 import Avatar from 'react-avatar';
 import { AiOutlineClose, AiOutlineMenu } from 'react-icons/ai';
+import { HiMiniSquaresPlus } from 'react-icons/hi2';
+import { RiArrowUpSLine } from 'react-icons/ri';
 import { useRecoilState } from 'recoil';
 import { MobileNavbarState } from './store';
 import { TMobileMenuProps } from './typed';
-import { Disclosure } from '@headlessui/react';
-import { RiArrowUpSLine } from 'react-icons/ri';
-import { HiMiniSquaresPlus } from 'react-icons/hi2';
 
 export const HamburgerIcon: FC = (): ReactElement => {
   const [getMobileNavbar, setMobileNavbar] = useRecoilState(MobileNavbarState);
@@ -107,7 +107,10 @@ export const NavbarMobileMenu: FC<TMobileMenuProps> = ({
                     </Disclosure.Button>
                     <Disclosure.Panel className="px-4 pb-2 pt-4 text-base text-gray-500">
                       {item.submenus.map((submenu, idx) => (
-                        <div className="flex flex-col gap-2 border-s-4 border-primary-500 p-2 mb-1">
+                        <div
+                          key={idx}
+                          className="flex flex-col gap-2 border-s-4 border-primary-500 p-2 mb-1"
+                        >
                           <Link href={submenu.link} key={idx}>
                             {submenu.name}
                           </Link>

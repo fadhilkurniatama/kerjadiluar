@@ -18,7 +18,7 @@ export const NavbarUserMenu: FC<TNavbarUserProps> = ({
               alt={'user avatar'}
               width={36}
               height={36}
-              className="bg-white h-9 w-9  flex text-neutral-600 items-center justify-center font-[700]  bg-center"
+              className="bg-white h-9 w-9 flex text-neutral-600 items-center justify-center font-[700]  bg-center"
             />
           ) : (
             <Avatar
@@ -45,15 +45,13 @@ export const NavbarUserMenu: FC<TNavbarUserProps> = ({
         >
           <div className="w-[300px] px-4 py-4 flex items-center gap-3 border-b-2 border-neutral-200">
             {userData?.avatar ? (
-              <figure className="h-9 w-9 bg-neutral-200 flex object-cover overflow-hidden">
-                <Image
-                  src={userData.avatar}
-                  alt={'user avatar'}
-                  width={36}
-                  height={36}
-                  className="bg-white w-full  flex text-neutral-600 items-center justify-center font-[700]"
-                />
-              </figure>
+              <Image
+                src={userData.avatar}
+                alt={'user avatar'}
+                width={36}
+                height={36}
+                className="bg-white h-9 w-9 flex text-neutral-600 items-center justify-center font-[700] rounded-lg"
+              />
             ) : (
               <Avatar
                 name={userData?.full_name}

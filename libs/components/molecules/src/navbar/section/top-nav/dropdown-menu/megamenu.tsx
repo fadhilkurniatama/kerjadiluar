@@ -14,6 +14,7 @@ export const NavbarMegaMenu: FC<TNavbarMegaMenuProps> = ({
       {megaMenuItems.map((item, index) => (
         <Menu
           as="div"
+          key={index}
           className={'relative hidden xl:inline-block text-left z-50 left-0 '}
         >
           <div className="flex flex-row gap-3 items-center">

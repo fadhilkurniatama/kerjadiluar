@@ -1,17 +1,17 @@
 'use client';
 
+import { Disclosure } from '@headlessui/react';
 import { useSession } from 'next-auth/react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { FC, ReactElement } from 'react';
 import Avatar from 'react-avatar';
 import { AiOutlineClose, AiOutlineMenu } from 'react-icons/ai';
+import { HiMiniSquaresPlus } from 'react-icons/hi2';
+import { RiArrowUpSLine } from 'react-icons/ri';
 import { useRecoilState } from 'recoil';
 import { MobileNavbarState } from './store';
 import { TMobileMenuProps } from './typed';
-import { Disclosure } from '@headlessui/react';
-import { RiArrowUpSLine } from 'react-icons/ri';
-import { HiMiniSquaresPlus } from 'react-icons/hi2';
 
 export const HamburgerIcon: FC = (): ReactElement => {
   const [getMobileNavbar, setMobileNavbar] = useRecoilState(MobileNavbarState);

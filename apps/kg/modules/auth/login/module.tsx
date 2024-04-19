@@ -12,7 +12,7 @@ import { LoadingButton } from '@kampus-gratis/components/molecules';
 import { signIn } from 'next-auth/react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { FC, Suspense, useState } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import { useForm } from 'react-hook-form';
@@ -32,6 +32,7 @@ type ValidationSchema = z.infer<typeof validationSchemaLogin>;
 
 export const LoginModule: FC = () => {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [loading, setLoading] = useState(false);
   const { getPopupForgotPassword } = usePopupForgotPassword();
   const { setPopupStatus } = usePopupForgotPass();
@@ -61,7 +62,12 @@ export const LoginModule: FC = () => {
       });
 
       if (response?.ok && response?.url !== null) {
-        router.push('/beranda');
+        const callbackURL = searchParams.get('callbackUrl');
+        const redirect = callbackURL
+          ? decodeURIComponent(callbackURL)
+          : '/beranda';
+
+        router.push(redirect);
       } else {
         setError('Terjadi kesalahan, silahkan coba lagi!');
       }

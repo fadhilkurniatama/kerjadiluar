@@ -23,7 +23,10 @@ const QuestionList = ({
                   : selectedAnswers[index]?.status === 'not-answered'
                   ? 'bg-white text-primary-500 border-primary-500'
                   : 'bg-yellow-500 text-white border-transparent'
-              } ${index === currentQuestion && 'font-bold'}`}
+              } ${
+                index === currentQuestion &&
+                'font-bold bg-primary-300 text-white border-transparent'
+              }`}
             >
               {index + 1}
             </button>

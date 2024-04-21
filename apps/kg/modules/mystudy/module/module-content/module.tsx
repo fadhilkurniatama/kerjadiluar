@@ -26,6 +26,7 @@ import {
 import { ModuleButton } from '../components/button';
 import { ModulePopup } from './pop-up';
 import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
+import Link from 'next/link';
 
 export const ModuleContentModule = (): ReactElement => {
   const { subjectId, sessionId, moduleId } = useParams();
@@ -235,18 +236,19 @@ export const ModuleContentModule = (): ReactElement => {
                     ) : (
                       <>
                         {dataModuleContents.documents.map((doc, i) => (
-                          <Button
-                            key={i}
-                            type="button"
-                            href={doc?.document_file}
-                            className="flex items-center text-gray-400 gap-x-2 w-full py-2 px-3 rounded-md shadow-sm border border-gray-100 hover:bg-gray-100 hover:text-gray-500 text-start"
-                          >
-                            <IoDocumentText
-                              size={36}
-                              className="text-red-base py-1"
-                            />
-                            <p className="text-sm">{doc?.title}</p>
-                          </Button>
+                          <Link href={doc?.document_file} target="_blank">
+                            <Button
+                              key={i}
+                              type="button"
+                              className="flex items-center text-gray-400 gap-x-2 w-full py-2 px-3 rounded-md shadow-sm border border-gray-100 hover:bg-gray-100 hover:text-gray-500 text-start"
+                            >
+                              <IoDocumentText
+                                size={36}
+                                className="text-red-base py-1"
+                              />
+                              <p className="text-sm">{doc?.title}</p>
+                            </Button>
+                          </Link>
                         ))}
                       </>
                     )}

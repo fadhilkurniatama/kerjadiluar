@@ -110,15 +110,27 @@ export const QuizDetailModule = () => {
             </div>
 
             <div className="w-full flex flex-col gap-y-2">
-              {quizDesc?.remaining_attempts > 0 && (
-                <Link
-                  href={`${pathname}/mulai?total_question=${quizDesc?.total_questions}`}
-                >
-                  <button className="w-full h-[42px] lg:w-[328px] lg:h-[48px] text-[16px] font-medium bg-[#106FA4] text-white  flex gap-x-2 rounded justify-center items-center hover:opacity-75 duration-200">
-                    Mulai Quiz (Sisa {quizDesc?.remaining_attempts})
-                  </button>
-                </Link>
-              )}
+              {quizDesc?.remaining_attempts > 0 &&
+                !localStorage.getItem(`selectedAnswers-${quizId}`) && (
+                  <Link
+                    href={`${pathname}/mulai?total_question=${quizDesc?.total_questions}`}
+                  >
+                    <button className="w-full h-[42px] lg:w-[328px] lg:h-[48px] text-[16px] font-medium bg-[#106FA4] text-white  flex gap-x-2 rounded justify-center items-center hover:opacity-75 duration-200">
+                      Mulai Quiz (Sisa {quizDesc?.remaining_attempts})
+                    </button>
+                  </Link>
+                )}
+
+              {quizDesc?.remaining_attempts > 0 &&
+                localStorage.getItem(`selectedAnswers-${quizId}`) && (
+                  <Link
+                    href={`${pathname}/mulai?total_question=${quizDesc?.total_questions}`}
+                  >
+                    <button className="w-full h-[42px] lg:w-[328px] lg:h-[48px] text-[16px] font-medium bg-yellow-500 text-white  flex gap-x-2 rounded justify-center items-center hover:opacity-75 duration-200">
+                      Quiz Sedang Berlangsung ...
+                    </button>
+                  </Link>
+                )}
 
               {quizDesc?.remaining_attempts === 0 && (
                 <button

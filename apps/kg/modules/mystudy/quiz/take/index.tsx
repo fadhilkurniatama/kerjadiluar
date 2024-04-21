@@ -74,6 +74,14 @@ export const QuizTakeModule = () => {
     }
   }, [id, selectedAnswers]);
 
+  useEffect(() => {
+    // set currentQuestion to last question index from local storage
+    const lastQuestionIndex = localStorage.getItem(`lastQuestionIndex-${id}`);
+    if (lastQuestionIndex !== null) {
+      setCurrentQuestion(Number(lastQuestionIndex));
+    }
+  }, []);
+
   const handleAnswerClick = (answerId: string) => {
     // set selected answer
     setSelectedAnswers((prevAnswers: any) =>
@@ -93,6 +101,10 @@ export const QuizTakeModule = () => {
     // go to previous question
     if (currentQuestion > 0) {
       setCurrentQuestion(currentQuestion - 1);
+      localStorage.setItem(
+        `lastQuestionIndex-${id}`,
+        String(currentQuestion - 1)
+      );
     }
   };
 
@@ -117,11 +129,16 @@ export const QuizTakeModule = () => {
     // go to next question
     if (currentQuestion < data?.data?.questions_answers?.length - 1) {
       setCurrentQuestion(currentQuestion + 1);
+      localStorage.setItem(
+        `lastQuestionIndex-${id}`,
+        String(currentQuestion + 1)
+      );
     }
   };
 
   const handleQuestionClick = (index: number) => {
     setCurrentQuestion(index);
+    localStorage.setItem(`lastQuestionIndex-${id}`, index.toString());
   };
 
   // payload for submit quiz
@@ -165,6 +182,7 @@ export const QuizTakeModule = () => {
 
       localStorage.removeItem(`selectedAnswers-${id}`);
       localStorage.removeItem(`endTime-${id}`);
+      localStorage.removeItem(`lastQuestionIndex-${id}`);
       mutate(answers, {
         onSuccess: () => {
           router.push(
@@ -198,6 +216,7 @@ export const QuizTakeModule = () => {
     setPopUpSubmit(false);
     localStorage.removeItem(`selectedAnswers-${id}`);
     localStorage.removeItem(`endTime-${id}`);
+    localStorage.removeItem(`lastQuestionIndex-${id}`);
   };
 
   if (isLoading) {

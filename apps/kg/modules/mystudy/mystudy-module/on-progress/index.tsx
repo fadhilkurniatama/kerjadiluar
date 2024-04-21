@@ -9,7 +9,7 @@ import {
   TMyStudyV2Item,
   TMyStudyv2Response,
 } from '../../../../types/mystudy-module';
-import EmptyState from 'apps/kg/components/empty-state';
+import EmptyState from '../../../../components/empty-state';
 
 type Props = {
   data: TMyStudyv2Response;
@@ -132,7 +132,7 @@ const OnProgressModule = ({ data }: Props) => {
                           </div>
                         </div>
                         <p className="text-neutral-base text-center w-[35%] lg:w-[20%] pr-8 lg:pr-5 pb-2">
-                          {subject.progress_percentage}%
+                          {subject.progress_percentage || 0}%
                         </p>
                       </div>
                     </div>

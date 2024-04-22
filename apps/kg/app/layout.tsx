@@ -5,6 +5,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import Provider from '../context/provider';
 import './global.css';
 import { openGraphImage } from './image-metadata';
+import TrackingCode from '../components/tracking-code';
 
 const font = Raleway({
   weight: ['500', '700', '800', '900'],
@@ -40,6 +41,7 @@ export default function RootLayout({
           {children}
           <ToastContainer />
         </Provider>
+        <TrackingCode />
       </body>
     </html>
   );

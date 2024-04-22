@@ -36,7 +36,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <GoogleTagManager gtmId="G-YWYY60L1FX" />
+      <GoogleTagManager gaId="G-YWYY60L1FX" />
       <body className={font.className}>
         <Provider>
           {children}

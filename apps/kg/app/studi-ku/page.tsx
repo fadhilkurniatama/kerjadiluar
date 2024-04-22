@@ -14,15 +14,17 @@ export const metadata: Metadata = {
 
 const MyStudyPage: NextPage = (): ReactElement => {
   return (
-    <BaseLayout title="Studi-ku">
-      <div className="w-full bg-neutral-50">
-        <div className="max-w-[1440px] mx-auto mb-10 mt-10 sm:mt-0">
-          <BreadCrumb items={StudiKuBreadCumbs} bgColor="bg-neutral-50" />
-          <MyStudyModule />
+    <>
+      <BaseLayout title="Studi-ku">
+        <div className="w-full bg-neutral-50">
+          <div className="max-w-[1440px] mx-auto mb-10 mt-10 sm:mt-0">
+            <BreadCrumb items={StudiKuBreadCumbs} bgColor="bg-neutral-50" />
+            <MyStudyModule />
+          </div>
         </div>
-      </div>
-      <FooterCredit />
-    </BaseLayout>
+        <FooterCredit />
+      </BaseLayout>
+    </>
   );
 };
 

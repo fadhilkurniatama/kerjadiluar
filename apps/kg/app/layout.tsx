@@ -1,3 +1,4 @@
+import { GoogleTagManager } from '@next/third-parties/google';
 import { Metadata } from 'next';
 import { Raleway } from 'next/font/google';
 import { ToastContainer } from 'react-toastify';
@@ -5,7 +6,6 @@ import 'react-toastify/dist/ReactToastify.css';
 import Provider from '../context/provider';
 import './global.css';
 import { openGraphImage } from './image-metadata';
-import TrackingCode from '../components/tracking-code';
 
 const font = Raleway({
   weight: ['500', '700', '800', '900'],
@@ -36,12 +36,12 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
+      <GoogleTagManager gtmId="G-YWYY60L1FX" />
       <body className={font.className}>
         <Provider>
           {children}
           <ToastContainer />
         </Provider>
-        <TrackingCode />
       </body>
     </html>
   );

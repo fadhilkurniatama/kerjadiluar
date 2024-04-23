@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import { Raleway } from 'next/font/google';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import AdsScript from '../components/ads-script';
 import Provider from '../context/provider';
 import './global.css';
 import { openGraphImage } from './image-metadata';
@@ -42,6 +43,7 @@ export default function RootLayout({
           {children}
           <ToastContainer />
         </Provider>
+        <AdsScript />
       </body>
     </html>
   );

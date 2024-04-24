@@ -5,13 +5,14 @@ import {
   TDataTakeStudyPlanResponse,
   TDetailStudyPlanResponse,
   TDetailStudyPlanSessionsResponse,
+  TMajorResponse,
   TRencanaStudiResponse,
   TSemesterResponse,
   TStatusReturnStudyPlanCard,
   TStudyPlanFilter,
 } from '../../types/rencana-studi';
 import { CardStudyPlanState } from './atom';
-import { detailStudyPlanRequest, getSemester, getStudyPlanFilter, getSubject, sessionsStudyPlanRequest, studentSubjectPlanTake } from './request';
+import { detailStudyPlanRequest, getAllMajorRequest, getSemester, getStudyPlanFilter, getSubject, sessionsStudyPlanRequest, studentSubjectPlanTake } from './request';
 
 export const useStudyPlanCardStatus = (): TStatusReturnStudyPlanCard => {
   const [getLoading, setLoading] = useRecoilState(CardStudyPlanState);
@@ -77,6 +78,13 @@ export const useTakeSubjectPlan = (): UseMutationResult<
   return useMutation({
     mutationKey: ['post-take-student-subject'],
     mutationFn: async (id) => await studentSubjectPlanTake(id),
+  });
+};
+
+export const useGetAllMajor = (): UseQueryResult<TMajorResponse> => {
+  return useQuery({
+    queryKey: ['get-major-id'],
+    queryFn: async () => await getAllMajorRequest(),
   });
 };
 

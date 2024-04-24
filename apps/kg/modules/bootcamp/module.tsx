@@ -5,6 +5,7 @@ import { useGetAllSubject } from 'apps/kg/hooks/rencana-studi/hooks';
 import { TSubject } from 'apps/kg/types/rencana-studi';
 import Link from 'next/link';
 import CardBootcamp from './bootcamp-card';
+import BootcampTab from './bootcamp-tab';
 
 export default function BootcampModule() {
   const { data, isLoading } = useGetAllSubject(
@@ -88,6 +89,7 @@ export default function BootcampModule() {
             </Link>
           </div>
         </div>
+        <BootcampTab data={data?.data} />
         <div className="" id="bootcamp">
           <div className="mb-8">
             <h2 className="text-3xl font-bold text-blue-base text-center mt-24">

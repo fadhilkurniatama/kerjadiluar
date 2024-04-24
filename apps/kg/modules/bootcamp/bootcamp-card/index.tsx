@@ -21,6 +21,7 @@ interface CardBootcampProps {
   description?: string;
   brochure?: string;
   total_session?: number;
+  slug?: string;
 }
 
 export default function CardBootcamp({
@@ -34,6 +35,7 @@ export default function CardBootcamp({
   description,
   brochure,
   total_session,
+  slug,
 }: CardBootcampProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -82,7 +84,10 @@ export default function CardBootcamp({
   };
 
   return (
-    <div className="bg-white border border-gray-200 rounded-xl shadow-lg flex flex-col justify-between">
+    <div
+      className="bg-white border border-gray-200 rounded-xl shadow-lg flex flex-col justify-between"
+      id={slug}
+    >
       <div className="w-full p-4 relative">
         <Image
           src={thumbnail}

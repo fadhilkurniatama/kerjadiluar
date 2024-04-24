@@ -1,0 +1,35 @@
+import { useGetAllMajor } from '@kampus-gratis/apps/kg/hooks/rencana-studi/hooks';
+import { TMajorItem } from '@kampus-gratis/apps/kg/types/rencana-studi';
+import { useState } from 'react';
+import { Tabs, TabsContent } from './tabs';
+
+export default function BootcampTab({ data }: { data: any }) {
+  const [activeTab, setActiveTab] = useState('Bisnis Keberlanjutan');
+
+  const { data: majorData } = useGetAllMajor();
+
+  return (
+    <div className="md:flex md:w-3/4 mx-auto">
+      <ul className="flex-column space-y space-y-4 text-sm font-medium text-gray-500 md:me-4 mb-4 md:mb-0">
+        {majorData?.data?.map((major: TMajorItem) => (
+          <Tabs
+            key={major.name}
+            title={major.name}
+            activeTab={activeTab}
+            setActiveTab={setActiveTab}
+          />
+        ))}
+      </ul>
+      <div className="p-6 bg-gray-50 text-medium text-gray-500 dark:bg-gray-800 rounded-lg w-full">
+        {majorData?.data?.map((major: TMajorItem) => (
+          <TabsContent
+            key={major.name}
+            title={major.name}
+            activeTab={activeTab}
+            data={data}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}

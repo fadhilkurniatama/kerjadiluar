@@ -21,6 +21,7 @@ export type TSubject = {
   major_name: string;
   description: string;
   brochure: string;
+  slug: string;
 };
 
 export type Major = {
@@ -130,3 +131,20 @@ export interface TSemesterItem {
 }
 
 export type TSemesterResponse = TMetaResponse<TSemesterItem>;
+
+export type TMajorItem = {
+  id: string;
+  major_head_id: string;
+  faculty_id: string;
+  name: string;
+  degree: string;
+  major_head_id: string;
+  description: string;
+  thumbnail?: File | null;
+  slug: string;
+  subject_count: number;
+  total_credit: number;
+};
+
+// export type TMajorResponse = TMetaResponse<TMajorItem>;
+export type TMajorResponse = TMetaResponseWithPagination<TMajorItem>;

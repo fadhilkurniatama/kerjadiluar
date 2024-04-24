@@ -3,6 +3,7 @@ import {
   TDataTakeStudyPlanResponse,
   TDetailStudyPlanResponse,
   TDetailStudyPlanSessionsResponse,
+  TMajorResponse,
   TRencanaStudiResponse,
   TSemesterResponse,
   TStudyPlanFilter,
@@ -82,5 +83,10 @@ export const getSemester = async (): Promise<TSemesterResponse> => {
 
     url: '/v1/studi-ku/semesters',
   });
+  return data;
+};
+
+export const getAllMajorRequest = async (): Promise<TMajorResponse> => {
+  const { data } = await api.get(`v1/major`);
   return data;
 };

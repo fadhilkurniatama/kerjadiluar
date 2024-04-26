@@ -100,9 +100,7 @@ export const SessionSection: FC<{
     <div key={index} className="flex flex-col">
       <button
         onClick={() =>
-          isOpen == ''
-            ? setIsOpen(`Accordion-${session.no}`)
-            : setIsOpen('')
+          isOpen == '' ? setIsOpen(`Accordion-${session.no}`) : setIsOpen('')
         }
         disabled={session.is_locked}
         className={`px-[30px] py-[14px] flex justify-between items-center rounded-lg text-white ${

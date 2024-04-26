@@ -20,13 +20,14 @@ const QuestionList = ({
               className={`mr-2 mb-2 w-[48px] h-[48px] border-[2px] p-2 rounded ${
                 selectedAnswers[index]?.status === 'answered'
                   ? 'bg-primary-500 text-white border-transparent'
-                  : selectedAnswers[index]?.status === 'not-answered'
+                  : selectedAnswers[index]?.status === 'not-answered' &&
+                    index !== currentQuestion
                   ? 'bg-white text-primary-500 border-primary-500'
+                  : selectedAnswers[index]?.status === 'not-answered' &&
+                    index === currentQuestion
+                  ? 'font-bold bg-primary-300 text-white border-transparent'
                   : 'bg-yellow-500 text-white border-transparent'
-              } ${
-                index === currentQuestion &&
-                'font-bold bg-primary-300 text-white border-transparent'
-              }`}
+              } `}
             >
               {index + 1}
             </button>

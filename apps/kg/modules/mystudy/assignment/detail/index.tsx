@@ -200,6 +200,13 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
         : '',
     },
     {
+      namaTabel: 'Text Tugas',
+      response:
+        getMyStudyAssignmentItem?.assignment?.progress?.files === null
+          ? []
+          : getMyStudyAssignmentItem?.assignment?.progress?.text,
+    },
+    {
       namaTabel: 'Pengiriman Tugas',
       response:
         getMyStudyAssignmentItem?.assignment?.progress?.files === null

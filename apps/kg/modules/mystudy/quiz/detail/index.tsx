@@ -138,9 +138,9 @@ export const QuizDetailModule = () => {
                     quizDesc?.remaining_attempts === 0 ||
                     quizDesc?.total_questions === 0
                   }
-                  className="w-full h-[42px] lg:w-[328px] lg:h-[48px] text-[16px] font-medium bg-neutral-400 text-white  flex gap-x-2 rounded justify-center items-center hover:opacity-75 duration-200"
+                  className="w-full h-[42px] lg:w-[328px] lg:h-[48px] text-[16px] font-medium bg-neutral-400 text-white  flex gap-x-2 rounded justify-center items-center hover:opacity-75 duration-200 cursor-not-allowed"
                 >
-                  Mulai Quiz (Sisa {quizDesc?.remaining_attempts})
+                  Kesempatan Habis!
                 </button>
               )}
 

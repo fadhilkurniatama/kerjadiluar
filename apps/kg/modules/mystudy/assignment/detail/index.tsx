@@ -119,19 +119,15 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
     if (remainingTime < 0) {
       return 'Telah melewati batas waktu';
     }
+    const minutes = Math.floor((remainingTime / (1000 * 60)) % 60);
+    const hours = Math.floor((remainingTime / (1000 * 60 * 60)) % 24);
     const days = Math.floor(remainingTime / (1000 * 60 * 60 * 24));
-    const hours = Math.floor(
-      (remainingTime % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
-    );
-    const minutes = Math.floor(
-      (remainingTime % (1000 * 60 * 60)) / (1000 * 60)
-    );
 
     return `${days} hari ${hours} jam ${minutes} menit`;
   }
 
   const timestamp_remaining = timestampRemainingHandler(
-    getMyStudyAssignmentItem?.assignment?.progress?.timestamp_taken as string
+    getMyStudyAssignmentItem?.assignment?.progress?.deadline as string
   );
 
   const tabelState: {

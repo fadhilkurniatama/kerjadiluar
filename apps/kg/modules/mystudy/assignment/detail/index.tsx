@@ -13,12 +13,13 @@ import { useQueryClient } from '@tanstack/react-query';
 import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { FC, Fragment, ReactElement, ReactNode } from 'react';
+import { FC, Fragment, ReactElement, ReactNode, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-hot-toast';
 import { FaFilePdf } from 'react-icons/fa';
 import { z } from 'zod';
 import {
+  useDeleteFileMyStudyAssigment,
   useGetMyStudyAssignmentById,
   useUpdateSubmissionMyStudyAssigment,
 } from '../../../../hooks/mystudy/assignment/hook';
@@ -26,9 +27,15 @@ import {
   TMyStudyAssignmentItem,
   TMyStudyAssignmentSubmissionPayload,
 } from '../../../../types/mystudy-assignment';
+import {
+  MdDeleteSweep,
+  MdOutlineRemove,
+  MdOutlineRemoveCircle,
+} from 'react-icons/md';
 
 export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
   const { subjectId, sessionId, assignmentId } = useParams();
+  const [isEdit, setIsEdit] = useState(false);
   const { data, isLoading: isLoadingGetAssignment } =
     useGetMyStudyAssignmentById(
       subjectId as string,
@@ -40,6 +47,12 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
     sessionId as string,
     assignmentId as string
   );
+  const { mutate: deleteFile, isLoading: isLoadingDeleteFile } =
+    useDeleteFileMyStudyAssigment(
+      subjectId as string,
+      sessionId as string,
+      assignmentId as string
+    );
   const getMyStudyAssignmentItem = data?.data as TMyStudyAssignmentItem;
   const queryClient = useQueryClient();
 
@@ -92,7 +105,6 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
           text: text_answer,
         };
 
-        console.log(payload);
         mutate(payload, {
           onSuccess: () => {
             queryClient.invalidateQueries(['mystudy-assignment-get']);
@@ -111,13 +123,35 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
     }
   });
 
+  const onRemoveFileHandler = async (fileId: string) => {
+    try {
+      await deleteFile(fileId, {
+        onSuccess: () => {
+          queryClient.invalidateQueries(['mystudy-assignment-get']);
+          toast.success('Berhasil Menghapus Berkas');
+        },
+        onError: (error) => {
+          toast.error(
+            error?.response?.data?.message || 'Gagal Menghapus Berkas'
+          );
+        },
+      });
+    } catch (error) {
+      toast.error('Gagal Menghapus Berkas');
+    }
+  };
+
   function timestampRemainingHandler(deadline: string) {
     const now = new Date().getTime();
     const countDownDate = new Date(deadline).getTime();
     const remainingTime = countDownDate - now;
 
+    if (getMyStudyAssignmentItem?.assignment?.progress?.timestamp_submitted) {
+      return '-';
+    }
+
     if (remainingTime < 0) {
-      return 'Telah melewati batas waktu';
+      return 'Telah Melewati Batas Waktu';
     }
     const minutes = Math.floor((remainingTime / (1000 * 60)) % 60);
     const hours = Math.floor((remainingTime / (1000 * 60 * 60)) % 24);
@@ -208,13 +242,13 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
         getMyStudyAssignmentItem?.assignment?.progress?.files === null
           ? []
           : getMyStudyAssignmentItem?.assignment?.progress?.files.map(
-              (link) => [link.document_url, link.document_filename]
+              (link) => [link.document_url, link.document_filename, link.id]
             ),
     },
   ];
 
   const lateState = (): string => {
-    if (tabelState[3].response === 'Telah melewati batas waktu') {
+    if (tabelState[3].response === 'Telah Melewati Batas Waktu') {
       return 'bg-warning-550';
     }
     return 'bg-transparent';
@@ -306,26 +340,51 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
                       : row.response === 'Terkirim' && 'bg-success-200'
                   }
                   ${
-                    row.response === 'Telah melewati batas waktu' &&
-                    'text-warning-500 font-bold'
+                    row.response === 'Telah Melewati Batas Waktu' &&
+                    'text-warning-base'
                   }`}
                     >
                       {row.namaTabel === 'Pengiriman Tugas' ? (
                         row.response instanceof Array &&
                         row.response.length > 0 ? (
-                          <Fragment>
-                            {row.response instanceof Array &&
-                              row.response.map((link, index) => (
-                                <Link
-                                  href={link[0]}
-                                  target="_blank"
-                                  key={index}
-                                  className="block w-full overflow-hidden whitespace-nowrap text-ellipsis hover:underline"
-                                >
-                                  {link[1]}
-                                </Link>
-                              ))}
-                          </Fragment>
+                          <div className="flex w-full justify-between">
+                            <div className="flex flex-col gap-2">
+                              {row.response instanceof Array &&
+                                row.response.map((link, index) => (
+                                  <div className="flex items-center gap-2">
+                                    {isEdit && (
+                                      <MdOutlineRemoveCircle
+                                        className={`text-lg ${
+                                          !isLoadingDeleteFile
+                                            ? 'text-warning-base cursor-pointer'
+                                            : 'text-neutral-300 cursor-not-allowed'
+                                        }`}
+                                        onClick={() => {
+                                          !isLoadingDeleteFile &&
+                                            onRemoveFileHandler(link[2]);
+                                        }}
+                                      />
+                                    )}
+                                    <Link
+                                      href={link[0]}
+                                      target="_blank"
+                                      key={index}
+                                      className="block w-full hover:underline"
+                                    >
+                                      {link[1]}
+                                    </Link>
+                                  </div>
+                                ))}
+                            </div>
+                            <div className="w-max">
+                              <p
+                                className="text-blue-base cursor-pointer hover:underline"
+                                onClick={() => setIsEdit(!isEdit)}
+                              >
+                                {isEdit ? 'Batal' : 'Edit'}
+                              </p>
+                            </div>
+                          </div>
                         ) : (
                           ''
                         )

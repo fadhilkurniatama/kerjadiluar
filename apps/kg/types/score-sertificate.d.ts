@@ -40,6 +40,14 @@ export type certificateTypes = {
 
 export type TScoreResponse = TMetaResponseSingle<TScoreData>;
 
+export type TScoreDetailResponse = TMetaResponseSingle<TScoreDetailData>;
+
+export type TScoreDetailData = {
+  student: TScoreStudent
+  subject: TScoreSubject
+  sessions: TScoreSession[]
+}
+
 export interface TScoreData {
   student: TScoreStudent
   subjects: TScoreSubject[]
@@ -63,6 +71,19 @@ export interface TScoreSubject {
   semester: number
   taken_at: string
   finished_at: any
+}
+
+export interface TScoreSession {
+  id: string
+  title: string
+  session_no: number
+  type: string
+  semester: number
+  module_score: string
+  quiz_score: string
+  assignment_score: string
+  average_score: string
+  average_score_letter: string
 }
 
 export interface TScore {

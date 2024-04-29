@@ -1,4 +1,5 @@
 'use client';
+
 import { FC, ReactElement } from 'react';
 
 import { LoadingSpinner } from '@kampus-gratis/components/atoms';

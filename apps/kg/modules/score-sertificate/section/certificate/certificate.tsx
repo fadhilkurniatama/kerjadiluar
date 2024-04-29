@@ -1,22 +1,27 @@
-import { ReactElement, useState } from 'react';
+import { LoadingSpinner } from '@kampus-gratis/components/atoms';
+import { Card, PopupModal } from '@kampus-gratis/components/molecules';
 import Image from 'next/image';
 import Link from 'next/link';
-import download from '../../../../assets/icons/ic-download.svg';
-import ImageNull from '../../../../assets/icons/ic-data-null.svg';
+import { ReactElement, useState } from 'react';
 import { RxSlider } from 'react-icons/rx';
-import { Card, PopupModal } from '@kampus-gratis/components/molecules';
-import { TItemCertificate } from '../../../../types/score-sertificate';
+import ImageNull from '../../../../assets/icons/ic-data-null.svg';
+import download from '../../../../assets/icons/ic-download.svg';
 import {
   useGetAllCertificate,
   usePopupCertificate,
 } from '../../../../hooks/score-certificate/hook';
+import { TItemCertificate } from '../../../../types/score-sertificate';
 
 export const CertificateSection = (): ReactElement => {
-  const { data } = useGetAllCertificate();
+  const { data, isLoading } = useGetAllCertificate();
   const dataCertif = data?.data;
   const [open, setOpen] = useState(false);
   const [filter, setFilter] = useState('SEMUA');
   const { setPopupStatus, getPopupStatus } = usePopupCertificate();
+
+  if (isLoading) {
+    return <LoadingSpinner />;
+  }
 
   return (
     <div className="w-full">

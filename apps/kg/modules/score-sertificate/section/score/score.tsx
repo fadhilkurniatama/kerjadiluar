@@ -1,50 +1,46 @@
 'use client';
 import { FC, ReactElement } from 'react';
-import { useRecoilValue } from 'recoil';
 
-import ImageNull2 from '../../../../assets/icons/ic-data-null2.svg';
-
-import Image from 'next/image';
+import { LoadingSpinner } from '@kampus-gratis/components/atoms';
+import Link from 'next/link';
+import { FaArrowRight } from 'react-icons/fa';
 import { useGetAllScore } from '../../../../hooks/score-certificate/hook';
-import { ShowDetailStatus } from '../../../../recoil/atoms/score-sertificate';
-import { ContentLayouts } from './common/contentLayout';
-import { ScoreDetail } from './scoreDetail/module';
-import { SummaryChart } from './summaryChart/chart';
-import { SummaryTable } from './summaryTable/table';
 
 const ScoreSection: FC = (): ReactElement => {
-  const getDetailStatus = useRecoilValue(ShowDetailStatus);
-  const { data, isError } = useGetAllScore();
+  const { data, isLoading } = useGetAllScore();
+  const scoreData = data?.data;
+
+  if (isLoading) {
+    return <LoadingSpinner />;
+  }
 
   return (
-    <>
-      {isError || data === undefined ? (
-        <div className="col-span-12 grid place-content-center">
-          <Image src={ImageNull2} alt="image-null2" />
-          <p className="text-center text-neutral-900 text-[18px] font-[500] dark:text-white">
-            Kamu belum memiliki nilai
-          </p>
-        </div>
-      ) : (
-        <ContentLayouts
-          withGrid={!getDetailStatus ? true : false}
-          className={`${
-            !getDetailStatus
-              ? 'grid-cols-1 lg:grid-cols-2 justify-center gap-6'
-              : ''
-          }  w-full `}
+    <div className="flex gap-4">
+      {scoreData?.subjects.map((item, index) => (
+        <div
+          className="w-full p-6 bg-white border border-gray-200 rounded-lg shadow flex justify-between flex-col relative"
+          key={index}
         >
-          {!getDetailStatus ? (
-            <>
-              <SummaryChart />
-              <SummaryTable />
-            </>
-          ) : (
-            <ScoreDetail />
-          )}
-        </ContentLayouts>
-      )}
-    </>
+          <div className="">
+            <h5 className="mb-2 text-xl font-bold tracking-tight text-gray-900 dark:text-white">
+              {item.name}
+            </h5>
+            <p className="mb-3 font-normal text-gray-700 dark:text-gray-400 text-sm">
+              {item.status}
+            </p>
+          </div>
+          <div className="">
+            <Link
+              href={`/nilai-dan-sertifikat/nilai/${item.id}`}
+              className="inline-flex gap-2 items-center px-3 py-2 text-sm font-medium text-center text-white bg-blue-base rounded-lg hover:bg-blue-base/80"
+            >
+              Lihat Detail
+              <FaArrowRight />
+            </Link>
+          </div>
+        </div>
+      ))}
+    </div>
   );
 };
 

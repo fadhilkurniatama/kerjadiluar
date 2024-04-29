@@ -38,7 +38,32 @@ export type certificateTypes = {
   urlDownload: string;
 };
 
-export type TScoreResponse = TMetaResponseSingle<TScore>;
+export type TScoreResponse = TMetaResponseSingle<TScoreData>;
+
+export interface TScoreData {
+  student: TScoreStudent
+  subjects: TScoreSubject[]
+}
+
+export interface TScoreStudent {
+  id: string
+  full_name: string
+  major: string
+}
+
+export interface TScoreSubject {
+  id: string
+  name: string
+  credit: number
+  type: string
+  score: string
+  score_letter: string
+  score_gpa: string
+  status: string
+  semester: number
+  taken_at: string
+  finished_at: any
+}
 
 export interface TScore {
   semestrial_average: SemestrialAverage;

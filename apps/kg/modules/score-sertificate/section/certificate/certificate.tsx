@@ -37,8 +37,8 @@ export const CertificateSection = (): ReactElement => {
             <RxSlider className="text-primary-500 dark:text-white" />
           </div>
           {open && (
-            <div className="flex justify-end container mt-[10px] z-[9000] absolute w-[150px] -bottom-32 ease-in-out ">
-              <div className="w-[160px] h-[114px] rounded-[8px] text-center overflow-hidden shadow-2xl ">
+            <div className="flex justify-end container mt-[10px] z-[9000] absolute w-[150px] -bottom-[163px] ease-in-out ">
+              <div className="w-[160px] rounded-[8px] text-center overflow-hidden shadow-2xl ">
                 <button
                   className="flex justify-start h-[38px] relative hover:bg-neutral-100 w-full bg-white "
                   onClick={() => setFilter('SEMUA')}
@@ -78,6 +78,19 @@ export const CertificateSection = (): ReactElement => {
                     Webinar
                   </p>
                 </button>
+                <button
+                  className="flex justify-start h-[38px] relative hover:bg-neutral-100 w-full bg-white "
+                  onClick={() => setFilter('GROUP')}
+                >
+                  <div
+                    className={`h-full w-[5px] ${
+                      filter == 'GROUP' ? 'bg-blue-100' : 'bg-white'
+                    } absolute left-0 overflow-hidden`}
+                  ></div>
+                  <p className="text-[#262626] text-[14px] my-auto ml-3">
+                    Bootcamp
+                  </p>
+                </button>
               </div>
             </div>
           )}
@@ -113,6 +126,8 @@ export const CertificateSection = (): ReactElement => {
                           ? 'Webinar'
                           : item?.type === 'SUBJECT'
                           ? 'Mata Kuliah'
+                          : item?.type === 'GROUP'
+                          ? 'Bootcamp'
                           : ''}
                       </p>
                     </div>
@@ -168,10 +183,16 @@ export const CertificateSection = (): ReactElement => {
               <p className="text-center text-neutral-900 text-[18px] font-[500] dark:text-white">
                 Belum ada matakuliah yang selesai
               </p>
-            ) : (
+            ) : filter === 'EVENT' ? (
               <p className="text-center text-neutral-900 text-[18px] font-[500] dark:text-white">
                 Kamu belum mengikuti webinar
               </p>
+            ) : filter === 'GROUP' ? (
+              <p className="text-center text-neutral-900 text-[18px] font-[500] dark:text-white">
+                Belum ada bootcamp yang selesai
+              </p>
+            ) : (
+              ''
             )}
           </div>
         ) : (

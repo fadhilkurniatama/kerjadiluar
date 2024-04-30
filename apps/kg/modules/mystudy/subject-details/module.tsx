@@ -1,14 +1,15 @@
 'use client';
+import EmptyState from '@kampus-gratis/apps/kg/components/empty-state';
 import { BreadCrumb, LoadingSpinner } from '@kampus-gratis/components/atoms';
+import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 import Image from 'next/image';
+import { useParams } from 'next/navigation';
 import { FC, ReactElement, useState } from 'react';
 import { MdArrowDropDown } from 'react-icons/md';
 import YouTube from 'react-youtube';
 import { useGetSubjectDetailsById } from '../../../hooks/mystudy/subject-detail/hook';
 import { TDataSession } from '../../../types/subjectDetails';
 import { SessionSection } from './session';
-import { useParams } from 'next/navigation';
-import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 
 export const SubjectDetailsModule: FC = (): ReactElement => {
   const { subjectId } = useParams();
@@ -37,6 +38,9 @@ export const SubjectDetailsModule: FC = (): ReactElement => {
   if (isLoading) {
     return <LoadingSpinner />;
   }
+
+  if (!dataSubjectDetails)
+    return <EmptyState text="Oops! Mata Kuliah ini belum tersedia." />;
 
   return (
     <>

@@ -8,10 +8,11 @@ import {
   TMajorResponse,
   TRencanaStudiResponse,
   TSemesterResponse,
+  TStatusReturnEmptyStudyPlan,
   TStatusReturnStudyPlanCard,
   TStudyPlanFilter,
 } from '../../types/rencana-studi';
-import { CardStudyPlanState } from './atom';
+import { CardStudyPlanState, EmptyStudyPlanState } from './atom';
 import { detailStudyPlanRequest, getAllMajorRequest, getSemester, getStudyPlanFilter, getSubject, sessionsStudyPlanRequest, studentSubjectPlanTake } from './request';
 
 export const useStudyPlanCardStatus = (): TStatusReturnStudyPlanCard => {
@@ -22,6 +23,15 @@ export const useStudyPlanCardStatus = (): TStatusReturnStudyPlanCard => {
     getStudyPlanLoading: getLoading,
   };
 };
+
+export const useStudyPlanEmpty = (): TStatusReturnEmptyStudyPlan => {
+  const [getEmpty, setEmpty] = useRecoilState(EmptyStudyPlanState);
+
+  return {
+    setEmptyStudyPlan: (val: any) => setEmpty(val),
+    getEmptyStudyPlan: getEmpty,
+  };
+}
 
 export const useGetAllSubject = (
   faculty_id?: string,

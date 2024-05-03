@@ -70,6 +70,7 @@ export const SessionSection: FC<{
             'ONGOING'
         );
         if (lastOnGoingContent) {
+          toast.dismiss();
           toast.error(
             `Anda harus mengerjakan ${lastOnGoingContent.title} pada pertemuan ${lastOnGoingSession.no} terlebih dahulu`
           );

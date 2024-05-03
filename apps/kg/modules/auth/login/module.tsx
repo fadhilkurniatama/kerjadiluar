@@ -60,7 +60,6 @@ export const LoginModule: FC = () => {
         password: data.password,
         redirect: false,
       });
-      console.log(response);
       if (response?.ok && response?.url !== null) {
         const callbackURL = searchParams.get('callbackUrl');
         const redirect = callbackURL

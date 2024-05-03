@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { FC, ReactElement, useState } from 'react';
+import { toast } from 'react-hot-toast';
 import { BsQuestionCircle } from 'react-icons/bs';
 import { FaClipboardList, FaUserEdit } from 'react-icons/fa';
 import { FaCircleCheck } from 'react-icons/fa6';
@@ -16,13 +17,13 @@ import {
 import { MdArrowDropDown, MdMonitor } from 'react-icons/md';
 import { TbCloudSearch } from 'react-icons/tb';
 import imgLockIcon from '../../../../public/images/mystudy/subject-details/lock-icon.svg';
-import { Overviewv2, TDataSession } from '../../../../types/subjectDetails';
+import { TDataSession } from '../../../../types/subjectDetails';
 
 export const SessionSection: FC<{
   session: TDataSession;
   index: number;
-  overview: Overviewv2;
-}> = ({ session, index, overview }): ReactElement => {
+  subjectSession: TDataSession[];
+}> = ({ session, index, subjectSession }): ReactElement => {
   const [isOpen, setIsOpen] = useState('');
   const pathname = usePathname();
 
@@ -50,6 +51,36 @@ export const SessionSection: FC<{
     return isFinished;
     // return session.progress.some((progress) => progress.type === status);
   }
+
+  function isProgressOnGoing(progress: any[], status: string) {
+    const foundProgress = progress.find((item) => item.type === status);
+    return foundProgress ? foundProgress.status : 'NOT_FOUND';
+  }
+
+  const handleOnClick = () => {
+    if (session.is_locked || !isSessionStarted()) {
+      const lastOnGoingSession = subjectSession
+        .slice(0, index)
+        .reverse()
+        .find((session) => !session.is_locked && isSessionStarted());
+      if (lastOnGoingSession) {
+        const lastOnGoingContent = dataModule.find(
+          (item) =>
+            isProgressOnGoing(lastOnGoingSession.progress, item.type) ===
+            'ONGOING'
+        );
+        if (lastOnGoingContent) {
+          toast.error(
+            `Anda harus mengerjakan ${lastOnGoingContent.title} pada pertemuan ${lastOnGoingSession.no} terlebih dahulu`
+          );
+          return;
+        }
+      }
+    }
+    setIsOpen(
+      isOpen === `Accordion-${session.no}` ? '' : `Accordion-${session.no}`
+    );
+  };
 
   const isSessionStarted = () => {
     if (!session.start_at) {
@@ -110,19 +141,20 @@ export const SessionSection: FC<{
   return (
     <div key={index} className="flex flex-col">
       <button
-        onClick={() =>
-          isOpen == '' ? setIsOpen(`Accordion-${session.no}`) : setIsOpen('')
-        }
-        disabled={session.is_locked || !isSessionStarted()}
+        onClick={() => handleOnClick()}
+        // disabled={session.is_locked || !isSessionStarted()}
         className={`px-[30px] py-[14px] flex justify-between items-center rounded-lg text-white ${
           !session.is_locked && isSessionStarted()
             ? 'bg-primary-500 hover:opacity-80 cursor-pointer'
-            : 'bg-neutral-500 cursor-default'
+            : 'bg-neutral-500 hover:opacity-90'
         }`}
       >
         <p className="text-lg font-medium text-start">
           {index + 1}
           {'. '} {session.title}
+          {session.is_locked && !isSessionStarted()
+            ? ` - ${new Date(session.start_at || '').toLocaleDateString()}`
+            : ''}
         </p>
         {!session.is_locked && isSessionStarted() ? (
           <MdArrowDropDown

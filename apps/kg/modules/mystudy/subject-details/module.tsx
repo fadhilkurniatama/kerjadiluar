@@ -99,7 +99,7 @@ export const SubjectDetailsModule: FC = (): ReactElement => {
               key={index}
               index={index}
               session={session}
-              overview={data?.overview}
+              subjectSession={dataSessions}
             />
           ))}
         </div>

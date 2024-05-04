@@ -1,22 +1,27 @@
-import { ReactElement, useState } from 'react';
+import { LoadingSpinner } from '@kampus-gratis/components/atoms';
+import { Card, PopupModal } from '@kampus-gratis/components/molecules';
 import Image from 'next/image';
 import Link from 'next/link';
-import download from '../../../../assets/icons/ic-download.svg';
-import ImageNull from '../../../../assets/icons/ic-data-null.svg';
+import { ReactElement, useState } from 'react';
 import { RxSlider } from 'react-icons/rx';
-import { Card, PopupModal } from '@kampus-gratis/components/molecules';
-import { TItemCertificate } from '../../../../types/score-sertificate';
+import ImageNull from '../../../../assets/icons/ic-data-null.svg';
+import download from '../../../../assets/icons/ic-download.svg';
 import {
   useGetAllCertificate,
   usePopupCertificate,
 } from '../../../../hooks/score-certificate/hook';
+import { TItemCertificate } from '../../../../types/score-sertificate';
 
 export const CertificateSection = (): ReactElement => {
-  const { data } = useGetAllCertificate();
+  const { data, isLoading } = useGetAllCertificate();
   const dataCertif = data?.data;
   const [open, setOpen] = useState(false);
   const [filter, setFilter] = useState('SEMUA');
   const { setPopupStatus, getPopupStatus } = usePopupCertificate();
+
+  if (isLoading) {
+    return <LoadingSpinner />;
+  }
 
   return (
     <div className="w-full">
@@ -32,8 +37,8 @@ export const CertificateSection = (): ReactElement => {
             <RxSlider className="text-primary-500 dark:text-white" />
           </div>
           {open && (
-            <div className="flex justify-end container mt-[10px] z-[9000] absolute w-[150px] -bottom-32 ease-in-out ">
-              <div className="w-[160px] h-[114px] rounded-[8px] text-center overflow-hidden shadow-2xl ">
+            <div className="flex justify-end container mt-[10px] z-[9000] absolute w-[150px] -bottom-[163px] ease-in-out ">
+              <div className="w-[160px] rounded-[8px] text-center overflow-hidden shadow-2xl ">
                 <button
                   className="flex justify-start h-[38px] relative hover:bg-neutral-100 w-full bg-white "
                   onClick={() => setFilter('SEMUA')}
@@ -73,6 +78,19 @@ export const CertificateSection = (): ReactElement => {
                     Webinar
                   </p>
                 </button>
+                <button
+                  className="flex justify-start h-[38px] relative hover:bg-neutral-100 w-full bg-white "
+                  onClick={() => setFilter('GROUP')}
+                >
+                  <div
+                    className={`h-full w-[5px] ${
+                      filter == 'GROUP' ? 'bg-blue-100' : 'bg-white'
+                    } absolute left-0 overflow-hidden`}
+                  ></div>
+                  <p className="text-[#262626] text-[14px] my-auto ml-3">
+                    Bootcamp
+                  </p>
+                </button>
               </div>
             </div>
           )}
@@ -108,6 +126,8 @@ export const CertificateSection = (): ReactElement => {
                           ? 'Webinar'
                           : item?.type === 'SUBJECT'
                           ? 'Mata Kuliah'
+                          : item?.type === 'GROUP'
+                          ? 'Bootcamp'
                           : ''}
                       </p>
                     </div>
@@ -163,10 +183,16 @@ export const CertificateSection = (): ReactElement => {
               <p className="text-center text-neutral-900 text-[18px] font-[500] dark:text-white">
                 Belum ada matakuliah yang selesai
               </p>
-            ) : (
+            ) : filter === 'EVENT' ? (
               <p className="text-center text-neutral-900 text-[18px] font-[500] dark:text-white">
                 Kamu belum mengikuti webinar
               </p>
+            ) : filter === 'GROUP' ? (
+              <p className="text-center text-neutral-900 text-[18px] font-[500] dark:text-white">
+                Belum ada bootcamp yang selesai
+              </p>
+            ) : (
+              ''
             )}
           </div>
         ) : (

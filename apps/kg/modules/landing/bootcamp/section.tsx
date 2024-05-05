@@ -17,6 +17,30 @@ export default function BootcampSection() {
     20
   );
 
+  const sortedData = data?.data.sort((a: TSubject, b: TSubject) => {
+    const isAOverdue = new Date(a.start_at) < new Date();
+    const isBOverdue = new Date(b.start_at) < new Date();
+
+    if (isAOverdue !== isBOverdue) {
+      return isAOverdue ? 1 : -1;
+    }
+
+    if (a.is_taken !== b.is_taken) {
+      return a.is_taken ? -1 : 1;
+    }
+
+    if (a.is_available !== b.is_available) {
+      return a.is_available ? -1 : 1;
+    }
+
+    if (a.total_session !== b.total_session) {
+      if (a.total_session === 0) return 1;
+      if (b.total_session === 0) return -1;
+    }
+
+    return new Date(a.start_at).getTime() - new Date(b.start_at).getTime();
+  });
+
   if (isLoading) return;
 
   return (
@@ -31,7 +55,7 @@ export default function BootcampSection() {
           </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 relative h-[700px] overflow-hidden">
-          {data?.data.map((subject: TSubject, index: number) => (
+          {sortedData.map((subject: TSubject, index: number) => (
             <CardBootcamp key={index} {...subject} />
           ))}
           <div className="bg-gradient-to-t absolute w-full h-52 bottom-0 from-white"></div>

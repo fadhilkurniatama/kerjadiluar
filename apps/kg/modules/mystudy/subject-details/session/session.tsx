@@ -49,8 +49,18 @@ export const SessionSection: FC<{
     });
 
     return isFinished;
-    // return session.progress.some((progress) => progress.type === status);
   }
+
+  const isSessionStarted = () => {
+    if (!session.start_at) {
+      return false;
+    }
+
+    const currentDate = new Date();
+    const sessionDate = new Date(session.start_at);
+
+    return currentDate.getTime() > sessionDate.getTime();
+  };
 
   function isProgressOnGoing(progress: any[], status: string) {
     const foundProgress = progress.find((item) => item.type === status);
@@ -58,11 +68,11 @@ export const SessionSection: FC<{
   }
 
   const handleOnClick = () => {
-    if (session.is_locked || !isSessionStarted()) {
+    if (session.is_locked && !isSessionStarted()) {
       const lastOnGoingSession = subjectSession
         .slice(0, index)
         .reverse()
-        .find((session) => !session.is_locked && isSessionStarted());
+        .find((session) => !session.is_locked || isSessionStarted());
       if (lastOnGoingSession) {
         const lastOnGoingContent = dataModule.find(
           (item) =>
@@ -81,17 +91,6 @@ export const SessionSection: FC<{
     setIsOpen(
       isOpen === `Accordion-${session.no}` ? '' : `Accordion-${session.no}`
     );
-  };
-
-  const isSessionStarted = () => {
-    if (!session.start_at) {
-      return true;
-    }
-
-    const currentDate = new Date();
-    const sessionDate = new Date(session.start_at);
-
-    return currentDate.getTime() > sessionDate.getTime();
   };
 
   const dataModule = [
@@ -143,9 +142,9 @@ export const SessionSection: FC<{
     <div key={index} className="flex flex-col">
       <button
         onClick={() => handleOnClick()}
-        // disabled={session.is_locked || !isSessionStarted()}
+        // disabled={session.is_locked && !isSessionStarted()}
         className={`px-[30px] py-[14px] flex justify-between items-center rounded-lg text-white ${
-          !session.is_locked && isSessionStarted()
+          !session.is_locked || isSessionStarted()
             ? 'bg-primary-500 hover:opacity-80 cursor-pointer'
             : 'bg-neutral-500 hover:opacity-90'
         }`}
@@ -153,11 +152,11 @@ export const SessionSection: FC<{
         <p className="text-lg font-medium text-start">
           {index + 1}
           {'. '} {session.title}
-          {session.is_locked && !isSessionStarted()
+          {session.is_locked && isSessionStarted()
             ? ` - ${new Date(session.start_at || '').toLocaleDateString()}`
             : ''}
         </p>
-        {!session.is_locked && isSessionStarted() ? (
+        {!session.is_locked || isSessionStarted() ? (
           <MdArrowDropDown
             className={`text-3xl relative ${isOpen ? 'rotate-180' : ''}`}
           />

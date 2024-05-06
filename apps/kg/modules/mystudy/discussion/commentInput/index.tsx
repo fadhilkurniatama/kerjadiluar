@@ -3,6 +3,7 @@ import { Button } from '@kampus-gratis/components/atoms';
 import { useQueryClient } from '@tanstack/react-query';
 import { FC, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
+import { toast } from 'react-hot-toast';
 import { FaTelegramPlane } from 'react-icons/fa';
 import { MdCameraAlt } from 'react-icons/md';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
@@ -13,8 +14,6 @@ import {
   useCreateReply,
 } from '../../../../hooks/mystudy/discussion/hooks';
 import { isImageInputOpen, selectedPostId } from '../store';
-import { toast } from 'react-toastify';
-import { sub } from 'date-fns';
 
 type TCommentInputProps = {
   subject_id: string;
@@ -114,8 +113,13 @@ export const CommentInput: FC<TCommentInputProps> = ({
                 session_id,
                 discussion_id,
               ]);
+              queryClient.invalidateQueries([
+                'get-discussion-by-session',
+                subject_id,
+                session_id,
+              ]);
               reset();
-              toast.success('Berhasil Membuat Komentar');
+              toast.success('Komentar terkirim');
               setIsImageOpen(false);
             },
           })
@@ -128,13 +132,19 @@ export const CommentInput: FC<TCommentInputProps> = ({
                 discussion_id,
                 id,
               ]);
+              queryClient.invalidateQueries([
+                'get-sessions-discussions-comments-by-id',
+                subject_id,
+                session_id,
+                discussion_id,
+              ]);
               reset();
-              toast.success('Berhasil Membuat Balasan');
+              toast.success('Balasan terkirim');
               setIsImageOpen(false);
             },
           });
     } catch (err) {
-      console.log('Gagal Create Comment');
+      toast.error('Gagal mengirim komentar');
     }
   });
 

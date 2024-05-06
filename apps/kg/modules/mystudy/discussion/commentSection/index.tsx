@@ -1,19 +1,15 @@
-import { FC, Fragment, ReactElement } from 'react';
+import { FC, Fragment, ReactElement, useEffect } from 'react';
 // import { DiscussionPostOption } from "./post/option";
 // import { useGetCommentById } from "./hooks";
 // import { ReplySection } from "./ReplySection";
+import Pagination from '@kampus-gratis/apps/kg/components/general/pagination';
+import { LoadingSpinner } from '@kampus-gratis/components/atoms';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useGetComments } from '../../../../hooks/mystudy/discussion/hooks';
+import { TDiscussionComment } from '../../../../types/mystudy-discussions';
 import { DiscussionCard } from '../discussionCard';
 import { DiscussionPostOption } from '../discussionPostOption';
-import {
-  useGetAllComment,
-  useGetCommentById,
-} from '../../../../hooks/ruang-diskusi/hooks';
-import { useGetComments } from '../../../../hooks/mystudy/discussion/hooks';
 import { ReplySection } from '../replySection';
-import {
-  TDiscussionItem,
-  TDiscussionComment,
-} from '../../../../types/mystudy-discussions';
 type TCommentProps = {
   subject_id: string;
   session_id: string;
@@ -25,16 +21,30 @@ export const CommentSection: FC<TCommentProps> = ({
   session_id,
   discussion_id,
 }): ReactElement => {
-  const { data } = useGetComments(subject_id, session_id, discussion_id);
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const page = searchParams.get('page');
+
+  const { data, isLoading } = useGetComments(
+    subject_id,
+    session_id,
+    discussion_id,
+    page || '1'
+  );
+
   const listCommentData = data?.data?.comments;
-  function daysAgo(days: string) {
-    const today = new Date();
-    const msInDay = 24 * 60 * 60 * 1000;
-    const createdOn = new Date(days);
-    createdOn.setHours(0, 0, 0, 0);
-    today.setHours(0, 0, 0, 0);
-    return String((+today - +createdOn) / msInDay);
-  }
+
+  const handlePageChange = async (page: number) => {
+    router.push(`${pathname}?page=${page}`);
+  };
+
+  useEffect(() => {
+    !page && router.replace(`${pathname}?page=1`);
+  }, [page, router, pathname]);
+
+  if (isLoading) return <LoadingSpinner />;
+
   return (
     <Fragment>
       {listCommentData?.map((comment: TDiscussionComment, index: number) => {
@@ -117,6 +127,11 @@ export const CommentSection: FC<TCommentProps> = ({
           </section>
         );
       })}
+      <Pagination
+        onPageChange={handlePageChange}
+        totalPages={Number(data?.meta?.page_size)}
+        currentPage={Number(page)}
+      />
     </Fragment>
   );
 };

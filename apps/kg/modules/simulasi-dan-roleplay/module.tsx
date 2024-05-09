@@ -8,6 +8,7 @@ import { FaCircleInfo } from 'react-icons/fa6';
 import Image from 'next/image';
 import { IoClose } from 'react-icons/io5';
 import RulesCard from './common/rules-card';
+import FeatureCard from './common/feature-card';
 
 export default function SimulasiRoleplayModules() {
   const [isOpen, setIsOpen] = useState(false);
@@ -36,32 +37,20 @@ export default function SimulasiRoleplayModules() {
             <p className="mt-2">Lihat detail tentang simulasi & roleplay</p>
           </div>
           <div className="flex justify-between gap-4 flex-col md:flex-row">
-            <div className="w-full rounded-lg shadow-lg flex items-center flex-col py-6 text-center">
-              <Image
-                src={'/images/simulasi-dan-roleplay/simulasi.png'}
-                alt="Simulasi"
-                width={70}
-                height={70}
-                className="mb-6"
-              />
-              <p>Tes yang membantu anda memahami diri sendiri lebih baik.</p>
-              <button className="px-6 py-2 bg-blue-500 text-white mt-4 rounded-md w-max">
-                Test Simulasi
-              </button>
-            </div>
-            <div className="w-full rounded-lg shadow-lg flex items-center flex-col py-6 text-center">
-              <Image
-                src={'/images/simulasi-dan-roleplay/roleplay.png'}
-                alt="Roleplay"
-                width={70}
-                height={70}
-                className="mb-6"
-              />
-              <p>Tes yang membantu anda menemukan bidang karier yang sesuai.</p>
-              <button className="px-6 py-2 bg-blue-500 text-white mt-4 rounded-md w-max">
-                Test Roleplay
-              </button>
-            </div>
+            <FeatureCard
+              src={'/images/simulasi-dan-roleplay/simulasi.png'}
+              alt="Simulasi"
+              text="Tes yang membantu anda memahami diri sendiri lebih baik."
+              buttonText="Test Simulasi"
+              href="/simulasi-dan-roleplay/simulasi"
+            />
+            <FeatureCard
+              src={'/images/simulasi-dan-roleplay/roleplay.png'}
+              alt="Roleplay"
+              text="Tes yang membantu anda menemukan bidang karier yang sesuai."
+              buttonText="Test Roleplay"
+              href="/simulasi-dan-roleplay/roleplay"
+            />
           </div>
         </div>
       </div>

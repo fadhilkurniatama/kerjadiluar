@@ -9,6 +9,36 @@ export const SimulasiRoleplayBreadcrumb = [
   },
 ];
 
+export const SimulasiListBreadcrumb = [
+  {
+    name: 'Beranda',
+    link: '/beranda',
+  },
+  {
+    name: 'Simulasi dan Roleplay',
+    link: '/simulasi-dan-roleplay',
+  },
+  {
+    name: 'Simulasi',
+    link: '/simulasi-dan-roleplay/simulasi',
+  },
+];
+
+export const RoleplayListBreadcrumb = [
+  {
+    name: 'Beranda',
+    link: '/beranda',
+  },
+  {
+    name: 'Simulasi dan Roleplay',
+    link: '/simulasi-dan-roleplay',
+  },
+  {
+    name: 'Roleplay',
+    link: '/simulasi-dan-roleplay/roleplay',
+  },
+];
+
 export const SimulasiList = [
   {
     title: 'Simulasi Matkul 1',

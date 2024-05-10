@@ -55,7 +55,7 @@ export default function TabList({
               key={index}
               title={data.title}
               description={data.description}
-              onClick={() => {}}
+              href={data.href}
             />
           ))}
         </Tab.Panel>
@@ -65,7 +65,7 @@ export default function TabList({
               key={index}
               title={data.title}
               description={data.description}
-              onClick={() => {}}
+              href={data.href}
             />
           ))}
         </Tab.Panel>

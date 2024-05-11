@@ -1,5 +1,6 @@
 import { Dialog, Transition } from '@headlessui/react';
 import Image from 'next/image';
+import { usePathname, useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 enum STEPPER {
@@ -14,6 +15,9 @@ export default function PopupModal({
   isOpen: boolean;
   setIsOpen: (value: boolean) => void;
 }) {
+  const router = useRouter();
+  const pathname = usePathname();
+
   const [stepper, setStepper] = useState(STEPPER.STEP_1);
   const [isFree, setIsFree] = useState('');
 
@@ -48,8 +52,8 @@ export default function PopupModal({
                         Atur jadwal konsultasi anda dengan konselor
                       </p>
                       <div
-                        className={`cursor-pointer p-4 rounded-lg bg-gray-100 hover:bg-gray-200/60 border-[1.5px] 
-                       ${isFree === 'free' && 'border-gray-400 !bg-gray-200'}
+                        className={`cursor-pointer p-4 rounded-lg bg-gray-100 hover:bg-gray-200/70 transition border-[1.5px] 
+                       ${isFree === 'free' && 'border-black/60 !bg-white'}
                       `}
                         onClick={() => setIsFree('free')}
                       >
@@ -68,8 +72,8 @@ export default function PopupModal({
                         </p>
                       </div>
                       <div
-                        className={`cursor-pointer p-4 rounded-lg bg-gray-100 hover:bg-gray-200/60 border-[1.5px]
-                       ${isFree === 'paid' && 'border-gray-400 !bg-gray-200'}
+                        className={`cursor-pointer p-4 rounded-lg bg-gray-100 hover:bg-gray-200/70 transition border-[1.5px]
+                       ${isFree === 'paid' && 'border-black/60 !bg-white'}
                       `}
                         onClick={() => setIsFree('paid')}
                       >
@@ -102,7 +106,7 @@ export default function PopupModal({
                       Konfirmasi
                     </Dialog.Title>
                     <Dialog.Description className="px-6 pt-4 text-black">
-                      <p className="text-sm/6">
+                      <p className="text-lg">
                         Apakah anda yakin jawaban anda sudah benar?
                       </p>
                     </Dialog.Description>
@@ -126,9 +130,13 @@ export default function PopupModal({
                   <button
                     className="bg-blue-base text-white px-6 py-2 rounded-md disabled:opacity-50 text-sm"
                     disabled={!isFree}
-                    onClick={() => setStepper(STEPPER.STEP_2)}
+                    onClick={() => {
+                      stepper === STEPPER.STEP_1
+                        ? setStepper(STEPPER.STEP_2)
+                        : router.push(`${pathname}/pembayaran`);
+                    }}
                   >
-                    Lanjut
+                    {stepper === STEPPER.STEP_1 ? 'Lanjut' : 'Simpan'}
                   </button>
                 </div>
               </Dialog.Panel>

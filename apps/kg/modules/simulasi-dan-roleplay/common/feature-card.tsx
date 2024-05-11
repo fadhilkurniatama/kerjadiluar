@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import React from 'react';
 
 export default function FeatureCard({
   src,
@@ -16,7 +15,7 @@ export default function FeatureCard({
   href: string;
 }) {
   return (
-    <div className="w-full rounded-lg shadow-lg flex items-center flex-col py-6 text-center">
+    <div className="w-full rounded-lg shadow-md flex items-center flex-col py-6 text-center">
       <Image src={src} alt={alt} width={70} height={70} className="mb-6" />
       <p>{text}</p>
       <Link href={href}>

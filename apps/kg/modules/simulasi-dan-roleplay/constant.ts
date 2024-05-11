@@ -24,6 +24,21 @@ export const SimulasiListBreadcrumb = [
   },
 ];
 
+export const SimulasiDetailBreadcrumb = [
+  {
+    name: 'Beranda',
+    link: '/beranda',
+  },
+  {
+    name: 'Simulasi dan Roleplay',
+    link: '/simulasi-dan-roleplay',
+  },
+  {
+    name: 'Simulasi',
+    link: '/simulasi-dan-roleplay/simulasi',
+  },
+];
+
 export const RoleplayListBreadcrumb = [
   {
     name: 'Beranda',

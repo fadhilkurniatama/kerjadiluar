@@ -2,8 +2,10 @@ import Avatar from 'react-avatar';
 
 export default function TakeSimulasi({
   setIsTake = () => {},
+  setIsModalOpen = () => {},
 }: {
   setIsTake?: (value: boolean) => void;
+  setIsModalOpen: (value: boolean) => void;
 }) {
   return (
     <>
@@ -70,7 +72,10 @@ export default function TakeSimulasi({
           >
             Batal
           </button>
-          <button className="bg-primary-500 text-white px-6 py-2 rounded-md">
+          <button
+            className="bg-primary-500 text-white px-6 py-2 rounded-md"
+            onClick={() => setIsModalOpen(true)}
+          >
             Simpan
           </button>
         </div>

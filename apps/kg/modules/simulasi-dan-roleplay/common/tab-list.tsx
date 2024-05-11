@@ -19,7 +19,7 @@ export default function TabList({
     <Tab.Group>
       <Tab.List
         as={'div'}
-        className="flex gap-2 mb-5 font-medium border-b-2 w-max text-neutral-400"
+        className="flex gap-2 mb-5 font-medium text-neutral-400"
       >
         <Tab as={Fragment}>
           {({ selected }) => (

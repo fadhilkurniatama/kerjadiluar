@@ -20,12 +20,12 @@ export default function SimulasiRoleplayModules() {
             <h2 className="text-2xl font-bold">Simulasi & Roleplay</h2>
           </div>
           <div className="bg-white rounded-md p-8 w-full shadow-sm space-y-4">
-            <div className="bg-blue-100/50 rounded-md p-4 w-full text-blue-base relative">
+            <div className="bg-blue-50 rounded-md p-4 w-full text-primary-500 relative">
               <h3 className="text-lg font-bold flex items-center gap-2">
                 Simulasi & Roleplay
                 <span>
                   <FaCircleInfo
-                    className="inline-block text-blue-base cursor-pointer hover:text-blue-base/80"
+                    className="inline-block text-primary-500 cursor-pointer hover:text-blue-base/80"
                     onClick={() => setIsOpen(!isOpen)}
                   />
                 </span>
@@ -35,7 +35,7 @@ export default function SimulasiRoleplayModules() {
                   <RulesCard setIsOpen={setIsOpen} />
                 </div>
               )}
-              <p className="mt-2">Lihat detail tentang simulasi & roleplay</p>
+              <p className="mt-1">Lihat detail tentang simulasi & roleplay</p>
             </div>
             <div className="flex justify-between gap-4 flex-col md:flex-row">
               <FeatureCard

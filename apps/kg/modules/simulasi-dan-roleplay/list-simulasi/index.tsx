@@ -2,23 +2,28 @@
 
 import { BaseLayout } from '@kampus-gratis/apps/kg/components';
 import { BreadCrumb } from '@kampus-gratis/components/atoms';
-import React, { Fragment } from 'react';
+import TabList from '../common/tab-list';
 import {
   RoleplayList,
   SimulasiList,
   SimulasiListBreadcrumb,
-  SimulasiRoleplayBreadcrumb,
 } from '../constant';
-import TabList from '../common/tab-list';
 
 export default function SimulationListModules() {
   return (
     <BaseLayout>
       <BreadCrumb items={SimulasiListBreadcrumb} bgColor="bg-grey-100" />
       <div className="bg-grey-100">
-        <div className="w-full max-w-[1440px] mx-auto min-h-[80vh] space-y-12 px-8 md:px-14 lg:px-16 2xl:px-0 ">
-          <h2 className="text-2xl font-bold mt-10">Simulasi</h2>
-          <TabList finishedData={SimulasiList} notFinishedData={RoleplayList} />
+        <div className="w-full max-w-[1440px] mx-auto min-h-[80vh] space-y-4 px-8 md:px-14 lg:px-16 2xl:px-0 ">
+          <div className="bg-white rounded-md p-8 w-full shadow-sm space-y-4">
+            <h2 className="text-2xl font-bold">Daftar Simulasi</h2>
+          </div>
+          <div className="bg-white rounded-md p-8 w-full shadow-sm">
+            <TabList
+              finishedData={SimulasiList}
+              notFinishedData={RoleplayList}
+            />
+          </div>
         </div>
       </div>
     </BaseLayout>

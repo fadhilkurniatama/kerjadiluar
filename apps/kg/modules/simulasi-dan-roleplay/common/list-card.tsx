@@ -1,8 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import React from 'react';
 import { FaCheckCircle } from 'react-icons/fa';
-import { TbRefresh } from 'react-icons/tb';
 
 export default function ListCard({
   title,
@@ -15,7 +13,7 @@ export default function ListCard({
 }) {
   return (
     <Link href={href}>
-      <div className="border border-gray-300/70 rounded-lg py-4 px-6 flex items-center justify-between w-full shadow-md mb-4 cursor-pointer hover:shadow-lg hover:border-gray-400/50 transition-all">
+      <div className="border border-gray-200 rounded-lg py-4 px-6 flex items-center justify-between w-full shadow-sm mb-4 cursor-pointer hover:border-gray-400/60 transition-all">
         <div className="flex items-center gap-4">
           <Image
             src="/images/simulasi-dan-roleplay/card-icon.png"

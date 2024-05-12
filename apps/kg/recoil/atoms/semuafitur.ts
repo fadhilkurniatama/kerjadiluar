@@ -89,6 +89,15 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       status: false,
     },
     {
+      id: 17,
+      namaFitur: 'Assesmen & Uji Kompetensi',
+      icon: '/icons/semua-fitur/simulasi-drill.svg',
+      warna: '#E9F6FD',
+      slug: '/assesmen-dan-uji-kompetensi',
+      desc: 'Fitur Assesmen dan Uji Kompetensi memberikan pengalaman belajar yang interaktif dan menyeluruh bagi kamu dalam menguji dan meningkatkan pemahaman terhadap materi pembelajaran.',
+      status: false,
+    },
+    {
       id: 10,
       namaFitur: 'Papan Skor',
       icon: '/icons/semua-fitur/papan-skor.svg',

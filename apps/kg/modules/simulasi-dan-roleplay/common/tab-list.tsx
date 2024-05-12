@@ -1,5 +1,5 @@
 import { Tab } from '@headlessui/react';
-import React, { Fragment } from 'react';
+import { Fragment } from 'react';
 import ListCard from './list-card';
 
 type ListCardData = {
@@ -19,14 +19,14 @@ export default function TabList({
     <Tab.Group>
       <Tab.List
         as={'div'}
-        className="flex gap-2 mb-5 text-sm font-medium border-b-2 text-neutral-400"
+        className="flex gap-2 mb-5 font-medium text-neutral-400"
       >
         <Tab as={Fragment}>
           {({ selected }) => (
             <div
               className={`${
                 selected
-                  ? 'border-b-2 outline-none   border-primary-500 text-primary-500'
+                  ? 'border-b-2 outline-none border-primary-500 text-primary-500'
                   : ''
               } py-2 px-4 cursor-pointer  font-bold`}
             >
@@ -39,7 +39,7 @@ export default function TabList({
             <div
               className={`${
                 selected
-                  ? 'border-b-2 outline-none  border-primary-500 text-primary-500'
+                  ? 'border-b-2 outline-none border-primary-500 text-primary-500'
                   : ''
               } py-2 px-4 cursor-pointer  font-bold`}
             >

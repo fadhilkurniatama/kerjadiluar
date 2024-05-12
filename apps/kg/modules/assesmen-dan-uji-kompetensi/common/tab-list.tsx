@@ -1,4 +1,5 @@
 import { Tab } from '@headlessui/react';
+import EmptyState from '@kampus-gratis/apps/kg/components/empty-state';
 import { Fragment } from 'react';
 import CardList from './card-list';
 
@@ -57,7 +58,12 @@ export default function TabList() {
             ))}
           </div>
         </Tab.Panel>
-        <Tab.Panel></Tab.Panel>
+        <Tab.Panel>
+          <EmptyState text="Anda belum mengambil assesmen apapun!" />
+        </Tab.Panel>
+        <Tab.Panel>
+          <EmptyState text="Anda belum menyelesaikan assesmen apapun!" />
+        </Tab.Panel>
       </Tab.Panels>
     </Tab.Group>
   );

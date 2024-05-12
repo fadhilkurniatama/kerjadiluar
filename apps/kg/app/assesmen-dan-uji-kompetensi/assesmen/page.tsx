@@ -1,4 +1,4 @@
-import AssesmenListModule from '@kampus-gratis/apps/kg/modules/assesment-dan-uji-kompetensi/list-assesment';
+import AssesmenListModule from '@kampus-gratis/apps/kg/modules/assesmen-dan-uji-kompetensi/list-assesmen';
 
 export default function AssesmenListPage() {
   return <AssesmenListModule />;

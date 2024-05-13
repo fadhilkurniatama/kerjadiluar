@@ -32,7 +32,7 @@ export default function TabList() {
                   : ''
               } py-2 px-4 cursor-pointer`}
             >
-              Berlangsung
+              Terjadwal
             </div>
           )}
         </Tab>

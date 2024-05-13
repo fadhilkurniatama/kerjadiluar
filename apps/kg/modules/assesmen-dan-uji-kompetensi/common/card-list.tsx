@@ -20,23 +20,23 @@ export default function CardList() {
           <p className="rounded-lg bg-warning-500 text-white px-2 py-1 text-xs">
             50%
           </p>
-          <p className="text-orange-base">Rp 250.000</p>
+          <p className="text-orange-base font-semibold">Rp 250.000</p>
           <p className="line-through text-gray-400">Rp 300.000</p>
         </div>
         <p className="text-xl font-semibold text-black">
-          Pembiayaan dan Optimalisasi Bisnis
+          Kompetensi : Web Front End Programming
         </p>
         <div className="flex items-center gap-2 text-gray-500 text-sm">
           <IoPersonOutline />
           <p className="">Rizki Pratama</p>
         </div>
-        <div className="flex gap-2 text-sm">
+        <div className="flex gap-2 text-sm items-center">
           <Link
             href="/assesmen-dan-uji-kompetensi/assesmen/1"
             className="w-full"
           >
-            <button className="px-4 py-2 rounded-md border w-full border-blue-base text-blue-base">
-              Jadwalkan
+            <button className="px-2 py-2 rounded-md border w-full border-blue-base text-blue-base text-xs">
+              Detail Kompetensi
             </button>
           </Link>
           <Link

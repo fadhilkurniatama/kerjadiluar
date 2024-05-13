@@ -49,7 +49,7 @@ export default function PopupModal({
                   >
                     Batal
                   </button>
-                  <Link href={`${pathname}/payment`} className="w-full">
+                  <Link href={`${pathname}/pembayaran`} className="w-full">
                     <button
                       type="button"
                       className="px-4 py-2 rounded-md bg-blue-base text-white w-full"

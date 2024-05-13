@@ -8,7 +8,7 @@ type ListCardData = {
   href: string;
 };
 
-export default function TabList({
+export default function TabListSimulasiRoleplay({
   finishedData,
   notFinishedData,
 }: {

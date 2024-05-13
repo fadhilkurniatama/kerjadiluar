@@ -44,7 +44,7 @@ export default function ScheduleAssesmenModule() {
               />
               <div className="p-4 space-y-4">
                 <p className="text-xl font-semibold text-black">
-                  Pembiayaan dan Optimalisasi Bisnis
+                  Kompetensi : Web Front End Programming
                 </p>
                 <div className="flex items-center gap-2 text-gray-500 text-sm">
                   <IoPersonOutline />
@@ -53,7 +53,7 @@ export default function ScheduleAssesmenModule() {
               </div>
             </div>
             <div className="bg-white rounded-md p-8 w-full shadow-md">
-              <p className="text-lg font-bold">Pilih Jadwal</p>
+              <p className="text-xl font-semibold">Pilih Jadwal</p>
               <div className="flex gap-4 mt-4">
                 <div className="w-1/2">
                   <label
@@ -82,6 +82,23 @@ export default function ScheduleAssesmenModule() {
                     id="time"
                     className="mt-1 focus:ring-primary-500 focus:border-primary-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md px-3 py-2 border"
                   />
+                </div>
+                <div className="w-full">
+                  <label
+                    htmlFor="teacher"
+                    className="block text-sm font-medium text-gray-700"
+                  >
+                    Pilih Pengajar
+                  </label>
+                  <select
+                    id="teacher"
+                    name="teacher"
+                    className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm rounded-md border"
+                  >
+                    <option value="1">Rizki Pratama</option>
+                    <option value="2">Wisnu Adi Pradana</option>
+                    <option value="3">Muhammad Fauzan</option>
+                  </select>
                 </div>
               </div>
               <div className="mt-4 flex justify-end">

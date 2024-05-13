@@ -16,7 +16,7 @@ export default function PaymentAssesmenModule() {
     },
     {
       name: 'Pembayaran',
-      link: '/assesmen-dan-uji-kompetensi/assesmen/' + id + '/payment',
+      link: '/assesmen-dan-uji-kompetensi/assesmen/' + id + '/pembayaran',
     },
   ];
 

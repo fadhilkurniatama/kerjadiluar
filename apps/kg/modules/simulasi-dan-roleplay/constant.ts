@@ -4,7 +4,7 @@ export const SimulasiRoleplayBreadcrumb = [
     link: '/beranda',
   },
   {
-    name: 'Simulasi dan Roleplay',
+    name: 'Simulasi, Drill dan Roleplay',
     link: '/simulasi-dan-roleplay',
   },
 ];
@@ -15,7 +15,7 @@ export const SimulasiListBreadcrumb = [
     link: '/beranda',
   },
   {
-    name: 'Simulasi dan Roleplay',
+    name: 'Simulasi, Drill dan Roleplay',
     link: '/simulasi-dan-roleplay',
   },
   {
@@ -30,7 +30,7 @@ export const SimulasiDetailBreadcrumb = [
     link: '/beranda',
   },
   {
-    name: 'Simulasi dan Roleplay',
+    name: 'Simulasi, Drill dan Roleplay',
     link: '/simulasi-dan-roleplay',
   },
   {
@@ -45,7 +45,7 @@ export const RoleplayListBreadcrumb = [
     link: '/beranda',
   },
   {
-    name: 'Simulasi dan Roleplay',
+    name: 'Simulasi, Drill dan Roleplay',
     link: '/simulasi-dan-roleplay',
   },
   {
@@ -87,5 +87,20 @@ export const RoleplayList = [
     title: 'Roleplay Matkul 3',
     description: 'Selesai 19/02/2023 13:01',
     href: '/simulasi-dan-roleplay/roleplay/001',
+  },
+];
+
+export const DrillListBreadcrumb = [
+  {
+    name: 'Beranda',
+    link: '/beranda',
+  },
+  {
+    name: 'Simulasi, Drill dan Roleplay',
+    link: '/simulasi-dan-roleplay',
+  },
+  {
+    name: 'Drill',
+    link: '/simulasi-dan-roleplay/drill',
   },
 ];

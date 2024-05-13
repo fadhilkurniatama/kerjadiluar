@@ -2,12 +2,8 @@
 
 import { BaseLayout } from '@kampus-gratis/apps/kg/components';
 import { BreadCrumb } from '@kampus-gratis/components/atoms';
-import TabList from '../common/tab-list';
-import {
-  RoleplayList,
-  RoleplayListBreadcrumb,
-  SimulasiList,
-} from '../constant';
+import TabList from '../../assesmen-dan-uji-kompetensi/common/tab-list';
+import { RoleplayListBreadcrumb } from '../constant';
 
 export default function RoleplayListModules() {
   return (
@@ -20,8 +16,11 @@ export default function RoleplayListModules() {
           </div>
           <div className="bg-white rounded-md p-8 w-full shadow-sm">
             <TabList
-              finishedData={RoleplayList}
-              notFinishedData={SimulasiList}
+              badgeColor="bg-lime-500"
+              badgeText="Roleplay"
+              href="/simulasi-dan-roleplay/roleplay/1"
+              title="Roleplay Matkul 1"
+              type="roleplay"
             />
           </div>
         </div>

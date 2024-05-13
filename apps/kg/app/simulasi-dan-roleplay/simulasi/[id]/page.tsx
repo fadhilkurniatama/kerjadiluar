@@ -1,6 +1,5 @@
-import DetailSimulasiModules from '@kampus-gratis/apps/kg/modules/simulasi-dan-roleplay/list-simulasi/detail';
-import React from 'react';
+import ScheduleSimulasiModule from '@kampus-gratis/apps/kg/modules/simulasi-dan-roleplay/list-simulasi/schedule';
 
-export default function DetailSimulasiPages() {
-  return <DetailSimulasiModules />;
+export default function ScheduleSimulasiPage() {
+  return <ScheduleSimulasiModule />;
 }

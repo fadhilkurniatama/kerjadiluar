@@ -1,5 +1,5 @@
-import RoleplayDetailModules from '@kampus-gratis/apps/kg/modules/simulasi-dan-roleplay/list-roleplay/detail';
+import ScheduleRoleplayModule from '@kampus-gratis/apps/kg/modules/simulasi-dan-roleplay/list-roleplay/schedule';
 
 export default function RoleplayDetailPages() {
-  return <RoleplayDetailModules />;
+  return <ScheduleRoleplayModule />;
 }

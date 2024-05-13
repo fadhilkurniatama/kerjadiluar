@@ -22,7 +22,7 @@ export default function FeatureCard({
   const router = useRouter();
 
   const handleClick = () => {
-    buttonText && router.push(href);
+    !buttonText && router.push(href);
   };
 
   return (

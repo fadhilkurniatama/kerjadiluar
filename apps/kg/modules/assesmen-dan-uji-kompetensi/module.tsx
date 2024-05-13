@@ -34,7 +34,7 @@ export default function AssesmentUjiKompetensiModule() {
                 </span>
               </h3>
               {isOpen && (
-                <div className="absolute bg-white rounded-md shadow-md inset md:-top-12 md:left-56 border border-gray-300 text-black">
+                <div className="absolute bg-white rounded-md shadow-md inset md:-top-12 md:left-72 border border-gray-300 text-black max-w-[500px]">
                   <RulesCardAssesmen setIsOpen={setIsOpen} />
                 </div>
               )}

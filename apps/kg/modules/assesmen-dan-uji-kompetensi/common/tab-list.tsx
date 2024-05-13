@@ -3,7 +3,19 @@ import EmptyState from '@kampus-gratis/apps/kg/components/empty-state';
 import { Fragment } from 'react';
 import CardList from './card-list';
 
-export default function TabList({ assesmen = true }: { assesmen?: boolean }) {
+export default function TabList({
+  href,
+  badgeColor,
+  badgeText,
+  title,
+  type,
+}: {
+  href: string;
+  badgeColor: string;
+  badgeText: string;
+  title: string;
+  type?: string;
+}) {
   return (
     <Tab.Group>
       <Tab.List
@@ -54,7 +66,14 @@ export default function TabList({ assesmen = true }: { assesmen?: boolean }) {
         <Tab.Panel>
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {Array.from({ length: 6 }).map((_, index) => (
-              <CardList key={index} assesmen={assesmen} />
+              <CardList
+                key={index}
+                href={href}
+                badgeColor={badgeColor}
+                badgeText={badgeText}
+                title={title}
+                type={type}
+              />
             ))}
           </div>
         </Tab.Panel>

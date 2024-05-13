@@ -15,7 +15,13 @@ export default function UjiKompetensiListModule() {
             <h2 className="text-2xl font-bold">Uji Kompetensi</h2>
           </div>
           <div className="bg-white rounded-md p-8 w-full shadow-sm">
-            <TabList assesmen={false} />
+            <TabList
+              badgeColor="bg-lime-500"
+              badgeText="Uji Kompetensi"
+              href="/assesmen-dan-uji-kompetensi/uji-kompetensi/1"
+              title="Kompetensi : Network Desainer"
+              type="uji-kompetensi"
+            />
           </div>
         </div>
       </div>

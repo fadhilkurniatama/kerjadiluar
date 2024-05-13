@@ -16,7 +16,7 @@ export default function PaymentUjiKompetensiModule() {
     },
     {
       name: 'Pembayaran',
-      link: '/assesmen-dan-uji-kompetensi/uji-kompetensi/' + id + '/payment',
+      link: '/assesmen-dan-uji-kompetensi/uji-kompetensi/' + id + '/pembayaran',
     },
   ];
 

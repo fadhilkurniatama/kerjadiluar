@@ -16,7 +16,7 @@ export default function PaymentSimulasiModule() {
     },
     {
       name: 'Pembayaran',
-      link: '/simulasi-dan-roleplay/simulasi/' + id + '/payment',
+      link: '/simulasi-dan-roleplay/simulasi/' + id + '/pembayaran',
     },
   ];
 

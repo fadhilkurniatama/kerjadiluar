@@ -4,7 +4,7 @@ export const SimulasiRoleplayBreadcrumb = [
     link: '/beranda',
   },
   {
-    name: 'Simulasi dan Roleplay',
+    name: 'Simulasi, Drill dan Roleplay',
     link: '/simulasi-dan-roleplay',
   },
 ];
@@ -15,7 +15,7 @@ export const SimulasiListBreadcrumb = [
     link: '/beranda',
   },
   {
-    name: 'Simulasi dan Roleplay',
+    name: 'Simulasi, Drill dan Roleplay',
     link: '/simulasi-dan-roleplay',
   },
   {
@@ -30,7 +30,7 @@ export const SimulasiDetailBreadcrumb = [
     link: '/beranda',
   },
   {
-    name: 'Simulasi dan Roleplay',
+    name: 'Simulasi, Drill dan Roleplay',
     link: '/simulasi-dan-roleplay',
   },
   {
@@ -45,7 +45,7 @@ export const RoleplayListBreadcrumb = [
     link: '/beranda',
   },
   {
-    name: 'Simulasi dan Roleplay',
+    name: 'Simulasi, Drill dan Roleplay',
     link: '/simulasi-dan-roleplay',
   },
   {

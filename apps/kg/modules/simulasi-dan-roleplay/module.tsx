@@ -17,12 +17,12 @@ export default function SimulasiRoleplayModules() {
       <div className="bg-grey-100">
         <div className="w-full max-w-[1440px] mt-4 mb-12 mx-auto min-h-[80vh] space-y-4 px-8 md:px-14 lg:px-16 2xl:px-0 ">
           <div className="bg-white rounded-md p-8 w-full shadow-sm">
-            <h2 className="text-2xl font-bold">Simulasi & Roleplay</h2>
+            <h2 className="text-2xl font-bold">Simulasi, Drill & Roleplay</h2>
           </div>
           <div className="bg-white rounded-md p-8 w-full shadow-sm space-y-4">
             <div className="bg-blue-50 rounded-md p-4 w-full text-primary-500 relative">
               <h3 className="text-lg font-bold flex items-center gap-2">
-                Simulasi & Roleplay
+                Simulasi, Drill & Roleplay
                 <span>
                   <FaCircleInfo
                     className="inline-block text-primary-500 cursor-pointer hover:text-blue-base/80"
@@ -35,20 +35,29 @@ export default function SimulasiRoleplayModules() {
                   <RulesCard setIsOpen={setIsOpen} />
                 </div>
               )}
-              <p className="mt-1">Lihat detail tentang simulasi & roleplay</p>
+              <p className="mt-1">
+                Lihat detail tentang simulasi, Drill & roleplay
+              </p>
             </div>
-            <div className="flex justify-between gap-4 flex-col md:flex-row">
+            <div className="flex gap-4 flex-col md:flex-row">
               <FeatureCard
                 src={'/images/simulasi-dan-roleplay/simulasi.png'}
                 alt="Simulasi"
-                text="Tes yang membantu anda memahami diri sendiri lebih baik."
+                text="Tes dengan anggota tim yang membantu anda memahami diri sendiri lebih baik."
                 buttonText="Test Simulasi"
                 href="/simulasi-dan-roleplay/simulasi"
               />
               <FeatureCard
                 src={'/images/simulasi-dan-roleplay/roleplay.png'}
+                alt="Drill"
+                text="Tes dengan mentor yang membantu anda memahami diri sendiri lebih baik."
+                buttonText="Test Drill"
+                href="/simulasi-dan-roleplay/drill"
+              />
+              <FeatureCard
+                src={'/images/simulasi-dan-roleplay/roleplay.png'}
                 alt="Roleplay"
-                text="Tes yang membantu anda menemukan bidang karier yang sesuai."
+                text="Tes dengan rekan roleplay yang membantu anda memahami diri sendiri lebih baik."
                 buttonText="Test Roleplay"
                 href="/simulasi-dan-roleplay/roleplay"
               />

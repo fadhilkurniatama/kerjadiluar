@@ -15,7 +15,13 @@ export default function AssesmenListModule() {
             <h2 className="text-2xl font-bold">Assesmen</h2>
           </div>
           <div className="bg-white rounded-md p-8 w-full shadow-sm">
-            <TabList />
+            <TabList
+              badgeColor="bg-violet-500"
+              badgeText="Assesmen"
+              href="/assesmen-dan-uji-kompetensi/assesmen/1"
+              title="Kompetensi : Web Frontend Programming"
+              type="assesmen"
+            />
           </div>
         </div>
       </div>

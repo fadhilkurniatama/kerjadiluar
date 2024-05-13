@@ -23,3 +23,18 @@ export const AssesmenListBreadCrumb = [
         link: '/assesmen-dan-uji-kompetensi/assesmen',
     }
 ]
+
+export const UjiKompetensiListBreadCrumb = [
+    {
+        name: 'Beranda',
+        link: '/beranda',
+    },
+    {
+        name: 'Assesmen dan Uji Kompentensi',
+        link: '/assesmen-dan-uji-kompetensi',
+    },
+    {
+        name: 'Uji Kompetensi',
+        link: '/assesmen-dan-uji-kompetensi/uji-kompetensi',
+    }
+]

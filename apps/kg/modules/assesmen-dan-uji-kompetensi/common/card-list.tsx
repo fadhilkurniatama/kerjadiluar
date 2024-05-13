@@ -2,11 +2,19 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { IoPersonOutline } from 'react-icons/io5';
 
-export default function CardList() {
+export default function CardList({ assesmen = true }: { assesmen?: boolean }) {
   return (
     <div className="bg-white shadow-md rounded-lg overflow-hidden relative border">
-      <div className="absolute top-2 left-3 bg-violet-500 text-white px-2 py-1 rounded-lg">
-        <p className="text-xs">Assesmen</p>
+      <div
+        className={`absolute top-2 left-3  text-white px-2 py-1 rounded-lg ${
+          assesmen ? 'bg-violet-500' : 'bg-lime-500'
+        }`}
+      >
+        {assesmen ? (
+          <p className="text-xs">Assesmen</p>
+        ) : (
+          <p className="text-xs">Uji Kompetensi</p>
+        )}
       </div>
       <Image
         className="w-full h-40 object-cover object-center"
@@ -24,7 +32,9 @@ export default function CardList() {
           <p className="line-through text-gray-400">Rp 300.000</p>
         </div>
         <p className="text-xl font-semibold text-black">
-          Kompetensi : Web Front End Programming
+          {assesmen
+            ? 'Kompetensi : Web Front End Programming'
+            : 'Kompetensi : Network Desainer (BNSP)'}
         </p>
         <div className="flex items-center gap-2 text-gray-500 text-sm">
           <IoPersonOutline />
@@ -32,15 +42,33 @@ export default function CardList() {
         </div>
         <div className="flex gap-2 text-sm items-center">
           <Link
-            href="/assesmen-dan-uji-kompetensi/assesmen/1"
+            href={
+              assesmen
+                ? '/assesmen-dan-uji-kompetensi/assesmen/1'
+                : '/assesmen-dan-uji-kompetensi/uji-kompetensi/1'
+            }
             className="w-full"
           >
             <button className="px-2 py-2 rounded-md border w-full border-blue-base text-blue-base text-xs">
-              Detail Kompetensi
+              {assesmen ? (
+                'Lihat Detail'
+              ) : (
+                <Image
+                  src="/images/bnsp.png"
+                  className="mx-auto"
+                  width={42}
+                  height={42}
+                  alt="eye"
+                />
+              )}
             </button>
           </Link>
           <Link
-            href="/assesmen-dan-uji-kompetensi/assesmen/1"
+            href={
+              assesmen
+                ? '/assesmen-dan-uji-kompetensi/assesmen/1'
+                : '/assesmen-dan-uji-kompetensi/uji-kompetensi/1'
+            }
             className="w-full"
           >
             <button className="px-4 py-2 rounded-md bg-blue-base text-white w-full">

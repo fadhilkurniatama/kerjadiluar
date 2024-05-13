@@ -15,7 +15,7 @@ export default function ScheduleAssesmenModule() {
   const pathname = usePathname();
 
   const BreadCrumbData = {
-    name: 'Schedule Assesmen',
+    name: 'Atur Jadwal',
     link: pathname,
   };
 

@@ -1,4 +1,6 @@
 import { Dialog, Transition } from '@headlessui/react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 export default function PopupModal({
   isOpen,
@@ -7,6 +9,7 @@ export default function PopupModal({
   isOpen: boolean;
   setIsOpen: (value: boolean) => void;
 }) {
+  const pathname = usePathname();
   return (
     <Transition appear show={isOpen}>
       <Dialog
@@ -46,12 +49,14 @@ export default function PopupModal({
                   >
                     Batal
                   </button>
-                  <button
-                    type="button"
-                    className="px-4 py-2 rounded-md bg-blue-base text-white w-full"
-                  >
-                    Lanjutkan
-                  </button>
+                  <Link href={`${pathname}/payment`} className="w-full">
+                    <button
+                      type="button"
+                      className="px-4 py-2 rounded-md bg-blue-base text-white w-full"
+                    >
+                      Lanjutkan Pembayaran
+                    </button>
+                  </Link>
                 </div>
               </Dialog.Panel>
             </Transition.Child>

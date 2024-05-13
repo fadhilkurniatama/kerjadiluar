@@ -4,7 +4,7 @@ import { IoPersonOutline } from 'react-icons/io5';
 
 export default function CardList() {
   return (
-    <div className="bg-white shadow-md rounded-lg overflow-hidden relative">
+    <div className="bg-white shadow-md rounded-lg overflow-hidden relative border">
       <div className="absolute top-2 left-3 bg-violet-500 text-white px-2 py-1 rounded-lg">
         <p className="text-xs">Assesmen</p>
       </div>

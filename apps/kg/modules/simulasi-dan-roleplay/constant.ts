@@ -89,3 +89,18 @@ export const RoleplayList = [
     href: '/simulasi-dan-roleplay/roleplay/001',
   },
 ];
+
+export const DrillListBreadcrumb = [
+  {
+    name: 'Beranda',
+    link: '/beranda',
+  },
+  {
+    name: 'Simulasi, Drill dan Roleplay',
+    link: '/simulasi-dan-roleplay',
+  },
+  {
+    name: 'Drill',
+    link: '/simulasi-dan-roleplay/drill',
+  },
+];

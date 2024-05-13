@@ -92,7 +92,7 @@ export default function PopupModal({
                           </p>
                         </div>
                         <p className="text-sm/6 text-black/50">
-                          Penilaian berdasarkan Artificial Intelligence
+                          Penilaian dilakukan oleh konselor
                         </p>
                       </div>
                     </div>

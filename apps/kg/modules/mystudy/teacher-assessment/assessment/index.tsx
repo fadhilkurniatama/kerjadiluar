@@ -2,11 +2,11 @@ import { useParams } from 'next/navigation';
 import { useGetQuizTeacherAssessment } from '../../../../hooks/mystudy/teacher-assesment/hooks';
 
 import { BreadCrumb, LoadingSpinner } from '@kampus-gratis/components/atoms';
+import { useGetSubjectDetailsById } from 'apps/kg/hooks/mystudy/subject-detail/hook';
+import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 import Image from 'next/image';
 import Avatar from 'react-avatar';
 import QuizComponent from '../component/question2';
-import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
-import { useGetSubjectDetailsById } from 'apps/kg/hooks/mystudy/subject-detail/hook';
 
 const PenilaianPengajarStartModule = () => {
   const params = useParams();
@@ -24,7 +24,7 @@ const PenilaianPengajarStartModule = () => {
     },
     {
       name: 'Penilaian Pengajar',
-      link: `/studi-ku/${subjectId}/penilaian-pengajar`,
+      link: `/studi-ku/${subjectId}/penilaian-pengajar/${sessionId}`,
     },
     {
       name: 'Mulai',
@@ -37,7 +37,7 @@ const PenilaianPengajarStartModule = () => {
   return (
     <>
       <BreadCrumb items={penilaianPengajarStartBreadcrumb} />
-      <div className="mx-auto px-[7%] my-8 max-w-[1440px] w-full">
+      <div className="mx-auto px-[7%] mb-8 max-w-[1440px] w-full">
         <div className="flex flex-col mb-10">
           <div className="bg-[#E1F0FA] flex px-5 py-5 gap-2 rounded-md mt-10 mb-4">
             {data?.data?.teacher?.avatar ? (

@@ -3,6 +3,7 @@
 import { BreadCrumb, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import EmptyState from 'apps/kg/components/empty-state';
 import { TQuizData } from 'apps/kg/types/quiz';
+import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 import Link from 'next/link';
 import { useParams, usePathname } from 'next/navigation';
 import { FaCheckCircle } from 'react-icons/fa';
@@ -10,7 +11,6 @@ import { FaRegClock } from 'react-icons/fa6';
 import { IoCloseCircle } from 'react-icons/io5';
 import { MdOutlineAccessTimeFilled } from 'react-icons/md';
 import { useGetQuizList } from '../../../hooks/mystudy/quiz/hook';
-import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 
 export const QuizModule = () => {
   const { subjectId, sessionId } = useParams();
@@ -49,7 +49,7 @@ export const QuizModule = () => {
         className="px-5 mt-10 sm:mt-0"
         items={quizBreadCumbs}
       />
-      <div className="max-w-[1440px] mx-auto w-full min-h-(calc(100vh-257px)) mt-8 px-8 ">
+      <div className="max-w-[1440px] mx-auto w-full mt-8 px-8 ">
         <div className="w-full justify-start md:px-10 lg:px-32 p-2 lg:p-10 mt-4">
           <div className="flex flex-col gap-y-[18px] text-center">
             <h1 className="text-4xl font-bold">

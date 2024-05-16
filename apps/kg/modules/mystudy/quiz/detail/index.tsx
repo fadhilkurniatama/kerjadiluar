@@ -1,12 +1,13 @@
 'use client';
 
+import EmptyState from '@kampus-gratis/apps/kg/components/empty-state';
 import { BreadCrumb, LoadingSpinner } from '@kampus-gratis/components/atoms';
+import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useParams, usePathname } from 'next/navigation';
 import { useGetQuizDescById } from '../../../../hooks/mystudy/quiz/hook';
 import { TQuizDescItem } from '../../../../types/quiz';
-import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 
 export const QuizDetailModule = () => {
   const { subjectId, sessionId, quizId } = useParams();
@@ -33,6 +34,10 @@ export const QuizDetailModule = () => {
       link: `/studi-ku/${subjectId}/kuis/${sessionId}/${quizId}`,
     },
   ];
+
+  if (!data) {
+    return <EmptyState text="Oops! Kuis tidak ditemukan" />;
+  }
 
   if (isLoading) {
     return <LoadingSpinner />;

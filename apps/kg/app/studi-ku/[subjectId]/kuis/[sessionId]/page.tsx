@@ -1,4 +1,3 @@
-import { BreadCrumb } from '@kampus-gratis/components/atoms';
 import { BaseLayout } from 'apps/kg/components';
 import FooterCredit from 'apps/kg/components/footer/footer-credit/footer-credit';
 import { QuizModule } from 'apps/kg/modules/mystudy/quiz';
@@ -12,10 +11,9 @@ export const metadata: Metadata = {
 };
 
 const QuizPage = (): ReactElement => {
-
   return (
     <BaseLayout>
-      <div className="w-full bg-neutral-50 px-6  md:px-14 lg:px-16">
+      <div className="w-full bg-neutral-50 px-6  md:px-14 lg:px-16 min-h-[calc(100vh-257px)]">
         <div className="max-w-[1440px] mx-auto bg-white rounded-lg mb-10 pb-10 shadow-sm">
           <div className="max-w-[1440px] mx-auto">
             <QuizModule />

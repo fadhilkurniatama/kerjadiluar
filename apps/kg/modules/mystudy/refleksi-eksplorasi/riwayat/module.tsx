@@ -1,16 +1,17 @@
 'use client';
 
+import EmptyState from '@kampus-gratis/apps/kg/components/empty-state';
 import { BreadCrumb, LoadingSpinner } from '@kampus-gratis/components/atoms';
+import { useGetSubjectDetailsById } from 'apps/kg/hooks/mystudy/subject-detail/hook';
+import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useParams, usePathname } from 'next/navigation';
-import { FC, ReactElement, useState } from 'react';
+import { useState } from 'react';
 import Avatar from 'react-avatar';
 import { MdArrowDropDown } from 'react-icons/md';
 import { useGetRiwayatRefleksi } from '../../../../hooks/mystudy/riwayat-refleksi/hooks';
 import imgModuleIcon from '../../../../public/images/mystudy/subject-details/module-icon.svg';
-import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
-import { useGetSubjectDetailsById } from 'apps/kg/hooks/mystudy/subject-detail/hook';
 
 export const RiwayatRefleksiEksplorasiModule = () => {
   const pathName = usePathname();
@@ -37,6 +38,10 @@ export const RiwayatRefleksiEksplorasiModule = () => {
       link: `/studi-ku/${subjectId}/refleksi-eksplorasi/${sessionId}/riwayat`,
     },
   ];
+
+  if (!data) {
+    <EmptyState text="Oops! Riwayat refleksi eksplorasi belum tersedia." />;
+  }
 
   if (isLoading || subjectDetailLoading) {
     return <LoadingSpinner />;

@@ -1,6 +1,8 @@
 'use client';
 
+import EmptyState from '@kampus-gratis/apps/kg/components/empty-state';
 import { BreadCrumb, LoadingSpinner } from '@kampus-gratis/components/atoms';
+import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 import Image from 'next/image';
 import { useParams, useRouter } from 'next/navigation';
 import React, { useState } from 'react';
@@ -8,10 +10,8 @@ import Avatar from 'react-avatar';
 import { toast } from 'react-hot-toast';
 import { BiArrowBack } from 'react-icons/bi';
 import { z } from 'zod';
-import { BaseLayout } from '../../../../components';
 import { usePostRefleksiEksplorasi } from '../../../../hooks/mystudy/refleksi-eksplorasi/hook';
 import { useGetRiwayatRefleksi } from '../../../../hooks/mystudy/riwayat-refleksi/hooks';
-import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 
 const RefleksiModule = () => {
   const router = useRouter();
@@ -71,12 +71,16 @@ const RefleksiModule = () => {
     },
   ];
 
+  if (!data) {
+    return <EmptyState text="Oops! Refleksi eksplorasi belum tersedia." />;
+  }
+
   if (isLoading) {
     return <LoadingSpinner />;
   }
 
   return (
-    <BaseLayout>
+    <>
       <BreadCrumb items={ITEMS} />
       <main className="w-full max-w-[1440px] mx-auto my-4 max-h-max">
         <div className="w-full flex flex-col px-8 lg:px-16 gap-8">
@@ -156,7 +160,7 @@ const RefleksiModule = () => {
           </section>
         </div>
       </main>
-    </BaseLayout>
+    </>
   );
 };
 

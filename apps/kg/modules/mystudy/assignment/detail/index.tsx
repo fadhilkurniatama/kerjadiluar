@@ -1,6 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
+import EmptyState from '@kampus-gratis/apps/kg/components/empty-state';
 import {
   BreadCrumb,
   Button,
@@ -17,6 +18,7 @@ import { FC, Fragment, ReactElement, ReactNode, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-hot-toast';
 import { FaFilePdf } from 'react-icons/fa';
+import { MdOutlineRemoveCircle } from 'react-icons/md';
 import { z } from 'zod';
 import {
   useDeleteFileMyStudyAssigment,
@@ -27,21 +29,19 @@ import {
   TMyStudyAssignmentItem,
   TMyStudyAssignmentSubmissionPayload,
 } from '../../../../types/mystudy-assignment';
-import {
-  MdDeleteSweep,
-  MdOutlineRemove,
-  MdOutlineRemoveCircle,
-} from 'react-icons/md';
 
 export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
   const { subjectId, sessionId, assignmentId } = useParams();
   const [isEdit, setIsEdit] = useState(false);
-  const { data, isLoading: isLoadingGetAssignment } =
-    useGetMyStudyAssignmentById(
-      subjectId as string,
-      sessionId as string,
-      assignmentId as string
-    );
+  const {
+    data,
+    isLoading: isLoadingGetAssignment,
+    isError,
+  } = useGetMyStudyAssignmentById(
+    subjectId as string,
+    sessionId as string,
+    assignmentId as string
+  );
   const { mutate, isLoading } = useUpdateSubmissionMyStudyAssigment(
     subjectId as string,
     sessionId as string,
@@ -269,6 +269,8 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
       link: `/studi-ku/${subjectId}/tugas/${sessionId}/${assignmentId}`,
     },
   ];
+
+  if (!data?.data) return <EmptyState text="Oops! Tugas tidak ditemukan" />;
 
   if (isLoadingGetAssignment) return <LoadingSpinner />;
 

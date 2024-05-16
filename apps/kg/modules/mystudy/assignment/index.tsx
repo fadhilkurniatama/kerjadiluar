@@ -50,7 +50,7 @@ export const StudyPlanAssigmentModule = (): ReactElement => {
 
   if (isLoading) return <LoadingSpinner />;
 
-  if (dataAssignment?.length === 0) {
+  if (!data?.data) {
     return <EmptyState text="Oops! Penugasan ini belum tersedia." />;
   }
 

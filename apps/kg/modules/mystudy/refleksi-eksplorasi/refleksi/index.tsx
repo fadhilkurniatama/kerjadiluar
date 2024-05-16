@@ -41,7 +41,7 @@ const RefleksiModule = () => {
           setError('');
           toast.success('Refleksi terkirim');
           router.push(
-            `/studi-ku/${subjectId}/refleksi-eksplorasi/${sessionId}/riwayat`
+            `/studi-ku/${subjectId}/refleksi-pembelajaran/${sessionId}/riwayat`
           );
         },
         onError: (err) => {
@@ -62,12 +62,12 @@ const RefleksiModule = () => {
       link: `/studi-ku/${subjectId}`,
     },
     {
-      name: 'Refleksi Eksplorasi',
-      link: `/studi-ku/${subjectId}/refleksi-eksplorasi/${sessionId}`,
+      name: 'Refleksi Pembelajaran',
+      link: `/studi-ku/${subjectId}/refleksi-pembelajaran/${sessionId}`,
     },
     {
       name: 'Refleksi',
-      link: `/studi-ku/${subjectId}/refleksi-eksplorasi/${sessionId}/refleksi`,
+      link: `/studi-ku/${subjectId}/refleksi-pembelajaran/${sessionId}/refleksi`,
     },
   ];
 
@@ -81,7 +81,7 @@ const RefleksiModule = () => {
       <main className="w-full max-w-[1440px] mx-auto my-4 max-h-max">
         <div className="w-full flex flex-col px-8 lg:px-16 gap-8">
           <section className="w-full bg-white rounded-lg">
-            <h1 className="text-3xl font-semibold">Refleksi Eksplorasi</h1>
+            <h1 className="text-3xl font-semibold">Refleksi Pembelajaran</h1>
             <p className="mt-2 text-lg text-gray-500 font-normal">
               Pertemuan {data?.data?.session_no}
             </p>
@@ -124,7 +124,7 @@ const RefleksiModule = () => {
               <button
                 onClick={() =>
                   router.push(
-                    `/studi-ku/${subjectId}/refleksi-eksplorasi/${sessionId}`
+                    `/studi-ku/${subjectId}/refleksi-pembelajaran/${sessionId}`
                   )
                 }
                 className="flex items-center gap-2 border-2 border-blue-base text-blue-base py-2 px-6 rounded-lg hover:bg-blue-base/90 hover:text-white transition-all"
@@ -144,7 +144,7 @@ const RefleksiModule = () => {
                 <button
                   onClick={() =>
                     router.push(
-                      `/studi-ku/${subjectId}/refleksi-eksplorasi/${sessionId}/riwayat`
+                      `/studi-ku/${subjectId}/refleksi-pembelajaran/${sessionId}/riwayat`
                     )
                   }
                   className="bg-blue-base text-white py-2.5 px-6 rounded-lg hover:bg-blue-base/90"

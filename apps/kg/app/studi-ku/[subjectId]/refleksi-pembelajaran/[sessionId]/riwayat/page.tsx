@@ -6,7 +6,7 @@ import { ReactElement } from 'react';
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: `Kampus Gratis - Studi Ku - Refleksi Eksplorasi`,
+    title: `Kampus Gratis - Studi Ku - Refleksi Pembelajaran`,
     description:
       'Platform belajar gratis pertama di Indonesia, belajar mudah dengan kampus gratis bisa diakses siapapun khususnya kaum marginal',
   };

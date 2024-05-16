@@ -1,5 +1,5 @@
 'use client';
-import { PopupModal } from '@kampus-gratis/components/molecules';
+import { LoadingButton, PopupModal } from '@kampus-gratis/components/molecules';
 import { useParams, useRouter } from 'next/navigation';
 import React, { useState } from 'react';
 import { toast } from 'react-hot-toast';
@@ -91,10 +91,18 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
       payload: result,
     };
     try {
-      mutate(payload);
+      mutate(payload, {
+        onSuccess: () => {
+          toast.success('Penilaian Pengajar Berhasil Dikirim!');
+          router.push(`/studi-ku/${subjectId}/penilaian-pengajar/${sessionId}`);
+        },
+        onError: (err) => {
+          toast.error(
+            err?.response?.data.message || 'Gagal Mengirim Penilaian Pengajar'
+          );
+        },
+      });
       setShowPopup(false);
-      toast.success('Penilaian Pengajar Berhasil Dikirim!');
-      router.push(`/studi-ku/${subjectId}/penilaian-pengajar/${sessionId}`);
     } catch (error) {
       toast.error('Gagal Mengirim Penilaian Pengajar');
     }
@@ -175,15 +183,21 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
           </div>
         )}
         {currentQuestion.type === 'ESSAY' && (
-          <textarea
-            className="w-full border-4 rounded-md bg-slate-100 h-[30vh] px-2 py-2 mt-4"
-            placeholder="Masukkan tanggapan Anda ..."
-            onChange={(e: any) => handleAnswer(e.target.value)}
-            value={
-              answers.find((ans) => ans.question_id === currentQuestion.id)
-                ?.answer ?? ''
-            }
-          />
+          <>
+            <textarea
+              className="w-full border rounded-md bg-slate-100/50 h-[30vh] px-2 py-2 mt-4"
+              placeholder="Masukkan tanggapan Anda ..."
+              onChange={(e: any) => handleAnswer(e.target.value)}
+              minLength={36}
+              value={
+                answers.find((ans) => ans.question_id === currentQuestion.id)
+                  ?.answer ?? ''
+              }
+            />
+            <div className="text-sm text-slate-500 mb-2">
+              *Minimal 36 karakter
+            </div>
+          </>
         )}
         <PopupModal
           lookup={showPopup}
@@ -194,7 +208,7 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
           description={'Cek kembali Jawaban Anda dengan benar'}
           className={''}
         >
-          <div className="flex items-center justify-center w-full gap-4">
+          <div className="flex items-center justify-center md:max-w-md mx-auto gap-4">
             <button
               onClick={() => {
                 setShowPopup(false);
@@ -213,8 +227,9 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
                 'text-white hover:bg-blue-base/80 transition-colors ease-in-out duration-300 py-3 w-72 bg-blue-base rounded-md'
               }
               onClick={handleSubmit}
+              disabled={isLoading}
             >
-              {isLoading ? 'Loading...' : 'Selesai'}
+              {isLoading ? <LoadingButton /> : 'Selesai'}
             </button>
           </div>
         </PopupModal>
@@ -230,8 +245,9 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
           <div className="flex place-items-center justify-between">
             <button
               onClick={handlePrev}
-              disabled={currentQuestionIndex === 0}
-              className={`text-blue-500 flex space-x-3 place-items-center`}
+              className={`text-blue-500 flex space-x-3 place-items-center border border-blue-500 rounded-md px-4 py-2 ${
+                currentQuestionIndex === 0 ? 'invisible' : 'visible'
+              }`}
             >
               <IoChevronBackSharp />
               <p>Kembali</p>
@@ -242,9 +258,11 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
                   ? handleFinish
                   : handleNext
               }
-              className="bg-blue-base hover:bg-blue-base/80 text-white px-5 py-2 border rounded"
+              className="bg-blue-base hover:bg-blue-base/80 text-white px-5 py-2 border rounded-md"
             >
-              Selanjutnya
+              {currentQuestionIndex === questions.length - 1
+                ? 'Kirim Penilaian'
+                : 'Selanjutnya'}
             </button>
           </div>
         </div>

@@ -106,7 +106,7 @@ export const CommentInput: FC<TCommentInputProps> = ({
               queryClient.invalidateQueries(['get-all-comment', id]);
               queryClient.invalidateQueries(['comment-get-by-id', id]);
               reset();
-              toast.success('Berhasil Membuat Komentar');
+              toast.success('Komentar terkirim');
               setIsImageOpen(false);
             },
           })
@@ -117,7 +117,7 @@ export const CommentInput: FC<TCommentInputProps> = ({
                 discussion_id,
               ]);
               reset();
-              toast.success('Berhasil Membuat Komentar');
+              toast.success('Balasan terkirim');
               setIsImageOpen(false);
             },
           });

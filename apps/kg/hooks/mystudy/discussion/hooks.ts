@@ -1,3 +1,4 @@
+import { TMetaErrorResponse } from '@kampus-gratis/utils';
 import {
   UseMutationResult,
   UseQueryResult,
@@ -13,20 +14,18 @@ import {
   TSingleReplyResponse,
 } from '../../../types/mystudy-discussions';
 import {
-  getStudikuDisscussionRequest,
+  CreateComment,
+  CreateReply,
+  DeleteComment,
+  DeleteReply,
+  EditComment,
+  EditReply,
   getComments,
   getReplies,
   getSingleComment,
-  CreateComment,
-  CreateReply,
-  EditComment,
   getSingleReply,
-  EditReply,
-  DeleteComment,
-  DeleteReply,
+  getStudikuDisscussionRequest,
 } from './request';
-import { TMetaErrorResponse } from '@kampus-gratis/utils';
-import { comment } from 'postcss';
 
 export const useGetAllStudikuDiscussion = (
   subject_id: string,
@@ -41,7 +40,8 @@ export const useGetAllStudikuDiscussion = (
 export const useGetComments = (
   subject_id: string,
   session_id: string,
-  discussion_id: string
+  discussion_id: string,
+  page?: string
 ): UseQueryResult<TCommentResponse> =>
   useQuery({
     queryKey: [
@@ -49,9 +49,10 @@ export const useGetComments = (
       subject_id,
       session_id,
       discussion_id,
+      page,
     ],
     queryFn: async () =>
-      await getComments(subject_id, session_id, discussion_id),
+      await getComments(subject_id, session_id, discussion_id, page),
   });
 
 export const useGetReplies = (

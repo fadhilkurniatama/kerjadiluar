@@ -50,7 +50,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange }: Tpagination) => {
   return (
     <div className="flex items-center justify-center my-4">
       <button
-        className="group p-2 rounded-md hover:bg-primary-base text-sm disabled:bg-white"
+        className="group p-2 rounded-md hover:bg-blue-base text-sm disabled:bg-white"
         onClick={handlePrevClick}
         disabled={currentPage === 1}
       >
@@ -63,7 +63,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange }: Tpagination) => {
             className={`mx-1 px-3 py-2 rounded-md text-sm font-semibold text-neutral-500 ${
               page === currentPage
                 ? 'bg-blue-base text-white'
-                : 'hover:bg-primary-base hover:text-white'
+                : 'hover:bg-blue-base/90 hover:text-white'
             }`}
             onClick={() => {
               if (typeof page === 'number') {

@@ -1,11 +1,11 @@
+import { Menu, Transition } from '@headlessui/react';
 import { FC, ReactElement } from 'react';
 import { AiFillFlag } from 'react-icons/ai';
-import { Menu, Transition } from '@headlessui/react';
 import { BsPencilFill, BsThreeDotsVertical } from 'react-icons/bs';
 import { MdDelete } from 'react-icons/md';
 import { useSetRecoilState } from 'recoil';
 
-import { TSelectedOptionId } from './types';
+import { useProfile } from '../../../../hooks/profile/hook';
 import {
   isModalOpen,
   selectedCommentId,
@@ -14,7 +14,7 @@ import {
   selectedPostId,
   selectedReplyId,
 } from '../store';
-import { useProfile } from '../../../../hooks/profile/hook';
+import { TSelectedOptionId } from './types';
 
 export const DiscussionPostOption: FC<TSelectedOptionId> = ({
   reply_id,
@@ -86,7 +86,7 @@ export const DiscussionPostOption: FC<TSelectedOptionId> = ({
   const setSelectedReplyId = useSetRecoilState(selectedReplyId);
   const setSelectedDiscussionId = useSetRecoilState(selectedDiscussionId);
   return (
-    <div className="z-50">
+    <div className="">
       <Menu
         as="div"
         className={'inline-block bg-neutral-50/0 text-left left-0 mt-1.5  z-40'}

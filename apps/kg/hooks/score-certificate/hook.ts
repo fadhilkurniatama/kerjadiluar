@@ -1,15 +1,16 @@
+import { UseQueryResult, useQuery } from '@tanstack/react-query';
 import { useRecoilState } from 'recoil';
-import {
-  TScoreResponse,
-  certificateTypes,
-} from '../../types/score-sertificate';
 import {
   CertificateStatus,
   PopupModalSuccessOpen,
 } from '../../recoil/atoms/score-sertificate';
-import { UseQueryResult, useQuery } from '@tanstack/react-query';
-import { TCertificateResponse } from '../../types/score-sertificate';
-import { certificateGetRequest, scoreGetRequest } from './request';
+import {
+  TCertificateResponse,
+  TScoreDetailResponse,
+  TScoreResponse,
+  certificateTypes,
+} from '../../types/score-sertificate';
+import { certificateGetRequest, detailScoreGetRequest, scoreGetRequest } from './request';
 
 type ReturnTypes = {
   setPopupStatus: (val: boolean) => void;
@@ -48,4 +49,10 @@ export const useGetAllScore = (): UseQueryResult<TScoreResponse> =>
   useQuery({
     queryKey: ['get-all-score'],
     queryFn: async () => await scoreGetRequest(),
+  });
+
+export const useGetDetailScore = (id: string): UseQueryResult<TScoreDetailResponse> =>
+  useQuery({
+    queryKey: ['get-detail-score', id],
+    queryFn: async () => await detailScoreGetRequest(id),
   });

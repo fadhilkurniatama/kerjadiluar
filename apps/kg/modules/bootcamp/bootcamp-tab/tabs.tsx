@@ -66,14 +66,11 @@ export function TabsContent({
       </h3>
       <ul className="flex-column text-sm font-medium md:me-4 mb-4 md:mb-0">
         {filteredData.map((subject) => (
-          <li
-            className="px-4 py-2 rounded-md dark:bg-gray-700 mb-2 cursor-pointer transition-colors duration-200 ease-in-out bg-gray-100 hover:bg-gray-200"
-            key={subject.slug}
-          >
-            <Link href={`#${subject.slug}`}>
+          <Link href={`#${subject.slug}`} key={subject.slug}>
+            <li className="px-4 py-2 rounded-md dark:bg-gray-700 mb-2 cursor-pointer transition-colors duration-200 ease-in-out bg-gray-100 hover:bg-gray-200">
               <span className="">{subject.name}</span>
-            </Link>
-          </li>
+            </li>
+          </Link>
         ))}
       </ul>
     </div>

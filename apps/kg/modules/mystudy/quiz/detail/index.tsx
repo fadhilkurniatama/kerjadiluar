@@ -1,12 +1,13 @@
 'use client';
 
+import EmptyState from '@kampus-gratis/apps/kg/components/empty-state';
 import { BreadCrumb, LoadingSpinner } from '@kampus-gratis/components/atoms';
+import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useParams, usePathname } from 'next/navigation';
 import { useGetQuizDescById } from '../../../../hooks/mystudy/quiz/hook';
 import { TQuizDescItem } from '../../../../types/quiz';
-import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 
 export const QuizDetailModule = () => {
   const { subjectId, sessionId, quizId } = useParams();
@@ -33,6 +34,10 @@ export const QuizDetailModule = () => {
       link: `/studi-ku/${subjectId}/kuis/${sessionId}/${quizId}`,
     },
   ];
+
+  if (!data) {
+    return <EmptyState text="Oops! Kuis tidak ditemukan" />;
+  }
 
   if (isLoading) {
     return <LoadingSpinner />;
@@ -138,9 +143,9 @@ export const QuizDetailModule = () => {
                     quizDesc?.remaining_attempts === 0 ||
                     quizDesc?.total_questions === 0
                   }
-                  className="w-full h-[42px] lg:w-[328px] lg:h-[48px] text-[16px] font-medium bg-neutral-400 text-white  flex gap-x-2 rounded justify-center items-center hover:opacity-75 duration-200"
+                  className="w-full h-[42px] lg:w-[328px] lg:h-[48px] text-[16px] font-medium bg-neutral-400 text-white  flex gap-x-2 rounded justify-center items-center hover:opacity-75 duration-200 cursor-not-allowed"
                 >
-                  Mulai Quiz (Sisa {quizDesc?.remaining_attempts})
+                  Kesempatan Habis!
                 </button>
               )}
 

@@ -5,6 +5,11 @@ export type TStatusReturnStudyPlanCard = {
   getStudyPlanLoading: any;
 };
 
+export type TStatusReturnEmptyStudyPlan = {
+  setEmptyStudyPlan: (val: boolean) => void;
+  getEmptyStudyPlan: any;
+};
+
 export type TSubject = {
   id: string;
   name: string;

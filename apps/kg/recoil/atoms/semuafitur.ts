@@ -84,8 +84,17 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       namaFitur: 'Simulasi & Roleplay',
       icon: '/icons/semua-fitur/simulasi-drill.svg',
       warna: '#E9F6FD',
-      slug: '',
+      slug: '/simulasi-dan-roleplay',
       desc: 'Fitur Simulasi, Drill, dan Asesmen memberikan pengalaman belajar yang interaktif dan menyeluruh bagi kamu dalam menguji dan meningkatkan pemahaman terhadap materi pembelajaran.',
+      status: false,
+    },
+    {
+      id: 17,
+      namaFitur: 'Assesmen & Uji Kompetensi',
+      icon: '/icons/semua-fitur/simulasi-drill.svg',
+      warna: '#E9F6FD',
+      slug: '/assesmen-dan-uji-kompetensi',
+      desc: 'Fitur Assesmen dan Uji Kompetensi memberikan pengalaman belajar yang interaktif dan menyeluruh bagi kamu dalam menguji dan meningkatkan pemahaman terhadap materi pembelajaran.',
       status: false,
     },
     {
@@ -160,7 +169,6 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       desc: 'Kampus Gratis menyediakan layanan penyaluran kerja yang membantumu terhubung dengan peluang kerja yang relevan sesuai dengan keterampilan yang telah diperoleh melalui pembelajaran di Kampus Gratis.',
       status: false,
     },
-
   ],
 });
 

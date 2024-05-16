@@ -1,4 +1,3 @@
-import { BreadCrumb } from '@kampus-gratis/components/atoms';
 import { BaseLayout } from 'apps/kg/components';
 import { StudyPlanAssigmentDetailModule } from 'apps/kg/modules/mystudy/assignment/detail';
 import { Metadata } from 'next';
@@ -6,7 +5,7 @@ import { ReactElement } from 'react';
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: `Kampus Gratis - Studi Ku - Tugas`,
+    title: `Kampus Gratis - Studi Ku - Detail Tugas`,
     description:
       'Platform belajar gratis pertama di Indonesia, belajar mudah dengan kampus gratis bisa diakses siapapun khususnya kaum marginal',
   };

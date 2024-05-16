@@ -1,16 +1,17 @@
 'use client';
 
+import EmptyState from '@kampus-gratis/apps/kg/components/empty-state';
 import { BreadCrumb, LoadingSpinner } from '@kampus-gratis/components/atoms';
+import { useGetSubjectDetailsById } from 'apps/kg/hooks/mystudy/subject-detail/hook';
+import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useParams, usePathname } from 'next/navigation';
-import { FC, ReactElement, useState } from 'react';
+import { useState } from 'react';
 import Avatar from 'react-avatar';
 import { MdArrowDropDown } from 'react-icons/md';
 import { useGetRiwayatRefleksi } from '../../../../hooks/mystudy/riwayat-refleksi/hooks';
 import imgModuleIcon from '../../../../public/images/mystudy/subject-details/module-icon.svg';
-import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
-import { useGetSubjectDetailsById } from 'apps/kg/hooks/mystudy/subject-detail/hook';
 
 export const RiwayatRefleksiEksplorasiModule = () => {
   const pathName = usePathname();
@@ -38,6 +39,12 @@ export const RiwayatRefleksiEksplorasiModule = () => {
     },
   ];
 
+  if (!data?.data) {
+    return (
+      <EmptyState text="Oops! Riwayat refleksi eksplorasi tidak ditemukan" />
+    );
+  }
+
   if (isLoading || subjectDetailLoading) {
     return <LoadingSpinner />;
   }
@@ -59,7 +66,6 @@ export const RiwayatRefleksiEksplorasiModule = () => {
                 onClick={() =>
                   isOpen == '' ? setIsOpen(`Accordion-1`) : setIsOpen('')
                 }
-                // disabled={session.is_locked}
                 className={`px-[30px] py-[14px] flex justify-between items-center rounded-lg text-white cursor-pointer 
                   bg-primary-500 hover:opacity-80
              
@@ -102,45 +108,29 @@ export const RiwayatRefleksiEksplorasiModule = () => {
           </div>
           <div className="w-full md:w-2/3 bg-white p-6 rounded-md">
             <div className="w-full flex gap-4 py-2 mb-12">
-              {data?.data.reflection_at === null ? (
-                <div className="mx-auto">
+              <div className="min-w-40 rounded-full">
+                {data?.data?.teacher?.avatar ? (
                   <Image
-                    src={'/no-refleksi.png'}
-                    alt="no-reflection"
-                    width={458}
-                    height={458}
+                    src={data?.data?.teacher?.avatar || ''}
+                    alt="placeholder"
+                    width={40}
+                    height={40}
+                    className="rounded-full"
                   />
-                  <p className="text-center text-xl">
-                    Anda belum melakukan refleksi.
-                  </p>
-                </div>
-              ) : (
-                <>
-                  <div className="min-w-40 rounded-full">
-                    {data?.data?.teacher?.avatar ? (
-                      <Image
-                        src={data?.data?.teacher?.avatar || ''}
-                        alt="placeholder"
-                        width={40}
-                        height={40}
-                        className="rounded-full"
-                      />
-                    ) : (
-                      <Avatar
-                        name={data?.data?.teacher?.full_name}
-                        size="40"
-                        round={true}
-                      />
-                    )}
-                  </div>
-                  <div className="w-full bg-neutral-100 p-4 rounded-md">
-                    <p className="pb-4 font-bold">
-                      {data?.data?.teacher?.full_name}
-                    </p>
-                    <p>{data?.data?.reflection}</p>
-                  </div>
-                </>
-              )}
+                ) : (
+                  <Avatar
+                    name={data?.data?.teacher?.full_name}
+                    size="40"
+                    round={true}
+                  />
+                )}
+              </div>
+              <div className="w-full bg-neutral-100 p-4 rounded-md">
+                <p className="pb-4 font-bold">
+                  {data?.data?.teacher?.full_name}
+                </p>
+                <p>{data?.data?.reflection}</p>
+              </div>
             </div>
           </div>
         </div>

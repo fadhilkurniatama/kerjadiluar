@@ -60,7 +60,6 @@ export const LoginModule: FC = () => {
         password: data.password,
         redirect: false,
       });
-
       if (response?.ok && response?.url !== null) {
         const callbackURL = searchParams.get('callbackUrl');
         const redirect = callbackURL
@@ -78,8 +77,16 @@ export const LoginModule: FC = () => {
       ) {
         setError('Email atau kata sandi salah! Silahkan coba lagi.');
       }
+
+      if (
+        response?.url === null &&
+        response?.error ===
+          "This email hasn't verified. Please verify your email address"
+      ) {
+        setError('Email belum terverifikasi! Silahkan cek email anda.');
+      }
     } catch (e) {
-      setError('Terjadi kesalahan, silahkan coba lagi!');
+      e instanceof Error ? setError(e.message) : setError('Terjadi kesalahan!');
     }
     setLoading(false);
   });

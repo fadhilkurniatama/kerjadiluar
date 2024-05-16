@@ -1,18 +1,18 @@
-import { FC, Fragment, useState } from 'react';
-import { TDiscussinCardProps } from './types';
-import Image from 'next/image';
-import { AiOutlineLike, AiFillLike } from 'react-icons/ai';
-import { GoCommentDiscussion } from 'react-icons/go';
-import Avatar from 'react-avatar';
 import { useQueryClient } from '@tanstack/react-query';
+import Image from 'next/image';
+import { FC, useState } from 'react';
+import Avatar from 'react-avatar';
+import { AiFillLike, AiOutlineLike } from 'react-icons/ai';
+import { BsDot } from 'react-icons/bs';
+import { GoCommentDiscussion } from 'react-icons/go';
+import { ImagePreview } from '../../../../components/ruang-diskusi/imagePreview';
 import {
   useLikeComment,
   useLikeDiscussion,
   useLikeReply,
 } from '../../../../hooks/ruang-diskusi/hooks';
 import { CommentInput } from '../commentInput';
-import { ImagePreview } from '../../../../components/ruang-diskusi/imagePreview';
-import { BsDot } from 'react-icons/bs';
+import { TDiscussinCardProps } from './types';
 
 export const DiscussionCard: FC<TDiscussinCardProps> = ({
   avatar,
@@ -193,7 +193,7 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
         className={`w-full mb-1 border-2 rounded-md shadow-sm border-neutral-10 ${
           isCommentOpen
             ? 'block max-h-[1000px] transition-all duration-500 opacity-100 ease-in-out translate-y-0'
-            : 'none  max-h-0 transition-all duration-300 opacity-0 ease-out -translate-y-12 '
+            : 'hidden  max-h-0 transition-all duration-300 opacity-0 ease-out -translate-y-12 '
         }`}
       >
         <CommentInput

@@ -7,7 +7,9 @@ import {
 } from '@kampus-gratis/components/atoms';
 import { useQueryClient } from '@tanstack/react-query';
 import EmptyState from 'apps/kg/components/empty-state';
+import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { Fragment, ReactElement, useEffect, useMemo, useState } from 'react';
 import { BsFillPlayCircleFill } from 'react-icons/bs';
@@ -25,8 +27,6 @@ import {
 } from '../../../../types/module-content';
 import { ModuleButton } from '../components/button';
 import { ModulePopup } from './pop-up';
-import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
-import Link from 'next/link';
 
 export const ModuleContentModule = (): ReactElement => {
   const { subjectId, sessionId, moduleId } = useParams();
@@ -220,7 +220,10 @@ export const ModuleContentModule = (): ReactElement => {
                               size={36}
                               className="text-success-base py-1"
                             />
-                            <p className="text-sm">{video.title}</p>
+                            <p className="text-sm">
+                              {video.title ||
+                                dataModuleContents?.title + ` ` + (index + 1)}
+                            </p>
                           </div>
                         </button>
                       ))}

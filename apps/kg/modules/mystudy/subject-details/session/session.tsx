@@ -125,10 +125,10 @@ export const SessionSection: FC<{
       link: `${pathname}/live-mentoring/${session.id}`,
     },
     {
-      title: 'Refleksi Eksplorasi',
+      title: 'Refleksi Pembelajaran',
       type: 'REFLECTION',
       icon: <TbCloudSearch className="text-orange-500 text-xl" />,
-      link: `${pathname}/refleksi-eksplorasi/${session.id}`,
+      link: `${pathname}/refleksi-pembelajaran/${session.id}`,
     },
     {
       title: 'Penilaian Pengajar',

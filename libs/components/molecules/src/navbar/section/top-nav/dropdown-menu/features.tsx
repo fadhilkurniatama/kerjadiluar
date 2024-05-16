@@ -35,9 +35,11 @@ export const NavbarFeatureMenu: FC<TNavbarFeaturesProps> = ({
         <Menu.Items className="absolute right-0 top-2 origin-top-right   bg-white   shadow-md   rounded-md overflow-hidden">
           <div className="bg-[#FEEAA2] h-[108px] w-[240px] md:w-[270px] flex gap-1 flex-col items-center justify-center">
             <h1 className="text-neutral-800 font-bold text-xl">Fitur</h1>
-            <p className="text-white bg-[#FAB317] text-sm px-2.5 py-1.5 rounded-lg shadow-sm">
-              Total 16 Fitur
-            </p>
+            <Link href="/semua-fitur">
+              <p className="text-white bg-[#FAB317] text-sm px-2.5 py-1.5 rounded-lg shadow-sm hover:shadow-md">
+                Total 18 Fitur
+              </p>
+            </Link>
           </div>
           <div className="grid grid-cols-2 ">
             {features.map((feature, index) => {

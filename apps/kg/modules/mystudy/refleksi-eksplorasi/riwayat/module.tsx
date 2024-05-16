@@ -30,12 +30,12 @@ export const RiwayatRefleksiEksplorasiModule = () => {
       link: `/studi-ku/${subjectId}`,
     },
     {
-      name: 'Refleksi Eksplorasi',
-      link: `/studi-ku/${subjectId}/refleksi-eksplorasi/${sessionId}`,
+      name: 'Refleksi Pembelajaran',
+      link: `/studi-ku/${subjectId}/refleksi-pembelajaran/${sessionId}`,
     },
     {
       name: 'Riwayat',
-      link: `/studi-ku/${subjectId}/refleksi-eksplorasi/${sessionId}/riwayat`,
+      link: `/studi-ku/${subjectId}/refleksi-pembelajaran/${sessionId}/riwayat`,
     },
   ];
 
@@ -55,7 +55,7 @@ export const RiwayatRefleksiEksplorasiModule = () => {
       <section className="w-full px-8 min-h-[80vh] md:px-14 lg:px-16 2xl:px-0 max-w-[1440px] mx-auto lg:pt-6 lg:pb-6 pt-4">
         <div className="bg-white w-full p-6 rounded-md">
           <h1 className="text-lg md:text-2xl font-semibold mb-4">
-            Riwayat Refleksi Eksplorasi
+            Riwayat Refleksi Pembelajaran
           </h1>
           <p className="text-sm">Pertemuan {data?.data.session_no}</p>
         </div>
@@ -91,7 +91,7 @@ export const RiwayatRefleksiEksplorasiModule = () => {
                         href={pathName}
                         className="text-base text-neutral-800 hover:underline"
                       >
-                        Refleksi Eksplorasi
+                        Refleksi Pembelajaran
                       </Link>
                     </div>
                     <div>

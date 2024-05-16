@@ -39,7 +39,7 @@ export const QuizModule = () => {
     return <LoadingSpinner />;
   }
 
-  if (quizList?.quizzes.length === 0)
+  if (quizList?.quizzes.length === 0 || !data)
     return <EmptyState text="Oops! Belum ada kuis yang tersedia" />;
 
   return (

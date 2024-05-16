@@ -37,6 +37,10 @@ export const ModuleMyStudyModule = (): ReactElement => {
     },
   ];
 
+  if (!data) {
+    return <EmptyState text="Oops! Halaman ini tidak tersedia." />;
+  }
+
   if (isLoading) return <LoadingSpinner />;
 
   if (dataModules?.length === 0)

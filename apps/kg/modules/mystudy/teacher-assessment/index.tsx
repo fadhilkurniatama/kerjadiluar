@@ -1,3 +1,4 @@
+import EmptyState from '@kampus-gratis/apps/kg/components/empty-state';
 import {
   BreadCrumb,
   Button,
@@ -31,6 +32,10 @@ const PenilaianPengajarModule: React.FC = () => {
       link: pathname,
     },
   ];
+
+  if (!data) {
+    <EmptyState text="Oops! Penilaian pengajar tidak ditemukan" />;
+  }
 
   if (isLoading) return <LoadingSpinner />;
 

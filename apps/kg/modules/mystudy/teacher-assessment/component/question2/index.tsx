@@ -194,7 +194,9 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
                   ?.answer ?? ''
               }
             />
-            <div className="text-sm text-slate-500">*Minimal 36 karakter</div>
+            <div className="text-sm text-slate-500 mb-2">
+              *Minimal 36 karakter
+            </div>
           </>
         )}
         <PopupModal
@@ -243,8 +245,9 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
           <div className="flex place-items-center justify-between">
             <button
               onClick={handlePrev}
-              disabled={currentQuestionIndex === 0}
-              className={`text-blue-500 flex space-x-3 place-items-center`}
+              className={`text-blue-500 flex space-x-3 place-items-center border border-blue-500 rounded-md px-4 py-2 ${
+                currentQuestionIndex === 0 ? 'invisible' : 'visible'
+              }`}
             >
               <IoChevronBackSharp />
               <p>Kembali</p>

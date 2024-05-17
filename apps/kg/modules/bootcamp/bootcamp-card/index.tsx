@@ -85,10 +85,10 @@ export default function CardBootcamp({
 
   return (
     <div
-      className="bg-blue-500/20 border border-gray-200 rounded-xl shadow-lg flex flex-col justify-between"
+      className="border border-gray-200 rounded-xl shadow-lg flex flex-col justify-between"
       id={slug}
     >
-      <div className="w-full p-4 relative">
+      <div className="w-full p-4 relative flex justify-between items-center gap-2 min-h-[120px]">
         <Image
           src={thumbnail}
           loading="lazy"
@@ -99,13 +99,19 @@ export default function CardBootcamp({
           style={{
             width: 'auto',
             minWidth: '100%',
-            height: '100px',
+            height: '120px',
             objectFit: 'cover',
           }}
-          className="rounded-lg"
+          className="rounded-t-lg absolute top-0 left-0 brightness-50"
         />
+        <h5
+          className="my-2 text-lg font-bold tracking-tight text-white line-clamp-2 z-10 underline underline-offset-1 drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,0.8)]
+"
+        >
+          {name}
+        </h5>
         <div
-          className={`absolute top-6 right-6 text-white px-2 py-1 text-[10px] rounded-md font-semibold
+          className={`text-white px-2 py-1 text-[10px] rounded-md font-semibold z-10
         ${
           level === 1
             ? 'bg-blue-500'
@@ -124,10 +130,10 @@ export default function CardBootcamp({
           </span>
         </div>
       </div>
-      <div className="pt-0 p-4 h-full flex flex-col justify-between">
+      <div className="p-4 h-full flex flex-col justify-between">
         <div>
           {start_at && start_at && (
-            <div className="text-warning-base text-xs rounded-md font-semibold w-max flex gap-1 items-center">
+            <div className="text-warning-base text-xs rounded-md font-semibold w-max flex gap-1 items-center pb-2">
               <BiSolidCalendar size={18} className="-mt-0.5" />
               {new Date(start_at).toLocaleDateString('id-ID', {
                 year: 'numeric',
@@ -136,12 +142,10 @@ export default function CardBootcamp({
               })}
             </div>
           )}
-          <h5 className="my-2 text-lg font-bold tracking-tight text-gray-900 line-clamp-2">
-            {name}
-          </h5>
-          <p className="text-sm text-gray-500 line-clamp-5">{description}</p>
+
+          <p className="text-sm text-gray-500 line-clamp-3">{description}</p>
         </div>
-        <div className="flex items-center gap-2 w-full justify-between pt-8 flex-row">
+        <div className="flex items-center gap-2 w-full justify-between pt-4 flex-row">
           <Link href={brochure || ''} target="_blank" className="w-full">
             <Button
               type="button"

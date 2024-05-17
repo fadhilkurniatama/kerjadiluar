@@ -85,7 +85,7 @@ export default function CardBootcamp({
 
   return (
     <div
-      className="bg-white border border-gray-200 rounded-xl shadow-lg flex flex-col justify-between"
+      className="bg-blue-500/20 border border-gray-200 rounded-xl shadow-lg flex flex-col justify-between"
       id={slug}
     >
       <div className="w-full p-4 relative">
@@ -99,7 +99,7 @@ export default function CardBootcamp({
           style={{
             width: 'auto',
             minWidth: '100%',
-            height: '150px',
+            height: '100px',
             objectFit: 'cover',
           }}
           className="rounded-lg"

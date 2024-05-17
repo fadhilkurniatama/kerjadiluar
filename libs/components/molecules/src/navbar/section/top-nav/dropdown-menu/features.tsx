@@ -67,9 +67,7 @@ export const NavbarFeatureMenu: FC<TNavbarFeaturesProps> = ({
           </div>
           <Link href={'/semua-fitur'} passHref>
             <div className="bg-[#FEEAA2] hover:bg-[#FEEAA2]/80 cursor-pointer transition-colors ease-in-out duration-300 w-full flex items-center group justify-center py-4">
-              <h1 className="text-xs text-neutral-800 font-semibold">
-                Lihat Semua
-              </h1>
+              <h1 className="text-xs text-neutral-800">Lihat Semua</h1>
             </div>
           </Link>
         </Menu.Items>

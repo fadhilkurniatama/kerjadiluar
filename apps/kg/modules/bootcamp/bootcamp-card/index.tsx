@@ -105,7 +105,7 @@ export default function CardBootcamp({
           className="rounded-t-lg absolute top-0 left-0 brightness-50"
         />
         <h5
-          className="my-2 text-lg font-bold tracking-tight text-white line-clamp-2 z-10 underline underline-offset-1 drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,0.8)]
+          className="my-2 text-lg font-bold tracking-tight text-white z-10 underline underline-offset-1 drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,0.8)]
 "
         >
           {name}

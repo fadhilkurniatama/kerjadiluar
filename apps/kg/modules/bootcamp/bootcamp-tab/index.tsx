@@ -6,12 +6,18 @@ import { Tabs, TabsContent } from './tabs';
 export default function BootcampTab({ data }: { data: any }) {
   const [activeTab, setActiveTab] = useState('Bisnis Keberlanjutan');
 
-  const { data: majorData } = useGetAllMajor();
+  const { data: majorData, isLoading } = useGetAllMajor();
+
+  const sortedData = majorData?.data?.sort((a: TMajorItem, b: TMajorItem) =>
+    b.name.localeCompare(a.name)
+  );
+
+  if (isLoading) return;
 
   return (
     <div className="md:flex md:w-3/4 mx-auto">
       <ul className="flex-column space-y space-y-4 text-sm font-medium text-gray-500 md:me-4 mb-4 md:mb-0">
-        {majorData?.data?.map((major: TMajorItem) => (
+        {sortedData?.map((major: TMajorItem, index: number) => (
           <Tabs
             key={major.name}
             title={major.name}
@@ -20,16 +26,15 @@ export default function BootcampTab({ data }: { data: any }) {
           />
         ))}
       </ul>
-      <div className="p-6 bg-gray-50 text-medium text-gray-500 dark:bg-gray-800 rounded-lg w-full">
-        {majorData?.data?.map((major: TMajorItem) => (
-          <TabsContent
-            key={major.name}
-            title={major.name}
-            activeTab={activeTab}
-            data={data}
-          />
-        ))}
-      </div>
+
+      {sortedData?.map((major: TMajorItem) => (
+        <TabsContent
+          key={major.name}
+          title={major.name}
+          activeTab={activeTab}
+          data={data}
+        />
+      ))}
     </div>
   );
 }

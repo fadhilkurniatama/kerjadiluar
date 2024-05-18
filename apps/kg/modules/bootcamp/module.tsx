@@ -73,7 +73,7 @@ export default function BootcampModule() {
               target="_blank"
             >
               <Button
-                className="w-full bg-yellow-base text-white rounded-lg font-semibold px-6 py-2.5"
+                className="w-full bg-[#9c6644] text-[#ede0d4] rounded-lg font-semibold px-6 py-2.5"
                 type="button"
               >
                 Informasi Lanjut

@@ -22,7 +22,7 @@ export default function TakeBootcampModal({
 
   const redirectLogin = () => {
     closeModal();
-    router.push('/auth/login');
+    router.push('/auth/login?redirect=/bootcamp');
   };
 
   return (

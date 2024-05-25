@@ -50,6 +50,7 @@ export const SessionSection: FC<{
 
     return isFinished;
   }
+  
 
   const isSessionStarted = () => {
     if (!session.start_at) {
@@ -68,11 +69,12 @@ export const SessionSection: FC<{
   }
 
   const handleOnClick = () => {
-    if (session.is_locked && !isSessionStarted()) {
+    if (session.is_locked) {
+      toast.dismiss();
       const lastOnGoingSession = subjectSession
         .slice(0, index)
         .reverse()
-        .find((session) => !session.is_locked || isSessionStarted());
+        .find((session) => !session.is_locked);
       if (lastOnGoingSession) {
         const lastOnGoingContent = dataModule.find(
           (item) =>
@@ -80,13 +82,15 @@ export const SessionSection: FC<{
             'ONGOING'
         );
         if (lastOnGoingContent) {
-          toast.dismiss();
-          toast.error(
+          return toast.error(
             `Anda harus mengerjakan ${lastOnGoingContent.title} pada pertemuan ${lastOnGoingSession.no} terlebih dahulu`
           );
-          return;
         }
+        return toast.error(
+          `Anda harus menyelesaikan pertemuan ${lastOnGoingSession.no} terlebih dahulu`
+        );
       }
+      return toast.error('Pertemuan ini belum dapat diakses');
     }
     setIsOpen(
       isOpen === `Accordion-${session.no}` ? '' : `Accordion-${session.no}`
@@ -144,27 +148,31 @@ export const SessionSection: FC<{
         onClick={() => handleOnClick()}
         // disabled={session.is_locked && !isSessionStarted()}
         className={`px-[30px] py-[14px] flex justify-between items-center rounded-lg text-white ${
-          !session.is_locked || isSessionStarted()
-            ? 'bg-primary-500 hover:opacity-80 cursor-pointer'
-            : 'bg-neutral-500 hover:opacity-90'
+          session.is_locked || !isSessionStarted()
+          ? 'bg-neutral-500 hover:opacity-90'
+          : 'bg-primary-500 hover:opacity-80 cursor-pointer'
         }`}
       >
         <p className="text-lg font-medium text-start">
           {index + 1}
           {'. '} {session.title}
-          {session.is_locked && isSessionStarted()
-            ? ` - ${new Date(session.start_at || '').toLocaleDateString()}`
+          {session.is_locked && session.start_at
+            ? ` - ${new Date(session.start_at).toLocaleDateString('id-ID', {
+              year: 'numeric',
+              month: 'short',
+              day: 'numeric',
+            })}`
             : ''}
         </p>
-        {!session.is_locked || isSessionStarted() ? (
-          <MdArrowDropDown
-            className={`text-3xl relative ${isOpen ? 'rotate-180' : ''}`}
-          />
-        ) : (
+        {session.is_locked || !isSessionStarted() ? (
           <Image
             src={imgLockIcon}
             alt=""
             className={`relative ${isOpen ? 'rotate-180' : ''}`}
+          />
+        ) : (
+          <MdArrowDropDown
+            className={`text-3xl relative ${isOpen ? 'rotate-180' : ''}`}
           />
         )}
       </button>

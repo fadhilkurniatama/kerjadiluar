@@ -22,7 +22,7 @@ export const ContentCardBanner: Array<TChoiceBannerCardProps> = [
   },
   {
     title: 'Raih Konversi SKS!',
-    desc: 'Tabung dan Percepat Kuliahmu, Dengan Konversi Hingga 40 SKS',
+    desc: 'Tabung dan Percepat Kuliahmu, Dengan Konversi Hingga 100 SKS',
     color: 'text-white',
     bg: 'bg-primary-500',
     hidden: 'hidden',

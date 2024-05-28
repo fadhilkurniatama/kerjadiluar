@@ -1,3 +1,4 @@
+// eslint-disable-next-line @nx/enforce-module-boundaries
 import { TSubject } from '@kampus-gratis/apps/kg/types/rencana-studi';
 import Link from 'next/link';
 import { BsGlobe } from 'react-icons/bs';
@@ -91,30 +92,34 @@ export function TabsContent({
   title: string;
   data: TSubject[];
 }) {
-  const filteredData = data.filter((subject) => subject.major_name === title);
+  const filteredData = Array.isArray(data)
+    ? data.filter((subject) => subject.major_name === title)
+    : [];
 
   return (
     <div
       className={`
-    p-6 text-medium rounded-lg w-full 
+    p-6 text-medium rounded-lg w-full h-[430px]
     ${activeTab === title ? 'block' : 'hidden'}
     ${getBackgroundColor(title)}
     `}
     >
       <h3 className="text-lg font-bold mb-2">{title}</h3>
-      <ul className="flex-column text-sm font-medium md:me-4 mb-4 md:mb-0">
-        {filteredData.map((subject) => (
-          <Link href={`#${subject.slug}`} key={subject.slug}>
-            <li
-              className={`px-4 py-3 rounded-md mb-2 cursor-pointer ${getBackgroundColorReverse(
-                title
-              )}`}
-            >
-              <span className="">{subject.name}</span>
-            </li>
-          </Link>
-        ))}
-      </ul>
+      <div className="overflow-auto h-[350px] scrollbar-hide">
+        <ul className="flex-column text-sm font-medium md:me-4 mb-4 md:mb-0">
+          {filteredData.map((subject) => (
+            <Link href={`#${subject.slug}`} key={subject.slug}>
+              <li
+                className={`px-4 py-3 rounded-md mb-2 cursor-pointer ${getBackgroundColorReverse(
+                  title
+                )}`}
+              >
+                <span className="">{subject.name}</span>
+              </li>
+            </Link>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

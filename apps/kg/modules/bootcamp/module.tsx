@@ -50,7 +50,7 @@ export default function BootcampModule() {
   return (
     <section className="py-1 bg-[#FAFAFA] px-6 md:px-14 lg:px-16">
       <main className="max-w-[1440px] mx-auto py-4 bg-white rounded-lg px-2 md:px-6 mb-10 pb-10">
-        <div className="my-20">
+        <div className="my-10">
           <h1 className="text-5xl font-bold text-blue-base text-center">
             Program Bootcamp
           </h1>
@@ -89,10 +89,10 @@ export default function BootcampModule() {
             </Link>
           </div>
         </div>
-        <BootcampTab data={data?.data} />
+        {/* <BootcampTab data={data?.data} /> */}
         <div className="" id="bootcamp">
           <div className="mb-8">
-            <h2 className="text-3xl font-bold text-blue-base text-center mt-24">
+            <h2 className="text-3xl font-bold text-blue-base text-center mt-16">
               Daftar Bootcamp
             </h2>
             <p className="text-lg text-gray-500 text-center mt-2">

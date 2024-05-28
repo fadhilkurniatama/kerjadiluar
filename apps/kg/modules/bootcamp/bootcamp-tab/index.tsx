@@ -1,9 +1,10 @@
+/* eslint-disable @nx/enforce-module-boundaries */
 import { useGetAllMajor } from '@kampus-gratis/apps/kg/hooks/rencana-studi/hooks';
 import { TMajorItem } from '@kampus-gratis/apps/kg/types/rencana-studi';
 import { useState } from 'react';
 import { Tabs, TabsContent } from './tabs';
 
-export default function BootcampTab({ data }: { data: any }) {
+export default function SubjectTab({ data }: { data: any }) {
   const [activeTab, setActiveTab] = useState('Bisnis Keberlanjutan');
 
   const { data: majorData, isLoading } = useGetAllMajor();

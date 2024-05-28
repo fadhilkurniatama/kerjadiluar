@@ -9,6 +9,18 @@ const GlimpseSection = () => {
             Tentang <span className="text-orange-base ">Kampus Gratis</span>
           </h1>
           <p className="pt-6">
+            Kampus Gratis atau disingkat KG, mengadopsi aturan baru merdeka
+            belajar, seperti Magang, Studi independent Bersertifikat (MSIB) dan
+            Rekognisi Pembelajaran Lampau (RPL). Sesuai Peraturan Menteri
+            Kementerian Riset, Teknologi, dan Pendidikan Tinggi Republik
+            Indonesia No. 26 tahun 2016, RPL adalah pengakuan atas Capaian
+            Pembelajaran seseorang yang diperoleh dari pendidikan formal,
+            nonformal, informal, dan/atau pengalaman kerja, sebagai dasar untuk
+            melanjutkan pendidikan formal, dan untuk melakukan penyetaraan
+            akademik atas pengalaman kerja atau pelatihan bersertifikasi, guna
+            memperoleh kualifikasi ijazah pendidikan tinggi.
+          </p>
+          <p className="pt-6">
             Kampus Gratis bekerjasama dengan mitra perguruan tinggi, dimana
             seluruh pembelajaran di KG, baik berupa : (1) Perkuliahan, (2)
             Pelatihan, (3) Magang, dan (4) Kerja Part-time dapat dikonversi
@@ -22,18 +34,7 @@ const GlimpseSection = () => {
             Pelatihan, LMS & LXP, Solusi Artificial Intelligence, Pengembangan
             Game dan Virtual Reality.
           </p>
-          <p className="pt-6">
-            Kampus Gratis atau disingkat KG, mengadopsi aturan baru merdeka
-            belajar, seperti Magang, Studi independent Bersertifikat (MSIB) dan
-            Rekognisi Pembelajaran Lampau (RPL). Sesuai Peraturan Menteri
-            Kementerian Riset, Teknologi, dan Pendidikan Tinggi Republik
-            Indonesia No. 26 tahun 2016, RPL adalah pengakuan atas Capaian
-            Pembelajaran seseorang yang diperoleh dari pendidikan formal,
-            nonformal, informal, dan/atau pengalaman kerja, sebagai dasar untuk
-            melanjutkan pendidikan formal, dan untuk melakukan penyetaraan
-            akademik atas pengalaman kerja atau pelatihan bersertifikasi, guna
-            memperoleh kualifikasi ijazah pendidikan tinggi.
-          </p>
+
           <p className="pt-6">
             Program MSIB telah diikuti oleh team KG sejak awal peluncurannya
             hingga sekarang. KG telah mengelola pembelajaran mahasiswa dari

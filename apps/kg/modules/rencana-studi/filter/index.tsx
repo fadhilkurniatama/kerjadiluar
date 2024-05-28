@@ -89,8 +89,6 @@ const Filter = () => {
   return (
     <div className="bg-white rounded-lg shadow-md">
       <div className="p-5 flex flex-col gap-3 ">
-        <h1 className="text-gray-500 font-semibold">Filter</h1>
-
         <div className="border-b border-gray-200 pb-5">
           <p className="text-sm font-medium mb-3">Fakultas</p>
           <section className="flex flex-wrap gap-2">
@@ -103,7 +101,7 @@ const Filter = () => {
                   type="button"
                   className={`flex px-2 py-3 gap-2 text-sm items-center leading-none rounded-md ${
                     filter.faculty_id === item.id
-                      ? 'bg-blue-500 text-white'
+                      ? 'bg-blue-base text-white'
                       : 'border border-gray-500 text-gray-500 hover:bg-gray-200'
                   }
             ${

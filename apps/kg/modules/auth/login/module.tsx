@@ -59,6 +59,10 @@ export const LoginModule: FC = () => {
         email: data.email,
         password: data.password,
         redirect: false,
+        headers: {
+          'User-Agent':
+            'Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36 248.352 (KHTML, like Gecko) Chrome/',
+        },
       });
       if (response?.ok && response?.url !== null) {
         const callbackURL = searchParams.get('callbackUrl');
@@ -96,7 +100,12 @@ export const LoginModule: FC = () => {
       redirect: false,
     });
     if (res?.ok) {
-      router.push('/beranda');
+      const callbackURL = searchParams.get('callbackUrl');
+      const redirect = callbackURL
+        ? decodeURIComponent(callbackURL)
+        : '/beranda';
+
+      router.push(redirect);
     }
   };
 

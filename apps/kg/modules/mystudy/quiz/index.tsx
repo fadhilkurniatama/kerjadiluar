@@ -1,15 +1,12 @@
 'use client';
 
+import CardListSubject from '@kampus-gratis/apps/kg/components/my-study/card-list';
 import { BreadCrumb, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import EmptyState from 'apps/kg/components/empty-state';
 import { TQuizData } from 'apps/kg/types/quiz';
 import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 import Link from 'next/link';
 import { useParams, usePathname } from 'next/navigation';
-import { FaCheckCircle } from 'react-icons/fa';
-import { FaRegClock } from 'react-icons/fa6';
-import { IoCloseCircle } from 'react-icons/io5';
-import { MdOutlineAccessTimeFilled } from 'react-icons/md';
 import { useGetQuizList } from '../../../hooks/mystudy/quiz/hook';
 
 export const QuizModule = () => {
@@ -56,54 +53,17 @@ export const QuizModule = () => {
               Kuis Pertemuan {quizList?.detail?.session_no}
             </h1>
           </div>
-          <div className="flex flex-col gap-y-8 my-12">
+          <div className="flex flex-wrap gap-4 mt-8 justify-center">
             {quizList?.quizzes?.map((quiz, index) => (
-              <Link
-                key={index}
-                href={`${pathname}/${quiz?.id}`}
-                className="relative flex auto p-4 m-2 lg:m-0 flex-col bg-white shadow-lg text-start rounded-lg"
-              >
-                <div className="flex flex-col p-4">
-                  <div className="flex w-full justify-between gap-4">
-                    <h1 className="font-bold text-xl">{quiz?.title}</h1>
-                    {quiz?.progress.status === 'ONGOING' ? (
-                      <div className="h-fit bg-blue-base px-4 py-2 rounded-full uppercase text-xs text-white font-bold select-none flex items-center gap-1.5">
-                        <span>
-                          <FaRegClock size={14} />
-                        </span>
-                        {quiz?.progress.status}
-                      </div>
-                    ) : quiz?.progress.status === 'FINISHED' ? (
-                      <div className="h-fit bg-success-base px-4 py-2 rounded-full uppercase text-xs text-white font-bold select-none flex items-center gap-1.5">
-                        <span>
-                          <FaCheckCircle size={14} />
-                        </span>
-                        {quiz?.progress.status}
-                      </div>
-                    ) : quiz?.progress.status === 'FAILED' ? (
-                      <div className="h-fit bg-error-base px-4 py-2 rounded-full uppercase text-xs text-white font-bold select-none flex items-center gap-1.5">
-                        <span>
-                          <IoCloseCircle size={14} />
-                        </span>
-                        {quiz?.progress.status}
-                      </div>
-                    ) : null}
-                  </div>
-
-                  <p className="text-md flex flex-col md:flex-row gap-2 text-gray-600 py-4">
-                    Kuis {index + 1}
-                    <span className="max-md:hidden block">|</span>
-                    <span className="text-gray-400">
-                      {quizList?.detail.subject_name}
-                    </span>
-                  </p>
-                  <div className="flex gap-3">
-                    <div className="flex gap-2 text-white px-4 py-2 my-[10px] text-[12px] rounded-full bg-blue-base items-center font-semibold">
-                      <MdOutlineAccessTimeFilled size={16} />
-                      <p>{quiz?.duration} Menit</p>
-                    </div>
-                  </div>
-                </div>
+              <Link key={index} href={`${pathname}/${quiz?.id}`}>
+                <CardListSubject
+                  {...quiz}
+                  id={index + 1}
+                  duration={quiz?.duration + ' Menit'}
+                  deadline={quiz?.progress?.deadline}
+                  description={quizList?.detail?.subject_name}
+                  submitted={quiz?.progress?.status === 'FINISHED'}
+                />
               </Link>
             ))}
           </div>

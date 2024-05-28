@@ -396,7 +396,7 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
     if (eventsToRender.length === 0) {
       return (
         <div className="mt-4 flex justify-center items-center">
-          Tidak ada acara hari ini.
+          Tidak ada tugas dan acara minggu ini.
         </div>
       );
     }

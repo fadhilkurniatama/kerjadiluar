@@ -326,7 +326,7 @@ export const CalendarSection: FC<CalendarProps> = ({
     if (eventsToRender.length === 0) {
       return (
         <div className=" mt-4 flex justify-center items-center bg-primary-500/10 py-8 w-full rounded-lg">
-          Tidak ada acara hari ini.
+          Tidak ada tugas dan acara minggu ini.
         </div>
       );
     }

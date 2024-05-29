@@ -41,7 +41,7 @@ export const RiwayatRefleksiEksplorasiModule = () => {
 
   if (!data?.data) {
     return (
-      <EmptyState text="Oops! Riwayat refleksi eksplorasi tidak ditemukan" />
+      <EmptyState text="Oops! Riwayat refleksi pembelajaran tidak ditemukan" />
     );
   }
 

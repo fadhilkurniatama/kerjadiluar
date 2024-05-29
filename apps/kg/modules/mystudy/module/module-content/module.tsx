@@ -8,11 +8,13 @@ import {
 import { useQueryClient } from '@tanstack/react-query';
 import EmptyState from 'apps/kg/components/empty-state';
 import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
-import Image from 'next/image';
 import Link from 'next/link';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import { Fragment, ReactElement, useEffect, useMemo, useState } from 'react';
+import toast from 'react-hot-toast';
 import { BsFillPlayCircleFill } from 'react-icons/bs';
+import { FaCheckCircle } from 'react-icons/fa';
+import { FaArrowLeft } from 'react-icons/fa6';
 import { IoDocumentText } from 'react-icons/io5';
 import YouTube, { YouTubePlayer, YouTubeProps } from 'react-youtube';
 import {
@@ -20,7 +22,6 @@ import {
   usePopupConfirmModul,
   useWatchedVideoSubmitById,
 } from '../../../../hooks/mystudy/module/hook';
-import DoneIcon from '../../../../public/images/mystudy/module/done-icon.svg';
 import {
   TModuleContentItem,
   TModuleVideo,
@@ -42,6 +43,7 @@ export const ModuleContentModule = (): ReactElement => {
     [data]
   );
   const queryClient = useQueryClient();
+  const router = useRouter();
 
   const idVideoGroup = useMemo(() => {
     return dataModuleContents?.videos.map((video, i) => {
@@ -174,14 +176,37 @@ export const ModuleContentModule = (): ReactElement => {
                   onStateChange={onPlayerStateChange}
                   iframeClassName="xl:w-[728px] md:w-[728px] xl:h-[398px] lg:h-[508px] w-[350px] h-[240px]"
                 />
-                <div className="shadow-lg rounded-lg p-5 lg:p-10 w-full h-full mt-3 md:mt-6 lg:mt-0">
-                  <h1 className="font-bold text-xl">{videoItem?.title}</h1>
-                  <div className="w-full border-t rounded-lg border-gray-300 my-4"></div>
-                  <p className="text-gray-500">
-                    {!videoItem?.description || videoItem?.description === '-'
-                      ? 'Tidak ada deskripsi'
-                      : videoItem?.description}
-                  </p>
+                <div className="shadow-lg rounded-lg p-5 lg:p-10 w-full h-full mt-3 md:mt-6 lg:mt-0 flex flex-col justify-between">
+                  <div className="">
+                    <h1 className="font-bold text-xl">{videoItem?.title}</h1>
+                    <div className="w-full border-t rounded-lg border-gray-300 my-4"></div>
+                    <p className="text-gray-500">
+                      {!videoItem?.description || videoItem?.description === '-'
+                        ? 'Tidak ada deskripsi'
+                        : videoItem?.description}
+                    </p>
+                  </div>
+                  <div className="w-full flex justify-between mt-6">
+                    <Link
+                      href={`/studi-ku/${subjectId}/${sessionId}`}
+                      className="text-blue-500 hover:text-blue-500/80 cursor-pointer flex items-center gap-x-2 underline"
+                    >
+                      <FaArrowLeft />
+                      Kembali
+                    </Link>
+                    <button
+                      className="bg-blue-base text-white px-4 py-2 rounded-md shadow-sm text-sm"
+                      onClick={() => {
+                        dataModuleContents?.status === 'FINISHED'
+                          ? router.push(
+                              `/studi-ku/${subjectId}/kuis/${sessionId}`
+                            )
+                          : toast.error('Selesaikan modul terlebih dahulu');
+                      }}
+                    >
+                      Lanjutkan Ke Kuis
+                    </button>
+                  </div>
                 </div>
               </div>
             </section>
@@ -189,8 +214,8 @@ export const ModuleContentModule = (): ReactElement => {
               <div className="flex flex-col w-full">
                 <section className="flex flex-col">
                   <h1 className="font-bold text-xl">Video</h1>
-                  <div className="h-[355px] overflow-auto">
-                    <div className="flex flex-col gap-y-2 pt-6 pb-4">
+                  <div className="overflow-auto">
+                    <div className="flex flex-col gap-y-2 pt-6">
                       {idVideoGroup?.map((video, index) => (
                         <button
                           key={index}
@@ -230,10 +255,10 @@ export const ModuleContentModule = (): ReactElement => {
                     </div>
                   </div>
                 </section>
-                <div className="w-full border-t rounded-lg border-gray-300 my-6"></div>
+                <div className="w-full border-t rounded-lg border-gray-300 mt-6 mb-4"></div>
                 <section className="flex flex-col">
                   <h1 className="font-bold text-xl">Dokumen</h1>
-                  <div className="flex flex-col gap-y-4 pt-6 pb-4">
+                  <div className="flex flex-col pt-2">
                     {dataModuleContents.documents.length === 0 ? (
                       <p className="text-gray-500">Tidak ada dokumen</p>
                     ) : (
@@ -257,13 +282,70 @@ export const ModuleContentModule = (): ReactElement => {
                     )}
                   </div>
                 </section>
+                <div className="w-full border-t rounded-lg border-gray-300 mt-6 mb-4"></div>
+                <section className="flex flex-col">
+                  <h1 className="font-bold text-xl">Jurnal</h1>
+                  <div className="flex flex-col pt-2">
+                    {dataModuleContents.journals.length === 0 ? (
+                      <p className="text-gray-500">Tidak ada jurnal</p>
+                    ) : (
+                      <>
+                        {dataModuleContents.journals.map((journal, i) => (
+                          <Link href={journal?.journal_file} target="_blank">
+                            <Button
+                              key={i}
+                              type="button"
+                              className="flex items-center text-gray-400 gap-x-2 w-full py-2 px-3 rounded-md shadow-sm border border-gray-100 hover:bg-gray-100 hover:text-gray-500 text-start"
+                            >
+                              <IoDocumentText
+                                size={36}
+                                className="text-red-base py-1"
+                              />
+                              <p className="text-sm">{journal?.title}</p>
+                            </Button>
+                          </Link>
+                        ))}
+                      </>
+                    )}
+                  </div>
+                </section>
+                <div className="w-full border-t rounded-lg border-gray-300 mt-6 mb-4"></div>
+                <section className="flex flex-col">
+                  <h1 className="font-bold text-xl">Artikel</h1>
+                  <div className="flex flex-col pt-2">
+                    {dataModuleContents.articles.length === 0 ? (
+                      <p className="text-gray-500">Tidak ada artikel</p>
+                    ) : (
+                      <>
+                        {dataModuleContents.articles.map((article, i) => (
+                          <Link href={article?.article_file} target="_blank">
+                            <Button
+                              key={i}
+                              type="button"
+                              className="flex items-center text-gray-400 gap-x-2 w-full py-2 px-3 rounded-md shadow-sm border border-gray-100 hover:bg-gray-100 hover:text-gray-500 text-start"
+                            >
+                              <IoDocumentText
+                                size={36}
+                                className="text-red-base py-1"
+                              />
+                              <p className="text-sm">{article?.title}</p>
+                            </Button>
+                          </Link>
+                        ))}
+                      </>
+                    )}
+                  </div>
+                </section>
               </div>
               <div className="w-fit lg:mt-16 md:mt-10 mt-7 mb-5 mx-auto">
                 {dataModuleContents?.status === 'FINISHED' ? (
-                  <div className="flex gap-2 items-center border border-green-300 bg-green-100 p-3 rounded-lg text-green-700">
-                    <Image src={DoneIcon} alt="done-icon" />
-                    <h3 className="">Kamu sudah menyelesaikan modul ini !</h3>
-                  </div>
+                  <ModuleButton
+                    className="px-3 cursor-default"
+                    color={'green'}
+                    text="Modul Selesai"
+                    size="regular"
+                    icon={<FaCheckCircle size={18} className="text-white" />}
+                  />
                 ) : (
                   <ModuleButton
                     className="px-3"

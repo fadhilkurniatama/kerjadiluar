@@ -45,16 +45,16 @@ export const ModuleButton: FC<ButtonProps> = ({
     noBorder: `bg-transparent text-[#106FA4] disabled:text-[#A3A3A3] ${
       loading && '!text-[#67A5C8]'
     }`,
-    green: `bg-[#3EB449] text-white disabled:bg[#D4D4D4] disabled:text-[#A3A3A3] ${
+    green: `bg-[#3EB449] text-white disabled:bg-[#D4D4D4] disabled:text-[#A3A3A3] ${
       loading && '!bg-[#6AD26A]'
     }`,
-    blue: `bg-[#106FA4] text-white disabled:bg[#D4D4D4] disabled:text-[#A3A3A3] ${
+    blue: `bg-[#106FA4] text-white disabled:bg-[#D4D4D4] disabled:text-[#A3A3A3] ${
       loading && '!bg-[#67A5C8]'
     }`,
-    gray: `bg-[#D4D4D4] text-white disabled:bg[#D4D4D4] disabled:text-[#A3A3A3] ${
+    gray: `bg-[#D4D4D4] text-white disabled:bg-[#D4D4D4] disabled:text-[#A3A3A3] ${
       loading && '!bg-[#67A5C8]'
     }`,
-    yellow: `bg-[#FAB317] text-white disabled:bg[#D4D4D4] disabled:text-[#A3A3A3]${
+    yellow: `bg-[#FAB317] text-white disabled:bg-[#D4D4D4] disabled:text-[#A3A3A3]${
       loading && '!bg-[#FBCB50]'
     }`,
     greenBorder: `bg-transparent text-[#3EB449] border-[#3EB449] border-2 disabled:text-[#A3A3A3] disabled:border-[#A3A3A3] ${
@@ -64,7 +64,8 @@ export const ModuleButton: FC<ButtonProps> = ({
       loading && '!text-[#67A5C8] !border-[#67A5C8]'
     }`,
   };
-  const merged = `flex gap-x-2 rounded justify-center items-center hover:opacity-90 disabled:hover:opacity-100 ${colorClass[color]} ${sizesClass[size]} ${className}`;
+  const merged = `flex gap-x-2 rounded justify-center items-center hover:opacity-90 disabled:hover:opacity-100
+   ${colorClass[color]} ${sizesClass[size]} ${className}`;
 
   return (
     <Fragment>

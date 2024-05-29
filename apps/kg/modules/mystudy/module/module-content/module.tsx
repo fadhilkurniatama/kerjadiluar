@@ -9,8 +9,9 @@ import { useQueryClient } from '@tanstack/react-query';
 import EmptyState from 'apps/kg/components/empty-state';
 import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 import Link from 'next/link';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import { Fragment, ReactElement, useEffect, useMemo, useState } from 'react';
+import toast from 'react-hot-toast';
 import { BsFillPlayCircleFill } from 'react-icons/bs';
 import { FaCheckCircle } from 'react-icons/fa';
 import { FaArrowLeft } from 'react-icons/fa6';
@@ -42,6 +43,7 @@ export const ModuleContentModule = (): ReactElement => {
     [data]
   );
   const queryClient = useQueryClient();
+  const router = useRouter();
 
   const idVideoGroup = useMemo(() => {
     return dataModuleContents?.videos.map((video, i) => {
@@ -192,20 +194,18 @@ export const ModuleContentModule = (): ReactElement => {
                       <FaArrowLeft />
                       Kembali
                     </Link>
-                    <div className="flex gap-x-2">
-                      <ModuleButton
-                        className="px-3"
-                        color={'blue'}
-                        text="Quiz"
-                        size="small"
-                      />
-                      <ModuleButton
-                        className="px-3"
-                        color={'blue'}
-                        text="Tugas"
-                        size="small"
-                      />
-                    </div>
+                    <button
+                      className="bg-blue-base text-white px-4 py-2 rounded-md shadow-sm text-sm"
+                      onClick={() => {
+                        dataModuleContents?.status === 'FINISHED'
+                          ? router.push(
+                              `/studi-ku/${subjectId}/kuis/${sessionId}`
+                            )
+                          : toast.error('Selesaikan modul terlebih dahulu');
+                      }}
+                    >
+                      Lanjutkan Ke Kuis
+                    </button>
                   </div>
                 </div>
               </div>

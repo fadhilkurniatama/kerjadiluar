@@ -8,11 +8,11 @@ import {
 import { useQueryClient } from '@tanstack/react-query';
 import EmptyState from 'apps/kg/components/empty-state';
 import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { Fragment, ReactElement, useEffect, useMemo, useState } from 'react';
 import { BsFillPlayCircleFill } from 'react-icons/bs';
+import { FaCheckCircle } from 'react-icons/fa';
 import { IoDocumentText } from 'react-icons/io5';
 import YouTube, { YouTubePlayer, YouTubeProps } from 'react-youtube';
 import {
@@ -20,7 +20,6 @@ import {
   usePopupConfirmModul,
   useWatchedVideoSubmitById,
 } from '../../../../hooks/mystudy/module/hook';
-import DoneIcon from '../../../../public/images/mystudy/module/done-icon.svg';
 import {
   TModuleContentItem,
   TModuleVideo,
@@ -190,7 +189,7 @@ export const ModuleContentModule = (): ReactElement => {
                 <section className="flex flex-col">
                   <h1 className="font-bold text-xl">Video</h1>
                   <div className="overflow-auto">
-                    <div className="flex flex-col gap-y-2 pt-6 pb-4">
+                    <div className="flex flex-col gap-y-2 pt-6">
                       {idVideoGroup?.map((video, index) => (
                         <button
                           key={index}
@@ -230,10 +229,10 @@ export const ModuleContentModule = (): ReactElement => {
                     </div>
                   </div>
                 </section>
-                <div className="w-full border-t rounded-lg border-gray-300 my-6"></div>
+                <div className="w-full border-t rounded-lg border-gray-300 mt-6 mb-4"></div>
                 <section className="flex flex-col">
                   <h1 className="font-bold text-xl">Dokumen</h1>
-                  <div className="flex flex-col gap-y-4 pt-6 pb-4">
+                  <div className="flex flex-col pt-2">
                     {dataModuleContents.documents.length === 0 ? (
                       <p className="text-gray-500">Tidak ada dokumen</p>
                     ) : (
@@ -257,10 +256,10 @@ export const ModuleContentModule = (): ReactElement => {
                     )}
                   </div>
                 </section>
-                <div className="w-full border-t rounded-lg border-gray-300 my-6"></div>
+                <div className="w-full border-t rounded-lg border-gray-300 mt-6 mb-4"></div>
                 <section className="flex flex-col">
                   <h1 className="font-bold text-xl">Jurnal</h1>
-                  <div className="flex flex-col gap-y-4 pt-6 pb-4">
+                  <div className="flex flex-col pt-2">
                     {dataModuleContents.journals.length === 0 ? (
                       <p className="text-gray-500">Tidak ada jurnal</p>
                     ) : (
@@ -284,11 +283,10 @@ export const ModuleContentModule = (): ReactElement => {
                     )}
                   </div>
                 </section>
-                <div className="w-full border-t rounded-lg border-gray-300 my-6"></div>
-                {/* articles */}
+                <div className="w-full border-t rounded-lg border-gray-300 mt-6 mb-4"></div>
                 <section className="flex flex-col">
                   <h1 className="font-bold text-xl">Artikel</h1>
-                  <div className="flex flex-col gap-y-4 pt-6 pb-4">
+                  <div className="flex flex-col pt-2">
                     {dataModuleContents.articles.length === 0 ? (
                       <p className="text-gray-500">Tidak ada artikel</p>
                     ) : (
@@ -315,10 +313,13 @@ export const ModuleContentModule = (): ReactElement => {
               </div>
               <div className="w-fit lg:mt-16 md:mt-10 mt-7 mb-5 mx-auto">
                 {dataModuleContents?.status === 'FINISHED' ? (
-                  <div className="flex gap-2 items-center border border-green-300 bg-green-100 p-3 rounded-lg text-green-700">
-                    <Image src={DoneIcon} alt="done-icon" />
-                    <h3 className="">Kamu sudah menyelesaikan modul ini !</h3>
-                  </div>
+                  <ModuleButton
+                    className="px-3 cursor-default"
+                    color={'green'}
+                    text="Modul Selesai"
+                    size="regular"
+                    icon={<FaCheckCircle size={18} className="text-white" />}
+                  />
                 ) : (
                   <ModuleButton
                     className="px-3"

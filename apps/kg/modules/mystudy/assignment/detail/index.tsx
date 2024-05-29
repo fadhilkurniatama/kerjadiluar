@@ -270,9 +270,9 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
     },
   ];
 
-  if (!data?.data) return <EmptyState text="Oops! Tugas tidak ditemukan" />;
-
   if (isLoadingGetAssignment) return <LoadingSpinner />;
+
+  if (!data?.data) return <EmptyState text="Oops! Tugas tidak ditemukan" />;
 
   return (
     <div className="bg-neutral-50">

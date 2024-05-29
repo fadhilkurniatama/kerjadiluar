@@ -33,11 +33,11 @@ const PenilaianPengajarModule: React.FC = () => {
     },
   ];
 
+  if (isLoading) return <LoadingSpinner />;
+
   if (!data) {
     <EmptyState text="Oops! Penilaian pengajar tidak ditemukan" />;
   }
-
-  if (isLoading) return <LoadingSpinner />;
 
   return (
     <>

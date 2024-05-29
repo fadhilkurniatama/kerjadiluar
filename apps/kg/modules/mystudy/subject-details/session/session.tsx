@@ -50,7 +50,6 @@ export const SessionSection: FC<{
 
     return isFinished;
   }
-  
 
   const isSessionStarted = () => {
     if (!session.start_at) {
@@ -86,11 +85,9 @@ export const SessionSection: FC<{
             `Anda harus mengerjakan ${lastOnGoingContent.title} pada pertemuan ${lastOnGoingSession.no} terlebih dahulu`
           );
         }
-        return toast.error(
-          `Anda harus menyelesaikan pertemuan ${lastOnGoingSession.no} terlebih dahulu`
-        );
+        return toast.error(`Pertemuan ini belum dibuka`);
       }
-      return toast.error('Pertemuan ini belum dapat diakses');
+      return toast.error('Pertemuan ini belum dibuka');
     }
     setIsOpen(
       isOpen === `Accordion-${session.no}` ? '' : `Accordion-${session.no}`
@@ -149,8 +146,8 @@ export const SessionSection: FC<{
         // disabled={session.is_locked && !isSessionStarted()}
         className={`px-[30px] py-[14px] flex justify-between items-center rounded-lg text-white ${
           session.is_locked || !isSessionStarted()
-          ? 'bg-neutral-500 hover:opacity-90'
-          : 'bg-primary-500 hover:opacity-80 cursor-pointer'
+            ? 'bg-neutral-500 hover:opacity-90'
+            : 'bg-primary-500 hover:opacity-80 cursor-pointer'
         }`}
       >
         <p className="text-lg font-medium text-start">
@@ -158,10 +155,10 @@ export const SessionSection: FC<{
           {'. '} {session.title}
           {session.is_locked && session.start_at
             ? ` - ${new Date(session.start_at).toLocaleDateString('id-ID', {
-              year: 'numeric',
-              month: 'short',
-              day: 'numeric',
-            })}`
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+              })}`
             : ''}
         </p>
         {session.is_locked || !isSessionStarted() ? (

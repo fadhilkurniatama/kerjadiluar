@@ -13,6 +13,7 @@ import { useParams } from 'next/navigation';
 import { Fragment, ReactElement, useEffect, useMemo, useState } from 'react';
 import { BsFillPlayCircleFill } from 'react-icons/bs';
 import { FaCheckCircle } from 'react-icons/fa';
+import { FaArrowLeft } from 'react-icons/fa6';
 import { IoDocumentText } from 'react-icons/io5';
 import YouTube, { YouTubePlayer, YouTubeProps } from 'react-youtube';
 import {
@@ -173,14 +174,39 @@ export const ModuleContentModule = (): ReactElement => {
                   onStateChange={onPlayerStateChange}
                   iframeClassName="xl:w-[728px] md:w-[728px] xl:h-[398px] lg:h-[508px] w-[350px] h-[240px]"
                 />
-                <div className="shadow-lg rounded-lg p-5 lg:p-10 w-full h-full mt-3 md:mt-6 lg:mt-0">
-                  <h1 className="font-bold text-xl">{videoItem?.title}</h1>
-                  <div className="w-full border-t rounded-lg border-gray-300 my-4"></div>
-                  <p className="text-gray-500">
-                    {!videoItem?.description || videoItem?.description === '-'
-                      ? 'Tidak ada deskripsi'
-                      : videoItem?.description}
-                  </p>
+                <div className="shadow-lg rounded-lg p-5 lg:p-10 w-full h-full mt-3 md:mt-6 lg:mt-0 flex flex-col justify-between">
+                  <div className="">
+                    <h1 className="font-bold text-xl">{videoItem?.title}</h1>
+                    <div className="w-full border-t rounded-lg border-gray-300 my-4"></div>
+                    <p className="text-gray-500">
+                      {!videoItem?.description || videoItem?.description === '-'
+                        ? 'Tidak ada deskripsi'
+                        : videoItem?.description}
+                    </p>
+                  </div>
+                  <div className="w-full flex justify-between mt-6">
+                    <Link
+                      href={`/studi-ku/${subjectId}/${sessionId}`}
+                      className="text-blue-500 hover:text-blue-500/80 cursor-pointer flex items-center gap-x-2 underline"
+                    >
+                      <FaArrowLeft />
+                      Kembali
+                    </Link>
+                    <div className="flex gap-x-2">
+                      <ModuleButton
+                        className="px-3"
+                        color={'blue'}
+                        text="Quiz"
+                        size="small"
+                      />
+                      <ModuleButton
+                        className="px-3"
+                        color={'blue'}
+                        text="Tugas"
+                        size="small"
+                      />
+                    </div>
+                  </div>
                 </div>
               </div>
             </section>

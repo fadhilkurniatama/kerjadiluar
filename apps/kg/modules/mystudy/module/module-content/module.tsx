@@ -189,7 +189,7 @@ export const ModuleContentModule = (): ReactElement => {
               <div className="flex flex-col w-full">
                 <section className="flex flex-col">
                   <h1 className="font-bold text-xl">Video</h1>
-                  <div className="h-[355px] overflow-auto">
+                  <div className="overflow-auto">
                     <div className="flex flex-col gap-y-2 pt-6 pb-4">
                       {idVideoGroup?.map((video, index) => (
                         <button
@@ -250,6 +250,61 @@ export const ModuleContentModule = (): ReactElement => {
                                 className="text-red-base py-1"
                               />
                               <p className="text-sm">{doc?.title}</p>
+                            </Button>
+                          </Link>
+                        ))}
+                      </>
+                    )}
+                  </div>
+                </section>
+                <div className="w-full border-t rounded-lg border-gray-300 my-6"></div>
+                <section className="flex flex-col">
+                  <h1 className="font-bold text-xl">Jurnal</h1>
+                  <div className="flex flex-col gap-y-4 pt-6 pb-4">
+                    {dataModuleContents.journals.length === 0 ? (
+                      <p className="text-gray-500">Tidak ada jurnal</p>
+                    ) : (
+                      <>
+                        {dataModuleContents.journals.map((journal, i) => (
+                          <Link href={journal?.journal_file} target="_blank">
+                            <Button
+                              key={i}
+                              type="button"
+                              className="flex items-center text-gray-400 gap-x-2 w-full py-2 px-3 rounded-md shadow-sm border border-gray-100 hover:bg-gray-100 hover:text-gray-500 text-start"
+                            >
+                              <IoDocumentText
+                                size={36}
+                                className="text-red-base py-1"
+                              />
+                              <p className="text-sm">{journal?.title}</p>
+                            </Button>
+                          </Link>
+                        ))}
+                      </>
+                    )}
+                  </div>
+                </section>
+                <div className="w-full border-t rounded-lg border-gray-300 my-6"></div>
+                {/* articles */}
+                <section className="flex flex-col">
+                  <h1 className="font-bold text-xl">Artikel</h1>
+                  <div className="flex flex-col gap-y-4 pt-6 pb-4">
+                    {dataModuleContents.articles.length === 0 ? (
+                      <p className="text-gray-500">Tidak ada artikel</p>
+                    ) : (
+                      <>
+                        {dataModuleContents.articles.map((article, i) => (
+                          <Link href={article?.article_file} target="_blank">
+                            <Button
+                              key={i}
+                              type="button"
+                              className="flex items-center text-gray-400 gap-x-2 w-full py-2 px-3 rounded-md shadow-sm border border-gray-100 hover:bg-gray-100 hover:text-gray-500 text-start"
+                            >
+                              <IoDocumentText
+                                size={36}
+                                className="text-red-base py-1"
+                              />
+                              <p className="text-sm">{article?.title}</p>
                             </Button>
                           </Link>
                         ))}

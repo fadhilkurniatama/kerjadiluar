@@ -116,7 +116,7 @@ export default function DetailBootcampModal({
           <div className="fixed inset-0 bg-black bg-opacity-25" />
         </Transition.Child>
 
-        <div className="fixed inset-0 overflow-y-auto">
+        <div className="fixed inset-0">
           <div className="flex min-h-full items-center justify-center px-4">
             <Transition.Child
               as={Fragment}
@@ -185,7 +185,7 @@ export default function DetailBootcampModal({
                           </div>
                         )}
                       </div>
-                      <p className="text-sm text-gray-500 text-start pt-2 max-h-[180px] overflow-scroll">
+                      <p className="text-sm text-gray-500 text-start pt-2 max-h-[180px]">
                         Klik Detail untuk melihat informasi lebih lanjut
                       </p>
                       <div className="flex items-center gap-2 w-full justify-between pt-4 flex-row">

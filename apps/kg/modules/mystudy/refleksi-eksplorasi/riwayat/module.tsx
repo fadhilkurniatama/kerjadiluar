@@ -39,14 +39,14 @@ export const RiwayatRefleksiEksplorasiModule = () => {
     },
   ];
 
-  if (!data?.data) {
-    return (
-      <EmptyState text="Oops! Riwayat refleksi eksplorasi tidak ditemukan" />
-    );
-  }
-
   if (isLoading || subjectDetailLoading) {
     return <LoadingSpinner />;
+  }
+
+  if (!data?.data) {
+    return (
+      <EmptyState text="Oops! Riwayat refleksi pembelajaran tidak ditemukan" />
+    );
   }
 
   return (

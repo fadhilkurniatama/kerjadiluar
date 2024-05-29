@@ -71,12 +71,12 @@ const RefleksiModule = () => {
     },
   ];
 
-  if (!data) {
-    return <EmptyState text="Oops! Refleksi eksplorasi belum tersedia." />;
-  }
-
   if (isLoading) {
     return <LoadingSpinner />;
+  }
+
+  if (!data) {
+    return <EmptyState text="Oops! Refleksi pembelajaran belum tersedia." />;
   }
 
   return (

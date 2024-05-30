@@ -35,12 +35,12 @@ export const QuizDetailModule = () => {
     },
   ];
 
-  if (!data) {
-    return <EmptyState text="Oops! Kuis tidak ditemukan" />;
-  }
-
   if (isLoading) {
     return <LoadingSpinner />;
+  }
+
+  if (!data) {
+    return <EmptyState text="Oops! Kuis tidak ditemukan" />;
   }
 
   return (

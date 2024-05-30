@@ -7,6 +7,7 @@ import { TQuizData } from 'apps/kg/types/quiz';
 import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 import Link from 'next/link';
 import { useParams, usePathname } from 'next/navigation';
+import { FaArrowLeft } from 'react-icons/fa';
 import { useGetQuizList } from '../../../hooks/mystudy/quiz/hook';
 
 export const QuizModule = () => {
@@ -47,8 +48,8 @@ export const QuizModule = () => {
         items={quizBreadCumbs}
       />
       <div className="max-w-[1440px] mx-auto w-full mt-8 px-8 ">
-        <div className="w-full justify-start md:px-10 lg:px-32 p-2 lg:p-10 mt-4">
-          <div className="flex flex-col gap-y-[18px] text-center">
+        <div className="w-full justify-start md:px-10 lg:px-32 p-2 mt-4">
+          <div className="flex flex-col gap-y-[8px] text-center">
             <h1 className="text-4xl font-bold">
               Kuis Pertemuan {quizList?.detail?.session_no}
             </h1>
@@ -66,6 +67,15 @@ export const QuizModule = () => {
                 />
               </Link>
             ))}
+          </div>
+          <div className="mt-8">
+            <Link
+              href={`/studi-ku/${subjectId}`}
+              className="text-blue-500 hover:text-blue-500/80 cursor-pointer flex items-center gap-x-2 underline"
+            >
+              <FaArrowLeft />
+              Kembali
+            </Link>
           </div>
         </div>
       </div>

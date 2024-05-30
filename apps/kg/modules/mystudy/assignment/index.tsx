@@ -9,6 +9,7 @@ import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 import Link from 'next/link';
 import { useParams, usePathname } from 'next/navigation';
 import { ReactElement } from 'react';
+import { FaArrowLeft } from 'react-icons/fa6';
 
 export const StudyPlanAssigmentModule = (): ReactElement => {
   const pathname = usePathname();
@@ -81,6 +82,15 @@ export const StudyPlanAssigmentModule = (): ReactElement => {
                 />
               </Link>
             ))}
+          </div>
+          <div className="mt-8">
+            <Link
+              href={`/studi-ku/${subjectId}`}
+              className="text-blue-500 hover:text-blue-500/80 cursor-pointer flex items-center gap-x-2 underline"
+            >
+              <FaArrowLeft />
+              Kembali
+            </Link>
           </div>
         </div>
       </div>

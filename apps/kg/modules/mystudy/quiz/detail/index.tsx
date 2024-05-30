@@ -6,6 +6,7 @@ import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useParams, usePathname } from 'next/navigation';
+import { FaArrowLeft } from 'react-icons/fa6';
 import { useGetQuizDescById } from '../../../../hooks/mystudy/quiz/hook';
 import { TQuizDescItem } from '../../../../types/quiz';
 
@@ -158,6 +159,15 @@ export const QuizDetailModule = () => {
                   </button>
                 </Link>
               )}
+              <div className="mt-4">
+                <Link
+                  href={`/studi-ku/${subjectId}/kuis/${sessionId}`}
+                  className="text-blue-500 hover:text-blue-500/80 cursor-pointer flex items-center gap-x-2 underline"
+                >
+                  <FaArrowLeft />
+                  Kembali
+                </Link>
+              </div>
             </div>
           </div>
         </div>

@@ -22,6 +22,7 @@ export interface DataCard {
   is_available?: boolean;
   start_at?: string;
   type?: string;
+  slug?: string;
 }
 
 export const SubjectCard: React.FC<DataCard> = ({
@@ -36,6 +37,7 @@ export const SubjectCard: React.FC<DataCard> = ({
   is_available,
   start_at,
   type,
+  slug,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const { mutate } = useTakeSubjectPlan();
@@ -106,7 +108,10 @@ export const SubjectCard: React.FC<DataCard> = ({
   };
 
   return (
-    <div className="bg-white border border-gray-200 rounded-xl shadow-lg flex flex-col justify-between min-w-[300px] xl:max-w-[300px]">
+    <div
+      id={slug}
+      className="bg-white border border-gray-200 rounded-xl shadow-lg flex flex-col justify-between min-w-[300px] xl:max-w-[300px]"
+    >
       <div className="w-full p-4 relative">
         <Image
           src={thumbnail}

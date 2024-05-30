@@ -4,6 +4,8 @@ import React, { useEffect, useMemo } from 'react';
 import Skeleton from 'react-loading-skeleton';
 import 'react-loading-skeleton/dist/skeleton.css';
 import { useGetFilter } from '../../../hooks/rencana-studi/hooks';
+// eslint-disable-next-line @nx/enforce-module-boundaries
+import { getColorByCategoryAndValue } from '@kampus-gratis/apps/kg/utils/constantStudyPlan';
 
 const Filter = () => {
   const searchParams = useSearchParams();
@@ -24,67 +26,40 @@ const Filter = () => {
 
   const { data, isLoading } = useGetFilter();
 
+  const updateParams = (key: string, value: string | null) => {
+    if (value) {
+      params.set(key, value);
+    } else {
+      params.delete(key);
+    }
+    replace(`${pathName}?${params.toString()}`);
+  };
+
   const onFilterClear = () => {
-    setFilter((prev) => ({
-      ...prev,
+    setFilter({
       faculty_id: null,
       major_id: null,
       semester: null,
       credit: null,
       level: null,
-    }));
-    params.delete('faculty');
-    params.delete('major');
-    params.delete('semester');
-    params.delete('credit');
-    params.delete('level');
-
+    });
+    ['faculty', 'major', 'semester', 'credit', 'level'].forEach((key) =>
+      params.delete(key)
+    );
     replace(`${pathName}?${params.toString()}`);
   };
 
-  const onFilterFaculties = (facultyId: string) => {
-    setFilter((prev) => ({ ...prev, faculty_id: facultyId }));
-    params.set('faculty', filter.faculty_id || '');
-    replace(`${pathName}?${params.toString()}`);
-  };
-
-  const onFilterMajors = (majorId: string) => {
-    setFilter((prev) => ({ ...prev, major_id: majorId }));
-    params.set('major', filter.major_id || '');
-    replace(`${pathName}?${params.toString()}`);
-  };
-
-  const onFilterSemesters = (semester: number) => {
-    setFilter((prev) => ({ ...prev, semester: semester }));
-    params.set('semester', filter.semester?.toString() || '');
-    replace(`${pathName}?${params.toString()}`);
-  };
-
-  const onFilterCredits = (credit: number) => {
-    setFilter((prev) => ({ ...prev, credit: credit }));
-    params.set('credit', filter.credit?.toString() || '');
-    replace(`${pathName}?${params.toString()}`);
-  };
-
-  const onFilterLevels = (level: number) => {
-    setFilter((prev) => ({ ...prev, level: level }));
-    params.set('level', filter.level?.toString() || '');
-    replace(`${pathName}?${params.toString()}`);
-  };
-
-  const onFilterApply = () => {
-    filter.faculty_id && params.set('faculty', filter.faculty_id || '');
-    filter.major_id && params.set('major', filter.major_id || '');
-    filter.semester &&
-      params.set('semester', filter.semester?.toString() || '');
-    filter.credit && params.set('credit', filter.credit?.toString() || '');
-    filter.level && params.set('level', filter.level?.toString() || '');
-    replace(`${pathName}?${params.toString()}`);
+  const onFilterChange = (key: string, value: string | number | null) => {
+    setFilter((prev) => ({ ...prev, [key]: value }));
   };
 
   useEffect(() => {
-    onFilterApply();
-  }, [filter, pathName, params, replace]);
+    updateParams('faculty', filter.faculty_id);
+    updateParams('major', filter.major_id);
+    updateParams('semester', filter.semester?.toString() || null);
+    updateParams('credit', filter.credit?.toString() || null);
+    updateParams('level', filter.level?.toString() || null);
+  }, [filter]);
 
   return (
     <div className="bg-white rounded-lg shadow-md">
@@ -101,13 +76,10 @@ const Filter = () => {
                   type="button"
                   className={`flex px-2 py-3 gap-2 text-sm items-center leading-none rounded-md ${
                     filter.faculty_id === item.id
-                      ? 'bg-blue-base text-white'
+                      ? getColorByCategoryAndValue('faculty', item.name)
                       : 'border border-gray-500 text-gray-500 hover:bg-gray-200'
-                  }
-            ${
-              filter.faculty_id !== item.id && 'border-gray-500 text-gray-500'
-            } `}
-                  onClick={() => onFilterFaculties(item.id)}
+                  }`}
+                  onClick={() => onFilterChange('faculty_id', item.id)}
                 >
                   {item.name}
                 </Button>
@@ -128,11 +100,10 @@ const Filter = () => {
                   type="button"
                   className={`flex px-2 py-3 gap-2 text-sm items-center leading-none rounded-md ${
                     filter.major_id === item.id
-                      ? 'bg-blue-500 text-white'
+                      ? getColorByCategoryAndValue('major', item.name)
                       : 'border border-gray-500 text-gray-500 hover:bg-gray-200'
-                  }
-           ${filter.major_id !== item.id && 'border-gray-500 text-gray-500'} `}
-                  onClick={() => onFilterMajors(item.id)}
+                  }`}
+                  onClick={() => onFilterChange('major_id', item.id)}
                 >
                   {item.name}
                 </Button>
@@ -153,11 +124,10 @@ const Filter = () => {
                   type="button"
                   className={`flex px-2 py-3 gap-2 text-sm items-center leading-none rounded-md ${
                     filter.semester === item
-                      ? 'bg-blue-500 text-white'
+                      ? getColorByCategoryAndValue('semester', item)
                       : 'border border-gray-500 text-gray-500 hover:bg-gray-200'
-                  }
-           ${filter.semester !== item && 'border-gray-500 text-gray-500'} `}
-                  onClick={() => onFilterSemesters(item)}
+                  }`}
+                  onClick={() => onFilterChange('semester', item)}
                 >
                   Semester {item}
                 </Button>
@@ -178,11 +148,10 @@ const Filter = () => {
                   type="button"
                   className={`flex px-2 py-3 gap-2 text-sm items-center leading-none rounded-md ${
                     filter.credit === item
-                      ? 'bg-blue-500 text-white'
+                      ? getColorByCategoryAndValue('credit', item)
                       : 'border border-gray-500 text-gray-500 hover:bg-gray-200'
-                  }
-           ${filter.credit !== item && 'border-gray-500 text-gray-500'} `}
-                  onClick={() => onFilterCredits(item)}
+                  }`}
+                  onClick={() => onFilterChange('credit', item)}
                 >
                   {item} SKS
                 </Button>
@@ -203,11 +172,10 @@ const Filter = () => {
                   type="button"
                   className={`flex px-2 py-3 gap-2 text-sm items-center leading-none rounded-md ${
                     filter.level === item
-                      ? 'bg-blue-500 text-white'
+                      ? getColorByCategoryAndValue('level', item)
                       : 'border border-gray-500 text-gray-500 hover:bg-gray-200'
-                  }
-           ${filter.level !== item && 'border-gray-500 text-gray-500'} `}
-                  onClick={() => onFilterLevels(item)}
+                  }`}
+                  onClick={() => onFilterChange('level', item)}
                 >
                   Tingkatan {item}
                 </Button>
@@ -220,9 +188,7 @@ const Filter = () => {
           <Button
             type="button"
             className="w-full flex px-2 py-3 gap-2 items-center outline-none border border-gray-300 text-gray-500 rounded-md justify-center hover:bg-gray-200"
-            onClick={() => {
-              onFilterClear();
-            }}
+            onClick={onFilterClear}
           >
             Hapus
           </Button>

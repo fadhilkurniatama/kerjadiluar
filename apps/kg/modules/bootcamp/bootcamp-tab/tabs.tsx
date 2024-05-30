@@ -1,5 +1,7 @@
 // eslint-disable-next-line @nx/enforce-module-boundaries
 import { TSubject } from '@kampus-gratis/apps/kg/types/rencana-studi';
+// eslint-disable-next-line @nx/enforce-module-boundaries
+import { getColorByCategoryAndValue } from '@kampus-gratis/apps/kg/utils/constantStudyPlan';
 import Link from 'next/link';
 import { BsGlobe } from 'react-icons/bs';
 import { IoIosBriefcase, IoIosColorPalette } from 'react-icons/io';
@@ -24,37 +26,22 @@ const getIcon = (title: string) => {
   }
 };
 
-const getBackgroundColor = (title: string) => {
-  switch (title) {
-    case 'Bisnis Keberlanjutan':
-      return 'bg-[#587a52] text-[#c1d897]';
-    case 'Pembiayaan dan Optimalisasi Bisnis':
-      return 'bg-[#805b10] text-[#ffea94]';
-    case 'Teknologi Virtual Reality & Game':
-      return 'bg-[#9f3879] text-[#e8cdde]';
-    case 'Teknologi Internet of Things & Cyber Security':
-      return 'bg-[#b0322b] text-[#eccbca]';
-    case 'Teknologi BlockChain, AI & Data Science':
-      return 'bg-[#d05d17] text-[#f4d6c4]';
-    default:
-      return 'bg-[#076cb5] text-[#9ec6e2]';
-  }
-};
-
 const getBackgroundColorReverse = (title: string) => {
   switch (title) {
     case 'Bisnis Keberlanjutan':
-      return 'bg-[#c1d897] text-[#587a52]';
+      return 'bg-white text-[#4caf50]';
     case 'Pembiayaan dan Optimalisasi Bisnis':
-      return 'bg-[#ffea94] text-[#805b10]';
+      return 'bg-white text-[#ff9800]';
     case 'Teknologi Virtual Reality & Game':
-      return 'bg-[#e8cdde] text-[#9f3879]';
+      return 'bg-white text-[#e91e63]';
     case 'Teknologi Internet of Things & Cyber Security':
-      return 'bg-[#eccbca] text-[#b0322b]';
+      return 'bg-white text-[#ff5722]';
+    case 'Desain Digital':
+      return 'bg-white text-[#9c27b0]';
     case 'Teknologi BlockChain, AI & Data Science':
-      return 'bg-[#f4d6c4] text-[#d05d17]';
+      return 'bg-white text-[#3f51b5]';
     default:
-      return 'bg-[#9ec6e2] text-[#076cb5]';
+      return 'bg-white text-[#f44336]';
   }
 };
 
@@ -71,7 +58,7 @@ export function Tabs({
     <li>
       <button
         className={`inline-flex items-center px-4 py-3 rounded-lg w-full shadow-sm
-         ${getBackgroundColor(title)} ${
+         ${getColorByCategoryAndValue('major', title)} ${
           activeTab === title ? 'font-bold underline' : ``
         }`}
         onClick={() => setActiveTab(title)}
@@ -101,7 +88,7 @@ export function TabsContent({
       className={`
     p-6 text-medium rounded-lg w-full h-[430px]
     ${activeTab === title ? 'block' : 'hidden'}
-    ${getBackgroundColor(title)}
+    ${getColorByCategoryAndValue('major', title)}
     `}
     >
       <h3 className="text-lg font-bold mb-2">{title}</h3>

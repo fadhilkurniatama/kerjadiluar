@@ -1,5 +1,6 @@
 import { FaBookOpen, FaCheckCircle } from 'react-icons/fa';
 import { FaPlay } from 'react-icons/fa6';
+import { GrScorecard } from 'react-icons/gr';
 import { IoDocumentText, IoTimerOutline } from 'react-icons/io5';
 import { MdOutlineAccessTimeFilled, MdQuiz } from 'react-icons/md';
 import { PiBookmarksSimpleFill } from 'react-icons/pi';
@@ -14,6 +15,7 @@ export default function CardListSubject({
   type,
   title,
   deadline,
+  grading,
   description,
   submitted,
 }: {
@@ -25,6 +27,7 @@ export default function CardListSubject({
   duration?: string;
   type?: string;
   deadline?: string;
+  grading?: boolean;
   title: string;
   description?: string;
   submitted?: boolean;
@@ -32,7 +35,11 @@ export default function CardListSubject({
   return (
     <div
       className={`flex items-center gap-6 w-full rounded-2xl p-4 border shadow-md transition-all duration-200 group ${
-        submitted ? 'bg-[#d8f3dc]' : 'bg-[#eef2f5] hover:bg-[#f4f7fa]'
+        submitted
+          ? 'bg-[#d8f3dc]'
+          : grading
+          ? 'bg-[#a2d6f9]'
+          : 'bg-[#eef2f5] hover:bg-[#f4f7fa]'
       }`}
     >
       <div
@@ -40,6 +47,8 @@ export default function CardListSubject({
         ${
           submitted
             ? 'bg-[#b7e4c7] text-[#386641]'
+            : grading
+            ? 'bg-[#60b6fb] text-[#112A46]'
             : 'bg-[#DCE2F0] text-[#50586C] group-hover:bg-[#f2f6ff] border'
         }
       `}
@@ -119,6 +128,14 @@ export default function CardListSubject({
       <div className="flex flex-col gap-2">
         <h2 className="font-bold text-lg">{title}</h2>
         <p className="text-gray-600 line-clamp-3">{description}</p>
+        {grading && (
+          <div className="flex items-center gap-2 bg-[#f5cc00] text-[#101820] rounded-full px-3 py-2 w-max text-sm">
+            <div className="rounded-full bg-white p-1 text-[#f5cc00]">
+              <GrScorecard />
+            </div>
+            <p className="font-semibold">Penugasan sedang dinilai</p>
+          </div>
+        )}
       </div>
     </div>
   );

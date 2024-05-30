@@ -63,7 +63,7 @@ export const StudyPlanAssigmentModule = (): ReactElement => {
         <div className="w-full justify-start md:px-10 lg:px-32 p-2 lg:p-10 mt-4">
           <div className="w-full">
             <h3 className="text-center text-lg md:text-xl lg:text-[28px] font-extrabold text-neutral-900">
-              {data?.data?.detail?.subject_name}
+              Penugasan Pertemuan {data?.data?.detail?.session_no}
             </h3>
           </div>
           <div className="flex flex-wrap gap-4 mt-8 justify-center">
@@ -74,6 +74,7 @@ export const StudyPlanAssigmentModule = (): ReactElement => {
                   id={index + 1}
                   description={assignment?.desc}
                   submitted={assignment?.progress?.status === 'FINISHED'}
+                  grading={assignment?.progress?.status === 'GRADING'}
                   duration={assignment?.duration_days + ' Hari'}
                   total_documents={assignment?.documents.length}
                   deadline={assignment?.progress?.deadline}

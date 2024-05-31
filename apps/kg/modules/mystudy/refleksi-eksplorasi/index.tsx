@@ -1,12 +1,13 @@
 'use client';
 
 import { BreadCrumb } from '@kampus-gratis/components/atoms';
+import { useGetSubjectDetailsById } from 'apps/kg/hooks/mystudy/subject-detail/hook';
+import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useParams, usePathname } from 'next/navigation';
+import { FaArrowLeft } from 'react-icons/fa';
 import { BaseLayout } from '../../../components';
-import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
-import { useGetSubjectDetailsById } from 'apps/kg/hooks/mystudy/subject-detail/hook';
 
 const ReflesiEksplorasiModule = () => {
   const pathName = usePathname();
@@ -28,9 +29,9 @@ const ReflesiEksplorasiModule = () => {
   return (
     <BaseLayout>
       <BreadCrumb items={ITEMS} />
-      <main className="w-full max-w-[1440px] mx-auto my-4 max-h-max">
+      <main className="w-full max-w-[1440px] mx-auto my-4 max-h-max md:px-10 2xl:px-0 p-2 ">
         <div className="w-full flex flex-col">
-          <section className="w-full bg-white p-8 rounded-lg">
+          <section className="w-full bg-white px-6 rounded-lg">
             <h1 className="text-3xl font-semibold">Refleksi Pembelajaran</h1>
             <p className="mt-2 text-lg text-gray-500 font-normal">
               Pertemuan 1
@@ -71,6 +72,15 @@ const ReflesiEksplorasiModule = () => {
               </span>
             </div>
           </section>
+          <div className="px-8 xl:px-40">
+            <Link
+              href={`/studi-ku/${subjectId}`}
+              className="text-blue-500 hover:text-blue-500/80 cursor-pointer flex items-center gap-x-2 underline"
+            >
+              <FaArrowLeft />
+              Kembali
+            </Link>
+          </div>
         </div>
       </main>
     </BaseLayout>

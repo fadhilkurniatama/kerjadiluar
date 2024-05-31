@@ -7,8 +7,10 @@ import {
 import { useGetSubjectDetailsById } from 'apps/kg/hooks/mystudy/subject-detail/hook';
 import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useParams, usePathname, useRouter } from 'next/navigation';
 import React from 'react';
+import { FaArrowLeft } from 'react-icons/fa';
 import Content from './assets/content.svg';
 
 const PenilaianPengajarModule: React.FC = () => {
@@ -44,7 +46,7 @@ const PenilaianPengajarModule: React.FC = () => {
       <BreadCrumb items={penilaianPengajarBreadcrumb} />
       <div className=" w-full max-w-[1440px] mx-auto min-h-(calc(100vh-192px)) px-6 md:px-14 lg:px-16 2xl:px-0">
         <div className="space-y-5">
-          <div className="bg-white py-[32px] rounded mt-5">
+          <div className="bg-white rounded mt-5">
             <h1 className="text-2xl font-semibold">Penilaian Pengajar</h1>
           </div>
           <div className=" bg-white py-2 rounded">
@@ -74,6 +76,15 @@ const PenilaianPengajarModule: React.FC = () => {
                 >
                   Mulai
                 </Button>
+              </div>
+              <div className=" w-full pt-2 flex justify-center">
+                <Link
+                  href={`/studi-ku/${subjectId}`}
+                  className="text-primary-500 hover:text-primary-500/80 cursor-pointer flex items-center gap-x-2 py-2 border border-primary-500 rounded-md w-[300px] justify-center"
+                >
+                  <FaArrowLeft />
+                  Kembali
+                </Link>
               </div>
             </div>
           </div>

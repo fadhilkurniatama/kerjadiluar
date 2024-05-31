@@ -9,6 +9,7 @@ import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 import Link from 'next/link';
 import { useParams, usePathname } from 'next/navigation';
 import { ReactElement } from 'react';
+import { FaArrowLeft } from 'react-icons/fa6';
 
 export const StudyPlanAssigmentModule = (): ReactElement => {
   const pathname = usePathname();
@@ -63,7 +64,7 @@ export const StudyPlanAssigmentModule = (): ReactElement => {
         <div className="w-full justify-start md:px-10 lg:px-32 p-2 lg:p-10 mt-4">
           <div className="w-full">
             <h3 className="text-center text-lg md:text-xl lg:text-[28px] font-extrabold text-neutral-900">
-              {data?.data?.detail?.subject_name}
+              Penugasan Pertemuan {data?.data?.detail?.session_no}
             </h3>
           </div>
           <div className="flex flex-wrap gap-4 mt-8 justify-center">
@@ -74,12 +75,22 @@ export const StudyPlanAssigmentModule = (): ReactElement => {
                   id={index + 1}
                   description={assignment?.desc}
                   submitted={assignment?.progress?.status === 'FINISHED'}
+                  grading={assignment?.progress?.status === 'GRADING'}
                   duration={assignment?.duration_days + ' Hari'}
                   total_documents={assignment?.documents.length}
                   deadline={assignment?.progress?.deadline}
                 />
               </Link>
             ))}
+          </div>
+          <div className="mt-8">
+            <Link
+              href={`/studi-ku/${subjectId}`}
+              className="text-blue-500 hover:text-blue-500/80 cursor-pointer flex items-center gap-x-2 underline"
+            >
+              <FaArrowLeft />
+              Kembali
+            </Link>
           </div>
         </div>
       </div>

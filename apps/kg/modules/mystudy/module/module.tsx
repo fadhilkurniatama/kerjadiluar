@@ -6,6 +6,7 @@ import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 import Link from 'next/link';
 import { useParams, usePathname } from 'next/navigation';
 import { ReactElement } from 'react';
+import { FaArrowLeft } from 'react-icons/fa';
 import { useGetModuleById } from '../../../hooks/mystudy/module/hook';
 import {
   TModuleContentDetail,
@@ -51,7 +52,7 @@ export const ModuleMyStudyModule = (): ReactElement => {
         <div className="w-full justify-start p-2 md:px-10 mt-4">
           <div className="w-full">
             <h3 className="text-center text-lg md:text-xl lg:text-[28px] font-extrabold text-neutral-900">
-              {dataDetail?.subject_name}
+              Modul Pertemuan {dataDetail?.session_no}
             </h3>
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-8">
@@ -60,6 +61,15 @@ export const ModuleMyStudyModule = (): ReactElement => {
                 <CardListSubject {...module} id={index + 1} />
               </Link>
             ))}
+          </div>
+          <div className="mt-8">
+            <Link
+              href={`/studi-ku/${subjectId}`}
+              className="text-blue-500 hover:text-blue-500/80 cursor-pointer flex items-center gap-x-2 underline"
+            >
+              <FaArrowLeft />
+              Kembali
+            </Link>
           </div>
         </div>
       </div>

@@ -214,7 +214,7 @@ export const ModuleContentModule = (): ReactElement => {
               <div className="flex flex-col w-full">
                 <section className="flex flex-col">
                   <h1 className="font-bold text-xl">Video</h1>
-                  <div className="overflow-auto">
+                  <div className="overflow-auto max-h-[300px]">
                     <div className="flex flex-col gap-y-2 pt-6">
                       {idVideoGroup?.map((video, index) => (
                         <button

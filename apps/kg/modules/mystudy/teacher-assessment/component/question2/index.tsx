@@ -244,7 +244,7 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
 
   return (
     <>
-      {currentQuestion ? (
+      {!currentQuestion ? (
         <div className="flex flex-col space-y-10 h-[200px] pt-10 place-items-center w-full">
           <p className="text-2xl">Kamu Sudah Menjawab Penilaian Ini</p>
           <button

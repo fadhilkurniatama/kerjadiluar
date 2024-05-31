@@ -3,7 +3,7 @@ import { LoadingButton, PopupModal } from '@kampus-gratis/components/molecules';
 import { useParams, useRouter } from 'next/navigation';
 import React, { useState } from 'react';
 import { toast } from 'react-hot-toast';
-import { IoChevronBackSharp } from 'react-icons/io5';
+import { FaArrowLeft, FaRegCircle, FaRegCircleCheck } from 'react-icons/fa6';
 import usePostAssessment from '../../../../../hooks/mystudy/teacher-assesment/post-assessment/hook';
 
 interface Question {
@@ -120,9 +120,27 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
         {currentQuestion.type === 'OPTION' && (
           <div>
             <h3 className="text-sm text-slate-500">*Pilih salah satu</h3>
-            {currentQuestion.answers.map((option) => (
-              <div key={option}>
-                <div className="flex space-x-5 border-2 my-4 px-3 py-2 rounded">
+            <div className="flex flex-col md:flex-row gap-2 mt-4">
+              {currentQuestion.answers.map((option) => (
+                <label
+                  htmlFor={`${currentQuestion.id}-${option}`}
+                  key={option}
+                  className={`
+                  w-full cursor-pointer flex space-x-5 px-4 py-3 rounded-lg transition items-center gap-2 group
+                  ${
+                    answers.find(
+                      (ans) => ans.question_id === currentQuestion.id
+                    )?.answer === option.toString()
+                      ? 'bg-primary-400 text-white border-primary-400'
+                      : 'border-primary-400 hover:bg-primary-400 hover:text-white hover:border-primary-400 text-primary-400 bg-[#e2f2fc]'
+                  }`}
+                >
+                  {answers.find((ans) => ans.question_id === currentQuestion.id)
+                    ?.answer === option.toString() ? (
+                    <FaRegCircleCheck className="text-white" />
+                  ) : (
+                    <FaRegCircle className="text-primary-400 group-hover:text-white" />
+                  )}
                   <input
                     type="radio"
                     id={`${currentQuestion.id}-${option}`}
@@ -134,24 +152,20 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
                         (ans) => ans.question_id === currentQuestion.id
                       )?.answer === option.toString()
                     }
+                    className="hidden peer"
                   />
-                  <label
-                    htmlFor={`${currentQuestion.id}-${option}`}
-                    className="w-full cursor-pointer"
-                  >
-                    {option === 1
-                      ? 'Sangat Baik'
-                      : option === 2
-                      ? 'Baik'
-                      : option === 3
-                      ? 'Biasa Saja'
-                      : option === 4
-                      ? 'Tidak Baik'
-                      : 'Sangat Tidak Baik'}
-                  </label>
-                </div>
-              </div>
-            ))}
+                  {option === 1
+                    ? 'Sangat Baik'
+                    : option === 2
+                    ? 'Baik'
+                    : option === 3
+                    ? 'Biasa Saja'
+                    : option === 4
+                    ? 'Tidak Baik'
+                    : 'Sangat Tidak Baik'}
+                </label>
+              ))}
+            </div>
           </div>
         )}
         {currentQuestion.type === 'SCORE' && (
@@ -242,14 +256,14 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
       {currentQuestion ? (
         <div>
           {renderQuestion()}
-          <div className="flex place-items-center justify-between">
+          <div className="flex place-items-center justify-between mt-4">
             <button
               onClick={handlePrev}
-              className={`text-blue-500 flex space-x-3 place-items-center border border-blue-500 rounded-md px-4 py-2 ${
+              className={`text-primary-500 flex space-x-3 place-items-center border border-primary-500 rounded-lg px-4 py-1.5 ${
                 currentQuestionIndex === 0 ? 'invisible' : 'visible'
               }`}
             >
-              <IoChevronBackSharp />
+              <FaArrowLeft />
               <p>Kembali</p>
             </button>
             <button
@@ -258,7 +272,7 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
                   ? handleFinish
                   : handleNext
               }
-              className="bg-blue-base hover:bg-blue-base/80 text-white px-5 py-2 border rounded-md"
+              className="bg-blue-base hover:bg-blue-base/80 text-white px-5 py-2 border rounded-lg"
             >
               {currentQuestionIndex === questions.length - 1
                 ? 'Kirim Penilaian'

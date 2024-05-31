@@ -52,7 +52,7 @@ export const ModuleMyStudyModule = (): ReactElement => {
         <div className="w-full justify-start p-2 md:px-10 mt-4">
           <div className="w-full">
             <h3 className="text-center text-lg md:text-xl lg:text-[28px] font-extrabold text-neutral-900">
-              {dataDetail?.subject_name}
+              Modul Pertemuan {dataDetail?.session_no}
             </h3>
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-8">

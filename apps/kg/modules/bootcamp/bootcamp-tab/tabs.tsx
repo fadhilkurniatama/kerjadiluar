@@ -1,7 +1,7 @@
 // eslint-disable-next-line @nx/enforce-module-boundaries
 import { TSubject } from '@kampus-gratis/apps/kg/types/rencana-studi';
 // eslint-disable-next-line @nx/enforce-module-boundaries
-import { getColorByCategoryAndValue } from '@kampus-gratis/apps/kg/utils/constantStudyPlan';
+import { getColorByCategoryAndValue } from '../../../../../apps/kg/utils/constantStudyPlan';
 import Link from 'next/link';
 import { BsGlobe } from 'react-icons/bs';
 import { IoIosBriefcase, IoIosColorPalette } from 'react-icons/io';
@@ -23,6 +23,25 @@ const getIcon = (title: string) => {
       return <IoIosColorPalette className="text-2xl me-2" />;
     default:
       return <LuBrainCircuit className="text-2xl me-2" />;
+  }
+};
+
+const getBackgroundColor = (title: string) => {
+  switch (title) {
+    case 'Bisnis Keberlanjutan':
+      return 'text-white bg-[#4caf50]';
+    case 'Pembiayaan dan Optimalisasi Bisnis':
+      return 'text-white bg-[#ff9800]';
+    case 'Teknologi Virtual Reality & Game':
+      return 'text-white bg-[#e91e63]';
+    case 'Teknologi Internet of Things & Cyber Security':
+      return 'text-white bg-[#ff5722]';
+    case 'Desain Digital':
+      return 'text-white bg-[#9c27b0]';
+    case 'Teknologi BlockChain, AI & Data Science':
+      return 'text-white bg-[#3f51b5]';
+    default:
+      return 'text-white bg-[#f44336]';
   }
 };
 
@@ -58,7 +77,7 @@ export function Tabs({
     <li>
       <button
         className={`inline-flex items-center px-4 py-3 rounded-lg w-full shadow-sm
-         ${getColorByCategoryAndValue('major', title)} ${
+        ${getBackgroundColor(title)} ${
           activeTab === title ? 'font-bold underline' : ``
         }`}
         onClick={() => setActiveTab(title)}
@@ -88,7 +107,7 @@ export function TabsContent({
       className={`
     p-6 text-medium rounded-lg w-full h-[430px]
     ${activeTab === title ? 'block' : 'hidden'}
-    ${getColorByCategoryAndValue('major', title)}
+    ${getBackgroundColor(title)}
     `}
     >
       <h3 className="text-lg font-bold mb-2">{title}</h3>

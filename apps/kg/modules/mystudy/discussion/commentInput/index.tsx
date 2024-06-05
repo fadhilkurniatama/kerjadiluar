@@ -158,9 +158,8 @@ export const CommentInput: FC<TCommentInputProps> = ({
               control={control}
               render={({ field }) => (
                 <div className="w-full px-2 text-xs bg-transparent outline-none bg-neutral-100 text-neutral-700 md:text-sm z-50">
-                  <input
+                  <textarea
                     {...field}
-                    type="text"
                     className="w-full px-2 text-xs bg-transparent outline-none bg-neutral-100 text-neutral-700 md:text-sm z-50"
                     placeholder="Ketikan Balasan Disini"
                   />
@@ -177,7 +176,6 @@ export const CommentInput: FC<TCommentInputProps> = ({
               <Button
                 disabled={!isValid}
                 type="button"
-                //   type="submit"
                 className="flex items-center justify-center text-sm font-bold transition-colors duration-300 ease-in-out hover:opacity-75 z-50"
                 onClick={() => {
                   setSelectedPosId(id);

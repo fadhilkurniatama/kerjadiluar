@@ -45,8 +45,6 @@ export const DiskusiStudikuModule = () => {
   const { data: dataSubject } = useGetSubjectDetailsById(subjectId as string);
   const [isOptionOpen, setOptionOpen] = useRecoilState(isModalOpen);
   const [getSelectedOption] = useRecoilState(selectedOption);
-  const router = useRouter();
-  const [pathname, setPathname] = useState(usePathname());
   const [selectedPertemuan, setSelectedPertemuan] = useState<string>(
     sessionId as string
   );
@@ -57,11 +55,15 @@ export const DiskusiStudikuModule = () => {
 
   const listDiscussionData = data?.data?.discussions;
 
-  const handlePertemuanSelect = (sessionID: string) => {
-    const currentUrl = pathname;
-    const updatedUrl = currentUrl.replace(sessionId as string, sessionID);
-    setPathname(updatedUrl);
-    router.push(updatedUrl);
+  const [openCommentStates, setOpenCommentStates] = useState<{
+    [key: string]: boolean;
+  }>({});
+
+  const handleToggleComment = (discussionId: string) => {
+    setOpenCommentStates((prevState) => ({
+      ...prevState,
+      [discussionId]: !prevState[discussionId],
+    }));
   };
 
   const DiskusiStudikuBreadcrumb = [
@@ -80,33 +82,12 @@ export const DiskusiStudikuModule = () => {
     <>
       <BreadCrumb items={DiskusiStudikuBreadcrumb} bgColor="bg-neutral-50" />
       <div className="mx-auto md:flex-nowrap flex-wrap py-8 lg:py-14 w-full max-w-[1440px] flex  h-full md:min-h-[calc(100vh-192px)] justify-around ">
-        <div className="flex flex-col rounded-md gap-3 min-w-[300px] md:w-[30%] w-full bg-neutral-50 p-5 h-fit md:min-h-[100vh]">
-          {dataSubject?.data?.sessions?.map((session: any, index: number) => (
-            <div
-              key={session.id}
-              className={`px-4 py-3 flex justify-between items-center rounded-md ${
-                session.is_locked === false
-                  ? 'bg-neutral-100 hover:bg-neutral-200 cursor-pointer'
-                  : 'bg-neutral-50 text-neutral-400 cursor-not-allowed'
-              } ${
-                session.id === selectedPertemuan && '!bg-blue-base text-white'
-              }`}
-              onClick={() => {
-                handlePertemuanSelect(session.id);
-                setSelectedPertemuan(session.id);
-              }}
-            >
-              <p>Pertemuan {index + 1}</p>
-              {session.is_locked === true && (
-                <BiSolidLock className="text-neutral-400" size={20} />
-              )}
-            </div>
-          ))}
-        </div>
-        <div className=" flex w-full md:w-[60%] rounded-md">
+        <div className=" flex w-full md:w-full rounded-md">
           {listDiscussionData && listDiscussionData?.length > 0 ? (
             <div className="w-full bg-neutral-50 px-5">
               {listDiscussionData?.map((discussion, index) => {
+                const isCommentOpen = openCommentStates[discussion.id] ?? false;
+
                 return (
                   <div
                     key={index}
@@ -119,9 +100,7 @@ export const DiskusiStudikuModule = () => {
                       imgSource={discussion.images}
                       countLikes={discussion.likes}
                       time={discussion.time_elapsed}
-                      // time={`${daysAgo(discussion.created_at)} Hari yang lalu`}
                       userName={discussion.author.full_name}
-                      // title={discussion.title}
                       text={discussion.content}
                       id={discussion.id}
                       session="Pertemuan 1"
@@ -133,15 +112,21 @@ export const DiskusiStudikuModule = () => {
                       commentId=""
                     >
                       <section>
-                        <span className="mb-3 text-sm font-bold text-[#106FA4] mx-2">
+                        <span
+                          className="mb-3 text-sm font-bold text-[#106FA4] m-3 justify-center text-center items-center flex"
+                          onClick={() => handleToggleComment(discussion.id)}
+                          style={{ cursor: 'pointer' }}
+                        >
                           {discussion?.comments} balasan
                         </span>
-                        <CommentSection
-                          subject_id={subjectId as string}
-                          session_id={selectedPertemuan}
-                          discussion_id={discussion.id}
-                          key={index}
-                        />
+                        {isCommentOpen && (
+                          <CommentSection
+                            subject_id={subjectId as string}
+                            session_id={selectedPertemuan}
+                            discussion_id={discussion.id}
+                            key={index}
+                          />
+                        )}
                       </section>
                     </DiscussionCard>
                   </div>

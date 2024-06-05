@@ -91,7 +91,9 @@ export const CommentSection: FC<TCommentProps> = ({
 
   if (isLoading)
     return (
-      <div className="text-blue-base flex justify-center my-5">Memuat...</div>
+      <div className="text-blue-base flex justify-center my-5">
+        <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-gray-900"></div>
+      </div>
     );
 
   return (

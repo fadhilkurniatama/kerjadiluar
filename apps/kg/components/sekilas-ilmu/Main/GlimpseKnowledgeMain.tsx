@@ -72,15 +72,6 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
     router.push(`/sekilas-ilmu?page=${page}`);
   };
 
-  // const handleSubmit = (e: any) => {
-  //   console.log("submit");
-  // ;
-  //   setSearchQuery(searchArticle);
-  //   refetchFavorite();
-  //   router.push(`/sekilas-ilmu?page=1`);
-  //   e.preventDefault();
-  // };
-
   const handleArticle = (e: any) => {
     setSearchArticle(e.target.value);
     refetchArticle();
@@ -118,7 +109,6 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
 
   if (pathname === '/sekilas-ilmu') {
     if (isLoadingArticle) {
-      // Data is still loading
       return <LoadingSpinner />;
     }
     return (

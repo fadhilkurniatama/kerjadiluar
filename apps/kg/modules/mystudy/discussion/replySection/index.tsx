@@ -26,7 +26,7 @@ export const ReplySection: FC<TReplyProps> = ({
   const { data, isLoading, fetchNextPage, hasNextPage, isFetchingNextPage } =
     useInfiniteQuery({
       queryKey: [
-        'get-comments',
+        'get-replies',
         subject_id,
         session_id,
         discussion_id,

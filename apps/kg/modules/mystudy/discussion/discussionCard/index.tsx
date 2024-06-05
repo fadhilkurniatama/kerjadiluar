@@ -35,67 +35,78 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
   commentId,
 }) => {
   const queryClient = useQueryClient();
-  const { mutate, isSuccess } = useLikeDiscussion(id as string);
-  const { mutate: mutateLikeComment, isSuccess: isSuccessLikeComment } =
-    useLikeComment(id as string);
-  const { mutate: mutateLikeReply, isSuccess: isSuccessLikeReply } =
-    useLikeReply(id as string);
+  const { mutate, isSuccess, isLoading } = useLikeDiscussion(id as string);
+  const {
+    mutate: mutateLikeComment,
+    isSuccess: isSuccessLikeComment,
+    isLoading: isLoadingLikeComment,
+  } = useLikeComment(id as string);
+  const {
+    mutate: mutateLikeReply,
+    isSuccess: isSuccessLikeReply,
+    isLoading: isLoadingLikeReply,
+  } = useLikeReply(id as string);
+
   const [isCommentOpen, setCommentOpen] = useState(false);
+  const [temporaryCountLikes, setTemporaryCountLikes] = useState(countLikes);
+  const [temporaryIsLiked, setTemporaryIsLiked] = useState(isLiked);
 
   const handleSubmit = async () => {
-    type === 'post'
-      ? await mutate({
-          onSuccess: () => {
-            queryClient.invalidateQueries([
-              'get-discussion-by-session',
-              subjectId,
-              sessionId,
-            ]);
-          },
-        })
-      : type === 'comment'
-      ? await mutateLikeComment({
-          onSuccess: () => {
-            queryClient.invalidateQueries([
-              'get-sessions-discussions-comments-by-id',
-              subjectId,
-              sessionId,
-              discussionId,
-            ]);
-          },
-        })
-      : await mutateLikeReply({
-          onSuccess: () => {
-            queryClient.invalidateQueries([
-              'get-sessions-discussions-replies-by-id',
-              subjectId,
-              sessionId,
-              commentId,
-            ]);
-          },
-        });
+    // Update temporary states
+    setTemporaryIsLiked(!temporaryIsLiked);
+    setTemporaryCountLikes(
+      temporaryIsLiked ? temporaryCountLikes - 1 : temporaryCountLikes + 1
+    );
+
+    if (type === 'post') {
+      await mutate({
+        onSuccess: () => {
+          queryClient.invalidateQueries([
+            'get-discussion-by-session',
+            subjectId,
+            sessionId,
+          ]);
+        },
+      });
+    } else if (type === 'comment') {
+      await mutateLikeComment({
+        onSuccess: () => {
+          queryClient.invalidateQueries([
+            'get-comments',
+            subjectId,
+            sessionId,
+            discussionId,
+          ]);
+        },
+      });
+    } else {
+      await mutateLikeReply({
+        onSuccess: () => {
+          queryClient.invalidateQueries([
+            'get-replies',
+            subjectId,
+            sessionId,
+            commentId,
+          ]);
+        },
+      });
+    }
   };
 
-  if (isSuccess) {
+  if (isSuccess || isSuccessLikeComment || isSuccessLikeReply) {
     queryClient.invalidateQueries([
       'get-discussion-by-session',
       subjectId,
       sessionId,
     ]);
-  }
-
-  if (isSuccessLikeComment) {
     queryClient.invalidateQueries([
-      'get-sessions-discussions-comments-by-id',
+      'get-comments',
       subjectId,
       sessionId,
       discussionId,
     ]);
-  }
-
-  if (isSuccessLikeReply) {
     queryClient.invalidateQueries([
-      'get-sessions-discussions-replies-by-id',
+      'get-replies',
       subjectId,
       sessionId,
       discussionId,
@@ -118,7 +129,7 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
                 alt={'user avatar'}
                 width={36}
                 height={36}
-                className="bg-white h-9 w-9  flex text-neutral-600 items-center justify-center font-[700] object-cover bg-center rounded-full"
+                className="bg-white h-9 w-9 flex text-neutral-600 items-center justify-center font-[700] object-cover bg-center rounded-full"
               />
             ) : (
               <Avatar
@@ -151,13 +162,15 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
               type={type}
             />
           )}
-          {(type === 'comment' || type === 'reply') && hasImage && (
-            <ImagePreview
-              imgSource={imgSource.url}
-              alt={`imageby${userName}`}
-              type={type}
-            />
-          )}
+          {(type === 'comment' || type === 'reply') &&
+            hasImage &&
+            !Array.isArray(imgSource) && (
+              <ImagePreview
+                imgSource={[imgSource.url]}
+                alt={`imageby${userName}`}
+                type={type}
+              />
+            )}
           {title && (
             <h1 className="mb-3 text-sm font-bold md:text-base">{title}</h1>
           )}
@@ -170,8 +183,10 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
               className="flex items-center gap-2 text-[#106FA4] cursor-pointer z-40"
               onClick={handleSubmit}
             >
-              {isLiked ? <AiFillLike /> : <AiOutlineLike />}
-              <h1 className="text-xs md:text-sm ">{countLikes} Disukai</h1>
+              {temporaryIsLiked ? <AiFillLike /> : <AiOutlineLike />}
+              <h1 className="text-xs md:text-sm ">
+                {temporaryCountLikes} Disukai
+              </h1>
             </div>
             {type !== 'reply' && (
               <div

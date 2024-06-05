@@ -108,7 +108,7 @@ export const CommentInput: FC<TCommentInputProps> = ({
         ? mutate(tempData, {
             onSuccess: () => {
               queryClient.invalidateQueries([
-                'get-sessions-discussions-comments-by-id',
+                'get-comments',
                 subject_id,
                 session_id,
                 discussion_id,
@@ -126,7 +126,7 @@ export const CommentInput: FC<TCommentInputProps> = ({
         : mutateReply(tempData, {
             onSuccess: () => {
               queryClient.invalidateQueries([
-                'get-sessions-discussions-replies-by-id',
+                'get-replies',
                 subject_id,
                 session_id,
                 discussion_id,

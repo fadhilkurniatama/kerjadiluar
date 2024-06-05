@@ -66,7 +66,7 @@ export const DeleteConfirmationModal: FC<TDeleteConfirmationProps> = ({
       {
         onSuccess: () => {
           queryClient.invalidateQueries([
-            'get-sessions-discussions-comments-by-id',
+            'get-comments',
             subject_id,
             session_id,
             getSelectedDiscussionId,
@@ -90,7 +90,7 @@ export const DeleteConfirmationModal: FC<TDeleteConfirmationProps> = ({
       {
         onSuccess: () => {
           queryClient.invalidateQueries([
-            'get-sessions-discussions-replies-by-id',
+            'get-replies',
             subject_id,
             session_id,
             getSelectedDiscussionId,

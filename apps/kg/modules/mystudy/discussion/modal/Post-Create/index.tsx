@@ -83,7 +83,7 @@ export const PostCreateModal: FC = (): ReactElement => {
     try {
       mutate(formData as unknown as TDiscussionPayload, {
         onSuccess: () => {
-          queryClient.invalidateQueries(['get-all-discussion']);
+          queryClient.invalidateQueries(['get-comments']);
           setOptionOpen(false);
           toast.success('Berhasil Membuat Diskusi');
           reset();

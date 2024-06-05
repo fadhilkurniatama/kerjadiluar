@@ -105,7 +105,8 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
                     key={item as any}
                     className="text-[12px] bg-[#E3FBDA] font-semibold px-3 py-0.5 rounded-md "
                   >
-                    #{item.toString()}
+                    {item.toString().charAt(0).toUpperCase() +
+                      item.toString().slice(1).toLowerCase()}
                   </p>
                 ))}
               </div>

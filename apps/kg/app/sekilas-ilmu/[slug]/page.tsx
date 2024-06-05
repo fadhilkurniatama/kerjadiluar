@@ -1,10 +1,10 @@
+import { ReactElement } from 'react';
 import { Metadata } from 'next';
+import { ErrorBoundary } from 'react-error-boundary';
 import FooterCredit from '../../../components/footer/footer-credit/footer-credit';
 import { BaseLayout } from '../../../components/layouts/base';
 import { DetailSekilasIlmuModule } from '../../../modules/sekilas-ilmu/detail/module';
-import { ReactElement } from 'react';
 import { articleDetailGetRequest } from '../../../hooks/article/request';
-import { ErrorBoundary } from 'react-error-boundary';
 import { ErrorArticle } from '../../../modules/sekilas-ilmu/detail/error';
 
 type Props = {
@@ -22,12 +22,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       };
 
     return {
-      title: params.slug,
+      title: response?.data?.title,
       openGraph: {
         images: response?.data?.thumbnail,
       },
       alternates: {
-        canonical: `/sekila-ilmu/${params.slug}`,
+        canonical: `/sekilas-ilmu/${params.slug}`,
       },
     };
   } catch (error) {

@@ -45,7 +45,6 @@ export const RelatedGlimpseKnowledgeCard: FC<any> = ({
                     key={item as any}
                     className="text-[12px] text-neutral-800 bg-secondary-blue-100 font-semibold px-1 rounded-md"
                   >
-                    #{' '}
                     {item.toString().length > 15
                       ? item.toString().substring(0, 15) + '...'
                       : item.toString()}

@@ -108,7 +108,7 @@ export const DraggableImageInput = <T extends FieldValues>(
       ))}
       {field.value === undefined && (
         <div
-          className={`flex flex-col items-center w-full px-4 py-6 bg-[#F5F5F5] dark:bg-transparent rounded-lg hover:text-white ${props.labelStyle}`}
+          className={`flex flex-col items-center w-full bg-[#F5F5F5] dark:bg-transparent rounded-lg hover:text-white ${props.labelStyle}`}
         >
           <IconFile />
           <span className="mt-2 text-xs md:text-sm lg:text-sm text-center text-black font-semibold dark:text-white">

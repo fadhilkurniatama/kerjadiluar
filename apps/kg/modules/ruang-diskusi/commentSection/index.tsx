@@ -62,39 +62,6 @@ export const CommentSection: FC<TCommentProps> = ({ id }): ReactElement => {
                 {comment?.replies} balasan
               </h1>
               <ReplySection id={id} comment_id={comment.id} key={index} />
-
-              {/* <ReplySection data={comment.comment_replies} /> */}
-              {/* {comment.comment_replies.map((reply, index) => (
-                <div
-                  key={`reply-${index}`}
-                  className="pl-6 mb-10 md:pl-8 lg:pl-14"
-                >
-
-                  <DiscussionCard
-                    avatar={reply.author.avatar}
-                    hasImage={reply.image ? true : false}
-                    countLikes={reply.likes}
-                    // time={reply.time_elapsed}
-                    discussionId={id}
-                    id={reply.id}
-                    isLiked={reply.isLiked}
-                    time={`${daysAgo(reply.created_at)} Hari yang lalu`}
-                    type="reply"
-                    userName={reply.author.full_name}
-                    text={reply.content}
-                    imgSource={reply.image}
-                    option={
-                      <DiscussionPostOption
-                        type="reply"
-                        author_id={reply.user_id}
-                        id={reply.id}
-                        discussion_id={id}
-                        comment_id={comment.id}
-                      />
-                    }
-                  ></DiscussionCard>
-                </div>
-              ))} */}
             </DiscussionCard>
           </section>
         );

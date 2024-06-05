@@ -4,8 +4,7 @@ export const StudiKuBreadCumbs = [
         link: '/beranda',
     },
     {
-        name: 'Studi-ku',
+        name: 'Studi-Ku',
         link: '/studi-ku',
     },
-    ];
-  
+];

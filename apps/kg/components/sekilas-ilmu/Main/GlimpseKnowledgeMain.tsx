@@ -19,12 +19,12 @@ import {
   redirect,
 } from 'next/navigation';
 import { AiOutlineSearch } from 'react-icons/ai';
-import { useSession } from 'next-auth/react';
+// import { useSession } from 'next-auth/react';
 import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { ScrollTopFunction } from '../../../app/utils/scrollTopFunction';
-import { useRecoilState } from 'recoil';
-import { articleSlugState } from '../../../recoil/atoms/article';
-import { TArticleItem } from '../../../types/articles';
+// import { useRecoilState } from 'recoil';
+// import { articleSlugState } from '../../../recoil/atoms/article';
+// import { TArticleItem } from '../../../types/articles';
 
 export const GlimpseKnowledgeMain: FC = (): ReactElement => {
   // const { data: session, status } = useSession();
@@ -32,7 +32,7 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
   // const [articleSlug, setArticleSlug] = useRecoilState<string[]>(articleSlugState);
   const router = useRouter();
   const { setArticleData, getArticleData } = useArticleData();
-  const [newPage, setNewPage] = useState(1);
+  // const [newPage, setNewPage] = useState(1);
   const [searchArticle, setSearchArticle] = useState<string>('');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const pathname = usePathname();
@@ -48,7 +48,7 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
     data: articleData,
     refetch: refetchArticle,
     isLoading: isLoadingArticle,
-  } = useGetArticle(Number(page), 5, searchArticle);
+  } = useGetArticle(Number(page), 8, searchArticle);
 
   // useEffect(() => {
   //   // Clear the articleSlug before adding new values
@@ -221,7 +221,6 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
         <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 px-6 md:px-14 2xl:px-0">
           {/* <SuspenseError loadingFallback={<CardLoading />}> */}
           {getArticleFavoriteData?.data?.data?.map((item: any) => {
-            // console.log(item.id);
             return (
               <GlimpseKnowledgeCard
                 key={item.id}

@@ -1,8 +1,6 @@
 import { TMetaErrorResponse } from '@kampus-gratis/utils';
 import { UseQueryResult, useQuery } from '@tanstack/react-query';
-import {
-  TSubjectSessionsResponse,
-} from '../../../types/subjectDetails';
+import { TSubjectSessionsResponse } from '../../../types/subjectDetails';
 import { subjectDetailsGetRequest } from './request';
 
 export const useGetSubjectDetailsById = (

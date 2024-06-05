@@ -8,24 +8,24 @@ import {
   useGetArticleDetail,
   useGetArticleRelated,
 } from '../../../hooks/article/hook';
-import { title } from 'process';
-import {
-  TDetailArticleData,
-  TDetailArticleResponse,
-} from '../../../types/articlesDetail';
+// import { title } from 'process';
+// import {
+//   TDetailArticleData,
+//   TDetailArticleResponse,
+// } from '../../../types/articlesDetail';
 import { format } from 'date-fns';
 import { id } from 'date-fns/locale';
 import { ScrollTopFunction } from '../../../app/utils/scrollTopFunction';
-import { useRecoilValue } from 'recoil';
-import { articleSlugState } from '../../../recoil/atoms/article';
-import { redirect } from 'next/navigation';
-import { ErrorBoundary } from 'react-error-boundary';
-import { ErrorArticle } from './error';
+// import { useRecoilValue } from 'recoil';
+// import { articleSlugState } from '../../../recoil/atoms/article';
+// import { redirect } from 'next/navigation';
+// import { ErrorBoundary } from 'react-error-boundary';
+// import { ErrorArticle } from './error';
 
 // import { useSession } from "next-auth/react";
 
 export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
-  const articleSlug = useRecoilValue(articleSlugState);
+  // const articleSlug = useRecoilValue(articleSlugState);
 
   // if (!articleSlug.includes(slug)) {
   //   redirect("/sekilas-ilmu");
@@ -109,7 +109,6 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
                       key={item as any}
                       className="text-[12px] bg-[#E3FBDA] font-semibold px-3 rounded-md"
                     >
-                      #{' '}
                       {item.toString().length > 20
                         ? item.toString().substring(0, 10) + '...'
                         : item.toString()}
@@ -121,7 +120,7 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
                     <p>
                       {detail?.author.full_name} - {formattedDate}
                     </p>
-                    <div className="flex justify-end item-center py-4 md:py-0">
+                    {/* <div className="flex justify-end item-center py-4 md:py-0">
                       <div className="flex gap-1 pr-4 md:pr-6">
                         <Image
                           src={'/icons/share.svg'}
@@ -140,7 +139,7 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
                         />
                         <p className="font-semibold text-red-base">Laporkan</p>
                       </div>
-                    </div>
+                    </div> */}
                   </div>
                   <div className="w-full rounded-lg flex justify-center">
                     <Image

@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query';
 import Image from 'next/image';
-import { FC, useState } from 'react';
+import { FC, useState, useEffect } from 'react';
 import Avatar from 'react-avatar';
 import { AiFillLike, AiOutlineLike } from 'react-icons/ai';
 import { BsDot } from 'react-icons/bs';
@@ -13,6 +13,7 @@ import {
 } from '../../../../hooks/ruang-diskusi/hooks';
 import { CommentInput } from '../commentInput';
 import { TDiscussinCardProps } from './types';
+import toast from 'react-hot-toast';
 
 export const DiscussionCard: FC<TDiscussinCardProps> = ({
   avatar,
@@ -35,24 +36,35 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
   commentId,
 }) => {
   const queryClient = useQueryClient();
-  const { mutate, isSuccess, isLoading } = useLikeDiscussion(id as string);
-  const {
-    mutate: mutateLikeComment,
-    isSuccess: isSuccessLikeComment,
-    isLoading: isLoadingLikeComment,
-  } = useLikeComment(id as string);
-  const {
-    mutate: mutateLikeReply,
-    isSuccess: isSuccessLikeReply,
-    isLoading: isLoadingLikeReply,
-  } = useLikeReply(id as string);
+  const { mutate, isSuccess } = useLikeDiscussion(id as string);
+  const { mutate: mutateLikeComment, isSuccess: isSuccessLikeComment } =
+    useLikeComment(id as string);
+  const { mutate: mutateLikeReply, isSuccess: isSuccessLikeReply } =
+    useLikeReply(id as string);
 
   const [isCommentOpen, setCommentOpen] = useState(false);
   const [temporaryCountLikes, setTemporaryCountLikes] = useState(countLikes);
   const [temporaryIsLiked, setTemporaryIsLiked] = useState(isLiked);
+  const [clickCount, setClickCount] = useState(0);
+  const [isButtonDisabled, setIsButtonDisabled] = useState(false);
+
+  useEffect(() => {
+    if (clickCount >= 4) {
+      toast.error('Terlalu banyak aksi, silakan tunggu 30 detik');
+      setIsButtonDisabled(true);
+      const timeout = setTimeout(() => {
+        setClickCount(0);
+        setIsButtonDisabled(false);
+      }, 30000);
+      return () => clearTimeout(timeout);
+    }
+  }, [clickCount]);
 
   const handleSubmit = async () => {
-    // Update temporary states
+    if (isButtonDisabled) return;
+
+    setClickCount((prevCount) => prevCount + 1);
+
     setTemporaryIsLiked(!temporaryIsLiked);
     setTemporaryCountLikes(
       temporaryIsLiked ? temporaryCountLikes - 1 : temporaryCountLikes + 1
@@ -119,7 +131,7 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
       <div
         className={`${
           type === 'post' ? 'bg-neutral-50' : 'bg-neutral-100'
-        } px-5 md:px-8 lg:px-10 py-5 mb-1  border-neutral-100 border-2 rounded-md shadow-sm`}
+        } px-5 md:px-8 lg:px-10 py-5 mb-1 border-neutral-100 border-2 rounded-md shadow-sm`}
       >
         <div className="relative flex justify-between">
           <section className="flex items-center gap-4 mb-6 border-neutral-100/60">
@@ -135,11 +147,11 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
               <Avatar
                 name={userName}
                 color="#F26800"
-                className=" w-[36px] rounded-full h-9"
+                className="w-[36px] rounded-full h-9"
                 size="36"
               />
             )}
-            <div className="flex flex-col justify-center ">
+            <div className="flex flex-col justify-center">
               <h1 className="text-xs font-bold text-neutral-800 md:text-sm">
                 {type !== 'post' && 'Komentar: '}
                 {`${session}`}
@@ -166,7 +178,7 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
             hasImage &&
             !Array.isArray(imgSource) && (
               <ImagePreview
-                imgSource={[imgSource.url]}
+                imgSource={imgSource.url}
                 alt={`imageby${userName}`}
                 type={type}
               />
@@ -174,26 +186,25 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
           {title && (
             <h1 className="mb-3 text-sm font-bold md:text-base">{title}</h1>
           )}
-
           <p className="pr-0 mb-6 text-xs text-neutral-700 md:text-sm md:pr-4 lg:pr-20 md:mb-8 lg:mb-10">
             {text}
           </p>
           <div className="flex items-center gap-6">
             <div
-              className="flex items-center gap-2 text-[#106FA4] cursor-pointer z-40"
+              className={`flex items-center gap-2 text-[#106FA4] cursor-pointer z-40 ${
+                isButtonDisabled ? 'cursor-not-allowed opacity-50' : ''
+              }`}
               onClick={handleSubmit}
             >
               {temporaryIsLiked ? <AiFillLike /> : <AiOutlineLike />}
-              <h1 className="text-xs md:text-sm ">
+              <h1 className="text-xs md:text-sm">
                 {temporaryCountLikes} Disukai
               </h1>
             </div>
             {type !== 'reply' && (
               <div
                 className="flex items-center gap-2 text-[#106FA4] cursor-pointer z-40"
-                onClick={() => {
-                  setCommentOpen(!isCommentOpen);
-                }}
+                onClick={() => setCommentOpen(!isCommentOpen)}
               >
                 <GoCommentDiscussion />
                 <h1 className="text-xs md:text-sm">Balas</h1>
@@ -206,7 +217,7 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
         className={`w-full mb-1 border-2 rounded-md shadow-sm border-neutral-10 ${
           isCommentOpen
             ? 'block max-h-[1000px] transition-all duration-500 opacity-100 ease-in-out translate-y-0'
-            : 'hidden  max-h-0 transition-all duration-300 opacity-0 ease-out -translate-y-12 '
+            : 'hidden max-h-0 transition-all duration-300 opacity-0 ease-out -translate-y-12'
         }`}
       >
         <CommentInput

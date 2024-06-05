@@ -96,7 +96,11 @@ export const ReplySection: FC<TReplyProps> = ({
               disabled={isFetchingNextPage}
               className="text-blue-base"
             >
-              {isFetchingNextPage ? 'Memuat...' : 'Lihat lainnya'}
+              {isFetchingNextPage ? (
+                <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-gray-900"></div>
+              ) : (
+                'Lihat lainnya'
+              )}
             </button>
           </div>
         ) : (

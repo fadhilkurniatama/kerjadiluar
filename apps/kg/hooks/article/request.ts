@@ -23,6 +23,39 @@ export const articleGetRequest = async (
   return data;
 };
 
+export const articlesGetRequestInfinite = async ({
+  pageParam,
+  search = '',
+}: {
+  pageParam: number;
+  search: string;
+}): Promise<TArticleResponse> => {
+  const { data } = await api.get(
+    `/v1/article/filter?page=${pageParam}&limit=8&type=newest&search=${search}`
+  );
+
+  return data;
+};
+
+export const articlesFavorieGetRequestInfinite = async ({
+  pageParam,
+  search = '',
+}: {
+  pageParam: number;
+  search: string;
+}): Promise<TArticleResponse> => {
+  const { data } = await api.get(
+    `/v1/article/favorite?page=${pageParam}&limit=8&search=${search}`
+  );
+
+  return data;
+};
+
+export const allArticleGetRequest = async (): Promise<TArticleResponse> => {
+  const { data } = await api.get(`/v1/article`);
+  return data;
+};
+
 export const articleDetailGetRequest = async (
   slug: string
 ): Promise<TDetailArticleResponse | null> => {

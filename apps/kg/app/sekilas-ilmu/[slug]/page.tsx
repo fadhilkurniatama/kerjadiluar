@@ -4,12 +4,30 @@ import { ErrorBoundary } from 'react-error-boundary';
 import FooterCredit from '../../../components/footer/footer-credit/footer-credit';
 import { BaseLayout } from '../../../components/layouts/base';
 import { DetailSekilasIlmuModule } from '../../../modules/sekilas-ilmu/detail/module';
-import { articleDetailGetRequest } from '../../../hooks/article/request';
+import {
+  allArticleGetRequest,
+  articleDetailGetRequest,
+} from '../../../hooks/article/request';
 import { ErrorArticle } from '../../../modules/sekilas-ilmu/detail/error';
+// eslint-disable-next-line @nx/enforce-module-boundaries
 
 type Props = {
   params: { slug: string };
 };
+
+export async function generateStaticParams() {
+  try {
+    const data = await allArticleGetRequest();
+
+    return data
+      ? data?.data?.data.map(({ slug }) => ({ params: { slug } }))
+      : [];
+  } catch (error) {
+    // eslint-disable-next-line no-console
+    console.error('Error fetching articles:', error);
+    return [];
+  }
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   try {

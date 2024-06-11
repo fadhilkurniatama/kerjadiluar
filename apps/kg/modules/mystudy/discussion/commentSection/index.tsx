@@ -7,7 +7,6 @@ import React, {
   useCallback,
   useState,
 } from 'react';
-import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { useInfiniteQuery } from '@tanstack/react-query';
 // eslint-disable-next-line @nx/enforce-module-boundaries
 import { getComments } from '@kampus-gratis/apps/kg/hooks/mystudy/discussion/request';

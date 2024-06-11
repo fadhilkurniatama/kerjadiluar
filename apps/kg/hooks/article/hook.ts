@@ -14,6 +14,7 @@ import {
   TuseArticleFavortieData,
 } from '../../types/articles';
 import {
+  allArticleGetRequest,
   articleDetailGetRequest,
   articleFavoriteDeleteRequest,
   articleFavoriteGetRequest,
@@ -38,6 +39,15 @@ export const useGetArticle = (
   useQuery({
     queryKey: ['article-get', page, limit],
     queryFn: async () => await articleGetRequest(page, limit, search),
+  });
+
+export const UseGetAllArticle = (): UseQueryResult<
+  TArticleResponse,
+  TMetaErrorResponse
+> =>
+  useQuery({
+    queryKey: ['get-all-articles'],
+    queryFn: async () => await allArticleGetRequest(),
   });
 
 export const useArticleData = (): TuseArticleData => {
@@ -95,7 +105,7 @@ export const useFavoriteArticle = (): UseMutationResult<
 export const useFavoriteArticleDelete = (): UseMutationResult<
   TArticleResponse,
   TMetaErrorResponse,
-  { article_id: string } // Ubah parameter menjadi objek { article_id: string }
+  { article_id: string }
 > => {
   return useMutation({
     mutationKey: ['article-favorite-delete'],

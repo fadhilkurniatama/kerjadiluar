@@ -6,7 +6,7 @@ import { useSession } from 'next-auth/react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { FC, ReactElement } from 'react';
+import { FC, ReactElement, useState } from 'react';
 import {
   useFavoriteArticle,
   useFavoriteArticleDelete,
@@ -25,24 +25,12 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
   refetch,
 }): ReactElement => {
   const { data: session, status } = useSession();
-  // const [articleSlug, setArticleSlug] = useRecoilState<string[]>(articleSlugState);
-  // console.log('session', session, status);
-
   const router = useRouter();
 
   const queryClient = useQueryClient();
   const pathname = usePathname();
 
-  // Options for formatting
-
-  const filterDate = data?.created_at?.slice(0, 10);
-
-  const Day = new Date(filterDate as string);
-  const newDay = new Intl.DateTimeFormat('id', {
-    dateStyle: 'full',
-  }).format(Day);
-  // console.log(formattedDate);
-  // console.log(data);
+  const [isFavorite, setIsFavorite] = useState(data.is_favorite);
 
   const { mutate: mutateFavoritePost } = useFavoriteArticle();
   const { mutate: mutateFavoriteDelete } = useFavoriteArticleDelete();
@@ -51,36 +39,40 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
     if (!session) {
       return router.push('/auth/login');
     }
+
+    setIsFavorite(true);
+
     mutateFavoritePost(
       {
         article_id: data.id,
       },
       {
         onSuccess: () => {
-          queryClient.invalidateQueries(['article-get']);
+          queryClient.invalidateQueries(['get-article-infinite']);
         },
       }
     );
   };
 
   const handleDelete = async () => {
+    setIsFavorite(false);
+
     mutateFavoriteDelete(
       {
         article_id: data.id,
       },
       {
         onSuccess: () => {
-          queryClient.invalidateQueries(['article-get-favorite']);
-          queryClient.invalidateQueries(['article-get']);
+          queryClient.invalidateQueries(['get-favorite-article-infinite']);
         },
       }
     );
   };
 
   return (
-    <Link href={`/sekilas-ilmu/${data?.slug}`}>
-      <section className="flex flex-col border border-neutral-300 w-full rounded-lg min-h-[350px] h-full hover:bg-neutral-50/80 bg-white justify-between cursor-pointer">
-        <div className="w-full h-full">
+    <section className="flex flex-col border border-neutral-300 w-full rounded-lg min-h-[350px] h-full hover:bg-neutral-50/80 bg-white justify-between">
+      <div className="w-full h-full">
+        <Link href={`/sekilas-ilmu/${data?.slug}`}>
           <div className="w-full relative">
             <Image
               src={data?.thumbnail}
@@ -110,22 +102,26 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
                   </p>
                 ))}
               </div>
-              <p className="text-[12px] text-neutral-500">{newDay}</p>
+              <p className="text-[12px] text-neutral-500">89182</p>
             </div>
             <div>
-              <h1 className="text-black font-bold text-[18px] overflow-hidden mt-2">
-                {data.title.length > 50
-                  ? data.title.substring(0, 50) + '...'
-                  : data.title}
+              <h1 className="text-black font-bold text-[18px] overflow-hidden mt-2 line-clamp-2 h-14">
+                {data.title}
               </h1>
             </div>
+            <div>
+              <p className="text-[14px] text-neutral-500 mt-2 line-clamp-3">
+                {data?.content}
+              </p>
+            </div>
           </div>
-        </div>
-        <div className="flex justify-between px-4 pt-4 pb-6">
-          <p className="flex text-[12px] text-neutral-500 justify-end items-end">
-            {data?.views} views
-          </p>
-          {/* {pathname === '/sekilas-ilmu/favorite' && (
+        </Link>
+      </div>
+      <div className="flex justify-between px-4 pb-5 pt-2">
+        <p className="flex text-[12px] text-neutral-500 justify-end items-end cursor-pointer">
+          {data?.views} views
+        </p>
+        {isFavorite && (
           <Button
             type="button"
             className="bg-[#D3E8F4] p-2 rounded-md"
@@ -142,45 +138,26 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
               className="w-auto h-auto"
             />
           </Button>
-        )} */}
-          {data?.is_favorite === true && (
-            <Button
-              type="button"
-              className="bg-[#D3E8F4] p-2 rounded-md"
-              onClick={handleDelete}
-            >
-              {' '}
-              <Image
-                src="/icons/article-saved.svg"
-                alt={'icon-favorite'}
-                width={30}
-                height={30}
-                loading={'lazy'}
-                priority={false}
-                className="w-auto h-auto"
-              />
-            </Button>
-          )}
-          {data?.is_favorite === false && (
-            <Button
-              type="button"
-              className="bg-gray-100 p-2 rounded-md"
-              onClick={handleSave}
-            >
-              {' '}
-              <Image
-                src="/icons/article-unsave.svg"
-                alt={'icon-favorite'}
-                width={30}
-                height={30}
-                loading={'lazy'}
-                priority={false}
-                className="w-auto h-auto"
-              />
-            </Button>
-          )}
-        </div>
-      </section>
-    </Link>
+        )}
+        {!isFavorite && (
+          <Button
+            type="button"
+            className="bg-gray-100 p-2 rounded-md"
+            onClick={handleSave}
+          >
+            {' '}
+            <Image
+              src="/icons/article-unsave.svg"
+              alt={'icon-favorite'}
+              width={30}
+              height={30}
+              loading={'lazy'}
+              priority={false}
+              className="w-auto h-auto"
+            />
+          </Button>
+        )}
+      </div>
+    </section>
   );
 };

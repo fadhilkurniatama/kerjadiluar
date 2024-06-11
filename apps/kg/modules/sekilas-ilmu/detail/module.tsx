@@ -8,37 +8,13 @@ import {
   useGetArticleDetail,
   useGetArticleRelated,
 } from '../../../hooks/article/hook';
-// import { title } from 'process';
-// import {
-//   TDetailArticleData,
-//   TDetailArticleResponse,
-// } from '../../../types/articlesDetail';
 import { format } from 'date-fns';
 import { id } from 'date-fns/locale';
 import { ScrollTopFunction } from '../../../app/utils/scrollTopFunction';
-// import { useRecoilValue } from 'recoil';
-// import { articleSlugState } from '../../../recoil/atoms/article';
-// import { redirect } from 'next/navigation';
-// import { ErrorBoundary } from 'react-error-boundary';
-// import { ErrorArticle } from './error';
 
-// import { useSession } from "next-auth/react";
+import './article.css';
 
 export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
-  // const articleSlug = useRecoilValue(articleSlugState);
-
-  // if (!articleSlug.includes(slug)) {
-  //   redirect("/sekilas-ilmu");
-  // }
-
-  // if (articleSlug[0] !== slug) {
-  //   redirect("/sekilas-ilmu");
-  // }
-
-  // const { data: session, status } = useSession();
-
-  // console.log(session, status);
-
   const _slug = slug;
 
   const { data, isLoading } = useGetArticleDetail(slug);
@@ -47,10 +23,6 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
 
   const relatedArticleData = useGetArticleRelated(detail?.id as string, 10);
   const relatedArticles = relatedArticleData?.data as any;
-
-  // console.log(relatedArticles);
-
-  // console.log(relatedArticles);
 
   const GlimpseKnowledgeBreadcumbs = [
     {
@@ -80,11 +52,6 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
     'EEEE, dd MMMM yyyy',
     { locale: id }
   );
-
-  // const Day = new Date(formattedDate as string);
-  // const newDay = new Intl.DateTimeFormat('id', {
-  //   dateStyle: 'full',
-  // }).format(Day);
 
   const content = `${detail?.content}`;
 
@@ -120,26 +87,6 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
                     <p>
                       {detail?.author.full_name} - {formattedDate}
                     </p>
-                    {/* <div className="flex justify-end item-center py-4 md:py-0">
-                      <div className="flex gap-1 pr-4 md:pr-6">
-                        <Image
-                          src={'/icons/share.svg'}
-                          width={20}
-                          height={20}
-                          alt="Detail Article Icon"
-                        />
-                        <p className="font-semibold text-blue-base">Share</p>
-                      </div>
-                      <div className="flex gap-1">
-                        <Image
-                          src={'/icons/flag-report.svg'}
-                          width={20}
-                          height={20}
-                          alt="Detail Article Icon"
-                        />
-                        <p className="font-semibold text-red-base">Laporkan</p>
-                      </div>
-                    </div> */}
                   </div>
                   <div className="w-full rounded-lg flex justify-center">
                     <Image
@@ -151,7 +98,7 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
                     />
                   </div>
                   <p
-                    className="py-4 md:text-lg text-justify"
+                    className="py-4 md:text-lg text-justify article-detail"
                     dangerouslySetInnerHTML={{ __html: content }}
                   ></p>
                 </div>
@@ -160,13 +107,19 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
                 <h1 className="font-bold">Lainnya dari Sekilas Ilmu</h1>
                 <span className="h-[4px] w-24 bg-blue-base block rounded-md mb-2"></span>
                 <div className="h-[400px] overflow-auto scrollbar-thin scrollbar-thumb-blue-base scrollbar-thumb-rounded-lg">
-                  {relatedArticles?.map((article: any) => {
-                    return (
-                      <Fragment key={article.id}>
-                        <RelatedGlimpseKnowledgeCard data={...article} />
-                      </Fragment>
-                    );
-                  })}
+                  {relatedArticles ? (
+                    relatedArticles?.map((article: any) => {
+                      return (
+                        <Fragment key={article.id}>
+                          <RelatedGlimpseKnowledgeCard data={...article} />
+                        </Fragment>
+                      );
+                    })
+                  ) : (
+                    <div>
+                      <p>Belum ada artikel terkait</p>
+                    </div>
+                  )}
                 </div>
               </section>
             </main>

@@ -1,251 +1,196 @@
-'use client';
-
-import { FC, ReactElement, useEffect, useState } from 'react';
-import { GlimpseKnowledgeCard } from './Card/GlimpseKnowledgeCard';
-// import { GlimpseKnowledgeSearch } from "./Search/GlimpseKnowledgeMain";
-import Link from 'next/link';
+/* eslint-disable @nx/enforce-module-boundaries */
 import {
-  useArticleData,
-  useArticleFavoriteData,
-  useGetArticle,
-  useGetArticleFavorite,
-} from '../../../hooks/article/hook';
-
-import Pagination from '../../general/pagination';
-import {
-  useSearchParams,
-  useRouter,
-  usePathname,
-  redirect,
-} from 'next/navigation';
+  FC,
+  ReactElement,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { AiOutlineSearch } from 'react-icons/ai';
-// import { useSession } from 'next-auth/react';
-import { LoadingSpinner } from '@kampus-gratis/components/atoms';
-import { ScrollTopFunction } from '../../../app/utils/scrollTopFunction';
-// import { useRecoilState } from 'recoil';
-// import { articleSlugState } from '../../../recoil/atoms/article';
-// import { TArticleItem } from '../../../types/articles';
+import { useRouter, useSearchParams, usePathname } from 'next/navigation';
+import Link from 'next/link';
+import { CardLoad } from '@kampus-gratis/components/atoms';
+import { useInfiniteQuery } from '@tanstack/react-query';
+import {
+  articlesFavorieGetRequestInfinite,
+  articlesGetRequestInfinite,
+} from '@kampus-gratis/apps/kg/hooks/article/request';
+import { TArticleItem } from '@kampus-gratis/apps/kg/types/articles';
+import { GlimpseKnowledgeCard } from './Card/GlimpseKnowledgeCard';
 
 export const GlimpseKnowledgeMain: FC = (): ReactElement => {
-  // const { data: session, status } = useSession();
-  // console.log('session', session, status);
-  // const [articleSlug, setArticleSlug] = useRecoilState<string[]>(articleSlugState);
   const router = useRouter();
-  const { setArticleData, getArticleData } = useArticleData();
-  // const [newPage, setNewPage] = useState(1);
   const [searchArticle, setSearchArticle] = useState<string>('');
-  const [searchQuery, setSearchQuery] = useState<string>('');
   const pathname = usePathname();
 
-  // console.log(searchQuery);
+  const observerElem = useRef<HTMLDivElement | null>(null);
 
-  const searchParams = useSearchParams();
-  const page = searchParams.get('page') || '1';
+  const query = useSearchParams();
+  const searchQuery = query.get('search') || '';
+  const [search, setSearch] = useState(searchQuery);
 
-  // console.log('page di params', page);
+  const isFavoritePage = pathname === '/sekilas-ilmu/favorite';
 
-  const {
-    data: articleData,
-    refetch: refetchArticle,
-    isLoading: isLoadingArticle,
-  } = useGetArticle(Number(page), 8, searchArticle);
+  const { data, isLoading, fetchNextPage, hasNextPage, isFetchingNextPage } =
+    useInfiniteQuery({
+      queryKey: [
+        isFavoritePage
+          ? 'get-favorite-article-infinite'
+          : 'get-article-infinite',
+        search,
+      ],
+      queryFn: async ({ pageParam = 1 }) => {
+        if (isFavoritePage) {
+          return await articlesFavorieGetRequestInfinite({
+            pageParam,
+            search,
+          });
+        } else {
+          return await articlesGetRequestInfinite({
+            pageParam,
+            search,
+          });
+        }
+      },
+      getNextPageParam: (lastPage) => {
+        return lastPage.data.current_page < lastPage.data.max_page
+          ? lastPage.data.current_page + 1
+          : undefined;
+      },
+      enabled: true,
+    });
 
-  // useEffect(() => {
-  //   // Clear the articleSlug before adding new values
-  //   setArticleSlug([]);
-
-  //   articleData?.data?.data?.forEach((element: TArticleItem) => {
-  //     setArticleSlug((prevSlug) => [...prevSlug, element.slug]);
-  //   });
-  // }, [articleData]);
-
-  // console.log(articleSlug)
-
-  useEffect(() => {
-    setArticleData(articleData as any);
-  }, [articleData, setArticleData]);
-
-  const handlePageChange = async (page: number) => {
-    window.scrollTo(0, 0);
-    const { data } = await refetchArticle();
-
-    router.push(`/sekilas-ilmu?page=${page}`);
-  };
-
-  const handleArticle = (e: any) => {
-    setSearchArticle(e.target.value);
-    refetchArticle();
-    // router.replace(`/sekilas-ilmu`);
-    router.push(`/sekilas-ilmu?page=1`);
-  };
-
-  const { setArticleFavoriteData, getArticleFavoriteData } =
-    useArticleFavoriteData();
-
-  const {
-    data: favoriteData,
-    refetch: refetchFavorite,
-    error: favoriteDataError,
-    isLoading: favoriteDataisLoading,
-  } = useGetArticleFavorite(Number(page), 5, searchQuery);
+  const handleObserver = useCallback(
+    (entries: IntersectionObserverEntry[]) => {
+      const target = entries[0];
+      if (target.isIntersecting && hasNextPage) {
+        fetchNextPage();
+      }
+    },
+    [fetchNextPage, hasNextPage]
+  );
 
   useEffect(() => {
-    setArticleFavoriteData(favoriteData as any);
-  }, [favoriteData, setArticleFavoriteData]);
+    const option = {
+      root: null,
+      rootMargin: '20px',
+      threshold: 1.0,
+    };
+    const observer = new IntersectionObserver(handleObserver, option);
+    if (observerElem.current) observer.observe(observerElem.current);
 
-  const handlePageFavoriteChange = async (page: number) => {
-    window.scrollTo(0, 0);
-    const { data } = await refetchFavorite();
-    router.push(`/sekilas-ilmu/favorite?page=${page}`);
-  };
+    return () => {
+      if (observerElem.current) observer.unobserve(observerElem.current);
+    };
+  }, [handleObserver]);
 
-  const handleChangeFavorite = (e: any) => {
-    setSearchQuery(e.target.value);
-    refetchFavorite();
-    router.push(`/sekilas-ilmu/favorite?page=1`);
-  };
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setSearch(searchArticle);
+      if (searchArticle) {
+        router.replace(`${pathname}?search=${searchArticle}`);
+      } else {
+        router.replace(pathname);
+      }
+    }, 500);
 
-  ScrollTopFunction();
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [searchArticle, pathname, router]);
 
-  if (pathname === '/sekilas-ilmu') {
-    if (isLoadingArticle) {
-      return <LoadingSpinner />;
-    }
-    return (
-      <main className="pb-20">
-        <section className="bg-neutral-100 h-[56px] mb-10 mt-10 w-5/6 mx-auto rounded-md shadow-sm">
-          <div className="flex items-center gap-4 px-4 py-4 md:px-6">
-            <AiOutlineSearch className="text-xl text-neutral-400" />
-            <input
-              type={'text'}
-              className="w-full bg-neutral-100 h-full text-sm  text-neutral-700 focus:outline-none"
-              placeholder="Cari Artikel"
-              value={searchArticle}
-              onChange={handleArticle}
-            />
-          </div>
-        </section>
-        <section className="px-6 md:px-14 2xl:px-0">
-          <div className="flex gap-x-6">
-            <div>
-              <Link
-                href={'/sekilas-ilmu'}
-                className="text-[#106FA4] text-[16px] font-semibold"
-                scroll={true}
-              >
-                Sekilas Ilmu
-              </Link>
+  const articleData = data?.pages.flatMap((item) => item?.data) || [];
 
+  return (
+    <main className="pb-20">
+      <section className="bg-neutral-100 h-[56px] mb-10 mt-10 w-5/6 mx-auto rounded-md shadow-sm">
+        <div className="flex items-center gap-4 px-4 py-4 md:px-6">
+          <AiOutlineSearch className="text-xl text-neutral-400" />
+          <input
+            type={'text'}
+            className="w-full bg-neutral-100 h-full text-sm  text-neutral-700 focus:outline-none"
+            placeholder="Cari Artikel"
+            value={searchArticle}
+            onChange={(e) => setSearchArticle(e.target.value)}
+          />
+        </div>
+      </section>
+      <section className="px-6 md:px-14 2xl:px-0">
+        <div className="flex gap-x-6">
+          <div>
+            <Link
+              href={'/sekilas-ilmu'}
+              className={`text-${
+                isFavoritePage ? 'gray' : '[#106FA4]'
+              } text-[16px] font-semibold`}
+              scroll={true}
+            >
+              Sekilas Ilmu
+            </Link>
+            {!isFavoritePage && (
               <span className="h-[2px] w-full bg-[#106FA4] block rounded-md mt-2 mb-10 mx-auto"></span>
-            </div>
-            <div>
-              <Link
-                href={'/sekilas-ilmu/favorite'}
-                className="text-[#A3A3A3] text-[16px] font-semibold"
-                scroll={true}
-              >
-                Disimpan
-              </Link>
-            </div>
+            )}
           </div>
-        </section>
-        <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 px-6 md:px-14 2xl:px-0">
-          {/* <SuspenseError loadingFallback={<CardLoading />}> */}
-          {getArticleData?.data?.data?.map((item: any) => (
-            <GlimpseKnowledgeCard
-              key={item.id}
-              data={item}
-              refetch={refetchArticle}
-              // session={session}
-              router={router}
-            />
-          ))}
-          {/* <GlimpseKnowledgeCard /> */}
-          {/* </SuspenseError> */}
-        </section>
-        {Number(articleData?.data?.max_page) > 0 &&
-          Number(articleData?.data?.max_page) <=
-            Number(articleData?.data?.max_page) && (
-            <section>
-              <Pagination
-                onPageChange={handlePageChange}
-                totalPages={Number(articleData?.data?.max_page)}
-                currentPage={Number(page)}
-              />
-            </section>
-          )}
-      </main>
-    );
-  } else if (pathname === '/sekilas-ilmu/favorite') {
-    if (favoriteDataisLoading) {
-      // Data is still loading
-      return <LoadingSpinner />;
-    }
-    // console.log("favorite article", favoriteData);
-    return (
-      <main className="pb-20">
-        <section className="bg-neutral-100 h-[56px] mb-10 mt-10 w-5/6 mx-auto rounded-md shadow-sm">
-          <div className="flex items-center gap-4 px-4 py-4 md:px-6">
-            <AiOutlineSearch className="text-xl text-neutral-400" />
-
-            <input
-              type={'text'}
-              className="w-full text-sm h-full bg-neutral-100 text-neutral-700 focus:outline-none"
-              placeholder="Cari Artikel"
-              value={searchQuery}
-              onChange={handleChangeFavorite}
-            />
-          </div>
-        </section>
-        <section className="px-6 md:px-14 2xl:px-0">
-          <div className="flex gap-x-6">
-            <div>
-              <Link
-                href={'/sekilas-ilmu'}
-                className="text-[#A3A3A3] text-[16px] font-semibold"
-              >
-                Sekilas Ilmu
-              </Link>
-            </div>
-            <div>
-              <Link
-                href={'/sekilas-ilmu/favorite'}
-                className="text-[#106FA4] text-[16px] font-semibold"
-              >
-                Disimpan
-              </Link>
+          <div>
+            <Link
+              href={'/sekilas-ilmu/favorite'}
+              className={`text-${
+                isFavoritePage ? '[#106FA4]' : 'gray'
+              } text-[16px] font-semibold`}
+              scroll={true}
+            >
+              Disimpan
+            </Link>
+            {isFavoritePage && (
               <span className="h-[2px] w-full bg-[#106FA4] block rounded-md mt-2 mb-10 mx-auto"></span>
-            </div>
+            )}
           </div>
-        </section>
-        <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 px-6 md:px-14 2xl:px-0">
-          {/* <SuspenseError loadingFallback={<CardLoading />}> */}
-          {getArticleFavoriteData?.data?.data?.map((item: any) => {
-            return (
-              <GlimpseKnowledgeCard
-                key={item.id}
-                data={item}
-                refetch={refetchFavorite}
-              />
-            );
-          })}
-          {/* <GlimpseKnowledgeCard /> */}
-          {/* </SuspenseError> */}
-        </section>
-        {Number(favoriteData?.data?.max_page) > 0 &&
-          Number(favoriteData?.data?.max_page) <=
-            Number(favoriteData?.data?.max_page) && (
-            <section>
-              <Pagination
-                onPageChange={handlePageFavoriteChange}
-                totalPages={Number(favoriteData?.data?.max_page)}
-                currentPage={Number(page)}
-              />
-            </section>
+        </div>
+      </section>
+      <section>
+        {isLoading ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 px-6 md:px-14 2xl:px-0">
+            {Array.from({ length: 8 }).map((_, index) => (
+              <div key={index} className="animate-pulse">
+                <CardLoad />
+              </div>
+            ))}
+          </div>
+        ) : articleData && articleData.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 px-6 md:px-14 2xl:px-0">
+            {articleData.map((item, index) =>
+              item?.data ? (
+                item?.data.map((data: TArticleItem) => (
+                  <GlimpseKnowledgeCard key={data.id} data={data} />
+                ))
+              ) : (
+                <div
+                  key={index}
+                  className="flex justify-center items-center w-full h-full"
+                >
+                  <p className="text-gray-400">Artikel tidak ditemukan</p>
+                </div>
+              )
+            )}
+          </div>
+        ) : (
+          <div className="flex justify-center items-center w-full h-full">
+            <p className="text-gray-400">Belum ada artikel</p>
+          </div>
+        )}
+        <div ref={observerElem}>
+          {isFetchingNextPage && (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 px-6 md:px-14 2xl:px-0">
+              {Array.from({ length: 4 }).map((_, index) => (
+                <div key={index} className="animate-pulse">
+                  <CardLoad />
+                </div>
+              ))}
+            </div>
           )}
-      </main>
-    );
-  } else {
-    return redirect('/auth/login');
-  }
+        </div>
+      </section>
+    </main>
+  );
 };

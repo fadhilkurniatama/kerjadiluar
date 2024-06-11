@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: '/private/',
     },
-    sitemap: 'https://prodkampusgratis.vercel.app/sitemap.xml',
+    sitemap: 'http://localhost:4200/sitemap.xml',
   };
 }

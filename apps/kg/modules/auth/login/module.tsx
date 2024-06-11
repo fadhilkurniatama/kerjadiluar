@@ -73,6 +73,7 @@ export const LoginModule: FC = () => {
         router.push(redirect);
       } else {
         setError('Terjadi kesalahan, silahkan coba lagi!');
+        console.error(response?.error);
       }
 
       if (
@@ -91,6 +92,7 @@ export const LoginModule: FC = () => {
       }
     } catch (e) {
       e instanceof Error ? setError(e.message) : setError('Terjadi kesalahan!');
+      console.error(e);
     }
     setLoading(false);
   });

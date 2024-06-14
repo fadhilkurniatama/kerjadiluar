@@ -32,7 +32,7 @@ export const getSubject = async (
       level,
       search,
       type,
-      limit
+      limit,
     },
     url: '/v1/study-plan/subjects',
   });

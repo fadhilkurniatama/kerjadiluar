@@ -1,4 +1,8 @@
-import { TMetaResponse, TMetaResponseSingle } from '@kampus-gratis/utils';
+import {
+  TMetaItemWithPagination,
+  TMetaResponse,
+  TMetaResponseSingle,
+} from '@kampus-gratis/utils';
 
 export type TStatusReturnStudyPlanCard = {
   setStudyPlanLoading: (val: boolean) => void;
@@ -37,7 +41,7 @@ export type Major = {
 export type TFaculty = {
   id: string;
   name: string;
-}
+};
 
 export type TFilterData = {
   faculties: TFaculty[];
@@ -47,7 +51,7 @@ export type TFilterData = {
   levels: number[];
 };
 
-export type TRencanaStudiResponse = TMetaResponseWithPagination<TSubject>;
+export type TRencanaStudiResponse = TMetaItemWithPagination<TSubject>;
 export type TStudyPlanFilter = TMetaResponseSingle<TFilterData>;
 
 export interface TDetailStudyPlan {
@@ -126,13 +130,13 @@ export interface Rejected {
 export type TDataTakeStudyPlanResponse = TMetaResponse<TDataTakeStudyPlan>;
 
 export interface TSemesterItem {
-  id: string
-  semester: number
-  batchyear: number
-  plan_date_start: string
-  plan_date_end: string
-  program_date_start: string
-  program_date_end: string
+  id: string;
+  semester: number;
+  batchyear: number;
+  plan_date_start: string;
+  plan_date_end: string;
+  program_date_start: string;
+  program_date_end: string;
 }
 
 export type TSemesterResponse = TMetaResponse<TSemesterItem>;

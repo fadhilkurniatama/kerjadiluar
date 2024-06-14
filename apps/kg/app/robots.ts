@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: '/private/',
     },
-    sitemap: 'http://localhost:4200/sitemap.xml',
+    sitemap: 'http://kampusgratis.id/sitemap.xml',
   };
 }

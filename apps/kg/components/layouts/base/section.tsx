@@ -8,11 +8,6 @@ import { FcDocument } from 'react-icons/fc';
 import { MdDashboard, MdLogout } from 'react-icons/md';
 import { logoutRequest } from '../../../hooks/authentications/request';
 
-import { CareerPlanIcon } from './assets/icons/ic-career-plan';
-import { ConsultationIcon } from './assets/icons/ic-consultation';
-import { DiscussionRoomIcon } from './assets/icons/ic-disccussion-room';
-import { WorkOpportunityIcon } from './assets/icons/ic-work';
-
 import { TBaseLayoutProps } from './types';
 
 import { Button } from '@kampus-gratis/components/atoms';
@@ -22,10 +17,6 @@ import BlogIcon from './assets/icons/kepustakaan/ic-blog';
 import KGpediaIcon from './assets/icons/kepustakaan/ic-kgpedia';
 import PodcastIcon from './assets/icons/kepustakaan/ic-podcast';
 import YoutubeIcon from './assets/icons/kepustakaan/ic-youtube';
-import FAQIcon from './assets/icons/lainnya/ic-faq';
-import KarirIcon from './assets/icons/lainnya/ic-karir';
-import KontributorIcon from './assets/icons/lainnya/ic-kontributor';
-import SejarahIcon from './assets/icons/lainnya/ic-sejarah';
 import EvaluasiIcon from './assets/icons/menjadi-pengajar/ic-evaluasi';
 import MateriIcon from './assets/icons/menjadi-pengajar/ic-materi';
 import OrientasiIcon from './assets/icons/menjadi-pengajar/ic-orientasi';
@@ -37,7 +28,6 @@ import CSRIcon from './assets/icons/mitra/ic-csr';
 import DonorIcon from './assets/icons/mitra/ic-donor';
 import IklanIcon from './assets/icons/mitra/ic-iklan';
 import KerjasamaIcon from './assets/icons/mitra/ic-kerjasama';
-import BootcampIcon from './assets/icons/program/ic-bootcamp';
 import KuliahIcon from './assets/icons/program/ic-kuliah';
 import MagangIcon from './assets/icons/program/ic-magang';
 import PartTimeIcon from './assets/icons/program/ic-partTime';
@@ -49,6 +39,12 @@ import PendaftaranIcon from './assets/icons/proses/ic-pendaftaran';
 import PenyaluranKerjaIcon from './assets/icons/proses/ic-penyaluran';
 import PerbandinganIcon from './assets/icons/proses/ic-perbandingan';
 import PopupAdministration from './popup-administration';
+import { HomeIcon } from './assets/icons/ic-home';
+import { StudyplanIcon } from './assets/icons/ic-studyplan';
+import { ConvertionIcon } from './assets/icons/ic-convertion';
+import { MystudyIcon } from './assets/icons/ic-mystudy';
+import { GradingIcon } from './assets/icons/ic-grading';
+import { BootcampIcon } from './assets/icons/ic-bootcamp';
 
 const AuthButton: FC = (): ReactElement => (
   <div className="flex gap-4">
@@ -140,22 +136,32 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
     {
       name: 'Beranda',
       link: '/beranda',
-      icon: <CareerPlanIcon />,
+      icon: <HomeIcon />,
     },
     {
       name: 'Bootcamp',
       link: '/bootcamp',
-      icon: <ConsultationIcon />,
+      icon: <BootcampIcon />,
+    },
+    {
+      name: 'Rencana Studi',
+      link: '/rencana-studi',
+      icon: <StudyplanIcon />,
+    },
+    {
+      name: 'Konversi SKS',
+      link: '/konversi',
+      icon: <ConvertionIcon />,
     },
     {
       name: 'Studi Ku',
       link: '/studi-ku',
-      icon: <WorkOpportunityIcon />,
+      icon: <MystudyIcon />,
     },
     {
       name: 'Nilai & Sertifikat',
       link: '/nilai-dan-sertifikat',
-      icon: <DiscussionRoomIcon />,
+      icon: <GradingIcon />,
     },
   ];
 

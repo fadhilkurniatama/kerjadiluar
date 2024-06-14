@@ -41,7 +41,7 @@ export const NavbarFeatureMenu: FC<TNavbarFeaturesProps> = ({
               </p>
             </Link>
           </div>
-          <div className="grid grid-cols-2 ">
+          <div className="grid grid-cols-3 ">
             {features.map((feature, index) => {
               return (
                 <Link

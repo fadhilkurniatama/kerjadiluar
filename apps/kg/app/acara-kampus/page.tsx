@@ -10,7 +10,7 @@ import FooterCredit from '../../components/footer/footer-credit/footer-credit';
 export const metadata: Metadata = {
   title: 'Kampus Gratis - Acara Kampus',
   description:
-    'Platform belajar gratis pertama di Indonesia, belajar mudah dengan kampus gratis bisa diakses siapapun khususnya kaum marginal',
+    'Jangan lewatkan berbagai acara menarik di Kampus Gratis. Temukan informasi terkini tentang seminar, workshop, kompetisi, dan acara lainnya yang diselenggarakan di kampus kami. Tingkatkan pengetahuan dan jaringan Anda dengan mengikuti acara-acara kami.',
 };
 
 const AcaraKampusPage: NextPage = (): ReactElement => {

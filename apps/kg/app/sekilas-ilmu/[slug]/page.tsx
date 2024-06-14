@@ -19,9 +19,7 @@ export async function generateStaticParams() {
   try {
     const data = await allArticleGetRequest();
 
-    return data
-      ? data?.data?.data.map(({ slug }) => ({ params: { slug } }))
-      : [];
+    return data ? data?.data.map(({ slug }) => ({ params: { slug } })) : [];
   } catch (error) {
     // eslint-disable-next-line no-console
     console.error('Error fetching articles:', error);
@@ -41,6 +39,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
     return {
       title: response?.data?.title,
+      description: response?.data?.content
+        ?.replace(/<[^>]*>?/gm, '')
+        .slice(0, 160),
       openGraph: {
         images: response?.data?.thumbnail,
       },

@@ -15,31 +15,33 @@ export const BreadCrumb: FC<TBreadCrumbProps> = ({
     >
       <div className="max-w-[1440px] grid mx-auto">
         <ol className="flex w-full items-center gap-x-2">
-          {items.map((crumb, index) => {
-            const isLastItem = index === items.length - 1;
-            if (!isLastItem) {
-              return (
-                <Fragment key={index}>
-                  <Link
-                    href={crumb.link}
-                    key={index}
-                    className={`inline-flex  font-[600] items-center ${textColor}`}
-                  >
-                    {crumb.name}
-                  </Link>
-                  <MdChevronRight className={`text-xl ${textColor}`} />
-                </Fragment>
-              );
-            } else {
-              return (
-                <Link key={index} href={crumb.link}>
-                  <span className="text-neutral-500 font-[600] cursor-pointer">
-                    {crumb.name}
-                  </span>
-                </Link>
-              );
-            }
-          })}
+          {items
+            ? items.map((crumb, index) => {
+                const isLastItem = index === items.length - 1;
+                if (!isLastItem) {
+                  return (
+                    <Fragment key={index}>
+                      <Link
+                        href={crumb.link}
+                        key={index}
+                        className={`inline-flex  font-[600] items-center ${textColor}`}
+                      >
+                        {crumb.name}
+                      </Link>
+                      <MdChevronRight className={`text-xl ${textColor}`} />
+                    </Fragment>
+                  );
+                } else {
+                  return (
+                    <Link key={index} href={crumb.link}>
+                      <span className="text-neutral-500 font-[600] cursor-pointer">
+                        {crumb.name}
+                      </span>
+                    </Link>
+                  );
+                }
+              })
+            : []}
         </ol>
       </div>
     </div>

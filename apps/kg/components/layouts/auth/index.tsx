@@ -62,31 +62,33 @@ const SliderLayout: FC = () => {
           modules={[Autoplay, Pagination]}
           className="flex justify-center gap-3 mt-6 items-center"
         >
-          {slides.map((item, i) => (
-            <SwiperSlide key={i} className="flex justify-center">
-              <figure className="flex justify-center h-[300px]">
-                <Image
-                  src={item.src}
-                  width={300}
-                  height={300}
-                  loading="eager"
-                  priority
-                  alt="Auth"
-                  className="transition-all max-w-[300px]"
-                />
-              </figure>
-              <section className="min-h-[120px] w-full px-14 text-center mb-4 pb-4">
-                <div className="text-[#171717] text-[22px] font-[700]">
-                  {item.title}
-                </div>
-                <div className="w-full flex justify-center pt-2">
-                  <p className="text-[#737373] text-[13px] font-[500] max-w-[350px]">
-                    {item.description}
-                  </p>
-                </div>
-              </section>
-            </SwiperSlide>
-          ))}
+          {slides
+            ? slides.map((item, i) => (
+                <SwiperSlide key={i} className="flex justify-center">
+                  <figure className="flex justify-center h-[300px]">
+                    <Image
+                      src={item.src}
+                      width={300}
+                      height={300}
+                      loading="eager"
+                      priority
+                      alt="Auth"
+                      className="transition-all max-w-[300px]"
+                    />
+                  </figure>
+                  <section className="min-h-[120px] w-full px-14 text-center mb-4 pb-4">
+                    <div className="text-[#171717] text-[22px] font-[700]">
+                      {item.title}
+                    </div>
+                    <div className="w-full flex justify-center pt-2">
+                      <p className="text-[#737373] text-[13px] font-[500] max-w-[350px]">
+                        {item.description}
+                      </p>
+                    </div>
+                  </section>
+                </SwiperSlide>
+              ))
+            : []}
         </Swiper>
       </Suspense>
     </div>

@@ -94,7 +94,7 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       icon: '/icons/semua-fitur/simulasi-drill.svg',
       warna: '#E9F6FD',
       slug: '/assesmen-dan-uji-kompetensi',
-      desc: 'Fitur Assessment & Uji Kompetensi memungkinkan evaluasi kemampuan siswa melalui berbagai metode tes, memberikan analisis mendetail atas standar kompetensi, menilai pemahaman dan keterampilan secara komprehensif. Assessment menggunakan standar kompetensi M-Knows Consulting, sementara Uji Kompetensi menggunakan standar kompetensi BNSP.',
+      desc: 'Fitur Assessment & Uji Kompetensi memungkinkan evaluasi kemampuan siswa melalui berbagai metode tes, memberikan analisis mendetail atas standar kompetensi, menilai pemahaman dan keterampilan secara komprehensif. Assessment menggunakan standar kompetensi M-Knows Consulting, sementara Uji Kompetensi menggunakan standar kompetensi profesi BNSP.',
       status: false,
     },
     {

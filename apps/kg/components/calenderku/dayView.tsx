@@ -16,8 +16,6 @@ export const DayView: FC<Component> = ({ data, currentDate, onClick }) => {
     timeSlots.push(time);
   }
 
-  console.log(currentDate, timeSlots);
-
   return (
     <div className="flex w-full overflow-auto h-[300px]">
       <div className="w-full flex">

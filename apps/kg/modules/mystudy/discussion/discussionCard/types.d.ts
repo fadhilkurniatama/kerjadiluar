@@ -17,4 +17,5 @@ export type TDiscussinCardProps = {
   sessionId: string;
   subjectId: string;
   commentId?: string;
+  role?: string;
 };

@@ -1,5 +1,10 @@
 import { TMetaErrorResponse } from '@kampus-gratis/utils';
-import { UseMutationResult, UseQueryResult, useMutation, useQuery } from '@tanstack/react-query';
+import {
+  UseMutationResult,
+  UseQueryResult,
+  useMutation,
+  useQuery,
+} from '@tanstack/react-query';
 import { useRecoilState } from 'recoil';
 import {
   TDataTakeStudyPlanResponse,
@@ -13,7 +18,15 @@ import {
   TStudyPlanFilter,
 } from '../../types/rencana-studi';
 import { CardStudyPlanState, EmptyStudyPlanState } from './atom';
-import { detailStudyPlanRequest, getAllMajorRequest, getSemester, getStudyPlanFilter, getSubject, sessionsStudyPlanRequest, studentSubjectPlanTake } from './request';
+import {
+  detailStudyPlanRequest,
+  getAllMajorRequest,
+  getSemester,
+  getStudyPlanFilter,
+  getSubject,
+  sessionsStudyPlanRequest,
+  studentSubjectPlanTake,
+} from './request';
 
 export const useStudyPlanCardStatus = (): TStatusReturnStudyPlanCard => {
   const [getLoading, setLoading] = useRecoilState(CardStudyPlanState);
@@ -31,7 +44,7 @@ export const useStudyPlanEmpty = (): TStatusReturnEmptyStudyPlan => {
     setEmptyStudyPlan: (val: any) => setEmpty(val),
     getEmptyStudyPlan: getEmpty,
   };
-}
+};
 
 export const useGetAllSubject = (
   faculty_id?: string,
@@ -44,9 +57,28 @@ export const useGetAllSubject = (
   limit?: number | string
 ): UseQueryResult<TRencanaStudiResponse> =>
   useQuery({
-    queryKey: ['get-all-subject', faculty_id, major_id, semester, credit, level, search, type, limit],
+    queryKey: [
+      'get-all-subject',
+      faculty_id,
+      major_id,
+      semester,
+      credit,
+      level,
+      search,
+      type,
+      limit,
+    ],
     queryFn: async () =>
-      await getSubject(faculty_id, major_id, semester, credit, level, search, type, limit),
+      await getSubject(
+        faculty_id,
+        major_id,
+        semester,
+        credit,
+        level,
+        search,
+        type,
+        limit
+      ),
   });
 
 export const useGetFilter = (): UseQueryResult<TStudyPlanFilter> =>
@@ -97,4 +129,3 @@ export const useGetAllMajor = (): UseQueryResult<TMajorResponse> => {
     queryFn: async () => await getAllMajorRequest(),
   });
 };
-

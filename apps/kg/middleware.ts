@@ -19,8 +19,6 @@ export const config = {
     '/profile',
     '/profile/:path*',
     '/administrasi',
-    '/rencana-studi',
-    '/rencana-studi/:path*',
     '/sekilas-ilmu/favorite',
     '/penugasan',
     '/penugasan/:path*',
@@ -30,7 +28,7 @@ export const config = {
     '/studi-ku/:path*',
     '/ruang-diskusi',
     '/penyaluran-kerja',
-    '/konversi',
-    '/konversi/:path*',
+    '/konversi/program',
+    '/konversi/program/:path*',
   ],
 };

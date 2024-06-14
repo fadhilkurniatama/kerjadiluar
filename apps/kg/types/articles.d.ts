@@ -46,6 +46,12 @@ export type TArticleResponse = {
   };
 };
 
+export type TAllArticleResponse = {
+  code: number;
+  status: string;
+  message: string;
+  data: TArticleItem[];
+};
 export type TuseArticleData = {
   getArticleData: TArticleResponse;
   setArticleData: (val: TArticleResponse) => void;

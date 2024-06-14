@@ -1,25 +1,29 @@
 /* eslint-disable @nx/enforce-module-boundaries */
+'use client';
+
 import {
   FC,
   ReactElement,
-  useCallback,
   useEffect,
-  useRef,
   useState,
+  useCallback,
+  useRef,
 } from 'react';
-import { AiOutlineSearch } from 'react-icons/ai';
-import { useRouter, useSearchParams, usePathname } from 'next/navigation';
+import { GlimpseKnowledgeCard } from './Card/GlimpseKnowledgeCard';
 import Link from 'next/link';
-import { CardLoad } from '@kampus-gratis/components/atoms';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import {
   articlesFavorieGetRequestInfinite,
   articlesGetRequestInfinite,
 } from '@kampus-gratis/apps/kg/hooks/article/request';
 import { TArticleItem } from '@kampus-gratis/apps/kg/types/articles';
-import { GlimpseKnowledgeCard } from './Card/GlimpseKnowledgeCard';
+import { useRouter, useSearchParams, usePathname } from 'next/navigation';
+import { AiOutlineSearch } from 'react-icons/ai';
+import { useSession } from 'next-auth/react';
+import { CardLoad } from '@kampus-gratis/components/atoms';
 
 export const GlimpseKnowledgeMain: FC = (): ReactElement => {
+  const { status } = useSession();
   const router = useRouter();
   const [searchArticle, setSearchArticle] = useState<string>('');
   const pathname = usePathname();
@@ -32,6 +36,12 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
 
   const isFavoritePage = pathname === '/sekilas-ilmu/favorite';
 
+  useEffect(() => {
+    if (isFavoritePage && status !== 'authenticated') {
+      router.push(`/auth/login?callbackUrl=${encodeURIComponent(pathname)}`);
+    }
+  }, [isFavoritePage, status, router, pathname]);
+
   const { data, isLoading, fetchNextPage, hasNextPage, isFetchingNextPage } =
     useInfiniteQuery({
       queryKey: [
@@ -42,15 +52,9 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
       ],
       queryFn: async ({ pageParam = 1 }) => {
         if (isFavoritePage) {
-          return await articlesFavorieGetRequestInfinite({
-            pageParam,
-            search,
-          });
+          return await articlesFavorieGetRequestInfinite({ pageParam, search });
         } else {
-          return await articlesGetRequestInfinite({
-            pageParam,
-            search,
-          });
+          return await articlesGetRequestInfinite({ pageParam, search });
         }
       },
       getNextPageParam: (lastPage) => {

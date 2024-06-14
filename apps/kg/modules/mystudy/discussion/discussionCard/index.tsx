@@ -34,6 +34,7 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
   sessionId,
   subjectId,
   commentId,
+  role,
 }) => {
   const queryClient = useQueryClient();
   const { mutate, isSuccess } = useLikeDiscussion(id as string);
@@ -153,12 +154,12 @@ export const DiscussionCard: FC<TDiscussinCardProps> = ({
             )}
             <div className="flex flex-col justify-center">
               <h1 className="text-xs font-bold text-neutral-800 md:text-sm">
-                {type !== 'post' && 'Komentar: '}
-                {`${session}`}
+                {userName}
               </h1>
               <div className="flex gap-1">
-                <p className="text-xs text-neutral-400">oleh</p>
-                <p className="text-xs text-green-500">{userName}</p>
+                <p className="text-xs text-green-500">
+                  {role === 'ADMIN' ? 'Admin' : 'Mahasiswa'}
+                </p>
                 <BsDot className="text-primary-500" />
                 <p className="text-xs text-neutral-400">{time}</p>
               </div>

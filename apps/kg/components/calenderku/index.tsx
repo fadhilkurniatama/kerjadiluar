@@ -452,43 +452,43 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
         }`}
       >
         <div
-          className={`lg:text-[18px] text-[10px] lg:text-[18px] flex mb-4 text-gray-400 font-bold justify-center items-center 
+          className={`lg:text-[18px] text-[10px] flex mb-4 text-gray-400 font-bold justify-center items-center 
           }`}
         >
           Min
         </div>
         <div
-          className={`lg:text-[18px] text-[10px] lg:text-[18px] flex mb-4 text-gray-400 font-bold justify-center items-center 
+          className={`lg:text-[18px] text-[10px] flex mb-4 text-gray-400 font-bold justify-center items-center 
           }`}
         >
           Sen
         </div>
         <div
-          className={`lg:text-[18px] text-[10px] lg:text-[18px] flex mb-4 text-gray-400 font-bold justify-center items-center 
+          className={`lg:text-[18px] text-[10px] flex mb-4 text-gray-400 font-bold justify-center items-center 
           }`}
         >
           Sel
         </div>
         <div
-          className={`lg:text-[18px] text-[10px] lg:text-[18px] flex mb-4 text-gray-400 font-bold justify-center items-center 
+          className={`lg:text-[18px] text-[10px] flex mb-4 text-gray-400 font-bold justify-center items-center 
           }`}
         >
           Rab
         </div>
         <div
-          className={`lg:text-[18px] text-[10px] lg:text-[18px] flex mb-4 text-gray-400 font-bold justify-center items-center 
+          className={`lg:text-[18px] text-[10px] flex mb-4 text-gray-400 font-bold justify-center items-center 
           }`}
         >
           Kam
         </div>
         <div
-          className={`lg:text-[18px] text-[10px] lg:text-[18px] flex mb-4 text-gray-400 font-bold justify-center items-center 
+          className={`lg:text-[18px] text-[10px] flex mb-4 text-gray-400 font-bold justify-center items-center 
           }`}
         >
           Jum
         </div>
         <div
-          className={`lg:text-[18px] text-[10px] lg:text-[18px] flex mb-4 text-gray-400 font-bold justify-center items-center 
+          className={`lg:text-[18px] text-[10px] flex mb-4 text-gray-400 font-bold justify-center items-center 
           }`}
         >
           Sab

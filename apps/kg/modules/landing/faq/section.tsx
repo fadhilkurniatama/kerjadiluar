@@ -18,7 +18,7 @@ export const FaqSection = () => {
       </div>
 
       <div className="lg:px-16 px-4 md:px-8 w-3/4 bg-white">
-        {faqData?.length ? (
+        {faqData ? (
           faqData.map((item, index) => (
             <div key={index} className="my-2">
               <Disclosure>

@@ -6,6 +6,7 @@ import {
 } from '@kampus-gratis/utils';
 import { api } from '../../config/api/apiConfig';
 import {
+  TAllArticleResponse,
   TArticleFavoritePayload,
   TArticleFavoriteResponse,
   TArticleResponse,
@@ -51,7 +52,7 @@ export const articlesFavorieGetRequestInfinite = async ({
   return data;
 };
 
-export const allArticleGetRequest = async (): Promise<TArticleResponse> => {
+export const allArticleGetRequest = async (): Promise<TAllArticleResponse> => {
   const { data } = await api.get(`/v1/article`);
   return data;
 };

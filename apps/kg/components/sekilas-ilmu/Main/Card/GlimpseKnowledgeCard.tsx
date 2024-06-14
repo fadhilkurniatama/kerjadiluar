@@ -37,7 +37,9 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
 
   const handleSave = async () => {
     if (!session) {
-      return router.push('/auth/login');
+      return router.push(
+        `/auth/login?callbackUrl=${encodeURIComponent(pathname)}`
+      );
     }
 
     setIsFavorite(true);
@@ -68,6 +70,13 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
       }
     );
   };
+
+  const filterDate = data?.created_at?.slice(0, 10);
+
+  const Day = new Date(filterDate as string);
+  const newDay = new Intl.DateTimeFormat('id', {
+    dateStyle: 'full',
+  }).format(Day);
 
   return (
     <section className="flex flex-col border border-neutral-300 w-full rounded-lg min-h-[350px] h-full hover:bg-neutral-50/80 bg-white justify-between">
@@ -102,7 +111,7 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
                   </p>
                 ))}
               </div>
-              <p className="text-[12px] text-neutral-500">89182</p>
+              <p className="text-[12px] text-neutral-500">{newDay}</p>
             </div>
             <div>
               <h1 className="text-black font-bold text-[18px] overflow-hidden mt-2 line-clamp-2 h-14">
@@ -111,14 +120,14 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
             </div>
             <div>
               <p className="text-[14px] text-neutral-500 mt-2 line-clamp-3">
-                {data?.content}
+                {data?.content.replace(/<[^>]*>|(\n)|(<li>)/g, ' ')}
               </p>
             </div>
           </div>
         </Link>
       </div>
       <div className="flex justify-between px-4 pb-5 pt-2">
-        <p className="flex text-[12px] text-neutral-500 justify-end items-end cursor-pointer">
+        <p className="flex text-[12px] text-neutral-500 justify-end items-end">
           {data?.views} views
         </p>
         {isFavorite && (

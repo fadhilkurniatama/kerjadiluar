@@ -110,6 +110,7 @@ export const DiskusiStudikuModule = () => {
                       subjectId={subjectId as string}
                       sessionId={selectedPertemuan}
                       commentId=""
+                      role={discussion.author.role}
                     >
                       <section>
                         <span

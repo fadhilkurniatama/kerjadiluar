@@ -41,7 +41,7 @@ export const useGetArticle = (
     queryFn: async () => await articleGetRequest(page, limit, search),
   });
 
-export const UseGetAllArticle = (): UseQueryResult<
+export const useGetAllArticle = (): UseQueryResult<
   TArticleResponse,
   TMetaErrorResponse
 > =>

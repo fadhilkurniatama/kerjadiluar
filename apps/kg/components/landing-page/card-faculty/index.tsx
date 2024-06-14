@@ -25,11 +25,15 @@ export const ChoiceFacultyCard: FC<TChoiceFacultyCardProps> = (
           <h1 className="text-black font-bold text-[20px]">{props.title}</h1>
         </div>
         <div className="flex flex-col gap-1 mt-2">
-          {props.major?.map((item, key) => (
-            <p key={key} className="text-neutral-500 font-medium text-[14px]">
-              {item}
-            </p>
-          ))}
+          {props.major ? (
+            props.major?.map((item, key) => (
+              <p key={key} className="text-neutral-500 font-medium text-[14px]">
+                {item}
+              </p>
+            ))
+          ) : (
+            <p className="text-neutral-500 font-medium text-[14px]">-</p>
+          )}
         </div>
       </div>
     </section>

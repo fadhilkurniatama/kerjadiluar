@@ -18,24 +18,32 @@ export default function SubjectTab({ data }: { data: any }) {
   return (
     <div className="md:flex md:w-3/4 mx-auto">
       <ul className="flex-column space-y space-y-4 text-sm font-medium text-gray-500 md:me-4 mb-4 md:mb-0">
-        {sortedData?.map((major: TMajorItem, index: number) => (
-          <Tabs
+        {sortedData ? (
+          sortedData?.map((major: TMajorItem, index: number) => (
+            <Tabs
+              key={major.name}
+              title={major.name}
+              activeTab={activeTab}
+              setActiveTab={setActiveTab}
+            />
+          ))
+        ) : (
+          <div>Tidak ada data</div>
+        )}
+      </ul>
+
+      {sortedData ? (
+        sortedData?.map((major: TMajorItem) => (
+          <TabsContent
             key={major.name}
             title={major.name}
             activeTab={activeTab}
-            setActiveTab={setActiveTab}
+            data={data}
           />
-        ))}
-      </ul>
-
-      {sortedData?.map((major: TMajorItem) => (
-        <TabsContent
-          key={major.name}
-          title={major.name}
-          activeTab={activeTab}
-          data={data}
-        />
-      ))}
+        ))
+      ) : (
+        <div>Tidak ada data</div>
+      )}
     </div>
   );
 }

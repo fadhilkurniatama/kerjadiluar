@@ -35,13 +35,17 @@ export const QuizHistoryModule: FC<Props> = ({ id }): ReactElement => {
   return (
     <div className="w-[90%] md:w-[85%] min-h-screen mx-auto my-20">
       <section className="grid grid-cols-1 gap-10 lg:grid-cols-2">
-        {reversedDataQuizHistories?.map((historyData, index) => (
-          <HistoryCard
-            key={index}
-            dataQuizHistory={historyData}
-            index={index}
-          />
-        ))}
+        {reversedDataQuizHistories ? (
+          reversedDataQuizHistories?.map((historyData, index) => (
+            <HistoryCard
+              key={index}
+              dataQuizHistory={historyData}
+              index={index}
+            />
+          ))
+        ) : (
+          <EmptyState text="Oops! Belum ada riwayat kuis" />
+        )}
       </section>
       <div className="w-full flex justify-center mt-9">
         <Link

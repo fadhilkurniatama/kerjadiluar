@@ -89,7 +89,6 @@ export default function BootcampModule() {
             </Link>
           </div>
         </div>
-        {/* <BootcampTab data={data?.data} /> */}
         <div className="" id="bootcamp">
           <div className="mb-8">
             <h2 className="text-3xl font-bold text-blue-base text-center mt-16">
@@ -100,9 +99,17 @@ export default function BootcampModule() {
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-            {sortedData.map((subject: TSubject, index: number) => (
-              <CardBootcamp key={index} {...subject} />
-            ))}
+            {sortedData ? (
+              sortedData.map((subject: TSubject, index: number) => (
+                <CardBootcamp key={index} {...subject} />
+              ))
+            ) : (
+              <div className="flex justify-center items-center w-full h-[300px]">
+                <p className="text-neutral-500 font-medium text-[14px]">
+                  Tidak Ada Bootcamp
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </main>

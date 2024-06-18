@@ -216,21 +216,22 @@ export const ModuleContentModule = (): ReactElement => {
                   <h1 className="font-bold text-xl">Video</h1>
                   <div className="overflow-auto max-h-[300px]">
                     <div className="flex flex-col gap-y-2 pt-6">
-                      {idVideoGroup?.map((video, index) => (
-                        <button
-                          key={index}
-                          onClick={() =>
-                            handleSidebarVideosClicked({
-                              id: video.id,
-                              title: video.title,
-                              description: video.description,
-                              duration_in_seconds: video.duration_in_seconds,
-                              is_video_seen: video.is_video_seen,
-                              module_id: video.module_id,
-                              url: video.url,
-                            })
-                          }
-                          className={`w-full py-2 px-3 rounded-md shadow-sm text-start
+                      {idVideoGroup &&
+                        idVideoGroup?.map((video, index) => (
+                          <button
+                            key={index}
+                            onClick={() =>
+                              handleSidebarVideosClicked({
+                                id: video.id,
+                                title: video.title,
+                                description: video.description,
+                                duration_in_seconds: video.duration_in_seconds,
+                                is_video_seen: video.is_video_seen,
+                                module_id: video.module_id,
+                                url: video.url,
+                              })
+                            }
+                            className={`w-full py-2 px-3 rounded-md shadow-sm text-start
                       ${
                         video?.id === videoItem?.id
                           ? `bg-blue-base text-white`
@@ -239,19 +240,19 @@ export const ModuleContentModule = (): ReactElement => {
                           : `bg-white text-gray-400 hover:bg-gray-100 hover:text-gray-500 border border-gray-100`
                       }
                       `}
-                        >
-                          <div className="flex items-center gap-x-3">
-                            <BsFillPlayCircleFill
-                              size={36}
-                              className="text-success-base py-1"
-                            />
-                            <p className="text-sm">
-                              {video.title ||
-                                dataModuleContents?.title + ` ` + (index + 1)}
-                            </p>
-                          </div>
-                        </button>
-                      ))}
+                          >
+                            <div className="flex items-center gap-x-3">
+                              <BsFillPlayCircleFill
+                                size={36}
+                                className="text-success-base py-1"
+                              />
+                              <p className="text-sm">
+                                {video.title ||
+                                  dataModuleContents?.title + ` ` + (index + 1)}
+                              </p>
+                            </div>
+                          </button>
+                        ))}
                     </div>
                   </div>
                 </section>
@@ -259,11 +260,10 @@ export const ModuleContentModule = (): ReactElement => {
                 <section className="flex flex-col">
                   <h1 className="font-bold text-xl">Dokumen</h1>
                   <div className="flex flex-col pt-2">
-                    {dataModuleContents.documents.length === 0 ? (
-                      <p className="text-gray-500">Tidak ada dokumen</p>
-                    ) : (
+                    {dataModuleContents?.documents &&
+                    dataModuleContents?.documents.length > 0 ? (
                       <>
-                        {dataModuleContents.documents.map((doc, i) => (
+                        {dataModuleContents?.documents.map((doc, i) => (
                           <Link href={doc?.document_file} target="_blank">
                             <Button
                               key={i}
@@ -279,6 +279,8 @@ export const ModuleContentModule = (): ReactElement => {
                           </Link>
                         ))}
                       </>
+                    ) : (
+                      <p className="text-gray-500">Tidak ada dokumen</p>
                     )}
                   </div>
                 </section>
@@ -286,11 +288,10 @@ export const ModuleContentModule = (): ReactElement => {
                 <section className="flex flex-col">
                   <h1 className="font-bold text-xl">Jurnal</h1>
                   <div className="flex flex-col pt-2">
-                    {dataModuleContents.journals.length === 0 ? (
-                      <p className="text-gray-500">Tidak ada jurnal</p>
-                    ) : (
+                    {dataModuleContents?.journals &&
+                    dataModuleContents?.journals.length > 0 ? (
                       <>
-                        {dataModuleContents.journals.map((journal, i) => (
+                        {dataModuleContents?.journals.map((journal, i) => (
                           <Link href={journal?.journal_file} target="_blank">
                             <Button
                               key={i}
@@ -306,6 +307,8 @@ export const ModuleContentModule = (): ReactElement => {
                           </Link>
                         ))}
                       </>
+                    ) : (
+                      <p className="text-gray-500">Tidak ada jurnal</p>
                     )}
                   </div>
                 </section>
@@ -313,11 +316,10 @@ export const ModuleContentModule = (): ReactElement => {
                 <section className="flex flex-col">
                   <h1 className="font-bold text-xl">Artikel</h1>
                   <div className="flex flex-col pt-2">
-                    {dataModuleContents.articles.length === 0 ? (
-                      <p className="text-gray-500">Tidak ada artikel</p>
-                    ) : (
+                    {dataModuleContents?.articles &&
+                    dataModuleContents?.articles.length > 0 ? (
                       <>
-                        {dataModuleContents.articles.map((article, i) => (
+                        {dataModuleContents?.articles.map((article, i) => (
                           <Link href={article?.article_file} target="_blank">
                             <Button
                               key={i}
@@ -333,6 +335,8 @@ export const ModuleContentModule = (): ReactElement => {
                           </Link>
                         ))}
                       </>
+                    ) : (
+                      <p className="text-gray-500">Tidak ada artikel</p>
                     )}
                   </div>
                 </section>

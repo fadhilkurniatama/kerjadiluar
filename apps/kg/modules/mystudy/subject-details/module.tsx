@@ -111,14 +111,15 @@ export const SubjectDetailsModule: FC = (): ReactElement => {
               </div>
             </div>
           )}
-          {dataSessions?.map((session: TDataSession, index: number) => (
-            <SessionSection
-              key={index}
-              index={index}
-              session={session}
-              subjectSession={dataSessions}
-            />
-          ))}
+          {dataSessions &&
+            dataSessions?.map((session: TDataSession, index: number) => (
+              <SessionSection
+                key={index}
+                index={index}
+                session={session}
+                subjectSession={dataSessions}
+              />
+            ))}
         </div>
       </div>
     </>

@@ -30,16 +30,22 @@ export const EventHistory: FC = (): ReactElement => {
         <div className="w-full lg:basis-2/3">
           <SearchBar />
           <div className="grid w-full grid-flow-row gap-4 lg:gap-8">
-            {eventListData
-              ?.map((item: TEventItem, index: number) => (
-                <CardHistory
-                  key={index}
-                  title={item.name}
-                  image={ImageEventList as unknown as StaticImageData}
-                  status="SELESAI"
-                />
-              ))
-              .slice(0, 4)}
+            {eventListData ? (
+              eventListData
+                ?.map((item: TEventItem, index: number) => (
+                  <CardHistory
+                    key={index}
+                    title={item.name}
+                    image={ImageEventList as unknown as StaticImageData}
+                    status="SELESAI"
+                  />
+                ))
+                .slice(0, 4)
+            ) : (
+              <div className="flex justify-center items-center w-full h-[300px]">
+                <p>Belum ada event yang terdaftar</p>
+              </div>
+            )}
           </div>
           {/* <Pagination
             currentPage={Number(page)}

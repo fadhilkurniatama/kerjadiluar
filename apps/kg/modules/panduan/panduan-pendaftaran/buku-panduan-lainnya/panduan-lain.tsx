@@ -22,21 +22,22 @@ export const AnotherGuideBook = (): ReactElement => {
           <h1 className="font-[700] text-[16px]">Buku panduan lainnya</h1>
         </div>
         <div className="mt-[24px] mb-[54px]">
-          {getBookData?.data?.map((item, index) => {
-            return (
-              <Link key={index} href={`/panduan/buku-panduan/${item.id}`}>
-                <div className="content bg-white dark:bg-[#232529]   w-full h-[54px] shadow-lg rounded-[8px] flex justify-between items-center p-[24px] mt-[16px]">
-                  <h1 className="font-[600] text-[16px]">{item.title}</h1>
-                  <Image
-                    src={'/images/panduan/book.svg'}
-                    alt={'book'}
-                    width={30}
-                    height={30}
-                  />
-                </div>
-              </Link>
-            );
-          })}
+          {getBookData &&
+            getBookData?.data?.map((item, index) => {
+              return (
+                <Link key={index} href={`/panduan/buku-panduan/${item.id}`}>
+                  <div className="content bg-white dark:bg-[#232529]   w-full h-[54px] shadow-lg rounded-[8px] flex justify-between items-center p-[24px] mt-[16px]">
+                    <h1 className="font-[600] text-[16px]">{item.title}</h1>
+                    <Image
+                      src={'/images/panduan/book.svg'}
+                      alt={'book'}
+                      width={30}
+                      height={30}
+                    />
+                  </div>
+                </Link>
+              );
+            })}
         </div>
       </div>
     </Fragment>

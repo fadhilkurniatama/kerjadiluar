@@ -121,11 +121,12 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
           <>
             <h3 className="text-sm text-slate-500">*Pilih salah satu</h3>
             <div className="flex flex-col md:flex-row gap-2 mt-4">
-              {currentQuestion.answers.map((option) => (
-                <label
-                  htmlFor={`${currentQuestion.id}-${option}`}
-                  key={option}
-                  className={`
+              {currentQuestion?.answers &&
+                currentQuestion.answers.map((option) => (
+                  <label
+                    htmlFor={`${currentQuestion.id}-${option}`}
+                    key={option}
+                    className={`
                   w-full cursor-pointer flex space-x-5 px-4 py-3 rounded-lg transition items-center gap-2 group
                   ${
                     answers.find(
@@ -134,37 +135,38 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
                       ? 'bg-primary-400 text-white border-primary-400'
                       : 'border-primary-400 hover:bg-primary-400 hover:text-white hover:border-primary-400 text-primary-400 bg-[#e2f2fc]'
                   }`}
-                >
-                  {answers.find((ans) => ans.question_id === currentQuestion.id)
-                    ?.answer === option.toString() ? (
-                    <FaRegCircleCheck className="text-white" />
-                  ) : (
-                    <FaRegCircle className="text-primary-400 group-hover:text-white" />
-                  )}
-                  <input
-                    type="radio"
-                    id={`${currentQuestion.id}-${option}`}
-                    name={`${currentQuestion.id}-options`}
-                    value={option}
-                    onChange={() => handleAnswer(option)}
-                    checked={
-                      answers.find(
-                        (ans) => ans.question_id === currentQuestion.id
-                      )?.answer === option.toString()
-                    }
-                    className="hidden peer"
-                  />
-                  {option === 1
-                    ? 'Sangat Baik'
-                    : option === 2
-                    ? 'Baik'
-                    : option === 3
-                    ? 'Biasa Saja'
-                    : option === 4
-                    ? 'Tidak Baik'
-                    : 'Sangat Tidak Baik'}
-                </label>
-              ))}
+                  >
+                    {answers.find(
+                      (ans) => ans.question_id === currentQuestion.id
+                    )?.answer === option.toString() ? (
+                      <FaRegCircleCheck className="text-white" />
+                    ) : (
+                      <FaRegCircle className="text-primary-400 group-hover:text-white" />
+                    )}
+                    <input
+                      type="radio"
+                      id={`${currentQuestion.id}-${option}`}
+                      name={`${currentQuestion.id}-options`}
+                      value={option}
+                      onChange={() => handleAnswer(option)}
+                      checked={
+                        answers.find(
+                          (ans) => ans.question_id === currentQuestion.id
+                        )?.answer === option.toString()
+                      }
+                      className="hidden peer"
+                    />
+                    {option === 1
+                      ? 'Sangat Baik'
+                      : option === 2
+                      ? 'Baik'
+                      : option === 3
+                      ? 'Biasa Saja'
+                      : option === 4
+                      ? 'Tidak Baik'
+                      : 'Sangat Tidak Baik'}
+                  </label>
+                ))}
             </div>
           </>
         )}
@@ -172,11 +174,12 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
           <div className="flex flex-col gap-2 mt-4">
             <h3 className="text-sm text-slate-500">*Pilih salah satu</h3>
             <div className="flex flex-col md:flex-row gap-2">
-              {currentQuestion.answers.map((score) => (
-                <label
-                  htmlFor={`${currentQuestion.id}-${score}`}
-                  key={score}
-                  className={`
+              {currentQuestion &&
+                currentQuestion.answers.map((score) => (
+                  <label
+                    htmlFor={`${currentQuestion.id}-${score}`}
+                    key={score}
+                    className={`
                   w-full cursor-pointer flex space-x-5 px-4 py-3 rounded-lg transition items-center gap-2 group justify-center
                   ${
                     answers.find(
@@ -185,29 +188,30 @@ const QuizComponent: React.FC<QuizProps> = ({ questions = [] }) => {
                       ? 'bg-primary-400 text-white border-primary-400'
                       : 'border-primary-400 hover:bg-primary-400 hover:text-white hover:border-primary-400 text-primary-400 bg-[#e2f2fc]'
                   }`}
-                >
-                  {answers.find((ans) => ans.question_id === currentQuestion.id)
-                    ?.answer === score.toString() ? (
-                    <FaRegCircleCheck className="text-white" />
-                  ) : (
-                    <FaRegCircle className="text-primary-400 group-hover:text-white" />
-                  )}
-                  <input
-                    type="radio"
-                    id={`${currentQuestion.id}-${score}`}
-                    name={`${currentQuestion.id}-options`}
-                    value={score}
-                    onChange={() => handleAnswer(score)}
-                    checked={
-                      answers.find(
-                        (ans) => ans.question_id === currentQuestion.id
-                      )?.answer === score.toString()
-                    }
-                    className="hidden peer"
-                  />
-                  {score}
-                </label>
-              ))}
+                  >
+                    {answers.find(
+                      (ans) => ans.question_id === currentQuestion.id
+                    )?.answer === score.toString() ? (
+                      <FaRegCircleCheck className="text-white" />
+                    ) : (
+                      <FaRegCircle className="text-primary-400 group-hover:text-white" />
+                    )}
+                    <input
+                      type="radio"
+                      id={`${currentQuestion.id}-${score}`}
+                      name={`${currentQuestion.id}-options`}
+                      value={score}
+                      onChange={() => handleAnswer(score)}
+                      checked={
+                        answers.find(
+                          (ans) => ans.question_id === currentQuestion.id
+                        )?.answer === score.toString()
+                      }
+                      className="hidden peer"
+                    />
+                    {score}
+                  </label>
+                ))}
             </div>
           </div>
         )}

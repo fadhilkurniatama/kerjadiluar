@@ -2,9 +2,6 @@
 
 import Image from 'next/image';
 import { FC, ReactElement, Suspense, useEffect, useState } from 'react';
-
-import { Swiper, SwiperSlide } from 'swiper/react';
-
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
@@ -12,29 +9,7 @@ import './index.css';
 
 import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 import Link from 'next/link';
-import { Autoplay, Pagination } from 'swiper/modules';
 import { TAuthLayoutProps } from '../../../types/layouts';
-
-const slides = [
-  {
-    src: '/images/loginImg1.svg',
-    title: 'Selamat Datang di Kampus Gratis',
-    description:
-      'Platform belajar gratis pertama di Indonesia, belajar mudah dengan kampus gratis bisa diakses siapapun khususnya kaum marginal',
-  },
-  {
-    src: '/images/loginImg2.svg',
-    title: 'Solusi Pendidikan Gratis & Berkualitas',
-    description:
-      'Kamu bisa raih jenjang pendidikan yang cemerlang tanpa perlu mengeluarkan biaya sedikitpun',
-  },
-  {
-    src: '/images/loginImg3.svg',
-    title: 'Terdapat 16 fitur yang membantu kamu',
-    description:
-      'Dibimbing oleh mentor yang profesional, Dukungan untuk karir masa depan',
-  },
-];
 
 const SliderLayout: FC = () => {
   return (
@@ -48,48 +23,33 @@ const SliderLayout: FC = () => {
         />
       </Link>
       <Suspense fallback={<LoadingSpinner />}>
-        <Swiper
-          initialSlide={0}
-          spaceBetween={30}
-          centeredSlides={true}
-          autoplay={{
-            delay: 3000,
-            disableOnInteraction: false,
-          }}
-          pagination={{
-            clickable: true,
-          }}
-          modules={[Autoplay, Pagination]}
-          className="flex justify-center gap-3 mt-6 items-center"
-        >
-          {slides
-            ? slides.map((item, i) => (
-                <SwiperSlide key={i} className="flex justify-center">
-                  <figure className="flex justify-center h-[300px]">
-                    <Image
-                      src={item.src}
-                      width={300}
-                      height={300}
-                      loading="eager"
-                      priority
-                      alt="Auth"
-                      className="transition-all max-w-[300px]"
-                    />
-                  </figure>
-                  <section className="min-h-[120px] w-full px-14 text-center mb-4 pb-4">
-                    <div className="text-[#171717] text-[22px] font-[700]">
-                      {item.title}
-                    </div>
-                    <div className="w-full flex justify-center pt-2">
-                      <p className="text-[#737373] text-[13px] font-[500] max-w-[350px]">
-                        {item.description}
-                      </p>
-                    </div>
-                  </section>
-                </SwiperSlide>
-              ))
-            : []}
-        </Swiper>
+        <div className="flex justify-center gap-3 mt-6 items-center">
+          <div className="flex flex-col justify-center">
+            <figure className="flex justify-center h-[300px]">
+              <Image
+                src={'/images/loginImg2.svg'}
+                width={300}
+                height={300}
+                loading="eager"
+                priority
+                alt="Auth"
+                className="transition-all max-w-[300px]"
+              />
+            </figure>
+            <section className="min-h-[120px] w-full px-14 text-center mb-4 pb-4">
+              <div className="text-[#171717] text-[22px] font-[700]">
+                Selamat Datang di Kampus Gratis
+              </div>
+              <div className="w-full flex justify-center pt-2">
+                <p className="text-[#737373] text-[13px] font-[500] max-w-[350px]">
+                  Platform belajar gratis pertama di Indonesia, belajar mudah
+                  dengan kampus gratis bisa diakses siapapun khususnya kaum
+                  marginal
+                </p>
+              </div>
+            </section>
+          </div>
+        </div>
       </Suspense>
     </div>
   );

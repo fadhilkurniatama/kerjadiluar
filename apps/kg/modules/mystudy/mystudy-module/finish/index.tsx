@@ -9,6 +9,7 @@ import {
   TMyStudyV2Item,
   TMyStudyv2Response,
 } from '../../../../types/mystudy-module';
+// eslint-disable-next-line @nx/enforce-module-boundaries
 import EmptyState from 'apps/kg/components/empty-state';
 
 type Props = {
@@ -33,7 +34,6 @@ const FinishModule = ({ data }: Props) => {
       setFilteredData(data);
     }
   }, [data]);
-
 
   return (
     <div className="w-full mx-auto">
@@ -60,7 +60,7 @@ const FinishModule = ({ data }: Props) => {
         </div>
       </div>
       {filteredData?.length === 0 && (
-       <EmptyState text='Kamu belum menyelesaikan bootcamp atau mata kuliah apapun' />
+        <EmptyState text="Kamu belum menyelesaikan bootcamp atau mata kuliah apapun" />
       )}
       <div
         className={

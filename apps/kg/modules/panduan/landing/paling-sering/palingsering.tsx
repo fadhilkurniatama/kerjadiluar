@@ -22,7 +22,7 @@ export const PalingSeringSection: FC = (): ReactElement => {
       </div>
 
       <div className="lg:px-16 px-4 md:px-8 w-full bg-white">
-        {faqData?.length ? (
+        {faqData && faqData?.length > 0 ? (
           faqData.map((item, index) => (
             <div key={index} className="my-2">
               <Disclosure>

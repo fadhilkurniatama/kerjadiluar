@@ -304,20 +304,21 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
             Silahkan baca dan kerjakan tugas pada modul berikut ini.
           </p>
           <div className="flex-col gap-y-2 mt-4">
-            {getMyStudyAssignmentItem?.assignment?.documents?.map(
-              (document, i) => (
-                <div key={i} className="w-full">
-                  <Link
-                    href={document.document_url}
-                    target="_blank"
-                    className="w-fit overflow-hidden whitespace-nowrap text-ellipsis hover:underline hover:text-primary-500 flex gap-2 items-center border border-blue-base rounded-md px-4 py-2 text-sm text-blue-base"
-                  >
-                    <FaFilePdf size={20} />
-                    {document.document_filename}
-                  </Link>
-                </div>
-              )
-            )}
+            {getMyStudyAssignmentItem?.assignment?.documents &&
+              getMyStudyAssignmentItem?.assignment?.documents?.map(
+                (document, i) => (
+                  <div key={i} className="w-full">
+                    <Link
+                      href={document.document_url}
+                      target="_blank"
+                      className="w-fit overflow-hidden whitespace-nowrap text-ellipsis hover:underline hover:text-primary-500 flex gap-2 items-center border border-blue-base rounded-md px-4 py-2 text-sm text-blue-base"
+                    >
+                      <FaFilePdf size={20} />
+                      {document.document_filename}
+                    </Link>
+                  </div>
+                )
+              )}
           </div>
 
           <div className="mt-[36px]">

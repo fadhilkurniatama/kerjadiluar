@@ -1,4 +1,4 @@
-const BootcampIcon = () => {
+const BootcampProgramIcon = () => {
   return (
     <svg
       width="36"
@@ -20,4 +20,4 @@ const BootcampIcon = () => {
   );
 };
 
-export default BootcampIcon;
+export default BootcampProgramIcon;

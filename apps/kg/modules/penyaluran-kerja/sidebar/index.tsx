@@ -38,72 +38,76 @@ export const JobSibeBar: FC = ({ onclick }: blabla): ReactElement => {
         </div>
         <h1 className="text-[18px] font-bold py-6">Tipe Pekerjaan</h1>
         <div className="flex flex-col gap-3">
-          {useConstantsType?.map((item: any, index: number) => (
-            <>
-              <div className="flex gap-4">
-                <div className="flex items-center">
-                  <input
-                    type="checkbox"
-                    value=""
-                    className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 "
-                    onClick={onclick}
-                  />
+          {useConstantsType &&
+            useConstantsType?.map((item: any, index: number) => (
+              <>
+                <div className="flex gap-4">
+                  <div className="flex items-center">
+                    <input
+                      type="checkbox"
+                      value=""
+                      className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 "
+                      onClick={onclick}
+                    />
+                  </div>
+                  <p key={index}>{item}</p>
                 </div>
-                <p key={index}>{item}</p>
-              </div>
-            </>
-          ))}
+              </>
+            ))}
         </div>
         <h1 className="text-[18px] font-bold py-6">Kota</h1>
         <div className="flex flex-col gap-3">
-          {useConstantsLocation?.map((item: any, index: number) => (
-            <>
-              <div className="flex gap-4">
-                <div className="flex items-center">
-                  <input
-                    type="checkbox"
-                    value=""
-                    className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 "
-                  />
+          {useConstantsLocation &&
+            useConstantsLocation?.map((item: any, index: number) => (
+              <>
+                <div className="flex gap-4">
+                  <div className="flex items-center">
+                    <input
+                      type="checkbox"
+                      value=""
+                      className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 "
+                    />
+                  </div>
+                  <p key={index}>{item}, Indonesia</p>
                 </div>
-                <p key={index}>{item}, Indonesia</p>
-              </div>
-            </>
-          ))}
+              </>
+            ))}
         </div>
         <h1 className="text-[18px] font-bold py-6">Pengalaman</h1>
         <div className="flex flex-col gap-3">
-          {useConstantsExperience?.map((item: any, index: number) => (
-            <>
-              <div className="flex gap-4">
-                <div className="flex items-center">
-                  <input
-                    type="checkbox"
-                    value=""
-                    className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 "
-                  />
+          {useConstantsExperience &&
+            useConstantsExperience?.map((item: any, index: number) => (
+              <>
+                <div className="flex gap-4">
+                  <div className="flex items-center">
+                    <input
+                      type="checkbox"
+                      value=""
+                      className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 "
+                    />
+                  </div>
+                  <p key={index}>{item}</p>
                 </div>
-                <p key={index}>{item}</p>
-              </div>
-            </>
-          ))}
+              </>
+            ))}
         </div>
         <h1 className="text-[18px] font-bold py-6">Kategori Pekerjaan</h1>
         <div className="flex flex-col gap-3">
-          {useConstantsTag?.map((item: any, index: number) => (
-            <>
-              <div className="flex gap-4">
-                <div className="flex items-center">
-                  <input
-                    type="checkbox"
-                    value=""
-                    className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 "
-                  />
+          {useConstantsTag &&
+            useConstantsTag?.map((item: any, index: number) => (
+              <>
+                <div className="flex gap-4">
+                  <div className="flex items-center">
+                    <input
+                      type="checkbox"
+                      value=""
+                      className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 "
+                    />
+                  </div>
+                  <p key={index}>{item}</p>
                 </div>
-                <p key={index}>{item}</p>
-              </div>
-            </>
-          ))}
+              </>
+            ))}
         </div>
       </div>
     </>

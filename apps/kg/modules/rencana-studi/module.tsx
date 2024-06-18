@@ -99,14 +99,15 @@ export const RencanaStudiModule = () => {
                 </section>
               </div>
               <div className="mt-8">
-                {semesterList.map((smt, i) => (
-                  <SubjectSection
-                    key={i}
-                    deb={deb}
-                    smt={smt}
-                    type="INDIVIDUAL"
-                  />
-                ))}
+                {semesterList &&
+                  semesterList.map((smt, i) => (
+                    <SubjectSection
+                      key={i}
+                      deb={deb}
+                      smt={smt}
+                      type="INDIVIDUAL"
+                    />
+                  ))}
               </div>
             </section>
           </div>

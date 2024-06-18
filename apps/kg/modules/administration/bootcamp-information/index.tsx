@@ -112,25 +112,33 @@ export const BootcampInformation: FC = (): ReactElement => {
   const { data: district } = useGetDistrict(watchRegency as string);
   const { data: village } = useGetVillage(watchDistrict as string);
 
-  const optionsProvince = province?.data?.map((item) => ({
-    label: item.name,
-    value: item.code,
-  }));
+  const optionsProvince = province
+    ? province?.data?.map((item) => ({
+        label: item.name,
+        value: item.code,
+      }))
+    : [];
 
-  const optionsRegency = regency?.data?.map((item) => ({
-    label: item.name,
-    value: item.code,
-  }));
+  const optionsRegency = regency
+    ? regency?.data?.map((item) => ({
+        label: item.name,
+        value: item.code,
+      }))
+    : [];
 
-  const optionsDistrict = district?.data?.map((item) => ({
-    label: item.name,
-    value: item.code,
-  }));
+  const optionsDistrict = district
+    ? district?.data?.map((item) => ({
+        label: item.name,
+        value: item.code,
+      }))
+    : [];
 
-  const optionsVillage = village?.data?.map((item) => ({
-    label: item.name,
-    value: item.code,
-  }));
+  const optionsVillage = village
+    ? village?.data?.map((item) => ({
+        label: item.name,
+        value: item.code,
+      }))
+    : [];
 
   const resetProvince = (e: string | number) => {
     setValue('province_id', e as string);

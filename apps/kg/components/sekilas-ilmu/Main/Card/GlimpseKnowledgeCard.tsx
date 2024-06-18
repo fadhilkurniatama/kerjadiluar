@@ -101,15 +101,21 @@ export const GlimpseKnowledgeCard: FC<GlimpseKnowledgeCardProps> = ({
           <div className="flex flex-col py-4 px-4">
             <div className="flex flex-wrap gap-y-3 justify-between w-full items-center">
               <div className="flex space-x-2 ">
-                {data?.tags?.slice(0, 1).map((item) => (
-                  <p
-                    key={item as any}
-                    className="text-[12px] bg-[#E3FBDA] font-semibold px-3 py-0.5 rounded-md "
-                  >
-                    {item.toString().charAt(0).toUpperCase() +
-                      item.toString().slice(1).toLowerCase()}
+                {data ? (
+                  data?.tags?.slice(0, 1).map((item) => (
+                    <p
+                      key={item as any}
+                      className="text-[12px] bg-[#E3FBDA] font-semibold px-3 py-0.5 rounded-md "
+                    >
+                      {item.toString().charAt(0).toUpperCase() +
+                        item.toString().slice(1).toLowerCase()}
+                    </p>
+                  ))
+                ) : (
+                  <p className="text-[12px] bg-[#E3FBDA] font-semibold px-3 py-0.5 rounded-md">
+                    -
                   </p>
-                ))}
+                )}
               </div>
               <p className="text-[12px] text-neutral-500">{newDay}</p>
             </div>

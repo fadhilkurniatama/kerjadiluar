@@ -89,55 +89,57 @@ const TableMatkul = () => {
             </tr>
           </thead>
           <tbody>
-            {data?.data?.map((item, index) => (
-              <tr
-                key={index}
-                className="bg-white border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600"
-              >
-                <td className="w-4 p-4">
-                  <div className="flex items-center">
-                    <input
-                      id={`checkbox-table-search-${index}`}
-                      type="checkbox"
-                      className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 dark:focus:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
-                      checked={selected.includes(item.subject_id)}
-                      onChange={() => handleSelect(item.subject_id)}
-                    />
-                    <label
-                      htmlFor={`checkbox-table-search-${index}`}
-                      className="sr-only"
+            {data?.data &&
+              data?.data?.length > 0 &&
+              data?.data?.map((item, index) => (
+                <tr
+                  key={index}
+                  className="bg-white border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600"
+                >
+                  <td className="w-4 p-4">
+                    <div className="flex items-center">
+                      <input
+                        id={`checkbox-table-search-${index}`}
+                        type="checkbox"
+                        className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 dark:focus:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
+                        checked={selected.includes(item.subject_id)}
+                        onChange={() => handleSelect(item.subject_id)}
+                      />
+                      <label
+                        htmlFor={`checkbox-table-search-${index}`}
+                        className="sr-only"
+                      >
+                        checkbox
+                      </label>
+                    </div>
+                  </td>
+                  <td className="px-6 py-4">{index + 1}</td>
+                  <td className="px-6 py-4">{item.subject_name}</td>
+                  <td className="px-6 py-4">{item.total_session}</td>
+                  <td className="px-6 py-4">{item.semester}</td>
+                  <td className="px-6 py-4">{item.total_credit}</td>
+                  <td className={``}>
+                    <p
+                      className={`px-3 py-2 text-center rounded-md ${
+                        item.status === 'LULUS'
+                          ? 'bg-success-100 text-success-600'
+                          : 'bg-warning-100 text-warning-600'
+                      }`}
                     >
-                      checkbox
-                    </label>
-                  </div>
-                </td>
-                <td className="px-6 py-4">{index + 1}</td>
-                <td className="px-6 py-4">{item.subject_name}</td>
-                <td className="px-6 py-4">{item.total_session}</td>
-                <td className="px-6 py-4">{item.semester}</td>
-                <td className="px-6 py-4">{item.total_credit}</td>
-                <td className={``}>
-                  <p
-                    className={`px-3 py-2 text-center rounded-md ${
-                      item.status === 'LULUS'
-                        ? 'bg-success-100 text-success-600'
-                        : 'bg-warning-100 text-warning-600'
-                    }`}
-                  >
-                    {item.status}
-                  </p>
-                </td>
-                <td className="px-6 py-4 tex">{item.score_letter}</td>
-                <td className="flex items-center px-6 py-4 space-x-3">
-                  <Link
-                    href={`/konversi/program/daftar-mata-kuliah/${item.subject_id}`}
-                    className="font-medium text-blue-600 dark:text-blue-500 hover:underline"
-                  >
-                    Lihat Detail
-                  </Link>
-                </td>
-              </tr>
-            ))}
+                      {item.status}
+                    </p>
+                  </td>
+                  <td className="px-6 py-4 tex">{item.score_letter}</td>
+                  <td className="flex items-center px-6 py-4 space-x-3">
+                    <Link
+                      href={`/konversi/program/daftar-mata-kuliah/${item.subject_id}`}
+                      className="font-medium text-blue-600 dark:text-blue-500 hover:underline"
+                    >
+                      Lihat Detail
+                    </Link>
+                  </td>
+                </tr>
+              ))}
           </tbody>
         </table>
       </div>

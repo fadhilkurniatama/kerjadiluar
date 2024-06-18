@@ -113,17 +113,21 @@ export function TabsContent({
       <h3 className="text-lg font-bold mb-2">{title}</h3>
       <div className="overflow-auto h-[350px] scrollbar-hide">
         <ul className="flex-column text-sm font-medium md:me-4 mb-4 md:mb-0">
-          {filteredData.map((subject) => (
-            <Link href={`#${subject.slug}`} key={subject.slug}>
-              <li
-                className={`px-4 py-3 rounded-md mb-2 cursor-pointer ${getBackgroundColorReverse(
-                  title
-                )}`}
-              >
-                <span className="">{subject.name}</span>
-              </li>
-            </Link>
-          ))}
+          {filteredData ? (
+            filteredData.map((subject) => (
+              <Link href={`#${subject.slug}`} key={subject.slug}>
+                <li
+                  className={`px-4 py-3 rounded-md mb-2 cursor-pointer ${getBackgroundColorReverse(
+                    title
+                  )}`}
+                >
+                  <span className="">{subject.name}</span>
+                </li>
+              </Link>
+            ))
+          ) : (
+            <div>Tidak ada data</div>
+          )}
         </ul>
       </div>
     </div>

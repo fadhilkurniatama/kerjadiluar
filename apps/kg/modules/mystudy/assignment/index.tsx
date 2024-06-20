@@ -78,7 +78,7 @@ export const StudyPlanAssigmentModule = (): ReactElement => {
                     submitted={assignment?.progress?.status === 'FINISHED'}
                     grading={assignment?.progress?.status === 'GRADING'}
                     duration={assignment?.duration_days + ' Hari'}
-                    total_documents={assignment?.documents.length}
+                    total_documents={assignment?.documents?.length}
                     deadline={assignment?.progress?.deadline}
                   />
                 </Link>

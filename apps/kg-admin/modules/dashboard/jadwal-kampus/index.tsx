@@ -23,26 +23,27 @@ const JadwalKampusDashboard = () => {
     <div>
       <Breadcrumb items={acaraKampusPageBC} />
       <div className="w-full grid grid-cols-3 gap-10 mt-12">
-        {eventData?.map((event: TEventItem, i: number) => {
-          const Day = new Date(event.date_start.slice(0, 10));
-          const newDay = new Intl.DateTimeFormat('id', {
-            dateStyle: 'full',
-          }).format(Day);
-          return (
-            <div
-              key={i}
-              className="bg-white p-4 rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.12)]"
-            >
-              <JadwalMk
-                image={event.thumbnail}
-                title={event.name}
-                dateEven={newDay}
-                time={event.date_end.slice(11, 16)}
-                position="vert"
-              />
-            </div>
-          );
-        })}
+        {eventData &&
+          eventData?.map((event: TEventItem, i: number) => {
+            const Day = new Date(event.date_start.slice(0, 10));
+            const newDay = new Intl.DateTimeFormat('id', {
+              dateStyle: 'full',
+            }).format(Day);
+            return (
+              <div
+                key={i}
+                className="bg-white p-4 rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.12)]"
+              >
+                <JadwalMk
+                  image={event.thumbnail}
+                  title={event.name}
+                  dateEven={newDay}
+                  time={event.date_end.slice(11, 16)}
+                  position="vert"
+                />
+              </div>
+            );
+          })}
       </div>
     </div>
   );

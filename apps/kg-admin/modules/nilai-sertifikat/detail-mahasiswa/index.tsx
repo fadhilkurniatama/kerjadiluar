@@ -113,42 +113,43 @@ export const DetailMahasiswaModule = () => {
             columns={columns}
             className="rounded-md border-5 w-full"
           >
-            {Matakuliah?.data?.subjects?.map((data: any, index: number) => {
-              const rowNumber = index + 1 + (page - 1) * option.limit;
-              return (
-                <tr key={index} className="border-b">
-                  <td className="text-center">
-                    <div className="flex text-neutral-500 justify-center text-[12px] font-semibold items-center py-1">
-                      {rowNumber}
-                    </div>
-                  </td>
-                  <td>
-                    <div className="flex text-neutral-500 justify-center text-[12px] font-semibold items-center py-1">
-                      {data.name}
-                    </div>
-                  </td>
-                  <td>
-                    <div className="flex text-primary-500 justify-center text-[12px] font-semibold items-center py-1">
-                      <a
-                        href={`/nilai/detail-nilai/${nameMhs}/${idMhs}/${data.name}/${data.id}`}
-                      >
-                        Lihat Nilai
-                      </a>
-                    </div>
-                  </td>
-                  <td>
-                    <div className="flex text-neutral-500 justify-center text-[12px] font-semibold items-center py-1">
-                      {data.score_gpa}
-                    </div>
-                  </td>
-                  <td>
-                    <div className="flex text-neutral-500 text-[12px] font-semibold justify-center items-center py-1">
-                      {data.status}
-                    </div>
-                  </td>
-                </tr>
-              );
-            })}
+            {Matakuliah?.data?.subjects &&
+              Matakuliah?.data?.subjects?.map((data: any, index: number) => {
+                const rowNumber = index + 1 + (page - 1) * option.limit;
+                return (
+                  <tr key={index} className="border-b">
+                    <td className="text-center">
+                      <div className="flex text-neutral-500 justify-center text-[12px] font-semibold items-center py-1">
+                        {rowNumber}
+                      </div>
+                    </td>
+                    <td>
+                      <div className="flex text-neutral-500 justify-center text-[12px] font-semibold items-center py-1">
+                        {data.name}
+                      </div>
+                    </td>
+                    <td>
+                      <div className="flex text-primary-500 justify-center text-[12px] font-semibold items-center py-1">
+                        <a
+                          href={`/nilai/detail-nilai/${nameMhs}/${idMhs}/${data.name}/${data.id}`}
+                        >
+                          Lihat Nilai
+                        </a>
+                      </div>
+                    </td>
+                    <td>
+                      <div className="flex text-neutral-500 justify-center text-[12px] font-semibold items-center py-1">
+                        {data.score_gpa}
+                      </div>
+                    </td>
+                    <td>
+                      <div className="flex text-neutral-500 text-[12px] font-semibold justify-center items-center py-1">
+                        {data.status}
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
           </ReusableTable>
         </div>
         <Pagination

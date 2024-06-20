@@ -126,67 +126,68 @@ export const DetailNilaiModule = () => {
             columns={columns}
             className="rounded-md border-5 w-full"
           >
-            {Score?.data.sessions?.map((data: any, index: any) => {
-              const assignmentScore = data.assignment_score;
-              const quizScore = data.quiz_score;
-              const moduleScore = data.module_score;
-              const averageScore = data.average_score;
-              // Check for NaN or non-numeric values
-              if (
-                !isNaN(assignmentScore) &&
-                !isNaN(quizScore) &&
-                !isNaN(moduleScore) &&
-                !isNaN(averageScore)
-              ) {
-                // Calculate total scores for assignments, quizzes, and modules
-                totalAssignmentScore += +assignmentScore;
-                totalQuizScore += +quizScore;
-                totalAverageScore += +averageScore;
-                totalModuleScore += +moduleScore;
-                totalAllScore =
-                  totalAssignmentScore +
-                  totalAverageScore +
-                  totalModuleScore +
-                  totalQuizScore;
-                const gatau = (totalAllScore / 4).toFixed(2);
-                console.log(gatau);
-              }
-              return (
-                <tr key={index} className="border-b">
-                  <td className="text-center">
-                    <div className="flex text-neutral-500 justify-center text-[12px] font-semibold items-center py-1">
-                      {index + 1}
-                    </div>
-                  </td>
-                  <td>
-                    <div className="flex text-neutral-500 justify-center text-[12px] font-semibold items-center py-1">
-                      Pertemuan {data.session_no}
-                    </div>
-                  </td>
-                  <td>
-                    <div className="flex text-neutral-500 text-[12px] font-semibold justify-center items-center py-1">
-                      {data.assignment_score}
-                    </div>
-                  </td>
-                  <td>
-                    <div className="flex text-neutral-500 justify-center text-[12px] font-semibold items-center py-1">
-                      {/* {formatTime(data.created_at).formatedDate} */}
-                      {data.quiz_score}
-                    </div>
-                  </td>
-                  <td>
-                    <div className="flex text-neutral-500 text-[12px] font-semibold justify-center items-center py-1">
-                      {data.module_score}
-                    </div>
-                  </td>
-                  <td>
-                    <div className="flex text-neutral-500 text-[12px] font-semibold justify-center items-center py-1">
-                      {data.average_score}
-                    </div>
-                  </td>
-                </tr>
-              );
-            })}
+            {Score?.data?.sessions &&
+              Score?.data.sessions?.map((data: any, index: any) => {
+                const assignmentScore = data.assignment_score;
+                const quizScore = data.quiz_score;
+                const moduleScore = data.module_score;
+                const averageScore = data.average_score;
+                // Check for NaN or non-numeric values
+                if (
+                  !isNaN(assignmentScore) &&
+                  !isNaN(quizScore) &&
+                  !isNaN(moduleScore) &&
+                  !isNaN(averageScore)
+                ) {
+                  // Calculate total scores for assignments, quizzes, and modules
+                  totalAssignmentScore += +assignmentScore;
+                  totalQuizScore += +quizScore;
+                  totalAverageScore += +averageScore;
+                  totalModuleScore += +moduleScore;
+                  totalAllScore =
+                    totalAssignmentScore +
+                    totalAverageScore +
+                    totalModuleScore +
+                    totalQuizScore;
+                  const gatau = (totalAllScore / 4).toFixed(2);
+                  console.log(gatau);
+                }
+                return (
+                  <tr key={index} className="border-b">
+                    <td className="text-center">
+                      <div className="flex text-neutral-500 justify-center text-[12px] font-semibold items-center py-1">
+                        {index + 1}
+                      </div>
+                    </td>
+                    <td>
+                      <div className="flex text-neutral-500 justify-center text-[12px] font-semibold items-center py-1">
+                        Pertemuan {data.session_no}
+                      </div>
+                    </td>
+                    <td>
+                      <div className="flex text-neutral-500 text-[12px] font-semibold justify-center items-center py-1">
+                        {data.assignment_score}
+                      </div>
+                    </td>
+                    <td>
+                      <div className="flex text-neutral-500 justify-center text-[12px] font-semibold items-center py-1">
+                        {/* {formatTime(data.created_at).formatedDate} */}
+                        {data.quiz_score}
+                      </div>
+                    </td>
+                    <td>
+                      <div className="flex text-neutral-500 text-[12px] font-semibold justify-center items-center py-1">
+                        {data.module_score}
+                      </div>
+                    </td>
+                    <td>
+                      <div className="flex text-neutral-500 text-[12px] font-semibold justify-center items-center py-1">
+                        {data.average_score}
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
             <tr>
               <td>
                 <div className="flex text-neutral-500 text-[12px] font-semibold justify-center items-center py-1"></div>

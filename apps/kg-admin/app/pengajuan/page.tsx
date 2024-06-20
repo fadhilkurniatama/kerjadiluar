@@ -98,21 +98,22 @@ export default function PengajuanPage() {
                 <th>Status KRS</th>
                 <th>Action</th>
               </tr>
-              {users.map((user: any) => (
-                <tr key={user.id} className="bg-white">
-                  <td>{user.id}</td>
-                  <td>{user.name?.firstname}</td>
-                  <td>{user.name?.lastname}</td>
-                  <td>{user.phone}</td>
-                  <td>{user.email}</td>
-                  <td>
-                    <div className="flex justify-evenly">
-                      <IconAccept />
-                      <IconReject />
-                    </div>
-                  </td>
-                </tr>
-              ))}
+              {users &&
+                users.map((user: any) => (
+                  <tr key={user.id} className="bg-white">
+                    <td>{user.id}</td>
+                    <td>{user.name?.firstname}</td>
+                    <td>{user.name?.lastname}</td>
+                    <td>{user.phone}</td>
+                    <td>{user.email}</td>
+                    <td>
+                      <div className="flex justify-evenly">
+                        <IconAccept />
+                        <IconReject />
+                      </div>
+                    </td>
+                  </tr>
+                ))}
             </Table>
           </div>
           {/* <Pagination

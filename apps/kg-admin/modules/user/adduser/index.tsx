@@ -17,27 +17,29 @@ const AddUser: FC = (): ReactElement => {
     id: string | string[];
     name: string | string[];
   };
-  const roleData = data?.data?.map((item: TNameRoles) => {
-    return {
-      value: item.id,
-      label:
-        item.name == 'ADMIN'
-          ? 'Admin'
-          : item.name == 'TEACHER'
-          ? 'Dosen'
-          : item.name == 'STUDENT'
-          ? 'Mahasiswa'
-          : item.name == 'PARTNER'
-          ? 'Partner'
-          : item.name == 'KG_MENTOR'
-          ? 'Mentor'
-          : item.name == 'EMPLOYEE'
-          ? 'Karyawan'
-          : item.name == 'GUEST'
-          ? 'Guest'
-          : item.name,
-    };
-  });
+  const roleData =
+    data?.data &&
+    data?.data?.map((item: TNameRoles) => {
+      return {
+        value: item.id,
+        label:
+          item.name == 'ADMIN'
+            ? 'Admin'
+            : item.name == 'TEACHER'
+            ? 'Dosen'
+            : item.name == 'STUDENT'
+            ? 'Mahasiswa'
+            : item.name == 'PARTNER'
+            ? 'Partner'
+            : item.name == 'KG_MENTOR'
+            ? 'Mentor'
+            : item.name == 'EMPLOYEE'
+            ? 'Karyawan'
+            : item.name == 'GUEST'
+            ? 'Guest'
+            : item.name,
+      };
+    });
 
   type validationSchema = z.infer<typeof validationAddUserByRole>;
   const router = useRouter();

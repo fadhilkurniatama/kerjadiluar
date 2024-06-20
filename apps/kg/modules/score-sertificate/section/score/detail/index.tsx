@@ -1,3 +1,4 @@
+/* eslint-disable @nx/enforce-module-boundaries */
 'use client';
 
 import { BaseLayout } from '@kampus-gratis/apps/kg/components';
@@ -82,33 +83,34 @@ export default function DetailScoreModule() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-neutral-200 text-center text-primary-600 font-bold">
-                {sessionData?.map((item) => (
-                  <>
-                    <tr>
-                      <td className="px-6 py-4 border-r whitespace-nowrap text-sm text-start">
-                        {item.title}
-                      </td>
-                      <td className="px-6 py-4 border-r whitespace-nowrap text-sm ">
-                        {item.type}
-                      </td>
-                      <td className="px-6 py-4 border-r whitespace-nowrap text-sm ">
-                        {item.module_score}
-                      </td>
-                      <td className="px-6 py-4 border-r whitespace-nowrap text-sm ">
-                        {item.quiz_score}
-                      </td>
-                      <td className="px-6 py-4 border-r whitespace-nowrap text-sm ">
-                        {item.assignment_score}
-                      </td>
-                      <td className="px-6 py-4 border-r whitespace-nowrap text-sm ">
-                        {item.average_score}
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm ">
-                        {item.average_score_letter}
-                      </td>
-                    </tr>
-                  </>
-                ))}
+                {sessionData &&
+                  sessionData?.map((item) => (
+                    <>
+                      <tr>
+                        <td className="px-6 py-4 border-r whitespace-nowrap text-sm text-start">
+                          {item.title}
+                        </td>
+                        <td className="px-6 py-4 border-r whitespace-nowrap text-sm ">
+                          {item.type}
+                        </td>
+                        <td className="px-6 py-4 border-r whitespace-nowrap text-sm ">
+                          {item.module_score}
+                        </td>
+                        <td className="px-6 py-4 border-r whitespace-nowrap text-sm ">
+                          {item.quiz_score}
+                        </td>
+                        <td className="px-6 py-4 border-r whitespace-nowrap text-sm ">
+                          {item.assignment_score}
+                        </td>
+                        <td className="px-6 py-4 border-r whitespace-nowrap text-sm ">
+                          {item.average_score}
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm ">
+                          {item.average_score_letter}
+                        </td>
+                      </tr>
+                    </>
+                  ))}
                 <tr>
                   <td
                     scope="col-span-6"

@@ -96,43 +96,44 @@ export const NilaiModule = () => {
             columns={columns}
             className="rounded-md border-5 w-full"
           >
-            {Mahasiswa?.data?.map((data: any, index: number) => {
-              const rowNumber = index + 1 + (page - 1) * option.limit;
-              return (
-                <tr key={index} className="border-b">
-                  <td className="text-center">
-                    <div className="flex text-neutral-500 justify-center text-[12px] font-semibold items-center py-1">
-                      {rowNumber}
-                    </div>
-                  </td>
-                  <td>
-                    <div className="flex text-neutral-500 justify-center text-[12px] font-semibold items-center py-1">
-                      {data.full_name}
-                    </div>
-                  </td>
-                  <td>
-                    <div className="flex text-primary-500 justify-center text-[12px] font-semibold items-center py-1">
-                      <a
-                        href={`/nilai/detail-nilai/${data.full_name}/${data.id}`}
-                      >
-                        Lihat Nilai
-                      </a>
-                    </div>
-                  </td>
-                  <td>
-                    <div className="flex text-neutral-500 justify-center text-[12px] font-semibold items-center py-1">
-                      {/* {formatTime(data.created_at).formatedDate} */}
-                      {data.major}
-                    </div>
-                  </td>
-                  <td>
-                    <div className="flex text-neutral-500 text-[12px] font-semibold justify-center items-center py-1">
-                      {data.gpas}
-                    </div>
-                  </td>
-                </tr>
-              );
-            })}
+            {Mahasiswa?.data &&
+              Mahasiswa?.data?.map((data: any, index: number) => {
+                const rowNumber = index + 1 + (page - 1) * option.limit;
+                return (
+                  <tr key={index} className="border-b">
+                    <td className="text-center">
+                      <div className="flex text-neutral-500 justify-center text-[12px] font-semibold items-center py-1">
+                        {rowNumber}
+                      </div>
+                    </td>
+                    <td>
+                      <div className="flex text-neutral-500 justify-center text-[12px] font-semibold items-center py-1">
+                        {data?.full_name}
+                      </div>
+                    </td>
+                    <td>
+                      <div className="flex text-primary-500 justify-center text-[12px] font-semibold items-center py-1">
+                        <a
+                          href={`/nilai/detail-nilai/${data.full_name}/${data.id}`}
+                        >
+                          Lihat Nilai
+                        </a>
+                      </div>
+                    </td>
+                    <td>
+                      <div className="flex text-neutral-500 justify-center text-[12px] font-semibold items-center py-1">
+                        {/* {formatTime(data.created_at).formatedDate} */}
+                        {data?.major}
+                      </div>
+                    </td>
+                    <td>
+                      <div className="flex text-neutral-500 text-[12px] font-semibold justify-center items-center py-1">
+                        {data?.gpas}
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
           </ReusableTable>
         </div>
         <Pagination

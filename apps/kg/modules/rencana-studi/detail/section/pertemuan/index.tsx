@@ -15,9 +15,7 @@ const PertemuanSection: FC<any> = ({ id }) => {
   }
   return (
     <div className="flex flex-col gap-3">
-      {data?.data?.length === 0 ? (
-        <div>Tidak Ada Data.</div>
-      ) : (
+      {data?.data && data?.data?.length > 0 ? (
         <>
           {data?.data?.map((item: TDetailStudyPlanSessions, i: number) => (
             <div key={i}>
@@ -46,6 +44,8 @@ const PertemuanSection: FC<any> = ({ id }) => {
             </div>
           ))}
         </>
+      ) : (
+        <div>Tidak Ada Data.</div>
       )}
     </div>
   );

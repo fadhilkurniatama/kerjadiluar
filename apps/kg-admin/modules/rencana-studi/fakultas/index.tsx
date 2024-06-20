@@ -49,7 +49,7 @@ export function useDebounce(
 }
 
 export const FakultasSection = () => {
-  const router = useRouter()
+  const router = useRouter();
   const [isModalOpen, setIsModalOpen] = useRecoilState(modalOpenState);
   const [isModalBerhasilOpen, setIsModalBerhasilOpen] =
     useRecoilState(modalBerhasil);
@@ -58,20 +58,20 @@ export const FakultasSection = () => {
   const [isModalDeleteOpen, setIsModalDeleteOpen] = useRecoilState(modalDelete);
   const [isModalEditOpen, setIsModalEditOpen] = useRecoilState(modalEdit);
   const [isModalDeleteSuccessOpen, setIsModalDeleteSuccessOpen] =
-  useRecoilState(modalDeleteSuccess);
+    useRecoilState(modalDeleteSuccess);
   const [isModalEditSuccessOpen, setIsModalEditSuccessOpen] =
-  useRecoilState(modalEditSuccess);
+    useRecoilState(modalEditSuccess);
   const [idFaculty, setIdFaculty] = useRecoilState(idFacultyState);
-  const [countMajor, setCountMajor] = useState("");
+  const [countMajor, setCountMajor] = useState('');
   const [facultyDataState, setFacultyDataState] = useState<TFacultyItem>({
-    id: "",
-    name: "",
+    id: '',
+    name: '',
     thumbnail: null,
-    slug: "",
-    major_count: "",
+    slug: '',
+    major_count: '',
   });
 
-  const params = useSearchParams()
+  const params = useSearchParams();
   const searchParams = useSearchParams();
   const searchQuery = searchParams.get('search') || '';
   const page = params.get('page') || 1;
@@ -79,41 +79,38 @@ export const FakultasSection = () => {
   const [filterFaculty, setFilterFaculty] = useState({
     page: page,
     limit: 1,
-    search: "",
+    search: '',
   });
-
-
-  
 
   const { data, refetch, isLoading } = useGetFacultyWithPagination(
     filterFaculty.page as number,
     filterFaculty.limit,
     filterFaculty.search
-    );
-    
-    const [deb, setDeb] = useState(searchQuery);
-    
-    const listFacultyData = data;
-    useEffect(() => {
-      setFilterFaculty(filterFaculty);
-    }, [filterFaculty]);
-    
-    useDebounce(
-      () => {
-        setFilterFaculty((prev) => ({ ...prev, page : 1, search: deb }));
-        router.push(`/rencana-studi/fakultas?page=1&search=${deb}`);
-      },
-      [deb],
-      700
-      );
-      const { setFacultyData, getFacultyData } = useFacultyData();
-      
-      useEffect(() => {
-        setFacultyData(data as any);
+  );
+
+  const [deb, setDeb] = useState(searchQuery);
+
+  const listFacultyData = data;
+  useEffect(() => {
+    setFilterFaculty(filterFaculty);
+  }, [filterFaculty]);
+
+  useDebounce(
+    () => {
+      setFilterFaculty((prev) => ({ ...prev, page: 1, search: deb }));
+      router.push(`/rencana-studi/fakultas?page=1&search=${deb}`);
+    },
+    [deb],
+    700
+  );
+  const { setFacultyData, getFacultyData } = useFacultyData();
+
+  useEffect(() => {
+    setFacultyData(data as any);
   }, [data, setFacultyData]);
 
   const handlePageChange = async (page: number) => {
-    setFilterFaculty((prev) => ({ ...prev, page: page as any}));
+    setFilterFaculty((prev) => ({ ...prev, page: page as any }));
     router.push(`/rencana-studi/fakultas?page=${page}&search=${deb}`);
   };
 
@@ -164,8 +161,6 @@ export const FakultasSection = () => {
   //   // router.push(`/ruang-diskusi?page=${page}`);
   // };
 
-
-
   return (
     <div>
       <div className="flex justify-between w-full bg-neutral-100 mb-5 ">
@@ -177,9 +172,10 @@ export const FakultasSection = () => {
             buttonStyle="px-6 bg-blue-base text-white rounded-md"
             onClick={() => setIsModalOpen(true)}
           />
-          <Searchbar placeholder="search" 
-          onChange={(e) => setDeb(e.target.value)}
-          value={deb}
+          <Searchbar
+            placeholder="search"
+            onChange={(e) => setDeb(e.target.value)}
+            value={deb}
           />
         </div>
       </div>
@@ -190,60 +186,64 @@ export const FakultasSection = () => {
           classHead="bg-[#fff] border-b border-solid"
           columns={columns}
           className="rounded-md"
-          //   MainTableSort={handleSort}
         >
-          {listFacultyData?.data?.map((data, index) => {
-       
-            return (
-              <tr key={index} className="border-b">
-                <td className="text-center">
-                  <div className="flex justify-center items-center py-2">
-                    {index + 1}
-                  </div>
-                </td>
-                <td>
-                  <div className="flex justify-center items-center py-2">
-                    {data?.id}
-                  </div>
-                </td>
-                <td>
-                  <div className="flex justify-center items-center py-2">
-                    {data?.name}
-                  </div>
-                </td>
-                <td>
-                  <div className="flex justify-center items-center py-2 ">
-                    {/* {formatTime(data.created_at).formatedDate} */}
-                    {data?.major_count} Prodi
-                  </div>
-                </td>
-                <td>
-                  <div className="flex justify-center gap-3 mx-6">
-                    <Button type="button" onClick={() => {setIsModalEditOpen(true)
-                    setFacultyDataState(data)}}>
-                      <IconEdit />
-                    </Button>
-                    <Button
-                      type="button"
-                      onClick={() => {
-                        setIsModalDeleteOpen(true);
-                        setIdFaculty(data?.id);
-                        setCountMajor(data?.major_count);
-                      }}
-                    >
-                      <IconDelete />
-                    </Button>
-                    <Button
-                      type="button"
-                      onClick={() => setIsModalConfirmOpen(true)}
-                    >
-                      <IconLock />
-                    </Button>
-                  </div>
-                </td>
-              </tr>
-            );
-          })}
+          {listFacultyData?.data &&
+            listFacultyData?.data?.map((data, index) => {
+              return (
+                <tr key={index} className="border-b">
+                  <td className="text-center">
+                    <div className="flex justify-center items-center py-2">
+                      {index + 1}
+                    </div>
+                  </td>
+                  <td>
+                    <div className="flex justify-center items-center py-2">
+                      {data?.id}
+                    </div>
+                  </td>
+                  <td>
+                    <div className="flex justify-center items-center py-2">
+                      {data?.name}
+                    </div>
+                  </td>
+                  <td>
+                    <div className="flex justify-center items-center py-2 ">
+                      {/* {formatTime(data.created_at).formatedDate} */}
+                      {data?.major_count} Prodi
+                    </div>
+                  </td>
+                  <td>
+                    <div className="flex justify-center gap-3 mx-6">
+                      <Button
+                        type="button"
+                        onClick={() => {
+                          setIsModalEditOpen(true);
+                          setFacultyDataState(data);
+                        }}
+                      >
+                        <IconEdit />
+                      </Button>
+                      <Button
+                        type="button"
+                        onClick={() => {
+                          setIsModalDeleteOpen(true);
+                          setIdFaculty(data?.id);
+                          setCountMajor(data?.major_count);
+                        }}
+                      >
+                        <IconDelete />
+                      </Button>
+                      <Button
+                        type="button"
+                        onClick={() => setIsModalConfirmOpen(true)}
+                      >
+                        <IconLock />
+                      </Button>
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
         </ReusableTable>
         {/* <Pagination
           onPageChange={handlePageChange}
@@ -259,8 +259,8 @@ export const FakultasSection = () => {
         withClose={true}
         onClose={() => setIsModalOpen(false)}
       />
-       <Modal
-        children={<ModalPopUpEdit facultyData={facultyDataState}/>}
+      <Modal
+        children={<ModalPopUpEdit facultyData={facultyDataState} />}
         lookup={isModalEditOpen}
         withClose={true}
         onClose={() => setIsModalEditOpen(false)}
@@ -271,13 +271,13 @@ export const FakultasSection = () => {
         withClose={true}
         onClose={() => setIsModalBerhasilOpen(false)}
       />
-       <Modal
+      <Modal
         children={<ModalDeleteSuccess title="Berhasil Menghapus Fakultas" />}
         lookup={isModalDeleteSuccessOpen}
         withClose={true}
         onClose={() => setIsModalDeleteSuccessOpen(false)}
       />
-         <Modal
+      <Modal
         children={<ModalEditSuccess title="Berhasil Mengubah Fakultas" />}
         lookup={isModalEditSuccessOpen}
         withClose={true}
@@ -290,15 +290,21 @@ export const FakultasSection = () => {
         onClose={() => setIsModalConfirmOpen(false)}
       />
       <Modal
-        children={<ModalPopUpDelete jumlahProdi={countMajor} jumlahMatkul={18} faculty_id={idFaculty} />}
+        children={
+          <ModalPopUpDelete
+            jumlahProdi={countMajor}
+            jumlahMatkul={18}
+            faculty_id={idFaculty}
+          />
+        }
         lookup={isModalDeleteOpen}
         withClose={true}
         onClose={() => setIsModalDeleteOpen(false)}
       />
       <Pagination
-      currentPage={Number(getFacultyData?.meta?.current_page) || 1}
-      totalPages={getFacultyData?.meta?.max_page || 1}
-      onPageChange={handlePageChange}
+        currentPage={Number(getFacultyData?.meta?.current_page) || 1}
+        totalPages={getFacultyData?.meta?.max_page || 1}
+        onPageChange={handlePageChange}
       />
     </div>
   );

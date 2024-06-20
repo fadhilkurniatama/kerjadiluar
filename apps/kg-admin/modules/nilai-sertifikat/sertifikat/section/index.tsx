@@ -120,36 +120,37 @@ export const SectionSertificate: FC<Props> = ({ prodi, name, fakultas }) => {
                     selectedFaculty ? 'z-50' : 'z-0'
                   } absolute mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm `}
                 >
-                  {fakultas.map((fakultas: any, fakultasIdx: number) => (
-                    <Listbox.Option
-                      key={fakultasIdx}
-                      className={({ active }) =>
-                        `relative cursor-default select-none py-2 pl-10 pr-4 ${
-                          active
-                            ? 'bg-amber-100 text-amber-900'
-                            : 'text-gray-900'
-                        }`
-                      }
-                      value={fakultas}
-                    >
-                      {({ selectedFaculty }: any) => (
-                        <>
-                          <span
-                            className={`block truncate ${
-                              selectedFaculty ? 'font-medium' : 'font-normal'
-                            }`}
-                          >
-                            {fakultas.name}
-                          </span>
-                          {selectedFaculty ? (
-                            <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-amber-600">
-                              dawod
+                  {fakultas &&
+                    fakultas.map((fakultas: any, fakultasIdx: number) => (
+                      <Listbox.Option
+                        key={fakultasIdx}
+                        className={({ active }) =>
+                          `relative cursor-default select-none py-2 pl-10 pr-4 ${
+                            active
+                              ? 'bg-amber-100 text-amber-900'
+                              : 'text-gray-900'
+                          }`
+                        }
+                        value={fakultas}
+                      >
+                        {({ selectedFaculty }: any) => (
+                          <>
+                            <span
+                              className={`block truncate ${
+                                selectedFaculty ? 'font-medium' : 'font-normal'
+                              }`}
+                            >
+                              {fakultas.name}
                             </span>
-                          ) : null}
-                        </>
-                      )}
-                    </Listbox.Option>
-                  ))}
+                            {selectedFaculty ? (
+                              <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-amber-600">
+                                dawod
+                              </span>
+                            ) : null}
+                          </>
+                        )}
+                      </Listbox.Option>
+                    ))}
                 </Listbox.Options>
               </Transition>
             </div>
@@ -176,36 +177,37 @@ export const SectionSertificate: FC<Props> = ({ prodi, name, fakultas }) => {
               leaveTo="opacity-0"
             >
               <Listbox.Options className="absolute mt-1 z-50 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm ">
-                {prodi.map((prodi: any, prodiIdx: number) => (
-                  <Listbox.Option
-                    key={prodiIdx}
-                    className={({ active }) =>
-                      `relative cursor-default select-none py-2 z-50 pl-10 pr-4 ${
-                        active
-                          ? 'bg-amber-100 text-amber-900 '
-                          : 'text-gray-900'
-                      }`
-                    }
-                    value={prodi}
-                  >
-                    {({ selectedMajor }: any) => (
-                      <>
-                        <span
-                          className={`block truncate  ${
-                            selectedMajor ? 'font-medium' : 'font-normal'
-                          }`}
-                        >
-                          {prodi.name}
-                        </span>
-                        {selectedMajor ? (
-                          <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-amber-600">
-                            dawod
+                {prodi &&
+                  prodi.map((prodi: any, prodiIdx: number) => (
+                    <Listbox.Option
+                      key={prodiIdx}
+                      className={({ active }) =>
+                        `relative cursor-default select-none py-2 z-50 pl-10 pr-4 ${
+                          active
+                            ? 'bg-amber-100 text-amber-900 '
+                            : 'text-gray-900'
+                        }`
+                      }
+                      value={prodi}
+                    >
+                      {({ selectedMajor }: any) => (
+                        <>
+                          <span
+                            className={`block truncate  ${
+                              selectedMajor ? 'font-medium' : 'font-normal'
+                            }`}
+                          >
+                            {prodi.name}
                           </span>
-                        ) : null}
-                      </>
-                    )}
-                  </Listbox.Option>
-                ))}
+                          {selectedMajor ? (
+                            <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-amber-600">
+                              dawod
+                            </span>
+                          ) : null}
+                        </>
+                      )}
+                    </Listbox.Option>
+                  ))}
               </Listbox.Options>
             </Transition>
           </div>

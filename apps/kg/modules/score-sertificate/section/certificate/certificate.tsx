@@ -103,7 +103,7 @@ export const CertificateSection = (): ReactElement => {
         }
       >
         {filter === 'SEMUA' ? (
-          Array.isArray(dataCertif) && dataCertif.length !== 0 ? (
+          Array.isArray(dataCertif) && dataCertif.length > 0 ? (
             dataCertif?.map((item: TItemCertificate) => {
               return (
                 <div className="lg:col-span-4 w-full h-full" key={item?.id}>

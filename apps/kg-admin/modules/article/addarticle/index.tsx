@@ -43,12 +43,14 @@ export const AddArticleModule: FC = (): ReactElement => {
   const queryClient = useQueryClient();
   type ValidationSchema = z.infer<typeof validationArticle>;
   const { data } = useCategories();
-  const getNameCategories = data?.data.map((item: NameCategories) => {
-    return {
-      value: item.id,
-      label: item.name,
-    };
-  });
+  const getNameCategories =
+    data?.data &&
+    data?.data.map((item: NameCategories) => {
+      return {
+        value: item.id,
+        label: item.name,
+      };
+    });
 
   const router = useRouter();
 

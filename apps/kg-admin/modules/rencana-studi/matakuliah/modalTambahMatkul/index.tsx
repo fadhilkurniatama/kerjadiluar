@@ -49,7 +49,8 @@ export const ModalTambahMatkul = ({ majorId }: { majorId: string }) => {
   } = useGetAllMajor();
   const { mutate } = usePostSubject();
 
-  const firstMajorId = majorData?.data.map((major) => major.id.toString())[0];
+  const firstMajorId =
+    majorData?.data && majorData?.data.map((major) => major.id.toString())[0];
 
   const {
     control,

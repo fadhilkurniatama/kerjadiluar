@@ -23,7 +23,6 @@ import { TPostReportProps } from './types';
 export const PostReportModal: FC<TPostReportProps> = ({
   type,
 }): ReactElement => {
-  //report_type must be one of the following values: SPAM, HATE_SPEECH, VIOLENCE_DANGEROUS_ORGANIZATION, NUDITY_SEXUAL_ACT, ILLEGAL_GOODS_SPECIAL_PERMIT, BULLYING, COPYRIGHT_INFRINGEMENT, SUICIDE_SELF_HARM, SCAM, FALSE_INFORMATION, I_DONT_LIKE_THIS
   const reportOption = [
     {
       title: 'Spam',
@@ -57,10 +56,6 @@ export const PostReportModal: FC<TPostReportProps> = ({
       title: 'Bunuh diri atau melukai diri sendiri',
       report_type: 'SUICIDE_SELF_HARM',
     },
-    // {
-    //   title: 'Gangguan makan',
-    //   report_type: 'FALSE_INFORMATION'
-    // },
     {
       title: 'Penipuan atau penggelapan',
       report_type: 'SCAM',

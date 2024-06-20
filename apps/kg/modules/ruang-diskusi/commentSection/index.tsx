@@ -29,43 +29,44 @@ export const CommentSection: FC<TCommentProps> = ({ id }): ReactElement => {
   }
   return (
     <Fragment>
-      {listCommentData?.map((comment: TDiscussionComment, index: number) => {
-        return (
-          <section
-            key={`comment-${index}`}
-            className="pl-6 mb-10 md:pl-8 lg:pl-14"
-          >
-            <DiscussionCard
-              avatar={comment.author.avatar}
-              hasImage={comment.image ? true : false}
-              countLikes={comment.likes}
-              time={comment.time_elapsed}
-              id={comment.id}
-              isLiked={comment.is_liked}
-              discussionId={id}
-              // time={`${daysAgo(comment.created_at)} Hari yang lalu`}
-              type="comment"
-              userName={comment.author.full_name}
-              text={comment.content}
-              imgSource={comment.image}
-              option={
-                <DiscussionPostOption
-                  type="comment"
-                  author_id={comment.author.id}
-                  reply_id=""
-                  comment_id={comment.id}
-                  discussion_id={id}
-                />
-              }
+      {listCommentData &&
+        listCommentData?.map((comment: TDiscussionComment, index: number) => {
+          return (
+            <section
+              key={`comment-${index}`}
+              className="pl-6 mb-10 md:pl-8 lg:pl-14"
             >
-              <h1 className="mb-6 text-sm font-bold md:mb-8 lg:mb-10 text-[#106FA4]">
-                {comment?.replies} balasan
-              </h1>
-              <ReplySection id={id} comment_id={comment.id} key={index} />
-            </DiscussionCard>
-          </section>
-        );
-      })}
+              <DiscussionCard
+                avatar={comment.author.avatar}
+                hasImage={comment.image ? true : false}
+                countLikes={comment.likes}
+                time={comment.time_elapsed}
+                id={comment.id}
+                isLiked={comment.is_liked}
+                discussionId={id}
+                // time={`${daysAgo(comment.created_at)} Hari yang lalu`}
+                type="comment"
+                userName={comment.author.full_name}
+                text={comment.content}
+                imgSource={comment.image}
+                option={
+                  <DiscussionPostOption
+                    type="comment"
+                    author_id={comment.author.id}
+                    reply_id=""
+                    comment_id={comment.id}
+                    discussion_id={id}
+                  />
+                }
+              >
+                <h1 className="mb-6 text-sm font-bold md:mb-8 lg:mb-10 text-[#106FA4]">
+                  {comment?.replies} balasan
+                </h1>
+                <ReplySection id={id} comment_id={comment.id} key={index} />
+              </DiscussionCard>
+            </section>
+          );
+        })}
     </Fragment>
   );
 };

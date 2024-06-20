@@ -78,9 +78,6 @@ export const ModalEditMatkul: FC<ModalPopUpEditProps> = ({ subjectData }) => {
   } = useGetAllMajor();
   const { mutate } = usePutSubject(subjectData.id);
 
-  // const firstMajorId = majorData?.data.map((major) => major.id.toString())[0];
-  // console.log(majorId);
-
   console.log(subjectData);
   const {
     control,
@@ -93,15 +90,6 @@ export const ModalEditMatkul: FC<ModalPopUpEditProps> = ({ subjectData }) => {
     defaultValues: {
       name: subjectData.name,
       subject_code: subjectData.subject_code,
-      // duration_hours: subjectData.duration_hours,
-      // level: subjectData.level,
-      // indicator: subjectData.indicator,
-      // study_experience: subjectData.study_experience,
-      // teaching_materials: subjectData.teaching_materials,
-      // basic_competencies: subjectData.basic_competencies,
-      // tools_needed: subjectData.tools_needed,
-      // description: subjectData.description,
-      // scoring: subjectData.scoring,
       thumbnail: undefined,
       credit: subjectData.credit,
       teacher_name: '',
@@ -109,20 +97,7 @@ export const ModalEditMatkul: FC<ModalPopUpEditProps> = ({ subjectData }) => {
     },
   });
 
-  // useEffect(() => {
-  //   console.log(errors);
-
-  // }, [errors])
-
-  // useEffect(() => {
-  //   reset(subjectData as any);
-  //   console.log(errors);
-
-  // }, [reset, subjectData]);
-
   const onSubmit = handleSubmit((data) => {
-    // console.log(data);
-
     const formData = new FormData();
     const selectedTeacher = userData?.data?.users?.find(
       (teacher) => teacher.full_name === data.teacher_name
@@ -130,37 +105,16 @@ export const ModalEditMatkul: FC<ModalPopUpEditProps> = ({ subjectData }) => {
     if (selectedTeacher) {
       const teacherId = selectedTeacher.id;
       formData.append('teacher_id', teacherId.toString());
-      // formData.append('major_id', subjectData.major);
       formData.append('name', data.name);
       formData.append('subject_code', data.subject_code);
-      // formData.append('duration_hours', data.duration_hours);
-      // formData.append('level', data.level);
-      // formData.append('indicator', data.indicator);
-      // formData.append('study_experience', data.study_experience);
-      // formData.append('teaching_materials', data.teaching_materials);
-      // formData.append('basic_competencies', data.basic_competencies);
-      // formData.append('tools_needed', data.tools_needed);
-      // formData.append('description', data.description);
-      // formData.append('scoring', data.scoring);
       if (data.thumbnail) {
         formData.append(`thumbnail`, data.thumbnail[0]);
       }
-      // formData.append(`thumbnail`, data.thumbnail[0]);
       formData.append('credit', data.credit);
     } else {
       formData.append('teacher_id', subjectData.teacher_id);
-      // formData.append('major_id', subjectData.major);
       formData.append('name', data.name);
       formData.append('subject_code', data.subject_code);
-      // formData.append('duration_hours', data.duration_hours);
-      // formData.append('level', data.level);
-      // formData.append('indicator', data.indicator);
-      // formData.append('study_experience', data.study_experience);
-      // formData.append('teaching_materials', data.teaching_materials);
-      // formData.append('basic_competencies', data.basic_competencies);
-      // formData.append('tools_needed', data.tools_needed);
-      // formData.append('description', data.description);
-      // formData.append('scoring', data.scoring);
       if (data.thumbnail) {
         formData.append(`thumbnail`, data.thumbnail[0]);
       }
@@ -168,8 +122,6 @@ export const ModalEditMatkul: FC<ModalPopUpEditProps> = ({ subjectData }) => {
     }
 
     try {
-      // console.log(data);
-
       mutate(formData as unknown as TAddSubjectPayload, {
         onSuccess: () => {
           setIsModalEditOpen(false);
@@ -177,7 +129,6 @@ export const ModalEditMatkul: FC<ModalPopUpEditProps> = ({ subjectData }) => {
           setIsModalEditSuccessOpen(true);
         },
       });
-      // Invalidasi query di luar try-catch
       queryClient.invalidateQueries(['get-subject-pagination']);
     } catch (err) {
       console.log(err);
@@ -185,10 +136,12 @@ export const ModalEditMatkul: FC<ModalPopUpEditProps> = ({ subjectData }) => {
   });
 
   const options =
-    userData?.data?.users?.map((teacher) => ({
-      value: teacher.full_name,
-      label: teacher.full_name,
-    })) ?? [];
+    (userData?.data?.users &&
+      userData?.data?.users?.map((teacher) => ({
+        value: teacher.full_name,
+        label: teacher.full_name,
+      }))) ??
+    [];
 
   const handleRemoveFile = () => {
     setSelectedFile(null);

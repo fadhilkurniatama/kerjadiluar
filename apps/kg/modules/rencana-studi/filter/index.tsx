@@ -178,6 +178,7 @@ const Filter = () => {
             {isLoading ? (
               <Skeleton height={22} width={180} className="!rounded-xl" />
             ) : (
+              data?.data?.faculties &&
               data?.data?.faculties.map((item) => (
                 <Button
                   key={item.id}
@@ -202,6 +203,7 @@ const Filter = () => {
             {isLoading ? (
               <Skeleton height={22} width={180} className="!rounded-xl" />
             ) : (
+              data?.data?.majors &&
               data?.data?.majors.map((item) => (
                 <Button
                   key={item.id}

@@ -157,20 +157,11 @@ export const PostCreateModal: FC = (): ReactElement => {
               />
             </section>
           </section>
-          {
-            errors.images && (
-              <p className="mt-2 mb-4 text-xs text-red-500">
-                {errors.images.message}
-              </p>
-            )
-            // (errors.images as ImagesError).map((error, index) =>
-            //   error && error.message ? (
-            //     <p key={index} className="mt-2 mb-4 text-xs text-red-500">
-            //       {error.message}
-            //     </p>
-            //   ) : null
-            // )}
-          }
+          {errors.images && (
+            <p className="mt-2 mb-4 text-xs text-red-500">
+              {errors.images.message}
+            </p>
+          )}
 
           <section className="grid mt-2 place-items-end">
             <Button

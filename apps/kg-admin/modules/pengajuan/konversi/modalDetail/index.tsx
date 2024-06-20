@@ -110,33 +110,34 @@ export const ModalDetailKonversi: FC<TDetailModal> = ({
                       columns={columns}
                       className="rounded-md w-full"
                     >
-                      {data?.map((data, index) => {
-                        return (
-                          <tr key={index} className="border-b">
-                            <td className="text-center">
-                              <div className="flex justify-center items-center py-1">
-                                {index + 1}
-                              </div>
-                            </td>
-                            <td>
-                              <div className="flex justify-center items-center py-1">
-                                {data.subject_id}
-                              </div>
-                            </td>
-                            <td>
-                              <div className="flex justify-center items-center py-1">
-                                {data.name}
-                              </div>
-                            </td>
+                      {data &&
+                        data?.map((data, index) => {
+                          return (
+                            <tr key={index} className="border-b">
+                              <td className="text-center">
+                                <div className="flex justify-center items-center py-1">
+                                  {index + 1}
+                                </div>
+                              </td>
+                              <td>
+                                <div className="flex justify-center items-center py-1">
+                                  {data.subject_id}
+                                </div>
+                              </td>
+                              <td>
+                                <div className="flex justify-center items-center py-1">
+                                  {data.name}
+                                </div>
+                              </td>
 
-                            <td>
-                              <div className="flex justify-center items-center py-1">
-                                {data.total_session}
-                              </div>
-                            </td>
-                          </tr>
-                        );
-                      })}
+                              <td>
+                                <div className="flex justify-center items-center py-1">
+                                  {data.total_session}
+                                </div>
+                              </td>
+                            </tr>
+                          );
+                        })}
                     </ReusableTable>
                   </div>
                   <div className="flex gap-10 pt-5 w-full justify-end">

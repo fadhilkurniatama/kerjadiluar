@@ -35,10 +35,10 @@ export const ModalTambahProdi = ({ facultyId }: { facultyId: string }) => {
     isLoading: isLoadingFaculty,
   } = useGetFaculty();
 
-  const firstFacultyId = facultyData?.data.map((faculty) =>
-    faculty.id.toString()
-  )[0];
-  // console.log(facultyId);
+  const firstFacultyId =
+    facultyData?.data &&
+    facultyData?.data.map((faculty) => faculty.id.toString())[0];
+
   const queryClient = useQueryClient();
 
   const defaultPlaceholder = 'Nama Kaprodi';

@@ -73,41 +73,42 @@ export const UploadDragbleField = <T extends FieldValues>(
         </div>
       ) : (
         <div className="flex flex-col gap-2 w-full h-full">
-          {fileList.map((file, index) => (
-            <div
-              key={index}
-              className="flex justify-between items-center border border-neutral-300 p-2 rounded-lg border-dashed h-full"
-            >
-              <div className="flex gap-2 items-center">
-                {file.type.includes('image') ? (
-                  <Image
-                    src={URL.createObjectURL(file)}
-                    width={150}
-                    height={150}
-                    alt="image"
-                  />
-                ) : file.type.includes('video') ? (
-                  <video
-                    src={URL.createObjectURL(file)}
-                    width={150}
-                    height={150}
-                    controls
-                  />
-                ) : (
-                  <IconFile />
-                )}
-                <span className="text-black break-all text-sm">
-                  {file.name}
-                </span>
-              </div>
+          {fileList &&
+            fileList.map((file, index) => (
               <div
-                className="ml-2 text-red-500"
-                onClick={() => handleRemoveFile(index)}
+                key={index}
+                className="flex justify-between items-center border border-neutral-300 p-2 rounded-lg border-dashed h-full"
               >
-                <AiOutlineCloseCircle color="#e63a3a" size={20} />
+                <div className="flex gap-2 items-center">
+                  {file.type.includes('image') ? (
+                    <Image
+                      src={URL.createObjectURL(file)}
+                      width={150}
+                      height={150}
+                      alt="image"
+                    />
+                  ) : file.type.includes('video') ? (
+                    <video
+                      src={URL.createObjectURL(file)}
+                      width={150}
+                      height={150}
+                      controls
+                    />
+                  ) : (
+                    <IconFile />
+                  )}
+                  <span className="text-black break-all text-sm">
+                    {file.name}
+                  </span>
+                </div>
+                <div
+                  className="ml-2 text-red-500"
+                  onClick={() => handleRemoveFile(index)}
+                >
+                  <AiOutlineCloseCircle color="#e63a3a" size={20} />
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
         </div>
       )}
     </div>

@@ -103,55 +103,56 @@ const MainDashboard = () => {
             <div className="p-5">
               <div className="max-h-96 overflow-y-scroll no-scrollbar">
                 <Table>
-                  {leaderboardData?.map(
-                    (item: TLeaderboardItem, index: number) => (
-                      <tr key={index}>
-                        <td>
-                          <div className="w-full px-2 flex justify-between items-center">
-                            <div className="flex items-center gap-4">
-                              {item?.author?.avatar === null ? (
-                                <Fragment>
-                                  <Avatar
-                                    name={item?.author?.full_name}
-                                    color="#F26800"
-                                    className="rounded-full object-cover w-full m-0 p-0"
-                                    size="40"
-                                  />
-                                </Fragment>
-                              ) : (
-                                <Fragment>
-                                  <Image
-                                    src={item?.author?.avatar}
-                                    width={30}
-                                    height={30}
-                                    alt={'avatar'}
-                                    className="rounded-full w-10 h-10 object-cover"
-                                  />
-                                </Fragment>
-                              )}
-                              <div className="flex flex-col items-start">
-                                <p className="text-sm font-bold">
-                                  {item?.author?.full_name}
-                                </p>
-                                <p className="text-sm text-blue-base">
-                                  {item?.author.poin} Poin
-                                </p>
+                  {leaderboardData &&
+                    leaderboardData?.map(
+                      (item: TLeaderboardItem, index: number) => (
+                        <tr key={index}>
+                          <td>
+                            <div className="w-full px-2 flex justify-between items-center">
+                              <div className="flex items-center gap-4">
+                                {item?.author?.avatar === null ? (
+                                  <Fragment>
+                                    <Avatar
+                                      name={item?.author?.full_name}
+                                      color="#F26800"
+                                      className="rounded-full object-cover w-full m-0 p-0"
+                                      size="40"
+                                    />
+                                  </Fragment>
+                                ) : (
+                                  <Fragment>
+                                    <Image
+                                      src={item?.author?.avatar}
+                                      width={30}
+                                      height={30}
+                                      alt={'avatar'}
+                                      className="rounded-full w-10 h-10 object-cover"
+                                    />
+                                  </Fragment>
+                                )}
+                                <div className="flex flex-col items-start">
+                                  <p className="text-sm font-bold">
+                                    {item?.author?.full_name}
+                                  </p>
+                                  <p className="text-sm text-blue-base">
+                                    {item?.author.poin} Poin
+                                  </p>
+                                </div>
                               </div>
+                              {index + 1 === 1 ? (
+                                <IconMedalFirst />
+                              ) : index + 1 === 2 ? (
+                                <IconMedalSecond />
+                              ) : index + 1 === 3 ? (
+                                <IconMedalThird />
+                              ) : (
+                                <p className="pr-3">{index + 1}</p>
+                              )}
                             </div>
-                            {index + 1 === 1 ? (
-                              <IconMedalFirst />
-                            ) : index + 1 === 2 ? (
-                              <IconMedalSecond />
-                            ) : index + 1 === 3 ? (
-                              <IconMedalThird />
-                            ) : (
-                              <p className="pr-3">{index + 1}</p>
-                            )}
-                          </div>
-                        </td>
-                      </tr>
-                    )
-                  )}
+                          </td>
+                        </tr>
+                      )
+                    )}
                 </Table>
               </div>
             </div>
@@ -168,23 +169,24 @@ const MainDashboard = () => {
           <h1 className="font-bold text-lg mb-3">Jadwal Acara Kampus</h1>
           <div className="relative bg-white h-full rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.12)]">
             <div className="grid grid-cols-1 p-5 gap-5">
-              {eventData?.map((event: TEventItem, i: number) => {
-                const Day = new Date(event.date_start.slice(0, 10));
-                const newDay = new Intl.DateTimeFormat('id', {
-                  dateStyle: 'full',
-                }).format(Day);
-                return (
-                  <Fragment key={i}>
-                    <JadwalMk
-                      image={event.thumbnail}
-                      title={event.name}
-                      dateEven={newDay}
-                      time={event.date_end.slice(11, 16)}
-                      position="hor"
-                    />
-                  </Fragment>
-                );
-              })}
+              {eventData &&
+                eventData?.map((event: TEventItem, i: number) => {
+                  const Day = new Date(event.date_start.slice(0, 10));
+                  const newDay = new Intl.DateTimeFormat('id', {
+                    dateStyle: 'full',
+                  }).format(Day);
+                  return (
+                    <Fragment key={i}>
+                      <JadwalMk
+                        image={event.thumbnail}
+                        title={event.name}
+                        dateEven={newDay}
+                        time={event.date_end.slice(11, 16)}
+                        position="hor"
+                      />
+                    </Fragment>
+                  );
+                })}
             </div>
 
             <div className="absolute bottom-0 right-0 pb-5 pr-8 font-bold">
@@ -199,17 +201,18 @@ const MainDashboard = () => {
           <h1 className="font-bold text-lg mb-3">Mata Kuliah</h1>
           <div className="relative bg-white h-full rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.12)]">
             <div className="flex justify-between p-5 gap-10">
-              {subjectData
-                ?.slice(0, 1)
-                .map((mk: TSubjectItem, index: number) => (
-                  <Matakuliah
-                    key={index}
-                    image={mk.thumbnail as File}
-                    total_student={mk.credit}
-                    title={mk.name}
-                    desc={mk.description}
-                  />
-                ))}
+              {subjectData &&
+                subjectData
+                  ?.slice(0, 1)
+                  .map((mk: TSubjectItem, index: number) => (
+                    <Matakuliah
+                      key={index}
+                      image={mk.thumbnail as File}
+                      total_student={mk.credit}
+                      title={mk.name}
+                      desc={mk.description}
+                    />
+                  ))}
             </div>
 
             <div className="absolute bottom-0 right-0 pb-5 pr-8 font-bold">

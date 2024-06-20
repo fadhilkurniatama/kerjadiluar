@@ -128,46 +128,47 @@ export const DiscussionContent: FC = (): ReactElement => {
         </section>
       </section>
       <section className="relative w-full py-4">
-        {listDiscussionData?.map((discussion, index) => {
-          return (
-            <div
-              key={index}
-              className="p-2 m-3 border-2 border-gray-200 rounded-lg"
-            >
-              <DiscussionCard
-                avatar={discussion.author.avatar}
-                type="post"
-                hasImage={discussion.images[0] ? true : false}
-                imgSource={discussion.images}
-                countLikes={discussion.likes}
-                time={discussion.time_elapsed}
-                // time={`${daysAgo(discussion.created_at)} Hari yang lalu`}
-                userName={discussion.author.full_name}
-                // title={discussion.title}
-                discussionId={discussion.id}
-                text={discussion.content}
-                id={discussion.id}
-                option={
-                  <DiscussionPostOption
-                    discussion_id={discussion.id}
-                    reply_id=""
-                    author_id={discussion.author.id}
-                    comment_id=""
-                    type="discussion"
-                  />
-                }
-                isLiked={discussion.is_liked}
+        {listDiscussionData &&
+          listDiscussionData?.map((discussion, index) => {
+            return (
+              <div
+                key={index}
+                className="p-2 m-3 border-2 border-gray-200 rounded-lg"
               >
-                <section>
-                  <span className="mb-3 text-sm font-bold text-[#106FA4] mx-2">
-                    {discussion.comments} balasan
-                  </span>
-                  <CommentSection id={discussion.id} key={index} />
-                </section>
-              </DiscussionCard>
-            </div>
-          );
-        })}
+                <DiscussionCard
+                  avatar={discussion.author.avatar}
+                  type="post"
+                  hasImage={discussion.images[0] ? true : false}
+                  imgSource={discussion.images}
+                  countLikes={discussion.likes}
+                  time={discussion.time_elapsed}
+                  // time={`${daysAgo(discussion.created_at)} Hari yang lalu`}
+                  userName={discussion.author.full_name}
+                  // title={discussion.title}
+                  discussionId={discussion.id}
+                  text={discussion.content}
+                  id={discussion.id}
+                  option={
+                    <DiscussionPostOption
+                      discussion_id={discussion.id}
+                      reply_id=""
+                      author_id={discussion.author.id}
+                      comment_id=""
+                      type="discussion"
+                    />
+                  }
+                  isLiked={discussion.is_liked}
+                >
+                  <section>
+                    <span className="mb-3 text-sm font-bold text-[#106FA4] mx-2">
+                      {discussion.comments} balasan
+                    </span>
+                    <CommentSection id={discussion.id} key={index} />
+                  </section>
+                </DiscussionCard>
+              </div>
+            );
+          })}
       </section>
       <section>
         <Pagination

@@ -97,29 +97,30 @@ export const AdminData: FC = (): ReactElement => {
               <th>Email</th>
               <th>Action</th>
             </tr>
-            {data?.data?.users.map((user: any, i: number) => (
-              <tr key={user.id}>
-                <td>{i + 1 + (Number(page) - 1) * 10}</td>
-                <td>{user.full_name}</td>
-                <td>{user.role.toLowerCase()}</td>
-                <td>{user.email}</td>
-                <td>
-                  <div className="flex justify-center gap-3 mx-6">
-                    <Button type="submit">
-                      <Link href={`/user/edituser/${user.id}`}>
-                        <IconEdit />
-                      </Link>
-                    </Button>
-                    <Button
-                      onClick={() => handlePopUpDeleteUser(user.id)}
-                      type="submit"
-                    >
-                      <IconDelete />
-                    </Button>
-                  </div>
-                </td>
-              </tr>
-            ))}
+            {data?.data?.users &&
+              data?.data?.users.map((user: any, i: number) => (
+                <tr key={user.id}>
+                  <td>{i + 1 + (Number(page) - 1) * 10}</td>
+                  <td>{user?.full_name}</td>
+                  <td>{user?.role.toLowerCase()}</td>
+                  <td>{user?.email}</td>
+                  <td>
+                    <div className="flex justify-center gap-3 mx-6">
+                      <Button type="submit">
+                        <Link href={`/user/edituser/${user.id}`}>
+                          <IconEdit />
+                        </Link>
+                      </Button>
+                      <Button
+                        onClick={() => handlePopUpDeleteUser(user.id)}
+                        type="submit"
+                      >
+                        <IconDelete />
+                      </Button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
           </Table>
         )}
         <Pagination

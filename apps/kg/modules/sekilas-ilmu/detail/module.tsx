@@ -71,16 +71,17 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
                   {detail?.title}
                 </h1>
                 <div className="flex gap-x-2 my-4 flex-wrap gap-y-2">
-                  {detail?.tags?.slice(0, 6).map((item) => (
-                    <p
-                      key={item as any}
-                      className="text-[12px] bg-[#E3FBDA] font-semibold px-3 rounded-md"
-                    >
-                      {item.toString().length > 20
-                        ? item.toString().substring(0, 10) + '...'
-                        : item.toString()}
-                    </p>
-                  ))}
+                  {detail?.tags &&
+                    detail?.tags?.slice(0, 6).map((item) => (
+                      <p
+                        key={item as any}
+                        className="text-[12px] bg-[#E3FBDA] font-semibold px-3 rounded-md"
+                      >
+                        {item.toString().length > 20
+                          ? item.toString().substring(0, 10) + '...'
+                          : item.toString()}
+                      </p>
+                    ))}
                 </div>
                 <div>
                   <div className="block md:flex justify-between md:py-6">

@@ -122,15 +122,6 @@ export const PostEditModal: FC = (): ReactElement => {
       data.imagesToDelete.map((image: string, index: number) => {
         formData.append(`imagesToDelete[${index}]`, image);
       });
-
-    // const payload = {
-    //   content: data.content,
-    //   imagesToDelete: data.imagesToDelete,
-    //   // images: data.images,
-    //   {data.images && data.images.map((image: string, index: number) => {
-    //     images: image
-    //   })}
-    // }
     try {
       await mutate(formData as unknown as TDiscussionUpdatePayload, {
         onSuccess: () => {
@@ -203,63 +194,57 @@ export const PostEditModal: FC = (): ReactElement => {
                     <IoAddCircleOutline size={20} />{' '}
                     <span>Tambah foto/video</span>
                   </div> */}
-                  {data?.data?.images.map(
-                    (image: { id: string; url: string }, key: number) => (
-                      <div key={key} className="relative">
-                        {deletedImages.includes(key) ? null : (
-                          <div className="relative w-full h-32 my-2 overflow-hidden rounded-lg shadow-md">
-                            <Image
-                              src={image.url}
-                              alt="image"
-                              width={0}
-                              height={0}
-                              sizes="100vw"
-                              fill={true}
-                              style={{ objectFit: 'cover' }}
-                            />
-                          </div>
-                        )}
-
-                        {/* <button
-                          type="button"
-                          onClick={() => handleDeleteImage(image.url)}
-                          className="absolute top-2 right-2 p-1 bg-white rounded-full cursor-pointer"
-                        >
-                          <AiOutlineCloseCircle color="#e63a3a" size={20} />{' '}
-                        </button> */}
-                      </div>
-                    )
-                  )}
+                  {data?.data?.images &&
+                    data?.data?.images.map(
+                      (image: { id: string; url: string }, key: number) => (
+                        <div key={key} className="relative">
+                          {deletedImages.includes(key) ? null : (
+                            <div className="relative w-full h-32 my-2 overflow-hidden rounded-lg shadow-md">
+                              <Image
+                                src={image.url}
+                                alt="image"
+                                width={0}
+                                height={0}
+                                sizes="100vw"
+                                fill={true}
+                                style={{ objectFit: 'cover' }}
+                              />
+                            </div>
+                          )}
+                        </div>
+                      )
+                    )}
                 </div>
               ) : isEdit && data?.data?.images ? (
                 <div className="w-full">
-                  {data?.data?.images.map(
-                    (image: { id: string; url: string }, key: number) => (
-                      <div key={key} className="relative m-2">
-                        {deletedImages.includes(key) ? null : (
-                          <div className="relative w-full h-32 overflow-hidden rounded-lg shadow-md">
-                            <Image
-                              src={image.url}
-                              alt="image"
-                              width={0}
-                              height={0}
-                              sizes="100vw"
-                              fill={true}
-                              style={{ objectFit: 'cover' }}
-                            />
-                          </div>
-                        )}
+                  {data?.data?.images &&
+                    data?.data?.images.map(
+                      (image: { id: string; url: string }, key: number) => (
+                        <div key={key} className="relative m-2">
+                          {deletedImages.includes(key) ? null : (
+                            <div className="relative w-full h-32 overflow-hidden rounded-lg shadow-md">
+                              <Image
+                                src={image.url}
+                                alt="image"
+                                width={0}
+                                height={0}
+                                sizes="100vw"
+                                fill={true}
+                                style={{ objectFit: 'cover' }}
+                              />
+                            </div>
+                          )}
 
-                        {/* <button
+                          {/* <button
                           type="button"
                           className="absolute top-2 right-2 p-1 bg-white rounded-full cursor-pointer"
                           onClick={() => handleDeleteImage(image.url)}
                         >
                           <AiOutlineCloseCircle color="#e63a3a" size={20} />{' '}
                         </button> */}
-                      </div>
-                    )
-                  )}
+                        </div>
+                      )
+                    )}
                   {/* <DraggableImageInput
                     className="border-none min-h-[80px]"
                     name={'images'}

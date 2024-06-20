@@ -112,54 +112,55 @@ export const ArticleModule: FC = (): ReactElement => {
           columns={columns}
           className="rounded-md"
         >
-          {getArticle?.map((data: any, index: number) => {
-            return (
-              <tr key={index} className="border-b">
-                <td key={data?.id} className="text-center">
-                  <div className="flex justify-center items-center py-2">
-                    {index + 1 + (Number(page) - 1) * 10}
-                  </div>
-                </td>
-                <td>
-                  <div className="flex justify-center items-center py-2">
-                    {data.title}
-                  </div>
-                </td>
-                <td>
-                  <div className="flex justify-center items-center py-2">
-                    {data.created_at.slice(0, 10)}
-                  </div>
-                </td>
-                <td>
-                  <div className="flex justify-center items-center py-2 ">
-                    {/* {formatTime(data.created_at).formatedDate} */}
-                    {data.views}
-                  </div>
-                </td>
-                <td>
-                  <div className="flex flex-col justify-center items-center py-2">
-                    <p>{data.tags?.[0]}</p>
-                  </div>
-                </td>
-                <td>
-                  <div className="flex justify-center items-center py-2 space-x-3">
-                    <Link
-                      href={`/sekilas-ilmu/editarticle/${getArticle[index].slug}`}
-                    >
-                      <IconEdit />
-                    </Link>
+          {getArticle &&
+            getArticle?.map((data: any, index: number) => {
+              return (
+                <tr key={index} className="border-b">
+                  <td key={data?.id} className="text-center">
+                    <div className="flex justify-center items-center py-2">
+                      {index + 1 + (Number(page) - 1) * 10}
+                    </div>
+                  </td>
+                  <td>
+                    <div className="flex justify-center items-center py-2">
+                      {data.title}
+                    </div>
+                  </td>
+                  <td>
+                    <div className="flex justify-center items-center py-2">
+                      {data.created_at.slice(0, 10)}
+                    </div>
+                  </td>
+                  <td>
+                    <div className="flex justify-center items-center py-2 ">
+                      {/* {formatTime(data.created_at).formatedDate} */}
+                      {data.views}
+                    </div>
+                  </td>
+                  <td>
+                    <div className="flex flex-col justify-center items-center py-2">
+                      <p>{data.tags?.[0]}</p>
+                    </div>
+                  </td>
+                  <td>
+                    <div className="flex justify-center items-center py-2 space-x-3">
+                      <Link
+                        href={`/sekilas-ilmu/editarticle/${getArticle[index].slug}`}
+                      >
+                        <IconEdit />
+                      </Link>
 
-                    <button
-                      type="submit"
-                      onClick={() => handleCancelAddArticle(data.id)}
-                    >
-                      <IconDelete />
-                    </button>
-                  </div>
-                </td>
-              </tr>
-            );
-          })}
+                      <button
+                        type="submit"
+                        onClick={() => handleCancelAddArticle(data.id)}
+                      >
+                        <IconDelete />
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
         </ReusableTable>
         <PopupModal
           icon={Junk}

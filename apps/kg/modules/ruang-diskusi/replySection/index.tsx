@@ -32,41 +32,42 @@ export const ReplySection: FC<TReplyProps> = ({
   }
   return (
     <Fragment>
-      {listCommentData?.map((comment: TDiscussionComment, index: number) => {
-        return (
-          <section
-            key={`comment-${index}`}
-            className="pl-6 mb-10 md:pl-8 lg:pl-14"
-          >
-            <DiscussionCard
-              avatar={comment.author.avatar}
-              hasImage={comment.image ? true : false}
-              countLikes={comment.likes}
-              time={comment.time_elapsed}
-              id={comment.id}
-              isLiked={comment.is_liked}
-              discussionId={id}
-              // time={`${daysAgo(comment.created_at)} Hari yang lalu`}
-              type="reply"
-              userName={comment.author.full_name}
-              text={comment.content}
-              imgSource={comment.image}
-              commentId={comment_id}
-              option={
-                <DiscussionPostOption
-                  type="reply"
-                  author_id={comment.author.id}
-                  reply_id={comment.id}
-                  comment_id={comment_id}
-                  discussion_id={id}
-                />
-              }
+      {listCommentData &&
+        listCommentData?.map((comment: TDiscussionComment, index: number) => {
+          return (
+            <section
+              key={`comment-${index}`}
+              className="pl-6 mb-10 md:pl-8 lg:pl-14"
             >
-              {/* <h1 className="mb-6 text-sm font-bold md:mb-8 lg:mb-10 text-[#106FA4]">
+              <DiscussionCard
+                avatar={comment.author.avatar}
+                hasImage={comment.image ? true : false}
+                countLikes={comment.likes}
+                time={comment.time_elapsed}
+                id={comment.id}
+                isLiked={comment.is_liked}
+                discussionId={id}
+                // time={`${daysAgo(comment.created_at)} Hari yang lalu`}
+                type="reply"
+                userName={comment.author.full_name}
+                text={comment.content}
+                imgSource={comment.image}
+                commentId={comment_id}
+                option={
+                  <DiscussionPostOption
+                    type="reply"
+                    author_id={comment.author.id}
+                    reply_id={comment.id}
+                    comment_id={comment_id}
+                    discussion_id={id}
+                  />
+                }
+              >
+                {/* <h1 className="mb-6 text-sm font-bold md:mb-8 lg:mb-10 text-[#106FA4]">
                 {comment?.replies} balasan
               </h1> */}
-              {/* <ReplySection data={comment.comment_replies} /> */}
-              {/* {comment.comment_replies.map((reply, index) => (
+                {/* <ReplySection data={comment.comment_replies} /> */}
+                {/* {comment.comment_replies.map((reply, index) => (
                 <div
                   key={`reply-${index}`}
                   className="pl-6 mb-10 md:pl-8 lg:pl-14"
@@ -96,10 +97,10 @@ export const ReplySection: FC<TReplyProps> = ({
                   ></DiscussionCard>
                 </div>
               ))} */}
-            </DiscussionCard>
-          </section>
-        );
-      })}
+              </DiscussionCard>
+            </section>
+          );
+        })}
     </Fragment>
   );
 };

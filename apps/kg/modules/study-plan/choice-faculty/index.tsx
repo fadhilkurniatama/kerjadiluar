@@ -14,48 +14,46 @@ export const ChoiceFaculty: FC = () => {
       <div className="max-w-[1440px] mx-auto">
         <h5 className="p-0 text-2xl font-semibold pb-5">Pilihan Fakultas</h5>
         <div className="grid grid-cols-1 gap-4 pb-40 lg:grid-cols-3">
-          <>
-            {facultyData?.length === 0 ? (
-              <div className="flex flex-col justify-center w-screen h-screen gap-8 lg:items-center ">
-                <div className="hidden w-auto h-auto p-1 bg-gray-100 rounded-full lg:flex dark:bg-gray-600 lg:p-4">
-                  <Image
-                    width={300}
-                    height={300}
-                    src={'/icons/study-plan/data-kosong.png'}
-                    alt="simulasi-null"
-                  />
-                </div>
-                <h1 className="text-xl font-bold">Tidak Ada Data Fakultas</h1>
-              </div>
-            ) : (
-              <>
-                {facultyData?.map((x, i) => (
-                  <Card
-                    key={i}
-                    href={`/rencana-studi/${x.id}`}
-                    className="px-3 rounded-lg "
-                    imgStyle="rounded-lg"
-                    hasImage={true}
-                    src={x.thumbnail}
-                    imgwidth={1000}
-                    imgheight={850}
-                    titleStyle={'text-xl font-bold mt-0 text-[#106FA4]'}
-                    icon={
-                      <div className="flex flex-row ">
-                        <div className=" py-1 text-[#3EB449] px-2  text-[12px] rounded-[5px] justify-center bg-[#E3FBDA]">
-                          {x.major_count} Program Studi
-                        </div>
+          {facultyData && facultyData?.length > 0 ? (
+            <>
+              {facultyData?.map((x, i) => (
+                <Card
+                  key={i}
+                  href={`/rencana-studi/${x.id}`}
+                  className="px-3 rounded-lg "
+                  imgStyle="rounded-lg"
+                  hasImage={true}
+                  src={x.thumbnail}
+                  imgwidth={1000}
+                  imgheight={850}
+                  titleStyle={'text-xl font-bold mt-0 text-[#106FA4]'}
+                  icon={
+                    <div className="flex flex-row ">
+                      <div className=" py-1 text-[#3EB449] px-2  text-[12px] rounded-[5px] justify-center bg-[#E3FBDA]">
+                        {x.major_count} Program Studi
                       </div>
-                    }
-                  >
-                    <div className="text-xl mt-0 text-[#106FA4] w-full">
-                      {x.name}
                     </div>
-                  </Card>
-                ))}
-              </>
-            )}
-          </>
+                  }
+                >
+                  <div className="text-xl mt-0 text-[#106FA4] w-full">
+                    {x.name}
+                  </div>
+                </Card>
+              ))}
+            </>
+          ) : (
+            <div className="flex flex-col justify-center w-screen h-screen gap-8 lg:items-center ">
+              <div className="hidden w-auto h-auto p-1 bg-gray-100 rounded-full lg:flex dark:bg-gray-600 lg:p-4">
+                <Image
+                  width={300}
+                  height={300}
+                  src={'/icons/study-plan/data-kosong.png'}
+                  alt="simulasi-null"
+                />
+              </div>
+              <h1 className="text-xl font-bold">Tidak Ada Data Fakultas</h1>
+            </div>
+          )}
         </div>
       </div>
     </main>

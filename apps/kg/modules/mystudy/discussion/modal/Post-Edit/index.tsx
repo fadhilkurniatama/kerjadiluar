@@ -164,30 +164,31 @@ export const PostEditModal: FC = (): ReactElement => {
                     <IoAddCircleOutline size={20} />{' '}
                     <span>Tambah foto/video</span>
                   </div>
-                  {data?.data?.images.map((image: string, key: number) => (
-                    <div key={key} className="relative">
-                      {deletedImages.includes(key) ? null : (
-                        <div className="relative w-full h-32 my-2 overflow-hidden rounded-lg shadow-md">
-                          <Image
-                            src={image}
-                            alt="image"
-                            width={0}
-                            height={0}
-                            sizes="100vw"
-                            fill={true}
-                            style={{ objectFit: 'cover' }}
-                          />
-                        </div>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteImage(image)}
-                        className="absolute top-2 right-2 p-1 bg-white rounded-full cursor-pointer"
-                      >
-                        <AiOutlineCloseCircle color="#e63a3a" size={20} />{' '}
-                      </button>
-                    </div>
-                  ))}
+                  {data?.data?.images &&
+                    data?.data?.images.map((image: string, key: number) => (
+                      <div key={key} className="relative">
+                        {deletedImages.includes(key) ? null : (
+                          <div className="relative w-full h-32 my-2 overflow-hidden rounded-lg shadow-md">
+                            <Image
+                              src={image}
+                              alt="image"
+                              width={0}
+                              height={0}
+                              sizes="100vw"
+                              fill={true}
+                              style={{ objectFit: 'cover' }}
+                            />
+                          </div>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteImage(image)}
+                          className="absolute top-2 right-2 p-1 bg-white rounded-full cursor-pointer"
+                        >
+                          <AiOutlineCloseCircle color="#e63a3a" size={20} />{' '}
+                        </button>
+                      </div>
+                    ))}
                 </div>
               ) : isEdit && data?.data?.images ? (
                 <div className="w-full">

@@ -55,18 +55,19 @@ export const QuizModule = () => {
             </h1>
           </div>
           <div className="flex flex-wrap gap-4 mt-8 justify-center">
-            {quizList?.quizzes?.map((quiz, index) => (
-              <Link key={index} href={`${pathname}/${quiz?.id}`}>
-                <CardListSubject
-                  {...quiz}
-                  id={index + 1}
-                  duration={quiz?.duration + ' Menit'}
-                  deadline={quiz?.progress?.deadline}
-                  description={quizList?.detail?.subject_name}
-                  submitted={quiz?.progress?.status === 'FINISHED'}
-                />
-              </Link>
-            ))}
+            {quizList?.quizzes &&
+              quizList?.quizzes?.map((quiz, index) => (
+                <Link key={index} href={`${pathname}/${quiz?.id}`}>
+                  <CardListSubject
+                    {...quiz}
+                    id={index + 1}
+                    duration={quiz?.duration + ' Menit'}
+                    deadline={quiz?.progress?.deadline}
+                    description={quizList?.detail?.subject_name}
+                    submitted={quiz?.progress?.status === 'FINISHED'}
+                  />
+                </Link>
+              ))}
           </div>
           <div className="mt-8">
             <Link

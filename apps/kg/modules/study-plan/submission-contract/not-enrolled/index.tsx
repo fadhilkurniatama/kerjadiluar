@@ -106,66 +106,67 @@ export const NotEnrolled = ({ id }: { id: string }) => {
               <p>Pertemuan</p>
             </div>
 
-            {subjectData?.map((x, i: number) => (
-              <Fragment key={i}>
-                <div
-                  key={i}
-                  className={`p-3 text-center border-t ${
-                    i % 2 != 0 && 'bg-[#F5F5F5]'
-                  } border-[#E5E5E5] dark:divide-gray-700 col-span-1 lg:text-[16px] md:text-[16px] text-[12px] flex items-center justify-center`}
-                >
-                  {i + 1}
-                </div>
-                <div
-                  className={`border-t border-[#E5E5E5] ${
-                    i % 2 != 0 && 'bg-[#F5F5F5]'
-                  } dark:divide-gray-700 col-span-6 lg:text-[16px] md:text-[16px] text-[12px] flex items-center justify-center`}
-                >
-                  <div className="w-full p-4 flex flex-col lg:flex-row  lg:justify-center lg:gap-4">
-                    <Image
-                      src={x.thumbnail || '/icons/rencana-studi/example1.svg'}
-                      alt="User"
-                      width={60}
-                      height={60}
-                    />
-                    <div className="flex flex-col w-full truncate text-ellipsis">
-                      <h1 className="font-bold text-start ">{x.name}</h1>
-                      <p className="text-gray-400 text-start">
-                        {x.enrolled_count} Mahasiswa terdaftar
-                      </p>
+            {subjectData &&
+              subjectData?.map((x, i: number) => (
+                <Fragment key={i}>
+                  <div
+                    key={i}
+                    className={`p-3 text-center border-t ${
+                      i % 2 != 0 && 'bg-[#F5F5F5]'
+                    } border-[#E5E5E5] dark:divide-gray-700 col-span-1 lg:text-[16px] md:text-[16px] text-[12px] flex items-center justify-center`}
+                  >
+                    {i + 1}
+                  </div>
+                  <div
+                    className={`border-t border-[#E5E5E5] ${
+                      i % 2 != 0 && 'bg-[#F5F5F5]'
+                    } dark:divide-gray-700 col-span-6 lg:text-[16px] md:text-[16px] text-[12px] flex items-center justify-center`}
+                  >
+                    <div className="w-full p-4 flex flex-col lg:flex-row  lg:justify-center lg:gap-4">
+                      <Image
+                        src={x.thumbnail || '/icons/rencana-studi/example1.svg'}
+                        alt="User"
+                        width={60}
+                        height={60}
+                      />
+                      <div className="flex flex-col w-full truncate text-ellipsis">
+                        <h1 className="font-bold text-start ">{x.name}</h1>
+                        <p className="text-gray-400 text-start">
+                          {x.enrolled_count} Mahasiswa terdaftar
+                        </p>
+                      </div>
                     </div>
                   </div>
-                </div>
-                <div
-                  className={`border-t border-[#E5E5E5] ${
-                    i % 2 != 0 && 'bg-[#F5F5F5]'
-                  } dark:divide-gray-700 col-span-1 lg:text-[16px] md:text-[16px] text-[12px] lg:text-start text-center flex items-center justify-start`}
-                >
-                  {x.subject_code || '-'}
-                </div>
-                <div
-                  className={`border-t border-[#E5E5E5] ${
-                    i % 2 != 0 && 'bg-[#F5F5F5]'
-                  } dark:divide-gray-700 col-span-1 lg:text-[16px] md:text-[16px] text-[12px] lg:text-start text-center flex items-center justify-center lg:justify-start`}
-                >
-                  {x.credit} SKS
-                </div>
-                <div
-                  className={`border-t border-[#E5E5E5] ${
-                    i % 2 != 0 && 'bg-[#F5F5F5]'
-                  } dark:divide-gray-700 col-span-1 lg:text-[16px] md:text-[16px] text-[12px] lg:text-start text-center flex items-center justify-center lg:justify-start`}
-                >
-                  {x.current_semester}
-                </div>
-                <div
-                  className={`border-t border-[#E5E5E5] ${
-                    i % 2 != 0 && 'bg-[#F5F5F5]'
-                  } dark:divide-gray-700 col-span-2 lg:text-[16px] md:text-[16px] text-[12px] lg:text-start text-center flex items-center justify-start`}
-                >
-                  {x.session_count} Pertemuan
-                </div>
-              </Fragment>
-            ))}
+                  <div
+                    className={`border-t border-[#E5E5E5] ${
+                      i % 2 != 0 && 'bg-[#F5F5F5]'
+                    } dark:divide-gray-700 col-span-1 lg:text-[16px] md:text-[16px] text-[12px] lg:text-start text-center flex items-center justify-start`}
+                  >
+                    {x.subject_code || '-'}
+                  </div>
+                  <div
+                    className={`border-t border-[#E5E5E5] ${
+                      i % 2 != 0 && 'bg-[#F5F5F5]'
+                    } dark:divide-gray-700 col-span-1 lg:text-[16px] md:text-[16px] text-[12px] lg:text-start text-center flex items-center justify-center lg:justify-start`}
+                  >
+                    {x.credit} SKS
+                  </div>
+                  <div
+                    className={`border-t border-[#E5E5E5] ${
+                      i % 2 != 0 && 'bg-[#F5F5F5]'
+                    } dark:divide-gray-700 col-span-1 lg:text-[16px] md:text-[16px] text-[12px] lg:text-start text-center flex items-center justify-center lg:justify-start`}
+                  >
+                    {x.current_semester}
+                  </div>
+                  <div
+                    className={`border-t border-[#E5E5E5] ${
+                      i % 2 != 0 && 'bg-[#F5F5F5]'
+                    } dark:divide-gray-700 col-span-2 lg:text-[16px] md:text-[16px] text-[12px] lg:text-start text-center flex items-center justify-start`}
+                  >
+                    {x.session_count} Pertemuan
+                  </div>
+                </Fragment>
+              ))}
           </div>
         </div>
       </div>

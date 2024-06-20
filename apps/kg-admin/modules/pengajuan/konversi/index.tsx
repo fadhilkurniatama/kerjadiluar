@@ -173,88 +173,89 @@ export const PengajuanKonversiModule = () => {
             columns={columns}
             className="rounded-md"
           >
-            {data?.data?.map((data: TConversionDataItem, index: number) => {
-              return (
-                <tr key={index} className="border-b">
-                  <td className="text-center">
-                    <div className="flex justify-center items-center py-2">
-                      {index + 1}
-                    </div>
-                  </td>
-                  <td>
-                    <div className="flex justify-center items-center py-2">
-                      {data.student_name}
-                    </div>
-                  </td>
-                  <td>
-                    <div className="flex justify-center items-center py-2">
-                      {data.student_major}
-                    </div>
-                  </td>
+            {data?.data &&
+              data?.data?.map((data: TConversionDataItem, index: number) => {
+                return (
+                  <tr key={index} className="border-b">
+                    <td className="text-center">
+                      <div className="flex justify-center items-center py-2">
+                        {index + 1}
+                      </div>
+                    </td>
+                    <td>
+                      <div className="flex justify-center items-center py-2">
+                        {data.student_name}
+                      </div>
+                    </td>
+                    <td>
+                      <div className="flex justify-center items-center py-2">
+                        {data.student_major}
+                      </div>
+                    </td>
 
-                  <td>
-                    <div className="flex justify-center items-center py-2">
-                      <div
-                        className={`rounded-lg p-1 text-center w-full ${
-                          data.status === 'APPROVED'
-                            ? 'bg-green-100 text-green-600'
-                            : data.status === 'REJECTED'
-                            ? 'bg-red-100 text-red-600'
-                            : 'bg-yellow-100 text-yellow-600'
-                        }`}
-                      >
-                        {data.status}
-                      </div>
-                    </div>
-                  </td>
-                  <td>
-                    <div
-                      className="flex justify-center items-center py-2 underline cursor-pointer"
-                      onClick={() =>
-                        handleOpenDetail(
-                          data.subjects,
-                          data.student_major,
-                          data.student_name,
-                          data.uuid
-                        )
-                      }
-                    >
-                      Lihat Konversi
-                    </div>
-                  </td>
-                  <td>
-                    <div className="flex justify-around items-center w-full py-2 ">
-                      <div
-                        className="relative group"
-                        onClick={() => handleAccept(data.uuid)}
-                      >
-                        <BsCheckCircleFill
-                          size={20}
-                          color="#3EB449"
-                          className="hover:fill-green-400 cursor-pointer"
-                        />
-                        <div className="opacity-0 group-hover:opacity-100 absolute top-6 left-1/2 transform -translate-x-1/2 bg-white  text-gray-600 border border-neutral-300 py-1 px-2 rounded-md text-xs transition-opacity duration-300">
-                          Setujui
+                    <td>
+                      <div className="flex justify-center items-center py-2">
+                        <div
+                          className={`rounded-lg p-1 text-center w-full ${
+                            data.status === 'APPROVED'
+                              ? 'bg-green-100 text-green-600'
+                              : data.status === 'REJECTED'
+                              ? 'bg-red-100 text-red-600'
+                              : 'bg-yellow-100 text-yellow-600'
+                          }`}
+                        >
+                          {data.status}
                         </div>
                       </div>
+                    </td>
+                    <td>
                       <div
-                        className="relative group"
-                        onClick={() => handleReject(data.uuid)}
+                        className="flex justify-center items-center py-2 underline cursor-pointer"
+                        onClick={() =>
+                          handleOpenDetail(
+                            data.subjects,
+                            data.student_major,
+                            data.student_name,
+                            data.uuid
+                          )
+                        }
                       >
-                        <BsFillXCircleFill
-                          size={20}
-                          color="#EE2D24"
-                          className="hover:fill-red-400 cursor-pointer"
-                        />
-                        <div className="opacity-0 group-hover:opacity-100 absolute top-6 left-1/2 transform -translate-x-1/2 bg-white text-gray-600 border border-neutral-300 py-1 px-2 rounded-md text-xs transition-opacity duration-300">
-                          Tolak
+                        Lihat Konversi
+                      </div>
+                    </td>
+                    <td>
+                      <div className="flex justify-around items-center w-full py-2 ">
+                        <div
+                          className="relative group"
+                          onClick={() => handleAccept(data.uuid)}
+                        >
+                          <BsCheckCircleFill
+                            size={20}
+                            color="#3EB449"
+                            className="hover:fill-green-400 cursor-pointer"
+                          />
+                          <div className="opacity-0 group-hover:opacity-100 absolute top-6 left-1/2 transform -translate-x-1/2 bg-white  text-gray-600 border border-neutral-300 py-1 px-2 rounded-md text-xs transition-opacity duration-300">
+                            Setujui
+                          </div>
+                        </div>
+                        <div
+                          className="relative group"
+                          onClick={() => handleReject(data.uuid)}
+                        >
+                          <BsFillXCircleFill
+                            size={20}
+                            color="#EE2D24"
+                            className="hover:fill-red-400 cursor-pointer"
+                          />
+                          <div className="opacity-0 group-hover:opacity-100 absolute top-6 left-1/2 transform -translate-x-1/2 bg-white text-gray-600 border border-neutral-300 py-1 px-2 rounded-md text-xs transition-opacity duration-300">
+                            Tolak
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  </td>
-                </tr>
-              );
-            })}
+                    </td>
+                  </tr>
+                );
+              })}
           </ReusableTable>
         )}
 

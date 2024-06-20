@@ -90,43 +90,44 @@ export const ModalDetailKRS: FC<TMyModal> = ({
                       columns={columns}
                       className="rounded-md w-full"
                     >
-                      {data?.map((data, index) => {
-                        return (
-                          <tr key={index} className="border-b">
-                            <td className="text-center">
-                              <div className="flex justify-center items-center py-1">
-                                {index + 1}
-                              </div>
-                            </td>
-                            <td>
-                              <div className="flex justify-center items-center py-1">
-                                {data.kode_matkul}
-                              </div>
-                            </td>
-                            <td>
-                              <div className="flex justify-center items-center py-1">
-                                {data.nama_matkul}
-                              </div>
-                            </td>
-                            <td>
-                              <div className="flex justify-center items-center py-1">
-                                {/* {formatTime(data.created_at).formatedDate} */}
-                                {data.dosen}
-                              </div>
-                            </td>
-                            <td>
-                              <div className="flex justify-center items-center py-1">
-                                {data.semester}
-                              </div>
-                            </td>
-                            <td>
-                              <div className="flex justify-center items-center py-1">
-                                {data.sks}
-                              </div>
-                            </td>
-                          </tr>
-                        );
-                      })}
+                      {data &&
+                        data?.map((data, index) => {
+                          return (
+                            <tr key={index} className="border-b">
+                              <td className="text-center">
+                                <div className="flex justify-center items-center py-1">
+                                  {index + 1}
+                                </div>
+                              </td>
+                              <td>
+                                <div className="flex justify-center items-center py-1">
+                                  {data.kode_matkul}
+                                </div>
+                              </td>
+                              <td>
+                                <div className="flex justify-center items-center py-1">
+                                  {data.nama_matkul}
+                                </div>
+                              </td>
+                              <td>
+                                <div className="flex justify-center items-center py-1">
+                                  {/* {formatTime(data.created_at).formatedDate} */}
+                                  {data.dosen}
+                                </div>
+                              </td>
+                              <td>
+                                <div className="flex justify-center items-center py-1">
+                                  {data.semester}
+                                </div>
+                              </td>
+                              <td>
+                                <div className="flex justify-center items-center py-1">
+                                  {data.sks}
+                                </div>
+                              </td>
+                            </tr>
+                          );
+                        })}
                     </ReusableTable>
                   </div>
                   <div className="flex gap-10 pt-5 w-full justify-end">

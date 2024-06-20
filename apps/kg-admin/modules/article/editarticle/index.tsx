@@ -43,13 +43,15 @@ export const EditArticleModule: FC = (): ReactElement => {
   };
   type ValidationSchema = z.infer<typeof validationEditArticle>;
   const { data: categories } = useCategories();
-  const getNameCategories = categories?.data.map((item: TCategories) => {
-    return {
-      value: item.id,
-      label: item.name,
-    };
-  });
-  console.log(getNameCategories);
+  const getNameCategories =
+    categories?.data &&
+    categories?.data.map((item: TCategories) => {
+      return {
+        value: item.id,
+        label: item.name,
+      };
+    });
+  // console.log(getNameCategories);
   const { getEditStatus, setEditStatus } = usePopUpEditArticle();
   const [fullSize, setFullSize] = useState<boolean>(false);
   const [filePreview, setFilePreview] = useState<boolean>(true);

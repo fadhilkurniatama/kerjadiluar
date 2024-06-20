@@ -52,9 +52,17 @@ const FacultySection: FC = () => {
         Tersedia 3 Fakultas Unggulan Kampus Gratis{' '}
       </p>
       <div className="flex flex-col lg:flex-row gap-y-5 lg:gap-x-5 lg:gap-y-0 justify-between">
-        {facultyCard.map((card, key) => (
-          <ChoiceFacultyCard key={key} {...card} />
-        ))}
+        {facultyCard ? (
+          facultyCard.map((card, key) => (
+            <ChoiceFacultyCard key={key} {...card} />
+          ))
+        ) : (
+          <div className="flex justify-center items-center w-full h-[300px]">
+            <p className="text-neutral-500 font-medium text-[14px]">
+              Tidak ada fakultas
+            </p>
+          </div>
+        )}
       </div>
     </section>
   );

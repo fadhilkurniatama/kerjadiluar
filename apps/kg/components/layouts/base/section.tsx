@@ -45,6 +45,7 @@ import { ConvertionIcon } from './assets/icons/ic-convertion';
 import { MystudyIcon } from './assets/icons/ic-mystudy';
 import { GradingIcon } from './assets/icons/ic-grading';
 import { BootcampIcon } from './assets/icons/ic-bootcamp';
+import BootcampProgramIcon from './assets/icons/program/ic-bootcamp';
 
 const AuthButton: FC = (): ReactElement => (
   <div className="flex gap-4">
@@ -182,7 +183,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         {
           name: 'Bootcamp',
           link: '/bootcamp',
-          icon: <BootcampIcon />,
+          icon: <BootcampProgramIcon />,
         },
         {
           name: 'Part-Time',

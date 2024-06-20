@@ -34,25 +34,26 @@ export const MitraPenyaluranKerja: FC = (): ReactElement => {
         <div className="w-full pt-6 gap-4 ">
           <div className="grid w-full grid-flow-row gap-4 lg:gap-16">
             <div className="grid grid-rows-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-5 lg:gap-5 justify-evenly place-items-center">
-              {jobListData?.map((item: any, index: number) => (
-                <CardMitraList
-                  key={index}
-                  title={item.position}
-                  desc={item.company}
-                  image={item.company_logo as StaticImageData}
-                  location={item.location}
-                  min_salary={item.min_salary}
-                  max_salary={item.max_salary}
-                  type={item.type}
-                  time={item.time}
-                  slug={item.id}
-                  bottomIcon={<TimelockIcon />}
-                  bottomText={`Terbuka Hingga ${item.closing_date.slice(
-                    0,
-                    10
-                  )}`}
-                />
-              ))}
+              {jobListData &&
+                jobListData?.map((item: any, index: number) => (
+                  <CardMitraList
+                    key={index}
+                    title={item.position}
+                    desc={item.company}
+                    image={item.company_logo as StaticImageData}
+                    location={item.location}
+                    min_salary={item.min_salary}
+                    max_salary={item.max_salary}
+                    type={item.type}
+                    time={item.time}
+                    slug={item.id}
+                    bottomIcon={<TimelockIcon />}
+                    bottomText={`Terbuka Hingga ${item.closing_date.slice(
+                      0,
+                      10
+                    )}`}
+                  />
+                ))}
             </div>
             <Pagination
               currentPage={Number(page)}

@@ -68,20 +68,24 @@ export const StudyPlanAssigmentModule = (): ReactElement => {
             </h3>
           </div>
           <div className="flex flex-wrap gap-4 mt-8 justify-center">
-            {dataAssignment?.map((assignment, index) => (
-              <Link key={index} href={`${pathname}/${assignment?.id}`}>
-                <CardListSubject
-                  {...assignment}
-                  id={index + 1}
-                  description={assignment?.desc}
-                  submitted={assignment?.progress?.status === 'FINISHED'}
-                  grading={assignment?.progress?.status === 'GRADING'}
-                  duration={assignment?.duration_days + ' Hari'}
-                  total_documents={assignment?.documents.length}
-                  deadline={assignment?.progress?.deadline}
-                />
-              </Link>
-            ))}
+            {dataAssignment ? (
+              dataAssignment?.map((assignment, index) => (
+                <Link key={index} href={`${pathname}/${assignment?.id}`}>
+                  <CardListSubject
+                    {...assignment}
+                    id={index + 1}
+                    description={assignment?.desc}
+                    submitted={assignment?.progress?.status === 'FINISHED'}
+                    grading={assignment?.progress?.status === 'GRADING'}
+                    duration={assignment?.duration_days + ' Hari'}
+                    total_documents={assignment?.documents.length}
+                    deadline={assignment?.progress?.deadline}
+                  />
+                </Link>
+              ))
+            ) : (
+              <EmptyState text="Oops! Penugasan ini belum tersedia." />
+            )}
           </div>
           <div className="mt-8">
             <Link

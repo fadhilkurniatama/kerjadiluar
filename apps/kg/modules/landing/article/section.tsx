@@ -35,9 +35,17 @@ const ArticleSection = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-[15px] mx-4">
-        {allArticleData?.data?.map((item: any) => (
-          <GlimpseKnowledgeCard key={item.id} data={item} />
-        ))}
+        {allArticleData ? (
+          allArticleData?.data?.map((item: any) => (
+            <GlimpseKnowledgeCard key={item.id} data={item} />
+          ))
+        ) : (
+          <div className="flex justify-center items-center w-full h-[300px]">
+            <p className="text-neutral-500 font-medium text-[14px]">
+              Tidak ada artikel
+            </p>
+          </div>
+        )}
       </div>
       <div className="flex w-full justify-center items-center pt-8">
         <Button

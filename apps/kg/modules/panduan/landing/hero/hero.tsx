@@ -61,23 +61,24 @@ export const HeroSection = (): ReactElement => {
               }
             >
               <div className="bg-neutral-100 rounded-[8px]">
-                {bookDataFilter?.map((item, index) => (
-                  <Link
-                    href={`/panduan/buku-panduan/${item.id}`}
-                    key={index}
-                    className={'w-full'}
-                  >
-                    <Combobox.Option
+                {bookDataFilter &&
+                  bookDataFilter?.map((item, index) => (
+                    <Link
+                      href={`/panduan/buku-panduan/${item.id}`}
                       key={index}
-                      value={item.title}
-                      className={
-                        'py-3 block z-10 hover:bg-neutral-200 pl-6 rounded-[8px]'
-                      }
+                      className={'w-full'}
                     >
-                      {item.title}
-                    </Combobox.Option>
-                  </Link>
-                ))}
+                      <Combobox.Option
+                        key={index}
+                        value={item.title}
+                        className={
+                          'py-3 block z-10 hover:bg-neutral-200 pl-6 rounded-[8px]'
+                        }
+                      >
+                        {item.title}
+                      </Combobox.Option>
+                    </Link>
+                  ))}
               </div>
             </Combobox.Options>
           </Combobox>

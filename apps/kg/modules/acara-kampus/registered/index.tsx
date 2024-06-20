@@ -23,21 +23,26 @@ export const RegisteredEvent: FC = (): ReactElement => {
         <div className="w-full lg:basis-2/3">
           <SearchBar />
           <div className="grid w-full grid-flow-row gap-4 lg:gap-16 lg:grid-cols-2">
-            {eventListData
-              ?.map((item: TEventItem, index: number) => (
-                <CardList
-                  key={index}
-                  slug={item.id}
-                  title={item.name}
-                  image={ImageEventList as unknown as StaticImageData}
-                  day={item.date_start.slice(0, 10)}
-                  date={item.date_start.slice(0, 10)}
-                  status={item.event_studentEvent[0].status}
-                />
-              ))
-              .slice(0, 4)}
+            {eventListData ? (
+              eventListData
+                .map((item: TEventItem, index: number) => (
+                  <CardList
+                    key={index}
+                    slug={item.id}
+                    title={item.name}
+                    image={ImageEventList as unknown as StaticImageData}
+                    day={item.date_start.slice(0, 10)}
+                    date={item.date_start.slice(0, 10)}
+                    status={item.event_studentEvent[0].status}
+                  />
+                ))
+                .slice(0, 4)
+            ) : (
+              <div className="flex justify-center items-center w-full h-[300px]">
+                <p>Belum ada event yang terdaftar</p>
+              </div>
+            )}
           </div>
-          {/* <Pagination /> */}
         </div>
       </div>
     </Fragment>

@@ -56,11 +56,15 @@ export const ModuleMyStudyModule = (): ReactElement => {
             </h3>
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-8">
-            {dataModules?.map((module, index) => (
-              <Link key={index} href={`${pathname}/${module?.id}`}>
-                <CardListSubject {...module} id={index + 1} />
-              </Link>
-            ))}
+            {dataModules ? (
+              dataModules?.map((module, index) => (
+                <Link key={index} href={`${pathname}/${module?.id}`}>
+                  <CardListSubject {...module} id={index + 1} />
+                </Link>
+              ))
+            ) : (
+              <EmptyState text="Oops! Modul ini belum tersedia." />
+            )}
           </div>
           <div className="mt-8">
             <Link

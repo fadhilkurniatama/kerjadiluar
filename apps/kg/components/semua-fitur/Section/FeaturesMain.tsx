@@ -59,11 +59,7 @@ const Features: FC = (): ReactElement => {
         </div>
       </div>
       <div className="grid grid-cols-12 lg:gap-x-[40px] md:gap-x-[40px] gap-x-[20px] gap-y-[34px] mx-8">
-      {getSemuafitur.length === 0 ? (
-          <div className="col-span-12 flex justify-center items-center">
-            <EmptyState text='Oops! Fitur tidak ditemukan' />
-          </div>
-        ) : (
+        {getSemuafitur && getSemuafitur.length > 0 ? (
           getSemuafitur.map((fitur) => (
             <div
               key={fitur.id}
@@ -87,6 +83,10 @@ const Features: FC = (): ReactElement => {
               </CardSemuaFitur>
             </div>
           ))
+        ) : (
+          <div className="col-span-12 flex justify-center items-center">
+            <EmptyState text="Oops! Fitur tidak ditemukan" />
+          </div>
         )}
       </div>
     </section>

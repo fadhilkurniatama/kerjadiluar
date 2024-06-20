@@ -55,9 +55,17 @@ export default function BootcampSection() {
           </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 relative h-[700px] overflow-hidden">
-          {sortedData.map((subject: TSubject, index: number) => (
-            <CardBootcamp key={index} {...subject} />
-          ))}
+          {sortedData ? (
+            sortedData.map((subject: TSubject, index: number) => (
+              <CardBootcamp key={index} {...subject} />
+            ))
+          ) : (
+            <div className="flex justify-center items-center w-full h-[300px]">
+              <p className="text-neutral-500 font-medium text-[14px]">
+                Tidak ada bootcamp
+              </p>
+            </div>
+          )}
           <div className="bg-gradient-to-t absolute w-full h-52 bottom-0 from-white"></div>
         </div>
         <div className="flex justify-center items-center mt-8">

@@ -82,14 +82,14 @@ export default function CardListSubject({
               <p className="">{total_videos} Video</p>
             </div>
           )}
-          {total_documents && (
+          {total_documents ? (
             <div className="flex items-center gap-2 rounded-lg px-3 py-2 w-full bg-[#F2AA4C] text-[#101820]">
               <div className="rounded-full bg-white p-1 text-[#F2AA4C]">
                 <IoDocumentText size={20} />
               </div>
               <p className="">{total_documents} Dokumen</p>
             </div>
-          )}
+          ) : null}
         </div>
         <div className="flex gap-2">
           {deadline && (

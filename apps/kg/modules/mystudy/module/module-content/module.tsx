@@ -73,16 +73,8 @@ export const ModuleContentModule = (): ReactElement => {
   });
 
   useEffect(() => {
-    if (!isExecuted && idVideoGroup) {
-      setVideoItem({
-        id: idVideoGroup[0].id,
-        title: idVideoGroup[0].title,
-        description: idVideoGroup[0].description,
-        duration_in_seconds: idVideoGroup[0].duration_in_seconds,
-        is_video_seen: idVideoGroup[0].is_video_seen,
-        module_id: idVideoGroup[0].module_id,
-        url: idVideoGroup[0].url,
-      });
+    if (!isExecuted && idVideoGroup && idVideoGroup.length > 0) {
+      setVideoItem(idVideoGroup[0]);
       setIsExecuted(true);
     }
   }, [idVideoGroup, isExecuted]);
@@ -153,6 +145,10 @@ export const ModuleContentModule = (): ReactElement => {
   if (!data?.data)
     return <EmptyState text="Oops! Konten modul ini belum tersedia." />;
 
+  console.log(videoItem, 'videoItem');
+  console.log(idVideoGroup, 'idVideoGroup');
+  console.log(dataModuleContents, 'dataModuleContents');
+
   return (
     <Fragment>
       <BreadCrumb
@@ -169,13 +165,26 @@ export const ModuleContentModule = (): ReactElement => {
           <div className="flex xl:flex-row flex-col w-full h-full gap-8 xl:gap-16">
             <section className="flex w-full">
               <div className="flex flex-col w-full h-auto gap-4 justify-center items-center">
-                <YouTube
-                  videoId={videoItem.url}
-                  opts={opts}
-                  onReady={onPlayerReady}
-                  onStateChange={onPlayerStateChange}
-                  iframeClassName="xl:w-[728px] md:w-[728px] xl:h-[398px] lg:h-[508px] w-[350px] h-[240px]"
-                />
+                {dataModuleContents?.videos &&
+                dataModuleContents?.videos.length > 0 &&
+                videoItem ? (
+                  <YouTube
+                    videoId={videoItem?.url}
+                    opts={opts}
+                    onReady={onPlayerReady}
+                    onStateChange={onPlayerStateChange}
+                    iframeClassName="xl:w-[728px] md:w-[728px] xl:h-[398px] lg:h-[508px] w-[350px] h-[240px]"
+                  />
+                ) : (
+                  <>
+                    <div className="md:hidden flex items-center justify-center w-full h-[240px] bg-gray-100 rounded-lg">
+                      <p className="text-gray-500">Tidak ada video</p>
+                    </div>
+                    <div className="hidden md:block">
+                      <EmptyState text="Tidak ada video" />
+                    </div>
+                  </>
+                )}
                 <div className="shadow-lg rounded-lg p-5 lg:p-10 w-full h-full mt-3 md:mt-6 lg:mt-0 flex flex-col justify-between">
                   <div className="">
                     <h1 className="font-bold text-xl">{videoItem?.title}</h1>
@@ -216,8 +225,9 @@ export const ModuleContentModule = (): ReactElement => {
                   <h1 className="font-bold text-xl">Video</h1>
                   <div className="overflow-auto max-h-[300px]">
                     <div className="flex flex-col gap-y-2 pt-6">
-                      {idVideoGroup &&
-                        idVideoGroup?.map((video, index) => (
+                      {Array.isArray(idVideoGroup) &&
+                      idVideoGroup.length > 0 ? (
+                        idVideoGroup.map((video, index) => (
                           <button
                             key={index}
                             onClick={() =>
@@ -232,14 +242,14 @@ export const ModuleContentModule = (): ReactElement => {
                               })
                             }
                             className={`w-full py-2 px-3 rounded-md shadow-sm text-start
-                      ${
-                        video?.id === videoItem?.id
-                          ? `bg-blue-base text-white`
-                          : video?.is_video_seen
-                          ? `border border-green-300 bg-green-100 text-green-700`
-                          : `bg-white text-gray-400 hover:bg-gray-100 hover:text-gray-500 border border-gray-100`
-                      }
-                      `}
+                            ${
+                              video.id === videoItem?.id
+                                ? 'bg-blue-base text-white'
+                                : video.is_video_seen
+                                ? 'border border-green-300 bg-green-100 text-green-700'
+                                : 'bg-white text-gray-400 hover:bg-gray-100 hover:text-gray-500 border border-gray-100'
+                            }
+                          `}
                           >
                             <div className="flex items-center gap-x-3">
                               <BsFillPlayCircleFill
@@ -248,11 +258,14 @@ export const ModuleContentModule = (): ReactElement => {
                               />
                               <p className="text-sm">
                                 {video.title ||
-                                  dataModuleContents?.title + ` ` + (index + 1)}
+                                  `${dataModuleContents?.title} ${index + 1}`}
                               </p>
                             </div>
                           </button>
-                        ))}
+                        ))
+                      ) : (
+                        <p className="text-gray-500">Tidak ada video</p>
+                      )}
                     </div>
                   </div>
                 </section>

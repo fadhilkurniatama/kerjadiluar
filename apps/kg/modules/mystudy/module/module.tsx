@@ -12,6 +12,7 @@ import {
   TModuleContentDetail,
   TModuleItem,
 } from '../../../types/module-content';
+import toast from 'react-hot-toast';
 
 export const ModuleMyStudyModule = (): ReactElement => {
   const pathname = usePathname();
@@ -57,11 +58,35 @@ export const ModuleMyStudyModule = (): ReactElement => {
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-8">
             {dataModules ? (
-              dataModules?.map((module, index) => (
-                <Link key={index} href={`${pathname}/${module?.id}`}>
-                  <CardListSubject {...module} id={index + 1} />
-                </Link>
-              ))
+              dataModules?.map((module, index) => {
+                const totalArticles = Number(module?.total_articles) || 0;
+                const totalDocuments = Number(module?.total_documents) || 0;
+                const totalJournals = Number(module?.total_journals) || 0;
+                const totalVideos = Number(module?.total_videos) || 0;
+
+                const hasModules =
+                  totalArticles > 0 ||
+                  totalDocuments > 0 ||
+                  totalJournals > 0 ||
+                  totalVideos > 0;
+
+                const handleLinkClick = (e: any) => {
+                  if (!hasModules) {
+                    e.preventDefault();
+                    toast.error('Belum ada modul pada pertemuan ini.');
+                  }
+                };
+
+                return (
+                  <Link
+                    key={index}
+                    href={`${pathname}/${module?.id}`}
+                    onClick={handleLinkClick}
+                  >
+                    <CardListSubject {...module} id={index + 1} />
+                  </Link>
+                );
+              })
             ) : (
               <EmptyState text="Oops! Modul ini belum tersedia." />
             )}

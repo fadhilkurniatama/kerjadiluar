@@ -37,42 +37,12 @@ const SwiperProgram = () => {
   return (
     <>
       <div className="sm:flex justify-center items-center lg:w-full relative w-full">
-        <Swiper
-          slidesPerView={screenWidth}
-          spaceBetween={30}
-          autoplay={{
-            delay: 7000,
-            disableOnInteraction: false,
-          }}
-          onBeforeInit={(swiper) => {
-            swiperRef.current = swiper;
-          }}
-          modules={[Autoplay]}
-          className="flex justify-center gap-2 mt-6 items-center min-h-fit"
-        >
+        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-y-3 justify-center gap-2 mt-6 items-stretch">
           {ContentCardProgram.map((card, key) => (
-            <SwiperSlide key={key} className="flex justify-center">
-              <ChoiceProgramCard {...card} />
-            </SwiperSlide>
+            <ChoiceProgramCard key={key} {...card} />
           ))}
-        </Swiper>
-      </div>
-      {screenWidth < 4 && (
-        <div className=" w-full h-full flex items-center justify-end z-10">
-          <div
-            className="font-bold text-3xl p-1 hover:opacity-70 bg-white cursor-pointer"
-            onClick={() => swiperRef.current?.slidePrev()}
-          >
-            <FaCircleChevronLeft className="text-primary-500" />
-          </div>
-          <div
-            className="font-bold text-3xl p-1 hover:opacity-70 bg-white cursor-pointer"
-            onClick={() => swiperRef.current?.slideNext()}
-          >
-            <FaCircleChevronRight className="text-primary-500" />
-          </div>
         </div>
-      )}
+      </div>
     </>
   );
 };

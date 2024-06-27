@@ -6,7 +6,7 @@ import { BreadCrumb } from '@kampus-gratis/components/atoms';
 import { usePathname } from 'next/navigation';
 import { AssesmenListBreadcrumb } from '../../constant';
 
-export default function PaymentAssesmenModule() {
+export default function AssesmenPaymentModule() {
   const pathname = usePathname();
 
   const BreadCrumbData = [

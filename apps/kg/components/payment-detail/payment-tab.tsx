@@ -1,9 +1,17 @@
+'use client';
+
 import { Tab } from '@headlessui/react';
 import { Fragment } from 'react';
 import { paymentBank, paymentCounter, paymentEwallet } from './constant';
-import PaymentCard from './payment-card';
+import PaymentMethod from './payment-method';
 
-export default function PaymentTab() {
+export default function PaymentTab({
+  selected,
+  setSelected,
+}: {
+  selected: string;
+  setSelected: (value: string) => void;
+}) {
   return (
     <Tab.Group>
       <Tab.List
@@ -54,21 +62,39 @@ export default function PaymentTab() {
         <Tab.Panel>
           <div className="space-y-4 mt-4">
             {paymentBank.map((data, index) => (
-              <PaymentCard key={index} title={data.title} img={data.img} />
+              <PaymentMethod
+                selected={selected}
+                setSelected={setSelected}
+                key={index}
+                title={data.title}
+                img={data.img}
+              />
             ))}
           </div>
         </Tab.Panel>
         <Tab.Panel>
           <div className="space-y-4 mt-4">
             {paymentEwallet.map((data, index) => (
-              <PaymentCard key={index} title={data.title} img={data.img} />
+              <PaymentMethod
+                selected={selected}
+                setSelected={setSelected}
+                key={index}
+                title={data.title}
+                img={data.img}
+              />
             ))}
           </div>
         </Tab.Panel>
         <Tab.Panel>
           <div className="space-y-4 mt-4">
             {paymentCounter.map((data, index) => (
-              <PaymentCard key={index} title={data.title} img={data.img} />
+              <PaymentMethod
+                selected={selected}
+                setSelected={setSelected}
+                key={index}
+                title={data.title}
+                img={data.img}
+              />
             ))}
           </div>
         </Tab.Panel>

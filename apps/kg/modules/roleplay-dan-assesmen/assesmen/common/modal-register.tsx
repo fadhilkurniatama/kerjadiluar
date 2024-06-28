@@ -1,11 +1,13 @@
 import { Dialog, Transition } from '@headlessui/react';
-import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { BsFillPeopleFill } from 'react-icons/bs';
+import { IoPerson } from 'react-icons/io5';
 
 enum STEPPER {
   STEP_1,
   STEP_2,
+  STEP_3,
 }
 
 export default function ModalRegister({
@@ -19,7 +21,7 @@ export default function ModalRegister({
   const pathname = usePathname();
 
   const [stepper, setStepper] = useState(STEPPER.STEP_1);
-  const [isFree, setIsFree] = useState('');
+  const [selection, setSelection] = useState('');
 
   return (
     <Transition appear show={isOpen}>
@@ -49,43 +51,32 @@ export default function ModalRegister({
                     </Dialog.Title>
                     <div className="px-6 pt-4 space-y-4">
                       <p className="mt-2 text-sm/6 text-black/50">
-                        Atur jadwal konsultasi anda dengan konselor
+                        Pilih jenis penilaian yang anda inginkan
                       </p>
                       <div
                         className={`cursor-pointer p-4 rounded-lg bg-gray-100 hover:bg-gray-200/70 transition border-[1.5px] 
-                       ${isFree === 'free' && 'border-black/60 !bg-white'}
+                       ${selection === 'self' && 'border-black/60 !bg-white'}
                       `}
-                        onClick={() => setIsFree('free')}
+                        onClick={() => setSelection('self')}
                       >
                         <div className="flex items-center gap-2">
-                          <Image
-                            src="/images/simulasi-dan-roleplay/free-icon.png"
-                            alt="icon"
-                            width={20}
-                            height={20}
-                          />
-
-                          <h4 className="font-semibold text-lg">Self</h4>
+                          <IoPerson size={20} />
+                          <h4 className="text-lg">Menilai Diri Sendiri</h4>
                         </div>
                         <p className="text-sm/6 text-black/50">
-                          Penilaian berdasarkan Sendiri
+                          Penilaian dilakukan oleh diri sendiri
                         </p>
                       </div>
                       <div
                         className={`cursor-pointer p-4 rounded-lg bg-gray-100 hover:bg-gray-200/70 transition border-[1.5px]
-                       ${isFree === 'paid' && 'border-black/60 !bg-white'}
+                       ${selection === 'other' && 'border-black/60 !bg-white'}
                       `}
-                        onClick={() => setIsFree('paid')}
+                        onClick={() => setSelection('other')}
                       >
                         <div className="flex justify-between w-full">
                           <div className="flex items-center gap-2">
-                            <Image
-                              src="/images/simulasi-dan-roleplay/paid-icon.png"
-                              alt="icon"
-                              width={20}
-                              height={20}
-                            />
-                            <h4 className="font-semibold text-lg">Asesor</h4>
+                            <BsFillPeopleFill size={20} />
+                            <h4 className="text-lg">Dinilai oleh Orang Lain</h4>
                           </div>
                         </div>
                         <p className="text-sm/6 text-black/50">
@@ -93,8 +84,103 @@ export default function ModalRegister({
                         </p>
                       </div>
                     </div>
+                    <div className="justify-end p-6 flex">
+                      <button
+                        className="bg-blue-base text-white px-6 py-2 rounded-md text-sm"
+                        disabled={!selection}
+                        onClick={() => {
+                          selection === 'other'
+                            ? setStepper(STEPPER.STEP_2)
+                            : setStepper(STEPPER.STEP_3);
+                        }}
+                      >
+                        Selanjutnya
+                      </button>
+                    </div>
                   </>
                 ) : stepper === STEPPER.STEP_2 ? (
+                  <>
+                    <Dialog.Title
+                      as="h3"
+                      className="text-lg font-semibold text-black border-b border-gray-300 px-6 py-5"
+                    >
+                      Pilih Jadwal
+                    </Dialog.Title>
+                    <div className="px-6 pt-4 space-y-4">
+                      <p className="mt-2 text-sm/6 text-black/50">
+                        Pilih asesor dan jadwal yang anda inginkan
+                      </p>
+                      <div className="flex gap-4 mt-4">
+                        <div className="w-full">
+                          <label
+                            htmlFor="teacher"
+                            className="block text-sm font-medium text-gray-700"
+                          >
+                            Pilih Asesor
+                          </label>
+                          <select
+                            id="teacher"
+                            name="teacher"
+                            className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm rounded-md border"
+                          >
+                            <option value="1">Rizki Pratama</option>
+                            <option value="2">Wisnu Adi Pradana</option>
+                            <option value="3">Muhammad Fauzan</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div className="flex gap-4 mt-4">
+                        <div className="w-1/2">
+                          <label
+                            htmlFor="date"
+                            className="block text-sm font-medium text-gray-700"
+                          >
+                            Tanggal
+                          </label>
+                          <input
+                            type="date"
+                            name="date"
+                            id="date"
+                            className="mt-1 focus:ring-primary-500 focus:border-primary-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md px-3 py-2 border"
+                          />
+                        </div>
+                        <div className="w-1/2">
+                          <label
+                            htmlFor="time"
+                            className="block text-sm font-medium text-gray-700"
+                          >
+                            Waktu
+                          </label>
+                          <input
+                            type="time"
+                            name="time"
+                            id="time"
+                            className="mt-1 focus:ring-primary-500 focus:border-primary-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md px-3 py-2 border"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                    <div className="justify-between p-6 flex w-full">
+                      <button
+                        className="px-6 py-2 rounded-md border text-sm"
+                        onClick={() => {
+                          setStepper(STEPPER.STEP_1);
+                        }}
+                      >
+                        Kembali
+                      </button>
+                      <button
+                        className="bg-blue-base text-white px-6 py-2 rounded-md disabled:opacity-50 text-sm"
+                        disabled={!selection}
+                        onClick={() => {
+                          setStepper(STEPPER.STEP_3);
+                        }}
+                      >
+                        Selanjutnya
+                      </button>
+                    </div>
+                  </>
+                ) : stepper === STEPPER.STEP_3 ? (
                   <>
                     <Dialog.Title
                       as="h3"
@@ -107,35 +193,28 @@ export default function ModalRegister({
                         Apakah anda yakin jawaban anda sudah benar?
                       </p>
                     </Dialog.Description>
+                    <div className="justify-between p-6 flex w-full">
+                      <button
+                        className="px-6 py-2 rounded-md border text-sm"
+                        onClick={() => {
+                          selection === 'other'
+                            ? setStepper(STEPPER.STEP_2)
+                            : setStepper(STEPPER.STEP_1);
+                        }}
+                      >
+                        Kembali
+                      </button>
+                      <button
+                        className="bg-blue-base text-white px-6 py-2 rounded-md text-sm"
+                        onClick={() => {
+                          router.push(`${pathname}/detail`);
+                        }}
+                      >
+                        Daftar
+                      </button>
+                    </div>
                   </>
                 ) : null}
-                <div
-                  className={`flex p-6
-                ${
-                  stepper === STEPPER.STEP_1 ? 'justify-end' : 'justify-between'
-                }
-                `}
-                >
-                  {stepper === STEPPER.STEP_2 && (
-                    <button
-                      className="px-6 py-2 rounded-md border text-sm"
-                      onClick={() => setStepper(STEPPER.STEP_1)}
-                    >
-                      Kembali
-                    </button>
-                  )}
-                  <button
-                    className="bg-blue-base text-white px-6 py-2 rounded-md disabled:opacity-50 text-sm"
-                    disabled={!isFree}
-                    onClick={() => {
-                      stepper === STEPPER.STEP_1
-                        ? setStepper(STEPPER.STEP_2)
-                        : router.push(`${pathname}/pembayaran`);
-                    }}
-                  >
-                    {stepper === STEPPER.STEP_1 ? 'Lanjut' : 'Simpan'}
-                  </button>
-                </div>
               </Dialog.Panel>
             </Transition.Child>
           </div>

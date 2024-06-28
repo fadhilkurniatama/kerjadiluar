@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { BsCalendarDateFill } from 'react-icons/bs';
 import { IoPersonOutline } from 'react-icons/io5';
-import ModalPayment from './modal-payment';
+import ModalRegister from './modal-register';
 
 export default function CardImage({
   href,
@@ -76,7 +76,7 @@ export default function CardImage({
           </div>
         </div>
       </div>
-      <ModalPayment isOpen={isOpen} setIsOpen={setIsOpen} />
+      <ModalRegister isOpen={isOpen} setIsOpen={setIsOpen} />
     </div>
   );
 }

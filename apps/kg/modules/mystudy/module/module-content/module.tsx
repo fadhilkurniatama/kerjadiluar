@@ -145,9 +145,14 @@ export const ModuleContentModule = (): ReactElement => {
   if (!data?.data)
     return <EmptyState text="Oops! Konten modul ini belum tersedia." />;
 
-  console.log(videoItem, 'videoItem');
-  console.log(idVideoGroup, 'idVideoGroup');
-  console.log(dataModuleContents, 'dataModuleContents');
+  const hasModules =
+    dataModuleContents?.videos.length > 0 &&
+    dataModuleContents?.articles.length > 0 &&
+    dataModuleContents?.documents.length > 0 &&
+    dataModuleContents?.journals.length > 0 &&
+    dataModuleContents?.articles.length > 0;
+
+  console.log('dataModuleContents', dataModuleContents);
 
   return (
     <Fragment>
@@ -204,7 +209,9 @@ export const ModuleContentModule = (): ReactElement => {
                       Kembali
                     </Link>
                     <button
-                      className="bg-blue-base text-white px-4 py-2 rounded-md shadow-sm text-sm"
+                      className={`text-white px-4 py-2 rounded-md shadow-sm text-sm ${
+                        hasModules ? 'bg-blue-base' : 'bg-gray-300'
+                      }`}
                       onClick={() => {
                         dataModuleContents?.status === 'FINISHED'
                           ? router.push(
@@ -212,6 +219,7 @@ export const ModuleContentModule = (): ReactElement => {
                             )
                           : toast.error('Selesaikan modul terlebih dahulu');
                       }}
+                      disabled={!hasModules}
                     >
                       Lanjutkan Ke Kuis
                     </button>
@@ -355,58 +363,67 @@ export const ModuleContentModule = (): ReactElement => {
                 </section>
               </div>
               <div className="w-fit lg:mt-16 md:mt-10 mt-7 mb-5 mx-auto">
-                {dataModuleContents?.status === 'FINISHED' ? (
-                  <ModuleButton
-                    className="px-3 cursor-default"
-                    color={'green'}
-                    text="Modul Selesai"
-                    size="regular"
-                    icon={<FaCheckCircle size={18} className="text-white" />}
-                  />
+                {hasModules ? (
+                  dataModuleContents?.status === 'FINISHED' ? (
+                    <ModuleButton
+                      className="px-3 cursor-default"
+                      color={'green'}
+                      text="Modul Selesai"
+                      size="regular"
+                      icon={<FaCheckCircle size={18} className="text-white" />}
+                    />
+                  ) : (
+                    <ModuleButton
+                      className="px-3"
+                      color={'blue'}
+                      text="Selesaikan Modul"
+                      size="regular"
+                      onClick={() => setPopupStatus(true)}
+                      icon={
+                        <svg
+                          width="18"
+                          height="18"
+                          viewBox="0 0 18 18"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            fillRule="evenodd"
+                            clipRule="evenodd"
+                            d="M16.0889 10.915L11.0011 16.0049L8.49951 16.5052L8.99982 14.0036L14.0903 8.91377C14.3548 8.64886 14.7137 8.5 15.088 8.5C15.4622 8.5 15.8212 8.64886 16.0856 8.91377L16.0916 8.91911C16.6419 9.47105 16.6407 10.3645 16.0889 10.915Z"
+                            stroke="white"
+                            strokeWidth="1.5"
+                          />
+                          <path
+                            d="M6.4958 14.5042H2.4933C1.94067 14.5042 1.49268 14.0562 1.49268 13.5036V2.49672C1.49268 1.94409 1.94067 1.49609 2.4933 1.49609H12.4996C13.0522 1.49609 13.5002 1.94409 13.5002 2.49672V6.99953"
+                            stroke="white"
+                            strokeWidth="1.5"
+                          />
+                          <path
+                            d="M6.49561 4.49609H10.4981"
+                            stroke="white"
+                            strokeWidth="1.5"
+                          />
+                          <path
+                            d="M4.49463 7.5H10.4984"
+                            stroke="white"
+                            strokeWidth="1.5"
+                          />
+                          <path
+                            d="M4.49463 10.5H9.49775"
+                            stroke="white"
+                            strokeWidth="1.5"
+                          />
+                        </svg>
+                      }
+                    />
+                  )
                 ) : (
                   <ModuleButton
-                    className="px-3"
-                    color={'blue'}
-                    text="Selesaikan Modul"
+                    className="px-3 cursor-default"
+                    color={'gray'}
+                    text="Modul Belum Tersedia"
                     size="regular"
-                    onClick={() => setPopupStatus(true)}
-                    icon={
-                      <svg
-                        width="18"
-                        height="18"
-                        viewBox="0 0 18 18"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          fillRule="evenodd"
-                          clipRule="evenodd"
-                          d="M16.0889 10.915L11.0011 16.0049L8.49951 16.5052L8.99982 14.0036L14.0903 8.91377C14.3548 8.64886 14.7137 8.5 15.088 8.5C15.4622 8.5 15.8212 8.64886 16.0856 8.91377L16.0916 8.91911C16.6419 9.47105 16.6407 10.3645 16.0889 10.915Z"
-                          stroke="white"
-                          stroke-width="1.5"
-                        />
-                        <path
-                          d="M6.4958 14.5042H2.4933C1.94067 14.5042 1.49268 14.0562 1.49268 13.5036V2.49672C1.49268 1.94409 1.94067 1.49609 2.4933 1.49609H12.4996C13.0522 1.49609 13.5002 1.94409 13.5002 2.49672V6.99953"
-                          stroke="white"
-                          strokeWidth="1.5"
-                        />
-                        <path
-                          d="M6.49561 4.49609H10.4981"
-                          stroke="white"
-                          strokeWidth="1.5"
-                        />
-                        <path
-                          d="M4.49463 7.5H10.4984"
-                          stroke="white"
-                          strokeWidth="1.5"
-                        />
-                        <path
-                          d="M4.49463 10.5H9.49775"
-                          stroke="white"
-                          strokeWidth="1.5"
-                        />
-                      </svg>
-                    }
                   />
                 )}
               </div>

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { BsCalendarDateFill } from 'react-icons/bs';
 import { IoPersonOutline } from 'react-icons/io5';
+import ModalConfirmation from './modal-confirmation';
 import ModalRegister from './modal-register';
 
 export default function CardImage({
@@ -13,12 +14,14 @@ export default function CardImage({
   badgeText,
   title,
   type,
+  modal,
 }: {
   href: string;
   badgeColor: string;
   badgeText: string;
   title: string;
   type?: string;
+  modal?: 'register' | 'confirmation';
 }) {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -76,7 +79,11 @@ export default function CardImage({
           </div>
         </div>
       </div>
-      <ModalRegister isOpen={isOpen} setIsOpen={setIsOpen} />
+      {modal === 'register' ? (
+        <ModalRegister isOpen={isOpen} setIsOpen={setIsOpen} />
+      ) : modal === 'confirmation' ? (
+        <ModalConfirmation isOpen={isOpen} setIsOpen={setIsOpen} />
+      ) : null}
     </div>
   );
 }

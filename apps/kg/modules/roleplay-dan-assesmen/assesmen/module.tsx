@@ -3,8 +3,8 @@
 
 import { BaseLayout } from '@kampus-gratis/apps/kg/components';
 import { BreadCrumb } from '@kampus-gratis/components/atoms';
+import TabList from '../common/tab-list';
 import { AssesmenListBreadcrumb } from '../constant';
-import TabList from './common/tab-list';
 
 export default function AssesmenListModule() {
   return (
@@ -19,9 +19,10 @@ export default function AssesmenListModule() {
             <TabList
               badgeColor="bg-[#0B956C]"
               badgeText="Assesmen"
-              href="/simulasi-dan-roleplay/roleplay/1"
+              href="#"
               title="Pengantar Industri Bisnis"
-              type="roleplay"
+              type="assesmen"
+              modal="register"
             />
           </div>
         </div>

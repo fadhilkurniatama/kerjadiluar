@@ -9,12 +9,14 @@ export default function TabList({
   badgeText,
   title,
   type,
+  modal,
 }: {
   href: string;
   badgeColor: string;
   badgeText: string;
   title: string;
   type?: string;
+  modal: 'register' | 'confirmation';
 }) {
   return (
     <Tab.Group>
@@ -35,6 +37,7 @@ export default function TabList({
                 badgeText={badgeText}
                 title={title}
                 type={type}
+                modal={modal}
               />
             ))}
           </div>

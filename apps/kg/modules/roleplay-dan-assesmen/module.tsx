@@ -39,7 +39,7 @@ export default function RoleplayAssesmenModule() {
                 alt="Roleplay"
                 text="Tes dengan anggota tim yang membantu anda memahami diri sendiri lebih baik."
                 buttonText="Test Roleplay"
-                href="#"
+                href="/roleplay-dan-assesmen/roleplay"
               />
               <FeatureCard
                 src={'/images/simulasi-dan-roleplay/roleplay.png'}

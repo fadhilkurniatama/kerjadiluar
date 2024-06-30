@@ -5,7 +5,11 @@ import { useGetRoleplayList } from '@kampus-gratis/apps/kg/hooks/roleplay/hook';
 import { TRoleplayListItem } from '@kampus-gratis/apps/kg/types/roleplay';
 import { BreadCrumb, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { usePathname, useRouter } from 'next/navigation';
+import { useState } from 'react';
+import CardImage from '../common/card-image';
+import ModalConfirmation from '../common/modal-confirmation';
 import TabList from '../common/tab-list';
+import TabPanel from '../common/tab-panel';
 import { RoleplayListBreadcrumb } from '../constant';
 
 export default function RoleplayListModule() {
@@ -14,11 +18,7 @@ export default function RoleplayListModule() {
 
   const { data, isLoading } = useGetRoleplayList();
 
-  const onSubmit = () => {
-    router.push(`${pathname}/team`);
-  };
-
-  console.log(data);
+  const [isOpen, setIsOpen] = useState(false);
 
   if (isLoading) {
     return <LoadingSpinner />;
@@ -32,23 +32,40 @@ export default function RoleplayListModule() {
             <h2 className="text-2xl font-bold">Roleplay</h2>
           </div>
           <div className="bg-white rounded-md p-8 w-full shadow-sm">
-            {data?.data ? (
-              data?.data?.roleplays.map((item: TRoleplayListItem) => (
-                <TabList
-                  key={item.id}
-                  badgeColor="bg-[#ff7b00]"
-                  badgeText="Roleplay"
-                  href="#"
-                  title={item.topic}
-                  type="roleplay"
-                  modal="confirmation"
-                  onSubmit={onSubmit}
-                  text="Apakah Anda yakin ingin mengikuti roleplay ini?"
-                />
-              ))
-            ) : (
-              <p className="text-center">{data?.message}</p>
-            )}
+            <TabList tabItem={['Daftar', 'Terjadwal', 'Penilaian', 'Riwayat']}>
+              <TabPanel>
+                {data?.data?.roleplays.length !== 0 ? (
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {data?.data?.roleplays.map(
+                      (item: TRoleplayListItem, index: number) => (
+                        <CardImage
+                          key={index}
+                          title={item.subject_name}
+                          author={'Aryo Bimo'}
+                          start_at={item.start_at}
+                          thumbnail={item.subject_thumbnail}
+                          description={item.description}
+                          detail="#"
+                          badgeColor="bg-[#C1272D]"
+                          badgeText="Roleplay"
+                          onClick={() => setIsOpen(true)}
+                          modal={
+                            <ModalConfirmation
+                              isOpen={isOpen}
+                              setIsOpen={setIsOpen}
+                              buttonText="Daftar Sekarang"
+                              onSubmit={() => router.push(`${pathname}/detail`)}
+                            />
+                          }
+                        />
+                      )
+                    )}
+                  </div>
+                ) : (
+                  <p className="text-center">{data?.message}</p>
+                )}
+              </TabPanel>
+            </TabList>
           </div>
         </div>
       </div>

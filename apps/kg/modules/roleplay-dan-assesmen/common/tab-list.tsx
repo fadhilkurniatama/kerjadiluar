@@ -1,37 +1,23 @@
 import { Tab } from '@headlessui/react';
 import { Fragment } from 'react';
-import CardImage from './card-image';
-import CardList from './card-list';
 
 export default function TabList({
-  href,
-  badgeColor,
-  badgeText,
-  title,
-  type,
-  modal,
-  onSubmit,
-  text,
+  children,
+  tabItem,
 }: {
-  href: string;
-  badgeColor: string;
-  badgeText: string;
-  title: string;
-  type?: string;
-  modal: 'register' | 'confirmation';
-  onSubmit?: () => void;
-  text?: string;
+  children: React.ReactNode;
+  tabItem: string[];
 }) {
   return (
     <Tab.Group>
       <Tab.List as={'div'} className="flex mb-8 font-medium text-neutral-400">
-        <TabItem>Daftar</TabItem>
-        <TabItem>Terjadwal</TabItem>
-        <TabItem>Penilaian</TabItem>
-        <TabItem>Selesai</TabItem>
+        {tabItem.map((item, index) => (
+          <TabItem key={index}>{item}</TabItem>
+        ))}
       </Tab.List>
       <Tab.Panels>
-        <Tab.Panel>
+        {children}
+        {/* <Tab.Panel>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: 6 }).map((_, index) => (
               <CardImage
@@ -94,7 +80,7 @@ export default function TabList({
               />
             ))}
           </div>
-        </Tab.Panel>
+        </Tab.Panel> */}
       </Tab.Panels>
     </Tab.Group>
   );

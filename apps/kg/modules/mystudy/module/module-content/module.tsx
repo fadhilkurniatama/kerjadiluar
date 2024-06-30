@@ -146,13 +146,13 @@ export const ModuleContentModule = (): ReactElement => {
     return <EmptyState text="Oops! Konten modul ini belum tersedia." />;
 
   const hasModules =
-    dataModuleContents?.videos.length > 0 &&
-    dataModuleContents?.articles.length > 0 &&
-    dataModuleContents?.documents.length > 0 &&
-    dataModuleContents?.journals.length > 0 &&
-    dataModuleContents?.articles.length > 0;
-
-  console.log('dataModuleContents', dataModuleContents);
+    dataModuleContents?.videos ||
+    (dataModuleContents?.videos.length > 0 && dataModuleContents?.articles) ||
+    (dataModuleContents?.articles.length > 0 &&
+      dataModuleContents?.documents) ||
+    (dataModuleContents?.documents.length > 0 &&
+      dataModuleContents?.journals) ||
+    dataModuleContents?.journals.length > 0;
 
   return (
     <Fragment>

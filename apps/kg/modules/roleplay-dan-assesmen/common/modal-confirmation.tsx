@@ -1,15 +1,18 @@
 import { Dialog, Transition } from '@headlessui/react';
-import { usePathname, useRouter } from 'next/navigation';
 
 export default function ModalConfirmation({
   isOpen,
   setIsOpen,
+  text,
+  onSubmit,
+  buttonText,
 }: {
   isOpen: boolean;
   setIsOpen: (value: boolean) => void;
+  text?: string | JSX.Element;
+  onSubmit?: () => void;
+  buttonText?: string;
 }) {
-  const router = useRouter();
-  const pathname = usePathname();
   return (
     <Transition appear show={isOpen}>
       <Dialog
@@ -35,9 +38,7 @@ export default function ModalConfirmation({
                   Konfirmasi
                 </Dialog.Title>
                 <Dialog.Description className="px-6 pt-4 text-black">
-                  <p className="text-lg">
-                    Apakah anda yakin ingin mendaftar pada roleplay ini?
-                  </p>
+                  <p className="text-lg">{text}</p>
                 </Dialog.Description>
                 <div className="justify-end gap-2 p-6 flex w-full">
                   <button
@@ -49,10 +50,11 @@ export default function ModalConfirmation({
                   <button
                     className="bg-blue-base text-white px-6 py-2 rounded-md text-sm"
                     onClick={() => {
-                      router.push(`${pathname}/detail`);
+                      onSubmit && onSubmit();
+                      setIsOpen(!isOpen);
                     }}
                   >
-                    Daftar
+                    {buttonText || 'Konfirmasi'}
                   </button>
                 </div>
               </Dialog.Panel>

@@ -24,3 +24,18 @@ export const AssesmenListBreadcrumb = [
   },
 ];
 
+export const RoleplayListBreadcrumb = [
+  {
+    name: 'Beranda',
+    link: '/beranda',
+  },
+  {
+    name: 'Roleplay dan Assesmen',
+    link: '/roleplay-dan-assesmen',
+  },
+  {
+    name: 'Roleplay',
+    link: '/roleplay-dan-assesmen/roleplay',
+  },
+];
+

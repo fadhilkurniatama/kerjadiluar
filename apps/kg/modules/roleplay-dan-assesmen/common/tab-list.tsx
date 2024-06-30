@@ -10,6 +10,8 @@ export default function TabList({
   title,
   type,
   modal,
+  onSubmit,
+  text,
 }: {
   href: string;
   badgeColor: string;
@@ -17,6 +19,8 @@ export default function TabList({
   title: string;
   type?: string;
   modal: 'register' | 'confirmation';
+  onSubmit?: () => void;
+  text?: string;
 }) {
   return (
     <Tab.Group>
@@ -38,6 +42,8 @@ export default function TabList({
                 title={title}
                 type={type}
                 modal={modal}
+                onSubmit={onSubmit}
+                text={text}
               />
             ))}
           </div>

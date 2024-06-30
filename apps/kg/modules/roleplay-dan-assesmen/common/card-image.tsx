@@ -15,6 +15,8 @@ export default function CardImage({
   title,
   type,
   modal,
+  onSubmit,
+  text,
 }: {
   href: string;
   badgeColor: string;
@@ -22,6 +24,8 @@ export default function CardImage({
   title: string;
   type?: string;
   modal?: 'register' | 'confirmation';
+  onSubmit?: () => void;
+  text?: string;
 }) {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -82,7 +86,12 @@ export default function CardImage({
       {modal === 'register' ? (
         <ModalRegister isOpen={isOpen} setIsOpen={setIsOpen} />
       ) : modal === 'confirmation' ? (
-        <ModalConfirmation isOpen={isOpen} setIsOpen={setIsOpen} />
+        <ModalConfirmation
+          isOpen={isOpen}
+          setIsOpen={setIsOpen}
+          text={text}
+          onSubmit={onSubmit}
+        />
       ) : null}
     </div>
   );

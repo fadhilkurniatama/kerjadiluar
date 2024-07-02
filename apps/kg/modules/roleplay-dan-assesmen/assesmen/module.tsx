@@ -25,11 +25,7 @@ export default function AssesmenListModule() {
   const [isOpen, setIsOpen] = useState(false);
   const [selection, setSelection] = useState('' as string);
 
-  const {
-    data: takeAssesmenData,
-    mutate,
-    isLoading: takeAssesmenLoading,
-  } = useTakeAssesmen();
+  const { mutate, isLoading: takeAssesmenLoading } = useTakeAssesmen();
 
   const onSubmit = (id: string) => {
     const payloadWithId = {
@@ -38,11 +34,12 @@ export default function AssesmenListModule() {
         type: selection,
       },
     };
+
     try {
       mutate(payloadWithId, {
-        onSuccess: () => {
-          toast.success(takeAssesmenData.message);
-          router.push(`${pathname}/sesi/${takeAssesmenData?.data?.session.id}`);
+        onSuccess: (data) => {
+          toast.success(data.message);
+          router.push(`${pathname}/sesi/${data.data.session.id}`);
         },
         onError: (error) => {
           toast.error(

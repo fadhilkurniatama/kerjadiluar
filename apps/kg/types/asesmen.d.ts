@@ -48,3 +48,85 @@ export interface TAssesmenTakeSession {
     booked_by: string
     booked_at: string
 }
+
+export type TAssesmenSessionResponse = TMetaResponseSingle<TAssesmenSessionData>;
+
+export interface TAssesmenSessionData {
+    detail: TAssesmenSessionDetail
+    assessment: TAssesmenSessionItem
+    session: TAssesmenSessionSession
+    submission: TAssesmenSessionSubmission
+    scores: TAssesmenSessionScore
+}
+
+export interface TAssesmenSessionDetail {
+    participant_id: string
+    participant_full_name: string
+    participant_avatar: string
+}
+
+export interface TAssesmenSessionItem {
+    id: string
+    topic: string
+    description: string
+    case_study: string
+    rules: string
+    duration: number
+}
+
+export interface TAssesmenSessionSession {
+    id: string
+    type: string
+    status: string
+    day: string
+    time: string
+    booked_at: string
+}
+
+export interface TAssesmenSessionSubmission {
+    document_url: any
+    video_url: any
+    submitted_at: any
+}
+
+export interface TAssesmenSessionScore {
+    rubric: TAssesmenSessionRubric
+    competencies: TAssesmenSessionCompetency[]
+}
+
+export interface TAssesmenSessionRubric {
+    id: string
+    title: string
+    description: string
+    type: string
+    major_id: string
+    major_name: string
+    created_by: string
+    creator_name: string
+    total_criteria: string
+    created_at: string
+    updated_at: string
+}
+
+export interface TAssesmenSessionCompetency {
+    id: string
+    aspect: string
+    description: string
+    created_at: string
+    updated_at: string
+    details: TAssesmenSessionDetail[]
+}
+
+export interface TAssesmenSessionDetail {
+    id: string
+    title: string
+    description: string
+    score: number
+    created_at: string
+    updated_at: string
+}
+
+export interface TAssesmenSessionSubmitPayload {
+    document: any
+    video_url: any
+}

@@ -1,7 +1,6 @@
 import { Dialog, Transition } from '@headlessui/react';
-import { usePathname, useRouter } from 'next/navigation';
+import { LoadingButton } from '@kampus-gratis/components/molecules';
 import { useState } from 'react';
-import { BsFillPeopleFill } from 'react-icons/bs';
 import { IoPerson } from 'react-icons/io5';
 
 enum STEPPER {
@@ -13,22 +12,33 @@ enum STEPPER {
 export default function ModalRegister({
   isOpen,
   setIsOpen,
+  selection,
+  setSelection,
+  isLoading,
+  onSubmit,
 }: {
   isOpen: boolean;
   setIsOpen: (value: boolean) => void;
+  selection: string;
+  setSelection: (value: string) => void;
+  isLoading: boolean;
+  onSubmit: () => void;
 }) {
-  const router = useRouter();
-  const pathname = usePathname();
-
   const [stepper, setStepper] = useState(STEPPER.STEP_1);
-  const [selection, setSelection] = useState('');
+
+  const closeModal = () => {
+    setIsOpen(false);
+    setTimeout(() => {
+      setStepper(STEPPER.STEP_1);
+    }, 300);
+  };
 
   return (
     <Transition appear show={isOpen}>
       <Dialog
         as="div"
         className="relative z-10 focus:outline-none"
-        onClose={() => setIsOpen(!isOpen)}
+        onClose={closeModal}
       >
         <div className="fixed inset-0 z-10 w-screen overflow-y-auto bg-black/10">
           <div className="flex min-h-full items-center justify-center p-4">
@@ -55,9 +65,12 @@ export default function ModalRegister({
                       </p>
                       <div
                         className={`cursor-pointer p-4 rounded-lg bg-gray-100 hover:bg-gray-200/70 transition border-[1.5px] 
-                       ${selection === 'self' && 'border-black/60 !bg-white'}
+                       ${
+                         selection === 'individual' &&
+                         'border-black/60 !bg-white'
+                       }
                       `}
-                        onClick={() => setSelection('self')}
+                        onClick={() => setSelection('individual')}
                       >
                         <div className="flex items-center gap-2">
                           <IoPerson size={20} />
@@ -67,11 +80,11 @@ export default function ModalRegister({
                           Penilaian dilakukan oleh diri sendiri
                         </p>
                       </div>
-                      <div
+                      {/* <div
                         className={`cursor-pointer p-4 rounded-lg bg-gray-100 hover:bg-gray-200/70 transition border-[1.5px]
-                       ${selection === 'other' && 'border-black/60 !bg-white'}
+                       ${selection === 'partner' && 'border-black/60 !bg-white'}
                       `}
-                        onClick={() => setSelection('other')}
+                        onClick={() => setSelection('partner')}
                       >
                         <div className="flex justify-between w-full">
                           <div className="flex items-center gap-2">
@@ -82,14 +95,14 @@ export default function ModalRegister({
                         <p className="text-sm/6 text-black/50">
                           Penilaian dilakukan oleh asesor
                         </p>
-                      </div>
+                      </div> */}
                     </div>
                     <div className="justify-end p-6 flex">
                       <button
                         className="bg-blue-base text-white px-6 py-2 rounded-md text-sm"
                         disabled={!selection}
                         onClick={() => {
-                          selection === 'other'
+                          selection === 'partner'
                             ? setStepper(STEPPER.STEP_2)
                             : setStepper(STEPPER.STEP_3);
                         }}
@@ -190,14 +203,14 @@ export default function ModalRegister({
                     </Dialog.Title>
                     <Dialog.Description className="px-6 pt-4 text-black">
                       <p className="text-lg">
-                        Apakah anda yakin jawaban anda sudah benar?
+                        Apakah anda yakin ingin mengikuti assesmen ini?
                       </p>
                     </Dialog.Description>
                     <div className="justify-between p-6 flex w-full">
                       <button
                         className="px-6 py-2 rounded-md border text-sm"
                         onClick={() => {
-                          selection === 'other'
+                          selection === 'partner'
                             ? setStepper(STEPPER.STEP_2)
                             : setStepper(STEPPER.STEP_1);
                         }}
@@ -205,12 +218,11 @@ export default function ModalRegister({
                         Kembali
                       </button>
                       <button
-                        className="bg-blue-base text-white px-6 py-2 rounded-md text-sm"
-                        onClick={() => {
-                          router.push(`${pathname}/detail`);
-                        }}
+                        className="bg-blue-base text-white px-6 py-2 rounded-md text-sm disabled:opacity-50 w-[100px]"
+                        onClick={onSubmit}
+                        disabled={isLoading}
                       >
-                        Daftar
+                        {isLoading ? <LoadingButton /> : 'Ikuti'}
                       </button>
                     </div>
                   </>

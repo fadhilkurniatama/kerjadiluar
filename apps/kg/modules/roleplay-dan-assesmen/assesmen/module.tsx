@@ -23,7 +23,7 @@ export default function AssesmenListModule() {
   const { data, isLoading } = useGetAssesmenList();
 
   const [isOpen, setIsOpen] = useState(false);
-  const [selection, setSelection] = useState('' as string);
+  const [selection, setSelection] = useState('individual');
 
   const { mutate, isLoading: takeAssesmenLoading } = useTakeAssesmen();
 

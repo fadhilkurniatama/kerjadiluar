@@ -1,7 +1,6 @@
 import { Dialog, Transition } from '@headlessui/react';
 import { LoadingButton } from '@kampus-gratis/components/molecules';
 import { useState } from 'react';
-import { BsFillPeopleFill } from 'react-icons/bs';
 import { IoPerson } from 'react-icons/io5';
 
 enum STEPPER {
@@ -81,7 +80,7 @@ export default function ModalRegister({
                           Penilaian dilakukan oleh diri sendiri
                         </p>
                       </div>
-                      <div
+                      {/* <div
                         className={`cursor-pointer p-4 rounded-lg bg-gray-100 hover:bg-gray-200/70 transition border-[1.5px]
                        ${selection === 'partner' && 'border-black/60 !bg-white'}
                       `}
@@ -96,7 +95,7 @@ export default function ModalRegister({
                         <p className="text-sm/6 text-black/50">
                           Penilaian dilakukan oleh asesor
                         </p>
-                      </div>
+                      </div> */}
                     </div>
                     <div className="justify-end p-6 flex">
                       <button
@@ -204,7 +203,7 @@ export default function ModalRegister({
                     </Dialog.Title>
                     <Dialog.Description className="px-6 pt-4 text-black">
                       <p className="text-lg">
-                        Apakah anda yakin jawaban anda sudah benar?
+                        Apakah anda yakin ingin mengikuti assesmen ini?
                       </p>
                     </Dialog.Description>
                     <div className="justify-between p-6 flex w-full">
@@ -223,7 +222,7 @@ export default function ModalRegister({
                         onClick={onSubmit}
                         disabled={isLoading}
                       >
-                        {isLoading ? <LoadingButton /> : 'Daftar'}
+                        {isLoading ? <LoadingButton /> : 'Ikuti'}
                       </button>
                     </div>
                   </>

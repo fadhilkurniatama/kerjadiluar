@@ -147,7 +147,7 @@ export default function SectionDetail({
             </button>
           </div>
           <p className="text-gray-500 text-sm">
-            <span className="text-red-500">*</span>
+            <span className="text-red-500 font-medium">Note: </span>
             File dan link yang diunggah tidak dapat diubah
           </p>
         </div>

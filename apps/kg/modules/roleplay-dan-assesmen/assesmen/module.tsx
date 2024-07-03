@@ -56,6 +56,7 @@ export default function AssesmenListModule() {
   if (isLoading) {
     return <LoadingSpinner />;
   }
+
   return (
     <BaseLayout>
       <BreadCrumb items={AssesmenListBreadcrumb} bgColor="bg-grey-100" />

@@ -52,14 +52,14 @@ export interface TAssesmenTakeSession {
 export type TAssesmenSessionResponse = TMetaResponseSingle<TAssesmenSessionData>;
 
 export interface TAssesmenSessionData {
-    detail: TAssesmenSessionDetail
+    detail: TAssesmenSessionItemDetail
     assessment: TAssesmenSessionItem
     session: TAssesmenSessionSession
     submission: TAssesmenSessionSubmission
     scores: TAssesmenSessionScore
 }
 
-export interface TAssesmenSessionDetail {
+export interface TAssesmenSessionItemDetail {
     participant_id: string
     participant_full_name: string
     participant_avatar: string
@@ -129,4 +129,14 @@ export interface TAssesmenSessionDetail {
 export interface TAssesmenSessionSubmitPayload {
     document: any
     video_url: any
+}
+
+export interface TAssesmenSelfScoringPayload {
+    scores: TSelfScoringItem[]
+}
+
+export interface TSelfScoringItem {
+    competency_id: string
+    score_id: string | null;
+    note: string
 }

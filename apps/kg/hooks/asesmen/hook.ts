@@ -1,7 +1,7 @@
 import { TMetaErrorResponse } from "@kampus-gratis/utils";
 import { UseMutationResult, UseQueryResult, useMutation, useQuery } from "@tanstack/react-query";
-import { TAssesmenListResponse, TAssesmenSessionResponse, TAssesmenSessionSubmitPayload, TAssesmenTakeResponse, TAssesmenTakeWithIdPayload } from "../../types/asesmen";
-import { assesmenListGetRequest, assesmenSessionDetailGetRequest, assesmenSessionSubmitRequest, assesmenTake } from "./request";
+import { TAssesmenListResponse, TAssesmenSelfScoringPayload, TAssesmenSessionResponse, TAssesmenSessionSubmitPayload, TAssesmenTakeResponse, TAssesmenTakeWithIdPayload } from "../../types/asesmen";
+import { assesmenListGetRequest, assesmenSelfScoringSubmitRequest, assesmenSessionDetailGetRequest, assesmenSessionSubmitRequest, assesmenTake } from "./request";
 
 export const useGetAssesmenList = (
 ): UseQueryResult<TAssesmenListResponse, TMetaErrorResponse> =>
@@ -41,5 +41,19 @@ export const useSubmitAssesmenSession = (
     return useMutation({
         mutationKey: ['submit-assesmen-session'],
         mutationFn: async (payload) => await assesmenSessionSubmitRequest(session_id, payload),
+    });
+}
+
+export const useSubmitSelfScoringSession = (
+    session_id: string,
+): UseMutationResult<
+    TAssesmenTakeResponse,
+    TMetaErrorResponse,
+    TAssesmenSelfScoringPayload,
+    string
+> => {
+    return useMutation({
+        mutationKey: ['submit-self-scoring-session'],
+        mutationFn: async (payload) => await assesmenSelfScoringSubmitRequest(session_id, payload),
     });
 }

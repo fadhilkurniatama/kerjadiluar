@@ -1,6 +1,6 @@
 import { serialize } from "object-to-formdata";
 import { api } from "../../config";
-import { TAssesmenListResponse, TAssesmenSessionResponse, TAssesmenSessionSubmitPayload, TAssesmenTakePayload, TAssesmenTakeResponse } from "../../types/asesmen";
+import { TAssesmenListResponse, TAssesmenSelfScoringPayload, TAssesmenSessionResponse, TAssesmenSessionSubmitPayload, TAssesmenTakePayload, TAssesmenTakeResponse } from "../../types/asesmen";
 
 export const assesmenListGetRequest = async (): Promise<TAssesmenListResponse> => {
     const { data } = await api.get(
@@ -35,6 +35,16 @@ export const assesmenSessionSubmitRequest = async (
     const { data } = await api.post(
         `v1/student/assessments/sessions/${session_id}/submission`,
         serialize(payload)
+    );
+    return data;
+}
+
+export const assesmenSelfScoringSubmitRequest = async (
+    session_id: string,
+    payload: TAssesmenSelfScoringPayload
+) => {
+    const { data } = await api.post(
+        `v1/student/assessments/sessions/${session_id}/score/self`, payload
     );
     return data;
 }

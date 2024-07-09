@@ -1,4 +1,5 @@
 import { Dialog, Transition } from '@headlessui/react';
+import { LoadingButton } from '@kampus-gratis/components/molecules';
 
 export default function ModalConfirmation({
   isOpen,
@@ -6,12 +7,14 @@ export default function ModalConfirmation({
   text,
   onSubmit,
   buttonText,
+  isLoading,
 }: {
   isOpen: boolean;
   setIsOpen: (value: boolean) => void;
   text?: string | JSX.Element;
   onSubmit?: () => void;
   buttonText?: string;
+  isLoading?: boolean;
 }) {
   return (
     <Transition appear show={isOpen}>
@@ -48,13 +51,13 @@ export default function ModalConfirmation({
                     Batal
                   </button>
                   <button
-                    className="bg-blue-base text-white px-6 py-2 rounded-md text-sm"
+                    className="bg-blue-base text-white px-6 py-2 rounded-md text-sm disabled:opacity-50 min-w-[100px]"
+                    disabled={isLoading}
                     onClick={() => {
                       onSubmit && onSubmit();
-                      setIsOpen(!isOpen);
                     }}
                   >
-                    {buttonText || 'Konfirmasi'}
+                    {isLoading ? <LoadingButton /> : buttonText || 'Konfirmasi'}
                   </button>
                 </div>
               </Dialog.Panel>

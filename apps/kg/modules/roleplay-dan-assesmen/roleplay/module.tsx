@@ -42,7 +42,7 @@ export default function RoleplayListModule() {
                           key={index}
                           title={item.subject_name}
                           author={'Aryo Bimo'}
-                          start_at={item.start_at}
+                          startAt={item.start_at}
                           thumbnail={item.subject_thumbnail}
                           description={item.description}
                           detail="#"
@@ -54,7 +54,11 @@ export default function RoleplayListModule() {
                               isOpen={isOpen}
                               setIsOpen={setIsOpen}
                               buttonText="Daftar Sekarang"
-                              onSubmit={() => router.push(`${pathname}/detail`)}
+                              text={`Apakah anda yakin ingin mendaftar roleplay ${item.subject_name}?`}
+                              onSubmit={() => {
+                                router.push(`${pathname}/${item.id}/team`);
+                                setIsOpen(false);
+                              }}
                             />
                           }
                         />

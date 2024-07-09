@@ -20,6 +20,7 @@ export default function RoleplayDetailModule() {
   const [isOpen, setIsOpen] = useState(false);
   const onSubmit = () => {
     router.push(`${pathname}/team-scoring`);
+    setIsOpen(false);
   };
   return (
     <BaseLayout>
@@ -33,7 +34,19 @@ export default function RoleplayDetailModule() {
             <h2 className="text-2xl font-medium">Roleplay Matkul</h2>
           </div>
           <div className="px-8 py-4 bg-white rounded-lg shadow-lg space-y-6">
-            <SectionDetail />
+            <SectionDetail
+              avatar="/images/roleplay/roleplay-1.png"
+              description="Deskripsi Roleplay 1"
+              caseStudy="Case Study Roleplay 1"
+              name="Rizki Pratama"
+              isLoading={false}
+              onSubmit={() => {
+                console.log('submit');
+              }}
+              rules="Roleplay 1 Rules"
+              status="Roleplay 1 Status"
+              topic="Roleplay 1 Topic"
+            />
             <div className="flex gap-8 w-full">
               <div className="w-full">
                 <SelectMember text="Rizki Pratama" placeholder="Pilih Peran" />

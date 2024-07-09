@@ -25,7 +25,7 @@ export default function SectionDetail({
   rules: string;
   duration?: number;
   link?: string;
-  value: {
+  value?: {
     document_url: string;
     video_url: string;
   };
@@ -136,7 +136,6 @@ export default function SectionDetail({
               name="link"
               type="text"
               className="w-full px-4 py-2 border rounded-md"
-              value={value.video_url}
             />
             <button
               className="bg-blue-base w-[120px] text-white px-2 py-2 rounded-md disabled:opacity-50 disabled:pointer-events-none"

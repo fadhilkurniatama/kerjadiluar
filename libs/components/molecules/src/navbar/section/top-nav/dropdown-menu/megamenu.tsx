@@ -25,7 +25,7 @@ export const NavbarMegaMenu: FC<TNavbarMegaMenuProps> = ({
               name="feature-menu"
               onClick={() => setActiveIndex(index)}
               id="feature-menu"
-              className="text-base font-semibold text-primary-500 hover:bg-primary-500 hover:text-white transition-colors duration-300 pl-4 pr-2.5 py-2 rounded-lg"
+              className="text-base font-semibold text-primary-500 pl-4 pr-2.5 py-2 rounded-lg transition-all duration-300 ease-in-out cursor-pointer hover:bg-neutral-100"
             >
               {item.name}
               <RiArrowDownSLine className="inline-block ms-1" />
@@ -47,7 +47,7 @@ export const NavbarMegaMenu: FC<TNavbarMegaMenuProps> = ({
                       <Menu.Item
                         as="a"
                         className={`
-                        flex flex-col gap-2 rounded-md p-2 mx-4 my-2 transition-all duration-300 ease-in-out"
+                        flex flex-col gap-2 rounded-md p-2 mx-4 my-2 transition-all duration-300 ease-in-out
                         ${
                           submenu.link
                             ? 'hover:bg-neutral-200 cursor-pointer '

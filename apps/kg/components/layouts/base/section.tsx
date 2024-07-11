@@ -277,7 +277,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         },
         {
           name: 'Seleksi dan Verifikasi',
-          link: '',
+          link: '/menjadi-pengajar/seleksi-dan-verifikasi',
           icon: <SeleksiIcon />,
         },
         {

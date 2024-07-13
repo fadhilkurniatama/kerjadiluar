@@ -287,7 +287,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         },
         {
           name: 'Standarisasi Materi Ajar',
-          link: '',
+          link: '/menjadi-pengajar/standarisasi-materi',
           icon: <StandarisasiIcon />,
         },
         {

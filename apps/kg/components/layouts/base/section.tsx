@@ -190,6 +190,11 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
           link: '/program/part-time',
           icon: <PartTimeIcon />,
         },
+        {
+          name: 'CHEDLI',
+          link: '/program/chedli',
+          icon: <KerjasamaIcon />,
+        },
       ],
     },
     {

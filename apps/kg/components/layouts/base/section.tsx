@@ -172,7 +172,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
       submenus: [
         {
           name: 'Kuliah',
-          link: '/rencana-studi',
+          link: '/program/kuliah',
           icon: <KuliahIcon />,
         },
         {

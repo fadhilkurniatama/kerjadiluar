@@ -30,7 +30,7 @@ export default function PendaftaranPengajarModule() {
       <div className="relative w-full h-[700px] md:h-[400px] bg-[url('/images/banner-pattern.png')] bg-cover bg-center bg-no-repeat">
         <div className="absolute top-0 left-0 w-full h-full flex justify-center items-center gap-8 flex-col md:flex-row px-8">
           <Image
-            src="/images/mega-menu/hero-pendaftaran.png"
+            src="/images/mega-menu/hiring.png"
             alt="Kampus-Gratis"
             width={250}
             height={250}
@@ -72,7 +72,7 @@ export default function PendaftaranPengajarModule() {
                 className="bg-white p-6 rounded-2xl shadow-md space-y-2 border"
               >
                 <Image
-                  src="/images/mega-menu/hero-pendaftaran.png"
+                  src="/images/mega-menu/hiring.png"
                   alt="Kampus-Gratis"
                   width={80}
                   height={80}

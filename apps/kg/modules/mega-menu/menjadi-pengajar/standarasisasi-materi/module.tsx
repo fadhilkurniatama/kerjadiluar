@@ -39,10 +39,18 @@ export default function StandarasisasiMateriModule() {
       </div>
       <div className="space-y-12 max-w-[1440px] mx-auto p-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 md:px-8">
-          <FeatureCard icon={FaRegLightbulb} text="Jelas dan Akurat" />
-          <FeatureCard icon={BiShapeSquare} text="Terstruktur" />
-          <FeatureCard icon={LuMousePointer2} text="Interaktivitas" />
-          <FeatureCard icon={MdOutlineElectricalServices} text="Relevan" />
+          <FeatureCard
+            icon={FaRegLightbulb}
+            text="Jelas dan Akurat"
+            index={1}
+          />
+          <FeatureCard icon={BiShapeSquare} text="Terstruktur" index={2} />
+          <FeatureCard icon={LuMousePointer2} text="Interaktivitas" index={3} />
+          <FeatureCard
+            icon={MdOutlineElectricalServices}
+            text="Relevan"
+            index={4}
+          />
         </div>
         <div className="w-full">
           <div className="md:px-4">
@@ -122,14 +130,29 @@ const ResourceCard = ({
 const FeatureCard = ({
   icon: Icon,
   text,
+  index,
 }: {
   icon: React.ElementType;
   text: string;
+  index: number;
 }) => (
-  <div className="border-blue-base text-blue-base rounded-xl shadow-md border-2 px-4 py-6">
+  <div className="">
     <div className="flex items-center justify-center gap-2">
-      <Icon className="text-2xl" />
-      <p className="font-semibold">{text}</p>
+      {index % 2 === 0 ? (
+        <>
+          <div className="bg-blue-base text-orange-base p-2 rounded-lg">
+            <Icon className="text-2xl " />
+          </div>
+          <p className="font-semibold text-orange-base">{text}</p>
+        </>
+      ) : (
+        <>
+          <div className="bg-orange-base text-blue-base p-2 rounded-lg">
+            <Icon className="text-2xl " />
+          </div>
+          <p className="font-semibold text-blue-base">{text}</p>
+        </>
+      )}
     </div>
   </div>
 );

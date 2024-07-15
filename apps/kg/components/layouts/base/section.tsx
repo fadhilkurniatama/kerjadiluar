@@ -282,7 +282,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         },
         {
           name: 'Penentuan Topik Ajar',
-          link: '',
+          link: '/menjadi-pengajar/penentuan-topik-ajar',
           icon: <TopikIcon />,
         },
         {

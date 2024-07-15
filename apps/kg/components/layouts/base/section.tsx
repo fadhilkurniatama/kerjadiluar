@@ -172,7 +172,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
       submenus: [
         {
           name: 'Kuliah',
-          link: '/rencana-studi',
+          link: '/program/kuliah',
           icon: <KuliahIcon />,
         },
         {
@@ -277,22 +277,22 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         },
         {
           name: 'Seleksi dan Verifikasi',
-          link: '',
+          link: '/menjadi-pengajar/seleksi-dan-verifikasi',
           icon: <SeleksiIcon />,
         },
         {
           name: 'Penentuan Topik Ajar',
-          link: '',
+          link: '/menjadi-pengajar/penentuan-topik-ajar',
           icon: <TopikIcon />,
         },
         {
           name: 'Standarisasi Materi Ajar',
-          link: '',
+          link: '/menjadi-pengajar/standarisasi-materi',
           icon: <StandarisasiIcon />,
         },
         {
           name: 'Pembuatan Materi Ajar',
-          link: '',
+          link: '/menjadi-pengajar/pembuatan-materi-ajar',
           icon: <MateriIcon />,
         },
         {

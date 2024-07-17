@@ -262,7 +262,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         },
         {
           name: 'Kerjasama Antar Lembaga',
-          link: '',
+          link: '/mitra/kerjasama-antar-lembaga',
           icon: <KerjasamaIcon />,
         },
         {

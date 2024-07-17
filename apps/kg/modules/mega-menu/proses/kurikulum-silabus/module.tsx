@@ -54,25 +54,25 @@ export default function KurikulumSilabusModule() {
         </div>
       </div>
       <div className="space-y-6 max-w-[1440px] mx-auto p-8 pt-0">
-        <h2 className="text-2xl font-semibold mb-4 text-blue-base">
+        <h2 className="text-2xl font-semibold mb-4 text-blue-base text-center">
           Kampus Gratis menyediakan berbagai pilihan
-          <span className="text-orange-base"> mata kuliah menarik, </span>
-          mulai dari:
+          <span className="text-orange-base"> mata kuliah menarik</span>
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-4 gap-y-2 relative overflow-hidden ">
           {data?.data.map((subject: TSubject, index: number) => (
             <SubjectCard key={index} {...subject} />
           ))}
-          {/* <div className="bg-gradient-to-t absolute w-full h-24 bottom-0 from-white"></div> */}
         </div>
       </div>
       <div className="text-center pb-12">
         <h2 className="text-2xl font-semibold">
           Ayo jelajahi kurikulum dan silabus lengkap di Kampus Gratis!
         </h2>
-        <button className="bg-blue-base text-white px-12 py-2 rounded-lg mt-4 font-semibold">
-          Jelajahi
-        </button>
+        <a href="/rencana-studi">
+          <button className="bg-blue-base text-white px-12 py-2 rounded-lg mt-4 font-semibold">
+            Jelajahi
+          </button>
+        </a>
       </div>
     </div>
   );
@@ -86,7 +86,7 @@ const SubjectCard = ({
   thumbnail: string;
 }) => {
   return (
-    <div className="flex gap-4 border rounded-xl p-2 h-max items-center">
+    <div className="flex gap-4 border rounded-xl p-2 h-max items-center shadow-sm">
       <div className="rounded-lg overflow-hidden w-24 h-20 relative flex-shrink-0">
         <Image src={thumbnail} alt={name} layout="fill" />
       </div>

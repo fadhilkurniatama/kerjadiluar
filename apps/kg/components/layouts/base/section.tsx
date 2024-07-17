@@ -222,7 +222,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         },
         {
           name: 'Magang',
-          link: '/program/magang',
+          link: '/proses/magang',
           icon: <KuliahIcon />,
         },
         {

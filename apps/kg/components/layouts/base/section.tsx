@@ -202,7 +202,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
       submenus: [
         {
           name: 'Proses Pendaftaran',
-          link: '/auth/register',
+          link: '/proses/proses-pendaftaran',
           icon: <PendaftaranIcon />,
         },
         {
@@ -212,7 +212,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         },
         {
           name: 'Kurikulum dan Silabus',
-          link: '/rencana-studi',
+          link: '/proses/kurikulum-dan-silabus',
           icon: <KurikulumIcon />,
         },
         {

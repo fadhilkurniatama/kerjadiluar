@@ -227,7 +227,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         },
         {
           name: 'Penyaluran Kerja dan Magang',
-          link: '',
+          link: '/proses/penyaluran-kerja-dan-magang',
           icon: <PenyaluranKerjaIcon />,
         },
         {

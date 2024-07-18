@@ -36,6 +36,7 @@ export type TSubject = {
 export type Major = {
   id: string;
   name: string;
+  faculty_id: string;
 };
 
 export type TFaculty = {

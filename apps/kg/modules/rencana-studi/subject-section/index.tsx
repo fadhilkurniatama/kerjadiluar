@@ -20,7 +20,7 @@ export const SubjectSection = ({ deb, smt, type }: SubjectSectionProps) => {
 
   const params = useMemo(
     () => new URLSearchParams(searchParams),
-    [searchParams]
+    [searchParams],
   );
 
   const faculty_id = params.get('faculty') || '';
@@ -47,7 +47,7 @@ export const SubjectSection = ({ deb, smt, type }: SubjectSectionProps) => {
     level,
     search,
     type,
-    100
+    100,
   );
 
   if (isLoading) {
@@ -84,8 +84,8 @@ export const SubjectSection = ({ deb, smt, type }: SubjectSectionProps) => {
                     a.is_available === b.is_available
                       ? 0
                       : a.is_available
-                      ? -1
-                      : 1
+                        ? -1
+                        : 1,
                   )
                   .map((subject: TSubject, index: number) => (
                     <SubjectCard key={index} {...subject} />

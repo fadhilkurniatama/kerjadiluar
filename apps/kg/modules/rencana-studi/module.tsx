@@ -1,14 +1,12 @@
 'use client';
-import { Tab } from '@headlessui/react';
 import { Button } from '@kampus-gratis/components/atoms';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
 import { AiOutlineSearch } from 'react-icons/ai';
 import { FaFilter } from 'react-icons/fa6';
+import { useGetAllSubject } from '../../hooks/rencana-studi/hooks';
 import Filter from './filter';
 import { SubjectSection } from './subject-section';
-import SubjectTab from '../bootcamp/bootcamp-tab';
-import { useGetAllSubject } from '../../hooks/rencana-studi/hooks';
 
 function classNames(...classes: string[]) {
   return classes.filter(Boolean).join(' ');
@@ -78,9 +76,9 @@ export const RencanaStudiModule = () => {
                 Pilihlah Rencana Studimu
               </p>
             </section>
-            <section className="bg-white h-max rounded-lg  flex flex-col gap-1 px-8 py-4 md:p-8">
+            {/* <section className="bg-white h-max rounded-lg  flex flex-col gap-1 px-8 py-4 md:p-8">
               <SubjectTab data={data?.data} />
-            </section>
+            </section> */}
             <section className="bg-white h-full p-8 rounded-lg">
               <div className="w-full flex gap-4 items-center">
                 <section className="w-full">

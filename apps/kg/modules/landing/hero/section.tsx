@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { FC } from 'react';
-import { AiOutlineSearch } from 'react-icons/ai';
+import { FaArrowRight } from 'react-icons/fa';
 import HeroBg from '../../../public/images/hero-background.svg';
 
 const HeroSection: FC = () => {
@@ -19,7 +19,7 @@ const HeroSection: FC = () => {
             <div className="flex flex-col-reverse md:flex-row justify-center">
               <div className="w-full md:w-1/2 self-center px-6 2xl:px-0">
                 <h1 className="w-full xl:min-w-[720px] md:text-[44px] md:leading-[54px] text-center md:text-start text-white text-2xl font-bold leading-[34px]">
-                  Pendidikan Berkualitas Bebas Biaya
+                  Kuliah & Pendidikan Berkualitas Bebas Biaya
                 </h1>
                 <h2 className="w-full md:text-[28px] md:leading-[38px] text-center md:text-start text-orange-base text-xl font-bold leading-[27px] pt-6">
                   Kuliah, Pelatihan, Magang, Kerja Part-Time, Dapat Konversi SKS
@@ -32,10 +32,10 @@ const HeroSection: FC = () => {
                 </div>
                 <div className="justify-center flex mt-6 md:justify-start">
                   <Link
-                    href="/semua-fitur"
-                    className="text-white flex justify-center items-center bg-orange-base py-3 px-8  text-lg font-semibold rounded-lg"
+                    href="/register"
+                    className="text-white flex justify-center items-center bg-orange-base py-3 px-8 text-lg rounded-lg font-semibold text-neutral-800"
                   >
-                    Telusuri Program Kami <AiOutlineSearch className="ml-2" />
+                    Daftar Sekarang <FaArrowRight className="ml-2" />
                   </Link>
                 </div>
               </div>

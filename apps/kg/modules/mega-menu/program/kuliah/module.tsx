@@ -1,4 +1,7 @@
-import Image from 'next/image';
+import Image, { StaticImageData } from 'next/image';
+import Card1 from '../../../landing/faculty/assets/card-1.png';
+import Card2 from '../../../landing/faculty/assets/card-2.png';
+import Card3 from '../../../landing/faculty/assets/card-3.png';
 
 export default function KuliahModule() {
   const benefits = [
@@ -29,8 +32,23 @@ export default function KuliahModule() {
     },
   ];
 
+  const faculties = [
+    {
+      title: 'Bisnis',
+      src: Card1,
+    },
+    {
+      title: 'Desain',
+      src: Card2,
+    },
+    {
+      title: 'Teknologi Digital',
+      src: Card3,
+    },
+  ];
+
   return (
-    <div className="space-y-8">
+    <div className="space-y-12">
       <div className="relative w-full h-[700px] md:h-[400px] bg-[url('/images/banner-pattern.png')] bg-cover bg-center bg-no-repeat">
         <div className="absolute top-0 left-0 w-full h-full flex justify-center items-center gap-8 flex-col md:flex-row px-8">
           <Image
@@ -66,6 +84,17 @@ export default function KuliahModule() {
         </div>
       </div>
       <div className="space-y-12 max-w-[1200px] mx-auto p-8 pt-0">
+        <div className="space-y-2">
+          <h2 className="text-2xl font-bold text-center text-blue-base">
+            Fakultas
+            <span className="text-orange-base"> Kampus Gratis</span>
+          </h2>
+          <div className="flex justify-center items-center gap-4 flex-wrap lg:flex-nowrap">
+            {faculties.map((item, index) => (
+              <FacultyCard key={index} title={item.title} src={item.src} />
+            ))}
+          </div>
+        </div>
         <div className="space-y-8">
           <h2 className="text-2xl font-bold text-center text-blue-base">
             Apa Saja Keuntungan Kuliah di
@@ -112,4 +141,27 @@ const BenefitCard = ({
     <h3 className="text-lg font-bold text-blue-base">{title}</h3>
     <p>{description}</p>
   </div>
+);
+
+const FacultyCard = ({
+  title,
+  src,
+}: {
+  title: string;
+  src: StaticImageData;
+}) => (
+  <section className="flex flex-col border shadow-md w-full rounded-xl h-auto my-5 overflow-hidden gap-4">
+    <div className="overflow-hidden h-[200px] relative">
+      <Image
+        src={src}
+        alt={'card-landing'}
+        layout="fill"
+        priority
+        className="object-cover"
+      />
+    </div>
+    <h3 className="text-blue-base font-semibold text-center text-xl pb-4">
+      Fakultas {title}
+    </h3>
+  </section>
 );

@@ -1,4 +1,3 @@
-import FooterCredit from '@kampus-gratis/apps/kg/components/footer/footer-credit/footer-credit';
 import Image from 'next/image';
 
 export default function PendaftaranPengajarModule() {
@@ -108,7 +107,6 @@ export default function PendaftaranPengajarModule() {
           </div>
         </div>
       </div>
-      <FooterCredit />
     </div>
   );
 }

@@ -190,6 +190,11 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
           link: '/program/part-time',
           icon: <PartTimeIcon />,
         },
+        {
+          name: 'CHEDLI',
+          link: '/program/chedli',
+          icon: <KerjasamaIcon />,
+        },
       ],
     },
     {
@@ -197,7 +202,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
       submenus: [
         {
           name: 'Proses Pendaftaran',
-          link: '/auth/register',
+          link: '/proses/proses-pendaftaran',
           icon: <PendaftaranIcon />,
         },
         {
@@ -207,7 +212,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         },
         {
           name: 'Kurikulum dan Silabus',
-          link: '/rencana-studi',
+          link: '/proses/kurikulum-dan-silabus',
           icon: <KurikulumIcon />,
         },
         {
@@ -217,12 +222,12 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         },
         {
           name: 'Magang',
-          link: '/program/magang',
+          link: '/proses/magang',
           icon: <KuliahIcon />,
         },
         {
           name: 'Penyaluran Kerja dan Magang',
-          link: '',
+          link: '/proses/penyaluran-kerja-dan-magang',
           icon: <PenyaluranKerjaIcon />,
         },
         {
@@ -257,7 +262,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         },
         {
           name: 'Kerjasama Antar Lembaga',
-          link: '',
+          link: '/mitra/kerjasama-antar-lembaga',
           icon: <KerjasamaIcon />,
         },
         {

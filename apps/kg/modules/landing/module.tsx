@@ -18,11 +18,11 @@ export const LandingPageModules: FC = () => {
   return (
     <>
       <HeroSection />
+      <FacultySection />
+      <GlimpseSection />
       <ProgramSection />
       <BannerSection />
       <BootcampSection />
-      <GlimpseSection />
-      <FacultySection />
       <InvitationSection />
       <TestimonySection />
       <PartnerSection />

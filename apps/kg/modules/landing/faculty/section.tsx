@@ -1,8 +1,10 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { FC, useEffect, useState } from 'react';
+import { FaArrowRight } from 'react-icons/fa';
 import { ChoiceFacultyCard } from '../../../components/landing-page/card-faculty';
 import { ContentCardFaculty } from './constant';
 
@@ -34,10 +36,7 @@ const FacultySection: FC = () => {
     };
   }, []);
   return (
-    <section
-      className="lg:flex flex-col gap-y-[20px] px-8 2xl:px-0 py-5 mx-auto max-w-[1440px] relative w-full"
-      onClick={() => router.push('/rencana-studi')}
-    >
+    <section className="lg:flex flex-col gap-y-[20px] px-8 2xl:px-0 py-5 mx-auto max-w-[1440px] relative w-full">
       <h1 className="absolute z-40 text-black font-[700] text-[36px]">
         Pilihan Fakultas
       </h1>
@@ -68,6 +67,20 @@ const FacultySection: FC = () => {
             </p>
           </div>
         )}
+      </div>
+      <div className="justify-center flex mt-6 md:justify-start">
+        <Link
+          href="/auth/register"
+          className="text-white flex justify-center items-center bg-orange-base py-3 px-8 text-lg rounded-lg font-semibold text-neutral-800"
+        >
+          Daftar Kuliah <FaArrowRight className="ml-2" />
+        </Link>
+        <Link
+          href="/auth/register"
+          className="flex justify-center items-center bg-transparent py-3 px-8 text-lg rounded-lg font-semibold text-neutral-800 ml-4 border border-neutral-800"
+        >
+          Daftar Bootcamp
+        </Link>
       </div>
     </section>
   );

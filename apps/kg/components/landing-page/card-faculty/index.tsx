@@ -1,12 +1,17 @@
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import { FC, ReactElement } from 'react';
 import { TChoiceFacultyCardProps } from './types';
 
 export const ChoiceFacultyCard: FC<TChoiceFacultyCardProps> = (
   props
 ): ReactElement => {
+  const router = useRouter();
   return (
-    <section className="flex flex-col border border-neutral-100 shadow-md w-full rounded-lg h-auto bg-white pb-4 my-5 overflow-hidden cursor-pointer hover:bg-neutral-100 transition">
+    <section
+      className="flex flex-col border border-neutral-100 shadow-md w-full rounded-lg h-auto bg-white pb-4 my-5 overflow-hidden cursor-pointer hover:bg-neutral-100 transition"
+      onClick={() => router.push('/rencana-studi')}
+    >
       <Image
         src={props.src}
         alt={'card-landing'}

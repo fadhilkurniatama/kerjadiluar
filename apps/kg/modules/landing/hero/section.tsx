@@ -35,7 +35,13 @@ const HeroSection: FC = () => {
                     href="/auth/register"
                     className="text-white flex justify-center items-center bg-orange-base py-3 px-8 text-lg rounded-lg font-semibold text-neutral-800"
                   >
-                    Daftar Sekarang <FaArrowRight className="ml-2" />
+                    Daftar Kuliah <FaArrowRight className="ml-2" />
+                  </Link>
+                  <Link
+                    href="/auth/register"
+                    className="text-white flex justify-center items-center bg-transparent py-3 px-8 text-lg rounded-lg font-semibold text-neutral-800 ml-4 border border-white"
+                  >
+                    Daftar Bootcamp
                   </Link>
                 </div>
               </div>

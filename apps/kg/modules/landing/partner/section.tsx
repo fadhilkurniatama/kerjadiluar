@@ -1,8 +1,6 @@
-import dynamic from 'next/dynamic';
-
-const SwiperPartner = dynamic(() => import('./swiper-partner'), {
-  ssr: false,
-});
+import Image from 'next/image';
+import Marquee from 'react-fast-marquee';
+import { _partner_logo } from './constant';
 
 const PartnerSection = () => {
   return (
@@ -11,8 +9,21 @@ const PartnerSection = () => {
         Mitra <span className="text-red-base">Kampus Kami</span>
       </h1>
 
-      <div className="flex justify-center items-center lg:w-full relative w-full lg:px-32">
-        <SwiperPartner />
+      <div className="flex justify-center items-center lg:w-full relative w-full">
+        <Marquee>
+          <div className="gap-12 flex pr-12">
+            {_partner_logo.map((logo, key) => (
+              <Image
+                key={key}
+                src={logo}
+                width={150}
+                height={150}
+                alt="Partner Logo"
+                quality={90}
+              />
+            ))}
+          </div>
+        </Marquee>
       </div>
     </section>
   );

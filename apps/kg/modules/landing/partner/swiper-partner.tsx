@@ -48,11 +48,9 @@ const SwiperPartner = () => {
           <Image
             key={key}
             src={logo}
-            width={undefined}
-            height={undefined}
+            width={200}
+            height={200}
             alt="Partner Logo"
-            loading="lazy"
-            priority={false}
             quality={90}
           />
         </SwiperSlide>

@@ -312,7 +312,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         },
         {
           name: 'Evaluasi dan Umpan Balik',
-          link: '',
+          link: '/menjadi-pengajar/evaluasi-dan-umpan-balik',
           icon: <EvaluasiIcon />,
         },
       ],

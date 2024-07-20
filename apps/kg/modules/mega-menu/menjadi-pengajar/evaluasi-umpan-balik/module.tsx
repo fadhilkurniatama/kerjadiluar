@@ -54,7 +54,7 @@ export default function EvaluasiUmpanBalikModule() {
       </div>
       <div className="space-y-12 max-w-[1440px] mx-auto p-8 pt-0">
         <div className="space-y-4 text-center max-w-[768px] mx-auto">
-          <h2 className="text-2xl font-bold text-blue-base">
+          <h2 className="text-3xl font-bold text-blue-base">
             Tingkatkan Kualitas Mengajar kamu dengan
             <span className="text-orange-base">
               {' '}

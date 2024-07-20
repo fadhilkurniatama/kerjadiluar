@@ -332,12 +332,12 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         },
         {
           name: 'Podcast',
-          link: '',
+          link: '/kepustakaan/podcast',
           icon: <PodcastIcon />,
         },
         {
           name: 'KG-Pedia',
-          link: '',
+          link: '/kepustakaan/kg-pedia',
           icon: <KGpediaIcon />,
         },
       ],

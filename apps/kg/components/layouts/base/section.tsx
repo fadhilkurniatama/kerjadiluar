@@ -302,7 +302,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         },
         {
           name: 'Orientasi dan Persiapan',
-          link: '',
+          link: '/menjadi-pengajar/orientasi-dan-persiapan',
           icon: <OrientasiIcon />,
         },
         {

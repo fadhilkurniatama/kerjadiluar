@@ -8,17 +8,22 @@ import { FcDocument } from 'react-icons/fc';
 import { MdDashboard, MdLogout } from 'react-icons/md';
 import { logoutRequest } from '../../../hooks/authentications/request';
 
+import {
+  FaBook,
+  FaCertificate,
+  FaComments,
+  FaExchangeAlt,
+  FaHome,
+  FaListAlt,
+  FaTasks,
+} from 'react-icons/fa';
 import { TBaseLayoutProps } from './types';
 
 import { Button } from '@kampus-gratis/components/atoms';
 import { Navbar } from '@kampus-gratis/components/molecules';
+import { FaAward, FaClipboardList, FaLightbulb } from 'react-icons/fa6';
+import { RiComputerLine } from 'react-icons/ri';
 import { useProfile } from '../../../hooks/profile/hook';
-import { BootcampIcon } from './assets/icons/ic-bootcamp';
-import { ConvertionIcon } from './assets/icons/ic-convertion';
-import { GradingIcon } from './assets/icons/ic-grading';
-import { HomeIcon } from './assets/icons/ic-home';
-import { MystudyIcon } from './assets/icons/ic-mystudy';
-import { StudyplanIcon } from './assets/icons/ic-studyplan';
 import BlogIcon from './assets/icons/kepustakaan/ic-blog';
 import KGpediaIcon from './assets/icons/kepustakaan/ic-kgpedia';
 import PodcastIcon from './assets/icons/kepustakaan/ic-podcast';
@@ -137,32 +142,57 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
     {
       name: 'Beranda',
       link: '/beranda',
-      icon: <HomeIcon />,
+      icon: <FaHome />,
     },
     {
       name: 'Bootcamp',
       link: '/bootcamp',
-      icon: <BootcampIcon />,
+      icon: <RiComputerLine />,
     },
     {
       name: 'Rencana Studi',
       link: '/rencana-studi',
-      icon: <StudyplanIcon />,
+      icon: <FaListAlt />,
     },
     {
-      name: 'Konversi SKS',
-      link: '/konversi',
-      icon: <ConvertionIcon />,
-    },
-    {
-      name: 'Studi Ku',
+      name: 'Studi-ku',
       link: '/studi-ku',
-      icon: <MystudyIcon />,
+      icon: <FaBook />,
     },
     {
-      name: 'Nilai & Sertifikat',
-      link: '/nilai-dan-sertifikat',
-      icon: <GradingIcon />,
+      name: 'Penugasan',
+      link: '/penugasan',
+      icon: <FaTasks />,
+    },
+    {
+      name: 'Ruang Diskusi',
+      link: '/ruang-diskusi',
+      icon: <FaComments />,
+    },
+    {
+      name: 'Nilai dan Sertifikat',
+      link: '/nilai-dan-sertifikat?tab=nilai',
+      icon: <FaCertificate />,
+    },
+    {
+      name: 'Konversi',
+      link: '/konversi',
+      icon: <FaExchangeAlt />,
+    },
+    {
+      name: 'Roleplay & Assesmen',
+      link: '/roleplay-dan-assesmen',
+      icon: <FaAward />,
+    },
+    {
+      name: 'Papan Skor',
+      link: '/papan-skor',
+      icon: <FaClipboardList />,
+    },
+    {
+      name: 'Sekilas Ilmu',
+      link: '/sekilas-ilmu',
+      icon: <FaLightbulb />,
     },
   ];
 
@@ -267,7 +297,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         },
         {
           name: 'Penyaluran Kerja',
-          link: '',
+          link: '/proses/penyaluran-kerja-dan-magang',
           icon: <PenyaluranKerjaIcon />,
         },
       ],

@@ -33,31 +33,37 @@ export const NavbarFeatureMenu: FC<TNavbarFeaturesProps> = ({
         leaveTo="opacity-0 -translate-y-12"
       >
         <Menu.Items className="absolute right-0 top-2 origin-top-right   bg-white   shadow-md   rounded-md overflow-hidden">
-          <div className="bg-[#FEEAA2] h-[108px] w-[240px] md:w-[270px] flex gap-1 flex-col items-center justify-center">
-            <h1 className="text-neutral-800 font-bold text-xl">Fitur</h1>
+          <div className="bg-orange-base/70 h-[108px] w-[240px] md:w-[360px] flex gap-1 flex-col items-center justify-center">
+            <h1 className="text-white font-bold text-xl">Semua Fitur</h1>
             <Link href="/semua-fitur">
-              <p className="text-white bg-[#FAB317] text-sm px-2.5 py-1.5 rounded-lg shadow-sm">
+              <p className="text-white bg-blue-base text-sm px-2.5 py-1.5 rounded-lg shadow-sm font-medium">
                 Total 18 Fitur
               </p>
             </Link>
           </div>
-          <div className="grid grid-cols-3 ">
+          <div className="grid grid-cols-4 ">
             {features.map((feature, index) => {
               return (
-                <Link
-                  href={feature.link as string}
-                  className="bg-neutral-100 "
-                  key={index}
-                >
+                <Link href={feature.link as string} className="" key={index}>
                   <Menu.Item
                     as="div"
                     aria-label="User"
                     className={
-                      'flex flex-col gap-2 hover:bg-neutral-200 items-center p-4 cursor-pointer bg-neutral-100 h-full transition-all duration-300 ease-in-out'
+                      'flex flex-col gap-2 hover:bg-neutral-200 items-center py-3 px-2 cursor-pointer h-full transition-all duration-300 ease-in-out'
                     }
                   >
-                    {feature.icon}
-                    <h1 className="text-neutral-900 text-xs text-center">
+                    <div
+                      className={`
+                      p-3 rounded-md text-2xl ${
+                        index % 2 === 0
+                          ? 'bg-orange-base text-blue-base'
+                          : 'bg-blue-base text-orange-base'
+                      }
+                    `}
+                    >
+                      {feature.icon}
+                    </div>
+                    <h1 className="text-neutral-900 text-xs text-center font-semibold">
                       {feature.name}
                     </h1>
                   </Menu.Item>
@@ -66,8 +72,8 @@ export const NavbarFeatureMenu: FC<TNavbarFeaturesProps> = ({
             })}
           </div>
           <Link href={'/semua-fitur'} passHref>
-            <div className="bg-[#FEEAA2] hover:bg-[#FEEAA2]/80 cursor-pointer transition-colors ease-in-out duration-300 w-full flex items-center group justify-center py-4">
-              <h1 className="text-xs text-neutral-800">Lihat Semua</h1>
+            <div className="bg-orange-base hover:bg-orange-base/80 cursor-pointer transition-colors ease-in-out duration-300 w-full flex items-center group justify-center py-4 ">
+              <h1 className="font-medium text-sm text-white">Lihat Semua</h1>
             </div>
           </Link>
         </Menu.Items>

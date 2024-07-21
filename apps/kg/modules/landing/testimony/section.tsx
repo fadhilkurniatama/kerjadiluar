@@ -14,7 +14,7 @@ export const TestimonySection: FC = (): ReactElement => {
     <section className="bg-primary-500 my-5">
       <div className="lg:flex overflow-y-hidden h-[580px] lg:h-[544px] max-w-[1440px] mx-auto justify-start px-8 md:px-16 2xl:px-0 items-center relative">
         <div className="flex flex-col text-white text-left w-full lg:w-1/2 py-10 z-10">
-          <p className="text-sm tracking-wide z-10">Testimoni</p>
+          {/* <p className="text-lg font-semibold tracking-wide z-10">Testimoni</p> */}
           <h1 className="text-2xl lg:text-4xl font-bold font-700 py-5 z-10">
             Apa kata mahasiswa Kampus Gratis?
           </h1>

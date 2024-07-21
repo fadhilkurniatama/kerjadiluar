@@ -1,4 +1,5 @@
-import { FaEnvelope, FaPhoneAlt } from 'react-icons/fa';
+import { FaEnvelope } from 'react-icons/fa';
+import { FaWhatsapp } from 'react-icons/fa6';
 
 export default function KerjasamaAntarLembagaModule() {
   return (
@@ -21,9 +22,9 @@ export default function KerjasamaAntarLembagaModule() {
             Kami menjalin kerjasama dengan berbagai lembaga pendidikan,
             organisasi non-profit, dan institusi pemerintah untuk bersama-sama
             meningkatkan kualitas pendidikan. Kolaborasi ini mencakup
-            pengembangan kurikulum, pelatihan pengajar, serta program pertukaran
-            dan penelitian bersama. Dengan bekerja sama, kami dapat mencapai
-            dampak yang lebih besar dalam dunia pendidikan.
+            pengembangan kurikulum, pelatihan pengajar, program magang, serta
+            program pertukaran dan penelitian bersama. Dengan bekerja sama, kami
+            dapat mencapai dampak yang lebih besar dalam dunia pendidikan.
           </p>
           <p className="text-gray-600 mt-4">
             Kerja Sama Demi Masa Depan Pendidikan yang Lebih Baik!
@@ -42,7 +43,7 @@ export default function KerjasamaAntarLembagaModule() {
           </h2>
           <p className="text-gray-600 mt-4">
             Jika Anda tertarik untuk bekerja sama dengan kami, silakan hubungi
-            kami melalui email atau telepon di bawah ini:
+            kami melalui email atau telepon (Whatsapp) di bawah ini:
           </p>
           <p className="mt-4 flex items-center gap-2">
             <FaEnvelope className="text-blue-base" size={20} />
@@ -51,8 +52,11 @@ export default function KerjasamaAntarLembagaModule() {
             </a>
           </p>
           <p className="mt-2 flex items-center gap-2">
-            <FaPhoneAlt className="text-blue-base" size={20} />
-            <a href="tel:+6285183004001" className="text-blue-base font-mono">
+            <FaWhatsapp className="text-blue-base" size={22} />
+            <a
+              href="tel:+6285183004001"
+              className="text-blue-base font-mono text-sm"
+            >
               +62-851-8300-4001
             </a>
           </p>

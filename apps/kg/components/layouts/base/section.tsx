@@ -266,7 +266,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
           icon: <KomunitasIcon />,
         },
         {
-          name: 'Perbandingan Bootcamp Lain',
+          name: 'Perbandingan Bootcamp',
           link: '/proses/perbandingan-bootcamp',
           icon: <PerbandinganIcon />,
         },

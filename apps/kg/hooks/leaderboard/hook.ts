@@ -47,10 +47,9 @@ export const useFilteredData = (): ReturnTypesFilteredData => {
 };
 
 export const useGetFacultyLeaderboard = (
-  id: string
 ): UseQueryResult<TFacultyResponse> =>
   useQuery({
-    queryKey: ['get-leaderboard-faculty', id],
+    queryKey: ['get-leaderboard-faculty'],
     queryFn: async () => await leaderboardGetRequest(),
   });
 

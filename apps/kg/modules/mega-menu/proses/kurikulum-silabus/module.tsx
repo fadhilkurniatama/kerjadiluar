@@ -1,7 +1,6 @@
 'use client';
 
 import { useGetAllSubject } from '@kampus-gratis/apps/kg/hooks/rencana-studi/hooks';
-import { TSubject } from '@kampus-gratis/apps/kg/types/rencana-studi';
 import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 import Image from 'next/image';
 
@@ -9,12 +8,12 @@ export default function KurikulumSilabusModule() {
   const { data, isLoading } = useGetAllSubject(
     '',
     '',
-    undefined,
+    1,
     '',
     '',
     '',
-    '',
-    20
+    'INDIVIDUAL',
+    20,
   );
 
   if (isLoading) {
@@ -58,10 +57,8 @@ export default function KurikulumSilabusModule() {
           Kampus Gratis menyediakan berbagai pilihan
           <span className="text-orange-base"> mata kuliah menarik</span>
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-4 gap-y-2 relative overflow-hidden ">
-          {data?.data.map((subject: TSubject, index: number) => (
-            <SubjectCard key={index} {...subject} />
-          ))}
+        <div className="w-full">
+          <CurriculumTable data={data.data} />
         </div>
       </div>
       <div className="text-center pb-12">
@@ -91,6 +88,105 @@ const SubjectCard = ({
         <Image src={thumbnail} alt={name} layout="fill" />
       </div>
       <h3 className="text-lg font-semibold line-clamp-2">{name}</h3>
+    </div>
+  );
+};
+
+const CurriculumTable = ({
+  data,
+}: {
+  data: {
+    id: number;
+    name: string;
+    description: string;
+    code: string;
+    credit: number;
+    type: string;
+    level: string;
+    thumbnail: string;
+    brochure: string;
+    semester: string;
+    total_session: number;
+    available: number;
+    start_date: string;
+    major_name: string;
+  }[];
+}) => {
+  return (
+    <div className="overflow-x-auto">
+      <table className="min-w-full divide-y divide-gray-200">
+        <thead className="bg-gray-50">
+          <tr>
+            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              No.
+            </th>
+            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              Code
+            </th>
+            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              Name
+            </th>
+            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              Description
+            </th>
+            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              Credit
+            </th>
+            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              Type
+            </th>
+            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              Level
+            </th>
+            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              Semester
+            </th>
+            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              Total Session
+            </th>
+            <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              Major Name
+            </th>
+          </tr>
+        </thead>
+        <tbody className="bg-white divide-y divide-gray-200">
+          {data.map((item, index) => (
+            <tr key={item.id}>
+              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                {index + 1}
+              </td>
+              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                {item.code}
+              </td>
+              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                {item.name}
+              </td>
+              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                {item.description.slice(0, 100)}
+                {item.description.length > 100 ? '...' : ''}
+              </td>
+              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                {item.credit}
+              </td>
+              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                {item.type}
+              </td>
+              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                {item.level}
+              </td>
+              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                {item.semester}
+              </td>
+              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                {item.total_session}
+              </td>
+              <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                {item.major_name}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 };

@@ -1,6 +1,4 @@
-import { BaseLayout } from 'apps/kg/components';
 import Image from 'next/image';
-import Link from 'next/link';
 
 export default function DonorHibahModules() {
   return (
@@ -35,11 +33,13 @@ export default function DonorHibahModules() {
                 dan sesuai dengan tujuan yang telah ditetapkan.
               </p>
               <p>
-                Jika Anda memiliki program hibah yang ingin ditawarkan kepada
-                kami atau ingin berkolaborasi dalam proyek-proyek tertentu,
-                jangan ragu untuk menghubungi kami. Kami selalu terbuka untuk
-                menjalin kemitraan yang saling menguntungkan untuk mencapai
-                dampak positif yang lebih besar dalam masyarakat.
+                Jika Anda memiliki program
+                <span className="text-blue-base font-bold"> Hibah</span> yang
+                ingin ditawarkan kepada kami atau ingin berkolaborasi dalam
+                proyek-proyek tertentu, jangan ragu untuk menghubungi kami. Kami
+                selalu terbuka untuk menjalin kemitraan yang saling
+                menguntungkan untuk mencapai dampak positif yang lebih besar
+                dalam masyarakat.
               </p>
               <p>
                 <span className="text-blue-base font-bold">

@@ -10,31 +10,21 @@ import FilterModalStudyPlan from './modal-filter';
 import { FaFilter } from 'react-icons/fa';
 import { IoFilter } from 'react-icons/io5';
 
-export default function FilterStudyPlan({ data }: { data: TFilterData }) {
-  const [isFilterOpen, setIsFilterOpen] = useState(false);
+export default function FilterStudyPlan({
+  data,
+  isFilterOpen,
+  setIsFilterOpen,
+}: {
+  data: TFilterData;
+  isFilterOpen: boolean;
+  setIsFilterOpen: (val: boolean) => void;
+}) {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const params = useMemo(
     () => new URLSearchParams(searchParams),
-    [searchParams],
+    [searchParams]
   );
-
-  const defaultFaculty = data.faculties.find(
-    (faculty) => faculty.name === 'Bisnis',
-  );
-
-  const defaultMajor = data.majors.find(
-    (major) => major.name === 'Pembiayaan dan Optimalisasi Bisnis',
-  );
-
-  const router = useRouter();
-
-  useEffect(() => {
-    if (!params.has('faculty') || !params.has('major')) {
-      params.set('faculty', defaultFaculty?.id || '');
-      params.set('major', defaultMajor?.id || '');
-      router.replace(`?${params.toString()}`);
-    }
-  }, [params, router]);
 
   const facultyParams = params.get('faculty') || '';
   const majorParams = params.get('major') || '';
@@ -42,13 +32,32 @@ export default function FilterStudyPlan({ data }: { data: TFilterData }) {
   const levelParams = params.get('level') || '';
   const creditParams = params.get('credit') || '';
 
-  const facultyLabel = data.faculties.find(
-    (faculty) => faculty.id === facultyParams,
+  const majorLabel = data.majors.find(
+    (major) => major.id === majorParams
   )?.name;
 
-  const majorLabel = data.majors.find(
-    (major) => major.id === majorParams,
-  )?.name;
+  useEffect(() => {
+    if (!params.has('faculty')) {
+      params.set('faculty', '6b25cc9c-143e-4377-b275-ab7f2043f8e5');
+      params.set('major', 'f1390af0-278c-433a-8df6-bc5b6f035678');
+      router.replace(`?${params.toString()}`);
+    }
+
+    if (facultyParams === '9886a97b-d570-4c71-ac7f-3be2ce98b1aa') {
+      params.set('major', '71969662-85ec-48e4-b762-bd2511a8d56f');
+      router.replace(`?${params.toString()}`);
+    }
+
+    if (facultyParams === 'dd34b43a-edde-479d-9292-24a949e14bf0') {
+      params.set('major', '1d5634b4-abd2-4b32-8e49-1475b5f45a64');
+      router.replace(`?${params.toString()}`);
+    }
+
+    if (facultyParams === '6b25cc9c-143e-4377-b275-ab7f2043f8e5') {
+      params.set('major', 'f1390af0-278c-433a-8df6-bc5b6f035678');
+      router.replace(`?${params.toString()}`);
+    }
+  }, [params, facultyParams, router]);
 
   return (
     <>
@@ -57,8 +66,8 @@ export default function FilterStudyPlan({ data }: { data: TFilterData }) {
         className="
         border-[1px]
         w-full
-        md:w-auto
-        py-2
+        md:w-max
+        py-1
         rounded-full
         shadow-sm
         hover:shadow-md
@@ -74,29 +83,38 @@ export default function FilterStudyPlan({ data }: { data: TFilterData }) {
             justify-between
             "
         >
-          <div
-            className="
-                text-sm
-                font-semibold
-                px-6
-                "
-          >
-            {facultyLabel}
-          </div>
-          <div
-            className="
+          {!majorParams && !semesterParams && !levelParams && !creditParams && (
+            <div
+              className="
+              text-sm
+              hidden
+              sm:block
+              font-semibold
+              px-6
+              flex-1
+              text-center
+              w-max
+          "
+            >
+              Filter Studi
+            </div>
+          )}
+          {majorLabel && (
+            <div
+              className="
                 text-sm
                 hidden
                 sm:block
                 font-semibold
                 px-6
-                border-l-[1px]
                 flex-1
                 text-center
+                w-max
             "
-          >
-            {majorLabel}
-          </div>
+            >
+              {majorLabel}
+            </div>
+          )}
           {semesterParams && (
             <div
               className="
@@ -177,8 +195,7 @@ export default function FilterStudyPlan({ data }: { data: TFilterData }) {
         isOpen={isFilterOpen}
         setIsOpen={() => setIsFilterOpen(false)}
         data={data}
-        defaultFaculty={defaultFaculty}
-        defaultMajor={defaultMajor}
+        facultyParams={facultyParams}
       />
     </>
   );

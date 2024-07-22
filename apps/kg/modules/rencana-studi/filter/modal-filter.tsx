@@ -1,51 +1,38 @@
-import { Dialog, Disclosure, Transition } from '@headlessui/react';
-import {
-  Major,
-  TFaculty,
-  TFilterData,
-} from '@kampus-gratis/apps/kg/types/rencana-studi';
+import { Dialog, Transition } from '@headlessui/react';
+import { Major, TFilterData } from '@kampus-gratis/apps/kg/types/rencana-studi';
 import { Button } from '@kampus-gratis/components/atoms';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Fragment, useMemo, useState } from 'react';
-import toast from 'react-hot-toast';
-import { IoChevronUpCircleOutline } from 'react-icons/io5';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 
 export default function FilterModalStudyPlan({
   isOpen,
   setIsOpen,
   data,
-  defaultFaculty,
-  defaultMajor,
+  facultyParams,
 }: {
   isOpen: boolean;
   setIsOpen: (val: boolean) => void;
   data: TFilterData;
-  defaultFaculty?: TFaculty;
-  defaultMajor?: Major;
+  facultyParams: string;
 }) {
-  const [isMore, setIsMore] = useState(false);
-
   const searchParams = useSearchParams();
   const params = useMemo(
     () => new URLSearchParams(searchParams),
-    [searchParams],
+    [searchParams]
   );
   const router = useRouter();
 
-  const [selectedFaculty, setSelectedFaculty] = useState<TFaculty | undefined>(
-    defaultFaculty || undefined,
-  );
   const [selectedMajor, setSelectedMajor] = useState<Major | undefined>(
-    defaultMajor || undefined,
+    undefined
   );
   const [selectedSemester, setSelectedSemester] = useState<number | undefined>(
-    undefined,
+    undefined
   );
   const [selectedCredit, setSelectedCredit] = useState<number | undefined>(
-    undefined,
+    undefined
   );
   const [selectedLevel, setSelectedLevel] = useState<number | undefined>(
-    undefined,
+    undefined
   );
 
   function closeModal() {
@@ -53,37 +40,59 @@ export default function FilterModalStudyPlan({
   }
 
   const handleFilter = (
-    faculty: string,
     major?: string,
     semester?: number,
     credit?: number,
-    level?: number,
+    level?: number
   ) => {
-    toast.dismiss();
-    if (!major) {
-      return toast.error('Kamu belum memilih jurusan');
-    }
-    params.delete('faculty');
     params.delete('major');
     params.delete('semester');
     params.delete('credit');
     params.delete('level');
-    params.set('faculty', faculty);
-    params.set('major', major);
+    major && params.set('major', major);
     semester && params.set('semester', semester.toString());
     credit && params.set('credit', credit.toString());
     level && params.set('level', level.toString());
+    setSelectedMajor(undefined);
+    setSelectedSemester(undefined);
+    setSelectedCredit(undefined);
+    setSelectedLevel(undefined);
     router.replace(`?${params.toString()}`);
     closeModal();
   };
 
   const handleReset = () => {
-    setSelectedFaculty(defaultFaculty || undefined);
-    setSelectedMajor(defaultMajor || undefined);
+    setSelectedMajor(undefined);
     setSelectedSemester(undefined);
     setSelectedCredit(undefined);
     setSelectedLevel(undefined);
   };
+
+  useEffect(() => {
+    if (facultyParams == '9886a97b-d570-4c71-ac7f-3be2ce98b1aa') {
+      setSelectedMajor(
+        data.majors.find(
+          (item) => item.id === '71969662-85ec-48e4-b762-bd2511a8d56f'
+        )
+      );
+    }
+
+    if (facultyParams == 'dd34b43a-edde-479d-9292-24a949e14bf0') {
+      setSelectedMajor(
+        data.majors.find(
+          (item) => item.id === '1d5634b4-abd2-4b32-8e49-1475b5f45a64'
+        )
+      );
+    }
+
+    if (facultyParams == '6b25cc9c-143e-4377-b275-ab7f2043f8e5') {
+      setSelectedMajor(
+        data.majors.find(
+          (item) => item.id === 'f1390af0-278c-433a-8df6-bc5b6f035678'
+        )
+      );
+    }
+  }, [facultyParams]);
 
   return (
     <>
@@ -112,7 +121,29 @@ export default function FilterModalStudyPlan({
                 leaveFrom="opacity-100 scale-100"
                 leaveTo="opacity-0 scale-95"
               >
-                <Dialog.Panel className="w-full max-w-2xl transform overflow-hidden rounded-2xl bg-white p-6 text-left align-middle shadow-xl transition-all">
+                <Dialog.Panel className="relative w-full max-w-2xl transform overflow-hidden rounded-2xl bg-white p-6 text-left align-middle shadow-xl transition-all">
+                  <div className="absolute top-4 right-4">
+                    <Button
+                      type="button"
+                      className="p-2 rounded-full hover:bg-gray-100 transition"
+                      onClick={closeModal}
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        className="h-6 w-6"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M6 18L18 6M6 6l12 12"
+                        />
+                      </svg>
+                    </Button>
+                  </div>
                   <Dialog.Title
                     as="h3"
                     className="text-lg font-bold leading-6 text-blue-base"
@@ -121,39 +152,15 @@ export default function FilterModalStudyPlan({
                   </Dialog.Title>
                   <div className="">
                     <div className="py-5 flex flex-col gap-3 ">
-                      <div className="pb-2">
-                        <p className="text-sm font-semibold mb-3">Fakultas</p>
-                        <section className="flex flex-wrap gap-2">
-                          {data.faculties.map((item) => (
-                            <Button
-                              key={item.id}
-                              type="button"
-                              className={`flex px-6 py-3 gap-2 text-sm items-center leading-none rounded-md justify-center transition 
-                                  ${
-                                    selectedFaculty?.id === item.id
-                                      ? 'bg-rose-500 text-white'
-                                      : 'border border-rose-500 text-rose-500 hover:bg-rose-100'
-                                  }
-                                `}
-                              onClick={() => {
-                                setSelectedFaculty(item);
-                                setSelectedMajor(undefined);
-                              }}
-                            >
-                              {item.name}
-                            </Button>
-                          ))}
-                        </section>
-                      </div>
-
-                      {selectedFaculty && (
+                      {facultyParams && (
                         <div className="pb-2">
-                          <p className="text-sm font-semibold mb-3">Jurusan</p>
-                          <section className="flex flex-wrap gap-2">
+                          <p className="text-sm font-semibold mb-3">
+                            Program Studi
+                          </p>
+                          <section className="flex flex-wrap gap-2 bg-[#f5ebe0] p-2 rounded-lg">
                             {data.majors
                               .filter(
-                                (item) =>
-                                  item.faculty_id === selectedFaculty.id,
+                                (item) => item.faculty_id === facultyParams
                               )
                               .map((item) => (
                                 <Button
@@ -174,112 +181,107 @@ export default function FilterModalStudyPlan({
                           </section>
                         </div>
                       )}
-                      <div className="">
-                        <Disclosure>
-                          {({ open }) => (
-                            <>
-                              <Disclosure.Button
-                                className={`flex w-full justify-between  bg-neutral-100 px-4 py-2 text-left text-sm font-medium text-neutral-900 hover:bg-neutral-200 focus:outline-none focus-visible:ring focus-visible:ring-neutral-500/75 first-letter:
-                                  ${open ? 'rounded-t-md' : 'rounded-md'}
-                                  `}
-                              >
-                                <span>
-                                  {open
-                                    ? 'Sembunyikan'
-                                    : 'Tampilkan Lebih banyak'}
-                                </span>
-                                <IoChevronUpCircleOutline
-                                  className={`${
-                                    open ? 'rotate-180 transform' : ''
-                                  } h-5 w-5 text-neutral-500`}
-                                />
-                              </Disclosure.Button>
-                              <Disclosure.Panel className="text-sm text-gray-500">
-                                <div className="border border-t-0 border-neutral-200 p-4 rounded-b-md">
-                                  <div className="flex md:flex-row flex-col w-full">
-                                    <div className="w-full pb-2">
-                                      <p className="text-sm font-semibold mb-3">
-                                        Semester
-                                      </p>
-                                      <section className="flex flex-wrap gap-2">
-                                        {data.semesters.map((item) => (
-                                          <Button
-                                            key={item}
-                                            type="button"
-                                            className={`flex px-2 py-3 gap-2 text-sm items-center leading-none rounded-md transition 
-                                            ${
-                                              selectedSemester === item
-                                                ? 'bg-neutral-800 text-white'
-                                                : 'border border-gray-500 text-gray-500 hover:bg-gray-200'
-                                            }
-                                            `}
-                                            onClick={() =>
-                                              setSelectedSemester(item)
-                                            }
-                                          >
-                                            Semester {item}
-                                          </Button>
-                                        ))}
-                                      </section>
-                                    </div>
-
-                                    <div className="w-full pb-2">
-                                      <p className="text-sm font-semibold mb-3">
-                                        SKS
-                                      </p>
-                                      <section className="flex flex-wrap gap-2">
-                                        {data.credits.map((item) => (
-                                          <Button
-                                            key={item}
-                                            type="button"
-                                            className={`flex px-2 py-3 gap-2 text-sm items-center leading-none rounded-md transition 
-                                            ${
-                                              selectedCredit === item
-                                                ? 'bg-neutral-800 text-white'
-                                                : 'border border-gray-500 text-gray-500 hover:bg-gray-200'
-                                            }
-                                            `}
-                                            onClick={() =>
-                                              setSelectedCredit(item)
-                                            }
-                                          >
-                                            {item} SKS
-                                          </Button>
-                                        ))}
-                                      </section>
-                                    </div>
-
-                                    <div className="w-full pb-2">
-                                      <p className="text-sm font-semibold mb-3">
-                                        Tingkatan
-                                      </p>
-                                      <section className="flex flex-wrap gap-2">
-                                        {data.levels.map((item) => (
-                                          <Button
-                                            key={item}
-                                            type="button"
-                                            className={`flex px-2 py-3 gap-2 text-sm items-center leading-none rounded-md transition 
-                                                ${
-                                                  selectedLevel === item
-                                                    ? 'bg-neutral-800 text-white'
-                                                    : 'border border-gray-500 text-gray-500 hover:bg-gray-200'
-                                                }
-                                                `}
-                                            onClick={() =>
-                                              setSelectedLevel(item)
-                                            }
-                                          >
-                                            Tingkatan {item}
-                                          </Button>
-                                        ))}
-                                      </section>
-                                    </div>
-                                  </div>
-                                </div>
-                              </Disclosure.Panel>
-                            </>
-                          )}
-                        </Disclosure>
+                      <div className="pb-2">
+                        <p className="text-sm font-semibold mb-3">Semester</p>
+                        <section className="flex flex-wrap gap-2 bg-[#edf6f9] p-2 rounded-lg">
+                          <Button
+                            type="button"
+                            className={`flex px-6 py-3 gap-2 text-sm items-center leading-none rounded-md transition min-w-[120px] justify-center 
+                            ${
+                              selectedSemester === undefined
+                                ? 'bg-[#3181AC] text-white'
+                                : 'border border-primary-500 text-primary-500 hover:bg-primary-100/50'
+                            }
+                          `}
+                            onClick={() => setSelectedSemester(undefined)}
+                          >
+                            Semua Semester
+                          </Button>
+                          {data.semesters.map((item) => (
+                            <Button
+                              key={item}
+                              type="button"
+                              className={`flex px-6 py-3 gap-2 text-sm items-center leading-none rounded-md transition min-w-[120px] justify-center 
+                              ${
+                                selectedSemester === item
+                                  ? 'bg-[#3181AC] text-white'
+                                  : 'border border-primary-500 text-primary-500 hover:bg-primary-100/50'
+                              }
+                            `}
+                              onClick={() => setSelectedSemester(item)}
+                            >
+                              Semester {item}
+                            </Button>
+                          ))}
+                        </section>
+                      </div>
+                      <div className="pb-2">
+                        <p className="text-sm font-semibold mb-3">Jumlah SKS</p>
+                        <section className="flex flex-wrap gap-2  bg-[#d8f3dc] p-2 rounded-lg">
+                          <Button
+                            type="button"
+                            className={`flex px-6 py-3 gap-2 text-sm items-center leading-none rounded-md transition min-w-[120px] justify-center 
+                            ${
+                              selectedCredit === undefined
+                                ? 'bg-[#3181AC] text-white'
+                                : 'border border-primary-500 text-primary-500 hover:bg-primary-100/50'
+                            }
+                          `}
+                            onClick={() => setSelectedCredit(undefined)}
+                          >
+                            Semua SKS
+                          </Button>
+                          {data.credits.map((item) => (
+                            <Button
+                              key={item}
+                              type="button"
+                              className={`flex px-6 py-3 gap-2 text-sm items-center leading-none rounded-md transition min-w-[120px] justify-center 
+                              ${
+                                selectedCredit === item
+                                  ? 'bg-[#3181AC] text-white'
+                                  : 'border border-primary-500 text-primary-500 hover:bg-primary-100/50'
+                              }
+                            `}
+                              onClick={() => setSelectedCredit(item)}
+                            >
+                              {item} SKS
+                            </Button>
+                          ))}
+                        </section>
+                      </div>
+                      <div className="pb-2">
+                        <p className="text-sm font-semibold mb-3">Tingkat</p>
+                        <section className="flex flex-wrap gap-2  p-2 rounded-lg bg-[#acfcf1]">
+                          <Button
+                            type="button"
+                            className={`flex px-6 py-3 gap-2 text-sm items-center leading-none rounded-md transition min-w-[120px] justify-center 
+                            ${
+                              selectedLevel === undefined
+                                ? 'bg-[#3181AC] text-white'
+                                : 'border border-primary-500 text-primary-500 hover:bg-primary-100/50'
+                            }
+                          `}
+                            onClick={() => setSelectedLevel(undefined)}
+                          >
+                            Semua Tingkatan
+                          </Button>
+                          {data.levels.map((item) => (
+                            <Button
+                              key={item}
+                              type="button"
+                              className={`flex px-6 py-3 gap-2 text-sm items-center leading-none rounded-md transition min-w-[120px] justify-center 
+                              ${
+                                selectedLevel === item
+                                  ? 'bg-[#3181AC] text-white'
+                                  : 'border border-primary-500 text-primary-500 hover:bg-primary-100/50'
+                              }
+                            `}
+                              onClick={() => setSelectedLevel(item)}
+                            >
+                              Tingkatan {item}
+                            </Button>
+                          ))}
+                        </section>
                       </div>
 
                       <div className="flex gap-2">
@@ -295,11 +297,10 @@ export default function FilterModalStudyPlan({
                           className="w-full flex px-2 py-3 gap-2 items-center bg-blue-base text-white rounded-md justify-center hover:bg-blue-base/80 transition"
                           onClick={() =>
                             handleFilter(
-                              selectedFaculty?.id || '',
                               selectedMajor?.id || '',
                               selectedSemester,
                               selectedCredit,
-                              selectedLevel,
+                              selectedLevel
                             )
                           }
                         >

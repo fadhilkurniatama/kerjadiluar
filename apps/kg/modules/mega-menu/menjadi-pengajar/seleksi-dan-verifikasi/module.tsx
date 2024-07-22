@@ -18,7 +18,8 @@ export default function SeleksiVerifikasiModule() {
             <div className="space-y-2">
               <div className="">
                 <p className=" text-white font-semibold">
-                  Proses Seleksi dan Verifikasi Pengajar di Kampus Gratis
+                  Proses Seleksi dan Verifikasi Relawan Pengajar di Kampus
+                  Gratis
                 </p>
               </div>
               <p className="text-white">
@@ -38,25 +39,25 @@ export default function SeleksiVerifikasiModule() {
               <h2 className="text-xl font-semibold mb-2">
                 a. Peninjauan Formulir Pendaftaran
               </h2>
-              <p className="mb-4">
+              <p className="mb-4 ml-6">
                 Kami akan meninjau formulir pendaftaran kamu untuk memastikan
                 bahwa kamu memenuhi semua persyaratan yang telah ditetapkan.
               </p>
               <h2 className="text-xl font-semibold mb-2">b. Seleksi Berkas</h2>
-              <p className="mb-4">
+              <p className="mb-4 ml-6">
                 Kami akan mengevaluasi CV dan dokumen lain kamu untuk mengetahui
                 pengalaman dan kualifikasi kamu menjadi pengajar.
               </p>
               <h2 className="text-xl font-semibold mb-2">
                 c. Tes Kemampuan Mengajar
               </h2>
-              <p className="mb-4">
+              <p className="mb-4 ml-6">
                 Jika kamu lolos melewati seleksi berkas, kamu akan diminta untuk
                 mengikuti tes kemampuan mengajar dengan mengumpulkan video atau
                 demo mengajar kalian.
               </p>
               <h2 className="text-xl font-semibold mb-2">d. Wawancara</h2>
-              <p className="mb-4">
+              <p className="mb-4 ml-6">
                 Setelah itu, kamu akan diundang untuk mengikuti wawancara untuk
                 lebih mengenal dan memastikan bahwa kamu cocok untuk menjadi
                 pengajar di Kampus Gratis.
@@ -74,7 +75,7 @@ export default function SeleksiVerifikasiModule() {
               <p className="mb-4">
                 Proses seleksi dan verifikasi pengajar memakan waktu sekitar{' '}
                 <strong>2-4 minggu</strong>. Kami akan memberitahukan hasil
-                seleksi melalui email secepat mungkin.
+                seleksi melalui email atau whatsapp secepat mungkin.
               </p>
               <p className="mb-4">
                 Kami berharap informasi ini bermanfaat bagi kamu dan jika
@@ -85,9 +86,12 @@ export default function SeleksiVerifikasiModule() {
                   className="text-blue-500 font-semibold"
                 >
                   {' '}
-                  info@kampusgratis.com
+                  info@kampusgratis.com{' '}
                 </a>
-                !
+                dan whatsapp{' '}
+                <span className="font-semibold text-blue-500 block">
+                  +62-851-8300-4001
+                </span>
               </p>
             </div>
           </div>

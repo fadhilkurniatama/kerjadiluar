@@ -1,4 +1,5 @@
 import Image, { StaticImageData } from 'next/image';
+import Link from 'next/link';
 import Card1 from '../../../landing/faculty/assets/card-1.png';
 import Card2 from '../../../landing/faculty/assets/card-2.png';
 import Card3 from '../../../landing/faculty/assets/card-3.png';
@@ -36,14 +37,21 @@ export default function KuliahModule() {
     {
       title: 'Bisnis',
       src: Card1,
+      major: ['Pembiayaan dan Optimalisasi Bisnis', 'Bisnis Keberlanjutan'],
     },
     {
       title: 'Desain',
       src: Card2,
+      major: ['Desain Digital'],
     },
     {
       title: 'Teknologi Digital',
       src: Card3,
+      major: [
+        'Teknologi Virtual Reality & Game',
+        'Teknologi Internet of Things & Cyber Security',
+        'Teknologi BlockChain, AI & Data Science',
+      ],
     },
   ];
 
@@ -89,9 +97,14 @@ export default function KuliahModule() {
             Fakultas
             <span className="text-orange-base"> Kampus Gratis</span>
           </h2>
-          <div className="flex justify-center items-center gap-4 flex-wrap lg:flex-nowrap">
+          <div className="flex justify-center items-stretch gap-4 flex-wrap lg:flex-nowrap">
             {faculties.map((item, index) => (
-              <FacultyCard key={index} title={item.title} src={item.src} />
+              <FacultyCard
+                key={index}
+                title={item.title}
+                src={item.src}
+                major={item.major}
+              />
             ))}
           </div>
         </div>
@@ -115,9 +128,11 @@ export default function KuliahModule() {
             Daftarkan dirimu sekarang di
             <span className="text-orange-base"> Kampus Gratis</span>
           </h3>
-          <button className="bg-blue-base text-white px-12 py-3 rounded-lg shadow-md font-semibold">
-            Daftar Sekarang
-          </button>
+          <Link href="/auth/register">
+            <button className="bg-blue-base text-white px-12 py-3 rounded-lg shadow-md font-semibold">
+              Daftar Sekarang
+            </button>
+          </Link>
         </div>
       </div>
     </div>
@@ -146,22 +161,35 @@ const BenefitCard = ({
 const FacultyCard = ({
   title,
   src,
+  major,
 }: {
   title: string;
   src: StaticImageData;
+  major: string[];
 }) => (
-  <section className="flex flex-col border shadow-md w-full rounded-xl h-auto my-5 overflow-hidden gap-4">
-    <div className="overflow-hidden h-[200px] relative">
-      <Image
-        src={src}
-        alt={'card-landing'}
-        layout="fill"
-        priority
-        className="object-cover"
-      />
+  <Link href="/rencana-studi" className="w-full">
+    <div className="flex flex-col border h-full shadow-md rounded-xl overflow-hidden hover:bg-neutral-100 transition cursor-pointer">
+      <div className="overflow-hidden h-[200px] relative">
+        <Image
+          src={src}
+          alt={'card-landing'}
+          layout="fill"
+          priority
+          className="object-cover"
+        />
+      </div>
+      <div className="p-4 space-y-2">
+        <h3 className="text-blue-base font-semibold text-xl">
+          Fakultas {title}
+        </h3>
+        <ul className="space-y-1">
+          {major.map((item, index) => (
+            <li key={index} className="text-sm text-gray-500 font-semibold">
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
-    <h3 className="text-blue-base font-semibold text-center text-xl pb-4">
-      Fakultas {title}
-    </h3>
-  </section>
+  </Link>
 );

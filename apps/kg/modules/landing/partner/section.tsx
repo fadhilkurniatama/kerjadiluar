@@ -16,8 +16,8 @@ const PartnerSection = () => {
               <Image
                 key={key}
                 src={logo}
-                width={150}
-                height={150}
+                width={120}
+                height={120}
                 alt="Partner Logo"
                 quality={90}
               />

@@ -46,7 +46,7 @@ export default function PembuatanMateriModule() {
           />
           <div className="lg:max-w-xl space-y-2">
             <h1 className="text-3xl font-bold text-yellow-base">
-              Penentuan Topik Ajar
+              Pembuatan Materi Ajar
             </h1>
             <div className="space-y-2">
               <div className="">

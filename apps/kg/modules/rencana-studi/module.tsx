@@ -1,15 +1,11 @@
 'use client';
-import { usePathname, useSearchParams } from 'next/navigation';
-import { useEffect, useMemo, useState } from 'react';
-import {
-  useGetAllSubject,
-  useGetFilter,
-} from '../../hooks/rencana-studi/hooks';
-import { SubjectSection } from './subject-section';
-import FilterStudyPlan from './filter';
-import { useRouter } from 'next/router';
 import { LoadingSpinner } from '@kampus-gratis/components/atoms';
+import { useSearchParams } from 'next/navigation';
+import { useEffect, useMemo, useState } from 'react';
 import EmptyState from '../../components/empty-state';
+import { useGetFilter } from '../../hooks/rencana-studi/hooks';
+import FilterStudyPlan from './filter';
+import { SubjectSection } from './subject-section';
 
 export const RencanaStudiModule = () => {
   const [semesterList, setSemesterList] = useState<number[]>([]);

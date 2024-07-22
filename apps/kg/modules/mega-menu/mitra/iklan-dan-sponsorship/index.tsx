@@ -15,21 +15,18 @@ export default function IklanSponsorshipModules() {
                 Iklan <span className="text-orange-base"> dan Sponsorship</span>
               </p>
               <p className="font-semibold">
-                Selamat datang di halaman informasi tentang Iklan dan
-                Sponsorship. Kampus Gratis menyadari pentingnya kemitraan yang
-                kuat dengan berbagai pihak dalam mendukung visi dan misi kami.
-                Kami menawarkan berbagai kesempatan iklan dan sponsorship yang
-                dapat memberikan manfaat bagi pihak yang berkepentingan sambil
-                mendukung pencapaian tujuan kami.
+                Kampus Gratis menyadari pentingnya kemitraan yang kuat guna
+                mendukung visi dan misi kami. KG menawarkan berbagai kesempatan
+                iklan dan sponsorship, yang bermanfaat bagi semua pihak yang
+                berkepentingan, serta mendukung pencapaian tujuan kami.
               </p>
               <p>
-                <span className="text-blue-base font-bold">Iklan </span>
+                <span className="text-blue-base font-bold block">Iklan </span>
                 Kami menawarkan berbagai opsi iklan di situs web dan aplikasi
-                mobile kami, yang dapat membantu meningkatkan eksposur merek
-                Anda, kepada audiens yang relevan. Dengan lalu lintas situs web
-                yang tinggi dan demografis yang beragam, kami yakin iklan di
-                situs kami akan memberikan nilai tambah bagi kampanye pemasaran
-                Anda.
+                mobile KG, guna meningkatkan eksposur merek Anda . Dengan lalu
+                lintas situs web yang tinggi dan demografis yang beragam, kami
+                yakin iklan di situs kami akan memberikan nilai tambah bagi
+                kampanye pemasaran Anda.
               </p>
               <p>
                 Opsi iklan yang tersedia termasuk banner, teks iklan, dan iklan
@@ -38,18 +35,20 @@ export default function IklanSponsorshipModules() {
                 Anda.
               </p>
               <p>
-                <span className="text-blue-base font-bold">Sponsorship </span>
+                <span className="text-blue-base font-bold block">
+                  Sponsorship{' '}
+                </span>
                 Kami juga menyambut kemitraan sponsorship dengan perusahaan atau
-                organisasi yang ingin mendukung kegiatan dan program kami.
-                Kemitraan sponsorship dapat mencakup berbagai bentuk, termasuk
-                sponsor acara, sponsor konten, atau sponsor program khusus.
+                organisasi yang ingin mendukung kegiatan dan program KG.
+                Sponsorship mencakup berbagai bentuk, termasuk sponsor acara,
+                sponsor konten, atau sponsor program khusus.
               </p>
               <p>
                 Sebagai sponsor, Anda akan mendapatkan visibilitas yang
                 signifikan di berbagai platform kami, termasuk situs web,
-                aplikasi mobile, media sosial, dan acara kami. Kami juga
-                berkomitmen untuk bekerja sama, menciptakan manfaat yang sesuai
-                dengan tujuan pemasaran dan merek Anda.
+                aplikasi mobile, media sosial, dan acara KG. Kami berkomitmen
+                untuk bersama , menciptakan manfaat yang sesuai, dengan tujuan
+                pemasaran dan merek Anda.
               </p>
             </div>
             <div className="w-full space-y-2">
@@ -66,8 +65,8 @@ export default function IklanSponsorshipModules() {
                     Terima kasih atas minat dan dukungan Anda terhadap Kampus
                     Gratis.{' '}
                   </span>
-                  Kami berharap dapat menjalin kemitraan yang saling
-                  menguntungkan dan berkelanjutan dengan Anda.
+                  Kami berharap, bersama kita dapat menjalin kemitraan yang
+                  saling menguntungkan dan berkelanjutan.
                 </p>
               </div>
             </div>

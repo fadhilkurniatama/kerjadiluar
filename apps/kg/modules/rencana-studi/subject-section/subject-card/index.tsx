@@ -112,7 +112,7 @@ export const SubjectCard: React.FC<DataCard> = ({
       id={slug}
       className="bg-white border border-gray-200 rounded-xl shadow-lg flex flex-col justify-between min-w-[300px] xl:max-w-[300px]"
     >
-      <div className="w-full p-4 relative">
+      <div className="w-full p-4 pb-1 relative">
         <Image
           src={thumbnail}
           loading="lazy"
@@ -136,7 +136,7 @@ export const SubjectCard: React.FC<DataCard> = ({
         </div>
       </div>
 
-      <div className=" pt-0 p-4 h-full flex flex-col justify-between">
+      <div className=" pt-0 p-4 h-full flex flex-col gap-2 justify-between">
         <div>
           <div className="flex justify-between items-center">
             <span className="text-gray-400 text-sm font-medium">{code}</span>
@@ -151,12 +151,12 @@ export const SubjectCard: React.FC<DataCard> = ({
               </div>
             )}
           </div>
-          <h5 className="my-2 text-lg font-bold tracking-tight text-gray-900 line-clamp-2">
+          <h5 className=" font-bold tracking-tight text-gray-900 line-clamp-2">
             {name}
           </h5>
         </div>
         <div className="">
-          <div className="flex justify-between items-center text-sm">
+          <div className="flex gap-4 items-center text-sm px-1">
             <div className="flex items-center gap-1">
               <BsBookHalf className="text-blue-500" size={16} />
               {type == 'GROUP' ? 'Batch ' : 'Semester '}
@@ -166,11 +166,8 @@ export const SubjectCard: React.FC<DataCard> = ({
               <MdStickyNote2 className="text-green-500" size={16} />
               {credit} SKS
             </div>
-            <div className="flex items-center gap-1">
-              <MdAvTimer className="text-red-400" size={16} />0 Modul
-            </div>
           </div>
-          <div className="flex justify-between gap-2 font-medium pt-8">
+          <div className="flex justify-between gap-2 font-medium pt-4">
             <Link
               href={`/rencana-studi/detail-rencana-studi/${id}`}
               className="w-full"

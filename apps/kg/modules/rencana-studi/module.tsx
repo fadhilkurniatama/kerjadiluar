@@ -1,23 +1,26 @@
 'use client';
 import { LoadingSpinner } from '@kampus-gratis/components/atoms';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
 import EmptyState from '../../components/empty-state';
 import { useGetFilter } from '../../hooks/rencana-studi/hooks';
-import FilterStudyPlan from './filter';
+import FilterStudyPlan from './filter/airbnb-filter';
 import { SubjectSection } from './subject-section';
 
 export const RencanaStudiModule = () => {
   const [semesterList, setSemesterList] = useState<number[]>([]);
   const [deb, setDeb] = useState('');
   const { data, isLoading } = useGetFilter();
+  const router = useRouter();
 
   const searchParams = useSearchParams();
 
   const params = useMemo(
     () => new URLSearchParams(searchParams),
-    [searchParams],
+    [searchParams]
   );
+
+  const facultyParams = params.get('faculty') || '';
 
   const semester = params.get('semester') || '';
 
@@ -42,8 +45,24 @@ export const RencanaStudiModule = () => {
             </p>
           </section>
           <section className="bg-white h-full p-8 rounded-lg">
-            <div className="max-w-max mx-auto">
-              <FilterStudyPlan data={data.data} />
+            \
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-[768px] mx-auto">
+              {data.data.faculties.map((faculty, i) => (
+                <button
+                  key={i}
+                  className={`border border-blue-base rounded-full font-semibold p-2 text-blue-base hover:bg-blue-base hover:text-white transition-all duration-300 ${
+                    faculty.id === facultyParams
+                      ? 'bg-blue-base text-white'
+                      : ''
+                  }`}
+                  onClick={() => {
+                    params.set('faculty', faculty.id);
+                    router.replace(`?${params.toString()}`);
+                  }}
+                >
+                  {faculty.name}
+                </button>
+              ))}
             </div>
             <div className="mt-8 space-y-6">
               {semesterList &&

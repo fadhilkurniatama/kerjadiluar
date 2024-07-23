@@ -9,6 +9,20 @@ const PartnerSection = () => {
         Mitra <span className="text-red-base">Kampus Kami</span>
       </h1>
 
+      <div className="flex justify-center gap-4 mb-4">
+        {[...Array(4)].map((_, key) => (
+          <div className="w-full" key={key}>
+            <Image
+              src={`/images/surat-mitra-${key + 1}.png`}
+              width={200}
+              height={200}
+              alt={`Mitra ${key + 1}`}
+              className="object-contain w-full"
+            />
+          </div>
+        ))}
+      </div>
+
       <div className="flex justify-center items-center lg:w-full relative w-full">
         <Marquee>
           <div className="gap-12 flex pr-12">

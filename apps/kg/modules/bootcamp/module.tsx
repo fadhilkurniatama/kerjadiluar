@@ -1,51 +1,30 @@
 'use client';
 
 import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
-import { useGetAllSubject } from 'apps/kg/hooks/rencana-studi/hooks';
 import { TSubject } from 'apps/kg/types/rencana-studi';
 import Link from 'next/link';
+import { useState } from 'react';
+import {
+  useGetBootcampSubject,
+  useGetBootcampTopic,
+} from '../../hooks/bootcamp/hook';
+import { TBootcampSubjectItem, TBootcampTopicItem } from '../../types/bootcamp';
 import CardBootcamp from './bootcamp-card';
-import BootcampTab from './bootcamp-tab';
 
 export default function BootcampModule() {
-  const { data, isLoading } = useGetAllSubject(
-    '',
-    '',
-    undefined,
-    '',
-    '',
-    '',
-    'GROUP',
-    100
-  );
+  const { data, isLoading } = useGetBootcampSubject();
+  const { data: topicData, isLoading: topicIsLoading } = useGetBootcampTopic();
+  const [selectedTopic, setSelectedTopic] = useState<string>('');
 
-  const sortedData = data?.data.sort((a: TSubject, b: TSubject) => {
-    const isAOverdue = new Date(a.start_at) < new Date();
-    const isBOverdue = new Date(b.start_at) < new Date();
-
-    if (isAOverdue !== isBOverdue) {
-      return isAOverdue ? 1 : -1;
-    }
-
-    if (a.is_taken !== b.is_taken) {
-      return a.is_taken ? -1 : 1;
-    }
-
-    if (a.is_available !== b.is_available) {
-      return a.is_available ? -1 : 1;
-    }
-
-    if (a.total_session !== b.total_session) {
-      if (a.total_session === 0) return 1;
-      if (b.total_session === 0) return -1;
-    }
-
-    return new Date(a.start_at).getTime() - new Date(b.start_at).getTime();
-  });
-
-  if (isLoading) {
+  if (isLoading || topicIsLoading) {
     return <LoadingSpinner />;
   }
+
+  const filteredData = selectedTopic
+    ? data?.data?.subjects.filter(
+        (subject: TBootcampSubjectItem) => subject.topic_slug === selectedTopic
+      )
+    : data?.data?.subjects;
 
   return (
     <section className="py-1 bg-[#FAFAFA] px-6 md:px-14 lg:px-16">
@@ -59,12 +38,12 @@ export default function BootcampModule() {
               Selamat datang di Kampus Gratis!
             </h2>
             <p className="text-lg text-gray-500 mt-1">
-              Dengan bangga mempersembahkan bootcamp unggulan kami yang
-              dirancang khusus untuk membantu mengembangkan keterampilan dan
-              pengetahuan Anda, dalam berbagai bidang. Bootcamp kami, menawarkan
-              pelatihan intensif dengan para mentor yang ahli dan berpengalaman
-              dalam beragam industri, Mempersiapkan diri Anda untuk sukses di
-              dunia kerja yang kompetitif.
+              Mempersembahkan bootcamp unggulan kami yang dirancang khusus untuk
+              membantu mengembangkan keterampilan dan pengetahuan Anda, dalam
+              berbagai bidang. Bootcamp kami, menawarkan pelatihan intensif
+              dengan para mentor yang ahli dan berpengalaman dalam beragam
+              industri, Mempersiapkan diri Anda untuk sukses di dunia kerja yang
+              kompetitif.
             </p>
           </div>
           <div className="flex items-center flex-col md:flex-row md:w-1/2 gap-2 mx-auto justify-center">
@@ -89,8 +68,8 @@ export default function BootcampModule() {
             </Link>
           </div>
         </div>
-        <div className="" id="bootcamp">
-          <div className="mb-8">
+        <div className="space-y-8" id="bootcamp">
+          <div className="">
             <h2 className="text-3xl font-bold text-blue-base text-center mt-16">
               Daftar Bootcamp
             </h2>
@@ -98,19 +77,54 @@ export default function BootcampModule() {
               Temukan bootcamp yang sesuai dengan minat dan kebutuhan Anda.
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-            {sortedData ? (
-              sortedData.map((subject: TSubject, index: number) => (
+          {topicData.data.topics ? (
+            <div className="flex flex-wrap gap-2 justify-center">
+              <Button
+                className={`rounded-xl font-semibold px-6 py-2.5 cursor-pointer transition ${
+                  selectedTopic === ''
+                    ? 'bg-[#1b4332] text-[#74c69d]'
+                    : 'bg-[#74c69d] text-[#1b4332] hover:bg-[#74c69d]/70'
+                }`}
+                type="button"
+                onClick={() => setSelectedTopic('')}
+              >
+                Semua Topik
+              </Button>
+              {topicData.data.topics.map(
+                (topic: TBootcampTopicItem, index: number) => (
+                  <Button
+                    className={`rounded-xl font-semibold px-6 py-2.5 cursor-pointer transition ${
+                      topic.slug === selectedTopic
+                        ? 'bg-[#1b4332] text-[#74c69d]'
+                        : 'bg-[#74c69d] text-[#1b4332] hover:bg-[#74c69d]/70'
+                    }`}
+                    type="button"
+                    key={index}
+                    onClick={() => setSelectedTopic(topic.slug)}
+                  >
+                    {topic.name}
+                  </Button>
+                )
+              )}
+            </div>
+          ) : (
+            <div className="flex justify-center items-center w-full h-[300px]">
+              <p className="text-neutral-500 font-medium text-[14px]">
+                Tidak Ada Topik
+              </p>
+            </div>
+          )}
+          {filteredData.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mb-12">
+              {filteredData.map((subject: TSubject, index: number) => (
                 <CardBootcamp key={index} {...subject} />
-              ))
-            ) : (
-              <div className="flex justify-center items-center w-full h-[300px]">
-                <p className="text-neutral-500 font-medium text-[14px]">
-                  Tidak Ada Bootcamp
-                </p>
-              </div>
-            )}
-          </div>
+              ))}
+            </div>
+          ) : (
+            <div className="flex justify-center items-center w-full h-[300px]">
+              <p className="font-medium">Tidak Ada Bootcamp</p>
+            </div>
+          )}
         </div>
       </main>
     </section>

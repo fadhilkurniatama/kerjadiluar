@@ -35,7 +35,7 @@ const FacultySection: FC = () => {
   }, []);
   return (
     <section className="lg:flex flex-col gap-y-[20px] px-8 2xl:px-0 py-5 mx-auto max-w-[1440px] relative w-full">
-      <div className="flex gap-8 items-center flex-col lg:flex-row">
+      <div className="flex gap-12 items-center flex-col lg:flex-row">
         <div className="rounded-lg overflow-hidden">
           <Image
             src={'/images/RISMA.png'}

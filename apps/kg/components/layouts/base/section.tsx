@@ -51,6 +51,12 @@ import PendaftaranIcon from './assets/icons/proses/ic-pendaftaran';
 import PenyaluranKerjaIcon from './assets/icons/proses/ic-penyaluran';
 import PerbandinganIcon from './assets/icons/proses/ic-perbandingan';
 import PopupAdministration from './popup-administration';
+import { HomeIcon } from './assets/icons/ic-home';
+import { StudyplanIcon } from './assets/icons/ic-studyplan';
+import { ConvertionIcon } from './assets/icons/ic-convertion';
+import { MystudyIcon } from './assets/icons/ic-mystudy';
+import { GradingIcon } from './assets/icons/ic-grading';
+import { BootcampIcon } from './assets/icons/ic-bootcamp';
 
 const AuthButton: FC = (): ReactElement => (
   <div className="flex gap-4">
@@ -142,57 +148,32 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
     {
       name: 'Beranda',
       link: '/beranda',
-      icon: <FaHome />,
+      icon: <HomeIcon />,
     },
     {
       name: 'Bootcamp',
       link: '/bootcamp',
-      icon: <RiComputerLine />,
+      icon: <BootcampIcon />,
     },
     {
       name: 'Rencana Studi',
       link: '/rencana-studi',
-      icon: <FaListAlt />,
+      icon: <StudyplanIcon />,
     },
     {
-      name: 'Studi-ku',
-      link: '/studi-ku',
-      icon: <FaBook />,
-    },
-    {
-      name: 'Penugasan',
-      link: '/penugasan',
-      icon: <FaTasks />,
-    },
-    {
-      name: 'Ruang Diskusi',
-      link: '/ruang-diskusi',
-      icon: <FaComments />,
-    },
-    {
-      name: 'Nilai dan Sertifikat',
-      link: '/nilai-dan-sertifikat?tab=nilai',
-      icon: <FaCertificate />,
-    },
-    {
-      name: 'Konversi',
+      name: 'Konversi SKS',
       link: '/konversi',
-      icon: <FaExchangeAlt />,
+      icon: <ConvertionIcon />,
     },
     {
-      name: 'Roleplay & Assesmen',
-      link: '/roleplay-dan-assesmen',
-      icon: <FaAward />,
+      name: 'Studi Ku',
+      link: '/studi-ku',
+      icon: <MystudyIcon />,
     },
     {
-      name: 'Papan Skor',
-      link: '/papan-skor',
-      icon: <FaClipboardList />,
-    },
-    {
-      name: 'Sekilas Ilmu',
-      link: '/sekilas-ilmu',
-      icon: <FaLightbulb />,
+      name: 'Nilai & Sertifikat',
+      link: '/nilai-dan-sertifikat',
+      icon: <GradingIcon />,
     },
   ];
 

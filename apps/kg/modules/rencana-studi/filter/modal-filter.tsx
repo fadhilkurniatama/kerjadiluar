@@ -53,10 +53,6 @@ export default function FilterModalStudyPlan({
     semester && params.set('semester', semester.toString());
     credit && params.set('credit', credit.toString());
     level && params.set('level', level.toString());
-    setSelectedMajor(undefined);
-    setSelectedSemester(undefined);
-    setSelectedCredit(undefined);
-    setSelectedLevel(undefined);
     router.replace(`?${params.toString()}`);
     closeModal();
   };
@@ -92,7 +88,7 @@ export default function FilterModalStudyPlan({
         )
       );
     }
-  }, [facultyParams]);
+  }, [facultyParams, data.majors]);
 
   return (
     <>

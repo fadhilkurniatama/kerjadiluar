@@ -1,14 +1,10 @@
 'use client';
 
-import { useGetFilter } from '@kampus-gratis/apps/kg/hooks/rencana-studi/hooks';
 import { TFilterData } from '@kampus-gratis/apps/kg/types/rencana-studi';
-import { differenceInDays } from 'date-fns';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useEffect, useMemo, useState } from 'react';
-import { BiSearch } from 'react-icons/bi';
-import FilterModalStudyPlan from './modal-filter';
-import { FaFilter } from 'react-icons/fa';
+import { useEffect, useMemo } from 'react';
 import { IoFilter } from 'react-icons/io5';
+import FilterModalStudyPlan from './modal-filter';
 
 export default function FilterStudyPlan({
   data,
@@ -120,7 +116,6 @@ export default function FilterStudyPlan({
               className="
                 text-sm
                 px-6
-                text-gray-600
                 border-l-[1px]
                 flex
                 flex-row
@@ -137,7 +132,6 @@ export default function FilterStudyPlan({
               className="
                 text-sm
                 px-6
-                text-gray-600
                 border-l-[1px]
                 flex
                 flex-row
@@ -154,7 +148,6 @@ export default function FilterStudyPlan({
               className="
                 text-sm
                 px-6
-                text-gray-600
                 border-l-[1px]
                 flex
                 flex-row
@@ -170,7 +163,6 @@ export default function FilterStudyPlan({
             className="
                 text-sm
                 px-2
-                text-gray-600
                 flex
                 flex-row
                 items-center

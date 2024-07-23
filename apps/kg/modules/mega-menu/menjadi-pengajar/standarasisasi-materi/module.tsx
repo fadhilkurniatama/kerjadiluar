@@ -67,17 +67,17 @@ export default function StandarasisasiMateriModule() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               <ResourceCard
                 title="Panduan dan Tutorial"
-                description="Video ini menjelaskan tentang cara melakukan Pendaftaran Kampus Gratis. Formulir Pendaftaran di sini bisa berupa formulir pendaftaran seminar, workshop, sekolah, kursus,..."
+                description="Tersedia panduan dan tutorial bagi Calon pengajar KG agar familiar dengan penggunaan komputer, internet, dan platform pembelajaran. Panduan dan Tutorial juga mencakup bagaimana membuat materi pembelajaran yang menarik dan terstruktur. Isi lain nya mencakup bagaimana membuat presentasi, video penjelasan, dan dokumen pendukung dalam format digital. Manajemen kelas online juga harus diperhatikan, termasuk disiplin waktu, evaluasi siswa, dan memberikan umpan balik konstruktif. Keterampilan komunikasi yang efektif dan kemampuan membangun keterlibatan siswa juga sangat krusial. Pengajar KG perlu menggunakan bahasa yang jelas dan padat, serta melibatkan siswa dalam diskusi interaktif. Motivasi dan kegiatan interaktif seperti kuis dan diskusi kelompok dapat meningkatkan keterlibatan siswa. Pengembangan profesional melalui pelatihan, sertifikasi, dan jaringan dengan komunitas Pengajar KG juga penting untuk meningkatkan kualitas pengajaran. "
                 src="https://picsum.photos/500/500"
               />
               <ResourceCard
-                title="Materi Ajar"
-                description="Video ini menjelaskan tentang cara melakukan Pendaftaran Kampus Gratis. Formulir Pendaftaran di sini bisa berupa formulir pendaftaran seminar, workshop, sekolah, kursus,..."
+                title="Sumber Materi Ajar"
+                description="Fasilitas sumber materi ajar sangat penting untuk mendukung pembelajaran yang efektif dan menarik. Pengajar membutuhkan akses ke buku digital, artikel, jurnal, video, dan modul interaktif. Platform memudahkan pengunggahan dan pembagian materi ajar, sementara perpustakaan digital dan repositori online menyediakan referensi terbaru. Selain itu, pengajar dapat memanfaatkan komunitas profesional dan jaringan kolaboratif untuk berbagi dan mengembangkan materi ajar. Forum diskusi, grup media sosial, dan webinar memungkinkan pertukaran ide dan pengalaman. Platform KG menyediakan referensi untuk membuat materi ajar sendiri, seperti kuis interaktif dan presentasi multimedia. Dengan memanfaatkan berbagai sumber dan kolaborasi, proses pembelajaran dapat menjadi lebih efektif dan sesuai dengan kebutuhan siswa."
                 src="https://picsum.photos/500/500"
               />
               <ResourceCard
-                title="Materi Ajar"
-                description="Video ini menjelaskan tentang cara melakukan Pendaftaran Kampus Gratis. Formulir Pendaftaran di sini bisa berupa formulir pendaftaran seminar, workshop, sekolah, kursus,..."
+                title="Perekaman Video Ajar"
+                description="Fasilitas perekaman video ajar sangat penting bagi pengajar dalam menyampaikan materi secara efektif dan menarik. Pengajar memerlukan peralatan yang memadai seperti studio, kamera berkualitas, mikrofon yang baik, dan pencahayaan yang cukup untuk memastikan video yang dihasilkan jelas dan profesional. Banyak platform pembelajaran online menyediakan alat untuk merekam dan mengedit video, yang memungkinkan pengajar merekam layar komputer mereka, menambahkan narasi, dan menyertakan anotasi atau highlight penting. Selain peralatan, Staff KG membantu pengajar untuk melakukan editing video untuk memperbaiki kualitas video, menambahkan efek visual, dan menyisipkan materi tambahan seperti slide presentasi atau gambar, membantu pengajar menghasilkan video ajar berkualitas tinggi. Dengan fasilitas perekaman dan editing yang tepat, pengajar dapat membuat video yang lebih menarik dan mudah dipahami oleh siswa, sehingga meningkatkan efektivitas pembelajaran."
                 src="https://picsum.photos/500/500"
               />
             </div>

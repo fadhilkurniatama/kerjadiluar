@@ -9,7 +9,7 @@ export const ChoiceFacultyCard: FC<TChoiceFacultyCardProps> = (
   const router = useRouter();
   return (
     <section
-      className="flex flex-col border border-neutral-100 shadow-md w-full rounded-lg h-auto bg-white pb-4 my-5 overflow-hidden cursor-pointer hover:bg-neutral-100 transition"
+      className="flex flex-col border border-neutral-100 shadow-md w-full rounded-lg h-auto bg-white pb-4 overflow-hidden cursor-pointer hover:bg-neutral-100 transition"
       onClick={() => router.push('/rencana-studi')}
     >
       <Image
@@ -32,7 +32,7 @@ export const ChoiceFacultyCard: FC<TChoiceFacultyCardProps> = (
         <div className="flex flex-col gap-1 mt-2">
           {props.major ? (
             props.major?.map((item, key) => (
-              <p key={key} className="text-neutral-700 font-medium">
+              <p key={key} className="font-medium text-sm">
                 {item}
               </p>
             ))

@@ -15,31 +15,33 @@ const HeroSection: FC = () => {
           priority={true}
         />
         <div className="max-w-[1440px] mx-auto relative">
-          <div className="pt-0 md:pt-4 px-8 pb-12 2xl:pb-20 2xl:px-0">
+          <div className="pt-0 md:pt-4 px-8 pb-24 xl:pb-12 2xl:px-0">
             <div className="flex flex-col-reverse md:flex-row justify-center">
               <div className="w-full md:w-1/2 self-center px-6 2xl:px-0">
                 <h1 className="w-full xl:min-w-[720px] md:text-[44px] md:leading-[54px] text-center md:text-start text-white text-2xl font-bold leading-[34px]">
-                  Kuliah & Pendidikan Berkualitas Bebas Biaya
+                  Kuliah & Pendidikan
+                  <span className="text-orange-base"> Online</span>,
+                  Berkualitas, Bebas Biaya
                 </h1>
                 <h2 className="w-full md:text-[28px] md:leading-[38px] text-center md:text-start text-orange-base text-xl font-bold leading-[27px] pt-6">
                   Kuliah, Pelatihan, Magang, Kerja Part-Time, Dapat Konversi SKS
                 </h2>
-                <div className="w-full text-center md:text-start text-neutral-50 text-xl font-normal leading-relaxed pt-6">
+                <div className="w-full text-center md:text-start text-neutral-50 text-sm lg:text-xl font-normal leading-relaxed pt-2 lg:pt-6">
                   Platform Pendidikan Tinggi Gratis Pertama di Indonesia.
                 </div>
-                <div className="w-full text-center md:text-start text-neutral-50 text-xl font-normal leading-relaxed">
+                <div className="w-full text-center md:text-start text-neutral-50 text-sm lg:text-xl font-normal leading-relaxed">
                   Akses Bebas Belajar Bagi Semua.
                 </div>
-                <div className="justify-center flex mt-6 md:justify-start">
+                <div className="justify-center flex mt-2 lg:mt-6 md:justify-start">
                   <Link
                     href="/auth/register"
-                    className="flex justify-center items-center bg-green-600 py-3 px-8 text-lg rounded-lg font-semibold text-white border border-neutral-50"
+                    className="flex justify-center items-center bg-green-600 py-2 px-4 lg:py-3 lg:px-8 text-xs lg:text-lg rounded-lg font-semibold text-white border border-green-200 text-green-50 hover:bg-green-600/80 transition"
                   >
                     Daftar Kuliah <FaArrowRight className="ml-2" />
                   </Link>
                   <Link
                     href="/auth/register"
-                    className="text-white flex justify-center items-center bg-transparent py-3 px-8 text-lg rounded-lg font-semibold text-neutral-800 ml-4 border border-white"
+                    className="text-white flex justify-center items-center bg-transparent py-2 px-4 lg:py-3 lg:px-8 text-xs lg:text-lg rounded-lg font-semibold text-neutral-800 ml-4 border border-white hover:bg-neutral-100/10 transition"
                   >
                     Daftar Bootcamp
                   </Link>

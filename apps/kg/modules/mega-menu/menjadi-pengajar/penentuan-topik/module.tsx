@@ -56,10 +56,7 @@ export default function PenentuanTopikModule() {
       </div>
       <div className="space-y-12 max-w-[1440px] mx-auto p-8">
         <h2 className="text-xl font-semibold mb-6 text-blue-base text-center">
-          Temukan Topik Ajar yang Tepat untuk memulai Karir Mengajar Anda di
-          Kampus Gratis! Menentukan topik ajar yang tepat merupakan langkah
-          penting dalam memulai karir mengajar kamu. Topik ajar yang dipilih
-          harus sesuai dengan minat, keahlian, dan target audiens.
+        Temukan Topik Ajar yang Tepat untuk memulai Karir Mengajar kamu di Kampus Gratis! Menentukan topik ajar yang tepat merupakan langkah penting dalam memulai karir mengajar kamu. Topik ajar yang dipilih harus sesuai dengan minat, keahlian, dan target audiens.
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 md:px-8">
           <FeatureCard

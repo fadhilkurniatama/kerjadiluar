@@ -16,6 +16,7 @@ import { z } from 'zod';
 import { validationSchemaPrivateInformation } from '../../../config/validation/administration';
 import {
   useAdministrationStatus,
+  useConstants,
   useGetAllAdministration,
   usePrivateInformation,
   usePrivateInformationStatus,
@@ -70,6 +71,7 @@ export const BootcampInformation: FC = (): ReactElement => {
       district_id: '',
       village_id: '',
       postal_code: '',
+      current_occupation: '',
     },
   });
 
@@ -79,6 +81,8 @@ export const BootcampInformation: FC = (): ReactElement => {
       semester: data.semester ? parseInt(data.semester) : null,
       birthdate: data.birthdate ? new Date(data.birthdate).toISOString() : null,
     };
+
+    console.log(payload);
 
     try {
       mutate(
@@ -107,10 +111,18 @@ export const BootcampInformation: FC = (): ReactElement => {
   const watchRegency = watch('regency_id');
   const watchDistrict = watch('district_id');
 
+  const { data: constant } = useConstants();
   const { data: province } = useGetProvince();
   const { data: regency } = useGetRegency(watchProvince as string);
   const { data: district } = useGetDistrict(watchRegency as string);
   const { data: village } = useGetVillage(watchDistrict as string);
+
+  const optionsOccupation = constant?.data?.occupation?.values.map(
+    (item: string | number, index: number) => ({
+      label: item,
+      value: constant?.data?.occupation?.keys[index],
+    })
+  );
 
   const optionsProvince = province
     ? province?.data?.map((item) => ({
@@ -355,7 +367,9 @@ export const BootcampInformation: FC = (): ReactElement => {
           </div>
         </div>
         <div className="my-4">
-          <h2 className="text-2xl font-bold">Pendidikan Terakhir</h2>
+          <h2 className="text-2xl font-bold">
+            Pendidikan & Pekerjaan Terakhir
+          </h2>
           <p className="text-sm text-error-400 font-medium">
             <span className="mr-1 font-semibold">*</span>Wajib
           </p>
@@ -419,6 +433,18 @@ export const BootcampInformation: FC = (): ReactElement => {
               label={`NIM atau NPM (Optional)`}
               placeholder={'Masukkan NIM atau NPM'}
               status={errors.nim ? 'error' : 'none'}
+            />
+          </div>
+          <div className="form-label mb-3">
+            <SelectField
+              control={control}
+              label="Pekerjaan Terakhir"
+              name="current_occupation"
+              placeholder="Pilih pekerjaan terakhir"
+              options={optionsOccupation}
+              variant={'md'}
+              styletext=" text-[10px]"
+              required
             />
           </div>
         </div>

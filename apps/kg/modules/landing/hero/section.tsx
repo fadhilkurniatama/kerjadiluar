@@ -33,13 +33,13 @@ const HeroSection: FC = () => {
                 <div className="justify-center flex mt-6 md:justify-start">
                   <Link
                     href="/auth/register"
-                    className="flex justify-center items-center bg-green-600 py-3 px-8 text-lg rounded-lg font-semibold text-white border border-neutral-50"
+                    className="flex justify-center items-center bg-green-600 py-3 px-8 text-lg rounded-lg font-semibold text-white border border-green-200 text-green-50 hover:bg-green-600/80 transition"
                   >
                     Daftar Kuliah <FaArrowRight className="ml-2" />
                   </Link>
                   <Link
                     href="/auth/register"
-                    className="text-white flex justify-center items-center bg-transparent py-3 px-8 text-lg rounded-lg font-semibold text-neutral-800 ml-4 border border-white"
+                    className="text-white flex justify-center items-center bg-transparent py-3 px-8 text-lg rounded-lg font-semibold text-neutral-800 ml-4 border border-white hover:bg-neutral-100/10 transition"
                   >
                     Daftar Bootcamp
                   </Link>

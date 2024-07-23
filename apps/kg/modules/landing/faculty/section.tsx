@@ -68,16 +68,16 @@ const FacultySection: FC = () => {
           </div>
         )}
       </div>
-      <div className="justify-center flex mt-6 md:justify-start">
+      <div className="justify-center flex md:justify-start">
         <Link
           href="/auth/register"
-          className="text-white flex justify-center items-center bg-orange-base py-3 px-8 text-lg rounded-lg font-semibold text-neutral-800"
+          className="text-white flex justify-center items-center bg-green-600 py-3 px-8 text-lg rounded-lg font-semibold border border-green-200 text-green-50 hover:bg-green-600/80 transition"
         >
           Daftar Kuliah <FaArrowRight className="ml-2" />
         </Link>
         <Link
           href="/auth/register"
-          className="flex justify-center items-center bg-transparent py-3 px-8 text-lg rounded-lg font-semibold text-neutral-800 ml-4 border border-neutral-800"
+          className="flex justify-center items-center bg-transparent py-3 px-8 text-lg rounded-lg font-semibold ml-4 border border-neutral-800 hover:bg-neutral-100/10 transition"
         >
           Daftar Bootcamp
         </Link>

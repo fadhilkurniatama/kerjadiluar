@@ -1,83 +1,89 @@
-import { useGetAllSubject } from '../../../hooks/rencana-studi/hooks';
 import { TSubject } from '../../../types/rencana-studi';
 
+import {
+  useGetBootcampSubject,
+  useGetBootcampTopic,
+} from '@kampus-gratis/apps/kg/hooks/bootcamp/hook';
+import {
+  TBootcampSubjectItem,
+  TBootcampTopicItem,
+} from '@kampus-gratis/apps/kg/types/bootcamp';
 import { Button } from '@kampus-gratis/components/atoms';
-import Link from 'next/link';
+import { useState } from 'react';
 import CardBootcamp from '../../bootcamp/bootcamp-card';
 
 export default function BootcampSection() {
-  const { data, isLoading } = useGetAllSubject(
-    '',
-    '',
-    undefined,
-    '',
-    '',
-    '',
-    'GROUP',
-    20
-  );
+  const { data, isLoading } = useGetBootcampSubject();
+  const { data: topicData, isLoading: topicIsLoading } = useGetBootcampTopic();
+  const [selectedTopic, setSelectedTopic] = useState<string>('');
 
-  const sortedData = data?.data.sort((a: TSubject, b: TSubject) => {
-    const isAOverdue = new Date(a.start_at) < new Date();
-    const isBOverdue = new Date(b.start_at) < new Date();
+  const filteredData = selectedTopic
+    ? data?.data?.subjects.filter(
+        (subject: TBootcampSubjectItem) => subject.topic_slug === selectedTopic
+      )
+    : data?.data?.subjects;
 
-    if (isAOverdue !== isBOverdue) {
-      return isAOverdue ? 1 : -1;
-    }
-
-    if (a.is_taken !== b.is_taken) {
-      return a.is_taken ? -1 : 1;
-    }
-
-    if (a.is_available !== b.is_available) {
-      return a.is_available ? -1 : 1;
-    }
-
-    if (a.total_session !== b.total_session) {
-      if (a.total_session === 0) return 1;
-      if (b.total_session === 0) return -1;
-    }
-
-    return new Date(a.start_at).getTime() - new Date(b.start_at).getTime();
-  });
-
-  if (isLoading) return;
+  if (isLoading || topicIsLoading) return;
 
   return (
-    <section className="w-full px-12 2xl:px-0 py-16 max-w-[1440px] mx-auto">
-      <div className="" id="bootcamp">
-        <div className="mb-8">
-          <h2 className="text-4xl font-bold text-blue-base text-center">
-            Bootcamp <span className="text-orange-base">Kampus Gratis</span>
+    <section className="w-full px-12 2xl:px-0 max-w-[1440px] mx-auto">
+      <div className="space-y-8" id="bootcamp">
+        <div className="">
+          <h2 className="text-3xl font-bold text-blue-base text-center mt-16">
+            Daftar Bootcamp
           </h2>
           <p className="text-lg text-gray-500 text-center mt-2">
             Temukan bootcamp yang sesuai dengan minat dan kebutuhan Anda.
           </p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 relative h-[700px] overflow-hidden">
-          {sortedData ? (
-            sortedData.map((subject: TSubject, index: number) => (
-              <CardBootcamp key={index} {...subject} />
-            ))
-          ) : (
-            <div className="flex justify-center items-center w-full h-[300px]">
-              <p className="text-neutral-500 font-medium text-[14px]">
-                Tidak ada bootcamp
-              </p>
-            </div>
-          )}
-          <div className="bg-gradient-to-t absolute w-full h-52 bottom-0 from-white"></div>
-        </div>
-        <div className="flex justify-center items-center mt-8">
-          <Link href="/bootcamp">
+        {topicData.data.topics ? (
+          <div className="flex flex-wrap gap-2 justify-center">
             <Button
+              className={`rounded-xl font-semibold px-6 py-2.5 cursor-pointer transition ${
+                selectedTopic === ''
+                  ? 'bg-[#1b4332] text-[#74c69d]'
+                  : 'bg-[#74c69d] text-[#1b4332] hover:bg-[#74c69d]/70'
+              }`}
               type="button"
-              className="bg-blue-base text-white font-semibold p-3 rounded-lg px-8 hover:bg-blue-base/90"
+              onClick={() => setSelectedTopic('')}
             >
-              Lihat Bootcamp Lainnya
+              Semua Topik
             </Button>
-          </Link>
-        </div>
+            {topicData.data.topics.map(
+              (topic: TBootcampTopicItem, index: number) => (
+                <Button
+                  className={`rounded-xl font-semibold px-6 py-2.5 cursor-pointer transition ${
+                    topic.slug === selectedTopic
+                      ? 'bg-[#1b4332] text-[#74c69d]'
+                      : 'bg-[#74c69d] text-[#1b4332] hover:bg-[#74c69d]/70'
+                  }`}
+                  type="button"
+                  key={index}
+                  onClick={() => setSelectedTopic(topic.slug)}
+                >
+                  {topic.name}
+                </Button>
+              )
+            )}
+          </div>
+        ) : (
+          <div className="flex justify-center items-center w-full h-[300px]">
+            <p className="text-neutral-500 font-medium text-[14px]">
+              Tidak Ada Topik
+            </p>
+          </div>
+        )}
+        {filteredData.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mb-12">
+            {filteredData.map((subject: TSubject, index: number) => (
+              <CardBootcamp key={index} {...subject} />
+            ))}
+          </div>
+        ) : (
+          <div className="flex justify-center items-center w-full h-[300px]">
+            <p className="font-medium">Tidak Ada Bootcamp</p>
+          </div>
+        )}
       </div>
     </section>
   );

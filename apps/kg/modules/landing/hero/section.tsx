@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { FC } from 'react';
 import { FaArrowRight } from 'react-icons/fa';
 import HeroBg from '../../../public/images/hero-background.svg';
+import VideoPanduanModal from './video-modal';
 
 const HeroSection: FC = () => {
   return (
@@ -15,9 +16,9 @@ const HeroSection: FC = () => {
           priority={true}
         />
         <div className="max-w-[1440px] mx-auto relative">
-          <div className="pt-0 md:pt-4 px-8 pb-24 xl:pb-12 2xl:px-0">
-            <div className="flex flex-col-reverse md:flex-row justify-center">
-              <div className="w-full md:w-1/2 self-center px-6 2xl:px-0">
+          <div className="pt-0 md:pt-4 px-8 pb-28 xl:pb-12 2xl:px-0">
+            <div className="flex flex-col-reverse lg:flex-row justify-between">
+              <div className="w-full lg:w-full self-center px-6 2xl:px-0">
                 <h1 className="w-full xl:min-w-[720px] md:text-[44px] md:leading-[54px] text-center md:text-start text-white text-2xl font-bold leading-[34px]">
                   Kuliah & Pendidikan
                   <span className="text-orange-base"> Online</span>,
@@ -32,7 +33,7 @@ const HeroSection: FC = () => {
                 <div className="w-full text-center md:text-start text-neutral-50 text-sm lg:text-xl font-normal leading-relaxed">
                   Akses Bebas Belajar Bagi Semua.
                 </div>
-                <div className="justify-center flex mt-2 lg:mt-6 md:justify-start">
+                <div className="justify-center flex mt-2 lg:mt-6 md:justify-start gap-4">
                   <Link
                     href="/auth/register"
                     className="flex justify-center items-center bg-green-600 py-2 px-4 lg:py-3 lg:px-8 text-xs lg:text-lg rounded-lg font-semibold text-white border border-green-200 text-green-50 hover:bg-green-600/80 transition"
@@ -41,10 +42,11 @@ const HeroSection: FC = () => {
                   </Link>
                   <Link
                     href="/auth/register"
-                    className="text-white flex justify-center items-center bg-transparent py-2 px-4 lg:py-3 lg:px-8 text-xs lg:text-lg rounded-lg font-semibold text-neutral-800 ml-4 border border-white hover:bg-neutral-100/10 transition"
+                    className="text-white flex justify-center items-center bg-transparent py-2 px-4 lg:py-3 lg:px-8 text-xs lg:text-lg rounded-lg font-semibold text-neutral-800 border border-white hover:bg-neutral-100/10 transition"
                   >
                     Daftar Bootcamp
                   </Link>
+                  <VideoPanduanModal />
                 </div>
               </div>
               <div className="w-full flex justify-center self-center">
@@ -54,6 +56,7 @@ const HeroSection: FC = () => {
                   src="/images/hero-image-1.png"
                   alt="hero section"
                   className="w-full h-full pb-8 md:h-4/5 md:w-4/5 lg:w-full lg:h-full"
+                  quality={100}
                 />
               </div>
             </div>

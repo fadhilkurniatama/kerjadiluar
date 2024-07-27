@@ -75,14 +75,45 @@ export const assigmentBreadCumbs = [
 
 export const administrationBreadCumbs = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/beranda',
   },
   {
     name: 'Administrasi',
     link: '/administrasi',
   },
 ];
+
+export const administrationCollegeBreadCumbs = [
+  {
+    name: 'Beranda',
+    link: '/beranda',
+  },
+  {
+    name: 'Administrasi',
+    link: '/administrasi',
+  },
+  {
+    name: 'Perkuliahan',
+    link: '/administrasi/perkuliahan',
+  },
+];
+
+export const administrationBootcampBreadCumbs = [
+  {
+    name: 'Beranda',
+    link: '/beranda',
+  },
+  {
+    name: 'Administrasi',
+    link: '/administrasi',
+  },
+  {
+    name: 'Bootcamp',
+    link: '/administrasi/bootcamp',
+  },
+];
+
 export const discussionRoomBreadCumbs = [
   {
     name: 'Home',

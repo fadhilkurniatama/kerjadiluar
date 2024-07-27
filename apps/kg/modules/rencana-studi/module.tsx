@@ -2,18 +2,17 @@
 import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
+import { BiSearch } from 'react-icons/bi';
 import EmptyState from '../../components/empty-state';
 import { useGetFilter } from '../../hooks/rencana-studi/hooks';
 import FilterStudyPlan from './filter';
 import { SubjectSection } from './subject-section';
-import { IoFilter } from 'react-icons/io5';
-import { FaSearch } from 'react-icons/fa';
-import { BiSearch } from 'react-icons/bi';
 
 export const RencanaStudiModule = () => {
   const [semesterList, setSemesterList] = useState<number[]>([]);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [deb, setDeb] = useState('');
+
   const { data, isLoading } = useGetFilter();
   const router = useRouter();
 
@@ -64,10 +63,12 @@ export const RencanaStudiModule = () => {
                   onClick={() => {
                     setIsFilterOpen(true);
                     params.set('faculty', faculty.id);
-                    params.delete('major');
-                    params.delete('semester');
-                    params.delete('level');
-                    params.delete('credit');
+                    params.has('major') && params.delete('major');
+                    params.has('semester') && params.delete('semester');
+                    params.has('level') && params.delete('level');
+                    params.has('credit') && params.delete('credit');
+                    params.has('search') && params.delete('search');
+                    setDeb('');
                     router.push(`?${params.toString()}`);
                   }}
                 >
@@ -83,6 +84,8 @@ export const RencanaStudiModule = () => {
                   id="email"
                   placeholder="Cari Mata Kuliah"
                   className="border h-full w-full py-2 pl-4 pr-8 focus:outline-none focus:ring-2 focus:ring-blue-base focus:border-transparent rounded-full"
+                  value={deb}
+                  onChange={(e) => setDeb(e.target.value)}
                 />
                 <BiSearch
                   className="p-2

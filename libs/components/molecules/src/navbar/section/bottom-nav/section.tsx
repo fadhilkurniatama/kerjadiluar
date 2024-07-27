@@ -7,7 +7,6 @@ export const BottomNav: FC<TBottomNavProps> = ({
   bottomNavItemStyle,
   bottomNavItems,
 }): ReactElement => {
-  // const router = useRouter();
   const pathname = usePathname();
   return (
     <nav className="bg-neutral-50 hidden sm:flex w-full px-6 md:px-14 lg:px-16 ">
@@ -20,8 +19,8 @@ export const BottomNav: FC<TBottomNavProps> = ({
               className={`${
                 pathname.includes(item.link)
                   ? bottomNavItemStyle
-                  : 'hover:text-version3-500 '
-              }  px-4 py-2.5 text-sm transition-all ease-in-out duration-300`}
+                  : `hover:text-version3-500 ${index === 0 ? 'pl-0' : ''}`
+              }  px-4 py-2.5 text-sm transition-all ease-in-out duration-300 font-semibold`}
             >
               <p>{item.name}</p>
             </Link>

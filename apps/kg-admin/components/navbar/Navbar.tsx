@@ -1,7 +1,5 @@
 'use client';
 
-
-
 import { useProfile } from '../../hooks/profile/hook';
 import Image from 'next/image';
 import React from 'react';

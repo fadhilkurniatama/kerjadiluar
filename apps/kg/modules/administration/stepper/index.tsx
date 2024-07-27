@@ -1,31 +1,17 @@
 'use client';
 
-import { FC, ReactElement, useEffect } from 'react';
+import { FC, ReactElement } from 'react';
 import { BiCheck } from 'react-icons/bi';
 import {
   useFileInformationStatus,
-  useGetAllAdministration,
   useJobInformationStatus,
   usePrivateInformationStatus,
 } from '../../../hooks/administration/hook';
 
 export const Stepper: FC = (): ReactElement => {
-  const { getPrivateStatus, setPrivateStatus } = usePrivateInformationStatus();
-  const { getJobStatus, setJobStatus } = useJobInformationStatus();
-  const { getFileStatus, setFileStatus } = useFileInformationStatus();
-  const { data } = useGetAllAdministration();
-  const getAll = data?.data;
-  useEffect(() => {
-    if (getAll?.biodata) {
-      setPrivateStatus(true);
-    }
-    if (getAll?.familial) {
-      setJobStatus(true);
-    }
-    if (getAll?.file) {
-      setFileStatus(true);
-    }
-  }, [data]);
+  const { getPrivateStatus } = usePrivateInformationStatus();
+  const { getJobStatus } = useJobInformationStatus();
+  const { getFileStatus } = useFileInformationStatus();
 
   return (
     <div className="flex justify-center mt-[48px] mb-[40px]">

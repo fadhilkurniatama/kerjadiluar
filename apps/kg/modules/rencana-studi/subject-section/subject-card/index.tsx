@@ -6,7 +6,7 @@ import React, { useState } from 'react';
 import { BsBookHalf } from 'react-icons/bs';
 
 import { BiSolidCalendar } from 'react-icons/bi';
-import { MdAvTimer, MdStickyNote2 } from 'react-icons/md';
+import { MdStickyNote2 } from 'react-icons/md';
 import { toast } from 'react-toastify';
 import TakeSubjectModal from './takesubjectmodal';
 
@@ -114,7 +114,7 @@ export const SubjectCard: React.FC<DataCard> = ({
     >
       <div className="w-full p-4 pb-1 relative">
         <Image
-          src={thumbnail}
+          src={thumbnail || ''}
           loading="lazy"
           alt=""
           width={0}

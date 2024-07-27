@@ -1,7 +1,7 @@
 'use client';
 import Image from 'next/image';
 import { FC, ReactElement, useEffect, useState } from 'react';
-import accordionIcon from './assets/ic-accordion.svg';
+import { FaChevronDown } from 'react-icons/fa6';
 import { TAccordionProps } from './types';
 
 export const Accordion: FC<TAccordionProps> = ({
@@ -32,7 +32,7 @@ export const Accordion: FC<TAccordionProps> = ({
             isOpen === '' ? setIsOpen(`${idAccordion}`) : setIsOpen('')
           }
           type="button"
-          className={`flex items-center justify-between w-full p-4 font-medium text-left rounded-xl text-[#262626] bg-[#F5F5F5] disabled:text-gray-400 ${className} `}
+          className={`flex items-center justify-between w-full p-4 font-semibold text-left rounded-xl text-white bg-blue-base disabled:bg-neutral-400 ${className} `}
           disabled={disabled}
         >
           {hasImage && (
@@ -45,14 +45,11 @@ export const Accordion: FC<TAccordionProps> = ({
             />
           )}
           <div className="text-[16px] font-[500]">{title}</div>
-          <Image
-            width={16}
-            height={16}
-            src={accordionIcon}
-            alt={'accordion-image'}
-            className={`transform transition-transform ${
-              isOpen === `${idAccordion}` ? 'rotate-180' : ''
-            }`}
+          <FaChevronDown
+            className={`
+              ${isOpen === `${idAccordion}` ? 'transform rotate-180' : ''}
+            `}
+            size={18}
           />
         </button>
       </h2>

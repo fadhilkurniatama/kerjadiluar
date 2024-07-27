@@ -1,39 +1,38 @@
-"use client"
+'use client';
 
-import { atom } from "recoil";
+import { atom } from 'recoil';
 
-export const AdministrationKonversiModalState = atom({
-  key: "administration-konversi-modal-state",
-  default: false,
+export const AdministrationStudentRoleModalState = atom({
+  key: 'administration-student-role-modal-state',
+  default: true,
 });
 
-export const AdministrationKonversiState = atom({
-  key: "administration-konversi-state",
-  default: false,
+export const AdministrationStudentRoleState = atom<'REGULAR' | 'BOOTCAMP'>({
+  key: 'administration-student-role-state',
+  default: 'REGULAR',
 });
 
 export const AdministrationStatusState = atom({
-  key: "administration-status-state",
-  default: "none",
+  key: 'administration-status-state',
+  default: 'none',
 });
 
 export const AdministrationStepState = atom({
-  key: "administration-step-state",
+  key: 'administration-step-state',
   default: 0,
 });
-
 
 // stepper
 
 export const PrivateInformationState = atom({
-  key: "private-information-state-babi",
+  key: 'private-information-state-babi',
   default: false,
 });
 export const JobInformationState = atom({
-  key: "job-information-state",
+  key: 'job-information-state',
   default: false,
 });
 export const FileInformationState = atom({
-  key: "file-information-state",
+  key: 'file-information-state',
   default: false,
 });

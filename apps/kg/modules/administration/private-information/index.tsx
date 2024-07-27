@@ -6,16 +6,15 @@ import {
   SelectField,
   TextField,
 } from '@kampus-gratis/components/atoms';
-import { Accordion } from '@kampus-gratis/components/molecules';
+import { Accordion, LoadingButton } from '@kampus-gratis/components/molecules';
 import { useQueryClient } from '@tanstack/react-query';
 import { FC, ReactElement, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
-import { toast } from 'react-toastify';
+import toast from 'react-hot-toast';
 import 'react-toastify/dist/ReactToastify.css';
 import { z } from 'zod';
 import { validationSchemaPrivateInformation } from '../../../config/validation/administration';
 import {
-  useAdministrationKonversi,
   useAdministrationStatus,
   useGetAllAdministration,
   usePrivateInformation,
@@ -36,8 +35,7 @@ export const PrivateInformation: FC = (): ReactElement => {
   const queryClient = useQueryClient();
   const { setPrivateStatus } = usePrivateInformationStatus();
   const { setAdministrationStatus } = useAdministrationStatus();
-  const { getAdministratsiKonversi } = useAdministrationKonversi();
-  const { mutate } = usePrivateInformation();
+  const { mutate, isLoading } = usePrivateInformation();
   const { data: getProfil } = useProfile();
   const { data: getAll } = useGetAllAdministration();
 
@@ -88,29 +86,10 @@ export const PrivateInformation: FC = (): ReactElement => {
             setPrivateStatus(true);
             queryClient.invalidateQueries(['get-all-administration']);
             setAdministrationStatus('onProgress');
-            toast.success('Berhasil Menyimpan Data', {
-              position: 'top-right',
-              autoClose: 2000,
-              hideProgressBar: false,
-              closeOnClick: true,
-              pauseOnHover: true,
-              draggable: true,
-              progress: undefined,
-              theme: 'light',
-              toastId: 'biodata-administration',
-            });
+            toast.success('Berhasil Menyimpan Data');
           },
           onError: (error) => {
-            toast.error(error && 'Gagal Menyimpan Data', {
-              position: 'top-right',
-              autoClose: 2000,
-              hideProgressBar: false,
-              closeOnClick: true,
-              pauseOnHover: true,
-              draggable: true,
-              progress: undefined,
-              theme: 'light',
-            });
+            toast.error(error.response?.data.message || 'Gagal Menyimpan Data');
           },
         }
       );
@@ -186,6 +165,12 @@ export const PrivateInformation: FC = (): ReactElement => {
       defaultOpen
     >
       <form onSubmit={onSubmit}>
+        <div className="cursor-text">
+          <h2 className="text-2xl font-bold">Informasi Pribadi</h2>
+          <p className="text-sm text-error-400 font-medium">
+            <span className="mr-1 font-semibold">*</span>Wajib
+          </p>
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-[55px] gap-y-0">
           <div className="form-label mb-3">
             <TextField
@@ -196,8 +181,9 @@ export const PrivateInformation: FC = (): ReactElement => {
               label={'Nama Lengkap Sesuai KTP'}
               name="full_name"
               placeholder={'Masukkan nama lengkap'}
-              required
               status={errors.full_name ? 'error' : 'none'}
+              message={errors.full_name?.message}
+              required
             />
           </div>
           <div className="form-label mb-3">
@@ -205,12 +191,13 @@ export const PrivateInformation: FC = (): ReactElement => {
               variant="md"
               control={control}
               className="outline outline-none focus:outline-none !border-2 !border-grey-200"
-              type="text"
+              type="number"
               label={'Nomor Induk Kependudukan'}
               name="identity_number"
               placeholder={'Masukkan nomor induk kependudukan'}
-              required
               status={errors.identity_number ? 'error' : 'none'}
+              message={errors.identity_number?.message}
+              required
             />
           </div>
           <div className="form-label mb-3">
@@ -222,8 +209,21 @@ export const PrivateInformation: FC = (): ReactElement => {
               label={'Nomor Handphone'}
               name={'phone_number'}
               placeholder={'Masukkan nomor handphone'}
-              required
               status={errors.phone_number ? 'error' : 'none'}
+              message={errors.phone_number?.message}
+              required
+            />
+          </div>
+          <div className="form-label mb-3">
+            <SelectField
+              control={control}
+              label="Jenis Kelamin"
+              name="gender"
+              placeholder="Pilih jenis kelamin"
+              options={optionsGender}
+              variant={'md'}
+              styletext=" text-[10px]"
+              required
             />
           </div>
           <div className="form-label mb-3">
@@ -235,20 +235,9 @@ export const PrivateInformation: FC = (): ReactElement => {
               label={'Tempat Lahir'}
               name="birthplace"
               placeholder={'Masukkan tempat lahir'}
-              required
               status={errors.birthplace ? 'error' : 'none'}
-            />
-          </div>
-          <div className="form-label mb-3">
-            <SelectField
-              control={control}
-              label="Jenis Kelamin"
-              name="gender"
-              placeholder="Pilih jenis kelamin"
-              required={true}
-              options={optionsGender}
-              variant={'md'}
-              styletext="!text-black text-[10px]"
+              message={errors.birthplace?.message}
+              required
             />
           </div>
           <div className="form-label mb-3">
@@ -260,21 +249,31 @@ export const PrivateInformation: FC = (): ReactElement => {
               label={'Tanggal Lahir'}
               name={'birthdate'}
               placeholder={'Masukkan tanggal lahir'}
-              required={true}
               status={errors.birthdate ? 'error' : 'none'}
+              message={errors.birthdate?.message}
+              required
             />
           </div>
+        </div>
+        <div className="my-4 cursor-text">
+          <h2 className="text-2xl font-bold">Alamat</h2>
+          <p className="text-sm text-error-400 font-medium">
+            <span className="mr-1 font-semibold">*</span>Wajib
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-[55px] gap-y-0 ">
           <div className="form-label mb-3">
             <SelectField
               control={control}
               label="Provinsi"
               name="province_id"
               placeholder="Pilih provinsi"
-              required={true}
               options={optionsProvince}
               variant={'md'}
-              styletext="!text-black text-[10px]"
+              error={errors.province_id ? 'Provinsi harus diisi' : ''}
+              styletext=" text-[10px]"
               helper={(e) => resetProvince(e)}
+              required
             />
           </div>
           <div className="form-label mb-3">
@@ -284,13 +283,14 @@ export const PrivateInformation: FC = (): ReactElement => {
               name="regency_id"
               label="Kota"
               placeholder="Pilih Kota"
-              required={true}
               options={optionsRegency}
               variant={'md'}
+              error={errors.regency_id ? 'Kota harus diisi' : ''}
               styletext={`${
                 !watchProvince ? '!text-grey-400' : ''
-              } !text-black text-[10px]`}
+              }  text-[10px]`}
               helper={(e) => resetRegency(e)}
+              required
             />
           </div>
           <div className="form-label mb-3 ">
@@ -300,12 +300,12 @@ export const PrivateInformation: FC = (): ReactElement => {
               label="Kecamatan"
               name="district_id"
               placeholder="Pilih Kecamatan"
-              required={true}
               options={optionsDistrict}
               variant={'md'}
               styletext={`${
                 !watchRegency ? '!text-grey-400' : ''
-              } !text-black text-[10px]`}
+              }  text-[10px]`}
+              required
             />
           </div>
           <div className="form-label mb-3">
@@ -315,12 +315,13 @@ export const PrivateInformation: FC = (): ReactElement => {
               label="Kelurahan / Desa"
               name="village_id"
               placeholder="Pilih Kelurahan"
-              required={true}
               options={optionsVillage}
               variant={'md'}
+              error={errors.village_id ? 'Kelurahan harus diisi' : ''}
               styletext={`${
                 !watchDistrict ? '!text-grey-400' : ''
-              } !text-black text-[10px]`}
+              }  text-[10px]`}
+              required
             />
           </div>
           <div className="form-label mb-3">
@@ -332,8 +333,9 @@ export const PrivateInformation: FC = (): ReactElement => {
               label={'Alamat Lengkap'}
               name={'address'}
               placeholder={'Masukkan alamat lengkap'}
-              required={true}
               status={errors.address ? 'error' : 'none'}
+              message={errors.address?.message}
+              required
             />
           </div>
           <div className="form-label mb-3">
@@ -341,24 +343,33 @@ export const PrivateInformation: FC = (): ReactElement => {
               variant="md"
               control={control}
               className="outline outline-none focus:outline-none !border-2 !border-grey-200"
-              type="text"
+              type="number"
               label={'Kode Pos'}
               name={'postal_code'}
               placeholder={'Masukkan kode pos'}
-              required={true}
               status={errors.postal_code ? 'error' : 'none'}
+              message={errors.postal_code?.message}
+              required
             />
           </div>
+        </div>
+        <div className="my-4 cursor-text">
+          <h2 className="text-2xl font-bold">Pendidikan Terakhir</h2>
+          <p className="text-sm text-error-400 font-medium">
+            <span className="mr-1 font-semibold">*</span>Wajib
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-[55px] gap-y-0 ">
           <div className="form-label mb-3">
             <SelectField
               placeholder="Pilih pendidikan terakhir"
               control={control}
               label="Pendidikan Terakhir"
               name="last_education"
-              required={true}
               options={optionsLastEducation}
               variant={'md'}
-              styletext="!text-black text-[10px]"
+              styletext=" text-[10px]"
+              required
             />
           </div>
           <div className="form-label mb-3">
@@ -367,12 +378,9 @@ export const PrivateInformation: FC = (): ReactElement => {
               type="text"
               className="outline outline-none focus:outline-none !border-2 !border-grey-200"
               variant="md"
-              label={`Universitas Asal ${
-                !getAdministratsiKonversi ? '(optional)' : ''
-              }`}
+              label={`Universitas Asal (Optional)`}
               name={'university'}
               placeholder={'Masukkan universitas asal'}
-              required={getAdministratsiKonversi}
               status={errors.university ? 'error' : 'none'}
             />
           </div>
@@ -382,12 +390,9 @@ export const PrivateInformation: FC = (): ReactElement => {
               control={control}
               className="outline outline-none focus:outline-none !border-2 !border-grey-200"
               type={'text'}
-              label={`Program Studi ${
-                !getAdministratsiKonversi ? '(optional)' : ''
-              }`}
+              label={`Program Studi (Optional)`}
               name={'major'}
               placeholder={'Masukkan Program Studi'}
-              required={getAdministratsiKonversi}
               status={errors.major ? 'error' : 'none'}
             />
           </div>
@@ -397,12 +402,9 @@ export const PrivateInformation: FC = (): ReactElement => {
               type="number"
               className="outline outline-none focus:outline-none !border-2 !border-grey-200"
               variant="md"
-              label={` Semester ${
-                !getAdministratsiKonversi ? '(optional)' : ''
-              }`}
+              label={` Semester (Optional)`}
               name={'semester'}
               placeholder={'Masukkan semester'}
-              required={getAdministratsiKonversi}
               status={errors.semester ? 'error' : 'none'}
             />
           </div>
@@ -413,22 +415,22 @@ export const PrivateInformation: FC = (): ReactElement => {
               type={'text'}
               className="outline outline-none focus:outline-none !border-2 !border-grey-200"
               name={'nim'}
-              label={`NIM atau NPM ${
-                !getAdministratsiKonversi ? '(optional)' : ''
-              }`}
+              label={`NIM atau NPM (Optional)`}
               placeholder={'Masukkan NIM atau NPM'}
-              required={getAdministratsiKonversi}
               status={errors.nim ? 'error' : 'none'}
             />
           </div>
         </div>
         <div className="flex w-full mt-4 justify-end">
           <Button
+            className={`w-[211px] rounded-[8px] disabled:bg-grey-300 disabled:text-white bg-primary-500 text-white font-bold p-3 text-1xl 
+            ${isLoading && 'cursor-not-allowed'}
+            `}
             disabled={!isValid}
-            className="w-[211px] rounded-[8px] disabled:bg-grey-300 disabled:text-white bg-primary-500 text-white font-bold p-3 text-1xl"
             type={'submit'}
+            loading={isLoading && <LoadingButton />}
           >
-            Simpan Informasi Pribadi
+            Simpan Administrasi
           </Button>
         </div>
       </form>

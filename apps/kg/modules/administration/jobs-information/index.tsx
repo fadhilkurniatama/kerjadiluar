@@ -10,7 +10,7 @@ import { Accordion } from '@kampus-gratis/components/molecules';
 import { useQueryClient } from '@tanstack/react-query';
 import { FC, ReactElement, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
-import { toast } from 'react-toastify';
+import toast from 'react-hot-toast';
 import 'react-toastify/dist/ReactToastify.css';
 import { z } from 'zod';
 import { validationSchemaJobsInformation } from '../../../config/validation/administration';
@@ -65,28 +65,10 @@ export const JobsInformation: FC = (): ReactElement => {
         onSuccess: () => {
           setJobStatus(true);
           queryClient.invalidateQueries(['get-all-administration']);
-          toast.success('Berhasil Menyimpan Data', {
-            position: 'top-right',
-            autoClose: 2000,
-            hideProgressBar: false,
-            closeOnClick: true,
-            pauseOnHover: true,
-            draggable: true,
-            progress: undefined,
-            theme: 'light',
-          });
+          toast.success('Berhasil Menyimpan Data');
         },
         onError: (error) => {
-          toast.error(error && 'Gagal Menyimpan Data', {
-            position: 'top-right',
-            autoClose: 2000,
-            hideProgressBar: false,
-            closeOnClick: true,
-            pauseOnHover: true,
-            draggable: true,
-            progress: undefined,
-            theme: 'light',
-          });
+          toast.error(error.response?.data.message || 'Gagal Menyimpan Data');
         },
       });
     } catch (err) {

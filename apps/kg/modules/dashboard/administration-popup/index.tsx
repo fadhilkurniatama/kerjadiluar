@@ -2,7 +2,6 @@ import { Button } from '@kampus-gratis/components/atoms';
 import { PopupModal } from '@kampus-gratis/components/molecules';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { useAdministrationKonversi } from '../../../hooks/administration/hook';
 
 export default function PopupAdministration({
   lookup,
@@ -12,8 +11,6 @@ export default function PopupAdministration({
   onClose: () => void;
 }) {
   const router = useRouter();
-
-  const { setAdministratsiKonversi } = useAdministrationKonversi();
 
   return (
     <PopupModal
@@ -39,7 +36,6 @@ export default function PopupAdministration({
             type="button"
             className="bg-primary-500 py-4 w-3/4 md:w-1/2 mx-auto rounded-lg text-white font-medium"
             onClick={() => {
-              setAdministratsiKonversi(false);
               onClose();
               router.push('/administrasi');
             }}

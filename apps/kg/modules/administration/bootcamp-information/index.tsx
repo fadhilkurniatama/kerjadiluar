@@ -13,7 +13,7 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'react-hot-toast';
 import 'react-toastify/dist/ReactToastify.css';
 import { z } from 'zod';
-import { validationSchemaPrivateInformation } from '../../../config/validation/administration';
+import { validationSchemaBootcampInformation } from '../../../config/validation/administration';
 import {
   useAdministrationStatus,
   useConstants,
@@ -31,7 +31,7 @@ import { useProfile } from '../../../hooks/profile/hook';
 import { optionsGender, optionsLastEducation } from '../constant';
 
 export const BootcampInformation: FC = (): ReactElement => {
-  type ValidationSchema = z.infer<typeof validationSchemaPrivateInformation>;
+  type ValidationSchema = z.infer<typeof validationSchemaBootcampInformation>;
 
   const queryClient = useQueryClient();
   const { setPrivateStatus } = usePrivateInformationStatus();
@@ -51,7 +51,7 @@ export const BootcampInformation: FC = (): ReactElement => {
     reset,
     setValue,
   } = useForm<ValidationSchema>({
-    resolver: zodResolver(validationSchemaPrivateInformation),
+    resolver: zodResolver(validationSchemaBootcampInformation),
     mode: 'all',
     defaultValues: {
       full_name: '',
@@ -82,8 +82,6 @@ export const BootcampInformation: FC = (): ReactElement => {
       birthdate: data.birthdate ? new Date(data.birthdate).toISOString() : null,
     };
 
-    console.log(payload);
-
     try {
       mutate(
         {
@@ -93,7 +91,6 @@ export const BootcampInformation: FC = (): ReactElement => {
           onSuccess: () => {
             refetch();
             toast.success('Berhasil Menyimpan Data');
-            setPrivateStatus(true);
             queryClient.invalidateQueries(['get-all-administration']);
             setAdministrationStatus('onProgress');
           },
@@ -176,9 +173,9 @@ export const BootcampInformation: FC = (): ReactElement => {
   }, [reset, getUserMe, administrationData]);
 
   return (
-    <div className="p-4">
+    <div className="mb-16 border border-neutral-300 p-6 rounded-lg">
       <form onSubmit={onSubmit}>
-        <div className="my-4">
+        <div className="cursor-text">
           <h2 className="text-2xl font-bold">Informasi Pribadi</h2>
           <p className="text-sm text-error-400 font-medium">
             <span className="mr-1 font-semibold">*</span>Wajib
@@ -268,7 +265,7 @@ export const BootcampInformation: FC = (): ReactElement => {
             />
           </div>
         </div>
-        <div className="my-4">
+        <div className="my-4 cursor-text">
           <h2 className="text-2xl font-bold">Alamat</h2>
           <p className="text-sm text-error-400 font-medium">
             <span className="mr-1 font-semibold">*</span>Wajib
@@ -366,15 +363,27 @@ export const BootcampInformation: FC = (): ReactElement => {
             />
           </div>
         </div>
-        <div className="my-4">
+        <div className="my-4 cursor-text">
           <h2 className="text-2xl font-bold">
-            Pendidikan & Pekerjaan Terakhir
+            Pekerjaan & Pendidikan Terakhir
           </h2>
           <p className="text-sm text-error-400 font-medium">
             <span className="mr-1 font-semibold">*</span>Wajib
           </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-[55px] gap-y-0 ">
+          <div className="form-label mb-3">
+            <SelectField
+              control={control}
+              label="Pekerjaan Terakhir"
+              name="current_occupation"
+              placeholder="Pilih pekerjaan terakhir"
+              options={optionsOccupation}
+              variant={'md'}
+              styletext=" text-[10px]"
+              required
+            />
+          </div>
           <div className="form-label mb-3">
             <SelectField
               placeholder="Pilih pendidikan terakhir"
@@ -435,24 +444,13 @@ export const BootcampInformation: FC = (): ReactElement => {
               status={errors.nim ? 'error' : 'none'}
             />
           </div>
-          <div className="form-label mb-3">
-            <SelectField
-              control={control}
-              label="Pekerjaan Terakhir"
-              name="current_occupation"
-              placeholder="Pilih pekerjaan terakhir"
-              options={optionsOccupation}
-              variant={'md'}
-              styletext=" text-[10px]"
-              required
-            />
-          </div>
         </div>
         <div className="flex w-full mt-4 justify-end">
           <Button
             className={`w-[211px] rounded-[8px] disabled:bg-grey-300 disabled:text-white bg-primary-500 text-white font-bold p-3 text-1xl 
             ${isLoading && 'cursor-not-allowed'}
             `}
+            disabled={!isValid}
             type={'submit'}
             loading={isLoading && <LoadingButton />}
           >

@@ -9,11 +9,13 @@ export default function FilterModalStudyPlan({
   setIsOpen,
   data,
   facultyParams,
+  majorSelection,
 }: {
   isOpen: boolean;
   setIsOpen: (val: boolean) => void;
   data: TFilterData;
   facultyParams: string;
+  majorSelection: Major[];
 }) {
   const searchParams = useSearchParams();
   const params = useMemo(
@@ -154,26 +156,22 @@ export default function FilterModalStudyPlan({
                             Program Studi
                           </p>
                           <section className="flex flex-wrap gap-2 bg-[#f5ebe0] p-2 rounded-lg">
-                            {data.majors
-                              .filter(
-                                (item) => item.faculty_id === facultyParams
-                              )
-                              .map((item) => (
-                                <Button
-                                  key={item.id}
-                                  type="button"
-                                  className={`flex px-6 py-3 gap-2 text-sm items-center leading-none rounded-md transition min-w-[120px] justify-center 
+                            {majorSelection.map((item) => (
+                              <Button
+                                key={item.id}
+                                type="button"
+                                className={`flex px-6 py-3 gap-2 text-sm items-center leading-none rounded-md transition min-w-[120px] justify-center 
                                   ${
                                     selectedMajor?.id === item.id
                                       ? 'bg-[#3181AC] text-white'
                                       : 'border border-primary-500 text-primary-500 hover:bg-primary-100/50'
                                   }
                                 `}
-                                  onClick={() => setSelectedMajor(item)}
-                                >
-                                  {item.name}
-                                </Button>
-                              ))}
+                                onClick={() => setSelectedMajor(item)}
+                              >
+                                {item.name}
+                              </Button>
+                            ))}
                           </section>
                         </div>
                       )}
@@ -274,7 +272,11 @@ export default function FilterModalStudyPlan({
                             `}
                               onClick={() => setSelectedLevel(item)}
                             >
-                              Tingkatan {item}
+                              {item === 1
+                                ? 'Dasar'
+                                : item === 2
+                                ? 'Menengah'
+                                : 'Lanjutan'}
                             </Button>
                           ))}
                         </section>

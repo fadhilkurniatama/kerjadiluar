@@ -32,7 +32,7 @@ export const SubjectSection = ({ deb, smt, type }: SubjectSectionProps) => {
 
   useEffect(() => {
     const setSearch = setTimeout(() => {
-      deb && params.set('search', deb || '');
+      deb ? params.set('search', deb || '') : params.delete('search');
       replace(`${pathName}?${params.toString()}`);
     }, 1000);
 

@@ -1,8 +1,8 @@
 'use client';
 
-import { TFilterData } from '@kampus-gratis/apps/kg/types/rencana-studi';
+import { Major, TFilterData } from '@kampus-gratis/apps/kg/types/rencana-studi';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { IoFilter } from 'react-icons/io5';
 import FilterModalStudyPlan from './modal-filter';
 
@@ -22,6 +22,8 @@ export default function FilterStudyPlan({
     [searchParams]
   );
 
+  const [majorSelection, setMajorSelection] = useState<Major[]>([]);
+
   const facultyParams = params.get('faculty') || '';
   const majorParams = params.get('major') || '';
   const semesterParams = params.get('semester') || '';
@@ -33,23 +35,38 @@ export default function FilterStudyPlan({
   )?.name;
 
   useEffect(() => {
+    setMajorSelection(
+      data.majors.filter((major) => major.faculty_id === facultyParams)
+    );
+  }, [data.majors, facultyParams]);
+
+  useEffect(() => {
     if (!params.has('faculty')) {
       params.set('faculty', '6b25cc9c-143e-4377-b275-ab7f2043f8e5');
       params.set('major', 'f1390af0-278c-433a-8df6-bc5b6f035678');
       router.replace(`?${params.toString()}`);
     }
 
-    if (facultyParams === '9886a97b-d570-4c71-ac7f-3be2ce98b1aa') {
+    if (
+      !params.has('major') &&
+      facultyParams === '9886a97b-d570-4c71-ac7f-3be2ce98b1aa'
+    ) {
       params.set('major', '71969662-85ec-48e4-b762-bd2511a8d56f');
       router.replace(`?${params.toString()}`);
     }
 
-    if (facultyParams === 'dd34b43a-edde-479d-9292-24a949e14bf0') {
+    if (
+      !params.has('major') &&
+      facultyParams === 'dd34b43a-edde-479d-9292-24a949e14bf0'
+    ) {
       params.set('major', '1d5634b4-abd2-4b32-8e49-1475b5f45a64');
       router.replace(`?${params.toString()}`);
     }
 
-    if (facultyParams === '6b25cc9c-143e-4377-b275-ab7f2043f8e5') {
+    if (
+      !params.has('major') &&
+      facultyParams === '6b25cc9c-143e-4377-b275-ab7f2043f8e5'
+    ) {
       params.set('major', 'f1390af0-278c-433a-8df6-bc5b6f035678');
       router.replace(`?${params.toString()}`);
     }
@@ -188,6 +205,7 @@ export default function FilterStudyPlan({
         setIsOpen={() => setIsFilterOpen(false)}
         data={data}
         facultyParams={facultyParams}
+        majorSelection={majorSelection}
       />
     </>
   );

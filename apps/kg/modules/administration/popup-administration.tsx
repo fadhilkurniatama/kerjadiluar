@@ -3,21 +3,23 @@ import { PopupModal } from '@kampus-gratis/components/molecules';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import {
-  useAdministrasiKonversiModal,
-  useAdministrationKonversi,
-} from '../../../hooks/administration/hook';
+  useAdministrationStudentRole,
+  useAdministrationStudentRoleModal,
+} from '../../hooks/administration/hook';
 
-export default function PopupAdministration() {
+export default function PopupAdministrationStudentRole() {
   const router = useRouter();
 
-  const { setAdministratsiKonversi } = useAdministrationKonversi();
-  const { getAdministrasiKonversiModal, setAdministrasiKonversiModal } =
-    useAdministrasiKonversiModal();
+  const { setAdministrationStudentRole } = useAdministrationStudentRole();
+  const {
+    getAdministrationStudentRoleModal,
+    setAdministrationStudentRoleModal,
+  } = useAdministrationStudentRoleModal();
 
   return (
     <PopupModal
-      lookup={getAdministrasiKonversiModal}
-      onClose={() => setAdministrasiKonversiModal(false)}
+      lookup={getAdministrationStudentRoleModal}
+      onClose={() => setAdministrationStudentRoleModal(false)}
       widthModal="w-full md:w-[50vw]"
     >
       <div className="flex flex-col gap-4 items-center justify-center">
@@ -31,30 +33,28 @@ export default function PopupAdministration() {
           Administrasi
         </h2>
         <p className="text-center text-base">
-          Kamu bisa memilih administrasi untuk Konversi dan tidak Konversi
+          Kamu bisa memilih administrasi untuk perkuliahan atau bootcamp
         </p>
         <div className="flex flex-col gap-2 w-full mt-4">
           <Button
             type="button"
             className="bg-primary-500 py-4 w-3/4 md:w-1/2 mx-auto rounded-lg text-white font-medium"
             onClick={() => {
-              setAdministratsiKonversi(true);
-              setAdministrasiKonversiModal(false);
-              router.push('/administrasi');
+              setAdministrationStudentRole('REGULAR');
+              setAdministrationStudentRoleModal(false);
             }}
           >
-            Ajukan Konversi
+            Perkuliahan
           </Button>
           <Button
             type="button"
             className="border-2 border-primary-500 py-4 w-3/4 md:w-1/2 mx-auto rounded-lg text-primary-500 font-medium"
             onClick={() => {
-              setAdministratsiKonversi(false);
-              setAdministrasiKonversiModal(false);
-              router.push('/administrasi');
+              setAdministrationStudentRole('BOOTCAMP');
+              setAdministrationStudentRoleModal(false);
             }}
           >
-            Tidak Konversi
+            Bootcamp
           </Button>
         </div>
       </div>

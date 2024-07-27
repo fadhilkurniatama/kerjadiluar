@@ -6,7 +6,7 @@ import { Accordion } from '@kampus-gratis/components/molecules';
 import { useQueryClient } from '@tanstack/react-query';
 import { FC, ReactElement, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
-import { toast } from 'react-toastify';
+import toast from 'react-hot-toast';
 import 'react-toastify/dist/ReactToastify.css';
 import { z } from 'zod';
 import { validationSchemaFileInformation } from '../../../config/validation/administration';
@@ -79,28 +79,10 @@ export const FileInformation: FC = (): ReactElement => {
             queryClient.invalidateQueries(['get-all-administration']);
             setAdministrationStatus('finished');
             refetch();
-            toast.success('Berhasil Menyimpan Data', {
-              position: 'top-right',
-              autoClose: 2000,
-              hideProgressBar: false,
-              closeOnClick: true,
-              pauseOnHover: true,
-              draggable: true,
-              progress: undefined,
-              theme: 'light',
-            });
+            toast.success('Berhasil Menyimpan Data');
           },
           onError: (error) => {
-            toast.error(error && 'Gagal Menyimpan Data', {
-              position: 'top-right',
-              autoClose: 2000,
-              hideProgressBar: false,
-              closeOnClick: true,
-              pauseOnHover: true,
-              draggable: true,
-              progress: undefined,
-              theme: 'light',
-            });
+            toast.error(error.response?.data.message || 'Gagal Menyimpan Data');
           },
         }
       );
@@ -188,15 +170,6 @@ export const FileInformation: FC = (): ReactElement => {
           />
           <div className="flex w-full my-8 justify-end">
             <Button
-              disabled={
-                !isValid ||
-                (administrationData?.id_card &&
-                  administrationData?.family_card &&
-                  administrationData?.photo &&
-                  administrationData?.student_card &&
-                  administrationData?.transcript &&
-                  administrationData?.diploma_certificate)
-              }
               className="my-4 w-[211px] rounded-[8px] bg-primary-500 disabled:bg-grey-300 text-white font-bold p-3 text-1xl"
               type={'submit'}
             >

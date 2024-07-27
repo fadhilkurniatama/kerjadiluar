@@ -6,7 +6,11 @@ import {
   useQuery,
 } from '@tanstack/react-query';
 import { useRecoilState } from 'recoil';
-import { AdministrationKonversiModalState, AdministrationKonversiState, AdministrationStatusState } from '../../recoil/atoms/administration';
+import {
+  AdministrationStatusState,
+  AdministrationStudentRoleModalState,
+  AdministrationStudentRoleState,
+} from '../../recoil/atoms/administration';
 import {
   TBiodataAdm,
   TBiodataResponse,
@@ -16,8 +20,8 @@ import {
   TFileAdm,
   TFileResponse,
   TGetAdmResponse,
-  TStatusReturnAdministrasiKonversi,
   TStatusReturnAdministration,
+  TStatusReturnAdministrationStudentRole,
 } from '../../types/administration';
 import {
   constantsRequest,
@@ -38,21 +42,22 @@ import {
   TReturnPrivateInformation,
 } from '../../types/administration';
 
-export const useAdministrasiKonversiModal = () => {
-  const [get, set] = useRecoilState(AdministrationKonversiModalState);
+export const useAdministrationStudentRoleModal = () => {
+  const [get, set] = useRecoilState(AdministrationStudentRoleModalState);
   return {
-    setAdministrasiKonversiModal: (val: boolean) => set(val),
-    getAdministrasiKonversiModal: get,
+    setAdministrationStudentRoleModal: (val: boolean) => set(val),
+    getAdministrationStudentRoleModal: get,
   };
-}
+};
 
-export const useAdministrationKonversi = (): TStatusReturnAdministrasiKonversi => {
-  const [get, set] = useRecoilState(AdministrationKonversiState);
-  return {
-    setAdministratsiKonversi: (val: boolean) => set(val),
-    getAdministratsiKonversi: get,
+export const useAdministrationStudentRole =
+  (): TStatusReturnAdministrationStudentRole => {
+    const [get, set] = useRecoilState(AdministrationStudentRoleState);
+    return {
+      setAdministrationStudentRole: (val: 'REGULAR' | 'BOOTCAMP') => set(val),
+      getAdministrationStudentRole: get,
+    };
   };
-}
 
 export const useAdministrationStatus = (): TStatusReturnAdministration => {
   const [getStatus, setStatus] = useRecoilState(AdministrationStatusState);
@@ -62,7 +67,10 @@ export const useAdministrationStatus = (): TStatusReturnAdministration => {
   };
 };
 
-export const useGetAllAdministration = (): UseQueryResult<TGetAdmResponse, TMetaErrorResponse> =>
+export const useGetAllAdministration = (): UseQueryResult<
+  TGetAdmResponse,
+  TMetaErrorResponse
+> =>
   useQuery({
     queryKey: ['get-all-adminitration'],
     queryFn: async () => await getAdmRequest(),

@@ -1,4 +1,4 @@
-import { TMetaResponseSingle } from "@mknows-frontend-services/utils";
+import { TMetaResponseSingle } from '@mknows-frontend-services/utils';
 
 export type T = {
   title: string;
@@ -14,9 +14,9 @@ export type TStatusReturnAdministration = {
   getAdministrationStatus: string;
 };
 
-export type TStatusReturnAdministrasiKonversi = {
-  setAdministratsiKonversi: (val: boolean) => void;
-  getAdministratsiKonversi: boolean;
+export type TStatusReturnAdministrationStudentRole = {
+  setAdministrationStudentRole: (val: 'REGULAR' | 'BOOTCAMP') => void;
+  getAdministrationStudentRole: 'REGULAR' | 'BOOTCAMP';
 };
 
 export type TAdministrationItem = {
@@ -35,7 +35,7 @@ export type TDetailAdm = {
   action_by: string;
   created_at: string;
   updated_at: string;
-}
+};
 
 export type TBiodataAdm = {
   full_name?: string;
@@ -117,7 +117,6 @@ export type TuitionPayer = {
   values: string[];
 };
 
-
 export type TBiodataResponse = TMetaResponseSingle<TBiodataAdm>;
 export type TFamilyResponse = TMetaResponseSingle<TFamilyAdm>;
 export type TFileResponse = TMetaResponseSingle<TFileAdm>;
@@ -156,5 +155,3 @@ export type TAdministrationItem = {
   familial: TFamilyAdm;
   file: string;
 };
-
-

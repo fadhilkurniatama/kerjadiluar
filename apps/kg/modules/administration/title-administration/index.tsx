@@ -1,5 +1,6 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import { FC, ReactElement } from 'react';
 import { RiCheckFill, RiErrorWarningFill } from 'react-icons/ri';
 import { useGetAllAdministration } from '../../../hooks/administration/hook';
@@ -8,6 +9,9 @@ import { AdministrationStatus } from '../enum';
 export const TitleAdministration: FC = (): ReactElement => {
   const { data, isLoading } = useGetAllAdministration();
   const getAdministrationStatus = data?.data?.details;
+  const pathname = usePathname();
+
+  const isBootcamp = pathname.includes('bootcamp');
 
   if (isLoading) {
     return <></>;
@@ -15,56 +19,57 @@ export const TitleAdministration: FC = (): ReactElement => {
 
   return (
     <div className="title px-8 md:px-14 lg:px-16 w-full">
-      <div className=" max-w-[1440px]  mx-auto">
-        <h1 className="text-[20px] font-[600]  text-black md:text-left mb-7">
-          Administrasi
+      <div className="max-w-[1440px] mx-auto">
+        <h1 className="text-2xl mt-6 font-bold text-black md:text-left mb-4">
+          {isBootcamp ? 'Administrasi Bootcamp' : 'Administrasi Perkuliahan'}
         </h1>
         <div
           className={`${
             getAdministrationStatus?.status ===
             AdministrationStatus.NotSubmitted
-              ? 'bg-yellow-100'
+              ? 'bg-yellow-500'
               : getAdministrationStatus?.status === AdministrationStatus.Pending
-              ? 'bg-primary-100'
+              ? 'bg-primary-500'
               : getAdministrationStatus?.status ===
                 AdministrationStatus.Accepted
-              ? 'bg-success-100'
-              : 'bg-yellow-100'
+              ? 'bg-green-600'
+              : 'bg-yellow-500'
           } w-full flex items-center gap-x-2 px-4 py-2.5 rounded-lg`}
         >
           <span className="text-2xl">
             {getAdministrationStatus?.status ===
             AdministrationStatus.NotSubmitted ? (
-              <RiErrorWarningFill className="text-yellow-500 text-2xl" />
+              <RiErrorWarningFill className="text-yellow-100 text-2xl" />
             ) : getAdministrationStatus?.status ===
               AdministrationStatus.Pending ? (
-              <RiErrorWarningFill className="text-primary-500 text-2xl" />
+              <RiErrorWarningFill className="text-primary-100 text-2xl" />
             ) : getAdministrationStatus?.status ===
               AdministrationStatus.Accepted ? (
-              <RiCheckFill className="text-success-500 text-2xl" />
+              <RiCheckFill className="text-success-100 text-2xl" />
             ) : (
-              <RiErrorWarningFill className="text-red-500 text-2xl" />
+              <RiErrorWarningFill className="text-red-100 text-2xl" />
             )}
           </span>
           {getAdministrationStatus?.status ===
           AdministrationStatus.NotSubmitted ? (
-            <p className="text-yellow-500">
+            <p className="text-yellow-100">
               Kamu belum mengisi administrasi, silahkan isi administrasi
               terlebih dahulu.
             </p>
           ) : getAdministrationStatus?.status ===
             AdministrationStatus.Pending ? (
-            <p className="text-primary-500">
+            <p className="text-primary-100">
               Administrasi kamu sedang dalam proses persetujuan.
             </p>
           ) : getAdministrationStatus?.status ===
             AdministrationStatus.Accepted ? (
-            <p className="text-success-500">
-              Administrasi kamu sudah disetujui, kamu bisa mengambil rencana
-              studi.
+            <p className="text-success-100">
+              {isBootcamp
+                ? 'Administrasi kamu sudah disetujui, kamu bisa mengambil bootcamp'
+                : 'Administrasi kamu sudah disetujui, kamu bisa mengambil rencana studi.'}
             </p>
           ) : (
-            <p className="text-red-500">
+            <p className="text-red-100">
               Kamu belum mengisi administrasi, silahkan isi administrasi
               terlebih dahulu.
             </p>

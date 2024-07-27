@@ -50,7 +50,6 @@ import MetodeBelajarIcon from './assets/icons/proses/ic-metode';
 import PendaftaranIcon from './assets/icons/proses/ic-pendaftaran';
 import PenyaluranKerjaIcon from './assets/icons/proses/ic-penyaluran';
 import PerbandinganIcon from './assets/icons/proses/ic-perbandingan';
-import PopupAdministration from './popup-administration';
 import { HomeIcon } from './assets/icons/ic-home';
 import { StudyplanIcon } from './assets/icons/ic-studyplan';
 import { ConvertionIcon } from './assets/icons/ic-convertion';
@@ -102,7 +101,6 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
       name: 'Administrasi',
       icon: <FcDocument size={20} className="text-success-base" />,
       onClick: () => {
-        // return setAdministrasiKonversiModal(true);
         return router.push('/administrasi');
       },
     },
@@ -416,7 +414,6 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         button={<AuthButton />}
         withSearch={addSearch}
       />
-      <PopupAdministration />
       <section className="flex flex-col h-full">{children}</section>
     </Fragment>
   );

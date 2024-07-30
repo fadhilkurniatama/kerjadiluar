@@ -18,7 +18,7 @@ export const NavbarFeatureMenu: FC<TNavbarFeaturesProps> = ({
         name="feature-menu"
         id="feature-menu"
       >
-        <div className=" h-[38px] w-[160px] px-4 flex items-center justify-center rounded-md shadow-sm font-semibold gap-1 text-base bg-orange-base text-white hover:bg-orange-300 transition-colors ease-in-out duration-300">
+        <div className=" h-[38px] w-[160px] px-4 flex items-center justify-center rounded-md shadow-sm font-semibold gap-1 text-base bg-[#510087] text-white hover:bg-orange-300 transition-colors ease-in-out duration-300">
           Semua Fitur
           <HiMiniSquaresPlus className="text-[20px] transition-colors ease-in-out duration-300" />
         </div>
@@ -36,7 +36,7 @@ export const NavbarFeatureMenu: FC<TNavbarFeaturesProps> = ({
           <div className="bg-[#FEEAA2] h-[108px] w-[240px] md:w-[270px] flex gap-1 flex-col items-center justify-center">
             <h1 className="text-neutral-800 font-bold text-xl">Fitur</h1>
             <Link href="/semua-fitur">
-              <p className="text-white bg-[#FAB317] text-sm px-2.5 py-1.5 rounded-lg shadow-sm">
+              <p className="text-white font-semibold bg-[#510087] text-sm px-2.5 py-1.5 rounded-lg shadow-sm">
                 Total 19 Fitur
               </p>
             </Link>
@@ -57,7 +57,7 @@ export const NavbarFeatureMenu: FC<TNavbarFeaturesProps> = ({
                     }
                   >
                     {feature.icon}
-                    <h1 className="text-neutral-900 text-xs text-center">
+                    <h1 className="text-neutral-900 font-semibold text-xs text-center">
                       {feature.name}
                     </h1>
                   </Menu.Item>
@@ -67,7 +67,9 @@ export const NavbarFeatureMenu: FC<TNavbarFeaturesProps> = ({
           </div>
           <Link href={'/semua-fitur'} passHref>
             <div className="bg-[#FEEAA2] hover:bg-[#FEEAA2]/80 cursor-pointer transition-colors ease-in-out duration-300 w-full flex items-center group justify-center py-4">
-              <h1 className="text-xs text-neutral-800">Lihat Semua</h1>
+              <h1 className="text-xs font-semibold text-neutral-800">
+                Lihat Semua
+              </h1>
             </div>
           </Link>
         </Menu.Items>

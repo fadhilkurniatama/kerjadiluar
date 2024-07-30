@@ -406,7 +406,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
   return (
     <Fragment>
       {alertShow && (
-        <div className="py-4 px-5 flex gap-5 bg-[#650d1b] ">
+        <div className="py-4 px-5 flex gap-5 bg-[#d4a373] text-black ">
           <div className="w-full mx-auto max-w-[1080px] flex gap-1 sm:gap-5">
             <div className="w-full text-white flex items-center justify-center">
               <div className="w-fit flex flex-col sm:flex-row gap-2 sm:gap-5 justify-center text-sm items-start sm:items-center">

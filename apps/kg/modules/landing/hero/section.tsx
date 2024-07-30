@@ -48,7 +48,7 @@ const HeroSection: FC = () => {
                   </Link>
                   <VideoPanduanModal />
                 </div>
-                <div className="space-y-2 mt-12 bg-[#a8dadc] rounded-lg p-4 text-neutral-900 w-max mx-auto">
+                <div className="space-y-2 mt-6 bg-[#a9d6e5] rounded-xl py-4 px-6 text-[#000814] w-max border shadow-sm mx-auto md:mx-0">
                   <div className="w-full text-center font-semibold text-sm lg:text-xl leading-relaxed">
                     Gabung Grup Mahasiswa Baru
                   </div>
@@ -58,14 +58,14 @@ const HeroSection: FC = () => {
                       target="_blank"
                       className="flex justify-center items-center bg-[#2a9d8f] py-2 px-4 lg:py-3 lg:px-8 text-xs lg:text-lg rounded-lg font-semibold text-white  text-green-50 hover:bg-[#2a9d8f]/80 transition"
                     >
-                      Grup Whatsapp <FaWhatsapp className="ml-2" />
+                      Whatsapp <FaWhatsapp className="ml-2" />
                     </Link>
                     <Link
                       href="https://t.me/+GY8KkO-tDyo3OWI1"
                       target="_blank"
-                      className="text-neutral-900 flex justify-center items-center py-2 px-4 lg:py-3 lg:px-8 text-xs lg:text-lg rounded-lg font-semibold transition bg-[#d4a373]"
+                      className="flex justify-center items-center py-2 px-4 lg:py-3 lg:px-8 text-xs lg:text-lg rounded-lg font-semibold transition bg-[#118ab2] text-white"
                     >
-                      Grup Telegram <FaTelegram className="ml-2" />
+                      Telegram <FaTelegram className="ml-2" />
                     </Link>
                   </div>
                 </div>

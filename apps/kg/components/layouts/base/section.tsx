@@ -8,22 +8,19 @@ import { FcDocument } from 'react-icons/fc';
 import { MdDashboard, MdLogout } from 'react-icons/md';
 import { logoutRequest } from '../../../hooks/authentications/request';
 
-import {
-  FaBook,
-  FaCertificate,
-  FaComments,
-  FaExchangeAlt,
-  FaHome,
-  FaListAlt,
-  FaTasks,
-} from 'react-icons/fa';
 import { TBaseLayoutProps } from './types';
 
 import { Button } from '@kampus-gratis/components/atoms';
 import { Navbar } from '@kampus-gratis/components/molecules';
-import { FaAward, FaClipboardList, FaLightbulb } from 'react-icons/fa6';
-import { RiComputerLine } from 'react-icons/ri';
+import Link from 'next/link';
+import { BiXCircle } from 'react-icons/bi';
 import { useProfile } from '../../../hooks/profile/hook';
+import { BootcampIcon } from './assets/icons/ic-bootcamp';
+import { ConvertionIcon } from './assets/icons/ic-convertion';
+import { GradingIcon } from './assets/icons/ic-grading';
+import { HomeIcon } from './assets/icons/ic-home';
+import { MystudyIcon } from './assets/icons/ic-mystudy';
+import { StudyplanIcon } from './assets/icons/ic-studyplan';
 import BlogIcon from './assets/icons/kepustakaan/ic-blog';
 import KGpediaIcon from './assets/icons/kepustakaan/ic-kgpedia';
 import PodcastIcon from './assets/icons/kepustakaan/ic-podcast';
@@ -50,15 +47,6 @@ import MetodeBelajarIcon from './assets/icons/proses/ic-metode';
 import PendaftaranIcon from './assets/icons/proses/ic-pendaftaran';
 import PenyaluranKerjaIcon from './assets/icons/proses/ic-penyaluran';
 import PerbandinganIcon from './assets/icons/proses/ic-perbandingan';
-import { HomeIcon } from './assets/icons/ic-home';
-import { StudyplanIcon } from './assets/icons/ic-studyplan';
-import { ConvertionIcon } from './assets/icons/ic-convertion';
-import { MystudyIcon } from './assets/icons/ic-mystudy';
-import { GradingIcon } from './assets/icons/ic-grading';
-import { BootcampIcon } from './assets/icons/ic-bootcamp';
-import Link from 'next/link';
-import { BsArrowRight } from 'react-icons/bs';
-import { BiXCircle } from 'react-icons/bi';
 
 const AuthButton: FC = (): ReactElement => (
   <div className="flex gap-4">
@@ -406,29 +394,29 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
   return (
     <Fragment>
       {alertShow && (
-        <div className="py-4 px-5 flex gap-5 bg-[#d4a373] text-black ">
+        <div className="py-4 px-5 flex gap-5 bg-blue-base text-white ">
           <div className="w-full mx-auto max-w-[1080px] flex gap-1 sm:gap-5">
-            <div className="w-full text-white flex items-center justify-center">
+            <div className="w-full  flex items-center justify-center">
               <div className="w-fit flex flex-col sm:flex-row gap-2 sm:gap-5 justify-center text-sm items-start sm:items-center">
                 <p className="w-fit">
                   Kuliah di kampusgratis.id 2024 ,{' '}
-                  <strong>Gabung Group mahasiswa baru sekarang!</strong>
+                  <strong>Gabung Grup mahasiswa baru sekarang!</strong>
                 </p>
                 <Link
                   href={'https://t.me/+GY8KkO-tDyo3OWI1'}
                   target="_blank"
-                  className="text-white flex gap-2 items-center hover:underline transition"
+                  className=" flex gap-2 items-center hover:underline transition"
                 >
                   Telegram
-                  <FaTelegram size={20} className="text-white" />
+                  <FaTelegram size={20} className="" />
                 </Link>
                 <Link
                   href={'https://chat.whatsapp.com/Lj6HdtudxXQA73Y68Mcfrs'}
                   target="_blank"
-                  className="text-white flex gap-2 items-center hover:underline transition"
+                  className=" flex gap-2 items-center hover:underline transition"
                 >
                   Whatsapp
-                  <FaWhatsapp size={20} className="text-white" />
+                  <FaWhatsapp size={20} className="" />
                 </Link>
               </div>
             </div>
@@ -436,7 +424,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
               onClick={() => setAlertShow(false)}
               className="cursor-pointer flex items-center"
             >
-              <BiXCircle className="w-6 h-6 text-white" />
+              <BiXCircle className="w-6 h-6 " />
             </div>
           </div>
         </div>

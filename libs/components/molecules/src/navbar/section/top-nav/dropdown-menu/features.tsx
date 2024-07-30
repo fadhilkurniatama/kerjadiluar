@@ -18,7 +18,7 @@ export const NavbarFeatureMenu: FC<TNavbarFeaturesProps> = ({
         name="feature-menu"
         id="feature-menu"
       >
-        <div className=" h-[38px] w-[160px] px-4 flex items-center justify-center rounded-md shadow-sm font-semibold gap-1 text-base bg-[#510087] text-white hover:bg-orange-300 transition-colors ease-in-out duration-300">
+        <div className=" h-[38px] w-[160px] px-4 flex items-center justify-center rounded-md shadow-sm font-semibold gap-1 text-base bg-[#5c0099] hover:bg-[#510087] text-white transition-colors ease-in-out duration-300">
           Semua Fitur
           <HiMiniSquaresPlus className="text-[20px] transition-colors ease-in-out duration-300" />
         </div>
@@ -36,7 +36,7 @@ export const NavbarFeatureMenu: FC<TNavbarFeaturesProps> = ({
           <div className="bg-[#FEEAA2] h-[108px] w-[240px] md:w-[270px] flex gap-1 flex-col items-center justify-center">
             <h1 className="text-neutral-800 font-bold text-xl">Fitur</h1>
             <Link href="/semua-fitur">
-              <p className="text-white font-semibold bg-[#510087] text-sm px-2.5 py-1.5 rounded-lg shadow-sm">
+              <p className="text-white font-semibold bg-[#5c0099] text-sm px-2.5 py-1.5 rounded-lg shadow-sm">
                 Total 19 Fitur
               </p>
             </Link>

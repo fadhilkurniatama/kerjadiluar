@@ -64,10 +64,6 @@ export const RencanaStudiModule = () => {
                     setIsFilterOpen(true);
                     params.set('faculty', faculty.id);
                     params.has('major') && params.delete('major');
-                    params.has('semester') && params.delete('semester');
-                    params.has('level') && params.delete('level');
-                    params.has('credit') && params.delete('credit');
-                    params.has('search') && params.delete('search');
                     setDeb('');
                     router.push(`?${params.toString()}`);
                   }}

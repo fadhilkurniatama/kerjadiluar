@@ -382,6 +382,7 @@ export const PrivateInformation: FC = (): ReactElement => {
               name={'university'}
               placeholder={'Masukkan universitas asal'}
               status={errors.university ? 'error' : 'none'}
+              hint="Isi: belum pernah, jika belum pernah kuliah"
             />
           </div>
           <div className="form-label mb-3">
@@ -390,10 +391,11 @@ export const PrivateInformation: FC = (): ReactElement => {
               control={control}
               className="outline outline-none focus:outline-none !border-2 !border-grey-200"
               type={'text'}
-              label={`Program Studi (Optional)`}
+              label={`Program Studi Asal (Optional)`}
               name={'major'}
               placeholder={'Masukkan Program Studi'}
               status={errors.major ? 'error' : 'none'}
+              hint="Isi: belum pernah, jika belum pernah kuliah"
             />
           </div>
           <div className="form-label mb-3">
@@ -406,6 +408,7 @@ export const PrivateInformation: FC = (): ReactElement => {
               name={'semester'}
               placeholder={'Masukkan semester'}
               status={errors.semester ? 'error' : 'none'}
+              hint="Isi: belum pernah, jika belum pernah kuliah"
             />
           </div>
           <div className="form-label mb-3">
@@ -418,6 +421,7 @@ export const PrivateInformation: FC = (): ReactElement => {
               label={`NIM atau NPM (Optional)`}
               placeholder={'Masukkan NIM atau NPM'}
               status={errors.nim ? 'error' : 'none'}
+              hint="Isi: belum pernah, jika belum pernah kuliah"
             />
           </div>
         </div>

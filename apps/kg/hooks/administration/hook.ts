@@ -15,6 +15,7 @@ import {
   TBiodataAdm,
   TBiodataResponse,
   TConstantsResponse,
+  TFacultyAdm,
   TFamilyAdm,
   TFamilyResponse,
   TFileAdm,
@@ -25,6 +26,7 @@ import {
 } from '../../types/administration';
 import {
   constantsRequest,
+  facultyInformationRequest,
   familyInformationRequest,
   fileInformationRequest,
   getAdmRequest,
@@ -72,7 +74,7 @@ export const useGetAllAdministration = (): UseQueryResult<
   TMetaErrorResponse
 > =>
   useQuery({
-    queryKey: ['get-all-adminitration'],
+    queryKey: ['get-all-administration'],
     queryFn: async () => await getAdmRequest(),
   });
 
@@ -97,6 +99,18 @@ export const useFamilyInformation = (): UseMutationResult<
   return useMutation({
     mutationKey: ['family-information-post'],
     mutationFn: async (payload) => await familyInformationRequest(payload),
+  });
+};
+
+export const useFacultyInformation = (): UseMutationResult<
+  TFamilyResponse,
+  TMetaErrorResponse,
+  TFacultyAdm,
+  unknown
+> => {
+  return useMutation({
+    mutationKey: ['faculty-information-post'],
+    mutationFn: async (payload) => await facultyInformationRequest(payload),
   });
 };
 

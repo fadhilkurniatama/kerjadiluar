@@ -2,8 +2,8 @@
 
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
-import { FC, Fragment, ReactElement } from 'react';
-import { FaRegUserCircle } from 'react-icons/fa';
+import { FC, Fragment, ReactElement, useState } from 'react';
+import { FaRegUserCircle, FaTelegram, FaWhatsapp } from 'react-icons/fa';
 import { FcDocument } from 'react-icons/fc';
 import { MdDashboard, MdLogout } from 'react-icons/md';
 import { logoutRequest } from '../../../hooks/authentications/request';
@@ -56,6 +56,9 @@ import { ConvertionIcon } from './assets/icons/ic-convertion';
 import { MystudyIcon } from './assets/icons/ic-mystudy';
 import { GradingIcon } from './assets/icons/ic-grading';
 import { BootcampIcon } from './assets/icons/ic-bootcamp';
+import Link from 'next/link';
+import { BsArrowRight } from 'react-icons/bs';
+import { BiXCircle } from 'react-icons/bi';
 
 const AuthButton: FC = (): ReactElement => (
   <div className="flex gap-4">
@@ -398,8 +401,46 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
     avatar: profileData?.data.user.avatar as string,
   };
 
+  const [alertShow, setAlertShow] = useState(true);
+
   return (
     <Fragment>
+      {alertShow && (
+        <div className="py-4 px-5 flex gap-5 bg-[#650d1b] ">
+          <div className="w-full mx-auto max-w-[1080px] flex gap-1 sm:gap-5">
+            <div className="w-full text-white flex items-center justify-center">
+              <div className="w-fit flex flex-col sm:flex-row gap-2 sm:gap-5 justify-center text-sm items-start sm:items-center">
+                <p className="w-fit">
+                  Kuliah di kampusgratis.id 2024 ,{' '}
+                  <strong>Gabung Group mahasiswa baru sekarang!</strong>
+                </p>
+                <Link
+                  href={'https://t.me/+GY8KkO-tDyo3OWI1'}
+                  target="_blank"
+                  className="text-white flex gap-2 items-center hover:underline transition"
+                >
+                  Telegram
+                  <FaTelegram size={20} className="text-white" />
+                </Link>
+                <Link
+                  href={'https://chat.whatsapp.com/Lj6HdtudxXQA73Y68Mcfrs'}
+                  target="_blank"
+                  className="text-white flex gap-2 items-center hover:underline transition"
+                >
+                  Whatsapp
+                  <FaWhatsapp size={20} className="text-white" />
+                </Link>
+              </div>
+            </div>
+            <div
+              onClick={() => setAlertShow(false)}
+              className="cursor-pointer flex items-center"
+            >
+              <BiXCircle className="w-6 h-6 text-white" />
+            </div>
+          </div>
+        </div>
+      )}
       <Navbar
         mobileMenuItems={_megaMenuItems}
         megaMenuItems={_megaMenuItems}

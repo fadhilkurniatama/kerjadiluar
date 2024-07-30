@@ -24,7 +24,19 @@ export type TAdministrationItem = {
   biodatas: TBiodataAdm;
   familials: TFamilyAdm;
   files: TFileAdm;
+  majors: TMajorAdm;
 };
+
+export interface TMajorAdm {
+  id: string;
+  name: string;
+  slug: string;
+  code: any;
+  degree: string;
+  thumbnail: string;
+  status: string;
+  taken_at: string;
+}
 
 export type TDetailAdm = {
   id: string;
@@ -77,6 +89,11 @@ export type TFileAdm = {
   transcript?: File;
   letter_of_recommendation?: File;
   student_card?: File;
+};
+
+export type TFacultyAdm = {
+  faculty_id: string;
+  major_id: string;
 };
 
 export type TConstantsAdm = {

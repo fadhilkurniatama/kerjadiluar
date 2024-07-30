@@ -24,7 +24,7 @@ export type TAdministrationItem = {
   biodatas: TBiodataAdm;
   familials: TFamilyAdm;
   files: TFileAdm;
-  majors: TMajorAdm;
+  studies: TMajorAdm;
 };
 
 export interface TMajorAdm {

@@ -48,19 +48,27 @@ const HeroSection: FC = () => {
                   </Link>
                   <VideoPanduanModal />
                 </div>
-                <div className="justify-center flex mt-2 lg:mt-6 md:justify-start gap-4">
-                  <Link
-                    href="/auth/register"
-                    className="flex justify-center items-center bg-green-600 py-2 px-4 lg:py-3 lg:px-8 text-xs lg:text-lg rounded-lg font-semibold text-white border border-green-200 text-green-50 hover:bg-green-600/80 transition"
-                  >
-                    Grup Whatsapp <FaWhatsapp className="ml-2" />
-                  </Link>
-                  <Link
-                    href="/auth/register"
-                    className="text-white flex justify-center items-center bg-transparent py-2 px-4 lg:py-3 lg:px-8 text-xs lg:text-lg rounded-lg font-semibold transition bg-[#0088cc] border border-white"
-                  >
-                    Grup Telegram <FaTelegram className="ml-2" />
-                  </Link>
+                <div className="space-y-4 mt-4">
+                  <div className="w-full text-center md:text-start text-neutral-50 text-sm lg:text-xl font-normal leading-relaxed">
+                    Gabung Grup Mahasiswa Baru
+                  </div>
+                  <div className="justify-center items-center flex mt-2 lg:mt-6 md:justify-start gap-4">
+                    <Link
+                      href="https://chat.whatsapp.com/Lj6HdtudxXQA73Y68Mcfrs"
+                      target="_blank"
+                      className="flex justify-center items-center bg-green-600 py-2 px-4 lg:py-3 lg:px-8 text-xs lg:text-lg rounded-lg font-semibold text-white border border-green-200 text-green-50 hover:bg-green-600/80 transition"
+                    >
+                      Grup Whatsapp <FaWhatsapp className="ml-2" />
+                    </Link>
+                    <p className="text-white text-xs lg:text-lg">atau</p>
+                    <Link
+                      href="https://t.me/+GY8KkO-tDyo3OWI1"
+                      target="_blank"
+                      className="text-white flex justify-center items-center bg-transparent py-2 px-4 lg:py-3 lg:px-8 text-xs lg:text-lg rounded-lg font-semibold transition bg-[#0088cc] border border-white"
+                    >
+                      Grup Telegram <FaTelegram className="ml-2" />
+                    </Link>
+                  </div>
                 </div>
               </div>
               <div className="w-full flex justify-center self-center">

@@ -16,16 +16,16 @@ export const AdministrationModule: FC = (): ReactElement => {
             description="Pilih administrasi untuk perkuliahan"
             icon={<FaGraduationCap size={28} />}
             href="/administrasi/perkuliahan"
-            backgroundColor="bg-[#bfdbf7]"
-            textColor="bg-[#bfdbf7]"
+            backgroundColor="bg-[#003566]"
+            textColor="text-[#e6ebe0]"
           />
           <ChoiceCard
             title="Administrasi Bootcamp"
             description="Pilih administrasi untuk bootcamp"
             icon={<IoCodeSlash size={28} />}
             href="/administrasi/bootcamp"
-            backgroundColor="bg-[#c4d8bf]"
-            textColor="bg-[#2f4f3a]"
+            backgroundColor="bg-[#007f5f]"
+            textColor="text-[#faf9f9]"
           />
         </div>
       </div>
@@ -51,10 +51,10 @@ const ChoiceCard = ({
   return (
     <Link href={href} className="w-full max-w-[568px]">
       <div
-        className={`${backgroundColor} hover:${backgroundColor}/90 text-[bg-[#c4d8bf]"] flex items-center flex-col p-4 border border-neutral-400 rounded-lg shadow-sm transition cursor-pointer group gap-2 py-12`}
+        className={`${backgroundColor} hover:${backgroundColor}/90 ${textColor} flex items-center flex-col p-4 border border-neutral-400 rounded-lg shadow-sm transition cursor-pointer group gap-2 py-12`}
       >
         <div className="flex-shrink-0">
-          <div className={`p-3 ${backgroundColor} rounded-full`}>{icon}</div>
+          <div className={`p-3 rounded-full`}>{icon}</div>
         </div>
         <div className="text-center">
           <h3 className="text-lg font-bold">{title}</h3>

@@ -86,7 +86,9 @@ export const TopNav: FC<TNavbarProps> = ({
             {...props}
           />
         ) : (
-          <section className="xl:inline-block hidden">{button}</section>
+          <section className="xl:inline-block hidden font-semibold">
+            {button}
+          </section>
         )}
 
         <HamburgerIcon />

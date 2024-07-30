@@ -10,18 +10,22 @@ export const AdministrationModule: FC = (): ReactElement => {
         <h1 className="text-2xl font-bold text-neutral-900 text-center">
           Pilih Jenis Administrasi
         </h1>
-        <div className="flex flex-col gap-4 justify-center mt-6 items-center">
+        <div className="flex flex-col md:flex-row gap-4 justify-center mt-6 items-center">
           <ChoiceCard
             title="Administrasi Perkuliahan"
             description="Pilih administrasi untuk perkuliahan"
             icon={<FaGraduationCap size={28} />}
             href="/administrasi/perkuliahan"
+            backgroundColor="#bfdbf7"
+            textColor="#053c5e"
           />
           <ChoiceCard
             title="Administrasi Bootcamp"
             description="Pilih administrasi untuk bootcamp"
             icon={<IoCodeSlash size={28} />}
             href="/administrasi/bootcamp"
+            backgroundColor="#c4d8bf"
+            textColor="#2f4f3a"
           />
         </div>
       </div>
@@ -34,21 +38,31 @@ const ChoiceCard = ({
   description,
   icon,
   href,
+  backgroundColor,
+  textColor,
 }: {
   title: string;
   description: string;
   icon: ReactElement;
   href: string;
+  backgroundColor: string;
+  textColor: string;
 }) => {
   return (
     <Link href={href} className="w-full max-w-[568px]">
-      <div className="flex items-center flex-col p-4 bg-white border border-gray-300 rounded-lg shadow-sm hover:bg-neutral-200 transition cursor-pointer group gap-2">
+      <div
+        className={`bg-[${backgroundColor}] hover:bg-[${backgroundColor}]/90 text-[${textColor}] flex items-center flex-col p-4 border text-[#c4d8bf] border-neutral-400 rounded-lg shadow-sm transition cursor-pointer group gap-2 py-12`}
+      >
         <div className="flex-shrink-0">
-          <div className="p-2 bg-gray-100 rounded-full">{icon}</div>
+          <div
+            className={`p-3 text-[${backgroundColor}] bg-[${textColor}] rounded-full`}
+          >
+            {icon}
+          </div>
         </div>
         <div className="text-center">
-          <h3 className="text-lg font-bold text-gray-900">{title}</h3>
-          <p className="text-sm text-gray-600">{description}</p>
+          <h3 className="text-lg font-bold">{title}</h3>
+          <p className="text-sm">{description}</p>
         </div>
       </div>
     </Link>

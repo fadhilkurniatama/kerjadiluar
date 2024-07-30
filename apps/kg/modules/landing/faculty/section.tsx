@@ -36,7 +36,7 @@ const FacultySection: FC = () => {
   return (
     <section className="lg:flex flex-col gap-y-[20px] px-8 2xl:px-0 py-5 mx-auto max-w-[1440px] relative w-full">
       <div className="flex gap-12 items-center flex-col lg:flex-row">
-        <div className="rounded-lg overflow-hidden">
+        <div className="rounded-lg overflow-hidden flex-shrink-0">
           <Image
             src={'/images/RISMA.png'}
             width={360}
@@ -45,7 +45,7 @@ const FacultySection: FC = () => {
             className="object-cover rounded-xl overflow-hidden"
           />
         </div>
-        <div className="">
+        <div className="w-full">
           <h1 className="absolute z-40 text-black font-[700] text-[36px]">
             Pilihan Fakultas
           </h1>

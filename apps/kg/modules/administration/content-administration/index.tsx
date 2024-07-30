@@ -7,6 +7,8 @@ import { FileInformation } from '../file-information';
 import { JobsInformation } from '../jobs-information';
 import { PrivateInformation } from '../private-information';
 import { Stepper } from '../stepper';
+import { TextField } from '@kampus-gratis/components/atoms';
+import { FacultyInformation } from '../faculty-information';
 
 export const ContentAdministration = (): ReactElement => {
   const pathname = usePathname();
@@ -19,6 +21,7 @@ export const ContentAdministration = (): ReactElement => {
         ) : (
           <div className="border border-neutral-300 p-4 rounded-lg">
             <Stepper />
+            <FacultyInformation />
             <PrivateInformation />
             <JobsInformation />
             <FileInformation />

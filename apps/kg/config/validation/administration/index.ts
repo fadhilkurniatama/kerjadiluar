@@ -134,6 +134,11 @@ export const validationSchemaJobsInformation = z.object({
     .min(1, { message: 'Pekerjaan sendiri harus diisi' }),
 });
 
+export const validationSchemaFacultyInformation = z.object({
+  faculty_id: z.string().min(1, { message: 'Fakultas harus diisi' }),
+  major_id: z.string().min(1, { message: 'Jurusan harus diisi' }),
+});
+
 const MAX_FILE_SIZE = 2000000;
 const ACCEPTED_IMAGE_TYPES = [
   'image/jpeg',

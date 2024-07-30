@@ -2,6 +2,7 @@ import {
   ADMINISTRATION,
   ADMINISTRATION_BIODATA,
   ADMINISTRATION_CONSTANTS,
+  ADMINISTRATION_FACULTY,
   ADMINISTRATION_FAMILIAL,
   ADMINISTRATION_FILE,
 } from '@kampus-gratis/utils';
@@ -11,6 +12,7 @@ import {
   TBiodataAdm,
   TBiodataResponse,
   TConstantsResponse,
+  TFacultyAdm,
   TFamilyAdm,
   TFamilyResponse,
   TFileAdm,
@@ -52,6 +54,13 @@ export const fileInformationRequest = async (
     },
     data: serialize(payload),
   });
+  return data;
+};
+
+export const facultyInformationRequest = async (
+  payload: TFacultyAdm
+): Promise<TFamilyResponse> => {
+  const { data } = await api.post(ADMINISTRATION_FACULTY, payload);
   return data;
 };
 

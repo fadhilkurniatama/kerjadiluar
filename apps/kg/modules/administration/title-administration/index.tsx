@@ -5,6 +5,9 @@ import { FC, ReactElement } from 'react';
 import { RiCheckFill, RiErrorWarningFill } from 'react-icons/ri';
 import { useGetAllAdministration } from '../../../hooks/administration/hook';
 import { AdministrationStatus } from '../enum';
+import { IoIosWarning } from 'react-icons/io';
+import Link from 'next/link';
+import { FaTelegram, FaWhatsapp } from 'react-icons/fa';
 
 export const TitleAdministration: FC = (): ReactElement => {
   const { data, isLoading } = useGetAllAdministration();
@@ -39,7 +42,7 @@ export const TitleAdministration: FC = (): ReactElement => {
           <span className="text-2xl">
             {getAdministrationStatus?.status ===
             AdministrationStatus.NotSubmitted ? (
-              <RiErrorWarningFill className="text-yellow-100 text-2xl" />
+              <RiErrorWarningFill className="text-white text-2xl" />
             ) : getAdministrationStatus?.status ===
               AdministrationStatus.Pending ? (
               <RiErrorWarningFill className="text-primary-100 text-2xl" />
@@ -52,7 +55,7 @@ export const TitleAdministration: FC = (): ReactElement => {
           </span>
           {getAdministrationStatus?.status ===
           AdministrationStatus.NotSubmitted ? (
-            <p className="text-yellow-100">
+            <p className="text-white">
               Kamu belum mengisi administrasi, silahkan isi administrasi
               terlebih dahulu.
             </p>
@@ -69,13 +72,71 @@ export const TitleAdministration: FC = (): ReactElement => {
                 : 'Administrasi kamu sudah disetujui, kamu bisa mengambil rencana studi.'}
             </p>
           ) : (
-            <p className="text-red-100">
+            <p className="text-white">
               Kamu belum mengisi administrasi, silahkan isi administrasi
               terlebih dahulu.
             </p>
           )}
         </div>
+        {!isBootcamp && data?.data?.majors.length !== 0 ? (
+          <div className="p-6 border mt-4 rounded-lg">
+            <h2 className="mb-1 text-2xl font-bold">
+              Gabung grup mahasiswa baru
+            </h2>
+            <p className="mb-4 text-gray-600">
+              Bergabunglah dengan grup mahasiswa baru kami di Telegram dan
+              WhatsApp
+            </p>
+            <div className="flex gap-2 flex-col sm:flex-row">
+              <CommunityCard
+                title="Grup Telegram"
+                description="Bergabung dengan kami di Telegram."
+                icon={<FaTelegram size={32} className="text-blue-500" />}
+                buttonText="Gabung"
+                href="https://t.me/+GY8KkO-tDyo3OWI1"
+              />
+              <CommunityCard
+                title="Grup WhatsApp"
+                description="Bergabung dengan kami di WhatsApp."
+                icon={<FaWhatsapp size={32} className="text-green-500" />}
+                buttonText="Gabung"
+                href="https://chat.whatsapp.com/Lj6HdtudxXQA73Y68Mcfrs"
+              />
+            </div>
+          </div>
+        ) : null}
       </div>
+    </div>
+  );
+};
+
+const CommunityCard = ({
+  title,
+  description,
+  icon,
+  buttonText,
+  href,
+}: {
+  title: string;
+  description: string;
+  icon: ReactElement;
+  buttonText: string;
+  href: string;
+}) => {
+  return (
+    <div className="w-full flex items-center justify-between p-4 bg-white border border-gray-300 rounded-lg shadow-sm">
+      <div className="flex items-center ">
+        <div className="flex-shrink-0  ">{icon}</div>
+        <div className="ml-4">
+          <h3 className="text-lg font-bold text-gray-900">{title}</h3>
+          <p className="text-sm text-gray-600">{description}</p>
+        </div>
+      </div>
+      <Link href={href} passHref target="_blank">
+        <button className="px-4 py-2 font-semibold text-white bg-blue-base rounded-md">
+          {buttonText}
+        </button>
+      </Link>
     </div>
   );
 };

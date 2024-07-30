@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { FC } from 'react';
-import { FaArrowRight } from 'react-icons/fa';
+import { FaArrowRight, FaTelegram, FaWhatsapp } from 'react-icons/fa';
 import HeroBg from '../../../public/images/hero-background.svg';
 import VideoPanduanModal from './video-modal';
 
@@ -47,6 +47,20 @@ const HeroSection: FC = () => {
                     Daftar Bootcamp
                   </Link>
                   <VideoPanduanModal />
+                </div>
+                <div className="justify-center flex mt-2 lg:mt-6 md:justify-start gap-4">
+                  <Link
+                    href="/auth/register"
+                    className="flex justify-center items-center bg-green-600 py-2 px-4 lg:py-3 lg:px-8 text-xs lg:text-lg rounded-lg font-semibold text-white border border-green-200 text-green-50 hover:bg-green-600/80 transition"
+                  >
+                    Grup Whatsapp <FaWhatsapp className="ml-2" />
+                  </Link>
+                  <Link
+                    href="/auth/register"
+                    className="text-white flex justify-center items-center bg-transparent py-2 px-4 lg:py-3 lg:px-8 text-xs lg:text-lg rounded-lg font-semibold transition bg-[#0088cc] border border-white"
+                  >
+                    Grup Telegram <FaTelegram className="ml-2" />
+                  </Link>
                 </div>
               </div>
               <div className="w-full flex justify-center self-center">

@@ -37,7 +37,7 @@ export const NavbarFeatureMenu: FC<TNavbarFeaturesProps> = ({
             <h1 className="text-neutral-800 font-bold text-xl">Fitur</h1>
             <Link href="/semua-fitur">
               <p className="text-white bg-[#FAB317] text-sm px-2.5 py-1.5 rounded-lg shadow-sm">
-                Total 18 Fitur
+                Total 19 Fitur
               </p>
             </Link>
           </div>

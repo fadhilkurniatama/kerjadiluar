@@ -113,21 +113,25 @@ export const SubjectCard: React.FC<DataCard> = ({
       className="bg-white border border-gray-200 rounded-xl shadow-lg flex flex-col justify-between min-w-[300px] xl:max-w-[300px]"
     >
       <div className="w-full p-4 pb-1 relative">
-        <Image
-          src={thumbnail || ''}
-          loading="lazy"
-          alt=""
-          width={0}
-          height={0}
-          sizes="100vh"
-          style={{
-            width: 'auto',
-            minWidth: '100%',
-            height: '150px',
-            objectFit: 'cover',
-          }}
-          className="rounded-lg"
-        />
+        {thumbnail ? (
+          <Image
+            src={thumbnail || ''}
+            loading="lazy"
+            alt=""
+            width={0}
+            height={0}
+            sizes="100vh"
+            style={{
+              width: 'auto',
+              minWidth: '100%',
+              height: '150px',
+              objectFit: 'cover',
+            }}
+            className="rounded-lg"
+          />
+        ) : (
+          <div className="h-36 bg-gray-300 rounded-lg animate-pulse" />
+        )}
         <div className="absolute top-6 right-6 bg-rose-900 text-white px-2 py-1 text-[10px] rounded-md">
           <span>
             Tingkat Kesulitan:

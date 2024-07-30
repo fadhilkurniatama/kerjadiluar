@@ -26,7 +26,7 @@ export const FacultyInformation: FC = (): ReactElement => {
   const { data: majorData } = useGetAllMajor();
   const { data } = useGetAllAdministration();
   const queryClient = useQueryClient();
-  const administrationData = data?.data?.majors;
+  const administrationData = data?.data?.studies;
 
   type ValidationSchema = z.infer<typeof validationSchemaFacultyInformation>;
 
@@ -127,7 +127,7 @@ export const FacultyInformation: FC = (): ReactElement => {
             Kamu sudah mengambil
             <span className="font-bold text-red-500">
               {' '}
-              Jurusan {administrationData[0].name}{' '}
+              Jurusan {administrationData[0].major_name}{' '}
             </span>
             , silahkan hubungi admin jika ingin mengubah data
           </p>

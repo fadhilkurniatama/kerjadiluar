@@ -78,7 +78,7 @@ export const TitleAdministration: FC = (): ReactElement => {
             </p>
           )}
         </div>
-        {!isBootcamp && data?.data?.majors.length !== 0 ? (
+        {!isBootcamp && data?.data?.studies.length !== 0 ? (
           <div className="p-6 border mt-4 rounded-lg">
             <h2 className="mb-1 text-2xl font-bold">
               Gabung grup mahasiswa baru

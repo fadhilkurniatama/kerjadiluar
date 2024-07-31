@@ -189,7 +189,7 @@ export const LoginModule: FC = () => {
           </form>
         </AuthLayout>
         <ForgotModule />
-        <OtpModule email={getPopupForgotPassword} />
+        <OtpModule type="FORGOT_PASSWORD" email={getPopupForgotPassword} />
       </Suspense>
     </ErrorBoundary>
   );

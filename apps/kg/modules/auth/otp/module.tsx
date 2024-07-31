@@ -8,6 +8,7 @@ import OTPInput from 'react-otp-input';
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import {
+  useForgot,
   useForgotPasswordVerify,
   useOtpRequest,
   useOtpVerify,
@@ -20,7 +21,8 @@ export const OtpModule: FC<TOTPProps> = (props) => {
   const { setPopupOtp, getPopupOtp } = usePopupOtp();
 
   const [otp, setOtp] = useState('');
-  const { mutate: request } = useOtpRequest();
+  const { mutate: requestRegister } = useOtpRequest();
+  const { mutate: requestForgotPassword } = useForgot();
   const { mutate: verifyRegister } = useOtpVerify();
   const { mutate: verifyForgot } = useForgotPasswordVerify();
   const { push } = useRouter();
@@ -109,18 +111,22 @@ export const OtpModule: FC<TOTPProps> = (props) => {
       <div className="flex w-full justify-center py-2 px-4 md:px-20 text-sm md:text-base">
         <span>
           Belum menerima kode?{' '}
-          <span
-            onClick={() => {
-              setTimer(60);
-              request({
-                email: props.email,
-              });
-            }}
-            ref={intervalRef}
-            className="text-primary-base font-bold"
-          >
-            {timer < 0 ? 'Kirim Ulang' : timer}
-          </span>
+          {timer < 0 ? (
+            <span
+              onClick={() => {
+                setTimer(60);
+                props.type === 'REGISTER'
+                  ? requestRegister({ email: props.email })
+                  : requestForgotPassword({ email: props.email });
+              }}
+              ref={intervalRef}
+              className="text-blue-base font-bold cursor-pointer"
+            >
+              Kirim Ulang
+            </span>
+          ) : (
+            <span className="text-blue-base font-bold">{timer}</span>
+          )}
         </span>
       </div>
     </PopupModal>

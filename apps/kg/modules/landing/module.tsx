@@ -13,11 +13,13 @@ import InvitationSection from './invitation/section';
 import PartnerSection from './partner/section';
 import ProgramSection from './program/section';
 import { TestimonySection } from './testimony';
+import PlayStoreSection from './play-store/section';
 
 export const LandingPageModules: FC = () => {
   return (
     <>
       <HeroSection />
+      <PlayStoreSection />
       <FacultySection />
       <GlimpseSection />
       <ProgramSection />

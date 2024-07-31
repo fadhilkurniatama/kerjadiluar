@@ -72,8 +72,13 @@ export const RencanaStudiModule = () => {
                 </button>
               ))}
             </div>
-            <div className="flex gap-4 mt-4 mx-auto">
-              <label htmlFor="email" className="relative w-full">
+            <div className="flex gap-4 mt-4 mx-auto justify-center">
+              <FilterStudyPlan
+                data={data.data}
+                isFilterOpen={isFilterOpen}
+                setIsFilterOpen={setIsFilterOpen}
+              />
+              <label htmlFor="email" className="relative w-max">
                 <input
                   type="email"
                   name="email"
@@ -90,11 +95,6 @@ export const RencanaStudiModule = () => {
                     text-white pointer-events-none w-8 h-8 absolute top-1/2 transform -translate-y-1/2 right-2"
                 />
               </label>
-              <FilterStudyPlan
-                data={data.data}
-                isFilterOpen={isFilterOpen}
-                setIsFilterOpen={setIsFilterOpen}
-              />
             </div>
             <div className="mt-8 space-y-6">
               {semesterList &&

@@ -19,6 +19,7 @@ export type TOTPRequestPayload = {
 
 export type TOTPProps = {
   email: string;
+  type: 'REGISTER' | 'FORGOT_PASSWORD'
 };
 
 export type TOtpPopup = {

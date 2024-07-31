@@ -216,7 +216,7 @@ export const RegisterModule: FC = () => {
           </div>
         </form>
       </AuthLayout>
-      <OtpModule email={watch('email')} />
+      <OtpModule type="REGISTER" email={watch('email')} />
     </Suspense>
   );
 };

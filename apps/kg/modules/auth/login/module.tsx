@@ -59,21 +59,14 @@ export const LoginModule: FC = () => {
         email: data.email,
         password: data.password,
         redirect: false,
-        headers: {
-          'User-Agent':
-            'Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36 248.352 (KHTML, like Gecko) Chrome/',
-        },
       });
       if (response?.ok && response?.url !== null) {
         const callbackURL = searchParams.get('callbackUrl');
-        const redirect = callbackURL
-          ? decodeURIComponent(callbackURL)
-          : '/beranda';
-
-        router.push(redirect);
+        callbackURL
+          ? router.push(decodeURIComponent(callbackURL))
+          : router.push('/beranda');
       } else {
         setError('Terjadi kesalahan, silahkan coba lagi!');
-        console.error(response?.error);
       }
 
       if (
@@ -92,7 +85,6 @@ export const LoginModule: FC = () => {
       }
     } catch (e) {
       e instanceof Error ? setError(e.message) : setError('Terjadi kesalahan!');
-      console.error(e);
     }
     setLoading(false);
   });

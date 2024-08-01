@@ -83,7 +83,7 @@ export const SubjectDetailsModule: FC = (): ReactElement => {
           </p>
         </div>
 
-        <div className="flex flex-col gap-[25px] select-none">
+        <div className="flex flex-col gap-5 select-none">
           {overview?.link && (
             <div className="flex flex-col">
               <div className="bg-white rounded-lg">

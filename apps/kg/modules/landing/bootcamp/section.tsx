@@ -36,7 +36,7 @@ export default function BootcampSection() {
             Temukan bootcamp yang sesuai dengan minat dan kebutuhan Anda.
           </p>
         </div>
-        {topicData.data.topics ? (
+        {/* {topicData.data.topics ? (
           <div className="flex flex-wrap gap-2 justify-center">
             <Button
               className={`rounded-xl font-semibold px-6 py-2.5 cursor-pointer transition ${
@@ -72,7 +72,7 @@ export default function BootcampSection() {
               Tidak Ada Topik
             </p>
           </div>
-        )}
+        )} */}
         {filteredData.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mb-12">
             {filteredData.map((subject: TSubject, index: number) => (

@@ -185,7 +185,14 @@ export default function DetailBootcampModal({
                           </div>
                         )}
                       </div>
-                      <p className="text-sm text-gray-500 text-start pt-2 max-h-[180px]">
+                      {isOverdue && (
+                        <p className="text-warning-base text-sm pt-1">
+                          {' '}
+                          Bootcamp ini sudah di mulai, silahkan mendaftar pada
+                          batch selanjutnya
+                        </p>
+                      )}
+                      <p className="text-sm text-gray-500 text-start  max-h-[180px]">
                         Klik Detail untuk melihat informasi lebih lanjut
                       </p>
                       <div className="flex items-center gap-2 w-full justify-between pt-4 flex-row">
@@ -203,12 +210,6 @@ export default function DetailBootcampModal({
                         </Link>
                         <Button
                           type="button"
-                          disabled={
-                            is_taken ||
-                            !is_available ||
-                            total_session === 0 ||
-                            isOverdue
-                          }
                           className={`inline-flex justify-center items-center w-full px-3 py-2 font-medium text-center text-white bg-primary-500 rounded-lg hover:bg-primary-600 focus:ring-4 focus:outline-none focus:ring-blue-300 disabled:bg-gray-300 disabled:cursor-not-allowed
                             ${is_taken ? '!bg-success-base/50' : ''}
                             `}

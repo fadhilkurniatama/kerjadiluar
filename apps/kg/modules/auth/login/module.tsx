@@ -22,6 +22,7 @@ import { validationSchemaLogin } from '../../../config';
 import {
   usePopupForgotPass,
   usePopupForgotPassword,
+  usePopupOtp,
 } from '../../../hooks/authentications/hook';
 import { ForgotModule } from '../forgot';
 import { OtpModule } from '../otp';
@@ -36,12 +37,14 @@ export const LoginModule: FC = () => {
   const [loading, setLoading] = useState(false);
   const { getPopupForgotPassword } = usePopupForgotPassword();
   const { setPopupStatus } = usePopupForgotPass();
+  const { setPopupOtp } = usePopupOtp();
   const [getError, setError] = useState<string | undefined | null>(undefined);
 
   const {
     control,
     formState: { isValid, errors },
     handleSubmit,
+    watch,
   } = useForm<ValidationSchema>({
     resolver: zodResolver(validationSchemaLogin),
     mode: 'all',
@@ -60,33 +63,30 @@ export const LoginModule: FC = () => {
         password: data.password,
         redirect: false,
       });
+
       if (response?.ok && response?.url !== null) {
         const callbackURL = searchParams.get('callbackUrl');
         callbackURL
           ? router.push(decodeURIComponent(callbackURL))
           : router.push('/beranda');
-      } else {
-        setError('Terjadi kesalahan, silahkan coba lagi!');
-      }
-
-      if (
-        response?.url === null &&
-        response?.error === 'Invalid email and password combination'
-      ) {
-        setError('Email atau kata sandi salah! Silahkan coba lagi.');
-      }
-
-      if (
-        response?.url === null &&
-        response?.error ===
-          "This email hasn't verified. Please verify your email address"
-      ) {
-        setError('Email belum terverifikasi! Silahkan cek email anda.');
+      } else if (response?.error) {
+        switch (response.error) {
+          case 'Invalid email and password combination':
+            setError('Email atau kata sandi salah! Silahkan coba lagi.');
+            break;
+          case "This email hasn't verified. Please verify your email address":
+            setError('Email belum terverifikasi! Silahkan cek email anda.');
+            setPopupOtp(true);
+            break;
+          default:
+            setError('Terjadi kesalahan, silahkan coba lagi!');
+        }
       }
     } catch (e) {
       e instanceof Error ? setError(e.message) : setError('Terjadi kesalahan!');
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   });
 
   const onGoogleLogin = async () => {
@@ -189,7 +189,7 @@ export const LoginModule: FC = () => {
           </form>
         </AuthLayout>
         <ForgotModule />
-        <OtpModule type="FORGOT_PASSWORD" email={getPopupForgotPassword} />
+        <OtpModule type="REGISTER" email={watch('email')} />
       </Suspense>
     </ErrorBoundary>
   );

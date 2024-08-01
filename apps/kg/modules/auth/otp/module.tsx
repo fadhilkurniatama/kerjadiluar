@@ -102,7 +102,7 @@ export const OtpModule: FC<TOTPProps> = (props) => {
           shouldAutoFocus
           inputStyle={inputStyle}
           containerStyle={
-            'w-full flex gap-x-2 md:gap-x-6 items-center justify-center overflow-scroll py-4'
+            'w-full flex gap-x-2 md:gap-x-6 items-center justify-center overflow-auto py-4'
           }
           inputType="number"
           renderInput={(props) => <input {...props} />}

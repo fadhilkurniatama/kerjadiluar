@@ -114,18 +114,6 @@ export const SessionSection: FC<{
       link: `${pathname}/tugas/${session.id}`,
     },
     {
-      title: 'Diskusi Kuliah',
-      type: 'DISSCUSSION',
-      icon: <IoChatboxEllipses className="text-green-500 text-xl" />,
-      link: `${pathname}/diskusi/${session.id}`,
-    },
-    {
-      title: 'Live Mentoring',
-      type: 'LIVE_MENTORING',
-      icon: <MdMonitor className="text-blue-500 text-xl" />,
-      link: `${pathname}/live-mentoring/${session.id}`,
-    },
-    {
       title: 'Refleksi Pembelajaran',
       type: 'REFLECTION',
       icon: <TbCloudSearch className="text-orange-500 text-xl" />,
@@ -137,13 +125,24 @@ export const SessionSection: FC<{
       icon: <FaUserEdit className="text-teal-500 text-xl" />,
       link: `${pathname}/penilaian-pengajar/${session.id}`,
     },
+    {
+      title: 'Diskusi Kuliah',
+      type: 'DISSCUSSION',
+      icon: <IoChatboxEllipses className="text-green-500 text-xl" />,
+      link: `${pathname}/diskusi/${session.id}`,
+    },
+    {
+      title: 'Live Mentoring',
+      type: 'LIVE_MENTORING',
+      icon: <MdMonitor className="text-blue-500 text-xl" />,
+      link: `${pathname}/live-mentoring/${session.id}`,
+    },
   ];
 
   return (
     <div key={index} className="flex flex-col">
       <button
         onClick={() => handleOnClick()}
-        // disabled={session.is_locked && !isSessionStarted()}
         className={`px-[30px] py-[14px] flex justify-between items-center rounded-lg text-white ${
           session.is_locked || !isSessionStarted()
             ? 'bg-neutral-500 hover:opacity-90'
@@ -178,40 +177,47 @@ export const SessionSection: FC<{
       {isOpen === `Accordion-${session.no}` ? (
         <div className="w-[94%] mx-auto">
           {dataModule.map((item, index) => (
-            <div
-              key={index}
-              className="h-[60px] items-center flex justify-between border-b border-neutral-300 pl-[21px] pr-[40.5px]"
-            >
-              <div className="flex gap-x-6">
-                {item.icon}
-                <Link
-                  href={
-                    isProgressFinished(item.type) === 'LOCKED' ? '' : item.link
-                  }
-                  aria-disabled={isProgressFinished(item.type) === 'LOCKED'}
-                  className={`text-base 
+            <>
+              <div
+                key={index}
+                className="h-[60px] items-center flex justify-between border-b border-neutral-300 pl-[21px] pr-[40.5px]"
+              >
+                <div className="flex gap-x-6">
+                  {item.icon}
+                  <Link
+                    href={
+                      isProgressFinished(item.type) === 'LOCKED'
+                        ? ''
+                        : item.link
+                    }
+                    aria-disabled={isProgressFinished(item.type) === 'LOCKED'}
+                    className={`text-base 
                   ${
                     isProgressFinished(item.type) === 'LOCKED'
                       ? 'text-gray-400 cursor-default'
                       : 'text-neutral-800 hover:underline'
                   }
                   `}
-                >
-                  {item.title}
-                </Link>
+                  >
+                    {item.title}
+                  </Link>
+                </div>
+                <div>
+                  {isProgressFinished(item.type) === 'FINISHED' ? (
+                    <FaCircleCheck
+                      className="text-green-600 mr-0.5"
+                      size={20}
+                    />
+                  ) : isProgressFinished(item.type) === 'FAILED' ? (
+                    <IoCloseCircle className="text-red-500" size={24} />
+                  ) : isProgressFinished(item.type) === 'LOCKED' ? (
+                    <IoIosLock className="text-gray-400" size={24} />
+                  ) : (
+                    ''
+                  )}
+                </div>
               </div>
-              <div>
-                {isProgressFinished(item.type) === 'FINISHED' ? (
-                  <FaCircleCheck className="text-green-600 mr-0.5" size={20} />
-                ) : isProgressFinished(item.type) === 'FAILED' ? (
-                  <IoCloseCircle className="text-red-500" size={24} />
-                ) : isProgressFinished(item.type) === 'LOCKED' ? (
-                  <IoIosLock className="text-gray-400" size={24} />
-                ) : (
-                  ''
-                )}
-              </div>
-            </div>
+            </>
           ))}
         </div>
       ) : (

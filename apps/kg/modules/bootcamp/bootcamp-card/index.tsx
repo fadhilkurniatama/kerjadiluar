@@ -14,6 +14,7 @@ interface CardBootcampProps {
   brochure?: string;
   total_session?: number;
   slug?: string;
+  topic_name?: string;
 }
 
 export default function CardBootcamp({
@@ -28,9 +29,28 @@ export default function CardBootcamp({
   brochure,
   total_session,
   slug,
+  topic_name,
 }: CardBootcampProps) {
   const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
 
+  const generatedBadgeColor = (topic?: string) => {
+    switch (topic) {
+      case 'AI & Data Science':
+        return 'bg-[#4caf50] text-[#74c69d]';
+      case 'Soft Skill':
+        return 'bg-[#ff9800] text-[#74c69d]';
+      case 'Teknologi Informasi':
+        return 'bg-[#ff9800] text-[#74c69d]';
+      case 'Design':
+        return 'bg-[#e91e63] text-[#74c69d]';
+      case 'Bisnis':
+        return 'bg-[#9c27b0] text-[#74c69d]';
+      case 'Leadership':
+        return 'bg-[#9c27b0] text-[#74c69d]';
+      default:
+        return 'bg-[#607d8b] text-[#74c69d]';
+    }
+  };
   return (
     <>
       <div
@@ -38,7 +58,7 @@ export default function CardBootcamp({
         id={slug}
         onClick={() => setIsDetailModalOpen(!isDetailModalOpen)}
       >
-        <div className="relative w-full px-4 flex justify-between items-center gap-2 h-[120px]">
+        <div className="relative w-full px-4 flex flex-col pt-2 gap-2 h-[140px]">
           <Image
             src={thumbnail}
             loading="lazy"
@@ -49,36 +69,24 @@ export default function CardBootcamp({
             style={{
               width: 'auto',
               minWidth: '100%',
-              height: '120px',
+              height: '140px',
               objectFit: 'cover',
             }}
             className="rounded-lg absolute top-0 left-0 brightness-50"
           />
+          <div
+            className={`text-white px-2 py-1 text-[10px] w-max rounded-md font-semibold z-10
+        ${generatedBadgeColor(topic_name)}
+        `}
+          >
+            {topic_name}
+          </div>
           <h5
             className="text-lg font-bold tracking-tight text-white z-10 line-clamp-3 drop-shadow-[0_1.2px_1.2px_rgba(0,0,0,0.8)]
 "
           >
             {name}
           </h5>
-          <div
-            className={`text-white px-2 py-1 text-[10px] rounded-md font-semibold z-10
-        ${
-          level === 1
-            ? 'bg-blue-500'
-            : level === 2
-            ? 'bg-green-500'
-            : 'bg-rose-500'
-        }
-        `}
-          >
-            <span>
-              {level === 1
-                ? ' Basic'
-                : level === 2
-                ? ' Intermediate'
-                : ' Advance'}
-            </span>
-          </div>
         </div>
       </div>
       <DetailBootcampModal

@@ -26,6 +26,25 @@ export default function BootcampModule() {
       )
     : data?.data?.subjects;
 
+  const generatedButtonColor = (topic?: string) => {
+    switch (topic) {
+      case 'AI & Data Science':
+        return 'bg-[#4caf50] text-[#fff]';
+      case 'Soft Skill':
+        return 'bg-[#ff9800] text-[#fff]';
+      case 'Teknologi Informasi':
+        return 'bg-[#ff9800] text-[#fff]';
+      case 'Design':
+        return 'bg-[#e91e63] text-[#fff]';
+      case 'Bisnis':
+        return 'bg-[#9c27b0] text-[#fff]';
+      case 'Leadership':
+        return 'bg-[#9c27b0] text-[#fff]';
+      default:
+        return 'bg-[#607d8b] text-[#fff]';
+    }
+  };
+
   return (
     <section className="py-1 bg-[#FAFAFA] px-6 md:px-14 lg:px-16">
       <main className="max-w-[1440px] mx-auto py-4 bg-white rounded-lg px-2 md:px-6 mb-10 pb-10">
@@ -77,35 +96,32 @@ export default function BootcampModule() {
               Temukan bootcamp yang sesuai dengan minat dan kebutuhan Anda.
             </p>
           </div>
-          {topicData.data.topics ? (
+          {/* {topicData.data.topics ? (
             <div className="flex flex-wrap gap-2 justify-center">
               <Button
-                className={`rounded-xl font-semibold px-6 py-2.5 cursor-pointer transition ${
-                  selectedTopic === ''
-                    ? 'bg-[#1b4332] text-[#74c69d]'
-                    : 'bg-[#74c69d] text-[#1b4332] hover:bg-[#74c69d]/70'
-                }`}
+                className={`rounded-xl font-semibold px-6 py-2.5 cursor-pointer transition bg-[#1b4332] text-[#fff]
+               `}
                 type="button"
                 onClick={() => setSelectedTopic('')}
               >
                 Semua Topik
               </Button>
-              {topicData.data.topics.map(
-                (topic: TBootcampTopicItem, index: number) => (
+              {topicData.data.topics
+                .filter(
+                  (topic: TBootcampTopicItem) => topic.total_bootcamps > 0
+                )
+                .map((topic: TBootcampTopicItem, index: number) => (
                   <Button
-                    className={`rounded-xl font-semibold px-6 py-2.5 cursor-pointer transition ${
-                      topic.slug === selectedTopic
-                        ? 'bg-[#1b4332] text-[#74c69d]'
-                        : 'bg-[#74c69d] text-[#1b4332] hover:bg-[#74c69d]/70'
-                    }`}
+                    className={`rounded-xl font-semibold px-6 py-2.5 cursor-pointer transition 
+                      ${generatedButtonColor(topic.name)}
+                      `}
                     type="button"
                     key={index}
                     onClick={() => setSelectedTopic(topic.slug)}
                   >
                     {topic.name}
                   </Button>
-                )
-              )}
+                ))}
             </div>
           ) : (
             <div className="flex justify-center items-center w-full h-[300px]">
@@ -113,7 +129,7 @@ export default function BootcampModule() {
                 Tidak Ada Topik
               </p>
             </div>
-          )}
+          )} */}
           {filteredData.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mb-12">
               {filteredData.map((subject: TSubject, index: number) => (

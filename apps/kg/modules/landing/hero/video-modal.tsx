@@ -3,10 +3,15 @@
 import { Dialog, Transition } from '@headlessui/react';
 import { Button } from '@nextui-org/react';
 import { Fragment, useState } from 'react';
-import { FaPlay } from 'react-icons/fa6';
+import { FaBook, FaPlay } from 'react-icons/fa6';
+import { IoIosClose } from 'react-icons/io';
+import { IoClose } from 'react-icons/io5';
+import { VideoPlayerPanduan } from './video-player';
+import { MdQuestionAnswer } from 'react-icons/md';
 
 export default function VideoPanduanModal() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isActive, setIsActive] = useState('panduan');
 
   function closeModal() {
     setIsOpen(false);
@@ -38,7 +43,7 @@ export default function VideoPanduanModal() {
           </Transition.Child>
 
           <div className="fixed inset-0 overflow-y-auto">
-            <div className="flex min-h-full items-center justify-center p-4 text-center">
+            <div className="flex min-h-full max-w-[900px] mx-auto items-center justify-center p-4 text-center">
               <Transition.Child
                 as={Fragment}
                 enter="ease-out duration-300"
@@ -48,43 +53,63 @@ export default function VideoPanduanModal() {
                 leaveFrom="opacity-100 scale-100"
                 leaveTo="opacity-0 scale-95"
               >
-                <Dialog.Panel className="relative w-full max-w-md transform overflow-hidden rounded-2xl bg-white p-6 text-left align-middle shadow-xl transition-all">
+                <Dialog.Panel className="relative w-full transform overflow-hidden rounded-2xl bg-white p-6 text-left align-middle shadow-xl transition-all">
                   <div className="absolute top-4 right-4">
                     <Button
                       type="button"
                       className="p-2 rounded-full hover:bg-gray-100 transition text-neutral-900"
                       onClick={closeModal}
                     >
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        className="h-6 w-6"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M6 18L18 6M6 6l12 12"
-                        />
-                      </svg>
+                      <IoClose size={24} />
                     </Button>
                   </div>
                   <Dialog.Title
                     as="h3"
-                    className="text-lg font-medium leading-6 text-gray-900 max-w-[300px]"
+                    className="text-lg font-bold leading-6 text-gray-900 max-w-[300px]"
                   >
                     Panduan Kampus Gratis
                   </Dialog.Title>
-                  <div className="h-[calc(100vh-5rem)] md:h-[calc(100vh-10rem)] mt-4">
-                    <iframe
-                      src="/video/panduan-kampus-gratis.mp4"
-                      title="YouTube video player"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                      className="w-full h-full"
-                    ></iframe>
+                  <div className="flex justify-between mt-4 items-center gap-4 flex-col md:flex-row">
+                    <div className="w-full">
+                      <div className="font-semibold text-center">
+                        Pilih jenis panduan yang ingin kamu lihat
+                      </div>
+                      <div className="flex flex-col items-center gap-2 mt-4">
+                        <button
+                          onClick={() => setIsActive('panduan')}
+                          className={`flex gap-4 items-center text-start md:max-w-[400px] w-full border border-neutral-400 rounded-lg p-4 text-sm transition ${
+                            isActive === 'panduan'
+                              ? 'bg-blue-base text-white hover:bg-blue-base/90'
+                              : 'hover:bg-neutral-100'
+                          }`}
+                        >
+                          <FaBook size={22} />
+                          <div className="">
+                            <h3 className="font-semibold">Video Panduan</h3>
+                            <p className="text-xs">
+                              klik untuk melihat video panduan
+                            </p>
+                          </div>
+                        </button>
+                        <button
+                          onClick={() => setIsActive('faq')}
+                          className={`flex gap-4 items-center text-start md:max-w-[400px] w-full border border-neutral-400 rounded-lg p-4 text-sm transition ${
+                            isActive === 'faq'
+                              ? 'bg-blue-base text-white hover:bg-blue-base/90'
+                              : 'hover:bg-neutral-100'
+                          }`}
+                        >
+                          <MdQuestionAnswer size={22} />
+                          <div className="">
+                            <h3 className="font-semibold">Video FAQ</h3>
+                            <p className="text-xs">
+                              klik untuk melihat video FAQ
+                            </p>
+                          </div>
+                        </button>
+                      </div>
+                    </div>
+                    <VideoPlayerPanduan isActive={isActive} />
                   </div>
                 </Dialog.Panel>
               </Transition.Child>

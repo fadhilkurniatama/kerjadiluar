@@ -29,7 +29,7 @@ export const QuizModule = () => {
     },
     {
       name: `Pertemuan ${quizList?.detail.session_no}`,
-      link: `/studi-ku/${subjectId}/kuis/${sessionId}`,
+      link: `/studi-ku/${subjectId}/session/${sessionId}/kuis/${sessionId}`,
     },
   ];
 

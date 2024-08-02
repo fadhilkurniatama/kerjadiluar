@@ -36,16 +36,12 @@ export const QuizTakeBreadCrumb = () => {
       link: `/studi-ku/${subjectId}`,
     },
     {
-      name: `Pertemuan ${data?.data.session.session_no}`,
-      link: `/studi-ku/${subjectId}/kuis/${sessionId}`,
-    },
-    {
       name: data?.data.quiz.title,
-      link: `/studi-ku/${subjectId}/kuis/${sessionId}/${quizId}`,
+      link: `/studi-ku/${subjectId}/session/${sessionId}/kuis/${quizId}`,
     },
     {
       name: 'Mulai Kuis',
-      link: `/studi-ku/${subjectId}/kuis/${sessionId}/${quizId}/mulai`,
+      link: `/studi-ku/${subjectId}/session/${sessionId}/kuis/${quizId}/mulai`,
     },
   ];
 

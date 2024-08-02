@@ -10,7 +10,7 @@ import { logoutRequest } from '../../../hooks/authentications/request';
 
 import { TBaseLayoutProps } from './types';
 
-import { Button } from '@kampus-gratis/components/atoms';
+import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { Navbar } from '@kampus-gratis/components/molecules';
 import Link from 'next/link';
 import { BiXCircle } from 'react-icons/bi';
@@ -73,7 +73,11 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
   addSearch,
 }): ReactElement => {
   const router = useRouter();
-  const { data } = useSession();
+  const { data, status } = useSession();
+
+  if(status === 'loading') {
+    return <LoadingSpinner/>
+  }
 
   const _pop_up_menu = [
     {
@@ -399,7 +403,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
             <div className="w-full  flex items-center justify-center">
               <div className="w-fit flex flex-col sm:flex-row gap-2 sm:gap-5 justify-center text-sm items-start sm:items-center">
                 <p className="w-fit">
-                  Kuliah di kampusgratis.id 2024 ,{' '}
+                  Kuliah di kampusgratis.id 2024,{' '}
                   <strong>Gabung Grup mahasiswa baru sekarang!</strong>
                 </p>
                 <Link
@@ -415,7 +419,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
                   target="_blank"
                   className=" flex gap-2 items-center hover:underline transition"
                 >
-                  Whatsapp
+                  WhatsApp
                   <FaWhatsapp size={20} className="" />
                 </Link>
               </div>

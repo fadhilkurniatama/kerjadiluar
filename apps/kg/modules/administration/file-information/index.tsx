@@ -142,7 +142,7 @@ export const FileInformation: FC = (): ReactElement => {
             required
             name={'student_card'}
             accepted=".jpg, .jpeg, .png"
-            label={'KTM'}
+            label={'Kartu Pelajar atau Kartu Tanda Mahasiswa (KTM)'}
             message={errors.student_card?.message?.toString()}
             status={errors.student_card ? 'error' : 'none'}
           />

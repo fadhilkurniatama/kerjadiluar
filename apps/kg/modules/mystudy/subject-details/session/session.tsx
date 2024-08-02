@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { FC, ReactElement, useState } from 'react';
 import { toast } from 'react-hot-toast';
-import { BsQuestionCircle } from 'react-icons/bs';
+import { BsQuestionCircleFill } from 'react-icons/bs';
 import { FaClipboardList, FaUserEdit } from 'react-icons/fa';
 import { FaCircleCheck } from 'react-icons/fa6';
 import { IoIosLock } from 'react-icons/io';
@@ -85,7 +85,7 @@ export const SessionSection: FC<{
             `Anda harus mengerjakan ${lastOnGoingContent.title} pada pertemuan ${lastOnGoingSession.no} terlebih dahulu`
           );
         }
-        return toast.error(`Pertemuan ini belum dibuka`);
+        return toast.error('Pertemuan ini belum dibuka');
       }
       return toast.error('Pertemuan ini belum dibuka');
     }
@@ -99,34 +99,22 @@ export const SessionSection: FC<{
       title: 'Modul',
       type: 'MODULE',
       icon: <IoDocumentText className="text-blue-500 text-xl" />,
-      link: `${pathname}/${session.id}`,
+      link: ``,
       subItemKey: 'modules',
     },
     {
       title: 'Kuis',
       type: 'QUIZ',
-      icon: <BsQuestionCircle className="text-yellow-500 text-xl" />,
-      link: `${pathname}/kuis/${session.id}`,
-      subItemKey: 'quizzes'
+      icon: <BsQuestionCircleFill className="text-yellow-500 text-xl" />,
+      link: ``,
+      subItemKey: 'quizzes',
     },
     {
       title: 'Tugas',
       type: 'ASSIGNMENT',
       icon: <FaClipboardList className="text-red-500 text-xl" />,
-      link: `${pathname}/tugas/${session.id}`,
-      subItemKey: 'assignments'
-    },
-    {
-      title: 'Diskusi Kuliah',
-      type: 'DISSCUSSION',
-      icon: <IoChatboxEllipses className="text-green-500 text-xl" />,
-      link: `${pathname}/diskusi/${session.id}`,
-    },
-    {
-      title: 'Live Mentoring',
-      type: 'LIVE_MENTORING',
-      icon: <MdMonitor className="text-blue-500 text-xl" />,
-      link: `${pathname}/live-mentoring/${session.id}`,
+      link: ``,
+      subItemKey: 'assignments',
     },
     {
       title: 'Refleksi Pembelajaran',
@@ -143,7 +131,7 @@ export const SessionSection: FC<{
   ];
 
   return (
-    <div className="bg-white rounded-lg shadow-md overflow-hidden mb-4">
+    <div className="bg-white rounded-lg shadow-md overflow-hidden">
       <button
         onClick={() => handleOnClick()}
         className={`w-full px-6 py-4 text-white text-left font-semibold flex justify-between items-center ${
@@ -175,69 +163,136 @@ export const SessionSection: FC<{
         )}
       </button>
 
- {isOpen === `Accordion-${session.no}` && (
-        <div className="p-4">
+      {isOpen === `Accordion-${session.no}` && (
+        <div className="p-4 pb-0">
           {dataModule.map((item, moduleIndex) => {
-            const progressItem = session.progress.find(p => p.type === item.type);
+            const progressItem = session.progress.find(
+              (p) => p.type === item.type
+            );
             const isLocked = isProgressFinished(item.type) === 'LOCKED';
             return (
-              <div key={moduleIndex} className="mb-5 last:mb-0">
-                <div className={`flex items-center justify-between gap-3 pb-3 ${
-                  item.type === 'ASSESSMENT' ? '' : 'border-b'
-                } border-gray-200`}>
+              <div key={moduleIndex} className="mb-4 last:mb-0">
+                <div
+                  className={`flex items-center justify-between gap-3 pb-4 ${
+                    item.type === 'LIVE_MENTORING' ? '' : 'border-b'
+                  } border-gray-200`}
+                >
                   <div className="flex items-center gap-4">
                     {item.icon}
                     <Link
-                      href={isLocked ? '' : item.link}
+                      href={isLocked || !item.link ? '' : item.link}
                       aria-disabled={isLocked}
                       className={`font-medium ${
                         isLocked
                           ? 'text-gray-400 cursor-default'
-                          :'text-gray-800 hover:underline'
-                      }`}
+                          : 'text-gray-800'
+                      }
+                      ${
+                        item.link && !isLocked
+                          ? 'hover:underline'
+                          : 'cursor-default'
+                      }
+                      `}
                     >
                       {item.title}
                     </Link>
                   </div>
                   <div>
-                    {isProgressFinished(item.type) === 'FINISHED' ? (
-                      <FaCircleCheck className="text-green-600 mr-0.5" size={20} />
-                    ) : isProgressFinished(item.type) === 'FAILED' ? (
-                      <IoCloseCircle className="text-red-500" size={24} />
-                    ) : isLocked ? (
+                    {isLocked ? (
                       <IoIosLock className="text-gray-400" size={24} />
                     ) : null}
                   </div>
                 </div>
-                {progressItem && item.subItemKey && progressItem[item.subItemKey] && (
-                  <div className="ml-10 mt-4 pl-6 border-l border-gray-200">
-                    {progressItem[item.subItemKey].map((subItem: any, subIndex: number) => (
-                      <div key={subIndex} className="flex justify-between items-center py-3 border-b border-gray-100 last:border-b-0">
-                        {isLocked ? (
-                          <span className="text-sm text-gray-400">
-                            {item.title} {subIndex + 1}: {subItem.title}
-                          </span>
-                        ) : (
-                          <Link
-                            href={`${item.link}/${subItem.id}`}
-                            className="text-sm text-gray-600 hover:underline"
+                {progressItem &&
+                  item.subItemKey &&
+                  progressItem[item.subItemKey] && (
+                    <div className="ml-6 pl-2 border-b border-gray-200">
+                      {progressItem[item.subItemKey].map(
+                        (subItem: any, subIndex: number) => (
+                          <div
+                            key={subIndex}
+                            className="flex justify-between items-center py-4 border-b border-gray-100 last:border-b-0"
                           >
-                            {item.title} {subIndex + 1}: {subItem.title}
-                          </Link>
-                        )}
-                        <span className={`text-xs ${
-                          isLocked ? 'text-gray-400' :
-                          subItem.status === 'FINISHED' ? 'text-green-600' :
-                          subItem.status === 'FAILED' ? 'text-red-500' :
-                          subItem.status === 'PENDING' ? 'text-blue-500' :
-                          'text-gray-400'
-                        }`}>
-                          {isLocked ? 'LOCKED' : subItem.status.toUpperCase()}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                )}
+                            <div className="flex items-center gap-2">
+                              <span className="">
+                                {progressItem.type === 'MODULE' ? (
+                                  <IoDocumentText
+                                    className="text-neutral-700"
+                                    size={20}
+                                  />
+                                ) : progressItem.type === 'QUIZ' ? (
+                                  <BsQuestionCircleFill
+                                    className="text-neutral-700"
+                                    size={18}
+                                  />
+                                ) : progressItem.type === 'ASSIGNMENT' ? (
+                                  <FaClipboardList
+                                    className="text-neutral-700"
+                                    size={20}
+                                  />
+                                ) : null}
+                              </span>
+                              {isLocked ? (
+                                <span className="text-sm text-gray-400">
+                                  {subItem.title}
+                                </span>
+                              ) : (
+                                <Link
+                                  href={`
+                                    ${
+                                      progressItem.type === 'MODULE'
+                                        ? `${pathname}/session/${session.id}/modul/${subItem.id}`
+                                        : progressItem.type === 'QUIZ'
+                                        ? `${pathname}/session/${session.id}/kuis/${subItem.id}`
+                                        : progressItem.type === 'ASSIGNMENT'
+                                        ? `${pathname}/session/${session.id}/tugas/${subItem.id}`
+                                        : ''
+                                    }
+                                    `}
+                                  className="text-sm text-gray-600 hover:underline"
+                                >
+                                  {subItem.title}
+                                </Link>
+                              )}
+                            </div>
+                            <span
+                              className={`text-sm font-medium ${
+                                isLocked
+                                  ? 'text-gray-400'
+                                  : subItem.status === 'FINISHED'
+                                  ? 'text-green-600'
+                                  : subItem.status === 'FAILED'
+                                  ? 'text-red-500'
+                                  : subItem.status === 'PENDING'
+                                  ? 'text-blue-500'
+                                  : 'text-gray-400'
+                              }`}
+                            >
+                              {isLocked ? (
+                                'LOCKED'
+                              ) : isProgressFinished(item.type) ===
+                                'FINISHED' ? (
+                                <FaCircleCheck
+                                  className="text-green-600 mr-0.5"
+                                  size={20}
+                                />
+                              ) : isProgressFinished(item.type) === 'FAILED' ? (
+                                <IoCloseCircle
+                                  className="text-red-500"
+                                  size={24}
+                                />
+                              ) : isLocked ? (
+                                <IoIosLock
+                                  className="text-gray-400"
+                                  size={24}
+                                />
+                              ) : null}
+                            </span>
+                          </div>
+                        )
+                      )}
+                    </div>
+                  )}
               </div>
             );
           })}

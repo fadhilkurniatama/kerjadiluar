@@ -22,16 +22,12 @@ export const LayoutHistoryQuiz = () => {
       link: `/studi-ku/${subjectId}`,
     },
     {
-      name: `Pertemuan ${quizDetail?.data.session.session_no}`,
-      link: `/studi-ku/${subjectId}/kuis/${sessionId}`,
-    },
-    {
       name: quizDetail?.data.quiz.title,
-      link: `/studi-ku/${subjectId}/kuis/${sessionId}/${quizId}`,
+      link: `/studi-ku/${subjectId}/session/${sessionId}/kuis/${quizId}`,
     },
     {
       name: 'Riwayat Kuis',
-      link: `/studi-ku/${subjectId}/kuis/${sessionId}/${quizId}/riwayat-quiz`,
+      link: `/studi-ku/${subjectId}/session/${sessionId}/kuis/${quizId}/riwayat-quiz`,
     },
   ];
 

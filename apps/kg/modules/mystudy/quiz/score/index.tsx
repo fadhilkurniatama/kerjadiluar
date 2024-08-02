@@ -87,16 +87,12 @@ export const QuizScoreModule = (): ReactElement => {
       link: `/studi-ku/${subjectId}`,
     },
     {
-      name: `Pertemuan ${quizDetail?.data.session.session_no}`,
-      link: `/studi-ku/${subjectId}/kuis/${sessionId}`,
-    },
-    {
       name: quizDetail?.data.quiz.title,
-      link: `/studi-ku/${subjectId}/kuis/${sessionId}/${quizId}`,
+      link: `/studi-ku/${subjectId}/session/${sessionId}/kuis/${quizId}`,
     },
     {
       name: 'Hasil Quiz',
-      link: `/studi-ku/${subjectId}/kuis/${sessionId}/${quizId}/mulai/nilai-quiz`,
+      link: `/studi-ku/${subjectId}/session/${sessionId}/kuis/${quizId}/mulai/nilai-quiz`,
     },
   ];
 
@@ -157,7 +153,7 @@ export const QuizScoreModule = (): ReactElement => {
                       {dataQuizScores?.remaining_attempt > 0 && (
                         <div className="w-full ">
                           <Link
-                            href={`/studi-ku/${subjectId}/kuis/${sessionId}/${quizId}`}
+                            href={`/studi-ku/${subjectId}/session/${sessionId}/kuis/${quizId}`}
                           >
                             <button
                               type="button"

@@ -85,7 +85,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
       icon: <MdDashboard size={20} className="text-primary-base" />,
     },
     {
-      name: 'Profile',
+      name: 'Profil',
       onClick: () => {
         return router.push('/profile');
       },

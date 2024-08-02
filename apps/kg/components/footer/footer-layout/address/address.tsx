@@ -12,7 +12,7 @@ export const FooterAddress: FC = (): ReactElement => {
             <span>:</span>
           </section>
           <span>
-            Jl.Radio IV No.8B Barito Kebayoran Baru, Jakarta Selatan 12130
+            Jl. Radio IV No.8B Barito Kebayoran Baru, Jakarta Selatan 12130
           </span>
         </li>
         <li className="flex gap-2 ">

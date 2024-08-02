@@ -189,7 +189,7 @@ export default function DetailBootcampModal({
                         <p className="text-warning-base text-sm pt-1">
                           {' '}
                           Bootcamp ini sudah di mulai, silahkan mendaftar pada
-                          batch selanjutnya
+                          batch di bulan september dan oktober
                         </p>
                       )}
                       <p className="text-sm text-gray-500 text-start  max-h-[180px]">
@@ -213,6 +213,12 @@ export default function DetailBootcampModal({
                           className={`inline-flex justify-center items-center w-full px-3 py-2 font-medium text-center text-white bg-primary-500 rounded-lg hover:bg-primary-600 focus:ring-4 focus:outline-none focus:ring-blue-300 disabled:bg-gray-300 disabled:cursor-not-allowed
                             ${is_taken ? '!bg-success-base/50' : ''}
                             `}
+                          disabled={
+                            is_taken ||
+                            !is_available ||
+                            total_session === 0 ||
+                            isOverdue
+                          }
                           onClick={() => {
                             setStepper(STEPPER.STEP_2);
                           }}

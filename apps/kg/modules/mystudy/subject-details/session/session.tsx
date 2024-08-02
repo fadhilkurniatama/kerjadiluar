@@ -250,7 +250,17 @@ export const SessionSection: FC<{
                                 </span>
                               ) : (
                                 <Link
-                                  href={`${item.link}/${subItem.id}`}
+                                  href={`
+                                    ${
+                                      progressItem.type === 'MODULE'
+                                        ? `${pathname}/session/${session.id}/modul/${subItem.id}`
+                                        : progressItem.type === 'QUIZ'
+                                        ? `${pathname}/session/${session.id}/kuis/${subItem.id}`
+                                        : progressItem.type === 'ASSIGNMENT'
+                                        ? `${pathname}/session/${session.id}/tugas/${subItem.id}`
+                                        : ''
+                                    }
+                                    `}
                                   className="text-sm text-gray-600 hover:underline"
                                 >
                                   {subItem.title}

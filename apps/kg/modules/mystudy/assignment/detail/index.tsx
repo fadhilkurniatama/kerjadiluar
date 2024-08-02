@@ -261,12 +261,8 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
       link: `/studi-ku/${subjectId}`,
     },
     {
-      name: 'Pertemuan ' + getMyStudyAssignmentItem?.detail?.session_no,
-      link: `/studi-ku/${subjectId}/tugas/${sessionId}`,
-    },
-    {
       name: getMyStudyAssignmentItem?.assignment?.title as string,
-      link: `/studi-ku/${subjectId}/tugas/${sessionId}/${assignmentId}`,
+      link: `/studi-ku/${subjectId}/session/${sessionId}/tugas/${assignmentId}`,
     },
   ];
 
@@ -354,7 +350,10 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
                             <div className="flex flex-col gap-2">
                               {row.response instanceof Array &&
                                 row.response.map((link, index) => (
-                                  <div className="flex items-center gap-2">
+                                  <div
+                                    className="flex items-center gap-2"
+                                    key={index}
+                                  >
                                     {isEdit && (
                                       <MdOutlineRemoveCircle
                                         className={`text-lg ${

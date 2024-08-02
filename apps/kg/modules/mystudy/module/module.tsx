@@ -33,7 +33,7 @@ export const ModuleMyStudyModule = (): ReactElement => {
     },
     {
       name: `Pertemuan ${dataDetail?.session_no}`,
-      link: `/studi-ku/${subjectId}/${sessionId}`,
+      link: `/studi-ku/${subjectId}/session/${sessionId}`,
     },
   ];
 

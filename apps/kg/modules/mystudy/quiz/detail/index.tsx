@@ -27,12 +27,8 @@ export const QuizDetailModule = () => {
       link: `/studi-ku/${subjectId}`,
     },
     {
-      name: `Pertemuan ${data?.data.session.session_no}`,
-      link: `/studi-ku/${subjectId}/kuis/${sessionId}`,
-    },
-    {
       name: quizDesc?.title,
-      link: `/studi-ku/${subjectId}/kuis/${sessionId}/${quizId}`,
+      link: `/studi-ku/${subjectId}/session/${sessionId}/kuis/${quizId}`,
     },
   ];
 
@@ -52,7 +48,7 @@ export const QuizDetailModule = () => {
         className="px-5 mt-10 sm:mt-0"
         items={detailQuizBreadcrumbs}
       />
-      <div className="flex flex-col items-center gap-y-4 min-h-[calc(100vh-192px)] h-full mt-8">
+      <div className="flex flex-col items-center gap-y-4 h-full mt-8">
         <div className="flex flex-col items-center gap-y-2">
           <h1 className="text-4xl font-semibold text-neutral-900">
             {quizDesc?.title}
@@ -161,7 +157,7 @@ export const QuizDetailModule = () => {
               )}
               <div className="mt-4">
                 <Link
-                  href={`/studi-ku/${subjectId}/kuis/${sessionId}`}
+                  href={`/studi-ku/${subjectId}`}
                   className="text-blue-500 hover:text-blue-500/80 cursor-pointer flex items-center gap-x-2 underline"
                 >
                   <FaArrowLeft />

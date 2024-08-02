@@ -131,12 +131,8 @@ export const ModuleContentModule = (): ReactElement => {
       link: `/studi-ku/${subjectId}`,
     },
     {
-      name: `Pertemuan ${data?.data.detail.session_no}`,
-      link: `/studi-ku/${subjectId}/${sessionId}`,
-    },
-    {
       name: dataModuleContents?.title,
-      link: `/studi-ku/${subjectId}/${sessionId}/${moduleId}`,
+      link: `/studi-ku/${subjectId}/session/${sessionId}/${moduleId}`,
     },
   ];
 
@@ -202,7 +198,7 @@ export const ModuleContentModule = (): ReactElement => {
                   </div>
                   <div className="w-full flex justify-between mt-6">
                     <Link
-                      href={`/studi-ku/${subjectId}/${sessionId}`}
+                      href={`/studi-ku/${subjectId}/session/${sessionId}`}
                       className="text-blue-500 hover:text-blue-500/80 cursor-pointer flex items-center gap-x-2 underline"
                     >
                       <FaArrowLeft />
@@ -214,9 +210,7 @@ export const ModuleContentModule = (): ReactElement => {
                       }`}
                       onClick={() => {
                         dataModuleContents?.status === 'FINISHED'
-                          ? router.push(
-                              `/studi-ku/${subjectId}/kuis/${sessionId}`
-                            )
+                          ? router.push(`/studi-ku/${subjectId}`)
                           : toast.error('Selesaikan modul terlebih dahulu');
                       }}
                       disabled={!hasModules}
@@ -285,7 +279,11 @@ export const ModuleContentModule = (): ReactElement => {
                     dataModuleContents?.documents.length > 0 ? (
                       <>
                         {dataModuleContents?.documents.map((doc, i) => (
-                          <Link href={doc?.document_file} target="_blank">
+                          <Link
+                            href={doc?.document_file}
+                            target="_blank"
+                            key={i}
+                          >
                             <Button
                               key={i}
                               type="button"
@@ -313,7 +311,11 @@ export const ModuleContentModule = (): ReactElement => {
                     dataModuleContents?.journals.length > 0 ? (
                       <>
                         {dataModuleContents?.journals.map((journal, i) => (
-                          <Link href={journal?.journal_file} target="_blank">
+                          <Link
+                            href={journal?.journal_file}
+                            target="_blank"
+                            key={i}
+                          >
                             <Button
                               key={i}
                               type="button"
@@ -341,7 +343,11 @@ export const ModuleContentModule = (): ReactElement => {
                     dataModuleContents?.articles.length > 0 ? (
                       <>
                         {dataModuleContents?.articles.map((article, i) => (
-                          <Link href={article?.article_file} target="_blank">
+                          <Link
+                            href={article?.article_file}
+                            target="_blank"
+                            key={i}
+                          >
                             <Button
                               key={i}
                               type="button"

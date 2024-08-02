@@ -30,7 +30,7 @@ export const ProfileModule: FC = (): ReactElement => {
       <BreadCrumb items={ViewProfileBreadCumbs} />
       <div className="px-8 md:px-14 lg:px-16 w-full mb-4 md:mb-6 lg:mb-8">
         <header className="max-w-[1440px] mx-auto">
-          <h1 className="text-xl font-bold text-neutral-800">Profile</h1>
+          <h1 className="text-xl font-bold text-neutral-800">Profil Kamu</h1>
         </header>
       </div>
       <section className="px-6 md:px-14 lg:px-16 min-h-[120vh] w-full mx-auto max-w-[1440px]">

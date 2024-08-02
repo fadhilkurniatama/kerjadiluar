@@ -2,7 +2,7 @@
 
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
-import { FC, Fragment, ReactElement, useState } from 'react';
+import { FC, Fragment, ReactElement, useMemo, useState } from 'react';
 import { FaRegUserCircle, FaTelegram, FaWhatsapp } from 'react-icons/fa';
 import { FcDocument } from 'react-icons/fc';
 import { MdDashboard, MdLogout } from 'react-icons/md';
@@ -73,13 +73,12 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
   addSearch,
 }): ReactElement => {
   const router = useRouter();
-  const { data, status } = useSession();
+  const { data: session, status } = useSession();
+  const { data: profileData } = useProfile();
 
-  if(status === 'loading') {
-    return <LoadingSpinner/>
-  }
+  const [alertShow, setAlertShow] = useState(true);
 
-  const _pop_up_menu = [
+  const _pop_up_menu = useMemo(() => [
     {
       name: 'Beranda',
       onClick: () => router.push('/beranda'),
@@ -104,19 +103,19 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
       icon: <MdLogout size={20} className="text-error-base" />,
       onClick: async () => {
         await logoutRequest({
-          refresh_token: data?.user?.token?.refresh_token as string,
+          refresh_token: session?.user?.token?.refresh_token as string,
         });
       },
     },
-  ];
+  ], [router, session]);
 
-  const _bottom_nav_items = [
+  const _bottom_nav_items = useMemo(() => [
     {
       name: 'Beranda',
       link: '/beranda',
     },
     {
-      name: 'Studi Ku',
+      name: 'Studi-Ku',
       link: '/studi-ku',
     },
     {
@@ -135,9 +134,9 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
       name: 'Bootcamp',
       link: '/bootcamp',
     },
-  ];
+  ], []);
 
-  const _features = [
+  const _features = useMemo(() => [
     {
       name: 'Beranda',
       link: '/beranda',
@@ -159,7 +158,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
       icon: <ConvertionIcon />,
     },
     {
-      name: 'Studi Ku',
+      name: 'Studi-Ku',
       link: '/studi-ku',
       icon: <MystudyIcon />,
     },
@@ -168,9 +167,9 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
       link: '/nilai-dan-sertifikat',
       icon: <GradingIcon />,
     },
-  ];
+  ], []);
 
-  const _megaMenuItems = [
+  const _megaMenuItems = useMemo(() => [
     {
       name: 'Program',
       submenus: [
@@ -376,24 +375,25 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
     //     },
     //   ],
     // },
-  ];
+  ], []);
 
-  const _nav_rules = [
+  const _nav_rules = useMemo(() => [
     '/beranda',
     '/studi-ku',
     '/penugasan',
     '/nilai-dan-sertifikat',
     '/bootcamp',
-  ];
+  ], []);
 
-  const { data: profileData } = useProfile();
+  if(status === 'loading') {
+    return <LoadingSpinner/>
+  }
+
   const _profile_user = {
-    email: profileData?.data?.user?.email as string,
-    full_name: profileData?.data?.user?.full_name as string,
-    avatar: profileData?.data.user.avatar as string,
+    email: profileData?.data?.user?.email ?? '',
+    full_name: profileData?.data?.user?.full_name ?? '',
+    avatar: profileData?.data?.user?.avatar ?? '',
   };
-
-  const [alertShow, setAlertShow] = useState(true);
 
   return (
     <Fragment>

@@ -38,8 +38,8 @@ const FinishModule = ({ data }: Props) => {
   return (
     <div className="w-full mx-auto">
       <div className="">
-        <div className="bg-[#F5F5F5] dark:bg-[#222529] h-[56px] mt-10 mb-10 rounded-[8px] text-black">
-          <div className="flex gap-3 py-4 ">
+        <div className="bg-[#F5F5F5] dark:bg-[#222529] h-[56px] my-5 rounded-[8px] text-black">
+          <div className="flex gap-3 py-3">
             <Image
               src={Search}
               alt={'search'}

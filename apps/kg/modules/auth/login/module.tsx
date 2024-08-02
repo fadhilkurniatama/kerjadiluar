@@ -9,7 +9,7 @@ import {
   TextField,
 } from '@kampus-gratis/components/atoms';
 import { LoadingButton } from '@kampus-gratis/components/molecules';
-import { signIn } from 'next-auth/react';
+import { signIn, useSession } from 'next-auth/react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -32,6 +32,8 @@ const { AuthLayout } = lazily(() => import('../../../components/layouts/auth'));
 type ValidationSchema = z.infer<typeof validationSchemaLogin>;
 
 export const LoginModule: FC = () => {
+  const { status } = useSession();
+
   const router = useRouter();
   const searchParams = useSearchParams();
   const [loading, setLoading] = useState(false);
@@ -102,6 +104,10 @@ export const LoginModule: FC = () => {
       router.push(redirect);
     }
   };
+
+  if(status === 'loading') {
+    return <LoadingSpinner />
+  }
 
   return (
     <ErrorBoundary fallback={<>{getError}</>}>

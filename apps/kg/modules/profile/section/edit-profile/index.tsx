@@ -97,7 +97,7 @@ export const EditProfileSection = () => {
   return (
     <main className="bg-neutral-50 px-8 pt-8 pb-14 rounded-md shadow-sm min-h-[80vh]">
       <header className="mb-4">
-        <h1 className="text-xl font-bold text-neutral-800">Edit Profile</h1>
+        <h1 className="text-xl font-bold text-neutral-800">Ubah Profil Kamu</h1>
       </header>
       <div className="w-full">
         <section className="grid w-full py-16 place-items-center">

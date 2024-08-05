@@ -35,7 +35,7 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       status: true,
     },
     {
-      id: 5,
+      id: 3,
       namaFitur: 'Penugasan',
       icon: '/icons/semua-fitur/penugasan.svg',
       warna: '#FEDBD7',
@@ -44,7 +44,7 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       status: true,
     },
     {
-      id: 6,
+      id: 4,
       namaFitur: 'Forum Diskusi',
       icon: '/icons/semua-fitur/ruang-diskusi.svg',
       warna: '#E3FBDA',
@@ -53,7 +53,7 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       status: true,
     },
     {
-      id: 3,
+      id: 5,
       namaFitur: 'Nilai dan Sertifikat',
       icon: '/icons/semua-fitur/nilai-sertifikat.svg',
       warna: '#E3FBDA',
@@ -62,7 +62,7 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       status: true,
     },
     {
-      id: 4,
+      id: 6,
       namaFitur: 'Konversi',
       icon: '/icons/semua-fitur/konversi.svg',
       warna: '#E9F6FD',
@@ -71,7 +71,7 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       status: true,
     },
     {
-      id: 11,
+      id: 7,
       namaFitur: 'Analitik',
       icon: '/icons/semua-fitur/analitik.svg',
       warna: '#FEDBD7',
@@ -90,7 +90,7 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       status: false,
     },
     {
-      id: 17,
+      id: 9,
       namaFitur: 'Drill, Simulasi & Uji Kompetensi',
       icon: '/icons/semua-fitur/simulasi-drill.svg',
       warna: '#E9F6FD',
@@ -109,7 +109,7 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       status: false,
     },
     {
-      id: 9,
+      id: 11,
       namaFitur: 'Kalender Saya',
       icon: '/icons/semua-fitur/kalender.svg',
       warna: '#E9F6FD',
@@ -118,7 +118,7 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       status: false,
     },
     {
-      id: 14,
+      id: 12,
       namaFitur: 'Acara Kampus',
       icon: '/icons/semua-fitur/acara-kampus.svg',
       warna: '#E9F6FD',
@@ -136,7 +136,7 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       status: true,
     },
     {
-      id: 7,
+      id: 14,
       namaFitur: 'Konsultasi & Layanan',
       icon: '/icons/semua-fitur/konsultasi-layanan.svg',
       warna: '#FEF6D0',
@@ -145,7 +145,7 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       status: false,
     },
     {
-      id: 12,
+      id: 15,
       namaFitur: 'Panduan',
       icon: '/icons/semua-fitur/panduan.svg',
       warna: '#E3FBDA',
@@ -154,7 +154,7 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       status: true,
     },
     {
-      id: 15,
+      id: 16,
       namaFitur: 'Perencanaan Karir',
       icon: '/icons/semua-fitur/perencanaan-karir.svg',
       warna: '#E3FBDA',
@@ -163,7 +163,7 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       status: false,
     },
     {
-      id: 16,
+      id: 17,
       namaFitur: 'Penyaluran Kerja',
       icon: '/icons/semua-fitur/penyaluran-kerja.svg',
       warna: '#FEF6D0',
@@ -172,7 +172,7 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       status: false,
     },
     {
-      id: 17,
+      id: 18,
       namaFitur: 'Inbox & Notifikasi',
       icon: '/icons/semua-fitur/penyaluran-kerja.svg',
       warna: '#FEF6D0',

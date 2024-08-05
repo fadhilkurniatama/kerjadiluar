@@ -212,6 +212,13 @@ export const SessionSection: FC<{
                   <div>
                     {isLocked ? (
                       <IoIosLock className="text-gray-400" size={24} />
+                    ) : item.type === 'ASSESSMENT' ||
+                      (item.type === 'REFLECTION' &&
+                        isProgressFinished(item.type) === 'FINISHED') ? (
+                      <FaCircleCheck
+                        className="text-green-600 mr-0.5"
+                        size={20}
+                      />
                     ) : null}
                   </div>
                 </div>
@@ -226,22 +233,22 @@ export const SessionSection: FC<{
                             className="flex justify-between items-center py-4 border-b border-gray-100 last:border-b-0"
                           >
                             <div className="flex items-center gap-2">
-                              <span className="">
+                              <span
+                                className={`
+                                  ${
+                                    isLocked ? 'text-gray-400' : 'text-gray-800'
+                                  }
+                                `}
+                              >
                                 {progressItem.type === 'MODULE' ? (
-                                  <IoDocumentText
-                                    className="text-neutral-700"
-                                    size={20}
-                                  />
+                                  <IoDocumentText className="" size={20} />
                                 ) : progressItem.type === 'QUIZ' ? (
                                   <BsQuestionCircleFill
-                                    className="text-neutral-700"
+                                    className=""
                                     size={18}
                                   />
                                 ) : progressItem.type === 'ASSIGNMENT' ? (
-                                  <FaClipboardList
-                                    className="text-neutral-700"
-                                    size={20}
-                                  />
+                                  <FaClipboardList className="" size={20} />
                                 ) : null}
                               </span>
                               {isLocked ? (

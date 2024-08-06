@@ -196,7 +196,7 @@ export const ModuleContentModule = (): ReactElement => {
                         : videoItem?.description}
                     </p>
                   </div>
-                  <div className="w-full flex justify-between mt-6">
+                  {/* <div className="w-full flex justify-between mt-6">
                     <Link
                       href={`/studi-ku/${subjectId}/session/${sessionId}`}
                       className="text-blue-500 hover:text-blue-500/80 cursor-pointer flex items-center gap-x-2 underline"
@@ -217,7 +217,7 @@ export const ModuleContentModule = (): ReactElement => {
                     >
                       Lanjutkan Ke Kuis
                     </button>
-                  </div>
+                  </div> */}
                 </div>
               </div>
             </section>

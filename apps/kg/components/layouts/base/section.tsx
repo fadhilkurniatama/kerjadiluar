@@ -381,6 +381,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
     '/beranda',
     '/studi-ku',
     '/penugasan',
+    '/rencana-studi',
     '/nilai-dan-sertifikat',
     '/bootcamp',
   ], []);

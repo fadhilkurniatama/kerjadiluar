@@ -12,12 +12,12 @@ export const FaqSection = () => {
   return (
     <section className="flex flex-col items-center bg-white w-full pb-8">
       <div className=" py-8 flex flex-col items-center">
-        <h1 className="font-bold text-3xl text-center text-slate-800 dark:text-white ">
+        <h1 className="font-bold text-3xl text-center text-slate-800 dark:text-white">
           Paling Sering Ditanyakan
         </h1>
       </div>
 
-      <div className="lg:px-16 px-4 md:px-8 w-3/4 bg-white">
+      <div className="lg:px-16 px-8 md:px-8 md:w-3/4 bg-white">
         {faqData ? (
           faqData.map((item, index) => (
             <div key={index} className="my-2">

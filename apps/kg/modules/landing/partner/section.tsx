@@ -34,6 +34,7 @@ const PartnerSection = () => {
                 height={120}
                 alt="Partner Logo"
                 quality={90}
+                className="w-20 md:w-24 lg:w-32"
               />
             ))}
           </div>

@@ -22,7 +22,7 @@ const KonversiModule = () => {
     <BaseLayout>
       <BreadCrumb items={KonversiBreadcrumb} bgColor="bg-grey-100" />
       <div className="bg-grey-100">
-        <div className="w-full h-[78vh] max-w-[1440px] mx-auto">
+        <div className="w-full h-full mb-12 max-w-[1440px] mx-auto">
           <div className="bg-white mt-5 mx-5 px-2 py-4 md:py-8 lg:py-2 flex flex-col lg:flex-row lg:gap-14">
             <section className="w-full">
               <div className="flex flex-col items-center lg:items-start lg:gap-2 lg:pt-8">

@@ -38,10 +38,10 @@ export const RencanaStudiModule = () => {
   if (!data) return <EmptyState text="Data tidak ditemukan" />;
 
   return (
-    <div className="py-2 px-4 md:px-14 lg:px-16 bg-[#f8edeb] min-h-[calc(100vh-193px)] w-full overflow-hidden">
+    <div className="py-2 px-4 md:px-14 lg:px-16 bg-[#fff8f6] min-h-[calc(100vh-193px)] w-full overflow-hidden">
       <div className="!max-w-[1440px] mx-auto">
         <div className="flex flex-col gap-5 w-full overflow-scroll scrollbar-hide">
-          <section className="bg-white h-full p-8 rounded-lg">
+          <section className="bg-white h-full p-8 rounded-lg mt-8">
             <div className="flex flex-col gap-2 items-center">
               <p className="text-4xl text-center font-bold text-blue-base">
                 Buat Rencana Studi-mu di

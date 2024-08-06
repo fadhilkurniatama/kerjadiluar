@@ -1,5 +1,6 @@
 'use client';
 
+import { useGetBootcampSubject } from '@kampus-gratis/apps/kg/hooks/bootcamp/hook';
 import { useGetAllSubject } from '@kampus-gratis/apps/kg/hooks/rencana-studi/hooks';
 import { TSubject } from '@kampus-gratis/apps/kg/types/rencana-studi';
 import { LoadingSpinner } from '@kampus-gratis/components/atoms';
@@ -8,18 +9,10 @@ import { BiShapeSquare } from 'react-icons/bi';
 import { FaRegLightbulb } from 'react-icons/fa6';
 import { LuMousePointer2 } from 'react-icons/lu';
 import { MdOutlineElectricalServices } from 'react-icons/md';
+import CardBootcamp from '../../../bootcamp/bootcamp-card';
 
 export default function PenentuanTopikModule() {
-  const { data, isLoading } = useGetAllSubject(
-    '',
-    '',
-    undefined,
-    '',
-    '',
-    '',
-    'GROUP',
-    20
-  );
+  const { data, isLoading } = useGetBootcampSubject();
 
   if (isLoading) {
     return <LoadingSpinner />;
@@ -56,7 +49,10 @@ export default function PenentuanTopikModule() {
       </div>
       <div className="space-y-12 max-w-[1440px] mx-auto p-8">
         <h2 className="text-xl font-semibold mb-6 text-blue-base text-center">
-        Temukan Topik Ajar yang Tepat untuk memulai Karir Mengajar kamu di Kampus Gratis! Menentukan topik ajar yang tepat merupakan langkah penting dalam memulai karir mengajar kamu. Topik ajar yang dipilih harus sesuai dengan minat, keahlian, dan target audiens.
+          Temukan Topik Ajar yang Tepat untuk memulai Karir Mengajar kamu di
+          Kampus Gratis! Menentukan topik ajar yang tepat merupakan langkah
+          penting dalam memulai karir mengajar kamu. Topik ajar yang dipilih
+          harus sesuai dengan minat, keahlian, dan target audiens.
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 md:px-8">
           <FeatureCard
@@ -81,24 +77,17 @@ export default function PenentuanTopikModule() {
             <h2 className="text-3xl font-bold text-blue-base text-center mb-8">
               Bootcamp <span className="text-orange-base">Kampus Gratis</span>
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 relative h-[700px] overflow-hidden">
-              {data?.data ? (
-                data?.data.map((subject: TSubject, index: number) => (
-                  <TopicCard
-                    key={index}
-                    slug={subject.slug}
-                    name={subject.name}
-                    thumbnail={subject.thumbnail}
-                  />
-                ))
-              ) : (
-                <div className="flex justify-center items-center w-full h-[300px]">
-                  <p className="text-neutral-500 font-medium text-[14px]">
-                    Tidak ada bootcamp
-                  </p>
-                </div>
-              )}
-            </div>
+            {data?.data && data?.data.subjects.length > 0 ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mb-12">
+                {data?.data.subjects.map((subject: TSubject, index: number) => (
+                  <CardBootcamp key={index} {...subject} />
+                ))}
+              </div>
+            ) : (
+              <div className="flex justify-center items-center w-full h-[300px]">
+                <p className="font-medium">Tidak Ada Bootcamp</p>
+              </div>
+            )}
           </div>
         </div>
       </div>

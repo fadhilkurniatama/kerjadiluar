@@ -30,6 +30,7 @@ export const config = {
     '/ruang-diskusi',
     '/penyaluran-kerja',
     '/konversi/program',
+    '/nilai-dan-sertifikat',
     '/konversi/program/:path*',
   ],
 };

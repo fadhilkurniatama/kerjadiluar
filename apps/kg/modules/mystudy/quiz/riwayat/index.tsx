@@ -20,15 +20,15 @@ export const QuizHistoryModule: FC<Props> = ({ id }): ReactElement => {
 
   const dataQuizHistories = data?.data?.history_data as TQuizHistoryData[];
 
+  if (isLoading) {
+    return <LoadingSpinner />;
+  }
+
   if (!Array.isArray(dataQuizHistories)) {
     return <EmptyState text="Oops! Belum ada riwayat kuis" />;
   }
 
   const reversedDataQuizHistories = [...dataQuizHistories].reverse();
-
-  if (isLoading) {
-    return <LoadingSpinner />;
-  }
 
   if (!data?.data) return <EmptyState text="Oops! Belum ada riwayat kuis" />;
 
@@ -49,7 +49,7 @@ export const QuizHistoryModule: FC<Props> = ({ id }): ReactElement => {
       </section>
       <div className="w-full flex justify-center mt-9">
         <Link
-          href={`/studi-ku/${params.subjectId}/kuis/${params.sessionId}/${id}`}
+          href={`/studi-ku/${params.subjectId}/session/${params.sessionId}/kuis/${id}`}
           className="w-full md:w-1/4 mx-auto"
         >
           <button

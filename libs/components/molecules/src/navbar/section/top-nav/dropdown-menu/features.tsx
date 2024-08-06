@@ -18,7 +18,7 @@ export const NavbarFeatureMenu: FC<TNavbarFeaturesProps> = ({
         name="feature-menu"
         id="feature-menu"
       >
-        <div className=" h-[38px] w-[160px] px-4 flex items-center justify-center rounded-md shadow-sm font-semibold gap-1 text-base bg-[#5c0099] hover:bg-[#510087] text-white transition-colors ease-in-out duration-300">
+        <div className=" h-[38px] w-[160px] px-4 flex items-center justify-center rounded-md shadow-sm font-semibold gap-1 text-base bg-[#F98866] hover:bg-[#f1997f] text-[#FFF2D7] transition-colors ease-in-out duration-300">
           Semua Fitur
           <HiMiniSquaresPlus className="text-[20px] transition-colors ease-in-out duration-300" />
         </div>
@@ -33,10 +33,10 @@ export const NavbarFeatureMenu: FC<TNavbarFeaturesProps> = ({
         leaveTo="opacity-0 -translate-y-12"
       >
         <Menu.Items className="absolute right-0 top-2 origin-top-right   bg-white   shadow-md   rounded-md overflow-hidden">
-          <div className="bg-[#FEEAA2] h-[108px] w-[240px] md:w-[270px] flex gap-1 flex-col items-center justify-center">
+          <div className="bg-[#ffe5dd] h-[108px] w-[240px] md:w-[270px] flex gap-1 flex-col items-center justify-center">
             <h1 className="text-neutral-800 font-bold text-xl">Fitur</h1>
             <Link href="/semua-fitur">
-              <p className="text-white font-semibold bg-[#5c0099] text-sm px-2.5 py-1.5 rounded-lg shadow-sm">
+              <p className="text-white font-semibold bg-[#F98866] text-sm px-2.5 py-1.5 rounded-lg shadow-sm">
                 Total 19 Fitur
               </p>
             </Link>
@@ -66,8 +66,8 @@ export const NavbarFeatureMenu: FC<TNavbarFeaturesProps> = ({
             })}
           </div>
           <Link href={'/semua-fitur'} passHref>
-            <div className="bg-[#FEEAA2] hover:bg-[#FEEAA2]/80 cursor-pointer transition-colors ease-in-out duration-300 w-full flex items-center group justify-center py-4">
-              <h1 className="text-xs font-semibold text-neutral-800">
+            <div className="bg-[#ffe5dd] hover:bg-[#ffe5dd]/80 cursor-pointer transition-colors ease-in-out duration-300 w-full flex items-center group justify-center py-4">
+              <h1 className="text-sm font-semibold text-neutral-800">
                 Lihat Semua
               </h1>
             </div>

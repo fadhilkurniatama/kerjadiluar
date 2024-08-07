@@ -11,7 +11,7 @@ import {
   ReturnTypesPopupProfil,
   TLeaderboardItem,
   TLeaderboardResponse,
-  TLeaderboardScoreResponse
+  TLeaderboardScoreResponse,
 } from '../../types';
 import { TFacultyResponse } from '../../types/study-plan';
 import { leaderboardGetRequest, leaderboardGetRequestScore } from './request';
@@ -46,14 +46,15 @@ export const useFilteredData = (): ReturnTypesFilteredData => {
   };
 };
 
-export const useGetFacultyLeaderboard = (
-): UseQueryResult<TFacultyResponse> =>
+export const useGetFacultyLeaderboard = (): UseQueryResult<TFacultyResponse> =>
   useQuery({
     queryKey: ['get-leaderboard-faculty'],
     queryFn: async () => await leaderboardGetRequest(),
   });
 
-export const useGetLeaderboardScore = (): UseQueryResult<TLeaderboardScoreResponse> => useQuery({
-  queryKey: ['get-leaderboard-score'],
-  queryFn: async () => await leaderboardGetRequestScore(),
-});
+export const useGetLeaderboardScore =
+  (): UseQueryResult<TLeaderboardScoreResponse> =>
+    useQuery({
+      queryKey: ['get-leaderboard-score'],
+      // queryFn: async () => await leaderboardGetRequestScore(),
+    });

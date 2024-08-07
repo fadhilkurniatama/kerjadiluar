@@ -301,11 +301,11 @@ export const CalendarEvent: React.FC<CalendarProps> = ({ events }) => {
             setSelectedDay(i);
           }}
         >
-          <div className="flex lg:text-[18px] text-[13px] lg:text-[18px] justify-center cursor-pointer items-center order-last lg:order-first">
+          <div className="flex text-[13px] lg:text-[18px] justify-center cursor-pointer items-center order-last lg:order-first">
             <div
               className={`  ${
                 isTodayDate
-                  ? 'text-white lg:px-3 lg:py-1  md:px-3  md:py-1 px-2 py-1  bg-blue-600 rounded-full '
+                  ? 'text-white lg:px-3 lg:py-1  md:px-3  md:py-1 px-2 py-1  bg-blue-base rounded-full '
                   : ''
               }`}
               onClick={() => {

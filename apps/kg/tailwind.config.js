@@ -104,7 +104,6 @@ module.exports = {
         },
         blue: {
           base: '#106FA4',
-          100: '#67A5C8',
         },
         orange: {
           base: '#FAB317',

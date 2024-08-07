@@ -32,5 +32,7 @@ export const config = {
     '/konversi/program',
     '/nilai-dan-sertifikat',
     '/konversi/program/:path*',
+    '/papan-skor',
+    '/kalender-saya',
   ],
 };

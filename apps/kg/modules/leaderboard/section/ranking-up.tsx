@@ -7,16 +7,18 @@ import Crown from '../assets/crown.svg';
 // import Avatar from '../assets/avatar.svg';
 import {
   useGetLeaderboard,
+  useGetLeaderboardScore,
   usePopupGetUser,
   usePopupProfilLeaderboard,
 } from '../../../hooks/leaderboard/hook';
 import Avatar from 'react-avatar';
 
 export const StepRanking: FC = (): ReactElement => {
-  const { data } = useGetLeaderboard();
-  const getRank = data?.data;
+  const { data } = useGetLeaderboardScore();
+  const getRank = data?.data.rankings;
   const { setPopupLeaderboardStatus } = usePopupProfilLeaderboard();
   const { setPopupUser } = usePopupGetUser();
+
   return (
     <div className="w-full flex justify-center items-end flex-row mt-10 md:px-0">
       {getRank

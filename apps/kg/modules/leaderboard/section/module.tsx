@@ -57,7 +57,7 @@ export const ContentSection = (): ReactElement => {
         </div>
         <StepRanking />
         <SelfRankingSection />
-        <RankingSection currentPage={currentPage} itemsPerPage={itemsPerPage} />
+        {/* <RankingSection  currentPage={currentPage} itemsPerPage={itemsPerPage} /> */}
         <Pagination
           onPageChange={handlePageChange}
           totalPages={totalPages}

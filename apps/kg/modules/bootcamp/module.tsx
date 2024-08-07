@@ -67,7 +67,7 @@ export default function BootcampModule() {
           </div>
           <div className="flex items-center flex-col md:flex-row md:w-1/2 gap-2 mx-auto justify-center">
             <Link
-              href="https://wa.me/6281216095555?text=Haloooo%20M-Knows%2C%20Saya%20Ingin%20Bertanya%20Mengenai%20Bootcamp!"
+              href="https://wa.me/6285183004001?text=Haloooo%20Kampus%20Gratis%2C%20Saya%20Ingin%20Bertanya%20Mengenai%20Bootcamp!"
               target="_blank"
             >
               <Button

@@ -14,7 +14,11 @@ export const leaderboardGetFaculty = async (): Promise<TFacultyResponse> => {
   return data;
 };
 
-export const leaderboardGetRequestScore = async (): Promise<TLeaderboardScoreResponse> => {
-  const { data } = await api.get('/v2/leaderboard/fastest');
+export const leaderboardGetRequestScore = async ({
+  pageParam,
+}: {
+  pageParam?: number;
+}): Promise<TLeaderboardScoreResponse> => {
+  const { data } = await api.get(`/v2/leaderboard/fastest?page=${pageParam}`);
   return data;
-}
+};

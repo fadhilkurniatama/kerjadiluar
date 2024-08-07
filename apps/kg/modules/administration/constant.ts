@@ -341,8 +341,8 @@ export const acaraKampusBreadCumbs = [
 
 export const kalendarSayaBreadCumbs = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/beranda',
   },
   {
     name: 'Kalender Saya',

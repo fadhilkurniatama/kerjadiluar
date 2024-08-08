@@ -3,7 +3,7 @@
 import { Calendar } from '@umakantp/react-date-range';
 import '@umakantp/react-date-range/dist/styles.css'; // main style file
 import '@umakantp/react-date-range/dist/theme/default.css'; // theme css file
-import { Fragment, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { TCalendarItems } from '../../types';
 
 interface CalendarProps {
@@ -38,11 +38,11 @@ export default function CalendarEvent({ events }: CalendarProps) {
     filterEvents(date);
   };
 
-  const getTimeString = (date: any) => {
-    const hours = date.getHours().toString().padStart(2, '0');
-    const minutes = date.getMinutes().toString().padStart(2, '0');
-    return `${hours}.${minutes}`;
-  };
+  useEffect(() => {
+    if (events) {
+      filterEvents(selectedDate);
+    }
+  }, []);
 
   return (
     <div className="flex gap-4">

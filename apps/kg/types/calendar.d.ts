@@ -14,7 +14,7 @@ export type TCalendar = {
   code: number;
   status: string;
   message: string;
-  data: TCalendarItems;
+  data: TCalendarItems[];
 };
 
 export type TUseCalendarState = {

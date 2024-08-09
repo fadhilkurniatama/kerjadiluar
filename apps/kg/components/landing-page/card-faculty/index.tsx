@@ -25,20 +25,27 @@ export const ChoiceFacultyCard: FC<TChoiceFacultyCardProps> = (
           height: '208px',
         }}
       />
-      <div className="flex flex-col p-[17px]">
-        <div className="flex flex-col gap-y-6">
-          <h1 className="text-blue-base font-bold text-xl">{props.title}</h1>
+      <div className="flex flex-col justify-between h-full p-[17px] pb-0 gap-4">
+        <div className="flex flex-col">
+          <div className="">
+            <h1 className="text-blue-base font-bold text-xl">{props.title}</h1>
+          </div>
+          <div className="flex flex-col gap-1 mt-2">
+            {props.major ? (
+              props.major?.map((item, key) => (
+                <p key={key} className="font-medium text-sm">
+                  {item}
+                </p>
+              ))
+            ) : (
+              <p className="text-neutral-500 font-medium">-</p>
+            )}
+          </div>
         </div>
-        <div className="flex flex-col gap-1 mt-2">
-          {props.major ? (
-            props.major?.map((item, key) => (
-              <p key={key} className="font-medium text-sm">
-                {item}
-              </p>
-            ))
-          ) : (
-            <p className="text-neutral-500 font-medium">-</p>
-          )}
+        <div className="text-rose-500 font-bold text-sm">
+          {props.title !== 'Bisnis'
+            ? 'Fakultas ini membutuhkan Laptop'
+            : 'Fakultas ini cukup menggunakan HP'}
         </div>
       </div>
     </section>

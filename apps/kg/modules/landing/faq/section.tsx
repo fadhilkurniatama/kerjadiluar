@@ -10,7 +10,10 @@ export const FaqSection = () => {
   if (isLoading) return;
 
   return (
-    <section className="flex flex-col items-center bg-white w-full pb-8">
+    <section
+      className="flex flex-col items-center bg-white w-full pb-8"
+      id="faq"
+    >
       <div className=" py-8 flex flex-col items-center">
         <h1 className="font-bold text-3xl text-center text-slate-800 dark:text-white">
           Paling Sering Ditanyakan

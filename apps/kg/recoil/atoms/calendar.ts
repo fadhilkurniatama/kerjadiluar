@@ -1,5 +1,5 @@
-import { TCalendar } from '../../types';
 import { atom } from 'recoil';
+import { TCalendar } from '../../types';
 
 export const calendarDataState = atom<TCalendar>({
   key: 'calendar-data-state',
@@ -7,7 +7,7 @@ export const calendarDataState = atom<TCalendar>({
     code: 0,
     status: '',
     message: '',
-    data: {
+    data: [{
       subject_id: '',
       ref_id: '',
       startAt: '',
@@ -17,6 +17,6 @@ export const calendarDataState = atom<TCalendar>({
       type: '',
       place: '',
       speaker: '',
-    },
+    }],
   },
 });

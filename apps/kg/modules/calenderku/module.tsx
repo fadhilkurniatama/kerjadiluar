@@ -1,29 +1,37 @@
 'use client';
-import { FC, Fragment, ReactElement, useState } from 'react';
+import { LoadingSpinner } from '@kampus-gratis/components/atoms';
+import { FC, ReactElement } from 'react';
 import { BreadCrumb } from '../../components/bread-crumb';
+import FooterCredit from '../../components/footer/footer-credit/footer-credit';
 import { BaseLayout } from '../../components/layouts/base/section';
 import { RequestCalendarData } from '../../hooks/kalenderku/hook';
 import { kalendarSayaBreadCumbs } from '../administration/constant';
-import { Range } from 'react-date-range';
-import FooterCredit from '../../components/footer/footer-credit/footer-credit';
 import CalendarEvent from './calendar';
 
 export const Calenderku: FC = (): ReactElement => {
-  const { data: DataCalendar } = RequestCalendarData();
+  const { data, isLoading } = RequestCalendarData();
 
-  const Calendar: any = DataCalendar?.data;
+  if (isLoading) return <LoadingSpinner />;
 
   return (
     <>
       <BaseLayout title="Kalenderku">
-        <div className="bg-[#f2f9ff]">
+        <div className="bg-[#fff]">
           <div className=" w-full pb-32 max-w-[1440px] mx-auto">
             <BreadCrumb items={kalendarSayaBreadCumbs} />
-            <div className="w-full mx-auto px-16 bg-white py-8 rounded-lg shadow-sm">
+            <div className="w-full mx-auto px-16 bg-white py-8 rounded-lg">
               <h1 className="text-4xl font-bold text-start mb-4">
                 Kalender Saya
               </h1>
-              <CalendarEvent events={Calendar} />
+              {data?.data ? (
+                <CalendarEvent events={data.data} />
+              ) : (
+                <div className="flex justify-center items-center h-[500px]">
+                  <h1 className="text-2xl font-bold text-center">
+                    Tidak ada data
+                  </h1>
+                </div>
+              )}
             </div>
           </div>
         </div>

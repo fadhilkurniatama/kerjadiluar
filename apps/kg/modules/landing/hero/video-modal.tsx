@@ -4,10 +4,10 @@ import { Dialog, Transition } from '@headlessui/react';
 import { Button } from '@nextui-org/react';
 import { Fragment, useState } from 'react';
 import { FaBook, FaPlay } from 'react-icons/fa6';
-import { IoIosClose } from 'react-icons/io';
 import { IoClose } from 'react-icons/io5';
-import { VideoPlayerPanduan } from './video-player';
 import { MdQuestionAnswer } from 'react-icons/md';
+import { RiArrowDownSLine } from 'react-icons/ri';
+import { VideoPlayerPanduan } from './video-player';
 
 export default function VideoPanduanModal() {
   const [isOpen, setIsOpen] = useState(false);
@@ -71,7 +71,7 @@ export default function VideoPanduanModal() {
                   </Dialog.Title>
                   <div className="flex justify-between mt-4 items-center gap-4 flex-col md:flex-row">
                     <div className="w-full">
-                      <div className="font-semibold text-center">
+                      <div className="font-semibold text-center text-md">
                         Pilih jenis panduan yang ingin kamu lihat
                       </div>
                       <div className="flex flex-col items-center gap-2 mt-4">
@@ -107,6 +107,20 @@ export default function VideoPanduanModal() {
                             </p>
                           </div>
                         </button>
+                      </div>
+                      <div className="mt-4 space-y-2 text-center">
+                        <p className="text-sm">
+                          Jika kamu memiliki pertanyaan lebih lanjut, kamu bisa
+                          melihat pertanyaan yang sering ditanyakan
+                        </p>
+                        <a
+                          href="#faq"
+                          className="text-blue-base hover:underline text-sm flex gap-2 items-center justify-center"
+                          onClick={closeModal}
+                        >
+                          Lihat pertanyaan yang sering ditanyakan (FAQ){' '}
+                          <RiArrowDownSLine />
+                        </a>
                       </div>
                     </div>
                     <VideoPlayerPanduan isActive={isActive} />

@@ -47,8 +47,8 @@ export default function KerjasamaAntarLembagaModule() {
           </p>
           <p className="mt-4 flex items-center gap-2">
             <FaEnvelope className="text-blue-base" size={20} />
-            <a href="mailto:info@kampusgratis.com" className="text-blue-base">
-              info@kampusgratis.com
+            <a href="mailto:info@kampusgratis.id" className="text-blue-base">
+              info@kampusgratis.id
             </a>
           </p>
           <p className="mt-2 flex items-center gap-2">

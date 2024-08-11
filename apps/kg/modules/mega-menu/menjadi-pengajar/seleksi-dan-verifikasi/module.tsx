@@ -82,11 +82,11 @@ export default function SeleksiVerifikasiModule() {
                 memiliki pertanyaan tentang proses seleksi dan verifikasi
                 pengajar, silahkan hubungi kami melalui email
                 <a
-                  href="mailto:info@kampusgratis.com"
+                  href="mailto:info@kampusgratis.id"
                   className="text-blue-500 font-semibold"
                 >
                   {' '}
-                  info@kampusgratis.com{' '}
+                  info@kampusgratis.id{' '}
                 </a>
                 dan whatsapp{' '}
                 <span className="font-semibold text-blue-500 block">

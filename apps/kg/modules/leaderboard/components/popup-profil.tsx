@@ -137,7 +137,7 @@ export const PopupProfil: FC<PopupProfilProps> = ({
         </div>
         <Link href={'/profile'}>
           <button className="mt-5 mb-5 rounded-[8px] bg-[#106FA4] text-white text-[16px] font-[600] w-full h-[56px]">
-            Lihat Profile
+            Lihat Profil
           </button>
         </Link>
       </div>

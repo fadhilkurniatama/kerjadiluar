@@ -15,7 +15,7 @@ export const ProfileSidebar: FC = (): ReactElement => {
               : 'bg-white transition-all ease-linear duration-75'
           }`}
         >
-          Lihat Profile
+          Lihat Profil
         </h1>
       </Link>
       <Link href={'/profile/edit-profile'}>
@@ -26,7 +26,7 @@ export const ProfileSidebar: FC = (): ReactElement => {
               : 'bg-white transition-all ease-linear duration-75'
           }`}
         >
-          Edit Profile
+          Edit Profil
         </h1>
       </Link>
       {/* <Link href={'/profile/cv-portofolio'}>
@@ -48,7 +48,7 @@ export const ProfileSidebar: FC = (): ReactElement => {
               : 'bg-white transition-all ease-linear duration-75'
           }`}
         >
-          Change Password
+          Ubah Password
         </h1>
       </Link>
     </section>

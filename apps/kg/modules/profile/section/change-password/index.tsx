@@ -81,7 +81,7 @@ export const ChangePasswordSection: FC = () => {
   return (
     <main className="bg-white px-8 pt-8 pb-14 rounded-md shadow-sm min-h-[60vh]">
       <header className="pb-4 mb-4 border-b-2 border-b-neutral-100">
-        <h1 className="text-xl font-bold text-neutral-800">Change Password</h1>
+        <h1 className="text-xl font-bold text-neutral-800">Ubah Password</h1>
       </header>
       <form onSubmit={onSubmit}>
         <TextField

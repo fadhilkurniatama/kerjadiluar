@@ -435,10 +435,10 @@ export const optionsLastEducation = [
 
 // job information section
 export const optionOccupation = [
-  {
-    value: 'pilih',
-    label: 'Pilih pekerjaan ayah',
-  },
+  // {
+  //   value: 'pilih',
+  //   label: 'Pilih pekerjaan ayah',
+  // },
   {
     value: 'BELUM_TIDAK_BEKERJA',
     label: 'Belum / Tidak bekerja',
@@ -794,10 +794,10 @@ export const optionOccupation = [
 ];
 
 export const optionSalary = [
-  {
-    value: '',
-    label: 'Pilih Penghasilan',
-  },
+  // {
+  //   value: '',
+  //   label: 'Pilih Penghasilan',
+  // },
   {
     value: 'TANPA_PENGHASILAN',
     label: 'Tanpa Penghasilan',
@@ -833,10 +833,10 @@ export const optionSalary = [
 ];
 
 export const optionLiveWith = [
-  {
-    label: 'Pilih tinggal dengan',
-    value: 'pilih',
-  },
+  // {
+  //   label: 'Pilih tinggal dengan',
+  //   value: 'pilih',
+  // },
   {
     value: 'PARENT',
     label: 'Orang tua',
@@ -856,10 +856,10 @@ export const optionLiveWith = [
 ];
 
 export const optionCollegeFeesPaid = [
-  {
-    value: 'pilih',
-    label: 'Pilih biaya kuliah ditanggung oleh',
-  },
+  // {
+  //   value: 'pilih',
+  //   label: 'Pilih biaya kuliah ditanggung oleh',
+  // },
   {
     value: 'PARENT',
     label: 'Orang tua',

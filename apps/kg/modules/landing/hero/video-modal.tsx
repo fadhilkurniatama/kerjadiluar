@@ -26,7 +26,7 @@ export default function VideoPanduanModal() {
         onClick={openModal}
         className="text-white flex justify-center items-center bg-rose-500 py-2 px-4 lg:py-3 lg:px-8 text-xs lg:text-lg rounded-lg font-semibold hover:bg-rose-500/90 transition border border-rose-300"
       >
-        Lihat Panduan <FaPlay className="ml-2" />
+        Tonton Panduan <FaPlay className="ml-2" />
       </button>
       <Transition appear show={isOpen} as={Fragment}>
         <Dialog as="div" className="relative z-50" onClose={closeModal}>

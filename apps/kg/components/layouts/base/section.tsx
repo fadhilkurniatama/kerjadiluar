@@ -234,7 +234,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
           icon: <PenyaluranKerjaIcon />,
         },
         {
-          name: 'Komunitas alumni',
+          name: 'Komunitas Alumni',
           link: '/proses/komunitas',
           icon: <KomunitasIcon />,
         },

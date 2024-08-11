@@ -13,7 +13,7 @@ export const authOptions: NextAuthOptions = {
     signOut: '/auth/logout',
   },
   session: {
-    maxAge: 2 * 60 * 60,
+    maxAge: 3 * 24 * 60 * 60, // 3 * 24 hour * 60 minutes * 60 seconds
   },
   providers: [
     GoogleProvider({
@@ -96,7 +96,7 @@ export const authOptions: NextAuthOptions = {
       session = {
         expires: token?.expires as string,
         user: {
-          id: 'w',
+          id: (token as any).data.user_id,
           name: token.name,
           email: token.email,
           token: jwt_token,

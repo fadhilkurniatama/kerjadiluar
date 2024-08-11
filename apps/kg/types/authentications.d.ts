@@ -43,6 +43,7 @@ export type TLoginByGooglePayload = {
 
 export type TLoginData = {
   data: {
+    user_id: string;
     access_token: string;
     refresh_token: string;
   };
@@ -51,6 +52,7 @@ export type TLoginData = {
 export type TLoginResponse = TLoginData;
 
 export type TLoginByGoogleData = {
+  user_id: string;
   token: {
     access_token: string;
     refresh_token: string;

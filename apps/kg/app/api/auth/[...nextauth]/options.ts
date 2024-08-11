@@ -63,6 +63,7 @@ export const authOptions: NextAuthOptions = {
             credential: account.id_token as string,
           });
 
+          account.user_id = data?.user_id;
           account.access_token = data?.token?.access_token;
           account.refresh_token = data?.token?.refresh_token;
         } catch (error: any) {
@@ -77,15 +78,17 @@ export const authOptions: NextAuthOptions = {
     async jwt({ token, user, account }) {
       const currentUser = user as unknown as TLoginData;
       if (account?.provider === 'google' && account) {
+        token.user_id = account.user_id;
         token.access_token = account.access_token;
         token.refresh_token = account.refresh_token;
       } else if (account?.provider === 'login' && currentUser) {
+        token.user_id = currentUser.data.user_id;
         token.access_token = currentUser.data.access_token;
         token.refresh_token = currentUser.data.refresh_token;
         currentUser.name = user.name;
         currentUser.email = user.email;
       }
-
+      
       return { ...token, ...currentUser };
     },
     async session({ session, token }) {
@@ -96,7 +99,7 @@ export const authOptions: NextAuthOptions = {
       session = {
         expires: token?.expires as string,
         user: {
-          id: (token as any).data.user_id,
+          id: (token as any).data?.user_id || token?.user_id || "w",
           name: token.name,
           email: token.email,
           token: jwt_token,

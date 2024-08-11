@@ -49,32 +49,34 @@ export const ViewProfileModule: FC = (): ReactElement => {
         </figure>
       </section>
       {/* Profile Info */}
-      <section className="w-full pl-2 mt-16 capitalize">
-        <header className="flex flex-wrap justify-between w-full">
-          <h1 className="text-base font-bold text-neutral-800">
+      <section className="w-full pl-2 mt-16">
+        <div className="flex flex-wrap justify-between w-full">
+          <span className="text-base font-bold text-neutral-800 capitalize">
             {userData?.full_name}
-          </h1>
-          <section className="flex items-center gap-2 text-sm text-neutral-500">
+          </span>
+          <div className="flex items-center gap-2 text-sm text-neutral-500">
             <AiTwotoneCopy className="text-xl cursor-pointer" />
             <p>{userData?.id}</p>
-          </section>
-        </header>
-        <main className="flex items-center w-full gap-0">
-          <h1 className="text-sm text-neutral-500">Mahasiswa</h1>
-          <BsDot className="text-2xl text-version2-400" />
-          <h1 className="text-sm text-neutral-500">Semester 1</h1>
-        </main>
-        <footer className="flex flex-col sm:flex-row sm:items-center w-full gap-0">
-          <h1 className="text-base text-neutral-600">
-            FK. Teknologi Ekonomi Digital
-          </h1>
-          <BsDot className="hidden sm:block text-2xl text-version2-400" />
-          <h1 className="text-base text-neutral-600">
-            {completeData?.data?.major === 'UNENROLLED'
-              ? 'xxxxxxx xxxx'
-              : completeData?.data?.major}
-          </h1>
-        </footer>
+          </div>
+        </div>
+        <div className="flex items-center w-full gap-0">
+          <span className="text-base text-neutral-600">
+            Pelajar
+          </span>
+        </div>
+        <div className="flex flex-col sm:flex-row sm:items-center w-full gap-0 capitalize">
+          {completeData?.data?.faculty && completeData?.data?.faculty !== "none" && <>
+            <span className="text-base text-neutral-600">
+              Fakultas {completeData?.data?.faculty}
+            </span>
+          </>}
+          {completeData?.data?.major !== 'UNENROLLED' && <>
+            <BsDot className="hidden sm:block text-2xl text-version2-400" />
+            <span className="text-base text-neutral-600">
+              {completeData?.data?.major}
+            </span>
+          </>}
+        </div>
       </section>
       {/* Profile Stats */}
       <main className="grid w-full grid-cols-1 gap-4 pt-6 pl-2 md:grid-cols-2">

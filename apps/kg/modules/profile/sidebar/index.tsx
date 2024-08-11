@@ -26,7 +26,7 @@ export const ProfileSidebar: FC = (): ReactElement => {
               : 'bg-white transition-all ease-linear duration-75'
           }`}
         >
-          Edit Profil
+          Ubah Profil
         </h1>
       </Link>
       {/* <Link href={'/profile/cv-portofolio'}>

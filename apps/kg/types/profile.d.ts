@@ -44,6 +44,7 @@ export type TUserCompletePayload = {
     full_name: string;
     semester: number;
     ipk: string;
+    faculty: string;
     major: string;
     role: string;
     total_certificates: number;

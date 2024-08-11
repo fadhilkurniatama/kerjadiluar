@@ -1,4 +1,4 @@
-import { GoogleAnalytics } from '@next/third-parties/google';
+import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
 import { Metadata } from 'next';
 import { Raleway } from 'next/font/google';
 import { ToastContainer } from 'react-toastify';
@@ -38,6 +38,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <GoogleAnalytics gaId="G-YWYY60L1FX" />
+      <GoogleTagManager gtmId='AW-16665747725' />
       <body className={font.className}>
         <Provider>
           {children}

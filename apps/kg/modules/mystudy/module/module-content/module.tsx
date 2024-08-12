@@ -11,10 +11,8 @@ import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { Fragment, ReactElement, useEffect, useMemo, useState } from 'react';
-import toast from 'react-hot-toast';
 import { BsFillPlayCircleFill } from 'react-icons/bs';
 import { FaCheckCircle } from 'react-icons/fa';
-import { FaArrowLeft } from 'react-icons/fa6';
 import { IoDocumentText } from 'react-icons/io5';
 import YouTube, { YouTubePlayer, YouTubeProps } from 'react-youtube';
 import {
@@ -135,6 +133,24 @@ export const ModuleContentModule = (): ReactElement => {
       link: `/studi-ku/${subjectId}/session/${sessionId}/${moduleId}`,
     },
   ];
+
+  const dataSubjectDetails = data?.data.detail;
+
+  useEffect(() => {
+    if (dataSubjectDetails?.subject_name != undefined)
+      document.title = `Modul ${dataModuleContents.title} - Pertemuan ${dataSubjectDetails.session_no} - ${dataSubjectDetails?.subject_name} | Kampus Gratis`;
+
+    if (
+      typeof window !== 'undefined' &&
+      dataSubjectDetails?.subject_name != undefined
+    ) {
+      window.gtag('config', 'G-YWYY60L1FX', {
+        page_title: `Modul ${dataModuleContents.title} - Pertemuan ${dataSubjectDetails.session_no} - ${dataSubjectDetails?.subject_name} | Kampus Gratis`,
+        page_location: window.location.href,
+        page_path: window.location.pathname,
+      });
+    }
+  }, [dataSubjectDetails, dataModuleContents]);
 
   if (isLoading) return <LoadingSpinner />;
 

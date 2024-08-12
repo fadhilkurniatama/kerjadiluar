@@ -7,7 +7,7 @@ import FooterCredit from '../../components/footer/footer-credit/footer-credit';
 import { MyStudyModule } from '../../modules/mystudy/mystudy-module/module';
 
 export const metadata: Metadata = {
-  title: 'Kampus Gratis - Studi Ku',
+  title: 'Studi-Ku',
   description:
     'Platform belajar gratis pertama di Indonesia, belajar mudah dengan kampus gratis bisa diakses siapapun khususnya kaum marginal',
 };

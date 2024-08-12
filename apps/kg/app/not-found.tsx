@@ -19,10 +19,10 @@ export default function NotFound() {
             Halaman yang Anda cari tidak ditemukan atau dalam perbaikan.
           </p>
           <Link
-            href="/"
+            href="/semua-fitur"
             className="px-4 py-2 text-white bg-primary-600 hover:bg-primary-700 text-primary rounded-md font-semibold"
           >
-            Kembali ke Beranda
+            Kembali ke Semua Fitur
           </Link>
         </div>
       </section>

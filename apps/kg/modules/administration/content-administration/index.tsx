@@ -14,8 +14,8 @@ export const ContentAdministration = (): ReactElement => {
   const pathname = usePathname();
   const isBootcamp = pathname.includes('bootcamp');
   return (
-    <section className="mt-6 px-8 md:px-14 lg:px-16 w-full">
-      <div className=" max-w-[1440px] mx-auto">
+    <section className="my-8 px-8 md:px-14 lg:px-16 w-full">
+      <div className="max-w-[1440px] mx-auto">
         {isBootcamp ? (
           <BootcampInformation />
         ) : (

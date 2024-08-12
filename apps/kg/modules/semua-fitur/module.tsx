@@ -8,8 +8,8 @@ import { BreadCrumb } from '../../components';
 export const SemuaFiturModule: FC = (): ReactElement => {
   const allFeatures = [
     {
-      name: 'Home',
-      link: '/',
+      name: 'Beranda',
+      link: '/beranda',
     },
     {
       name: 'Semua Fitur',

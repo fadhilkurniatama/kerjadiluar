@@ -82,11 +82,11 @@ export const FacultyInformation: FC = (): ReactElement => {
 
   return (
     <Accordion
-      title="Informasi Fakultas"
+      title="Informasi Fakultas dan Program Studi"
       idAccordion={'faculty-information'}
       defaultOpen
     >
-      {administrationData.length === 0 ? (
+      {administrationData?.length === 0 ? (
         <form className="flex w-full flex-col" onSubmit={onSubmit}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-[55px] gap-y-3">
             <SelectField
@@ -112,12 +112,12 @@ export const FacultyInformation: FC = (): ReactElement => {
               error={errors.major_id?.message}
             />
           </div>
-          <div className="flex w-full my-8 justify-end">
+          <div className="flex w-full mt-8 justify-end">
             <Button
-              className="my-4 w-[211px] rounded-[8px] disabled:bg-grey-300 disabled:text-white bg-primary-500 text-white font-bold p-3 text-1xl"
+              className="my-4 rounded-[8px] disabled:bg-grey-300 disabled:text-white bg-primary-500 text-white font-bold p-3 text-1xl"
               type={'submit'}
             >
-              Simpan Informasi Fakultas
+              Simpan Fakultas dan Program Studi
             </Button>
           </div>
         </form>

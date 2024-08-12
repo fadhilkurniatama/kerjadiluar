@@ -56,7 +56,7 @@ export const Accordion: FC<TAccordionProps> = ({
       {isOpen === `${idAccordion}` ? (
         <div>
           <div
-            className={`p-6 text-[14px] font-[400] text-[#262626] dark:text-[#fff] ${classNameChildren}`}
+            className={`p-6 pb-0 text-[14px] font-[400] text-[#262626] dark:text-[#fff] ${classNameChildren}`}
           >
             {children}
           </div>

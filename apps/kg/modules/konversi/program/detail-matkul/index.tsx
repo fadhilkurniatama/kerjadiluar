@@ -15,8 +15,8 @@ const DetailMataKuliahKonversiModule = ({ id }: { id: string }) => {
 
   const constantKonversi = [
     {
-      name: 'Home',
-      link: '/',
+      name: 'Beranda',
+      link: '/beranda',
     },
     {
       name: 'Konversi SKS',

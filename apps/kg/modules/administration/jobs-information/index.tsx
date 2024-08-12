@@ -189,10 +189,10 @@ export const JobsInformation: FC = (): ReactElement => {
             styletext="!text-black text-[10px]"
           />
         </div>
-        <div className="flex w-full my-8 justify-end">
+        <div className="flex w-full mt-6 justify-end">
           <Button
             disabled={!isValid}
-            className="my-4 w-[211px] rounded-[8px] disabled:bg-grey-300 disabled:text-white bg-primary-500 text-white font-bold p-3 text-1xl"
+            className="w-[211px] rounded-[8px] disabled:bg-grey-300 disabled:text-white bg-primary-500 text-white font-bold p-3 text-1xl"
             type={'submit'}
           >
             Simpan Informasi Pekerjaan

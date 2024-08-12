@@ -168,9 +168,9 @@ export const FileInformation: FC = (): ReactElement => {
             message={errors.diploma_certificate?.message?.toString()}
             status={errors.diploma_certificate ? 'error' : 'none'}
           />
-          <div className="flex w-full my-8 justify-end">
+          <div className="flex w-full mt-4 justify-end">
             <Button
-              className="my-4 w-[211px] rounded-[8px] bg-primary-500 disabled:bg-grey-300 text-white font-bold p-3 text-1xl"
+              className="w-[211px] rounded-[8px] bg-primary-500 disabled:bg-grey-300 text-white font-bold p-3 text-1xl"
               type={'submit'}
             >
               Simpan Informasi Berkas

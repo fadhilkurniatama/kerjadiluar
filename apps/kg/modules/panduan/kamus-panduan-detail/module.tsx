@@ -13,8 +13,8 @@ export const KamusKampusGratisDetailModule: NextPage = (): ReactElement => {
   const dictionaryId = params.id;
   const BreadCrumbEndpoint = [
     {
-      name: 'Home',
-      link: '/',
+      name: 'Beranda',
+      link: '/beranda',
     },
     {
       name: 'Panduan',

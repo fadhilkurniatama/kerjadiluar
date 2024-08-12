@@ -26,8 +26,6 @@ export const LaporanDanBantuanSection: FC = () => {
                 <tr className="border-b transition-colors hover:bg-gray-100">
                   <th className="h-12 px-4 text-left font-medium text-gray-600">Isu</th>
                   <th className="h-12 px-4 text-left font-medium text-gray-600">Subjek</th>
-                  <th className="h-12 px-4 text-left font-medium text-gray-600 hidden md:table-cell">Penugasan</th>
-                  <th className="h-12 px-4 text-left font-medium text-gray-600 hidden md:table-cell">Prioritas</th>
                   <th className="h-12 px-4 text-left font-medium text-gray-600 hidden md:table-cell">Status</th>
                   <th className="h-12 px-4 text-left font-medium text-gray-600">Dibuat</th>
                 </tr>
@@ -35,28 +33,22 @@ export const LaporanDanBantuanSection: FC = () => {
               <tbody className="[&>tr:last-child]:border-0">
                 {/* Contoh baris */}
                 {[
-                  { issue: "#3210", subject: "Website tidak dapat dimuat", assignee: "John Doe", priority: "Tinggi", status: "Terbuka", created: "2023-04-15" },
-                  { issue: "#3209", subject: "Proses checkout tidak berfungsi", assignee: "Jane Smith", priority: "Tinggi", status: "Tertutup", created: "2023-04-12" },
-                  { issue: "#3204", subject: "Harga produk tidak tepat", assignee: "Bob Johnson", priority: "Sedang", status: "Terbuka", created: "2023-04-05" },
-                  { issue: "#3203", subject: "Alamat pengiriman tidak tersimpan", assignee: "John Doe", priority: "Rendah", status: "Tertutup", created: "2023-03-30" },
-                  { issue: "#3202", subject: "Kode kupon tidak berfungsi", assignee: "Jane Smith", priority: "Tinggi", status: "Tertutup", created: "2023-03-25" },
-                  { issue: "#3201", subject: "Tidak dapat masuk", assignee: "Bob Johnson", priority: "Sedang", status: "Terbuka", created: "2023-03-20" },
+                  { issue: "#3210", subject: "Website tidak dapat dimuat", status: "Terbuka", created: "2024-04-15" },
+                  { issue: "#3209", subject: "Proses checkout tidak berfungsi", status: "Tertutup", created: "2024-04-12" },
+                  { issue: "#3204", subject: "Harga produk tidak tepat", status: "Terbuka", created: "2024-04-05" },
+                  { issue: "#3203", subject: "Alamat pengiriman tidak tersimpan", status: "Tertutup", created: "2024-03-30" },
+                  { issue: "#3202", subject: "Kode kupon tidak berfungsi", status: "Tertutup", created: "2024-03-25" },
+                  { issue: "#3201", subject: "Tidak dapat masuk", status: "Terbuka", created: "2024-03-20" },
                 ].map((row, index) => (
                   <tr key={index} className="border-b transition-colors hover:bg-gray-100">
                     <td className="p-4 font-medium">{row.issue}</td>
                     <td className="p-4">{row.subject}</td>
-                    <td className="p-4 hidden md:table-cell">{row.assignee}</td>
-                    <td className="p-4 hidden md:table-cell">
-                      <div className={`inline-flex w-fit items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${row.priority === "Tinggi" ? "bg-red-500 text-white" : "bg-yellow-500 text-black"} transition-colors`}>
-                        {row.priority}
-                      </div>
-                    </td>
                     <td className="p-4 hidden md:table-cell">
                       <div className={`inline-flex w-fit items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${row.status === "Terbuka" ? "bg-green-500 text-white" : "bg-gray-500 text-white"} transition-colors`}>
                         {row.status}
                       </div>
                     </td>
-                    <td className="p-4 text-right">{row.created}</td>
+                    <td className="p-4 text-left">{row.created}</td>
                   </tr>
                 ))}
               </tbody>

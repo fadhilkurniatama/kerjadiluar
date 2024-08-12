@@ -1,7 +1,7 @@
 export const ViewProfileBreadCumbs = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/beranda',
   },
-  { name: 'Profile', link: '/profile' },
+  { name: 'Profil', link: '/profile' },
 ];

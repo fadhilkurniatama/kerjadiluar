@@ -65,10 +65,10 @@ export const ProfileSidebar: FC = (): ReactElement => {
           {section.pages.map((page) => (
             <Link href={page.path} key={page.path}>
               <span
-                className={`flex gap-2 items-center px-3 py-3 text-sm rounded-md cursor-pointer transition-colors ease-in-out duration-300 ${
+                className={`flex gap-2 items-center px-3 py-3 text-sm cursor-pointer transition-colors ease-in-out hover:ease-in-out duration-300 rounded-r-lg ${
                   pathname === page.path
-                    ? 'bg-gradient-to-r from-slate-200 to-slate-300 hover:from-slate-300 hover:to-slate-400'
-                    : 'bg-gradient-to-r from-slate-100/20 to-slate-100/40 hover:from-slate-100/30 hover:to-slate-200'
+                    ? 'bg-gradient-to-r from-slate-300 to-slate-200 hover:from-slate-300 hover:to-slate-400 border-l-2 border-l-slate-700'
+                    : 'bg-gradient-to-r from-slate-100 to-slate-100/40 hover:from-slate-200 hover:to-slate-200 hover:border-l-2 hover:border-l-slate-400'
                 }`}
               >
                 {page.icon}

@@ -3,7 +3,7 @@ import { ProfileModule } from '../../../modules/profile/module';
 import { Metadata, NextPage } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Kampus Gratis - Ubah Profil',
+  title: 'Ubah Profil',
   description:
     'Platform belajar gratis pertama di Indonesia, belajar mudah dengan kampus gratis bisa diakses siapapun khususnya kaum marginal',
 };

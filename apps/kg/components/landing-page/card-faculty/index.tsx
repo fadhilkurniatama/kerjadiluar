@@ -25,8 +25,8 @@ export const ChoiceFacultyCard: FC<TChoiceFacultyCardProps> = (
           height: '208px',
         }}
       />
-      <div className="flex flex-col justify-between h-full p-[17px] pb-0 gap-4">
-        <div className="flex flex-col">
+      <div className="flex flex-col justify-between h-full  pb-0 gap-4">
+        <div className="flex flex-col p-[17px]">
           <div className="">
             <h1 className="text-blue-base font-bold text-xl">{props.title}</h1>
           </div>
@@ -42,7 +42,7 @@ export const ChoiceFacultyCard: FC<TChoiceFacultyCardProps> = (
             )}
           </div>
         </div>
-        <div className="text-rose-500 font-bold text-sm">
+        <div className="bg-blue-base w-full text-white font-bold text-sm p-4">
           {props.title !== 'Bisnis'
             ? 'Fakultas ini membutuhkan Laptop'
             : 'Fakultas ini cukup menggunakan HP'}

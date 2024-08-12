@@ -15,11 +15,8 @@ export default function NotFound() {
             alt="Empty"
           />
           <h1 className="text-5xl font-bold text-gray-800">Oops!</h1>
-          {/* <h2 className="text-2xl font-semibold text-gray-600 mb-6">
-            Page Not Found
-          </h2> */}
           <p className="text-gray-600 mt-4 mb-6">
-            Halaman yang Anda cari sedang dalam pengembangan.
+            Halaman yang Anda cari tidak ditemukan atau dalam perbaikan.
           </p>
           <Link
             href="/"

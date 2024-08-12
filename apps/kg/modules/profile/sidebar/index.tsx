@@ -38,16 +38,16 @@ export const ProfileSidebar: FC = (): ReactElement => {
         },
       ],
     },
-    {
-      title: 'Bantuan',
-      pages: [
-        {
-          name: 'Bantuan & Laporan',
-          path: '/profile/bantuan-dan-laporan',
-          icon: <FaTicket />,
-        },
-      ],
-    },
+    // {
+    //   title: 'Bantuan',
+    //   pages: [
+    //     {
+    //       name: 'Bantuan & Laporan',
+    //       path: '/profile/bantuan-dan-laporan',
+    //       icon: <FaTicket />,
+    //     },
+    //   ],
+    // },
   ];
 
   // Handler for logout action

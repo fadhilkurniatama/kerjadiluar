@@ -176,9 +176,9 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       namaFitur: 'Inbox & Chat',
       icon: '/icons/semua-fitur/penyaluran-kerja.svg',
       warna: '#FEF6D0',
-      slug: '/inbox',
+      slug: '',
       desc: 'Tempat kamu berinteraksi dengan pengguna lain (yaitu: pelajar, dosen, admin), mengirim pesan di Kampus Gratis.',
-      status: true,
+      status: false,
     },
   ],
 });

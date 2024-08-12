@@ -9,6 +9,7 @@ import { useParams, usePathname } from 'next/navigation';
 import { FaArrowLeft } from 'react-icons/fa6';
 import { useGetQuizDescById } from '../../../../hooks/mystudy/quiz/hook';
 import { TQuizDescItem } from '../../../../types/quiz';
+import { useEffect } from 'react';
 
 export const QuizDetailModule = () => {
   const { subjectId, sessionId, quizId } = useParams();
@@ -32,6 +33,26 @@ export const QuizDetailModule = () => {
     },
   ];
 
+  const dataSubjectDetails = data?.data?.subject;
+
+  useEffect(() => {
+    if (dataSubjectDetails?.name != undefined)
+      document.title = `Kuis ${quizDesc.title} Pertemuan ${data?.data?.session.session_no} - ${dataSubjectDetails?.name} | Kampus Gratis`;
+
+    if (
+      typeof window !== 'undefined' &&
+      dataSubjectDetails?.name != undefined
+    ) {
+      window.gtag('config', 'G-YWYY60L1FX', {
+        page_title: `Kuis ${quizDesc.title} Pertemuan ${data?.data?.session.session_no} - ${dataSubjectDetails?.name} | Kampus Gratis`,
+        page_location: window.location.href,
+        page_path: window.location.pathname,
+      });
+    }
+
+    console.log('dataSubjectDetails', dataSubjectDetails);
+  }, [dataSubjectDetails, quizDesc]);
+
   if (isLoading) {
     return <LoadingSpinner />;
   }
@@ -51,7 +72,7 @@ export const QuizDetailModule = () => {
       <div className="flex flex-col items-center gap-y-4 h-full mt-8">
         <div className="flex flex-col items-center gap-y-2">
           <h1 className="text-4xl font-semibold text-neutral-900">
-            {quizDesc?.title}
+            Kuis {quizDesc?.title}
           </h1>
           <p className="text-2xl font-normal text-neutral-500">
             Pertemuan {data?.data?.session?.session_no}
@@ -72,7 +93,7 @@ export const QuizDetailModule = () => {
           <div className="flex flex-col gap-y-[39px] h-[475px]">
             <div className="flex flex-col justify-between text-sm h-[380px] gap-2">
               <p>
-                Quiz ini bertujuan untuk menguji pengetahuan Anda tentang materi
+                Kuis ini bertujuan untuk menguji pengetahuan Anda tentang materi
                 yang telah dipelajari di pertemuan ini.
               </p>
               <p>Beberapa ketentuannya sebagai berikut:</p>
@@ -81,7 +102,7 @@ export const QuizDetailModule = () => {
                 <span className="font-bold">
                   {quizDesc?.total_questions} pertanyaan
                 </span>{' '}
-                yang harus dikerjakan dalam Quiz ini dan Setiap pertanyaan
+                yang harus dikerjakan dalam Kuis ini dan Setiap pertanyaan
                 mempunyai bobot Nilai{' '}
                 <span className="font-bold">
                   {quizDesc?.question_point} Poin
@@ -94,15 +115,15 @@ export const QuizDetailModule = () => {
                 Durasi Ujian : {quizDesc?.duration / 60} menit
               </p>
               <p>
-                Setelah dimulai, quiz tidak dapat dihentikan, anda harus
-                menyelesaikan quiz hingga selesai
+                Setelah dimulai, kuis tidak dapat dihentikan, anda harus
+                menyelesaikan kuis hingga selesai
               </p>
               <p>
                 Anda mempunyai{' '}
                 <span className="font-bold">
                   {quizDesc?.remaining_attempts} kali kesempatan
                 </span>{' '}
-                mengulang quiz
+                mengulang kuis
               </p>
               <p>
                 Apabila tidak memenuhi syarat kelulusan, maka Anda harus
@@ -118,7 +139,7 @@ export const QuizDetailModule = () => {
                     href={`${pathname}/mulai?total_question=${quizDesc?.total_questions}`}
                   >
                     <button className="w-full h-[42px] lg:w-[328px] lg:h-[48px] text-[16px] font-medium bg-[#106FA4] text-white  flex gap-x-2 rounded justify-center items-center hover:opacity-75 duration-200">
-                      Mulai Quiz (Sisa {quizDesc?.remaining_attempts})
+                      Mulai Kuis (Sisa {quizDesc?.remaining_attempts})
                     </button>
                   </Link>
                 )}

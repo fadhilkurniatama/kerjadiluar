@@ -12,8 +12,8 @@ export const PanduanPendaftaranModule = (): ReactElement => {
 
   const guideRegistrationBreadCumbs = [
     {
-      name: 'Home',
-      link: '/',
+      name: 'Beranda',
+      link: '/beranda',
     },
     {
       name: 'Panduan',

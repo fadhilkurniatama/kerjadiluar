@@ -64,8 +64,8 @@ export const publicRoutes = [
 
 export const assigmentBreadCumbs = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/beranda',
   },
   {
     name: 'Penugasan',
@@ -116,8 +116,8 @@ export const administrationBootcampBreadCumbs = [
 
 export const discussionRoomBreadCumbs = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/beranda',
   },
   {
     name: 'Ruang Diskusi',
@@ -127,8 +127,8 @@ export const discussionRoomBreadCumbs = [
 
 export const myStudyBreadCumbs = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/beranda',
   },
   {
     name: 'Studi-ku',
@@ -138,8 +138,8 @@ export const myStudyBreadCumbs = [
 
 export const studyPlanBreadCumbs = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/beranda',
   },
   {
     name: 'Fakultas',
@@ -149,8 +149,8 @@ export const studyPlanBreadCumbs = [
 
 export const studyContractBreadCumbs = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/beranda',
   },
   {
     name: 'Fakultas',
@@ -168,8 +168,8 @@ export const studyContractBreadCumbs = [
 
 export const courseBreadCumbs = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/beranda',
   },
   {
     name: 'Studi-ku',
@@ -183,8 +183,8 @@ export const courseBreadCumbs = [
 
 export const modulCourseBreadCumbs = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/beranda',
   },
   {
     name: 'Studi-ku',
@@ -202,8 +202,8 @@ export const modulCourseBreadCumbs = [
 
 export const quizBreadCumbs = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/beranda',
   },
   {
     name: 'Studi-ku',
@@ -221,8 +221,8 @@ export const quizBreadCumbs = [
 
 export const modulBreadCumbs = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/beranda',
   },
 ];
 
@@ -243,8 +243,8 @@ export const tugasBreadCumbs = [
 
 export const contentModulBreadCumbs = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/beranda',
   },
   {
     name: 'Studi-ku',
@@ -266,8 +266,8 @@ export const contentModulBreadCumbs = [
 
 export const studyProgramBreadCumbs = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/beranda',
   },
   {
     name: 'Fakultas',
@@ -281,8 +281,8 @@ export const studyProgramBreadCumbs = [
 
 export const contractStudyBreadCumbs = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/beranda',
   },
   {
     name: 'Fakultas',
@@ -300,8 +300,8 @@ export const contractStudyBreadCumbs = [
 
 export const scoreBreadCumbs = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/beranda',
   },
   {
     name: 'Nilai & Sertfikat',
@@ -310,8 +310,8 @@ export const scoreBreadCumbs = [
 ];
 export const dashboardBreadCumbs = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/beranda',
   },
   {
     name: 'Dashboard',
@@ -330,8 +330,8 @@ export const leaderBoardBreadCumbs = [
 ];
 export const acaraKampusBreadCumbs = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/beranda',
   },
   {
     name: 'Acara Kampus',
@@ -352,8 +352,8 @@ export const kalendarSayaBreadCumbs = [
 
 export const drillSimulation = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/beranda',
   },
   {
     name: 'Simulasi, Drill & Assessment',
@@ -362,8 +362,8 @@ export const drillSimulation = [
 ];
 export const allFeatures = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/beranda',
   },
   {
     name: 'Semua Fitur',
@@ -373,8 +373,8 @@ export const allFeatures = [
 
 export const rescheduleSimulationBreadCumbs = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/beranda',
   },
   {
     name: 'Simulasi, Drill & Assessment',
@@ -389,12 +389,12 @@ export const rescheduleSimulationBreadCumbs = [
 // private information section
 export const optionsGender = [
   {
-    value: 'FEMALE',
-    label: 'Perempuan',
-  },
-  {
     value: 'MALE',
     label: 'Laki Laki',
+  },
+  {
+    value: 'FEMALE',
+    label: 'Perempuan',
   },
 ];
 
@@ -880,8 +880,8 @@ export const optionCollegeFeesPaid = [
 
 export const guideBookBreadCumbs = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/beranda',
   },
   {
     name: 'Panduan',
@@ -894,8 +894,8 @@ export const guideBookBreadCumbs = [
 ];
 export const guideVideoBreadCumbs = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/beranda',
   },
   {
     name: 'Panduan',
@@ -909,8 +909,8 @@ export const guideVideoBreadCumbs = [
 
 export const guideRegistrationBreadCumbs = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/beranda',
   },
   {
     name: 'Panduan',
@@ -928,8 +928,8 @@ export const guideRegistrationBreadCumbs = [
 
 export const guideRegistrationVideo = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/beranda',
   },
   {
     name: 'Panduan',

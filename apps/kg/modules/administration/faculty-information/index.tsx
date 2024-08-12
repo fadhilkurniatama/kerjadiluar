@@ -18,6 +18,8 @@ import {
 import { useFaculty } from '@kampus-gratis/apps/kg/hooks/study-plan/hook';
 import { useGetAllMajor } from '@kampus-gratis/apps/kg/hooks/rencana-studi/hooks';
 import { TMajorItem } from '@kampus-gratis/apps/kg/types/rencana-studi';
+import { FaTelegram, FaWhatsapp } from 'react-icons/fa6';
+import Link from 'next/link';
 
 export const FacultyInformation: FC = (): ReactElement => {
   const { setJobStatus } = useJobInformationStatus();
@@ -76,17 +78,13 @@ export const FacultyInformation: FC = (): ReactElement => {
     }
   });
 
-  // useEffect(() => {
-  //   reset(administrationData);
-  // }, [reset, administrationData]);
-
   return (
     <Accordion
-      title="Informasi Fakultas"
+      title="Informasi Fakultas dan Program Studi"
       idAccordion={'faculty-information'}
       defaultOpen
     >
-      {administrationData.length === 0 ? (
+      {administrationData?.length === 0 ? (
         <form className="flex w-full flex-col" onSubmit={onSubmit}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-[55px] gap-y-3">
             <SelectField
@@ -112,27 +110,89 @@ export const FacultyInformation: FC = (): ReactElement => {
               error={errors.major_id?.message}
             />
           </div>
-          <div className="flex w-full my-8 justify-end">
+          <div className="flex w-full mt-8 justify-end">
             <Button
-              className="my-4 w-[211px] rounded-[8px] disabled:bg-grey-300 disabled:text-white bg-primary-500 text-white font-bold p-3 text-1xl"
+              className="my-4 rounded-[8px] disabled:bg-grey-300 disabled:text-white bg-primary-500 text-white font-bold p-3 text-1xl"
               type={'submit'}
             >
-              Simpan Informasi Fakultas
+              Simpan Fakultas dan Program Studi
             </Button>
           </div>
         </form>
       ) : (
         <div className="flex flex-col w-full">
-          <p className="">
+          <p className="text-2xl font-bold">
             Kamu sudah mengambil
-            <span className="font-bold text-red-500">
+            <span className="font-bold text-blue-base">
               {' '}
-              Jurusan {administrationData[0].major_name}{' '}
+              Jurusan {administrationData[0].major_name}
             </span>
-            , silahkan hubungi admin jika ingin mengubah data
           </p>
+          <p className="text-gray-600">
+            Mata kuliah otomatis dipaketkan sesuai dengan jurusan yang dipilih.
+            Jadi, Kamu tidak perlu memilih mata kuliah lagi.
+          </p>
+          <div className="mt-4 rounded-lg">
+            <h2 className="mb-1 text-2xl font-bold">
+              Gabung grup mahasiswa baru
+            </h2>
+            <p className="mb-4 text-gray-600">
+              Bergabunglah dengan grup mahasiswa baru kami di Telegram dan
+              WhatsApp
+            </p>
+            <div className="flex gap-2 flex-col sm:flex-row">
+              <CommunityCard
+                title="Grup Telegram"
+                description="Bergabung dengan kami di Telegram."
+                icon={<FaTelegram size={32} className="text-blue-500" />}
+                buttonText="Gabung"
+                href="https://t.me/+GY8KkO-tDyo3OWI1"
+              />
+              <CommunityCard
+                title="Grup WhatsApp"
+                description="Bergabung dengan kami di WhatsApp."
+                icon={<FaWhatsapp size={32} className="text-green-500" />}
+                buttonText="Gabung"
+                href="https://chat.whatsapp.com/Lj6HdtudxXQA73Y68Mcfrs"
+              />
+            </div>
+          </div>
         </div>
       )}
     </Accordion>
+  );
+};
+
+const CommunityCard = ({
+  title,
+  description,
+  icon,
+  buttonText,
+  href,
+}: {
+  title: string;
+  description: string;
+  icon: ReactElement;
+  buttonText: string;
+  href: string;
+}) => {
+  return (
+    <div className="w-full flex flex-col lg:flex-row gap-4 items-center justify-between p-4 bg-white border border-gray-300 rounded-lg shadow-sm">
+      <div className="flex items-center">
+        <div className="flex-shrink-0 ">{icon}</div>
+        <div className="ml-4">
+          <h3 className="text-lg font-bold text-gray-900">{title}</h3>
+          <p className="text-sm text-gray-600">{description}</p>
+        </div>
+      </div>
+      <Link
+        href={href}
+        passHref
+        target="_blank"
+        className="px-4 py-2 w-full lg:w-max text-center font-semibold text-white bg-blue-base rounded-md"
+      >
+        {buttonText}
+      </Link>
+    </div>
   );
 };

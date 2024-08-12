@@ -4,7 +4,7 @@ import TableMatkul from './table-matkul';
 import FooterCredit from '../../../../components/footer/footer-credit/footer-credit';
 
 const ProgramKonversiBreadcrumb = [
-  { name: 'Home', link: '/' },
+  { name: 'Beranda', link: '/beranda' },
   { name: 'Konversi SKS', link: '/konversi' },
   { name: 'Program Konversi', link: '/konversi/program' },
   { name: 'Daftar Mata Kuliah', link: '/konversi/daftar-mata-kuliah' },

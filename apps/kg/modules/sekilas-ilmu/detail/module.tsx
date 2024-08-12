@@ -26,8 +26,8 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
 
   const GlimpseKnowledgeBreadcumbs = [
     {
-      name: 'Home',
-      link: '/',
+      name: 'Beranda',
+      link: '/beranda',
     },
     { name: 'Sekilas Ilmu', link: '/sekilas-ilmu' },
     {

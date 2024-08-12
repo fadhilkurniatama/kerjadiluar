@@ -13,23 +13,26 @@ export const UploadField = <T extends FieldValues>(
   return (
     <section className="flex flex-col w-auto my-1 gap-y-2 ">
       {props.label && (
-        <label
-          htmlFor={props.name}
-          className={`text-[#000] ${
-            props.variant === 'lg'
-              ? 'text-[18px] font-bold'
-              : props.variant === 'md'
-              ? 'text-[16px] font-bold'
-              : props.variant === 'sm'
-              ? 'text-[14px] font-bold'
-              : ''
-          } `}
-        >
-          {props.label}
-          {props.required && (
-            <span className="ml-1 font-bold  text-error-600">*</span>
-          )}
-        </label>
+        <div>
+          <label
+            htmlFor={props.name}
+            className={`text-[#000] ${
+              props.variant === 'lg'
+                ? 'text-[18px] font-bold'
+                : props.variant === 'md'
+                ? 'text-[16px] font-bold'
+                : props.variant === 'sm'
+                ? 'text-[14px] font-bold'
+                : ''
+            } `}
+          >
+            {props.label}
+            {props.required && (
+              <span className="ml-1 font-bold  text-error-600">*</span>
+            )}
+          </label>
+          <span className="block text-xs">{props.hint}</span>
+        </div>
       )}
 
       <label className="mb-2" htmlFor={props.name}>
@@ -54,10 +57,7 @@ export const UploadField = <T extends FieldValues>(
               } px-4 text-xs max-w-[500px] line-clamp-1`}
             >
               {getName || field.value ? (
-                <>
-                  {getName || field.value}
-                  {props.status === 'error' && `(${props.message})`}
-                </>
+                <>{getName || field.value}</>
               ) : (
                 'Tidak ada file yang dipilih'
               )}

@@ -4,7 +4,7 @@ import { Metadata, NextPage } from 'next';
 import { ReactElement } from 'react';
 
 export const metadata: Metadata = {
-  title: 'Kampus Gratis - Profile',
+  title: 'Profil',
   description:
     'Platform belajar gratis pertama di Indonesia, belajar mudah dengan kampus gratis bisa diakses siapapun khususnya kaum marginal',
 };

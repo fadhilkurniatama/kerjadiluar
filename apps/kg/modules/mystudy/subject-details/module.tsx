@@ -38,14 +38,14 @@ export const SubjectDetailsModule: FC = (): ReactElement => {
 
   useEffect(() => {
     if (dataSubjectDetails?.name != undefined)
-      document.title = `Studi-Ku ${dataSubjectDetails?.name} - Kampus Gratis`;
+      document.title = `Studi-Ku ${dataSubjectDetails?.name} | Kampus Gratis`;
 
     if (
       typeof window !== 'undefined' &&
       dataSubjectDetails?.name != undefined
     ) {
       window.gtag('config', 'G-YWYY60L1FX', {
-        page_title: `Studi-Ku ${dataSubjectDetails?.name} - Kampus Gratis`,
+        page_title: `Studi-Ku ${dataSubjectDetails?.name} | Kampus Gratis`,
         page_location: window.location.href,
         page_path: window.location.pathname,
       });

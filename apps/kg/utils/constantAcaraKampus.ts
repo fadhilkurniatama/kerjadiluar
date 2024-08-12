@@ -1,7 +1,7 @@
 export const constantAcaraKampus = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/beranda'
   },
   {
     name: 'Acara Kampus',
@@ -14,8 +14,8 @@ export const constantAcaraKampus = [
 ];
 export const constantAcaraKampusDetail = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/beranda'
   },
   {
     name: 'Acara Kampus',
@@ -28,8 +28,8 @@ export const constantAcaraKampusDetail = [
 ];
 export const constantAcaraKampusRegistered = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/beranda'
   },
   {
     name: 'Acara Kampus',
@@ -42,8 +42,8 @@ export const constantAcaraKampusRegistered = [
 ];
 export const constantAcaraKampusRiwayat = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/beranda'
   },
   {
     name: 'Acara Kampus',

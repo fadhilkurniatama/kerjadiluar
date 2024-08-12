@@ -445,7 +445,7 @@ export const BootcampInformation: FC = (): ReactElement => {
             />
           </div>
         </div>
-        <div className="flex w-full mt-4 justify-end">
+        <div className="flex w-full mt-6 justify-end">
           <Button
             className={`w-[211px] rounded-[8px] disabled:bg-grey-300 disabled:text-white bg-primary-500 text-white font-bold p-3 text-1xl 
             ${isLoading && 'cursor-not-allowed'}

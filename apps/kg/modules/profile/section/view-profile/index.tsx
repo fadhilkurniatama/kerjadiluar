@@ -17,7 +17,7 @@ export const ViewProfileModule: FC = (): ReactElement => {
   const userData = data?.data?.user;
 
   return (
-    <main className="bg-neutral-50 px-8 pt-8 pb-14 rounded-md shadow-sm min-h-[80vh]">
+    <main className="bg-neutral-50 p-8 rounded-md shadow-sm">
       {/* Hero Section */}
       <section className="relative w-full">
         <figure className="w-full min-h-[260px] bg-neutral-200 rounded-md shadow-sm"></figure>
@@ -73,42 +73,41 @@ export const ViewProfileModule: FC = (): ReactElement => {
           {completeData?.data?.major !== 'UNENROLLED' && <>
             <BsDot className="hidden sm:block text-2xl text-version2-400" />
             <span className="text-base text-neutral-600">
-              {completeData?.data?.major}
+              Program Studi {completeData?.data?.major}
             </span>
           </>}
         </div>
       </section>
       {/* Profile Stats */}
       <main className="grid w-full grid-cols-1 gap-4 pt-6 pl-2 md:grid-cols-2">
-        <section className="flex items-center gap-5 bg-[#E9F6FD] rounded-md px-6 py-4 shadow-sm text-[#106FA4] font-bold">
+        <div className="flex items-center gap-5 border border-blue-400 rounded-md px-6 py-4 shadow-sm text-blue-500 bg-gradient-to-r from-blue-200/50 to-blue-100 font-bold">
           <AiTwotoneLike className="text-4xl" />
           <section className="flex flex-col gap-1">
             <h1>Jumlah like yang didapat</h1>
             <p>{completeData?.data?.discussion_likes}</p>
           </section>
-        </section>
-        <section className="flex items-center gap-5 bg-[#FEF6D0] rounded-md px-6 py-4 shadow-sm text-[#FAB317] font-bold">
+        </div>
+        <div className="flex items-center gap-5 border border-yellow-400 rounded-md px-6 py-4 shadow-sm text-yellow-500 bg-gradient-to-r from-yellow-200/50 to-yellow-100 font-bold">
           <BsFillChatLeftFill className="text-4xl" />
           <section className="flex flex-col gap-1">
             <h1>Jumlah Diskusi</h1>
-
             <p>{completeData?.data?.discussion_posted}</p>
           </section>
-        </section>
-        <section className="flex items-center gap-5 bg-[#E3FBDA] rounded-md px-6 py-4 shadow-sm text-[#3EB449] font-bold">
+        </div>
+        <div className="flex items-center gap-5 border border-green-400 rounded-md px-6 py-4 shadow-sm text-green-500 bg-gradient-to-r from-green-200/50 to-green-100 font-bold">
           <BsClockFill className="text-4xl" />
           <section className="flex flex-col gap-1">
             <h1>IPK</h1>
             <p>{completeData?.data?.ipk}</p>
           </section>
-        </section>
-        <section className="flex items-center gap-5 bg-[#FEDBD7] rounded-md px-6 py-4 shadow-sm text-[#ED3768] font-bold">
+        </div>
+        <div className="flex items-center gap-5 border border-red-400 rounded-md px-6 py-4 shadow-sm text-red-500 bg-gradient-to-r from-red-200/50 to-red-100 font-bold">
           <BsBuildingsFill className="text-4xl" />
           <section className="flex flex-col gap-1">
             <h1>Sertifikat</h1>
             <p>{completeData?.data?.total_certificates}</p>
           </section>
-        </section>
+        </div>
       </main>
     </main>
   );

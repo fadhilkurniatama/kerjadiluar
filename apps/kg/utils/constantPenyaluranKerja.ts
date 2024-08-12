@@ -1,7 +1,7 @@
 export const distributionService = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/beranda'
   },
   {
     name: 'Penyaluran Kerja',
@@ -11,8 +11,8 @@ export const distributionService = [
 
 export const detailPenyaluranKerja = [
   {
-    name: 'Home',
-    link: '/',
+    name: 'Beranda',
+    link: '/beranda'
   },
   {
     name: 'Penyaluran Kerja',

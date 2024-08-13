@@ -69,7 +69,7 @@ export const TitleAdministration: FC = (): ReactElement => {
             <p className="text-success-100">
               {isBootcamp
                 ? 'Administrasi kamu sudah disetujui, kamu bisa mengambil bootcamp'
-                : 'Administrasi kamu sudah disetujui, kamu bisa mengambil rencana studi.'}
+                : 'Administrasi kamu sudah disetujui, silahkan gabung ke grup Telegram dan WhatsApp'}
             </p>
           ) : (
             <p className="text-white">

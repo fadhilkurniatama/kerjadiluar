@@ -27,7 +27,7 @@ export const ProfileModule: FC = (): ReactElement => {
 
   return (
     <>
-      <BreadCrumb items={ViewProfileBreadCumbs} bgColor='bg-neutral-100'/>
+      <BreadCrumb items={ViewProfileBreadCumbs} bgColor="bg-neutral-100" />
       <div className="w-full px-8 md:px-14 lg:px-16 bg-neutral-100 pb-20">
         <div className="w-full mb-4 md:mb-6 lg:mb-8">
           <header className="max-w-[1440px] mx-auto">
@@ -35,13 +35,17 @@ export const ProfileModule: FC = (): ReactElement => {
           </header>
         </div>
         <section className="min-h-[66vh] w-full mx-auto max-w-[1440px]">
-          <div className="grid grid-cols-1 gap-10 lg:gap-20 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <ProfileSidebar />
             <div className="col-span-2">
               {pathname === '/profile' && <ViewProfileModule />}
               {pathname === '/profile/edit-profile' && <EditProfileSection />}
-              {pathname === '/profile/ubah-password' && <ChangePasswordSection />}
-              {pathname === '/profile/bantuan-dan-laporan' && <LaporanDanBantuanSection />}
+              {pathname === '/profile/ubah-password' && (
+                <ChangePasswordSection />
+              )}
+              {pathname === '/profile/bantuan-dan-laporan' && (
+                <LaporanDanBantuanSection />
+              )}
             </div>
           </div>
         </section>

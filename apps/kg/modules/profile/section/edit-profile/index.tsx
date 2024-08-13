@@ -95,7 +95,7 @@ export const EditProfileSection = () => {
   });
 
   return (
-    <main className="bg-neutral-50 px-8 pt-8 pb-14 rounded-md shadow-sm min-h-[80vh]">
+    <main className="bg-neutral-50 p-8 rounded-md shadow-sm">
       <header className="pb-4 mb-4 border-b-2 border-b-neutral-200">
         <h1 className="text-xl font-bold text-neutral-800">Ubah Profil</h1>
       </header>
@@ -199,7 +199,7 @@ export const EditProfileSection = () => {
               type={'button'}
               onClick={onCancel}
               loading={isLoading ? 'Sedang Mereset' : undefined}
-              className="text-white cursor-pointer font-[700] bg-error-500 rounded-lg p-3"
+              className="text-white cursor-pointer font-semibold bg-warning-base rounded-lg py-2 min-w-[120px]"
             >
               Batalkan
             </Button>
@@ -209,7 +209,7 @@ export const EditProfileSection = () => {
               disabled={!isValid}
               className={`text-white ${
                 !isValid && 'bg-neutral-400 '
-              } disabled:bg-neutral-400 cursor-pointer font-[700] bg-primary-500 rounded-lg p-3`}
+              } disabled:bg-neutral-400 cursor-pointer font-semibold bg-primary-500 rounded-lg py-2 min-w-[120px]`}
               // onClick={() => {
               //   console.log('click me');
               // }}

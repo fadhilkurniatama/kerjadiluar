@@ -83,7 +83,7 @@ export const ProfileSidebar: FC = (): ReactElement => {
       <div className="border-t pt-4">
         <span
           onClick={handleLogout}
-          className="flex gap-2 items-center px-3 py-3 text-sm rounded-md cursor-pointer border border-red-500 text-white bg-gradient-to-r from-red-400 to-red-300 transition-all ease-linear duration-300 hover:bg-gradient-to-r hover:from-red-500 hover:to-red-400"
+          className="flex gap-2 items-center px-3 py-3 text-sm rounded-md cursor-pointer text-white bg-gradient-to-r from-red-500 to-red-700 transition-all ease-linear hover:bg-gradient-to-r hover:from-red-500 hover:to-red-400"
         >
           <FaSignOutAlt />
           Logout

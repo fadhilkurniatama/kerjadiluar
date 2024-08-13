@@ -160,7 +160,7 @@ function createFileValidation() {
   return z
     .any()
     .optional()
-    .refine((files: string | File[] | undefined) => {
+    .refine((files: any) => {
       if (
         Array.isArray(files) ||
         (files?.[0] && (files?.[0]?.size ?? 0) <= MAX_FILE_SIZE) ||
@@ -171,7 +171,7 @@ function createFileValidation() {
         return true;
       }
     }, 'Ukuran maksimum adalah 2mb.')
-    .refine((files: string | File[] | undefined) => {
+    .refine((files: any) => {
       if (
         Array.isArray(files) ||
         (files?.[0] && ACCEPTED_IMAGE_TYPES.includes(files[0].type)) ||

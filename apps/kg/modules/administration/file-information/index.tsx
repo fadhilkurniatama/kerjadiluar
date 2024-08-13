@@ -60,7 +60,6 @@ export const FileInformation: FC = (): ReactElement => {
 
       mutate(payload, {
         onSuccess: () => {
-          setFileStatus(true);
           queryClient.invalidateQueries(['get-all-administration']);
           setAdministrationStatus('finished');
           refetch();

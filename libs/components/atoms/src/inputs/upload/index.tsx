@@ -56,11 +56,12 @@ export const UploadField = <T extends FieldValues>(
                 props.status === 'error' ? 'text-error-500 italic' : ''
               } px-4 text-xs max-w-[500px] line-clamp-1`}
             >
-              {getName || field.value ? (
-                <>{getName || field.value}</>
-              ) : (
-                'Tidak ada file yang dipilih'
-              )}
+              {getName ||
+              (typeof field.value === 'string' &&
+                field.value.match(/administration_[\w-]+\.(jpg|pdf|png|jpeg)/))
+                ? getName ||
+                  field.value.match(/administration_[\w-]+\.(jpg|pdf|png|jpeg)/)
+                : 'Tidak ada file yang dipilih'}
             </p>
           </div>
           <div className="min-w-[120px] lg:min-w-[150px]">

@@ -32,7 +32,7 @@ export const FileInformation: FC = (): ReactElement => {
   const {
     control,
     handleSubmit,
-    formState: { isValid, errors },
+    formState: { errors },
     reset,
   } = useForm<ValidationSchema>({
     mode: 'onSubmit',
@@ -57,45 +57,26 @@ export const FileInformation: FC = (): ReactElement => {
         transcript: data.transcript[0],
         student_card: data.student_card[0],
       };
-      mutate(
-        {
-          ...payload,
+
+      mutate(payload, {
+        onSuccess: () => {
+          setFileStatus(true);
+          queryClient.invalidateQueries(['get-all-administration']);
+          setAdministrationStatus('finished');
+          refetch();
+          toast.success('Berhasil Menyimpan Data');
         },
-        {
-          onSuccess: () => {
-            setFileStatus(true);
-            queryClient.invalidateQueries(['get-all-administration']);
-            setAdministrationStatus('finished');
-            refetch();
-            toast.success('Berhasil Menyimpan Data');
-          },
-          onError: (error) => {
-            console.log(error);
-            switch (error?.response?.status) {
-              case 400:
-                toast.error('Data tidak boleh kosong');
-                break;
-              case 500:
-                toast.error('Server Error');
-                break;
-              case 413:
-                toast.error('File terlalu besar');
-                break;
-              case 429:
-                toast.error('Terlalu banyak request');
-                break;
-              default:
-                toast.error('Gagal Menyimpan Data');
-                break;
-            }
-          },
-        }
-      );
+        onError: (error) => {
+          toast.error(error.response?.data.message || 'Terjadi Kesalahan');
+        },
+      });
     } catch (err) {
       setFileStatus(false);
+      toast.error('Terjadi Kesalahan saat memproses');
     }
     toast.dismiss();
   });
+
   useEffect(() => {
     reset(administrationData);
   }, [reset, administrationData]);

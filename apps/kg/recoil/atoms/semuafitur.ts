@@ -122,9 +122,9 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       namaFitur: 'Acara Kampus',
       icon: '/icons/semua-fitur/acara-kampus.svg',
       warna: '#E9F6FD',
-      slug: '/acara-kampus',
+      slug: '',
       desc: 'Fitur Acara Kampus menginformasikan dan mengelola kegiatan kampus seperti seminar, workshop, pertemuan, lomba, pameran, perekrutan kerja, seleksi beasiswa dan acara sosial lainnya, memudahkan semua untuk mendaftar, menerima pengingat, dan berpartisipasi aktif, meningkatkan keterlibatan komunitas kampus.',
-      status: true,
+      status: false,
     },
     {
       id: 13,

@@ -34,5 +34,8 @@ export const config = {
     '/konversi/program/:path*',
     '/papan-skor',
     '/kalender-saya',
+
+    // '/notifikasi/:path*',
+    '/inbox/:path*',
   ],
 };

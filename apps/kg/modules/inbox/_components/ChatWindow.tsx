@@ -110,6 +110,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ contact, onBack, sendMessage, c
         loadMoreMessages={loadMoreMessages}
         isLoading={isLoading}
         hasMore={hasMore}
+        socketService={socketService}
       />
       <div ref={messagesEndRef} />
       

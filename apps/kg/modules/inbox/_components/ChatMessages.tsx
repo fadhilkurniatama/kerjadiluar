@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState, useMemo } from 'react'
 import { formatDate, safeToISOString, sortAndGroupMessagesByDate } from '../utils/chatUtils';
 import MessageBubble from './MessageBubble';
 import { ChatMessagesProps, Message } from './types';
-import useDebounce from '../hooks/useDebounce';  // Make sure this import path is correct
+import useDebounce from '../hooks/useDebounce';
 
 const MemoizedMessageBubble = React.memo(MessageBubble);
 
@@ -11,15 +11,23 @@ const ChatMessages: React.FC<ChatMessagesProps> = ({
   currentUserId, 
   loadMoreMessages, 
   isLoading,
-  hasMore
+  hasMore,
+  socketService
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isNearBottom, setIsNearBottom] = useState(true);
   const prevMessagesLengthRef = useRef(messages.length);
   const initialRenderRef = useRef(true);
   const loadingMoreRef = useRef(false);
+  const lastSeenMessageRef = useRef<string | null>(null);
 
   const debouncedLoadMoreMessages = useDebounce(loadMoreMessages, 500);
+  const debouncedMarkMessageAsSeen = useDebounce((messageId: string) => {
+    if (messageId !== lastSeenMessageRef.current) {
+      socketService.markMessageAsSeen(messageId);
+      lastSeenMessageRef.current = messageId;
+    }
+  }, 1000);
 
   const handleScroll = useCallback(() => {
     if (containerRef.current) {
@@ -63,6 +71,27 @@ const ChatMessages: React.FC<ChatMessagesProps> = ({
     return sortAndGroupMessagesByDate(validMessages);
   }, [messages]);
 
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const messageId = entry.target.getAttribute('data-message-id');
+          const isSeen = entry.target.getAttribute('data-is-seen') === 'true';
+          if (messageId && !isSeen && entry.target.getAttribute('data-sender-id') !== currentUserId) {
+            debouncedMarkMessageAsSeen(messageId);
+          }
+        }
+      });
+    }, { threshold: 1 });
+
+    const messageElements = document.querySelectorAll('[data-message-id]');
+    messageElements.forEach(el => observer.observe(el));
+
+    return () => {
+      messageElements.forEach(el => observer.unobserve(el));
+    };
+  }, [messages, currentUserId, debouncedMarkMessageAsSeen]);
+
   return (
     <div ref={containerRef} className="flex-1 overflow-auto p-4 space-y-4 bg-gray-50">
       {isLoading && (
@@ -78,7 +107,12 @@ const ChatMessages: React.FC<ChatMessagesProps> = ({
             </span>
           </div>
           {messages.map((message, index) => (
-            <div key={`message-${message.id}-${message.timestamp}`} data-message-id={message.id} data-is-seen={message.seen}>
+            <div 
+              key={`message-${message.id}-${message.timestamp}`} 
+              data-message-id={message.id} 
+              data-is-seen={message.seen}
+              data-sender-id={message.sender.id}
+            >
               <MemoizedMessageBubble
                 fullName={message.sender.full_name}
                 content={message.content}

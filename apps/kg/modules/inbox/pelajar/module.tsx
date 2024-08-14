@@ -101,26 +101,36 @@ const InboxStudentModule: React.FC = () => {
             setMessages(prevMessages => [...prevMessages, message]);
             // Mark the message as seen since it's for the current chat
             socketService.markMessageAsSeen(message.id);
+          } else {
+            // If the chat is not currently open, update the conversation list
+            setConversationList(prevList => 
+              prevList.map(conv => 
+                conv.id === message.sender.id 
+                  ? { 
+                      ...conv, 
+                      last_message: message.content, 
+                      last_message_time: message.timestamp, 
+                      unread_count: (conv.unread_count || 0) + 1,
+                      is_seen: false
+                    }
+                  : conv
+              )
+            );
           }
-          setConversationList(prevList => 
-            prevList.map(conv => 
-              conv.id === message.sender.id 
-                ? { 
-                    ...conv, 
-                    last_message: message.content, 
-                    last_message_time: message.timestamp, 
-                    unread_count: selectedContactIdRef.current === message.sender.id ? 0 : (conv.unread_count || 0) + 1,
-                    is_seen: selectedContactIdRef.current === message.sender.id
-                  }
-                : conv
-            )
-          );
         });
 
         socketService.onMessageSeenUpdate((data: { messageId: string; is_seen: boolean }) => {
           setMessages(prevMessages =>
             prevMessages.map(msg =>
               msg.id === data.messageId ? { ...msg, seen: data.is_seen } : msg
+            )
+          );
+        });
+
+        socketService.on('allMessagesSeen', (data: { contactId: string }) => {
+          setConversationList(prevList =>
+            prevList.map(conv =>
+              conv.id === data.contactId ? { ...conv, unread_count: 0, is_seen: true } : conv
             )
           );
         });
@@ -157,11 +167,7 @@ const InboxStudentModule: React.FC = () => {
       setHasMore(chatHistory.length === 20);
 
       // Mark all messages as seen for this contact
-      chatHistory.forEach(message => {
-        if (!message.seen && message.sender.id !== currentUserIdRef.current) {
-          socketService.markMessageAsSeen(message.id);
-        }
-      });
+      socketService.markAllMessagesSeenForContact(contact.id);
 
       // Update the conversation list to reflect the messages as seen
       setConversationList(prevList =>

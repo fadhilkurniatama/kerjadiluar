@@ -10,7 +10,7 @@
       }
 
       const URL_LOCAL = 'http://localhost:7000/io/inbox';
-      const URL_PROD = 'https://api.kampusgratis.com/io/inbox';
+      const URL_PROD = 'https://api.kampusgratis.id/io/inbox';
 
       this.socket = io(URL_PROD, {
         auth: { token },
@@ -151,6 +151,14 @@
         this.socket.emit('markMessageAsSeen', { messageId });
       } else {
         console.error('Socket is not connected. Cannot mark message as seen.');
+      }
+    }
+
+    markAllMessagesSeenForContact(contactId: string) {
+      if (this.socket) {
+        this.socket.emit('markAllMessagesSeenForContact', { contactId });
+      } else {
+        console.error('Socket is not connected. Cannot mark all messages as seen.');
       }
     }
 

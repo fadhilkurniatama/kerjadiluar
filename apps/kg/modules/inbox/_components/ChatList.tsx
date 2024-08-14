@@ -74,11 +74,13 @@ const ChatList = ({
     };
   }, [socketService]);
 
-  const handleContactClick = (contact: any) => {
-    if(selectedContactId === contact.id) return;
-    socketService.openChat(contact.id);
-    socketService.markAllMessagesSeen(contact.id);
+  const handleContactClick = useCallback((contact: any) => {
+    if (selectedContactId === contact.id) return;
+    
+    // Mark all messages as seen for this contact
+    socketService.markAllMessagesSeenForContact(contact.id);
 
+    // Update local conversation list to reflect seen status
     setLocalConversationList(prevList =>
       prevList.map(conv =>
         conv.id === contact.id ? { ...conv, unread_count: 0, is_seen: true } : conv
@@ -86,7 +88,7 @@ const ChatList = ({
     );
 
     onContactClick(contact);
-  };
+  }, [selectedContactId, socketService, onContactClick]);
 
   const handleStartNewChat = (contact: any) => {
     onContactClick(contact);

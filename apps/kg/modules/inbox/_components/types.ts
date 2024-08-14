@@ -61,4 +61,5 @@ export interface ChatMessagesProps {
   // onMessageSeen: (messageId: string) => void;
   isLoading?: boolean;
   hasMore: boolean;
+  socketService: any;
 }

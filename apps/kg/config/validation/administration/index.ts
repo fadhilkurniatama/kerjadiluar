@@ -160,6 +160,7 @@ function createFileValidation() {
   return z
     .any()
     .optional()
+    .nullable()
     .refine((files: any) => {
       if (
         Array.isArray(files) ||
@@ -167,7 +168,7 @@ function createFileValidation() {
         files?.length === 0
       ) {
         return true;
-      } else if (typeof files === 'string') {
+      } else if (typeof files === 'string' || files === null) {
         return true;
       }
     }, 'Ukuran maksimum adalah 2mb.')
@@ -178,8 +179,8 @@ function createFileValidation() {
         files?.length === 0
       ) {
         return true;
-      } else if (typeof files === 'string') {
+      } else if (typeof files === 'string' || files === null) {
         return true;
       }
-    }, 'Format file harus jpg, jpeg, png, atau pdf.');
+    }, 'Format file harus jpg, jpeg, png, atau pdf.')
 }

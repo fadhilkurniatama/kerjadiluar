@@ -696,7 +696,7 @@ export const optionOccupation = [
     label: 'Dosen',
   },
   {
-    value: 'Guru',
+    value: 'GURU',
     label: 'Guru',
   },
   {

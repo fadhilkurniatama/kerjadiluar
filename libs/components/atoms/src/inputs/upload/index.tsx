@@ -54,17 +54,18 @@ export const UploadField = <T extends FieldValues>(
             <p
               className={`${
                 props.status === 'error' ? 'text-error-500 italic' : ''
-              } px-4 text-xs max-w-[500px] line-clamp-1`}
+              } px-4 text-xs`}
             >
-              {getName || field.value ? (
-                <>{getName || field.value}</>
-              ) : (
-                'Tidak ada file yang dipilih'
-              )}
+              {getName ||
+              (typeof field.value === 'string' &&
+                field.value.match(/administration_[\w-]+\.(jpg|pdf|png|jpeg)/))
+                ? getName ||
+                  field.value.match(/administration_[\w-]+\.(jpg|pdf|png|jpeg)/)
+                : 'Tidak ada file yang dipilih'}
             </p>
           </div>
-          <div className="min-w-[120px] lg:min-w-[150px]">
-            <p className="px-4 py-3 lg:py-3 bg-[#E9F6FD] text-neutral-600 text-xs lg:text-sm h-full flex items-center">
+          <div className="hidden md:block w-max">
+            <p className="whitespace-nowrap px-4 py-3 lg:py-3 bg-[#E9F6FD] text-neutral-600 text-xs lg:text-sm h-full flex items-center">
               {props.accepted}
             </p>
           </div>

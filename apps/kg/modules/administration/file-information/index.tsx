@@ -32,7 +32,7 @@ export const FileInformation: FC = (): ReactElement => {
   const {
     control,
     handleSubmit,
-    formState: { isValid, errors },
+    formState: { errors },
     reset,
   } = useForm<ValidationSchema>({
     mode: 'onSubmit',
@@ -48,54 +48,36 @@ export const FileInformation: FC = (): ReactElement => {
   });
 
   const onSubmit = handleSubmit((data) => {
+    toast.dismiss();
     try {
       const payload = {
-        id_card: data.id_card[0],
-        diploma_certificate: data.diploma_certificate[0],
-        family_card: data.family_card[0],
-        photo: data.photo[0],
-        transcript: data.transcript[0],
-        student_card: data.student_card[0],
+        id_card: data.id_card ? data.id_card[0] : null,
+        diploma_certificate: data.diploma_certificate
+          ? data.diploma_certificate[0]
+          : null,
+        family_card: data.family_card ? data.family_card[0] : null,
+        photo: data.photo ? data.photo[0] : null,
+        transcript: data.transcript ? data.transcript[0] : null,
+        student_card: data.student_card ? data.student_card[0] : null,
       };
-      mutate(
-        {
-          ...payload,
+
+      mutate(payload, {
+        onSuccess: () => {
+          queryClient.invalidateQueries(['get-all-administration']);
+          setAdministrationStatus('finished');
+          refetch();
+          toast.success('Berhasil Menyimpan Data');
         },
-        {
-          onSuccess: () => {
-            setFileStatus(true);
-            queryClient.invalidateQueries(['get-all-administration']);
-            setAdministrationStatus('finished');
-            refetch();
-            toast.success('Berhasil Menyimpan Data');
-          },
-          onError: (error) => {
-            console.log(error);
-            switch (error?.response?.status) {
-              case 400:
-                toast.error('Data tidak boleh kosong');
-                break;
-              case 500:
-                toast.error('Server Error');
-                break;
-              case 413:
-                toast.error('File terlalu besar');
-                break;
-              case 429:
-                toast.error('Terlalu banyak request');
-                break;
-              default:
-                toast.error('Gagal Menyimpan Data');
-                break;
-            }
-          },
-        }
-      );
+        onError: (error) => {
+          toast.error(error.response?.data.message || 'Terjadi Kesalahan');
+        },
+      });
     } catch (err) {
       setFileStatus(false);
+      toast.error('Terjadi Kesalahan saat memproses');
     }
-    toast.dismiss();
   });
+
   useEffect(() => {
     reset(administrationData);
   }, [reset, administrationData]);
@@ -111,7 +93,7 @@ export const FileInformation: FC = (): ReactElement => {
           <UploadField
             control={control}
             name={'id_card'}
-            accepted=".jpg, .jpeg, .png"
+            accepted=".jpg, .png, .pdf"
             label={'Kartu Tanda Penduduk (KTP)'}
             variant={'md'}
             message={errors.id_card?.message?.toString()}
@@ -121,7 +103,7 @@ export const FileInformation: FC = (): ReactElement => {
             variant="md"
             control={control}
             name={'family_card'}
-            accepted=".jpg, .jpeg, .png"
+            accepted=".jpg, .png, .pdf"
             label={'Kartu Keluarga (KK)'}
             message={errors.family_card?.message?.toString()}
             status={errors.family_card ? 'error' : 'none'}
@@ -130,7 +112,7 @@ export const FileInformation: FC = (): ReactElement => {
             variant="md"
             control={control}
             name={'photo'}
-            accepted=".jpg, .jpeg, .png"
+            accepted=".jpg, .png, .pdf"
             label={'Foto Diri'}
             hint="Pas Foto menghadap depan untuk KTM nanti, Warna latar bebas"
             message={errors.photo?.message?.toString()}
@@ -140,7 +122,7 @@ export const FileInformation: FC = (): ReactElement => {
             variant="md"
             control={control}
             name={'student_card'}
-            accepted=".jpg, .jpeg, .png"
+            accepted=".jpg, .png, .pdf"
             label={'Kartu Pelajar atau Kartu Tanda Mahasiswa (KTM)'}
             message={errors.student_card?.message?.toString()}
             status={errors.student_card ? 'error' : 'none'}
@@ -150,7 +132,7 @@ export const FileInformation: FC = (): ReactElement => {
             variant="md"
             control={control}
             name={'transcript'}
-            accepted=".jpg, .jpeg, .png"
+            accepted=".jpg, .png, .pdf"
             label={'Transkrip Nilai Terbaru'}
             message={errors.transcript?.message?.toString()}
             status={errors.transcript ? 'error' : 'none'}
@@ -160,7 +142,7 @@ export const FileInformation: FC = (): ReactElement => {
             variant="md"
             control={control}
             name={'diploma_certificate'}
-            accepted=".jpg, .jpeg, .png"
+            accepted=".jpg, .png, .pdf"
             label={'Ijazah terakhir'}
             message={errors.diploma_certificate?.message?.toString()}
             status={errors.diploma_certificate ? 'error' : 'none'}

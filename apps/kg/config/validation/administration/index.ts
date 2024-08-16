@@ -146,13 +146,41 @@ const ACCEPTED_IMAGE_TYPES = [
   'image/png',
   'application/pdf',
 ];
-const ACCEPTED_PDF_TYPES = ['application/pdf'];
 
 export const validationSchemaFileInformation = z.object({
-  id_card: z.any().optional(),
-  diploma_certificate: z.any().optional(),
-  family_card: z.any().optional(),
-  photo: z.any().optional(),
-  transcript: z.any().optional(),
-  student_card: z.any().optional(),
+  id_card: createFileValidation(),
+  diploma_certificate: createFileValidation(),
+  family_card: createFileValidation(),
+  photo: createFileValidation(),
+  transcript: createFileValidation(),
+  student_card: createFileValidation(),
 });
+
+function createFileValidation() {
+  return z
+    .any()
+    .optional()
+    .nullable()
+    .refine((files: any) => {
+      if (
+        Array.isArray(files) ||
+        (files?.[0] && (files?.[0]?.size ?? 0) <= MAX_FILE_SIZE) ||
+        files?.length === 0
+      ) {
+        return true;
+      } else if (typeof files === 'string' || files === null) {
+        return true;
+      }
+    }, 'Ukuran maksimum adalah 2mb.')
+    .refine((files: any) => {
+      if (
+        Array.isArray(files) ||
+        (files?.[0] && ACCEPTED_IMAGE_TYPES.includes(files[0].type)) ||
+        files?.length === 0
+      ) {
+        return true;
+      } else if (typeof files === 'string' || files === null) {
+        return true;
+      }
+    }, 'Format file harus jpg, jpeg, png, atau pdf.')
+}

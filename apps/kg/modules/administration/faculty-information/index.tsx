@@ -123,14 +123,15 @@ export const FacultyInformation: FC = (): ReactElement => {
         <div className="flex flex-col w-full">
           <p className="text-2xl font-bold">
             Kamu sudah mengambil
-            <span className="font-bold text-blue-base">
+            <span className="font-bold text-success-500">
               {' '}
               Jurusan {administrationData[0].major_name}
             </span>
           </p>
           <p className="text-gray-600">
-            Mata kuliah otomatis dipaketkan sesuai dengan jurusan yang dipilih.
-            Jadi, Kamu tidak perlu memilih mata kuliah lagi.
+            <span className="font-bold">Mata kuliah otomatis dipaketkan</span>{' '}
+            sesuai dengan jurusan yang dipilih. Jadi, Kamu tidak perlu memilih
+            mata kuliah lagi.
           </p>
           <div className="mt-4 rounded-lg">
             <h2 className="mb-1 text-2xl font-bold">

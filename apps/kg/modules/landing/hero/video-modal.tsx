@@ -5,9 +5,11 @@ import { Button } from '@nextui-org/react';
 import { Fragment, useState } from 'react';
 import { FaBook, FaPlay } from 'react-icons/fa6';
 import { IoClose } from 'react-icons/io5';
-import { MdQuestionAnswer } from 'react-icons/md';
-import { RiArrowDownSLine } from 'react-icons/ri';
+import { MdComputer, MdQuestionAnswer } from 'react-icons/md';
+import { RiAlarmWarningFill, RiArrowDownSLine } from 'react-icons/ri';
 import { VideoPlayerPanduan } from './video-player';
+import { BsBriefcaseFill } from 'react-icons/bs';
+import { GiSpellBook } from 'react-icons/gi';
 
 export default function VideoPanduanModal() {
   const [isOpen, setIsOpen] = useState(false);
@@ -103,7 +105,82 @@ export default function VideoPanduanModal() {
                           <div className="">
                             <h3 className="font-semibold">Video FAQ</h3>
                             <p className="text-xs">
-                              klik untuk melihat video FAQ
+                              klik untuk melihat penjelasan video FAQ
+                            </p>
+                          </div>
+                        </button>
+                        <button
+                          onClick={() => setIsActive('bisnis')}
+                          className={`flex gap-4 items-center text-start md:max-w-[400px] w-full border border-neutral-400 rounded-lg p-4 text-sm transition ${
+                            isActive === 'bisnis'
+                              ? 'bg-blue-base text-white hover:bg-blue-base/90'
+                              : 'hover:bg-neutral-100'
+                          }`}
+                        >
+                          <BsBriefcaseFill size={22} />
+                          <div className="">
+                            <h3 className="font-semibold">Fakultas Bisnis</h3>
+                            <p className="text-xs">
+                              klik untuk melihat penjelasan video Fakultas
+                              Bisnis
+                            </p>
+                          </div>
+                        </button>
+                        <button
+                          onClick={() => setIsActive('teknologi')}
+                          className={`flex gap-4 items-center text-start md:max-w-[400px] w-full border border-neutral-400 rounded-lg p-4 text-sm transition ${
+                            isActive === 'teknologi'
+                              ? 'bg-blue-base text-white hover:bg-blue-base/90'
+                              : 'hover:bg-neutral-100'
+                          }`}
+                        >
+                          <MdComputer size={22} />
+                          <div className="">
+                            <h3 className="font-semibold">
+                              Fakultas Teknologi Digital
+                            </h3>
+                            <p className="text-xs">
+                              klik untuk melihat penjelasan video Teknologi
+                              Digital
+                            </p>
+                          </div>
+                        </button>
+                        <button
+                          onClick={() => setIsActive('rpl')}
+                          className={`flex gap-4 items-center text-start md:max-w-[400px] w-full border border-neutral-400 rounded-lg p-4 text-sm transition ${
+                            isActive === 'rpl'
+                              ? 'bg-blue-base text-white hover:bg-blue-base/90'
+                              : 'hover:bg-neutral-100'
+                          }`}
+                        >
+                          <GiSpellBook size={28} />
+                          <div className="">
+                            <h3 className="font-semibold">
+                              Rekognisi Pembelajaran Lampau (RPL)
+                            </h3>
+                            <p className="text-xs">
+                              klik untuk melihat penjelasan video Rekognisi
+                              Pembelajaran Lampau (RPL)
+                            </p>
+                          </div>
+                        </button>
+                        <button
+                          onClick={() => setIsActive('point-rpl')}
+                          className={`flex gap-4 items-center text-start md:max-w-[400px] w-full border border-neutral-400 rounded-lg p-4 text-sm transition ${
+                            isActive === 'point-rpl'
+                              ? 'bg-blue-base text-white hover:bg-blue-base/90'
+                              : 'hover:bg-neutral-100'
+                          }`}
+                        >
+                          <RiAlarmWarningFill size={25} />
+                          <div className="">
+                            <h3 className="font-semibold">
+                              {' '}
+                              Poin Penting dari RPL
+                            </h3>
+                            <p className="text-xs">
+                              klik untuk melihat penjelasan Poin Penting dari
+                              Rekognisi Pembelajaran Lampau (RPL)
                             </p>
                           </div>
                         </button>

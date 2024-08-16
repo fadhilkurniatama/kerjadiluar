@@ -79,7 +79,7 @@ export const ChangePasswordSection: FC = () => {
   });
 
   return (
-    <main className="bg-white px-8 pt-8 pb-14 rounded-md shadow-sm min-h-[60vh]">
+    <main className="bg-white p-8 rounded-md shadow-sm">
       <header className="pb-4 mb-8 border-b-2 border-b-neutral-200">
         <h1 className="text-xl font-bold text-neutral-800">Ubah Password</h1>
       </header>

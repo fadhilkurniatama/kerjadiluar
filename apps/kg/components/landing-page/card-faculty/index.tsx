@@ -44,7 +44,7 @@ export const ChoiceFacultyCard: FC<TChoiceFacultyCardProps> = (
         </div>
         <div className="bg-blue-base w-full text-white font-bold text-sm p-4">
           {props.title !== 'Bisnis'
-            ? 'Fakultas ini membutuhkan Laptop'
+            ? 'Fakultas ini membutuhkan Komputer'
             : 'Fakultas ini cukup menggunakan HP'}
         </div>
       </div>

@@ -78,316 +78,331 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
 
   const [alertShow, setAlertShow] = useState(true);
 
-  const _pop_up_menu = useMemo(() => [
-    {
-      name: 'Beranda',
-      onClick: () => router.push('/beranda'),
-      icon: <MdDashboard size={20} className="text-primary-base" />,
-    },
-    {
-      name: 'Profil',
-      onClick: () => {
-        return router.push('/profile');
+  const _pop_up_menu = useMemo(
+    () => [
+      {
+        name: 'Beranda',
+        onClick: () => router.push('/beranda'),
+        icon: <MdDashboard size={20} className="text-primary-base" />,
       },
-      icon: <FaRegUserCircle size={20} className="text-warning-base" />,
-    },
-    {
-      name: 'Administrasi',
-      icon: <FcDocument size={20} className="text-success-base" />,
-      onClick: () => {
-        return router.push('/administrasi');
+      {
+        name: 'Profil',
+        onClick: () => {
+          return router.push('/profile');
+        },
+        icon: <FaRegUserCircle size={20} className="text-warning-base" />,
       },
-    },
-    {
-      name: 'Logout',
-      icon: <MdLogout size={20} className="text-error-base" />,
-      onClick: async () => {
-        await logoutRequest({
-          refresh_token: session?.user?.token?.refresh_token as string,
-        });
+      {
+        name: 'Administrasi',
+        icon: <FcDocument size={20} className="text-success-base" />,
+        onClick: () => {
+          return router.push('/administrasi');
+        },
       },
-    },
-  ], [router, session]);
+      {
+        name: 'Logout',
+        icon: <MdLogout size={20} className="text-error-base" />,
+        onClick: async () => {
+          await logoutRequest({
+            refresh_token: session?.user?.token?.refresh_token as string,
+          });
+        },
+      },
+    ],
+    [router, session]
+  );
 
-  const _bottom_nav_items = useMemo(() => [
-    {
-      name: 'Beranda',
-      link: '/beranda',
-    },
-    {
-      name: 'Studi-Ku',
-      link: '/studi-ku',
-    },
-    {
-      name: 'Penugasan',
-      link: '/penugasan',
-    },
-    {
-      name: 'Rencana Studi',
-      link: '/rencana-studi',
-    },
-    {
-      name: 'Nilai & Sertifikat',
-      link: '/nilai-dan-sertifikat',
-    },
-    {
-      name: 'Bootcamp',
-      link: '/bootcamp',
-    },
-  ], []);
+  const _bottom_nav_items = useMemo(
+    () => [
+      {
+        name: 'Beranda',
+        link: '/beranda',
+      },
+      {
+        name: 'Kuliah-Ku',
+        link: '/studi-ku',
+      },
+      {
+        name: 'Penugasan',
+        link: '/penugasan',
+      },
+      {
+        name: 'Rencana Studi (KRS)',
+        link: '/rencana-studi',
+      },
+      {
+        name: 'Nilai & Sertifikat',
+        link: '/nilai-dan-sertifikat',
+      },
+      {
+        name: 'Bootcamp',
+        link: '/bootcamp',
+      },
+    ],
+    []
+  );
 
-  const _features = useMemo(() => [
-    {
-      name: 'Beranda',
-      link: '/beranda',
-      icon: <HomeIcon />,
-    },
-    {
-      name: 'Bootcamp',
-      link: '/bootcamp',
-      icon: <BootcampIcon />,
-    },
-    {
-      name: 'Rencana Studi',
-      link: '/rencana-studi',
-      icon: <StudyplanIcon />,
-    },
-    {
-      name: 'Konversi SKS',
-      link: '/konversi',
-      icon: <ConvertionIcon />,
-    },
-    {
-      name: 'Studi-Ku',
-      link: '/studi-ku',
-      icon: <MystudyIcon />,
-    },
-    {
-      name: 'Nilai & Sertifikat',
-      link: '/nilai-dan-sertifikat',
-      icon: <GradingIcon />,
-    },
-  ], []);
+  const _features = useMemo(
+    () => [
+      {
+        name: 'Beranda',
+        link: '/beranda',
+        icon: <HomeIcon />,
+      },
+      {
+        name: 'Bootcamp',
+        link: '/bootcamp',
+        icon: <BootcampIcon />,
+      },
+      {
+        name: 'Rencana Studi',
+        link: '/rencana-studi',
+        icon: <StudyplanIcon />,
+      },
+      {
+        name: 'Konversi SKS',
+        link: '/konversi',
+        icon: <ConvertionIcon />,
+      },
+      {
+        name: 'Studi-Ku',
+        link: '/studi-ku',
+        icon: <MystudyIcon />,
+      },
+      {
+        name: 'Nilai & Sertifikat',
+        link: '/nilai-dan-sertifikat',
+        icon: <GradingIcon />,
+      },
+    ],
+    []
+  );
 
-  const _megaMenuItems = useMemo(() => [
-    {
-      name: 'Program',
-      submenus: [
-        {
-          name: 'Kuliah',
-          link: '/program/kuliah',
-          icon: <KuliahIcon />,
-        },
-        {
-          name: 'Magang',
-          link: '/program/magang',
-          icon: <MagangIcon />,
-        },
-        {
-          name: 'Bootcamp',
-          link: '/bootcamp',
-          icon: <BootcampProgramIcon />,
-        },
-        {
-          name: 'Part-Time',
-          link: '/program/part-time',
-          icon: <PartTimeIcon />,
-        },
-        {
-          name: 'CHEDLI',
-          link: '/program/chedli',
-          icon: <KerjasamaIcon />,
-        },
-      ],
-    },
-    {
-      name: 'Proses',
-      submenus: [
-        {
-          name: 'Proses Pendaftaran',
-          link: '/proses/proses-pendaftaran',
-          icon: <PendaftaranIcon />,
-        },
-        {
-          name: 'Konversi SKS',
-          link: '/konversi',
-          icon: <KonversiIcon />,
-        },
-        {
-          name: 'Kurikulum dan Silabus',
-          link: '/proses/kurikulum-dan-silabus',
-          icon: <KurikulumIcon />,
-        },
-        {
-          name: 'Metode Belajar',
-          link: '/studi-ku',
-          icon: <MetodeBelajarIcon />,
-        },
-        {
-          name: 'Magang',
-          link: '/proses/magang',
-          icon: <KuliahIcon />,
-        },
-        {
-          name: 'Penyaluran Kerja dan Magang',
-          link: '/proses/penyaluran-kerja-dan-magang',
-          icon: <PenyaluranKerjaIcon />,
-        },
-        {
-          name: 'Komunitas Alumni',
-          link: '/proses/komunitas',
-          icon: <KomunitasIcon />,
-        },
-        {
-          name: 'Perbandingan Bootcamp',
-          link: '/proses/perbandingan-bootcamp',
-          icon: <PerbandinganIcon />,
-        },
-      ],
-    },
-    {
-      name: 'Mitra',
-      submenus: [
-        {
-          name: 'CSR (Corporate Social Responsibility)',
-          link: '/mitra/csr',
-          icon: <CSRIcon />,
-        },
-        {
-          name: 'Donor dan Hibah',
-          link: '/mitra/donor-dan-hibah',
-          icon: <DonorIcon />,
-        },
-        {
-          name: 'Iklan dan Sponsorship',
-          link: '/mitra/iklan-dan-sponsorship',
-          icon: <IklanIcon />,
-        },
-        {
-          name: 'Kerjasama Antar Lembaga',
-          link: '/mitra/kerjasama-antar-lembaga',
-          icon: <KerjasamaIcon />,
-        },
-        {
-          name: 'Penyaluran Kerja',
-          link: '/proses/penyaluran-kerja-dan-magang',
-          icon: <PenyaluranKerjaIcon />,
-        },
-      ],
-    },
-    {
-      name: 'Menjadi Pengajar',
-      submenus: [
-        {
-          name: 'Pendaftaran',
-          link: '/menjadi-pengajar/pendaftaran',
-          icon: <PendaftaranIcon />,
-        },
-        {
-          name: 'Seleksi dan Verifikasi',
-          link: '/menjadi-pengajar/seleksi-dan-verifikasi',
-          icon: <SeleksiIcon />,
-        },
-        {
-          name: 'Penentuan Topik Ajar',
-          link: '/menjadi-pengajar/penentuan-topik-ajar',
-          icon: <TopikIcon />,
-        },
-        {
-          name: 'Standarisasi Materi Ajar',
-          link: '/menjadi-pengajar/standarisasi-materi',
-          icon: <StandarisasiIcon />,
-        },
-        {
-          name: 'Pembuatan Materi Ajar',
-          link: '/menjadi-pengajar/pembuatan-materi-ajar',
-          icon: <MateriIcon />,
-        },
-        {
-          name: 'Orientasi dan Persiapan',
-          link: '/menjadi-pengajar/orientasi-dan-persiapan',
-          icon: <OrientasiIcon />,
-        },
-        {
-          name: 'Penjadwalan dan Penugasan',
-          link: '/menjadi-pengajar/penjadwalan-dan-penugasan',
-          icon: <PenugasanIcon />,
-        },
-        {
-          name: 'Evaluasi dan Umpan Balik',
-          link: '/menjadi-pengajar/evaluasi-dan-umpan-balik',
-          icon: <EvaluasiIcon />,
-        },
-      ],
-    },
-    {
-      name: 'Kepustakaan',
-      submenus: [
-        {
-          name: 'Blog',
-          link: '/sekilas-ilmu',
-          icon: <BlogIcon />,
-        },
-        {
-          name: 'Youtube',
-          link: 'https://www.youtube.com/@KampusGratis1',
-          icon: <YoutubeIcon />,
-        },
-        {
-          name: 'Podcast',
-          link: '/kepustakaan/podcast',
-          icon: <PodcastIcon />,
-        },
-        {
-          name: 'KG-Pedia',
-          link: '/kepustakaan/kg-pedia',
-          icon: <KGpediaIcon />,
-        },
-      ],
-    },
-    // {
-    //   name: 'Lainnya',
-    //   submenus: [
-    //     {
-    //       name: 'Sejarah KG',
-    //       link: '',
-    //       icon: <SejarahIcon />,
-    //     },
-    //     {
-    //       name: 'Berkarir di KG',
-    //       link: '',
-    //       icon: <KarirIcon />,
-    //     },
-    //     {
-    //       name: 'Magang di KG',
-    //       link: '',
-    //       icon: <MagangIcon />,
-    //     },
-    //     {
-    //       name: 'FaQ',
-    //       link: '',
-    //       icon: <FAQIcon />,
-    //     },
-    //     {
-    //       name: 'Menjadi Kontributor dan Relawan',
-    //       link: '',
-    //       icon: <KontributorIcon />,
-    //     },
-    //   ],
-    // },
-  ], []);
+  const _megaMenuItems = useMemo(
+    () => [
+      {
+        name: 'Program',
+        submenus: [
+          {
+            name: 'Kuliah',
+            link: '/program/kuliah',
+            icon: <KuliahIcon />,
+          },
+          {
+            name: 'Magang',
+            link: '/program/magang',
+            icon: <MagangIcon />,
+          },
+          {
+            name: 'Bootcamp',
+            link: '/bootcamp',
+            icon: <BootcampProgramIcon />,
+          },
+          {
+            name: 'Part-Time',
+            link: '/program/part-time',
+            icon: <PartTimeIcon />,
+          },
+          {
+            name: 'CHEDLI',
+            link: '/program/chedli',
+            icon: <KerjasamaIcon />,
+          },
+        ],
+      },
+      {
+        name: 'Proses',
+        submenus: [
+          {
+            name: 'Proses Pendaftaran',
+            link: '/proses/proses-pendaftaran',
+            icon: <PendaftaranIcon />,
+          },
+          {
+            name: 'Konversi SKS',
+            link: '/konversi',
+            icon: <KonversiIcon />,
+          },
+          {
+            name: 'Kurikulum dan Silabus',
+            link: '/proses/kurikulum-dan-silabus',
+            icon: <KurikulumIcon />,
+          },
+          {
+            name: 'Metode Belajar',
+            link: '/studi-ku',
+            icon: <MetodeBelajarIcon />,
+          },
+          {
+            name: 'Magang',
+            link: '/proses/magang',
+            icon: <KuliahIcon />,
+          },
+          {
+            name: 'Penyaluran Kerja dan Magang',
+            link: '/proses/penyaluran-kerja-dan-magang',
+            icon: <PenyaluranKerjaIcon />,
+          },
+          {
+            name: 'Komunitas Alumni',
+            link: '/proses/komunitas',
+            icon: <KomunitasIcon />,
+          },
+          {
+            name: 'Perbandingan Bootcamp',
+            link: '/proses/perbandingan-bootcamp',
+            icon: <PerbandinganIcon />,
+          },
+        ],
+      },
+      {
+        name: 'Mitra',
+        submenus: [
+          {
+            name: 'CSR (Corporate Social Responsibility)',
+            link: '/mitra/csr',
+            icon: <CSRIcon />,
+          },
+          {
+            name: 'Donor dan Hibah',
+            link: '/mitra/donor-dan-hibah',
+            icon: <DonorIcon />,
+          },
+          {
+            name: 'Iklan dan Sponsorship',
+            link: '/mitra/iklan-dan-sponsorship',
+            icon: <IklanIcon />,
+          },
+          {
+            name: 'Kerjasama Antar Lembaga',
+            link: '/mitra/kerjasama-antar-lembaga',
+            icon: <KerjasamaIcon />,
+          },
+          {
+            name: 'Penyaluran Kerja',
+            link: '/proses/penyaluran-kerja-dan-magang',
+            icon: <PenyaluranKerjaIcon />,
+          },
+        ],
+      },
+      {
+        name: 'Menjadi Pengajar',
+        submenus: [
+          {
+            name: 'Pendaftaran',
+            link: '/menjadi-pengajar/pendaftaran',
+            icon: <PendaftaranIcon />,
+          },
+          {
+            name: 'Seleksi dan Verifikasi',
+            link: '/menjadi-pengajar/seleksi-dan-verifikasi',
+            icon: <SeleksiIcon />,
+          },
+          {
+            name: 'Penentuan Topik Ajar',
+            link: '/menjadi-pengajar/penentuan-topik-ajar',
+            icon: <TopikIcon />,
+          },
+          {
+            name: 'Standarisasi Materi Ajar',
+            link: '/menjadi-pengajar/standarisasi-materi',
+            icon: <StandarisasiIcon />,
+          },
+          {
+            name: 'Pembuatan Materi Ajar',
+            link: '/menjadi-pengajar/pembuatan-materi-ajar',
+            icon: <MateriIcon />,
+          },
+          {
+            name: 'Orientasi dan Persiapan',
+            link: '/menjadi-pengajar/orientasi-dan-persiapan',
+            icon: <OrientasiIcon />,
+          },
+          {
+            name: 'Penjadwalan dan Penugasan',
+            link: '/menjadi-pengajar/penjadwalan-dan-penugasan',
+            icon: <PenugasanIcon />,
+          },
+          {
+            name: 'Evaluasi dan Umpan Balik',
+            link: '/menjadi-pengajar/evaluasi-dan-umpan-balik',
+            icon: <EvaluasiIcon />,
+          },
+        ],
+      },
+      {
+        name: 'Kepustakaan',
+        submenus: [
+          {
+            name: 'Blog',
+            link: '/sekilas-ilmu',
+            icon: <BlogIcon />,
+          },
+          {
+            name: 'Youtube',
+            link: 'https://www.youtube.com/@KampusGratis1',
+            icon: <YoutubeIcon />,
+          },
+          {
+            name: 'Podcast',
+            link: '/kepustakaan/podcast',
+            icon: <PodcastIcon />,
+          },
+          {
+            name: 'KG-Pedia',
+            link: '/kepustakaan/kg-pedia',
+            icon: <KGpediaIcon />,
+          },
+        ],
+      },
+      // {
+      //   name: 'Lainnya',
+      //   submenus: [
+      //     {
+      //       name: 'Sejarah KG',
+      //       link: '',
+      //       icon: <SejarahIcon />,
+      //     },
+      //     {
+      //       name: 'Berkarir di KG',
+      //       link: '',
+      //       icon: <KarirIcon />,
+      //     },
+      //     {
+      //       name: 'Magang di KG',
+      //       link: '',
+      //       icon: <MagangIcon />,
+      //     },
+      //     {
+      //       name: 'FaQ',
+      //       link: '',
+      //       icon: <FAQIcon />,
+      //     },
+      //     {
+      //       name: 'Menjadi Kontributor dan Relawan',
+      //       link: '',
+      //       icon: <KontributorIcon />,
+      //     },
+      //   ],
+      // },
+    ],
+    []
+  );
 
-  const _nav_rules = useMemo(() => [
-    '/beranda',
-    '/studi-ku',
-    '/penugasan',
-    '/rencana-studi',
-    '/nilai-dan-sertifikat',
-    '/bootcamp',
-  ], []);
+  const _nav_rules = useMemo(
+    () => [
+      '/beranda',
+      '/studi-ku',
+      '/penugasan',
+      '/rencana-studi',
+      '/nilai-dan-sertifikat',
+      '/bootcamp',
+    ],
+    []
+  );
 
-  if(status === 'loading') {
-    return <LoadingSpinner/>
+  if (status === 'loading') {
+    return <LoadingSpinner />;
   }
 
   const _profile_user = {

@@ -59,7 +59,7 @@ const BaseLayout = ({ children }: TBaseLayout) => {
       ],
     },
     {
-      title: 'Rencana Studi',
+      title: 'Rencana Studi (KRS)',
       path: '/rencana-studi',
       icon: <IconRencanaStudi />,
       children: [

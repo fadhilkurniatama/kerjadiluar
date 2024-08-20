@@ -1,12 +1,17 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useGetAllMajor } from '@kampus-gratis/apps/kg/hooks/rencana-studi/hooks';
+import { useFaculty } from '@kampus-gratis/apps/kg/hooks/study-plan/hook';
+import { TMajorItem } from '@kampus-gratis/apps/kg/types/rencana-studi';
 import { Button, SelectField } from '@kampus-gratis/components/atoms';
 import { Accordion } from '@kampus-gratis/components/molecules';
 import { useQueryClient } from '@tanstack/react-query';
-import { FC, ReactElement, useEffect } from 'react';
+import Link from 'next/link';
+import { FC, ReactElement } from 'react';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
+import { FaTelegram, FaWhatsapp } from 'react-icons/fa6';
 import 'react-toastify/dist/ReactToastify.css';
 import { z } from 'zod';
 import { validationSchemaFacultyInformation } from '../../../config/validation/administration';
@@ -15,11 +20,6 @@ import {
   useGetAllAdministration,
   useJobInformationStatus,
 } from '../../../hooks/administration/hook';
-import { useFaculty } from '@kampus-gratis/apps/kg/hooks/study-plan/hook';
-import { useGetAllMajor } from '@kampus-gratis/apps/kg/hooks/rencana-studi/hooks';
-import { TMajorItem } from '@kampus-gratis/apps/kg/types/rencana-studi';
-import { FaTelegram, FaWhatsapp } from 'react-icons/fa6';
-import Link from 'next/link';
 
 export const FacultyInformation: FC = (): ReactElement => {
   const { setJobStatus } = useJobInformationStatus();
@@ -133,6 +133,17 @@ export const FacultyInformation: FC = (): ReactElement => {
             sesuai dengan jurusan yang dipilih. Jadi, Kamu tidak perlu memilih
             mata kuliah lagi.
           </p>
+          <div className="">
+            <h2 className="mt-4 text-2xl font-bold">
+              Tahapan Pendaftaran, Orientasi dan Pengurusan KRS (Kartu Rencana
+              Studi)
+            </h2>
+            <ol className="pl-4 mt-2 list-decimal text-lg">
+              <li>Pendaftaran Mahasiswa Baru</li>
+              <li>Orientasi dan Pengurusan KRS</li>
+              <li>Kuliah dimulai</li>
+            </ol>
+          </div>
           <div className="mt-4 rounded-lg">
             <h2 className="mb-1 text-2xl font-bold">
               Gabung grup mahasiswa baru

@@ -194,7 +194,7 @@ const JobInformation = ({ dataPekerjaan }: any) => {
                   </div>
                   <div className="form-label mb-3">
                     <label className="text-neutral-700 text-[16px] font-semibold">
-                      Biaya Kuliah Ditanggung Oleh{' '}
+                      Biaya Hidup Selama Kuliah Ditanggung Oleh{' '}
                       <span className="ml-1 font-semibold text-error-600">
                         *
                       </span>

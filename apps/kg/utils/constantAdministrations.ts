@@ -832,10 +832,10 @@ export const optionLiveWith = [
 ];
 
 export const optionCollegeFeesPaid = [
-  {
-    value: 'pilih',
-    label: 'Pilih biaya kuliah ditanggung oleh',
-  },
+  // {
+  //   value: 'pilih',
+  //   label: 'Pilih biaya kuliah ditanggung oleh',
+  // },
   {
     value: 'PARENT',
     label: 'Orang tua',
@@ -844,10 +844,10 @@ export const optionCollegeFeesPaid = [
     value: 'RELATIVE',
     label: 'Keluarga dekat (Paman, Bibi, Kakek atau Nenek)',
   },
-  {
-    value: 'SCHOLARSHIP',
-    label: 'Beasiswa',
-  },
+  // {
+  //   value: 'SCHOLARSHIP',
+  //   label: 'Beasiswa',
+  // },
   {
     value: 'SELF',
     label: 'Penghasilan sendiri',

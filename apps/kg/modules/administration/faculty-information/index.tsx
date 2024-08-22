@@ -5,7 +5,7 @@ import { useGetAllMajor } from '@kampus-gratis/apps/kg/hooks/rencana-studi/hooks
 import { useFaculty } from '@kampus-gratis/apps/kg/hooks/study-plan/hook';
 import { TMajorItem } from '@kampus-gratis/apps/kg/types/rencana-studi';
 import { Button, SelectField } from '@kampus-gratis/components/atoms';
-import { Accordion } from '@kampus-gratis/components/molecules';
+import { Accordion, LoadingButton } from '@kampus-gratis/components/molecules';
 import { useQueryClient } from '@tanstack/react-query';
 import Link from 'next/link';
 import { FC, ReactElement } from 'react';
@@ -23,7 +23,7 @@ import {
 
 export const FacultyInformation: FC = (): ReactElement => {
   const { setJobStatus } = useJobInformationStatus();
-  const { mutate } = useFacultyInformation();
+  const { mutate, isLoading } = useFacultyInformation();
   const { data: facultyData } = useFaculty();
   const { data: majorData } = useGetAllMajor();
   const { data } = useGetAllAdministration();
@@ -62,7 +62,6 @@ export const FacultyInformation: FC = (): ReactElement => {
     }));
 
   const onSubmit = handleSubmit((data) => {
-    console.log(data);
     try {
       mutate(data, {
         onSuccess: () => {
@@ -112,10 +111,15 @@ export const FacultyInformation: FC = (): ReactElement => {
           </div>
           <div className="flex w-full mt-8 justify-end">
             <Button
-              className="my-4 rounded-[8px] disabled:bg-grey-300 disabled:text-white bg-primary-500 text-white font-bold p-3 text-1xl"
+              className="my-4 w-[250px] rounded-[8px] disabled:bg-grey-300 disabled:text-white bg-primary-500 text-white font-bold p-3 text-1xl disabled:cursor-not-allowed"
               type={'submit'}
+              disabled={!isValid || isLoading}
             >
-              Simpan Fakultas dan Program Studi
+              {isLoading ? (
+                <LoadingButton />
+              ) : (
+                'Simpan Fakultas dan Program Studi'
+              )}
             </Button>
           </div>
         </form>

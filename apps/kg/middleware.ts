@@ -19,6 +19,7 @@ export const config = {
     '/profile',
     '/profile/:path*',
     '/administrasi',
+    '/administrasi/:path*',
     '/sekilas-ilmu/favorite',
     '/rencana-studi',
     '/penugasan',

@@ -183,9 +183,9 @@ export const JobsInformation: FC = (): ReactElement => {
             control={control}
             options={optionCollegeFeesPaid}
             name={'tuition_payer'}
-            label={'Biaya Kuliah Ditanggung Oleh'}
+            label={'Biaya Hidup Selama Kuliah Ditanggung Oleh'}
             required
-            placeholder="Pilih biaya kuliah ditanggung oleh"
+            placeholder="Pilih Hidup Selama Kuliah Ditanggung Oleh"
             styletext="!text-black text-[10px]"
           />
         </div>

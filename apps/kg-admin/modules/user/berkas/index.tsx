@@ -341,7 +341,7 @@ export const LihatBerkasModule: FC = (): ReactElement => {
                   </div>
                   <div>
                     <p className="font-semibold">
-                      Biaya Kuliah Ditanggung Oleh
+                      Biaya Hidup Selama Kuliah Ditanggung Oleh
                       <span className="text-warning-500">*</span>
                     </p>
                     <input

@@ -1,3 +1,5 @@
+import YouTube from 'react-youtube';
+
 export const VideoPlayerPanduan = ({ isActive }: { isActive: string }) => {
   const generateVideo = () => {
     switch (isActive) {
@@ -73,8 +75,36 @@ export const VideoPlayerPanduan = ({ isActive }: { isActive: string }) => {
             Your browser does not support the video tag.
           </video>
         );
+      case 'krs':
+        return (
+          <YouTube
+            videoId="isPjC360emA"
+            opts={{
+              width: '100%',
+              height: 'auto',
+              playerVars: {
+                autoplay: 1,
+              },
+            }}
+            iframeClassName="rounded-xl w-full md:w-max h-auto"
+          />
+        );
+      case 'kampus-gratis':
+        return (
+          <YouTube
+            videoId="WhZ11n-kL8o"
+            opts={{
+              width: '100%',
+              height: 'auto',
+              playerVars: {
+                autoplay: 1,
+              },
+            }}
+            iframeClassName="rounded-xl w-full md:w-max h-auto"
+          />
+        );
       default:
-        return null;
+        <div>Video tidak ditemukan</div>;
     }
   };
 

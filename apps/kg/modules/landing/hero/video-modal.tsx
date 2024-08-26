@@ -3,13 +3,13 @@
 import { Dialog, Transition } from '@headlessui/react';
 import { Button } from '@nextui-org/react';
 import { Fragment, useState } from 'react';
+import { BsBriefcaseFill } from 'react-icons/bs';
 import { FaBook, FaPlay } from 'react-icons/fa6';
+import { GiSpellBook } from 'react-icons/gi';
 import { IoClose } from 'react-icons/io5';
 import { MdComputer, MdQuestionAnswer } from 'react-icons/md';
 import { RiAlarmWarningFill, RiArrowDownSLine } from 'react-icons/ri';
 import { VideoPlayerPanduan } from './video-player';
-import { BsBriefcaseFill } from 'react-icons/bs';
-import { GiSpellBook } from 'react-icons/gi';
 
 export default function VideoPanduanModal() {
   const [isOpen, setIsOpen] = useState(false);
@@ -74,7 +74,7 @@ export default function VideoPanduanModal() {
                   <div className="flex justify-between mt-4 items-center gap-4 flex-col md:flex-row">
                     <div className="w-full">
                       <div className="font-semibold text-center text-md">
-                        Pilih jenis panduan yang ingin kamu lihat
+                        Pilih jenis video yang ingin kamu lihat
                       </div>
                       <div className="flex flex-col items-center gap-2 mt-4">
                         <button
@@ -87,10 +87,7 @@ export default function VideoPanduanModal() {
                         >
                           <FaBook size={22} />
                           <div className="">
-                            <h3 className="font-semibold">Video Panduan</h3>
-                            <p className="text-xs">
-                              klik untuk melihat video panduan
-                            </p>
+                            <h3 className="font-semibold">Panduan</h3>
                           </div>
                         </button>
                         <button
@@ -103,10 +100,7 @@ export default function VideoPanduanModal() {
                         >
                           <MdQuestionAnswer size={22} />
                           <div className="">
-                            <h3 className="font-semibold">Video FAQ</h3>
-                            <p className="text-xs">
-                              klik untuk melihat penjelasan video FAQ
-                            </p>
+                            <h3 className="font-semibold">FAQ</h3>
                           </div>
                         </button>
                         <button
@@ -119,11 +113,9 @@ export default function VideoPanduanModal() {
                         >
                           <BsBriefcaseFill size={22} />
                           <div className="">
-                            <h3 className="font-semibold">Fakultas Bisnis</h3>
-                            <p className="text-xs">
-                              klik untuk melihat penjelasan video Fakultas
-                              Bisnis
-                            </p>
+                            <h3 className="font-semibold">
+                              Penjelasan Fakultas Bisnis
+                            </h3>
                           </div>
                         </button>
                         <button
@@ -137,12 +129,8 @@ export default function VideoPanduanModal() {
                           <MdComputer size={22} />
                           <div className="">
                             <h3 className="font-semibold">
-                              Fakultas Teknologi Digital
+                              Penjelasan Fakultas Teknologi Digital
                             </h3>
-                            <p className="text-xs">
-                              klik untuk melihat penjelasan video Teknologi
-                              Digital
-                            </p>
                           </div>
                         </button>
                         <button
@@ -155,13 +143,7 @@ export default function VideoPanduanModal() {
                         >
                           <GiSpellBook size={28} />
                           <div className="">
-                            <h3 className="font-semibold">
-                              Rekognisi Pembelajaran Lampau (RPL)
-                            </h3>
-                            <p className="text-xs">
-                              klik untuk melihat penjelasan video Rekognisi
-                              Pembelajaran Lampau (RPL)
-                            </p>
+                            <h3 className="font-semibold">Apa itu RPL?</h3>
                           </div>
                         </button>
                         <button
@@ -176,12 +158,37 @@ export default function VideoPanduanModal() {
                           <div className="">
                             <h3 className="font-semibold">
                               {' '}
-                              Poin Penting dari RPL
+                              Apa Poin Penting dari RPL?
                             </h3>
-                            <p className="text-xs">
-                              klik untuk melihat penjelasan Poin Penting dari
-                              Rekognisi Pembelajaran Lampau (RPL)
-                            </p>
+                          </div>
+                        </button>
+                        <button
+                          onClick={() => setIsActive('krs')}
+                          className={`flex gap-4 items-center text-start md:max-w-[400px] w-full border border-neutral-400 rounded-lg p-4 text-sm transition ${
+                            isActive === 'krs'
+                              ? 'bg-blue-base text-white hover:bg-blue-base/90'
+                              : 'hover:bg-neutral-100'
+                          }`}
+                        >
+                          <RiAlarmWarningFill size={25} />
+                          <div className="">
+                            <h3 className="font-semibold"> Apa itu KRS?</h3>
+                          </div>
+                        </button>
+                        <button
+                          onClick={() => setIsActive('kampus-gratis')}
+                          className={`flex gap-4 items-center text-start md:max-w-[400px] w-full border border-neutral-400 rounded-lg p-4 text-sm transition ${
+                            isActive === 'kampus-gratis'
+                              ? 'bg-blue-base text-white hover:bg-blue-base/90'
+                              : 'hover:bg-neutral-100'
+                          }`}
+                        >
+                          <RiAlarmWarningFill size={25} />
+                          <div className="">
+                            <h3 className="font-semibold">
+                              {' '}
+                              Apa itu Kampus Gratis?
+                            </h3>
                           </div>
                         </button>
                       </div>

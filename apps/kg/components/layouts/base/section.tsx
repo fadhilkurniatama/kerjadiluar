@@ -3,7 +3,7 @@
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 import { FC, Fragment, ReactElement, useMemo, useState } from 'react';
-import { FaRegUserCircle, FaTelegram, FaWhatsapp } from 'react-icons/fa';
+import { FaRegUserCircle } from 'react-icons/fa';
 import { FcDocument } from 'react-icons/fc';
 import { MdDashboard, MdLogout } from 'react-icons/md';
 import { logoutRequest } from '../../../hooks/authentications/request';
@@ -12,8 +12,6 @@ import { TBaseLayoutProps } from './types';
 
 import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { Navbar } from '@kampus-gratis/components/molecules';
-import Link from 'next/link';
-import { BiXCircle } from 'react-icons/bi';
 import { useProfile } from '../../../hooks/profile/hook';
 import { BootcampIcon } from './assets/icons/ic-bootcamp';
 import { ConvertionIcon } from './assets/icons/ic-convertion';
@@ -413,7 +411,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
 
   return (
     <Fragment>
-      {alertShow && (
+      {/* {alertShow && (
         <div className="py-4 px-5 flex gap-5 bg-blue-base text-white ">
           <div className="w-full mx-auto max-w-[1080px] flex gap-1 sm:gap-5">
             <div className="w-full  flex items-center justify-center">
@@ -448,7 +446,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
             </div>
           </div>
         </div>
-      )}
+      )} */}
       <Navbar
         mobileMenuItems={_megaMenuItems}
         megaMenuItems={_megaMenuItems}

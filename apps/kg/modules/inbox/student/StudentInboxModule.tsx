@@ -96,6 +96,38 @@ const StudentInboxModule: React.FC = () => {
     setIsSocketConnected(false);
   });
 
+  useEffect(() => {
+    const capitalize = (str: string) => str.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+    const defaultTitle = 'Inbox & Chat | Kampus Gratis'; // Set your default title here
+    
+    if (openedUser) {
+      document.title = `Chat ${capitalize(openedUser.full_name.trim())} - Inbox & Chat | Kampus Gratis`;
+    } else {
+      document.title = defaultTitle;
+    }
+
+    if (
+      typeof window !== 'undefined' && session?.user?.id && openedUser 
+    ) {
+      window.gtag('config', 'G-YWYY60L1FX', {
+        page_title: `Chat ${capitalize(openedUser.full_name.trim())} - Inbox & Chat | Kampus Gratis`,
+        page_location: window.location.href,
+        page_path: window.location.pathname,
+      });
+    } else {
+      window.gtag('config', 'G-YWYY60L1FX', {
+        page_title: defaultTitle,
+        page_location: window.location.href,
+        page_path: window.location.pathname,
+      });
+    }
+
+    // Cleanup function to reset the title when component unmounts
+    return () => {
+      document.title = defaultTitle;
+    };
+  }, [openedUser]);
+
   if(!isSocketConnected && retryCount < 5) {
     return (
       <BaseLayout>

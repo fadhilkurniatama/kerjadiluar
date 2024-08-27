@@ -3,6 +3,33 @@ export const indonesianMonths = [
   'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
 ];
 
+export const formatDateChatList = (date: Date): string => {
+  if (!(date instanceof Date) || isNaN(date.getTime())) {
+    console.error('Invalid date:', date);
+    return 'Invalid Date';
+  }
+
+  // if its today return only hour and minute in indonesian format
+  const today = new Date();
+  if (date.getDate() === today.getDate() && date.getMonth() === today.getMonth() && date.getFullYear() === today.getFullYear()) {
+    return date.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  // if its yesterday return 'Kemarin'
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  if (date.getDate() === yesterday.getDate() && date.getMonth() === yesterday.getMonth() && date.getFullYear() === yesterday.getFullYear()) {
+    return 'Kemarin';
+  }
+
+  // if its not today or yesterday return 'dd MMM yyyy'
+  const day = date.getDate().toString().padStart(2, '0');
+  const month = indonesianMonths[date.getMonth()];
+  const year = date.getFullYear();
+
+  return `${day} ${month} ${year}`;
+}
+
 export const formatDate = (date: Date): string => {
   if (!(date instanceof Date) || isNaN(date.getTime())) {
     console.error('Invalid date:', date);
@@ -75,7 +102,7 @@ export const formatTime = (dateString: string): string => {
     console.error('Invalid date string:', dateString);
     return 'Invalid Time';
   }
-  return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  return date.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
 };
 
 export const safeToISOString = (date: Date): string => {

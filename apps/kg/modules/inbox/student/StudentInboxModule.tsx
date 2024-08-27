@@ -1,16 +1,15 @@
 'use client';
 
-import { useSession } from 'next-auth/react'
-import React, { useEffect, useState, useCallback } from 'react'
 import { BaseLayout } from '@kampus-gratis/apps/kg/components';
 import { socketService } from '@kampus-gratis/apps/kg/config/socket.service';
+import { useSession } from 'next-auth/react';
+import React, { useCallback, useEffect, useState } from 'react';
 
+import Image from 'next/image';
+import Avatar from 'react-avatar';
 import StudentInboxChatList from './StudentInboxChatList';
 import StudentInboxChatWindow from './StudentInboxChatWindow';
 import StudentInboxStartNewChatModal from './StudentInboxStartNewChatModal';
-import Image from 'next/image';
-import Avatar from 'react-avatar';
-import { LoadingSpinner } from '@kampus-gratis/components/atoms';
 
 import { Contact, Conversation } from './types';
 
@@ -21,10 +20,8 @@ const StudentInboxModule: React.FC = () => {
 
   const [isSocketConnected, setIsSocketConnected] = useState<boolean>(false);
   const [isModalStartNewChatOpen, setIsModalStartNewChatOpen] = useState<boolean>(false);
-  const [isLoading, setIsLoading] = useState<boolean>(false);
   const [isLoadingChat, setIsLoadingChat] = useState<boolean>(false);
  
-  const [inputMessage, setInputMessage] = useState<string>('');
   const [retryCount, setRetryCount] = useState<number>(0);
 
   const { data: session, status } = useSession();

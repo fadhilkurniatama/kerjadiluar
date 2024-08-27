@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import RegistrationForm from './registration-form';
 
 export default function PendaftaranPengajarModule() {
   const card_data = [
@@ -95,14 +96,14 @@ export default function PendaftaranPengajarModule() {
           />
           <div className="max-w-lg space-y-2">
             <h2 className="text-2xl font-bold">Bergabunglah Bersama Kami!</h2>
-            <div className="space-y-4">
-              <p className="">
-                Menjadi Relawan pengajar di Kampus Gratis merupakan kesempatan
-                luar biasa untuk membuat dampak positif pada kehidupan jutaan
-                orang. Jika kamu ingin mengajar dan berbagi ilmu dengan jutaan
-                orang, daftar sekarang disini.
-              </p>
-              <Link href="/auth/register">
+            <p className="">
+              Menjadi Relawan pengajar di Kampus Gratis merupakan kesempatan
+              luar biasa untuk membuat dampak positif pada kehidupan jutaan
+              orang. Jika kamu ingin mengajar dan berbagi ilmu dengan jutaan
+              orang, daftar sekarang disini.
+            </p>
+            <div className="">
+              <Link href="#registration">
                 <button className="bg-orange-base w-max px-6 py-2 rounded-lg font-semibold hover:bg-orange-base/90 transition-all duration-300 ease-in-out">
                   Daftar Sekarang
                 </button>
@@ -110,6 +111,7 @@ export default function PendaftaranPengajarModule() {
             </div>
           </div>
         </div>
+        <RegistrationForm />
       </div>
     </div>
   );

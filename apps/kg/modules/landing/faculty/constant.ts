@@ -17,9 +17,9 @@ export const ContentCardFaculty = [
     title: 'Teknologi Digital',
     src: Card3,
     major: [
+      'Teknologi BlockChain, AI & Data Science',
       'Teknologi Virtual Reality & Game',
       'Teknologi Internet of Things & Cyber Security',
-      'Teknologi BlockChain, AI & Data Science',
     ],
   },
 ];

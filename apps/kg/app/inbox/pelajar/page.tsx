@@ -1,6 +1,6 @@
 import React from 'react';
-import InboxStudentModule from '@kampus-gratis/apps/kg/modules/inbox/pelajar/module';
+import StudentInboxModule from '@kampus-gratis/apps/kg/modules/inbox/student/StudentInboxModule';
 
 export default function InboxStudentPage() {
-  return <InboxStudentModule />;
+  return <StudentInboxModule />;
 }

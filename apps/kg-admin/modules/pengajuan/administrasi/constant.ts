@@ -451,11 +451,11 @@ export const optionsGender = [
     },
     {
       value: "PARENT",
-      label: "Orang tua",
+      label: "Orang Tua",
     },
     {
       value: "RELATIVE",
-      label: "Keluarga dekat (Paman, Bibi, Kakek atau Nenek)",
+      label: "Keluarga Dekat (Paman, Bibi, Kakek atau Nenek)",
     },
     {
       value: "FRIEND",
@@ -463,29 +463,29 @@ export const optionsGender = [
     },
     {
       value: "SELF",
-      label: "Tinggal sendiri",
+      label: "Tinggal Sendiri",
     },
   ];
   
   export const optionCollegeFeesPaid = [
-    {
-      value: "pilih",
-      label: "Pilih biaya kuliah ditanggung oleh",
-    },
+    // {
+    //   value: "pilih",
+    //   label: "Pilih biaya kuliah ditanggung oleh",
+    // },
     {
       value: "PARENT",
-      label: "Orang tua",
+      label: "Orang Tua",
     },
     {
       value: "RELATIVE",
-      label: "Keluarga dekat (Paman, Bibi, Kakek atau Nenek)",
+      label: "Keluarga Dekat (Paman, Bibi, Kakek atau Nenek)",
     },
-    {
-      value: "SCHOLARSHIP",
-      label: "Beasiswa",
-    },
+    // {
+    //   value: "SCHOLARSHIP",
+    //   label: "Beasiswa",
+    // },
     {
       value: "SELF",
-      label: "Penghasilan sendiri",
+      label: "Penghasilan Sendiri",
     },
   ];

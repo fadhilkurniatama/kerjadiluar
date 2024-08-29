@@ -21,7 +21,7 @@ export const AdministrationModule: FC = (): ReactElement => {
           />
           <ChoiceCard
             title="Administrasi Bootcamp / Pelatihan"
-            description="Pilih administrasi untuk bootcamp"
+            description="Pilih administrasi untuk bootcamp atau pelatihan"
             icon={<IoCodeSlash size={28} />}
             href="/administrasi/bootcamp"
             backgroundColor="bg-[#007f5f]"

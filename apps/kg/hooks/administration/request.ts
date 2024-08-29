@@ -18,6 +18,7 @@ import {
   TFileAdm,
   TFileResponse,
   TGetAdmResponse,
+  TTeacherRegistrationPayload,
 } from '../../types/administration';
 
 export const getAdmRequest = async (): Promise<TGetAdmResponse> => {
@@ -68,3 +69,10 @@ export const constantsRequest = async (): Promise<TConstantsResponse> => {
   const { data } = await api.get(ADMINISTRATION_CONSTANTS);
   return data;
 };
+
+export const teacherRegistrationRequest = async (
+  payload: TTeacherRegistrationPayload
+): Promise<TBiodataResponse> => {
+  const { data } = await api.post('v1/teacher/register', payload);
+  return data;
+}

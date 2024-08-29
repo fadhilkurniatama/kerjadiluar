@@ -109,9 +109,13 @@ export const NavbarMobileMenu: FC<TMobileMenuProps> = ({
                       {item.submenus.map((submenu, idx) => (
                         <div
                           key={idx}
-                          className="flex flex-col gap-2 border-s-4 border-primary-500 p-2 mb-1"
+                          className="flex flex-col gap-2 border-s-4 border-primary-500 p-2 mb-1 hover:bg-gray-100 rounded-r-md"
                         >
-                          <Link href={submenu.link} key={idx}>
+                          <Link
+                            href={submenu.link}
+                            key={idx}
+                            onClick={() => setMobileNavbar(false)}
+                          >
                             {submenu.name}
                           </Link>
                         </div>

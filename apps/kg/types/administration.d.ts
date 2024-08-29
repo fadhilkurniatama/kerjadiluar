@@ -140,8 +140,6 @@ export type TFileResponse = TMetaResponseSingle<TFileAdm>;
 export type TConstantsResponse = TMetaResponseSingle<TConstantsAdm>;
 export type TGetAdmResponse = TMetaResponseSingle<TAdministrationItem>;
 
-// common folder
-
 export type TReturnPrivateInformation = {
   setPrivateStatus: (val: boolean) => void;
   getPrivateStatus: boolean;
@@ -171,4 +169,13 @@ export type TAdministrationItem = {
   biodata: TBiodataAdm;
   familial: TFamilyAdm;
   file: string;
+};
+
+export type TTeacherRegistrationPayload = {
+  full_name: string;
+  email: string;
+  phone_number: string;
+  address: string;
+  organization: string;
+  linkedin_url: string;
 };

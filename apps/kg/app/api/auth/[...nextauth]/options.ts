@@ -33,11 +33,14 @@ export const authOptions: NextAuthOptions = {
           type: 'password',
         },
       },
-      async authorize(credentials): Promise<TLoginData> {
+      async authorize(credentials, req): Promise<TLoginData> {
         try {
+          const userAgent = req?.headers?.['user-agent'] || 'Unknown User Agent';
+
           const data = await loginRequest({
             email: credentials?.email,
             password: credentials?.password,
+            user_agent: userAgent,
           });
 
           return data;

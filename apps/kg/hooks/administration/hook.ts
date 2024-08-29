@@ -23,6 +23,7 @@ import {
   TGetAdmResponse,
   TStatusReturnAdministration,
   TStatusReturnAdministrationStudentRole,
+  TTeacherRegistrationPayload,
 } from '../../types/administration';
 import {
   constantsRequest,
@@ -31,6 +32,7 @@ import {
   fileInformationRequest,
   getAdmRequest,
   privateInformationRequest,
+  teacherRegistrationRequest,
 } from './request';
 
 import {
@@ -155,3 +157,15 @@ export const useFileInformationStatus = (): TReturnFileInformation => {
     getFileStatus: getStatus,
   };
 };
+
+export const useTeacherRegistration = (): UseMutationResult<
+  TFileResponse,
+  TMetaErrorResponse,
+  TTeacherRegistrationPayload,
+  unknown
+> => {
+  return useMutation({
+    mutationKey: ['teacher-registration-post'],
+    mutationFn: async (payload) => await teacherRegistrationRequest(payload),
+  });
+}

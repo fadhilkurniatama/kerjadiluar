@@ -1,8 +1,12 @@
+'use client';
+
+import { useSession } from 'next-auth/react';
 import Image from 'next/image';
 import Link from 'next/link';
 import RegistrationForm from './registration-form';
 
 export default function PendaftaranPengajarModule() {
+  const { data: session } = useSession();
   const card_data = [
     {
       title: 'Menjangkau Banyak Pelajar',
@@ -103,11 +107,19 @@ export default function PendaftaranPengajarModule() {
               orang, daftar sekarang disini.
             </p>
             <div className="">
-              <Link href="#registration">
-                <button className="bg-orange-base w-max px-6 py-2 rounded-lg font-semibold hover:bg-orange-base/90 transition-all duration-300 ease-in-out">
-                  Daftar Sekarang
-                </button>
-              </Link>
+              {session ? (
+                <Link href="#registration">
+                  <button className="bg-orange-base w-max px-6 py-2 rounded-lg font-semibold hover:bg-orange-base/90 transition-all duration-300 ease-in-out">
+                    Daftar Sekarang
+                  </button>
+                </Link>
+              ) : (
+                <Link href="/login">
+                  <button className="bg-orange-base w-max px-6 py-2 rounded-lg font-semibold hover:bg-orange-base/90 transition-all duration-300 ease-in-out">
+                    Login untuk Mendaftar
+                  </button>
+                </Link>
+              )}
             </div>
           </div>
         </div>

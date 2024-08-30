@@ -173,9 +173,15 @@ export type TAdministrationItem = {
 
 export type TTeacherRegistrationPayload = {
   full_name: string;
-  email: string;
   phone_number: string;
   address: string;
   organization: string;
+  department: string;
+  position: string;
+  last_education: string;
+  birth_date: string;
+  interest_field: string;
+  feedback: string;
+  contributions: string[];
   linkedin_url: string;
 };

@@ -32,7 +32,7 @@ import {
   fileInformationRequest,
   getAdmRequest,
   privateInformationRequest,
-  teacherRegistrationRequest,
+  teacherRegistrationRequest
 } from './request';
 
 import {

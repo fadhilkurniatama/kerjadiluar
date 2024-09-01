@@ -24,7 +24,7 @@ export const TitleAdministration: FC = (): ReactElement => {
     <div className="title px-8 md:px-14 lg:px-16 w-full">
       <div className="max-w-[1440px] mx-auto">
         <h1 className="text-2xl mt-6 font-bold text-black md:text-left mb-4">
-          {isBootcamp ? 'Administrasi Bootcamp' : 'Administrasi Perkuliahan'}
+          {isBootcamp ? 'Administrasi Bootcamp / Pelatihan' : 'Administrasi Perkuliahan'}
         </h1>
         <div
           className={`${

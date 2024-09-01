@@ -12,10 +12,10 @@ const PlayStoreSection: FC = () => {
         >
           <div className="relative w-full">
             <Image
-              src="/images/play-store-banner-new.png"
+              src="/images/v2-play-store-banner.png"
               width={1400}
               height={1400}
-              alt="play-store-banner-new"
+              alt="Kampus Gratis di Play Store"
               className=" w-full h-auto transform transition-all duration-300 hover:brightness-110"
             />
           </div>

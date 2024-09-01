@@ -20,8 +20,8 @@ export const AdministrationModule: FC = (): ReactElement => {
             textColor="text-[#e6ebe0]"
           />
           <ChoiceCard
-            title="Administrasi Bootcamp"
-            description="Pilih administrasi untuk bootcamp"
+            title="Administrasi Bootcamp / Pelatihan"
+            description="Pilih administrasi untuk bootcamp atau pelatihan"
             icon={<IoCodeSlash size={28} />}
             href="/administrasi/bootcamp"
             backgroundColor="bg-[#007f5f]"

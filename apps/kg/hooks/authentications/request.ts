@@ -48,9 +48,16 @@ export const otpEmailRequest = async (
 };
 
 export const loginRequest = async (
-  payload?: TLoginPayload
+  payload?: TLoginPayload & { user_agent?: string }
 ): Promise<TLoginResponse> => {
-  const data = await api.post<TLoginResponse>(LOGIN, payload);
+  const data = await api.post<TLoginResponse>(LOGIN, {
+    email: payload?.email,
+    password: payload?.password,
+  }, {
+    headers: {
+      'User-Agent': payload?.user_agent || 'Unknown User Agent'
+    }
+  });
   return data.data;
 };
 

@@ -74,8 +74,8 @@ const HeroSection: FC = () => {
                 <Image
                   width={600}
                   height={600}
-                  src="/images/hero-image-1.png"
-                  alt="hero section"
+                  src="/images/hero-image-landing-page.png"
+                  alt="hero-image"
                   className="w-full h-full pb-8 md:h-4/5 md:w-4/5 lg:w-full lg:h-full"
                   quality={100}
                 />

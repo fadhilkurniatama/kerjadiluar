@@ -13,10 +13,10 @@ type Contact = {
 };
 
 type SocketType = {
-  isConnected: () => boolean;
-  emit: (event: string, data: any) => void;
-  on: (event: string, callback: (response: any) => void) => void;
-  off: (event: string, callback: (response: any) => void) => void;
+  isConnected: (arg0: any) => boolean;
+  emit: (event: string, data: any, endpoint: any) => void;
+  on: (event: string, callback: (response: any) => void, endpoint: any) => void;
+  off: (event: string, callback: (response: any) => void, endpoint: any) => void;
 };
 
 interface StudentInboxStartNewChatModalProps {
@@ -158,7 +158,7 @@ const StudentInboxStartNewChatModal: React.FC<StudentInboxStartNewChatModalProps
       return;
     }
   
-    if (!socket.isConnected()) {
+    if (!socket.isConnected('inbox')) {
       setResponseMessage("Koneksi terputus, silahkan coba lagi.");
       setIsLoading(false);
       setError("Koneksi terputus");
@@ -168,7 +168,7 @@ const StudentInboxStartNewChatModal: React.FC<StudentInboxStartNewChatModalProps
     setIsLoading(true);
     setResponseMessage("");
     setError(null);
-    socket.emit('v1_get_students', { search: query });
+    socket.emit('v1_get_students', { search: query }, 'inbox');
   }, [isOpen, socket]);
   
   useEffect(() => {
@@ -205,12 +205,12 @@ const StudentInboxStartNewChatModal: React.FC<StudentInboxStartNewChatModalProps
         setIsLoading(false);
       };
 
-      socket.on('v1_get_students_response', handleChatListResponse);
-      socket.on('v1_get_students_error', handleChatListError);
+      socket.on('v1_get_students_response', handleChatListResponse, 'inbox');
+      socket.on('v1_get_students_error', handleChatListError, 'inbox');
 
       return () => {
-        socket.off('v1_get_students_response', handleChatListResponse);
-        socket.off('v1_get_students_error', handleChatListError);
+        socket.off('v1_get_students_response', handleChatListResponse, 'inbox');
+        socket.off('v1_get_students_error', handleChatListError, 'inbox');
       };
     }
   }, [isOpen, socket]);

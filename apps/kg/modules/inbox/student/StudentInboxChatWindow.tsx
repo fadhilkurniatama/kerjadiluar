@@ -84,7 +84,7 @@ const StudentInboxChatWindow: React.FC<{
     setIsLoadingOlder(true);
     setError(null);
   
-    socketService.emit('v1_get_chat_histories', { receiver_id: receiverId, page });
+    socketService.emit('v1_get_chat_histories', { receiver_id: receiverId, page }, 'inbox');
   
     const handleResponse = (response: any) => {
       console.log("Received response:", response); // Debugging line
@@ -110,7 +110,7 @@ const StudentInboxChatWindow: React.FC<{
         setIsLoading(false);
         setIsLoadingOlder(false);
       }
-      socketService.off('v1_get_chat_histories_response', handleResponse);
+      socketService.off('v1_get_chat_histories_response', handleResponse, 'inbox');
     };
   
     const handleError = (errorResponse: any) => {
@@ -118,11 +118,11 @@ const StudentInboxChatWindow: React.FC<{
       setError(errorResponse.message || 'Terjadi kesalahan saat mengambil riwayat chat.');
       setIsLoading(false);
       setIsLoadingOlder(false);
-      socketService.off('v1_get_chat_histories_error', handleError);
+      socketService.off('v1_get_chat_histories_error', handleError, 'inbox');
     };
   
-    socketService.on('v1_get_chat_histories_response', handleResponse);
-    socketService.on('v1_get_chat_histories_error', handleError);
+    socketService.on('v1_get_chat_histories_response', handleResponse, 'inbox');
+    socketService.on('v1_get_chat_histories_error', handleError, 'inbox');
   }, [receiverId, socketService]);
   
   useEffect(() => {
@@ -184,8 +184,8 @@ const StudentInboxChatWindow: React.FC<{
       setIsSending(false);
     };
 
-    socketService.on('v1_chat_send_message_response', handleSendMessageResponse);
-    socketService.on('v1_chat_send_message_error', handleSendMessageError);
+    socketService.on('v1_chat_send_message_response', handleSendMessageResponse, 'inbox');
+    socketService.on('v1_chat_send_message_error', handleSendMessageError, 'inbox');
 
     socketService.on("v1_chat_receive_message_response", (response: any) => {
       if (response.code === 200) {
@@ -200,7 +200,7 @@ const StudentInboxChatWindow: React.FC<{
           scrollToBottom();
         }, 50);
       }
-    });
+    }, 'inbox');
 
     socketService.on("v1_messages_seen_response", (response: any) => {
       if (response.code === 200) {
@@ -219,14 +219,14 @@ const StudentInboxChatWindow: React.FC<{
           });
         });
       }
-    });
+    }, 'inbox');
 
     return () => {
-      socketService.off('v1_chat_send_message_response', handleSendMessageResponse);
-      socketService.off('v1_chat_send_message_error', handleSendMessageError);
-      socketService.off("v1_chat_receive_message_response");
+      socketService.off('v1_chat_send_message_response', handleSendMessageResponse, 'inbox');
+      socketService.off('v1_chat_send_message_error', handleSendMessageError, 'inbox');
+      socketService.off("v1_chat_receive_message_response", 'inbox');
 
-      socketService.off("v1_messages_seen_response");
+      socketService.off("v1_messages_seen_response", 'inbox');
     };
   }, [socketService]);
 
@@ -249,7 +249,7 @@ const StudentInboxChatWindow: React.FC<{
 
     setIsSending(true);
     setError(null);
-    socketService.emit('v1_chat_send_message', { receiver_id: receiverId, message: messageText.trim() });
+    socketService.emit('v1_chat_send_message', { receiver_id: receiverId, message: messageText.trim() }, 'inbox');
     triggerSendMessage(); // This will clear the message and update the timestamp
   };
 

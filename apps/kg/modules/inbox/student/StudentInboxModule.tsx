@@ -14,7 +14,7 @@ import StudentInboxStartNewChatModal from './StudentInboxStartNewChatModal';
 import { Contact, Conversation } from './types';
 
 const StudentInboxModule: React.FC = () => {
-  const [accessToken, setAccessToken] = useState<string | null>(null);
+  // const [accessToken, setAccessToken] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [openedUser, setOpenedUser] = useState<Contact | null>(null);
 
@@ -26,55 +26,87 @@ const StudentInboxModule: React.FC = () => {
 
   const { data: session, status } = useSession();
 
+  
+  // New useEffect to check socket connection
   useEffect(() => {
-    if (status === 'authenticated' && session?.user?.token?.access_token) {
-      setAccessToken(session.user.token.access_token as string);
-    }
-  }, [status, session]);
+    const checkConnection = () => {
+      const connected = socketService.isConnected('inbox');
+      setIsSocketConnected(connected);
+      
+      if (!connected && retryCount < 5) {
+        setRetryCount(prevCount => prevCount + 1);
+        setTimeout(checkConnection, 3000); // Retry after 3 seconds
+      } 
+    };
 
-  const connectSocket = useCallback(() => {
-    if (accessToken && !socketService.isConnected()) {
-      console.log('Connecting to socket server...');
-      socketService.connect(accessToken);
-      setTimeout(() => {
-        const isConnected = socketService.isConnected();
-        setIsSocketConnected(isConnected);
-        if (!isConnected) {
-          console.log('Connection failed. Retrying in 3 seconds...');
-          setRetryCount(prevCount => prevCount + 1);
-        } else {
-          setRetryCount(0);
-        }
-      }, 1000);
-    } else if (socketService.isConnected()) {
-      setIsSocketConnected(true);
-      setRetryCount(0);
-    }
-  }, [accessToken]);
+    checkConnection();
 
-  const retryConnection = useCallback(() => {
-    if (retryCount < 5) {  // Limit to 5 retry attempts
-      setTimeout(() => {
-        console.log(`Retry attempt ${retryCount + 1}`);
-        connectSocket();
-      }, 3000);
-    } else {
-      console.log('Max retry attempts reached. Please try again later.');
-      // You might want to show an error message to the user here
-    }
-  }, [retryCount, connectSocket]);
+    // Cleanup function
+    return () => {
+      // If you need to do any cleanup when the component unmounts
+    };
+  }, [retryCount]);
 
-  useEffect(() => {
-    if (accessToken) connectSocket();
-  }, [accessToken, connectSocket]);
+  // Existing socket disconnect handler
+  socketService.onDisconnect(() => {
+    setIsSocketConnected(false);
+  }, 'inbox');
 
-  useEffect(() => {
-    if (!isSocketConnected) {
-      retryConnection();
-    } else {
-      console.log('Socket connected!');
-    }
-  }, [isSocketConnected, retryConnection]);
+  // useEffect(() => {
+  //   if (status === 'authenticated' && session?.user?.token?.access_token) {
+  //     setAccessToken(session.user.token.access_token as string);
+  //   }
+  // }, [status, session]);
+
+  // const connectSocket = useCallback(() => {
+  //   if (accessToken && !socketService.isConnected()) {
+  //     console.log('Connecting to socket server...');
+  //     socketService.connect(accessToken);
+  //     setTimeout(() => {
+  //       const isConnected = socketService.isConnected();
+  //       setIsSocketConnected(isConnected);
+  //       if (!isConnected) {
+  //         console.log('Connection failed. Retrying in 3 seconds...');
+  //         setRetryCount(prevCount => prevCount + 1);
+  //       } else {
+  //         setRetryCount(0);
+  //       }
+  //     }, 1000);
+  //   } else if (socketService.isConnected()) {
+  //     setIsSocketConnected(true);
+  //     setRetryCount(0);
+  //   }
+  // }, [accessToken]);
+
+  // const retryConnection = useCallback(() => {
+  //   if (retryCount < 5) {  // Limit to 5 retry attempts
+  //     setTimeout(() => {
+  //       console.log(`Retry attempt ${retryCount + 1}`);
+  //       connectSocket();
+  //     }, 3000);
+  //   } else {
+  //     console.log('Max retry attempts reached. Please try again later.');
+  //     // You might want to show an error message to the user here
+  //   }
+  // }, [retryCount, connectSocket]);
+
+  // useEffect(() => {
+  //   if (accessToken) connectSocket();
+  // }, [accessToken, connectSocket]);
+
+  // useEffect(() => {
+  //   if (!isSocketConnected) {
+  //     retryConnection();
+  //   } else {
+  //     console.log('Socket connected!');
+  //   }
+  // }, [isSocketConnected, retryConnection]);
+
+  // useEffect(() => {
+  //   if(socketService.isConnected()) {
+  //     setIsSocketConnected(true);
+  //   }
+  // }, [socketService.isConnected()]);
 
   const handleSelectConversation = (conversation: Conversation) => {
     setOpenedUser({
@@ -90,11 +122,10 @@ const StudentInboxModule: React.FC = () => {
     setOpenedUser(null);
   };
 
-
   // on disconnect
   socketService.onDisconnect(() => {
     setIsSocketConnected(false);
-  });
+  }, 'inbox');
 
   useEffect(() => {
     const capitalize = (str: string) => str.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');

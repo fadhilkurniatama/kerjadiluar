@@ -8,6 +8,7 @@ export const SideBarSection: FC = () => {
     <div className="flex flex-col lg:col-span-3 xl:col-span-1 col-span-3">
       <div className="flex xl:flex-col gap-x-10 flex-col">
         <ResumeSection />
+        <LeaderboardSection />
         <ArticleSection />
       </div>
     </div>

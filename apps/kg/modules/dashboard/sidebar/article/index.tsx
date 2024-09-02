@@ -20,7 +20,7 @@ export const ArticleSection: FC = (): ReactElement => {
 
   return (
     <>
-      <div className="w-full mb-4">
+      <div className="w-full mb-4 hidden md:block">
         <div className="flex flex-row items-center justify-between mb-4">
           <h1 className="text-xl font-semibold">Sekilas Ilmu</h1>
           <Link

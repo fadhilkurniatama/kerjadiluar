@@ -53,12 +53,12 @@ export const TopNav: FC<TNavbarProps> = ({
             <span>BETA</span>
           </div>
         </div>
-        {session && props?.bottomNavRules?.includes(pathname) && (
+        {/* {session && props?.bottomNavRules?.includes(pathname) && (
           <NavMenuDropDown
             bottomNavItems={props.bottomNavItems}
             bottomNavItemStyle={props.bottomNavItemStyle}
           />
-        )}
+        )} */}
       </div>
       <NavbarMegaMenu megaMenuItems={props.megaMenuItems} />
       <div className="flex gap-2 md:gap-3 lg:gap-4 items-center ">

@@ -16,8 +16,9 @@ import Avatar from 'react-avatar';
 import { useState } from 'react';
 import AvatarUploadTrigger from './AvatarUploadTrigger';
 import { Dialog } from './Dialog';
-import { toast } from 'react-toastify';
 import { useQueryClient } from '@tanstack/react-query';
+import toast from 'react-hot-toast';
+import { LoadingButton } from '@kampus-gratis/components/molecules';
 
 type ValidationSchema = z.infer<typeof validationSchemaEditProfile>;
 
@@ -45,7 +46,6 @@ export const EditProfileSection = () => {
     mode: 'all',
     defaultValues: {
       email: userData?.email,
-      user_name: userData?.user_name,
       full_name: userData?.full_name,
       phone_number: userData?.phone_number,
     },
@@ -54,39 +54,20 @@ export const EditProfileSection = () => {
   const onCancel = () => reset(userData);
 
   const onSubmit = handleSubmit(async (data) => {
-    const { user_name, full_name, phone_number } = data;
+    const { full_name, phone_number } = data;
     const editData = {
-      user_name,
       full_name,
       phone_number,
     };
 
     await mutate(editData, {
       onSuccess: () => {
-        toast.success('Berhasil Mengubah Data', {
-          position: 'top-right',
-          autoClose: 5000,
-          hideProgressBar: false,
-          closeOnClick: true,
-          pauseOnHover: true,
-          draggable: true,
-          progress: undefined,
-          theme: 'light',
-        });
+        toast.success('Berhasil Mengubah Data');
 
         queryClient.invalidateQueries(['get-user-me']);
       },
       onError: (error) => {
-        toast.error(error?.response?.data?.message, {
-          position: 'top-right',
-          autoClose: 5000,
-          hideProgressBar: false,
-          closeOnClick: true,
-          pauseOnHover: true,
-          draggable: true,
-          progress: undefined,
-          theme: 'light',
-        });
+        toast.error(error?.response?.data?.message || 'Gagal Mengubah Data');
       },
     });
 
@@ -140,7 +121,7 @@ export const EditProfileSection = () => {
             </section>
           </figure>
         </section>
-        <form className="sm:grid sm:grid-cols-2 gap-4" onSubmit={onSubmit}>
+        <form className="sm:grid sm:grid-cols-2 gap-x-4" onSubmit={onSubmit}>
           <div>
             <TextField
               control={control}
@@ -154,7 +135,7 @@ export const EditProfileSection = () => {
             />
           </div>
 
-          <div>
+          {/* <div>
             <TextField
               control={control}
               placeholder={userData?.user_name}
@@ -165,7 +146,7 @@ export const EditProfileSection = () => {
               message={errors.user_name?.message}
               disabled
             />
-          </div>
+          </div> */}
 
           <div>
             <TextField
@@ -195,18 +176,17 @@ export const EditProfileSection = () => {
           </div>
 
           <section className="flex justify-end w-full col-span-2 gap-2">
-            <Button
+            {/* <Button
               type={'button'}
               onClick={onCancel}
               loading={isLoading ? 'Sedang Mereset' : undefined}
               className="text-white cursor-pointer font-semibold bg-warning-base rounded-lg py-2 min-w-[120px]"
             >
               Batalkan
-            </Button>
+            </Button> */}
             <Button
               type={'submit'}
-              loading={isLoading ? 'Sedang Menyimpan' : undefined}
-              disabled={!isValid}
+              disabled={!isValid || isLoading}
               className={`text-white ${
                 !isValid && 'bg-neutral-400 '
               } disabled:bg-neutral-400 cursor-pointer font-semibold bg-primary-500 rounded-lg py-2 min-w-[120px]`}
@@ -214,7 +194,7 @@ export const EditProfileSection = () => {
               //   console.log('click me');
               // }}
             >
-              Simpan
+              {isLoading ? <LoadingButton /> : 'Simpan'}
             </Button>
           </section>
         </form>

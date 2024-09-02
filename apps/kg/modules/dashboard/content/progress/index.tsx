@@ -25,10 +25,12 @@ export const ProgressSection: FC = (): ReactElement => {
     <section className="bg-white w-full pt-[28px] px-[24px] rounded-md pb-[44px] mb-8">
       {subjectProgress && subjectProgress?.dataSubjects?.length > 0 ? (
         <>
-          <p className="font-semibold text-xl text-neutral-900 mb-[8px] ">
-            Lanjutkan Bootcamp Kamu
+          <p className="font-semibold text-xl text-neutral-900 mb-2 ">
+            Lanjutkan Pembelajaran Kamu
           </p>
-          <p className="text-sm font-normal text-neutral-900">Semester 1</p>
+          <p className="text-sm font-normal text-neutral-900">
+            Lanjutkan pembelajaran kamu di materi yang belum selesai
+          </p>
           <div className="wrapper mt-5 grid gap-y-[20px] mb-[20px]">
             {subjectProgress?.dataSubjects
               ?.slice(0, lengthData)

@@ -33,10 +33,9 @@ export const ResumeSection: FC = () => {
             <span className="text-white/75">Kamu mengambil</span>
             <span className="text-white border-b-2 border-white/70 decoration-white/70 mx-1">
               {profile?.role === 'STUDENT' ? profile?.current_subjects : '-'}{' '}
-              Bootcamp
+              Mata Kuliah
             </span>
           </div>
-          <span className="text-white/75">Pada batch ini</span>
         </div>
         <div className="absolute md:right-[52px] lg:right-[50px] md:-bottom-[216px] grid grid-cols-2 gap-2 lg:gap-4">
           {resumeItems.map(({ src, title, link }, index) => {

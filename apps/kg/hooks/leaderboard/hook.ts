@@ -52,9 +52,10 @@ export const useGetFacultyLeaderboard = (): UseQueryResult<TFacultyResponse> =>
     queryFn: async () => await leaderboardGetRequest(),
   });
 
-export const useGetLeaderboardScore =
-  (): UseQueryResult<TLeaderboardScoreResponse> =>
-    useQuery({
-      queryKey: ['get-leaderboard-score'],
-      // queryFn: async () => await leaderboardGetRequestScore(),
-    });
+export const useGetLeaderboardScore = (
+  pageParam: number
+): UseQueryResult<TLeaderboardScoreResponse> =>
+  useQuery({
+    queryKey: ['get-leaderboard-score'],
+    queryFn: async () => await leaderboardGetRequestScore({ pageParam }),
+  });

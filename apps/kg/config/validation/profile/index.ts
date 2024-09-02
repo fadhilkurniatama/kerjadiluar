@@ -2,7 +2,6 @@ import { z } from 'zod';
 
 export const validationSchemaEditProfile = z.object({
   full_name: z.string().min(1, { message: 'Nama lengkap harus diisi' }),
-  user_name: z.string().min(1, { message: 'Username harus diisi' }).optional(),
   phone_number: z
     .string()
     .min(1, { message: 'Nomor handphone harus diisi' })
@@ -20,11 +19,9 @@ export const validationSchemaChangePassword = z
   .object({
     old_password: z.string().min(1, { message: 'Password harus diisi' }),
     new_password: z
-      .string(
-        {
-          invalid_type_error: 'Password harus diisi',
-        }
-      )
+      .string({
+        invalid_type_error: 'Password harus diisi',
+      })
       .min(8, { message: 'Password minimal 8 karakter' })
       .refine((data) => data.match(/[A-Z]/g), {
         message: 'Password harus mengandung huruf besar',

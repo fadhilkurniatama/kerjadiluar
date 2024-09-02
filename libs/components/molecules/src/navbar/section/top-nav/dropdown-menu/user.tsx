@@ -62,7 +62,7 @@ export const NavbarUserMenu: FC<TNavbarUserProps> = ({
             )}
 
             <section>
-              <h1 className="text-sm text-neutral-900 dark:text-neubg-neutral-100">
+              <h1 className="font-semibold text-sm text-neutral-900 dark:text-neubg-neutral-100">
                 {userData?.full_name}
               </h1>
               <p className="text-xs text-neutral-500 dark:text-neutral-300">

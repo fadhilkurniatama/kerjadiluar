@@ -63,18 +63,20 @@ export default function ContentSection() {
         <div className="flex justify-end md:px-10 px-5">{/* <Filter /> */}</div>
         <div className="flex justify-center items-end w-full mx-auto">
           <div className="bg-yellow-100 p-4 max-h-[220px]">
-            <div className="flex flex-col gap-2 items-center -translate-y-20">
-              <div className="relative">
+            <div className="flex flex-col gap-2 items-center -translate-y-12 md:-translate-y-20">
+              <div className="relative shrink-0">
                 <Image
-                  className="object-cover w-40 h-40 rounded-full mb-4 border-8 border-gray-500"
-                  src={getRank[1]?.student?.avatar || ''}
+                  className="object-cover w-20 h-20 sm:w-28 sm:h-28 md:w-40 md:h-40 rounded-full mb-4 border-8 border-gray-500"
+                  src={
+                    getRank[1]?.student?.avatar || '/images/profile-picture.png'
+                  }
                   alt={getRank[1]?.student?.full_name}
                   width={500}
                   height={500}
                 />
                 <Image
                   src={Medal2}
-                  className="absolute bottom-0 translate-x-1/2 right-1/2 translate-y-2 w-20 h-20"
+                  className="absolute bottom-0 translate-x-1/2 right-1/2 translate-y-2 w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20"
                   alt=""
                   width={100}
                   height={100}
@@ -91,24 +93,26 @@ export default function ContentSection() {
             </div>
           </div>
           <div className="flex flex-col items-center gap-2 bg-yellow-200 p-6 pb-20">
-            <div className="relative">
+            <div className="relative shrink-0">
               <Image
-                className="object-cover w-40 h-40 rounded-full mb-4 border-8 border-yellow-400"
-                src={getRank[0]?.student?.avatar || ''}
+                className="object-cover w-20 h-20 sm:w-28 sm:h-28 md:w-40 md:h-40 rounded-full mb-4 border-8 border-yellow-400"
+                src={
+                  getRank[0]?.student?.avatar || '/images/profile-picture.png'
+                }
                 alt={getRank[0]?.student?.full_name}
                 width={500}
                 height={500}
               />
               <Image
                 src={Medal1}
-                className="absolute bottom-0 translate-x-1/2 right-1/2 translate-y-2 w-20 h-20"
+                className="absolute bottom-0 translate-x-1/2 right-1/2 translate-y-2 w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20"
                 alt=""
                 width={100}
                 height={100}
               />
               <Image
                 src={crown}
-                className="absolute top-0 translate-x-1/2 right-1/2 -translate-y-14 w-16 h-16"
+                className="absolute top-0 translate-x-1/2 right-1/2 -translate-y-14 w-12 h-12 sm:w-16 sm:h-16"
                 alt=""
                 width={100}
                 height={100}
@@ -124,18 +128,20 @@ export default function ContentSection() {
             </div>
           </div>
           <div className="bg-yellow-100 p-4 max-h-[210px]">
-            <div className="flex flex-col gap-2 items-center -translate-y-20">
+            <div className="flex flex-col gap-2 items-center -translate-y-12 md:-translate-y-20">
               <div className="relative">
                 <Image
-                  className="object-cover w-40 h-40 rounded-full mb-2 border-8 border-orange-700"
-                  src={getRank[2]?.student?.avatar || ''}
+                  className="object-cover w-20 h-20 sm:w-28 sm:h-28 md:w-40 md:h-40 rounded-full mb-2 border-8 border-orange-700"
+                  src={
+                    getRank[2]?.student?.avatar || '/images/profile-picture.png'
+                  }
                   alt={getRank[2]?.student?.full_name}
                   width={500}
                   height={500}
                 />
                 <Image
                   src={Medal3}
-                  className="absolute bottom-0 translate-x-1/2 right-1/2 translate-y-2 w-20 h-20"
+                  className="absolute bottom-0 translate-x-1/2 right-1/2 translate-y-2 w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20"
                   alt=""
                   width={100}
                   height={100}

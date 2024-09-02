@@ -46,7 +46,7 @@ export const NavbarMobileMenu: FC<TMobileMenuProps> = ({
     <div
       className={`${
         getMobileNavbar ? 'visible' : 'invisible'
-      } px-4 py-4 absolute top-0 left-0 xl:hidden right-0 bg-white shadow-md border-b-2 border-neutral-300 z-10`}
+      } px-4 py-4 absolute top-0 left-0 xl:hidden right-0 bg-white shadow-md border-b-2 border-neutral-300 z-50`}
       style={{ maxHeight: '100vh', overflowY: 'auto' }}
     >
       <section className="w-full flex justify-between pr-4 py-1.5 mb-4 pl-1">
@@ -85,7 +85,9 @@ export const NavbarMobileMenu: FC<TMobileMenuProps> = ({
           )}
 
           <section>
-            <h1 className="text-sm text-neutral-900 ">{userData?.full_name}</h1>
+            <h1 className="text-sm font-semibold text-neutral-900 ">
+              {userData?.full_name}
+            </h1>
             <p className="text-xs text-neutral-500 ">{userData?.email}</p>
           </section>
         </section>
@@ -133,6 +135,9 @@ export const NavbarMobileMenu: FC<TMobileMenuProps> = ({
         <section className=" px-1 py-2">
           <Link
             href="/semua-fitur"
+            onClick={() => {
+              setMobileNavbar(!getMobileNavbar);
+            }}
             className=" h-[38px] px-4 flex items-center justify-center rounded-md shadow-sm font-semibold gap-1 text-base bg-orange-base text-white hover:bg-orange-300 transition-colors ease-in-out duration-300 mb-4"
           >
             Semua Fitur

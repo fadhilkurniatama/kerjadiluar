@@ -137,7 +137,7 @@ export const FacultyInformation: FC = (): ReactElement => {
             sesuai dengan jurusan yang dipilih. Jadi, Kamu tidak perlu memilih
             mata kuliah lagi.
           </p>
-          <div className="">
+          {/* <div className="">
             <h2 className="mt-4 text-2xl font-bold">
               Tahapan Pendaftaran, Orientasi dan Pengurusan KRS (Kartu Rencana
               Studi)
@@ -147,7 +147,7 @@ export const FacultyInformation: FC = (): ReactElement => {
               <li>Orientasi dan Pengurusan KRS</li>
               <li>Kuliah dimulai</li>
             </ol>
-          </div>
+          </div> */}
           <div className="mt-4 rounded-lg">
             <h2 className="mb-1 text-2xl font-bold">
               Gabung grup mahasiswa baru

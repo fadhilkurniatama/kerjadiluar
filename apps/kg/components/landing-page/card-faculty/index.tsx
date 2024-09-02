@@ -9,9 +9,9 @@ export const ChoiceFacultyCard: FC<TChoiceFacultyCardProps> = (
   const router = useRouter();
 
   const majorsOpen = [
-    "Pembiayaan dan Optimalisasi Bisnis", 
-    "Desain Digital", 
-    "Teknologi BlockChain, AI & Data Science"
+    'Pembiayaan dan Optimalisasi Bisnis',
+    'Desain Digital',
+    'Teknologi BlockChain, AI & Data Science',
   ];
 
   return (
@@ -40,12 +40,23 @@ export const ChoiceFacultyCard: FC<TChoiceFacultyCardProps> = (
           <div className="flex flex-col gap-1 mt-2">
             {props.major ? (
               props.major?.map((item, key) => (
-                <div key={key} className="flex justify-between items-center align-mid">
+                <div
+                  key={key}
+                  className="flex justify-between items-center align-mid"
+                >
                   <p className="font-medium text-sm">
-                    {key+1}. {item}
+                    {key + 1}. {item}
                   </p>
-                  <span className={`text-xs px-2 py-1 rounded-md ${majorsOpen.includes(item) ? 'bg-green-100 text-dark border' : 'bg-red-100 text-black'}`}>
-                    {majorsOpen.includes(item) ? 'Terbuka' : 'Terbuka Pada September 2025'}
+                  <span
+                    className={`text-xs px-2 py-1 rounded-md ${
+                      majorsOpen.includes(item)
+                        ? 'bg-green-100 text-dark border'
+                        : 'bg-red-100 text-black'
+                    }`}
+                  >
+                    {majorsOpen.includes(item)
+                      ? 'Dibuka'
+                      : 'Dibuka Pada September 2025'}
                   </span>
                 </div>
               ))

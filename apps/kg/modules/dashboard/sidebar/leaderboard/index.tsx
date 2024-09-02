@@ -4,7 +4,7 @@ import { useGetLeaderboardScore } from '../../../../hooks/leaderboard/hook';
 import { LeaderboardEverDone } from './ever-done';
 
 export const LeaderboardSection: FC = (): ReactElement => {
-  const { data: scoreLeaderboard } = useGetLeaderboardScore();
+  const { data: scoreLeaderboard } = useGetLeaderboardScore(0);
 
   const getRank = scoreLeaderboard?.data;
   const myRank = scoreLeaderboard?.data.my_rank_details;

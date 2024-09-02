@@ -1,82 +1,91 @@
 import { io, Socket } from 'socket.io-client';
 
-class SocketService {
-  private socket: Socket | null = null;
-  private listeners: { [event: string]: ((data: any) => void)[] } = {};
+type SocketEndpoint = 'inbox' | 'notification';
 
-  connect(token: string) {
-    if(this.socket) {
-      this.socket.disconnect();
+class SocketService {
+  private sockets: { [key in SocketEndpoint]?: Socket } = {};
+  private listeners: { [key in SocketEndpoint]: { [event: string]: ((data: any) => void)[] } } = {
+    inbox: {},
+    notification: {}
+  };
+
+  private getURL(endpoint: SocketEndpoint): string {
+    const BASE_URL = "https://api.kampusgratis.id/io";
+    return `${BASE_URL}/${endpoint}`;
+  }
+
+  connect(token: string, endpoint: SocketEndpoint) {
+    if (this.sockets[endpoint]) {
+      this.sockets[endpoint]?.disconnect();
     }
 
-    // const URL = "http://localhost:7000/io/inbox";
-    const URL_PROD = "https://api.kampusgratis.id/io/inbox";
+    const URL = this.getURL(endpoint);
 
-    this.socket = io(URL_PROD, {
+    this.sockets[endpoint] = io(URL, {
       auth: { token },
       reconnection: true,
       reconnectionAttempts: 5,
       reconnectionDelay: 1000,
     });
 
-    this.socket.on('connect', () => {
-      this.reattachListeners();
+    this.sockets[endpoint]?.on('connect', () => {
+      this.reattachListeners(endpoint);
     });
 
-    this.socket.on('disconnect', () => {
-      console.log('Disconnected from socket server');
+    this.sockets[endpoint]?.on('disconnect', () => {
+      console.log(`Disconnected from ${endpoint} socket server`);
     });
 
-    this.socket.onAny((event, ...args) => {
-      console.log('Received event:', event, ...args);
+    this.sockets[endpoint]?.onAny((event, ...args) => {
+      console.log(`Received event on ${endpoint}:`, event, ...args);
     });
 
-    return this.socket;
+    return this.sockets[endpoint];
   }
 
-  isConnected() {
-    return this.socket?.connected || false;
+  isConnected(endpoint: SocketEndpoint) {
+    return this.sockets[endpoint]?.connected || false;
   }
 
-  onDisconnect(callback: () => void) {
-    if (this.socket) {
-      this.socket.on('disconnect', callback);
+  onDisconnect(callback: () => void, endpoint: SocketEndpoint) {
+    if (this.sockets[endpoint]) {
+      this.sockets[endpoint]?.on('disconnect', callback);
     }
   }
 
-  emit(event: string, data: any) {
-    if(this.socket) {
-      this.socket.emit(event, data);
+  emit(event: string, data: any, endpoint: SocketEndpoint) {
+    if (this.sockets[endpoint]) {
+      this.sockets[endpoint]?.emit(event, data);
     } else {
-      console.error('Socket is not connected. Cannot emit event:', event);
+      console.error(`Socket for ${endpoint} is not connected. Cannot emit event:`, event);
     }
   }
 
-  on(event: string, callback: (data: any) => void) {
-    if (!this.listeners[event]) {
-      this.listeners[event] = [];
+  on(event: string, callback: (data: any) => void, endpoint: SocketEndpoint) {
+    if (!this.listeners[endpoint][event]) {
+      this.listeners[endpoint][event] = [];
     }
-    this.listeners[event].push(callback);
+    this.listeners[endpoint][event].push(callback);
 
-    if (this.socket) {
-      this.socket.on(event, callback);
+    if (this.sockets[endpoint]) {
+      this.sockets[endpoint]?.on(event, callback);
     }
   }
 
-  off(event: string, callback: (data: any) => void) {
-    if (this.listeners[event]) {
-      this.listeners[event] = this.listeners[event].filter(cb => cb !== callback);
+  off(event: string, callback: (data: any) => void, endpoint: SocketEndpoint) {
+    if (this.listeners[endpoint][event]) {
+      this.listeners[endpoint][event] = this.listeners[endpoint][event].filter(cb => cb !== callback);
     }
-    if (this.socket) {
-      this.socket.off(event, callback);
+    if (this.sockets[endpoint]) {
+      this.sockets[endpoint]?.off(event, callback);
     }
   }
 
-  private reattachListeners() {
-    Object.entries(this.listeners).forEach(([event, callbacks]) => {
+  private reattachListeners(endpoint: SocketEndpoint) {
+    Object.entries(this.listeners[endpoint]).forEach(([event, callbacks]) => {
       callbacks.forEach(callback => {
-        if (this.socket) {
-          this.socket.on(event, callback);
+        if (this.sockets[endpoint]) {
+          this.sockets[endpoint]?.on(event, callback);
         }
       });
     });

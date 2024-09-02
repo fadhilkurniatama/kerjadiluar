@@ -43,14 +43,14 @@ export const RankingSection: FC<RankingBottomProps> = ({
                         <Image
                           src={
                             item.student?.avatar === null
-                              ? Avatar
+                              ? '/images/profile-picture.png'
                               : item.student?.avatar
                           }
                           width={0}
                           height={0}
                           sizes={'100vw'}
                           alt="avatar"
-                          className="w-[56px] h-[56px] rounded-full overflow-hidden cursor-pointer object-cover"
+                          className="w-[56px] h-[56px] rounded-full overflow-hidden cursor-pointer object-cover shrink-0"
                           onClick={() => {
                             // setPopupUser(item);
                             // setPopupLeaderboardStatus(true);

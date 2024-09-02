@@ -1,5 +1,6 @@
 import { TLeaderboardDataScore } from 'apps/kg/types';
 import Image from 'next/image';
+import Link from 'next/link';
 import { ReactElement } from 'react';
 export const LeaderboardEverDone = ({
   leaderboard,
@@ -45,7 +46,7 @@ export const LeaderboardEverDone = ({
                 <Image
                   src={
                     leaderBoard.student.avatar === null
-                      ? '/icons/avatar.svg'
+                      ? '/images/profile-picture.png'
                       : (leaderBoard.student.avatar as string)
                   }
                   alt="avatar"
@@ -69,14 +70,11 @@ export const LeaderboardEverDone = ({
         )}
       </section>
       {/* <Link
-        href="/papan-skore"
+        href="/papan-skor"
         className="w-full flex items-center justify-center bg-blue-base text-white font-semibold rounded-md py-2 hover:bg-blue-base/95 text-sm"
       >
         Lihat Papan Skor
       </Link> */}
-      <button className="w-full flex items-center justify-center bg-neutral-base text-white font-semibold rounded-md py-2 text-sm cursor-default">
-        Lihat Papan Skor
-      </button>
     </>
   );
 };

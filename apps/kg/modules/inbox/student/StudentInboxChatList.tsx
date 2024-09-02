@@ -22,9 +22,9 @@ const StudentInboxChatList = ({
 
   useEffect(() => {
     const fetchConversations = () => {
-      if (socketService.isConnected()) {
+      if (socketService.isConnected('inbox')) {
         setIsLoading(true);
-        socketService.emit('v1_get_conversations');
+        socketService.emit('v1_get_conversations', {}, 'inbox');
       } else {
         setError('Jaringan tidak tersambung. Silakan refresh halaman.');
         setIsLoading(false);
@@ -85,16 +85,16 @@ const StudentInboxChatList = ({
       });
     }
 
-    socketService.on('v1_get_conversations_response', handleConversationsResponse);
-    socketService.on('v1_get_conversations_error', handleConversationsError);
-    socketService.on('v1_update_conversation_response', handleBroadcastConversationUpdate);
+    socketService.on('v1_get_conversations_response', handleConversationsResponse, 'inbox');
+    socketService.on('v1_get_conversations_error', handleConversationsError, 'inbox');
+    socketService.on('v1_update_conversation_response', handleBroadcastConversationUpdate, 'inbox');
 
     fetchConversations();
 
     return () => {
-      socketService.off('v1_get_conversations_response', handleConversationsResponse);
-      socketService.off('v1_get_conversations_error', handleConversationsError);
-      socketService.off('v1_update_conversation_response', handleBroadcastConversationUpdate);
+      socketService.off('v1_get_conversations_response', handleConversationsResponse, 'inbox');
+      socketService.off('v1_get_conversations_error', handleConversationsError, 'inbox');
+      socketService.off('v1_update_conversation_response', handleBroadcastConversationUpdate, 'inbox');
     };
   }, [socketService]);
 

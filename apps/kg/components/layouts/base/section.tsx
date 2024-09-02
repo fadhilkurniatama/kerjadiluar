@@ -1,13 +1,28 @@
 'use client';
 
 import { useSession } from 'next-auth/react';
-import { useRouter } from 'next/navigation';
-import { FC, Fragment, ReactElement, useMemo, useState } from 'react';
-import { FaRegUserCircle } from 'react-icons/fa';
+import { usePathname, useRouter } from 'next/navigation';
+import {
+  FC,
+  Fragment,
+  ReactElement,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react';
+import { FaClipboardList, FaHome, FaRegUserCircle } from 'react-icons/fa';
 import { FcDocument } from 'react-icons/fc';
-import { MdDashboard, MdLogout } from 'react-icons/md';
+import {
+  MdDashboard,
+  MdDashboardCustomize,
+  MdLogout,
+  MdOutlineDashboardCustomize,
+  MdSchool,
+} from 'react-icons/md';
 import { logoutRequest } from '../../../hooks/authentications/request';
 
+import { socketService } from '@kampus-gratis/apps/kg/config/socket.service';
 import { TBaseLayoutProps } from './types';
 
 import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
@@ -45,6 +60,22 @@ import MetodeBelajarIcon from './assets/icons/proses/ic-metode';
 import PendaftaranIcon from './assets/icons/proses/ic-pendaftaran';
 import PenyaluranKerjaIcon from './assets/icons/proses/ic-penyaluran';
 import PerbandinganIcon from './assets/icons/proses/ic-perbandingan';
+import {
+  IoDocumentTextOutline,
+  IoHome,
+  IoHomeOutline,
+  IoLogInOutline,
+} from 'react-icons/io5';
+import { useRecoilState } from 'recoil';
+import { MobileNavbarState } from 'libs/components/molecules/src/navbar/section/top-nav/dropdown-menu/store';
+
+// Define a type for navigation items
+type ExtendedNavItem = {
+  name: string;
+  link: string;
+  icon: ReactElement;
+  onClick?: () => void;
+};
 
 const AuthButton: FC = (): ReactElement => (
   <div className="flex gap-4">
@@ -71,10 +102,71 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
   addSearch,
 }): ReactElement => {
   const router = useRouter();
+  const pathname = usePathname();
+
   const { data: session, status } = useSession();
   const { data: profileData } = useProfile();
 
-  const [alertShow, setAlertShow] = useState(true);
+  const [accessToken, setAccessToken] = useState<string | null>(null);
+  const [isSocketConnected, setIsSocketConnected] = useState<boolean>(false);
+  const [retryCount, setRetryCount] = useState<number>(0);
+  const [getMobileNavbar, setMobileNavbar] = useRecoilState(MobileNavbarState);
+
+  useEffect(() => {
+    if (status === 'authenticated' && session?.user?.token?.access_token) {
+      setAccessToken(session.user.token.access_token as string);
+    }
+  }, [status, session]);
+
+  const connectSocket = useCallback(() => {
+    if (accessToken && !socketService.isConnected('inbox')) {
+      console.log('Connecting to socket server...');
+      socketService.connect(accessToken, 'inbox');
+      setTimeout(() => {
+        const isConnected = socketService.isConnected('inbox');
+        setIsSocketConnected(isConnected);
+        if (!isConnected) {
+          console.log('Connection failed. Retrying in 3 seconds...');
+          setRetryCount((prevCount) => prevCount + 1);
+        } else {
+          setRetryCount(0);
+        }
+      }, 1000);
+    } else if (socketService.isConnected('inbox')) {
+      setIsSocketConnected(true);
+      setRetryCount(0);
+    }
+  }, [accessToken]);
+
+  const retryConnection = useCallback(() => {
+    if (retryCount < 5) {
+      // Limit to 5 retry attempts
+      setTimeout(() => {
+        // console.log(`Retry attempt ${retryCount + 1}`);
+        connectSocket();
+      }, 3000);
+    } else {
+      console.log('Max retry attempts reached. Please try again later.');
+      // You might want to show an error message to the user here
+    }
+  }, [retryCount, connectSocket]);
+
+  useEffect(() => {
+    if (accessToken) connectSocket();
+  }, [accessToken, connectSocket]);
+
+  useEffect(() => {
+    if (!isSocketConnected) {
+      retryConnection();
+    } else {
+      console.log('Socket connected!');
+    }
+  }, [isSocketConnected, retryConnection]);
+
+  // on disconnect
+  socketService.onDisconnect(() => {
+    setIsSocketConnected(false);
+  }, 'inbox');
 
   const _pop_up_menu = useMemo(
     () => [
@@ -399,7 +491,81 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
     []
   );
 
-  if (status === 'loading') {
+  const _bottom_nav_items_logged_in = useMemo<ExtendedNavItem[]>(
+    () => [
+      {
+        name: 'Beranda',
+        link: '/beranda',
+        icon: <IoHomeOutline size={20} />,
+      },
+      {
+        name: 'Administrasi',
+        link: '/administrasi',
+        icon: <IoDocumentTextOutline size={20} />,
+      },
+      {
+        name: 'Rencana Studi',
+        link: '/rencana-studi',
+        icon: <FaClipboardList size={20} />,
+      },
+      {
+        name: 'Studi-Ku',
+        link: '/studi-ku',
+        icon: <MdSchool size={20} />,
+      },
+      {
+        name: 'Profil',
+        link: '/profile',
+        icon: <FaRegUserCircle size={20} />,
+      },
+    ],
+    []
+  );
+
+  const _bottom_nav_items_not_logged_in = useMemo<ExtendedNavItem[]>(
+    () => [
+      {
+        name: 'Beranda',
+        link: '/',
+        icon: <IoHomeOutline size={20} />,
+      },
+      {
+        name: 'Daftar',
+        link: '/auth/register',
+        icon: <FaRegUserCircle size={20} />,
+      },
+      {
+        name: 'Masuk',
+        link: '/auth/login',
+        icon: <IoLogInOutline size={20} />,
+      },
+      {
+        name: 'Menu',
+        link: '#',
+        icon: <MdOutlineDashboardCustomize size={20} />,
+        onClick: () => {
+          setMobileNavbar(!getMobileNavbar);
+        },
+      },
+    ],
+    []
+  );
+
+  const handleNavigation = useCallback(
+    (item: ExtendedNavItem) => {
+      if (item.onClick) {
+        item.onClick();
+      } else {
+        router.push(item.link);
+      }
+    },
+    [router]
+  );
+
+  if (
+    status === 'loading' ||
+    (isSocketConnected === false && status === 'authenticated')
+  ) {
     return <LoadingSpinner />;
   }
 
@@ -411,42 +577,6 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
 
   return (
     <Fragment>
-      {/* {alertShow && (
-        <div className="py-4 px-5 flex gap-5 bg-blue-base text-white ">
-          <div className="w-full mx-auto max-w-[1080px] flex gap-1 sm:gap-5">
-            <div className="w-full  flex items-center justify-center">
-              <div className="w-fit flex flex-col sm:flex-row gap-2 sm:gap-5 justify-center text-sm items-start sm:items-center">
-                <p className="w-fit">
-                  Kuliah di kampusgratis.id 2024,{' '}
-                  <strong>Gabung Grup mahasiswa baru sekarang!</strong>
-                </p>
-                <Link
-                  href={'https://t.me/+GY8KkO-tDyo3OWI1'}
-                  target="_blank"
-                  className=" flex gap-2 items-center hover:underline transition"
-                >
-                  Telegram
-                  <FaTelegram size={20} className="" />
-                </Link>
-                <Link
-                  href={'https://chat.whatsapp.com/Lj6HdtudxXQA73Y68Mcfrs'}
-                  target="_blank"
-                  className=" flex gap-2 items-center hover:underline transition"
-                >
-                  WhatsApp
-                  <FaWhatsapp size={20} className="" />
-                </Link>
-              </div>
-            </div>
-            <div
-              onClick={() => setAlertShow(false)}
-              className="cursor-pointer flex items-center"
-            >
-              <BiXCircle className="w-6 h-6 " />
-            </div>
-          </div>
-        </div>
-      )} */}
       <Navbar
         mobileMenuItems={_megaMenuItems}
         megaMenuItems={_megaMenuItems}
@@ -457,11 +587,38 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         userData={_profile_user}
         bottomNavItems={_bottom_nav_items}
         bottomNavRules={_nav_rules}
-        bottomNavItemStyle={`w-auto h-auto p-3 text-[14px] rounded-lg bg-primary-500 text-white font-reguler`}
-        button={<AuthButton />}
+        bottomNavItemStyle={`w-auto h-auto p-3 text-[14px] rounded-lg bg-primary-500 text-white font-regular`}
+        button={status === 'authenticated' ? null : <AuthButton />}
         withSearch={addSearch}
       />
-      <section className="flex flex-col h-full">{children}</section>
+      <section className="flex flex-col h-full pb-16 sm:pb-0">
+        {children}
+      </section>
+
+      {/* Custom bottom navigation for small screens */}
+      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 sm:hidden z-40">
+        <div className="flex justify-around">
+          {(status === 'authenticated'
+            ? _bottom_nav_items_logged_in
+            : _bottom_nav_items_not_logged_in
+          ).map((item, index) => (
+            <button
+              key={index}
+              onClick={() => handleNavigation(item)}
+              className={`flex flex-col items-center justify-center p-2 w-full ${
+                pathname === item.link
+                  ? 'text-primary-500 font-semibold'
+                  : 'text-gray-500'
+              }`}
+            >
+              {item.icon}
+              <span className="text-xs mt-1 truncate w-full text-center">
+                {item.name}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
     </Fragment>
   );
 };

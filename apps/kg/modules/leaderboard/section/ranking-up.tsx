@@ -1,20 +1,19 @@
-import { FC, ReactElement } from 'react';
 import Image from 'next/image';
+import { FC, ReactElement } from 'react';
+import Crown from '../assets/crown.svg';
 import Medal1 from '../assets/medal-1.svg';
 import Medal3 from '../assets/medal-3.svg';
 import Medal from '../assets/medal.svg';
-import Crown from '../assets/crown.svg';
 // import Avatar from '../assets/avatar.svg';
+import Avatar from 'react-avatar';
 import {
-  useGetLeaderboard,
   useGetLeaderboardScore,
   usePopupGetUser,
   usePopupProfilLeaderboard,
 } from '../../../hooks/leaderboard/hook';
-import Avatar from 'react-avatar';
 
 export const StepRanking: FC = (): ReactElement => {
-  const { data } = useGetLeaderboardScore();
+  const { data } = useGetLeaderboardScore(0);
   const getRank = data?.data.rankings;
   const { setPopupLeaderboardStatus } = usePopupProfilLeaderboard();
   const { setPopupUser } = usePopupGetUser();

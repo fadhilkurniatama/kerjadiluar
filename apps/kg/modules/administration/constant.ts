@@ -804,7 +804,7 @@ export const optionSalary = [
   },
   {
     value: 'INCOME_0_1',
-    label: '1 - 999.999 per bulan',
+    label: '0 - 999 ribu per bulan',
   },
   {
     value: 'INCOME_1_2',

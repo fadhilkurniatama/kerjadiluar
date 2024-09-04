@@ -173,6 +173,7 @@ export type TAdministrationItem = {
 
 export type TTeacherRegistrationPayload = {
   full_name: string;
+  email: string;
   phone_number: string;
   address: string;
   organization: string;

@@ -209,7 +209,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         link: '/beranda',
       },
       {
-        name: 'Kuliah-Ku',
+        name: 'Studi-Ku',
         link: '/studi-ku',
       },
       {

@@ -2,16 +2,18 @@
 
 import { usePathname } from 'next/navigation';
 import { FC, ReactElement } from 'react';
-import { RiCheckFill, RiErrorWarningFill } from 'react-icons/ri';
+import { RiCheckFill, RiErrorWarningFill, RiThumbUpFill } from 'react-icons/ri';
 import { useGetAllAdministration } from '../../../hooks/administration/hook';
 import { AdministrationStatus } from '../enum';
-import { IoIosWarning } from 'react-icons/io';
-import Link from 'next/link';
-import { FaTelegram, FaWhatsapp } from 'react-icons/fa';
+
+interface AdministrationDetails {
+  status: AdministrationStatus;
+  reason?: string;
+}
 
 export const TitleAdministration: FC = (): ReactElement => {
   const { data, isLoading } = useGetAllAdministration();
-  const getAdministrationStatus = data?.data?.details;
+  const getAdministrationStatus: AdministrationDetails = data?.data?.details;
   const pathname = usePathname();
 
   const isBootcamp = pathname.includes('bootcamp');
@@ -20,6 +22,60 @@ export const TitleAdministration: FC = (): ReactElement => {
     return <></>;
   }
 
+  const getStatusColor = (status: AdministrationStatus) => {
+    switch (status) {
+      case AdministrationStatus.NotSubmitted:
+        return 'bg-yellow-500';
+      case AdministrationStatus.Pending:
+        return 'bg-primary-500';
+      case AdministrationStatus.Accepted:
+        return 'bg-blue-500';
+      case AdministrationStatus.Approved:
+        return 'bg-green-600';
+      case AdministrationStatus.Rejected:
+        return 'bg-red-500';
+      default:
+        return 'bg-yellow-500';
+    }
+  };
+
+  const getStatusIcon = (status: AdministrationStatus) => {
+    switch (status) {
+      case AdministrationStatus.NotSubmitted:
+      case AdministrationStatus.Pending:
+        return <RiErrorWarningFill className="text-white text-2xl" />;
+      case AdministrationStatus.Accepted:
+        return <RiThumbUpFill className="text-white text-xl" />;
+      case AdministrationStatus.Approved:
+        return <RiCheckFill className="text-white text-2xl" />;
+      case AdministrationStatus.Rejected:
+        return <RiErrorWarningFill className="text-white text-2xl" />;
+      default:
+        return <RiErrorWarningFill className="text-white text-2xl" />;
+    }
+  };
+
+  const getStatusMessage = (details: AdministrationDetails) => {
+    switch (details.status) {
+      case AdministrationStatus.NotSubmitted:
+        return 'Kamu belum mengisi administrasi, silahkan isi administrasi terlebih dahulu.';
+      case AdministrationStatus.Pending:
+        return 'Administrasi kamu sedang dalam proses persetujuan.';
+      case AdministrationStatus.Accepted:
+        return isBootcamp
+          ? 'Administrasi kamu sudah diterima, kamu bisa mengambil bootcamp'
+          : 'Administrasi kamu sudah diterima, silahkan gabung ke grup Telegram dan WhatsApp';
+      case AdministrationStatus.Approved:
+        return isBootcamp
+          ? 'Administrasi kamu sudah disetujui, kamu bisa mengambil bootcamp'
+          : 'Administrasi kamu sudah disetujui, silahkan gabung ke grup Telegram dan WhatsApp. Sampai jumpa di kelas!';
+      case AdministrationStatus.Rejected:
+        return `Administrasi kamu ditolak. ${details.reason ? `Alasan: ${details.reason}` : 'Silahkan hubungi admin untuk informasi lebih lanjut.'}`;
+      default:
+        return 'Kamu belum mengisi administrasi, silahkan isi administrasi terlebih dahulu.';
+    }
+  };
+
   return (
     <div className="title px-8 md:px-14 lg:px-16 w-full">
       <div className="max-w-[1440px] mx-auto">
@@ -27,56 +83,14 @@ export const TitleAdministration: FC = (): ReactElement => {
           {isBootcamp ? 'Administrasi Bootcamp / Pelatihan' : 'Administrasi Perkuliahan'}
         </h1>
         <div
-          className={`${
-            getAdministrationStatus?.status ===
-            AdministrationStatus.NotSubmitted
-              ? 'bg-yellow-500'
-              : getAdministrationStatus?.status === AdministrationStatus.Pending
-              ? 'bg-primary-500'
-              : getAdministrationStatus?.status ===
-                AdministrationStatus.Accepted
-              ? 'bg-green-600'
-              : 'bg-yellow-500'
-          } w-full flex items-center gap-x-2 px-4 py-2.5 rounded-lg`}
+          className={`${getStatusColor(getAdministrationStatus.status)} w-full flex items-center gap-x-2 px-4 py-2.5 rounded-lg`}
         >
           <span className="text-2xl">
-            {getAdministrationStatus?.status ===
-            AdministrationStatus.NotSubmitted ? (
-              <RiErrorWarningFill className="text-white text-2xl" />
-            ) : getAdministrationStatus?.status ===
-              AdministrationStatus.Pending ? (
-              <RiErrorWarningFill className="text-primary-100 text-2xl" />
-            ) : getAdministrationStatus?.status ===
-              AdministrationStatus.Accepted ? (
-              <RiCheckFill className="text-success-100 text-2xl" />
-            ) : (
-              <RiErrorWarningFill className="text-red-100 text-2xl" />
-            )}
+            {getStatusIcon(getAdministrationStatus.status)}
           </span>
-          {getAdministrationStatus?.status ===
-          AdministrationStatus.NotSubmitted ? (
-            <p className="text-white">
-              Kamu belum mengisi administrasi, silahkan isi administrasi
-              terlebih dahulu.
-            </p>
-          ) : getAdministrationStatus?.status ===
-            AdministrationStatus.Pending ? (
-            <p className="text-primary-100">
-              Administrasi kamu sedang dalam proses persetujuan.
-            </p>
-          ) : getAdministrationStatus?.status ===
-            AdministrationStatus.Accepted ? (
-            <p className="text-success-100">
-              {isBootcamp
-                ? 'Administrasi kamu sudah disetujui, kamu bisa mengambil bootcamp'
-                : 'Administrasi kamu sudah disetujui, silahkan gabung ke grup Telegram dan WhatsApp'}
-            </p>
-          ) : (
-            <p className="text-white">
-              Kamu belum mengisi administrasi, silahkan isi administrasi
-              terlebih dahulu.
-            </p>
-          )}
+          <p className="text-white">
+            {getStatusMessage(getAdministrationStatus)}
+          </p>
         </div>
       </div>
     </div>

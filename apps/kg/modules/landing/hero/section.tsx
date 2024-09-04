@@ -16,9 +16,9 @@ const HeroSection: FC = () => {
           priority={true}
         />
         <div className="max-w-[1440px] mx-auto relative">
-          <div className="pt-0 md:pt-4 px-8 pb-28 xl:pb-12 2xl:px-0">
+          <div className="pt-0 md:pt-4 md:px-8 pb-28 xl:pb-12 2xl:px-0">
             <div className="flex flex-col-reverse lg:flex-row justify-between">
-              <div className="w-full lg:w-full self-center px-6 2xl:px-0">
+              <div className="w-full lg:w-full px-6 self-center 2xl:px-0">
                 <h1 className="w-full xl:min-w-[720px] md:text-[44px] md:leading-[54px] text-center md:text-start text-white text-2xl font-bold leading-[34px]">
                   Kuliah & Pendidikan
                   <span className="text-orange-base"> Online</span>,
@@ -36,13 +36,13 @@ const HeroSection: FC = () => {
                 <div className="justify-center flex mt-2 lg:mt-6 md:justify-start gap-4">
                   <Link
                     href="/auth/register"
-                    className="flex justify-center items-center bg-green-600 py-2 px-4 lg:py-3 lg:px-8 text-xs lg:text-lg rounded-lg font-semibold text-white border border-green-200 text-green-50 hover:bg-green-600/80 transition"
+                    className="flex justify-center items-center bg-green-600 py-2 px-4 lg:py-3 lg:px-8 text-sm lg:text-lg rounded-lg font-semibold text-white border border-green-200 text-green-50 hover:bg-green-600/80 transition"
                   >
                     Daftar Kuliah <FaArrowRight className="ml-2" />
                   </Link>
                   <Link
                     href="/auth/register"
-                    className="text-white flex justify-center items-center bg-transparent py-2 px-4 lg:py-3 lg:px-8 text-xs lg:text-lg rounded-lg font-semibold text-neutral-800 border border-white hover:bg-neutral-100/10 transition"
+                    className="text-white flex justify-center items-center bg-transparent py-2 px-4 lg:py-3 lg:px-8 text-sm lg:text-lg rounded-lg font-semibold text-neutral-800 border border-white hover:bg-neutral-100/10 transition"
                   >
                     Daftar Bootcamp
                   </Link>
@@ -50,22 +50,29 @@ const HeroSection: FC = () => {
                 </div>
                 <div className="space-y-2 mt-6 bg-[#a9d6e5] rounded-xl py-4 px-6 text-[#000814] w-max border shadow-sm mx-auto md:mx-0">
                   <div className="w-full text-center font-semibold text-sm lg:text-xl leading-relaxed">
-                    Gabung Grup Mahasiswa Baru
+                    Gabung Grup Pelajar 2024
                   </div>
-                  <div className="justify-center items-center flex mt-2 lg:mt-6 md:justify-start gap-4">
+                  <div className="justify-center items-center flex mt-2 lg:mt-6 md:justify-start gap-x-4 gap-y-2 flex-col md:flex-row">
                     <Link
                       href="https://chat.whatsapp.com/Lj6HdtudxXQA73Y68Mcfrs"
                       target="_blank"
-                      className="flex justify-center items-center bg-[#2a9d8f] py-2 px-4 lg:py-3 lg:px-8 text-xs lg:text-lg rounded-lg font-semibold text-white  text-green-50 hover:bg-[#2a9d8f]/80 transition"
+                      className="flex justify-center items-center bg-[#2a9d8f] py-2 px-4 lg:py-3 lg:px-8 text-xs w-full lg:text-lg rounded-lg font-semibold text-white  text-green-50 hover:bg-[#2a9d8f]/80 transition"
                     >
                       Whatsapp <FaWhatsapp className="ml-2" />
                     </Link>
                     <Link
                       href="https://t.me/+GY8KkO-tDyo3OWI1"
                       target="_blank"
-                      className="flex justify-center items-center py-2 px-4 lg:py-3 lg:px-8 text-xs lg:text-lg rounded-lg font-semibold transition bg-[#118ab2] text-white"
+                      className="flex justify-center items-center py-2 px-4 lg:py-3 lg:px-8 text-xs w-full lg:text-lg rounded-lg font-semibold transition bg-[#118ab2] text-white"
                     >
                       Telegram <FaTelegram className="ml-2" />
+                    </Link>
+                    <Link
+                      href="https://chat.whatsapp.com/ClcAOufMRidAdfHbolZced"
+                      target="_blank"
+                      className="flex justify-center items-center bg-[#023e8a] py-2 px-4 lg:py-3 lg:px-8 text-xs w-full lg:text-lg rounded-lg font-semibold text-white  text-green-50 hover:bg-[#023e8a]/80 transition"
+                    >
+                      Bootcamp <FaWhatsapp className="ml-2" />
                     </Link>
                   </div>
                 </div>

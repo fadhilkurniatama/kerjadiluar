@@ -143,18 +143,15 @@ export const FacultyInformation: FC = (): ReactElement => {
               Studi)
             </h2>
             <ol className="pl-4 mt-2 list-decimal text-lg">
-              <li>Pendaftaran Mahasiswa Baru</li>
+              <li>Pendaftaran pelajar</li>
               <li>Orientasi dan Pengurusan KRS</li>
               <li>Kuliah dimulai</li>
             </ol>
           </div> */}
           <div className="mt-4 rounded-lg">
-            <h2 className="mb-1 text-2xl font-bold">
-              Gabung grup mahasiswa baru
-            </h2>
+            <h2 className="mb-1 text-2xl font-bold">Gabung grup pelajar</h2>
             <p className="mb-4 text-gray-600">
-              Bergabunglah dengan grup mahasiswa baru kami di Telegram dan
-              WhatsApp
+              Bergabunglah dengan grup pelajar kami di Telegram dan WhatsApp
             </p>
             <div className="flex gap-2 flex-col sm:flex-row">
               <CommunityCard

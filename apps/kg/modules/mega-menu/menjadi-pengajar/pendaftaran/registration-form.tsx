@@ -1,10 +1,8 @@
 import { useTeacherRegistration } from '@kampus-gratis/apps/kg/hooks/administration/hook';
 import { LoadingButton } from '@kampus-gratis/components/molecules';
-import { useSession } from 'next-auth/react';
 import React, { useState } from 'react';
 import toast from 'react-hot-toast';
 
-// Education Level options
 export const EDUCATION_LEVEL_OPTIONS = [
   { key: 'HIGH_SCHOOL', value: 'SMA/SMK' },
   { key: 'DIPLOMA', value: 'Diploma' },
@@ -14,7 +12,6 @@ export const EDUCATION_LEVEL_OPTIONS = [
   { key: 'OTHER', value: 'Lainnya' },
 ];
 
-// Contribution options
 export const CONTRIBUTION_OPTIONS = [
   { key: 'MENGAJAR', value: 'Mengajar' },
   { key: 'MENILAI', value: 'Menilai' },
@@ -26,6 +23,7 @@ export const CONTRIBUTION_OPTIONS = [
 
 interface FormData {
   full_name: string;
+  email: string;
   phone_number: string;
   address: string;
   organization: string;
@@ -40,10 +38,10 @@ interface FormData {
 }
 
 const RegistrationForm = () => {
-  const { data: session } = useSession();
   const { mutate, isLoading } = useTeacherRegistration();
   const [formData, setFormData] = useState<FormData>({
     full_name: '',
+    email: '',
     phone_number: '',
     address: '',
     organization: '',
@@ -81,11 +79,13 @@ const RegistrationForm = () => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    toast.dismiss();
     try {
       mutate(formData, {
         onSuccess: () => {
           setFormData({
             full_name: '',
+            email: '',
             phone_number: '',
             address: '',
             organization: '',
@@ -111,22 +111,6 @@ const RegistrationForm = () => {
     }
   };
 
-  if (!session) {
-    return (
-      <div className="max-w-7xl mx-auto p-6 space-y-4" id="registration">
-        <div
-          className="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4"
-          role="alert"
-        >
-          <p className="font-bold">Perhatian</p>
-          <p>
-            Kamu harus login terlebih dahulu untuk mendaftar menjadi pengajar.
-          </p>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="max-w-7xl mx-auto p-6 space-y-4" id="registration">
       <div className="space-y-1">
@@ -144,6 +128,14 @@ const RegistrationForm = () => {
             value={formData.full_name}
             onChange={handleChange}
             placeholder="Cth: Budi Santoso"
+          />
+          <InputField
+            label="Email"
+            name="email"
+            type="email"
+            value={formData.email}
+            onChange={handleChange}
+            placeholder="Cth: kampusgratis@gmail.com"
           />
           <InputField
             label="Nomor Telepon"
@@ -210,7 +202,7 @@ const RegistrationForm = () => {
             onChange={handleChange}
             placeholder="Cth: https://www.linkedin.com/in/budisantoso"
           />
-          <div className="col-span-3">
+          <div className="md:col-span-3">
             <label
               htmlFor="feedback"
               className="block font-medium text-gray-700"
@@ -227,7 +219,7 @@ const RegistrationForm = () => {
               rows={3}
             />
           </div>
-          <div className="col-span-3">
+          <div className="md:col-span-3">
             <label className="block font-medium text-gray-700 mb-2">
               Pilihan Kontribusi (Pilih 3)
             </label>

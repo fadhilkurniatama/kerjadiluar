@@ -50,7 +50,7 @@ const HeroSection: FC = () => {
                 </div>
                 <div className="space-y-2 mt-6 bg-[#a9d6e5] rounded-xl py-4 px-6 text-[#000814] w-max border shadow-sm mx-auto md:mx-0">
                   <div className="w-full text-center font-semibold text-sm lg:text-xl leading-relaxed">
-                    Gabung Grup Pelajar 2024
+                    Gabung Grup WhatsApp & Telegram Pelajar 2024
                   </div>
                   <div className="justify-center items-center flex mt-2 lg:mt-6 md:justify-start gap-x-4 gap-y-2 flex-col md:flex-row">
                     <Link
@@ -58,14 +58,14 @@ const HeroSection: FC = () => {
                       target="_blank"
                       className="flex justify-center items-center bg-[#2a9d8f] py-2 px-4 lg:py-3 lg:px-8 text-xs w-full lg:text-lg rounded-lg font-semibold text-white  text-green-50 hover:bg-[#2a9d8f]/80 transition"
                     >
-                      Whatsapp <FaWhatsapp className="ml-2" />
+                      Kuliah <FaWhatsapp className="ml-2" />
                     </Link>
                     <Link
                       href="https://t.me/+GY8KkO-tDyo3OWI1"
                       target="_blank"
                       className="flex justify-center items-center py-2 px-4 lg:py-3 lg:px-8 text-xs w-full lg:text-lg rounded-lg font-semibold transition bg-[#118ab2] text-white"
                     >
-                      Telegram <FaTelegram className="ml-2" />
+                      Umum <FaTelegram className="ml-2" />
                     </Link>
                     <Link
                       href="https://chat.whatsapp.com/ClcAOufMRidAdfHbolZced"

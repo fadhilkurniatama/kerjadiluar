@@ -70,7 +70,7 @@ export const TitleAdministration: FC = (): ReactElement => {
           ? 'Administrasi kamu sudah disetujui, kamu bisa mengambil bootcamp'
           : 'Administrasi kamu sudah disetujui, silahkan gabung ke grup Telegram dan WhatsApp. Sampai jumpa di kelas!';
       case AdministrationStatus.Rejected:
-        return `Administrasi kamu ditolak. ${details.reason ? `Alasan: ${details.reason}` : 'Silahkan hubungi admin untuk informasi lebih lanjut.'}`;
+        return `Administrasi kamu belum lengkap. ${details.reason ? `Alasan: ${details.reason}` : 'Silahkan hubungi admin untuk informasi lebih lanjut.'}`;
       default:
         return 'Kamu belum mengisi administrasi, silahkan isi administrasi terlebih dahulu.';
     }

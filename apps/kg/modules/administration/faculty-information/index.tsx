@@ -166,7 +166,7 @@ export const FacultyInformation: FC = (): ReactElement => {
                 description="Bergabung dengan kami di WhatsApp."
                 icon={<FaWhatsapp size={32} className="text-green-500" />}
                 buttonText="Gabung"
-                href="https://chat.whatsapp.com/Lj6HdtudxXQA73Y68Mcfrs"
+                href="https://chat.whatsapp.com/KOT3DA2jGAD9i3itYw5bjl"
               />
             </div>
           </div>

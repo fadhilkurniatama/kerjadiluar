@@ -54,7 +54,7 @@ const HeroSection: FC = () => {
                   </div>
                   <div className="justify-center items-center flex mt-2 lg:mt-6 md:justify-start gap-x-4 gap-y-2 flex-col md:flex-row">
                     <Link
-                      href="https://chat.whatsapp.com/Lj6HdtudxXQA73Y68Mcfrs"
+                      href="https://chat.whatsapp.com/KOT3DA2jGAD9i3itYw5bjl"
                       target="_blank"
                       className="flex justify-center items-center bg-[#2a9d8f] py-2 px-4 lg:py-3 lg:px-8 text-xs w-full lg:text-lg rounded-lg font-semibold text-white  text-green-50 hover:bg-[#2a9d8f]/80 transition"
                     >

@@ -11,6 +11,7 @@ class SocketService {
 
   private getURL(endpoint: SocketEndpoint): string {
     const BASE_URL = "https://api.kampusgratis.id/io";
+    // const BASE_URL_LOCAL = "http://localhost:7000/io";
     return `${BASE_URL}/${endpoint}`;
   }
 
@@ -21,8 +22,12 @@ class SocketService {
 
     const URL = this.getURL(endpoint);
 
+    // Get the current URL
+    const currentURL = typeof window !== 'undefined' ? window.location.href : 'unknown';
+
     this.sockets[endpoint] = io(URL, {
       auth: { token },
+      query: { url_origin: currentURL },
       reconnection: true,
       reconnectionAttempts: 5,
       reconnectionDelay: 1000,
@@ -41,6 +46,18 @@ class SocketService {
     });
 
     return this.sockets[endpoint];
+  }
+
+  disconnect(endpoint: SocketEndpoint) {
+    if (this.sockets[endpoint]) {
+      this.sockets[endpoint]?.disconnect();
+      delete this.sockets[endpoint];
+    }
+  }
+
+  reconnect(token: string, endpoint: SocketEndpoint) {
+    this.disconnect(endpoint);
+    return this.connect(token, endpoint);
   }
 
   isConnected(endpoint: SocketEndpoint) {

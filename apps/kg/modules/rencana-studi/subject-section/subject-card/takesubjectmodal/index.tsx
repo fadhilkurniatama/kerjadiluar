@@ -3,10 +3,12 @@ import { Fragment } from 'react';
 import { BsCheckCircleFill } from 'react-icons/bs';
 
 export default function TakeSubjectModal({
+  subjectCategory,
   isOpen,
   closeModal,
   handleClick,
 }: {
+  subjectCategory: string | undefined;
   isOpen: boolean;
   closeModal: () => void;
   handleClick: () => void;
@@ -43,7 +45,7 @@ export default function TakeSubjectModal({
                   as="h3"
                   className="text-lg font-semibold leading-6 text-gray-900 mb-3 mt-2"
                 >
-                  Apakah Anda yakin ingin mengikuti bootcamp ini ?
+                  Apakah Anda yakin ingin mengikuti {subjectCategory === "COLLEGE" ? "Mata Kuliah" : subjectCategory === "BOOTCAMP" ? "Bootcamp" : "Studi"} ini ?
                 </Dialog.Title>
                 <p className="text-sm text-gray-500">
                   Cek kembali pengajuan dengan benar!

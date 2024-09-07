@@ -84,7 +84,7 @@ const OnProgressModule = ({ data }: Props) => {
                     hasImage={true}
                     imgwidth={500}
                     imgheight={500}
-                    imgStyle="rounded-lg md:h-[240px] md:w-full object-cover mx-auto md:mx-0"
+                    imgStyle="rounded-lg md:h-[150px] md:w-full object-cover mx-auto md:mx-0"
                     src={thumbnailImg || OrangBingungIcon}
                     titleStyle={'text-xl font-bold mt-0 text-primary-500'}
                     icon={

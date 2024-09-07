@@ -21,8 +21,11 @@ class SocketService {
 
     const URL = this.getURL(endpoint);
 
+    const currentURL = typeof window !== 'undefined' ? window.location.href : 'unknown';
+
     this.sockets[endpoint] = io(URL, {
       auth: { token },
+      query: { url_origin: currentURL }, 
       reconnection: true,
       reconnectionAttempts: 5,
       reconnectionDelay: 1000,

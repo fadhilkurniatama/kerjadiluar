@@ -4,8 +4,6 @@ import { Tab } from '@headlessui/react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { FC, ReactElement, useEffect, useMemo } from 'react';
 import { useGetMyStudyv2 } from '../../../hooks/mystudy/mystudy-module/hook';
-import FinishModule from './finish';
-import OnProgressModule from './on-progress';
 import SkeletonLoader from './SkeletonLoader';
 import { TabContentMyStudySection } from './tab-content/module';
 
@@ -111,7 +109,7 @@ export const MyStudyModule: FC = (): ReactElement => {
                 {isLoading ? (
                   <SkeletonLoader />
                 ) : (
-                  <FinishModule data={isFinishedData} />
+                  <TabContentMyStudySection data={isFinishedData} />
                 )}
               </Tab.Panel>
             </Tab.Panels>

@@ -21,6 +21,7 @@ export interface DataCard {
   is_taken?: boolean;
   is_available?: boolean;
   start_at?: string;
+  category?: string;
   type?: string;
   slug?: string;
 }
@@ -36,6 +37,7 @@ export const SubjectCard: React.FC<DataCard> = ({
   is_taken,
   is_available,
   start_at,
+  category,
   type,
   slug,
 }) => {
@@ -88,7 +90,7 @@ export const SubjectCard: React.FC<DataCard> = ({
             });
           } else {
             const errorMessage = error.response?.data.message;
-            toast.error(`Error: ${errorMessage}`, {
+            toast.error(`${errorMessage}`, {
               position: 'top-right',
               autoClose: 2000,
               hideProgressBar: false,
@@ -193,6 +195,7 @@ export const SubjectCard: React.FC<DataCard> = ({
             </Button>
           </div>
           <TakeSubjectModal
+            subjectCategory={category}
             handleClick={handleTakeSubject}
             closeModal={() => setIsOpen(!isOpen)}
             isOpen={isOpen}

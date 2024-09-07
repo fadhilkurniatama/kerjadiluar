@@ -9,16 +9,16 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react';
-import { FaClipboardList, FaHome, FaRegUserCircle } from 'react-icons/fa';
+import { FaClipboardList, FaRegUserCircle } from 'react-icons/fa';
 import { FcDocument } from 'react-icons/fc';
 import {
   MdDashboard,
-  MdDashboardCustomize,
   MdLogout,
   MdOutlineDashboardCustomize,
-  MdSchool,
+  MdSchool
 } from 'react-icons/md';
 import { logoutRequest } from '../../../hooks/authentications/request';
 
@@ -27,6 +27,13 @@ import { TBaseLayoutProps } from './types';
 
 import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { Navbar } from '@kampus-gratis/components/molecules';
+import { MobileNavbarState } from 'libs/components/molecules/src/navbar/section/top-nav/dropdown-menu/store';
+import {
+  IoDocumentTextOutline,
+  IoHomeOutline,
+  IoLogInOutline
+} from 'react-icons/io5';
+import { useRecoilState } from 'recoil';
 import { useProfile } from '../../../hooks/profile/hook';
 import { BootcampIcon } from './assets/icons/ic-bootcamp';
 import { ConvertionIcon } from './assets/icons/ic-convertion';
@@ -60,14 +67,6 @@ import MetodeBelajarIcon from './assets/icons/proses/ic-metode';
 import PendaftaranIcon from './assets/icons/proses/ic-pendaftaran';
 import PenyaluranKerjaIcon from './assets/icons/proses/ic-penyaluran';
 import PerbandinganIcon from './assets/icons/proses/ic-perbandingan';
-import {
-  IoDocumentTextOutline,
-  IoHome,
-  IoHomeOutline,
-  IoLogInOutline,
-} from 'react-icons/io5';
-import { useRecoilState } from 'recoil';
-import { MobileNavbarState } from 'libs/components/molecules/src/navbar/section/top-nav/dropdown-menu/store';
 
 // Define a type for navigation items
 type ExtendedNavItem = {
@@ -111,6 +110,8 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
   const [isSocketConnected, setIsSocketConnected] = useState<boolean>(false);
   const [retryCount, setRetryCount] = useState<number>(0);
   const [getMobileNavbar, setMobileNavbar] = useRecoilState(MobileNavbarState);
+  const lastPathRef = useRef<string | null>(null);
+  const isConnectingRef = useRef<boolean>(false);
 
   useEffect(() => {
     if (status === 'authenticated' && session?.user?.token?.access_token) {
@@ -119,54 +120,79 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
   }, [status, session]);
 
   const connectSocket = useCallback(() => {
-    if (accessToken && !socketService.isConnected('inbox')) {
+    if (accessToken && !isSocketConnected && !isConnectingRef.current) {
+      isConnectingRef.current = true;
       console.log('Connecting to socket server...');
       socketService.connect(accessToken, 'inbox');
       setTimeout(() => {
         const isConnected = socketService.isConnected('inbox');
         setIsSocketConnected(isConnected);
+        isConnectingRef.current = false;
         if (!isConnected) {
           console.log('Connection failed. Retrying in 3 seconds...');
           setRetryCount((prevCount) => prevCount + 1);
         } else {
           setRetryCount(0);
+          console.log('Socket connected!');
         }
       }, 1000);
-    } else if (socketService.isConnected('inbox')) {
-      setIsSocketConnected(true);
-      setRetryCount(0);
     }
-  }, [accessToken]);
+  }, [accessToken, isSocketConnected]);
 
   const retryConnection = useCallback(() => {
     if (retryCount < 5) {
-      // Limit to 5 retry attempts
       setTimeout(() => {
-        // console.log(`Retry attempt ${retryCount + 1}`);
         connectSocket();
       }, 3000);
     } else {
       console.log('Max retry attempts reached. Please try again later.');
-      // You might want to show an error message to the user here
     }
   }, [retryCount, connectSocket]);
 
   useEffect(() => {
-    if (accessToken) connectSocket();
-  }, [accessToken, connectSocket]);
+    if (accessToken && !isSocketConnected) connectSocket();
+  }, [accessToken, isSocketConnected, connectSocket]);
 
   useEffect(() => {
-    if (!isSocketConnected) {
+    if (!isSocketConnected && !isConnectingRef.current) {
       retryConnection();
-    } else {
-      console.log('Socket connected!');
     }
   }, [isSocketConnected, retryConnection]);
 
+  // Reconnect socket when location changes
+  useEffect(() => {
+    console.log('Path change effect running');
+    console.log('Current pathname:', pathname);
+    console.log('Last path ref:', lastPathRef.current);
+    console.log('Access token available:', !!accessToken);
+    console.log('Is socket connected:', isSocketConnected);
+    
+    if (pathname !== lastPathRef.current) {
+      console.log('Path changed from', lastPathRef.current || '(initial load)', 'to', pathname);
+      
+      if (accessToken && isSocketConnected) {
+        console.log('Reconnecting socket due to path change');
+        socketService.reconnect(accessToken, 'inbox');
+        setIsSocketConnected(false); // This will trigger the connection process
+      }
+      
+      lastPathRef.current = pathname;
+    }
+  }, [pathname, accessToken, isSocketConnected]);
+
   // on disconnect
-  socketService.onDisconnect(() => {
-    setIsSocketConnected(false);
-  }, 'inbox');
+  useEffect(() => {
+    const handleDisconnect = () => {
+      console.log('Socket disconnected');
+      setIsSocketConnected(false);
+    };
+
+    socketService.onDisconnect(handleDisconnect, 'inbox');
+
+    return () => {
+      socketService.off('disconnect', handleDisconnect, 'inbox');
+    };
+  }, []);
 
   const _pop_up_menu = useMemo(
     () => [

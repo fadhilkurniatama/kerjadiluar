@@ -1,20 +1,16 @@
+import EmptyState from '@kampus-gratis/apps/kg/components/empty-state';
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import Avatar from 'react-avatar';
+import { BsFillPeopleFill } from 'react-icons/bs';
+import { FaArrowRight, FaFlag } from 'react-icons/fa';
+import { FaFolderOpen, FaInbox } from 'react-icons/fa6';
 import {
   TMyStudyV2Item,
   TMyStudyv2Response,
 } from '../../../../types/mystudy-module';
 import { SearchInput } from './search-input';
-import EmptyState from '@kampus-gratis/apps/kg/components/empty-state';
-import Image from 'next/image';
-import {
-  FaFolderOpen,
-  FaHashtag,
-  FaInbox,
-  FaSquareCaretRight,
-} from 'react-icons/fa6';
-import { BsFillPeopleFill } from 'react-icons/bs';
-import { FaArrowRight, FaFlag } from 'react-icons/fa';
-import { useRouter } from 'next/navigation';
 
 export const TabContentMyStudySection = (data: TMyStudyv2Response) => {
   const [filteredData, setFilteredData] = useState(data);
@@ -55,51 +51,68 @@ export const TabContentMyStudySection = (data: TMyStudyv2Response) => {
                         className="rounded-lg w-full h-32 object-cover"
                       />
 
-                      <h1 className="text-lg mt-3 leading-6 font-bold text-primary-500 w-full">
+                      <h1 className="text-lg mt-3 font-bold w-full">
                         {subject.name}
                       </h1>
                       <div className="grid grid-cols-2 gap-2 mt-2">
-                        <div className="text-yellow-500 py-2 justify-center w-full text-sm font-semibold rounded-md flex items-center gap-2 bg-yellow-100">
-                          <FaInbox />
+                        <div className="w-full text-sm font-semibold font-sans rounded-md flex items-center gap-2">
+                          <div className="bg-yellow-100 text-yellow-600 rounded-2xl p-3">
+                            <FaInbox className="" />
+                          </div>
                           {subject.credit} SKS
                         </div>
-                        <div className="text-primary-500 py-2 justify-center w-full text-sm font-semibold rounded-md flex items-center gap-2 bg-primary-100">
-                          <FaFolderOpen />
+                        <div className="w-full text-sm font-semibold font-sans rounded-md flex items-center gap-2">
+                          <div className="bg-primary-100 text-primary-500 rounded-2xl p-3">
+                            <FaFolderOpen />
+                          </div>
                           {subject.session_count} Pertemuan
                         </div>
-                        <div className="text-red-base py-2 justify-center w-full text-sm font-semibold rounded-md flex items-center gap-2 bg-red-100">
-                          <BsFillPeopleFill />
+                        <div className="w-full text-sm font-semibold font-sans rounded-md flex items-center gap-2">
+                          <div className="bg-red-100 text-red-500 rounded-2xl p-3">
+                            <BsFillPeopleFill />
+                          </div>
                           {subject.student_count} Peserta
                         </div>
-                        <div className="text-green-500 py-2 justify-center w-full text-sm font-semibold rounded-md flex items-center gap-2 bg-green-100">
-                          <FaFlag />
-                          {subject.teacher_name}
+                        <div className="w-full text-sm font-semibold font-sans rounded-md flex items-center gap-2">
+                          <div className="bg-green-100 text-green-500 rounded-2xl p-3">
+                            <FaFlag />
+                          </div>
+                          {subject.subject_code}
                         </div>
                       </div>
                     </div>
                     <div className="w-full space-y-2">
-                      <div className=" flex justify-between">
-                        <p className="">Progres</p>
+                      <div className="flex justify-end font-sans">
                         <p className="font-semibold">
                           {subject.progress_percentage || 0}%
                         </p>
                       </div>
                       <div className="w-full">
-                        <div className="flex w-full bg-neutral-350 rounded-full h-2.5">
+                        <div className="relative w-full bg-neutral-350 rounded-full h-2.5">
                           <div
-                            className="bg-green-500 h-2.5 rounded-full"
+                            className="absolute bg-green-500 h-full rounded-full transition-all duration-300 ease-in-out"
                             style={{
                               width: `${subject.progress_percentage}%`,
                             }}
-                          />
+                          ></div>
                         </div>
                       </div>
-                      <div className="flex justify-between">
-                        <div className="mt-2 text-primary-500 text-sm font-mono rounded-lg flex items-center gap-1">
-                          <FaHashtag className="text-primary-500" />
-                          {subject.subject_code
-                            ? subject.subject_code
-                            : '#NoSubject'}
+                      <div className="flex justify-between gap-2">
+                        <div className="mt-2 flex items-center gap-2">
+                          <Avatar
+                            name={subject.teacher_name}
+                            size="40"
+                            round={true}
+                            color="#000"
+                          />
+                          <div className="flex flex-col">
+                            <span className="text-sm font-semibold">
+                              {subject.teacher_name}
+                            </span>
+                            <span className="text-xs text-neutral-500">
+                              Pengajar
+                            </span>
+                          </div>
                         </div>
                         <button
                           className="text-white bg-primary-500 text-sm font-semibold flex items-center gap-1 px-4 py-2 rounded-lg mt-2"

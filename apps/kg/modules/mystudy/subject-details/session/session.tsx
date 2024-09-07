@@ -26,7 +26,7 @@ export const SessionSection: FC<{
 }> = ({ session, index, subjectSession }): ReactElement => {
   const [isOpen, setIsOpen] = useState('');
   const pathname = usePathname();
-  
+
   function isProgressFinished(status: string) {
     let isFinished = '';
     session.progress.map((progress) => {
@@ -96,6 +96,13 @@ export const SessionSection: FC<{
 
   const dataModule = [
     {
+      title: 'Jurnal',
+      type: 'MODULE',
+      icon: <IoDocumentText className="text-blue-500 text-xl" />,
+      link: ``,
+      subItemKey: 'modules',
+    },
+    {
       title: 'Modul',
       type: 'MODULE',
       icon: <IoDocumentText className="text-blue-500 text-xl" />,
@@ -110,7 +117,14 @@ export const SessionSection: FC<{
       subItemKey: 'quizzes',
     },
     {
-      title: 'Tugas',
+      title: 'Tugas Individu',
+      type: 'ASSIGNMENT',
+      icon: <FaClipboardList className="text-red-500 text-xl" />,
+      link: ``,
+      subItemKey: 'assignments',
+    },
+    {
+      title: 'Tugas Kelompok',
       type: 'ASSIGNMENT',
       icon: <FaClipboardList className="text-red-500 text-xl" />,
       link: ``,
@@ -127,6 +141,18 @@ export const SessionSection: FC<{
       type: 'ASSESSMENT',
       icon: <FaUserEdit className="text-teal-500 text-xl" />,
       link: `${pathname}/penilaian-pengajar/${session.id}`,
+    },
+    {
+      title: 'Diskusi Kuliah',
+      type: 'DISSCUSSION',
+      icon: <IoChatboxEllipses className="text-green-500 text-xl" />,
+      link: `${pathname}/diskusi/${session.id}`,
+    },
+    {
+      title: 'Live Mentoring',
+      type: 'LIVE_MENTORING',
+      icon: <MdMonitor className="text-blue-500 text-xl" />,
+      link: `${pathname}/live-mentoring/${session.id}`,
     },
   ];
 

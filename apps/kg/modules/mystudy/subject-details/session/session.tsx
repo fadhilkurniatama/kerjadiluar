@@ -96,13 +96,6 @@ export const SessionSection: FC<{
 
   const dataModule = [
     {
-      title: 'Jurnal',
-      type: 'MODULE',
-      icon: <IoDocumentText className="text-blue-500 text-xl" />,
-      link: ``,
-      subItemKey: 'modules',
-    },
-    {
       title: 'Modul',
       type: 'MODULE',
       icon: <IoDocumentText className="text-blue-500 text-xl" />,
@@ -118,13 +111,6 @@ export const SessionSection: FC<{
     },
     {
       title: 'Tugas Individu',
-      type: 'ASSIGNMENT',
-      icon: <FaClipboardList className="text-red-500 text-xl" />,
-      link: ``,
-      subItemKey: 'assignments',
-    },
-    {
-      title: 'Tugas Kelompok',
       type: 'ASSIGNMENT',
       icon: <FaClipboardList className="text-red-500 text-xl" />,
       link: ``,

@@ -1,176 +1,156 @@
 'use client';
 
-import {
-  BreadCrumb,
-  Button,
-  LoadingSpinner,
-} from '@kampus-gratis/components/atoms';
-import { useQueryClient } from '@tanstack/react-query';
+import { BreadCrumb, LoadingSpinner } from '@kampus-gratis/components/atoms';
+import { Button } from '@nextui-org/react';
 import EmptyState from 'apps/kg/components/empty-state';
 import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
-import Link from 'next/link';
-import { useParams, useRouter } from 'next/navigation';
-import { Fragment, ReactElement, useEffect, useMemo, useState } from 'react';
+import { useParams } from 'next/navigation';
+import { FC, Fragment, ReactElement, useEffect, useMemo, useState } from 'react';
 import { BsFillPlayCircleFill } from 'react-icons/bs';
-import { FaCheckCircle } from 'react-icons/fa';
+import { FaCheckCircle, FaEye } from 'react-icons/fa';
 import { IoDocumentText } from 'react-icons/io5';
-import YouTube, { YouTubePlayer, YouTubeProps } from 'react-youtube';
+import YouTube from 'react-youtube';
 import {
   useGetModuleContentById,
   usePopupConfirmModul,
   useWatchedVideoSubmitById,
 } from '../../../../hooks/mystudy/module/hook';
-import {
-  TModuleContentItem,
-  TModuleVideo,
-} from '../../../../types/module-content';
+import { TModuleContentItem } from '../../../../types/module-content';
 import { ModuleButton } from '../components/button';
 import { ModulePopup } from './pop-up';
 
-export const ModuleContentModule = (): ReactElement => {
-  const { subjectId, sessionId, moduleId } = useParams();
-  const { data, isLoading } = useGetModuleContentById(
-    subjectId as string,
-    sessionId as string,
-    moduleId as string
-  );
+interface ContentItem {
+  id: string;
+  title: string;
+  description?: string;
+  url?: string;
+  document_file?: string;
+  article_file?: string;
+}
+
+type ContentType = 'video' | 'document' | 'journal' | 'article';
+
+interface ActiveContent {
+  type: ContentType;
+  item: ContentItem;
+}
+
+export const ModuleContentModule: FC = (): ReactElement => {
+  const { subjectId, sessionId, moduleId } = useParams<{ subjectId: string; sessionId: string; moduleId: string }>();
+  const { data, isLoading } = useGetModuleContentById(subjectId, sessionId, moduleId);
   const { setPopupStatus } = usePopupConfirmModul();
   const { mutate } = useWatchedVideoSubmitById();
   const dataModuleContents: TModuleContentItem = useMemo(
     () => data?.data.module as TModuleContentItem,
     [data]
   );
-  const queryClient = useQueryClient();
-  const router = useRouter();
 
-  const idVideoGroup = useMemo(() => {
-    return dataModuleContents?.videos.map((video, i) => {
-      return {
-        id: video?.id,
-        title: video?.title,
-        description: video?.description,
-        duration_in_seconds: video?.duration_in_seconds,
-        is_video_seen: video?.is_video_seen,
-        module_id: video?.module_id,
-        url: video?.url.match(
-          /(?<=v=|v\/|vi\/|vi=|youtu\.be\/|\/v\/|\/embed\/|\/shorts\/|\/youtu.be\/|\/v=|\/e\/|\/u\/\w\/|\/embed\/|\/v\/|\/watch\?v=|youtube.com\/watch\?v=|youtu.be\/)([^#&?\n]*)/
-        )?.[0] as string,
-      };
-    });
-  }, [dataModuleContents]);
-
-  const [isExecuted, setIsExecuted] = useState(false);
-  const [videoItem, setVideoItem] = useState<TModuleVideo>({
-    id: '',
-    title: '',
-    description: '',
-    duration_in_seconds: 0,
-    is_video_seen: false,
-    module_id: '',
-    url: '',
-  });
+  const [activeContent, setActiveContent] = useState<ActiveContent | null>(null);
 
   useEffect(() => {
-    if (!isExecuted && idVideoGroup && idVideoGroup.length > 0) {
-      setVideoItem(idVideoGroup[0]);
-      setIsExecuted(true);
-    }
-  }, [idVideoGroup, isExecuted]);
-
-  function handleSidebarVideosClicked(val: TModuleVideo) {
-    setVideoItem(val);
-  }
-
-  const onPlayerReady: YouTubeProps['onReady'] = (event: any) => {
-    event.target.pauseVideo();
-  };
-  const onPlayerStateChange = (event: {
-    target: YouTubePlayer;
-    data: number;
-  }): void => {
-    if (event.data === YouTube.PlayerState.ENDED) {
-      mutate(videoItem.id, {
-        onSuccess: () => {
-          queryClient.invalidateQueries(['module-content-get']);
-        },
-      });
-
-      const index = idVideoGroup?.findIndex(
-        (video) => video.id === videoItem.id
-      );
-      if (index !== -1) {
-        if (index + 1 < idVideoGroup?.length) {
-          setVideoItem({
-            id: idVideoGroup[index + 1].id,
-            title: idVideoGroup[index + 1].title,
-            description: idVideoGroup[index + 1].description,
-            duration_in_seconds: idVideoGroup[index + 1].duration_in_seconds,
-            is_video_seen: idVideoGroup[index + 1].is_video_seen,
-            module_id: idVideoGroup[index + 1].module_id,
-            url: idVideoGroup[index + 1].url,
-          });
-        }
+    if (dataModuleContents) {
+      if (dataModuleContents.videos && dataModuleContents.videos.length > 0) {
+        setActiveContent({ type: 'video', item: dataModuleContents.videos[0] });
+      } else if (dataModuleContents.documents && dataModuleContents.documents.length > 0) {
+        setActiveContent({ type: 'document', item: dataModuleContents.documents[0] });
+      } else if (dataModuleContents.journals && dataModuleContents.journals.length > 0) {
+        setActiveContent({ type: 'journal', item: dataModuleContents.journals[0] });
+      } else if (dataModuleContents.articles && dataModuleContents.articles.length > 0) {
+        setActiveContent({ type: 'article', item: dataModuleContents.articles[0] });
       }
     }
+  }, [dataModuleContents]);
+
+  const handleDownload = (url: string, filename: string) => {
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
 
-  const opts: YouTubeProps['opts'] = {
-    height: '300',
-    width: '800',
-    playerVars: {
-      autoplay: 1,
-    },
+  const renderMainContent = (): ReactElement => {
+    if (!activeContent) return <EmptyState text="Tidak ada konten tersedia" />;
+
+    switch (activeContent.type) {
+      case 'video':
+        return (
+          <YouTube
+            videoId={activeContent.item.url?.match(/(?<=v=|v\/|vi\/|vi=|youtu\.be\/|\/v\/|\/embed\/|\/shorts\/|\/youtu.be\/|\/v=|\/e\/|\/u\/\w\/|\/embed\/|\/v\/|\/watch\?v=|youtube.com\/watch\?v=|youtu.be\/)([^#&?\n]*)/)?.[0]}
+            opts={{
+              height: '300',
+              width: '800',
+              playerVars: { autoplay: 1 },
+            }}
+            onReady={(event: any) => event.target.pauseVideo()}
+            onStateChange={(event: any) => {
+              if (event.data === YouTube.PlayerState.ENDED) {
+                mutate(activeContent.item.id);
+              }
+            }}
+            iframeClassName="xl:w-[728px] md:w-[728px] xl:h-[398px] lg:h-[508px] w-[350px] h-[240px]"
+          />
+        );
+      case 'document':
+      case 'journal':
+      case 'article':
+        return (
+          <div className="relative">
+            <iframe 
+              src={activeContent.item.url || activeContent.item.document_file || activeContent.item.article_file} 
+              className="xl:w-[728px] md:w-[728px] xl:h-[398px] lg:h-[508px] w-[350px] h-[240px] border rounded"
+            />
+            {activeContent.type === 'journal' && (
+              <Button
+                onClick={() => handleDownload(activeContent.item.url || '', `${activeContent.item.title}.pdf`)}
+                className="absolute top-2 right-2 bg-blue-base text-white px-3 py-2 rounded-md flex items-center gap-2"
+              >
+                <FaEye />
+                Lihat Jurnal
+              </Button>
+            )}
+          </div>
+        );
+    }
   };
-
-  const moduleContentBreadcrumb = [
-    ...StudiKuBreadCumbs,
-    {
-      name: data?.data.detail.subject_name,
-      link: `/studi-ku/${subjectId}`,
-    },
-    {
-      name: dataModuleContents?.title,
-      link: `/studi-ku/${subjectId}/session/${sessionId}/${moduleId}`,
-    },
-  ];
-
-  const dataSubjectDetails = data?.data.detail;
 
   useEffect(() => {
-    if (dataSubjectDetails?.subject_name != undefined)
-      document.title = `Modul ${dataModuleContents.title} - Pertemuan ${dataSubjectDetails.session_no} - ${dataSubjectDetails?.subject_name} | Kampus Gratis`;
+    if (data?.data.detail?.subject_name) {
+      document.title = `Modul ${dataModuleContents.title} - Pertemuan ${data.data.detail.session_no} - ${data.data.detail.subject_name} | Kampus Gratis`;
 
-    if (
-      typeof window !== 'undefined' &&
-      dataSubjectDetails?.subject_name != undefined
-    ) {
-      window.gtag('config', 'G-YWYY60L1FX', {
-        page_title: `Modul ${dataModuleContents.title} - Pertemuan ${dataSubjectDetails.session_no} - ${dataSubjectDetails?.subject_name} | Kampus Gratis`,
-        page_location: window.location.href,
-        page_path: window.location.pathname,
-      });
+      if (typeof window !== 'undefined') {
+        window.gtag('config', 'G-YWYY60L1FX', {
+          page_title: `Modul ${dataModuleContents.title} - Pertemuan ${data.data.detail.session_no} - ${data.data.detail.subject_name} | Kampus Gratis`,
+          page_location: window.location.href,
+          page_path: window.location.pathname,
+        });
+      }
     }
-  }, [dataSubjectDetails, dataModuleContents]);
+  }, [data?.data.detail, dataModuleContents]);
 
   if (isLoading) return <LoadingSpinner />;
+  if (!data?.data) return <EmptyState text="Oops! Konten modul ini belum tersedia." />;
 
-  if (!data?.data)
-    return <EmptyState text="Oops! Konten modul ini belum tersedia." />;
-
-  const hasModules =
-    dataModuleContents?.videos ||
-    (dataModuleContents?.videos.length > 0 && dataModuleContents?.articles) ||
-    (dataModuleContents?.articles.length > 0 &&
-      dataModuleContents?.documents) ||
-    (dataModuleContents?.documents.length > 0 &&
-      dataModuleContents?.journals) ||
-    dataModuleContents?.journals.length > 0;
+  const hasModules = ['videos', 'documents', 'journals', 'articles'].some(
+    (type) => dataModuleContents[type as keyof TModuleContentItem] && (dataModuleContents[type as keyof TModuleContentItem] as any[]).length > 0
+  );
 
   return (
     <Fragment>
       <BreadCrumb
         className="px-5"
-        items={moduleContentBreadcrumb}
+        items={[
+          ...StudiKuBreadCumbs,
+          {
+            name: data?.data.detail.subject_name,
+            link: `/studi-ku/${subjectId}`,
+          },
+          {
+            name: dataModuleContents?.title,
+            link: `/studi-ku/${subjectId}/session/${sessionId}/${moduleId}`,
+          },
+        ]}
         bgColor="bg-white"
       />
       <ModulePopup moduleId={dataModuleContents?.id as string} />
@@ -182,207 +162,59 @@ export const ModuleContentModule = (): ReactElement => {
           <div className="flex xl:flex-row flex-col w-full h-full gap-8 xl:gap-16">
             <section className="flex w-full">
               <div className="flex flex-col w-full h-auto gap-4 justify-center items-center">
-                {dataModuleContents?.videos &&
-                dataModuleContents?.videos.length > 0 &&
-                videoItem ? (
-                  <YouTube
-                    videoId={videoItem?.url}
-                    opts={opts}
-                    onReady={onPlayerReady}
-                    onStateChange={onPlayerStateChange}
-                    iframeClassName="xl:w-[728px] md:w-[728px] xl:h-[398px] lg:h-[508px] w-[350px] h-[240px]"
-                  />
-                ) : (
-                  <>
-                    <div className="md:hidden flex items-center justify-center w-full h-[240px] bg-gray-100 rounded-lg">
-                      <p className="text-gray-500">Tidak ada video</p>
-                    </div>
-                    <div className="hidden md:block">
-                      <EmptyState text="Tidak ada video" />
-                    </div>
-                  </>
-                )}
+                {renderMainContent()}
                 <div className="shadow-lg rounded-lg p-5 lg:p-10 w-full h-full mt-3 md:mt-6 lg:mt-0 flex flex-col justify-between">
-                  <div className="">
-                    <h1 className="font-bold text-xl">{videoItem?.title}</h1>
+                  <div>
+                    <h1 className="font-bold text-xl">{activeContent?.item.title}</h1>
                     <div className="w-full border-t rounded-lg border-gray-300 my-4"></div>
                     <p className="text-gray-500">
-                      {!videoItem?.description || videoItem?.description === '-'
+                      {!activeContent?.item.description || activeContent?.item.description === '-'
                         ? 'Tidak ada deskripsi'
-                        : videoItem?.description}
+                        : activeContent?.item.description}
                     </p>
                   </div>
-                  {/* <div className="w-full flex justify-between mt-6">
-                    <Link
-                      href={`/studi-ku/${subjectId}/session/${sessionId}`}
-                      className="text-blue-500 hover:text-blue-500/80 cursor-pointer flex items-center gap-x-2 underline"
-                    >
-                      <FaArrowLeft />
-                      Kembali
-                    </Link>
-                    <button
-                      className={`text-white px-4 py-2 rounded-md shadow-sm text-sm ${
-                        hasModules ? 'bg-blue-base' : 'bg-gray-300'
-                      }`}
-                      onClick={() => {
-                        dataModuleContents?.status === 'FINISHED'
-                          ? router.push(`/studi-ku/${subjectId}`)
-                          : toast.error('Selesaikan modul terlebih dahulu');
-                      }}
-                      disabled={!hasModules}
-                    >
-                      Lanjutkan Ke Kuis
-                    </button>
-                  </div> */}
                 </div>
               </div>
             </section>
             <section className="flex flex-col w-full shadow-lg rounded-lg p-6 justify-between">
               <div className="flex flex-col w-full">
-                <section className="flex flex-col">
-                  <h1 className="font-bold text-xl">Video</h1>
-                  <div className="overflow-auto max-h-[300px]">
-                    <div className="flex flex-col gap-y-2 pt-6">
-                      {Array.isArray(idVideoGroup) &&
-                      idVideoGroup.length > 0 ? (
-                        idVideoGroup.map((video, index) => (
-                          <button
+                {[
+                  { type: 'videos', title: 'Video' },
+                  { type: 'documents', title: 'Dokumen' },
+                  { type: 'journals', title: 'Jurnal' },
+                  { type: 'articles', title: 'Artikel' }
+                ].map(({ type, title }) => (
+                  <Fragment key={type}>
+                    <h1 className="font-bold text-xl">{title}</h1>
+                    <div className="flex flex-col gap-y-2 pt-2 mb-4">
+                      {dataModuleContents[type as keyof TModuleContentItem] && 
+                       (dataModuleContents[type as keyof TModuleContentItem] as any[]).length > 0 ? (
+                        (dataModuleContents[type as keyof TModuleContentItem] as any[]).map((item: ContentItem, index: number) => (
+                          <Button
                             key={index}
-                            onClick={() =>
-                              handleSidebarVideosClicked({
-                                id: video.id,
-                                title: video.title,
-                                description: video.description,
-                                duration_in_seconds: video.duration_in_seconds,
-                                is_video_seen: video.is_video_seen,
-                                module_id: video.module_id,
-                                url: video.url,
-                              })
-                            }
-                            className={`w-full py-2 px-3 rounded-md shadow-sm text-start
-                            ${
-                              video.id === videoItem?.id
+                            type="button"
+                            onClick={() => setActiveContent({ type: type.slice(0, -1) as ContentType, item })}
+                            className={`flex items-center gap-x-2 w-full py-2 px-3 rounded-md shadow-sm text-start
+                              ${activeContent?.item.id === item.id
                                 ? 'bg-blue-base text-white'
-                                : video.is_video_seen
-                                ? 'border border-green-300 bg-green-100 text-green-700'
-                                : 'bg-white text-gray-400 hover:bg-gray-100 hover:text-gray-500 border border-gray-100'
-                            }
-                          `}
+                                : 'text-gray-400 hover:bg-gray-100 hover:text-gray-500 border border-gray-100'
+                              }`}
                           >
-                            <div className="flex items-center gap-x-3">
-                              <BsFillPlayCircleFill
-                                size={36}
-                                className="text-success-base py-1"
-                              />
-                              <p className="text-sm">
-                                {video.title ||
-                                  `${dataModuleContents?.title} ${index + 1}`}
-                              </p>
-                            </div>
-                          </button>
+                            {type === 'videos' ? (
+                              <BsFillPlayCircleFill size={36} className="text-success-base py-1" />
+                            ) : (
+                              <IoDocumentText size={36} className="text-red-base py-1" />
+                            )}
+                            <p className="text-sm">{item.title}</p>
+                          </Button>
                         ))
                       ) : (
-                        <p className="text-gray-500">Tidak ada video</p>
+                        <p className="text-gray-500">Tidak ada {title.toLowerCase()}</p>
                       )}
                     </div>
-                  </div>
-                </section>
-                <div className="w-full border-t rounded-lg border-gray-300 mt-6 mb-4"></div>
-                <section className="flex flex-col">
-                  <h1 className="font-bold text-xl">Dokumen</h1>
-                  <div className="flex flex-col pt-2">
-                    {dataModuleContents?.documents &&
-                    dataModuleContents?.documents.length > 0 ? (
-                      <>
-                        {dataModuleContents?.documents.map((doc, i) => (
-                          <Link
-                            href={doc?.document_file}
-                            target="_blank"
-                            key={i}
-                          >
-                            <Button
-                              key={i}
-                              type="button"
-                              className="flex items-center text-gray-400 gap-x-2 w-full py-2 px-3 rounded-md shadow-sm border border-gray-100 hover:bg-gray-100 hover:text-gray-500 text-start"
-                            >
-                              <IoDocumentText
-                                size={36}
-                                className="text-red-base py-1"
-                              />
-                              <p className="text-sm">{doc?.title}</p>
-                            </Button>
-                          </Link>
-                        ))}
-                      </>
-                    ) : (
-                      <p className="text-gray-500">Tidak ada dokumen</p>
-                    )}
-                  </div>
-                </section>
-                <div className="w-full border-t rounded-lg border-gray-300 mt-6 mb-4"></div>
-                <section className="flex flex-col">
-                  <h1 className="font-bold text-xl">Jurnal</h1>
-                  <div className="flex flex-col pt-2">
-                    {dataModuleContents?.journals &&
-                    dataModuleContents?.journals.length > 0 ? (
-                      <>
-                        {dataModuleContents?.journals.map((journal, i) => (
-                          <Link
-                            href={journal?.journal_file}
-                            target="_blank"
-                            key={i}
-                          >
-                            <Button
-                              key={i}
-                              type="button"
-                              className="flex items-center text-gray-400 gap-x-2 w-full py-2 px-3 rounded-md shadow-sm border border-gray-100 hover:bg-gray-100 hover:text-gray-500 text-start"
-                            >
-                              <IoDocumentText
-                                size={36}
-                                className="text-red-base py-1"
-                              />
-                              <p className="text-sm">{journal?.title}</p>
-                            </Button>
-                          </Link>
-                        ))}
-                      </>
-                    ) : (
-                      <p className="text-gray-500">Tidak ada jurnal</p>
-                    )}
-                  </div>
-                </section>
-                <div className="w-full border-t rounded-lg border-gray-300 mt-6 mb-4"></div>
-                <section className="flex flex-col">
-                  <h1 className="font-bold text-xl">Artikel</h1>
-                  <div className="flex flex-col pt-2">
-                    {dataModuleContents?.articles &&
-                    dataModuleContents?.articles.length > 0 ? (
-                      <>
-                        {dataModuleContents?.articles.map((article, i) => (
-                          <Link
-                            href={article?.article_file}
-                            target="_blank"
-                            key={i}
-                          >
-                            <Button
-                              key={i}
-                              type="button"
-                              className="flex items-center text-gray-400 gap-x-2 w-full py-2 px-3 rounded-md shadow-sm border border-gray-100 hover:bg-gray-100 hover:text-gray-500 text-start"
-                            >
-                              <IoDocumentText
-                                size={36}
-                                className="text-red-base py-1"
-                              />
-                              <p className="text-sm">{article?.title}</p>
-                            </Button>
-                          </Link>
-                        ))}
-                      </>
-                    ) : (
-                      <p className="text-gray-500">Tidak ada artikel</p>
-                    )}
-                  </div>
-                </section>
+                    <div className="w-full border-t rounded-lg border-gray-300 mb-4"></div>
+                  </Fragment>
+                ))}
               </div>
               <div className="w-fit lg:mt-16 md:mt-10 mt-7 mb-5 mx-auto">
                 {hasModules ? (

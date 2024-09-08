@@ -122,18 +122,15 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
   const connectSocket = useCallback(() => {
     if (accessToken && !isSocketConnected && !isConnectingRef.current) {
       isConnectingRef.current = true;
-      console.log('Connecting to socket server...');
       socketService.connect(accessToken, 'inbox');
       setTimeout(() => {
         const isConnected = socketService.isConnected('inbox');
         setIsSocketConnected(isConnected);
         isConnectingRef.current = false;
         if (!isConnected) {
-          console.log('Connection failed. Retrying in 3 seconds...');
           setRetryCount((prevCount) => prevCount + 1);
         } else {
           setRetryCount(0);
-          console.log('Socket connected!');
         }
       }, 1000);
     }
@@ -144,9 +141,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
       setTimeout(() => {
         connectSocket();
       }, 3000);
-    } else {
-      console.log('Max retry attempts reached. Please try again later.');
-    }
+    } 
   }, [retryCount, connectSocket]);
 
   useEffect(() => {
@@ -161,17 +156,8 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
 
   // Reconnect socket when location changes
   useEffect(() => {
-    console.log('Path change effect running');
-    console.log('Current pathname:', pathname);
-    console.log('Last path ref:', lastPathRef.current);
-    console.log('Access token available:', !!accessToken);
-    console.log('Is socket connected:', isSocketConnected);
-    
     if (pathname !== lastPathRef.current) {
-      console.log('Path changed from', lastPathRef.current || '(initial load)', 'to', pathname);
-      
       if (accessToken && isSocketConnected) {
-        console.log('Reconnecting socket due to path change');
         socketService.reconnect(accessToken, 'inbox');
         setIsSocketConnected(false); // This will trigger the connection process
       }
@@ -183,7 +169,6 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
   // on disconnect
   useEffect(() => {
     const handleDisconnect = () => {
-      console.log('Socket disconnected');
       setIsSocketConnected(false);
     };
 

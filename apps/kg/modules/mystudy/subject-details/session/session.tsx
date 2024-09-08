@@ -67,13 +67,17 @@ export const SessionSection: FC<{
     return foundProgress ? foundProgress.status : 'NOT_FOUND';
   }
 
+  const isSessionLocked = () => {
+    return session.is_locked || (session.start_at && !isSessionStarted());
+  };
+
   const handleOnClick = () => {
-    if (session.is_locked) {
+    if (isSessionLocked()) {
       toast.dismiss();
       const lastOnGoingSession = subjectSession
         .slice(0, index)
         .reverse()
-        .find((session) => !session.is_locked);
+        .find((session) => !isSessionLocked());
       if (lastOnGoingSession) {
         const lastOnGoingContent = dataModule.find(
           (item) =>
@@ -145,16 +149,14 @@ export const SessionSection: FC<{
   return (
     <div className="bg-white rounded-lg shadow-md overflow-hidden">
       <button
-        onClick={() => handleOnClick()}
+        onClick={handleOnClick}
         className={`w-full px-6 py-4 text-white text-left font-semibold flex justify-between items-center ${
-          session.is_locked || !isSessionStarted()
-            ? 'bg-gray-500'
-            : 'bg-primary-500'
+          isSessionLocked() ? 'bg-gray-500' : 'bg-primary-500'
         }`}
       >
         <span>
           {index + 1}. {session.title}
-          {session.is_locked && session.start_at
+          {session.start_at && isSessionLocked()
             ? ` - ${new Date(session.start_at).toLocaleDateString('id-ID', {
                 year: 'numeric',
                 month: 'short',
@@ -162,11 +164,11 @@ export const SessionSection: FC<{
               })}`
             : ''}
         </span>
-        {session.is_locked || !isSessionStarted() ? (
+        {isSessionLocked() ? (
           <Image
             src={imgLockIcon}
             alt=""
-            className={`relative ${isOpen ? 'rotate-180' : ''}`}
+            className="relative"
           />
         ) : (
           <MdArrowDropDown
@@ -175,7 +177,7 @@ export const SessionSection: FC<{
         )}
       </button>
 
-      {isOpen === `Accordion-${session.no}` && (
+      {isOpen === `Accordion-${session.no}` && !isSessionLocked() && (
         <div className="p-4 pb-0">
           {dataModule.map((item, moduleIndex) => {
             const progressItem = session.progress.find(

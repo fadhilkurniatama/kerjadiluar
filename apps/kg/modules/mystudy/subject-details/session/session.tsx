@@ -185,6 +185,7 @@ export const SessionSection: FC<{
             );
             const isLocked = isProgressFinished(item.type) === 'LOCKED';
             const hasSubItems = item.subItemKey && progressItem && progressItem[item.subItemKey] && progressItem[item.subItemKey].length > 0;
+            const shouldShowLock = isLocked || (!hasSubItems && ['MODULE', 'QUIZ', 'ASSIGNMENT'].includes(item.type));
 
             return (
               <div key={moduleIndex} className="mb-4 last:mb-0">
@@ -195,19 +196,13 @@ export const SessionSection: FC<{
                 >
                   <div className="flex items-center gap-4">
                     {item.icon}
-                    {isLocked || !item.link || !hasSubItems ? (
-                      <span
-                        className={`font-medium ${
-                          isLocked || !item.link || !hasSubItems
-                            ? 'text-gray-400 cursor-default'
-                            : 'text-gray-800'
-                        }`}
-                      >
+                    {shouldShowLock ? (
+                      <span className="font-medium text-gray-400 cursor-default">
                         {item.title}
                       </span>
                     ) : (
                       <Link
-                        href={item.link}
+                        href={item.link || '#'}
                         className={`font-medium text-gray-800 hover:underline`}
                       >
                         {item.title}
@@ -215,7 +210,7 @@ export const SessionSection: FC<{
                     )}
                   </div>
                   <div>
-                    {isLocked ? (
+                    {shouldShowLock ? (
                       <IoIosLock className="text-gray-400" size={24} />
                     ) : item.type === 'ASSESSMENT' ||
                       (item.type === 'REFLECTION' &&
@@ -227,14 +222,12 @@ export const SessionSection: FC<{
                     ) : null}
                   </div>
                 </div>
-                {progressItem &&
-                  item.subItemKey &&
-                  progressItem[item.subItemKey] && (
-                    <div className="ml-6 pl-2 border-b border-gray-200">
-                      {progressItem[item.subItemKey].map(
-                        (subItem: any, subIndex: number) => (
-                          <div
-                            key={subIndex}
+                {hasSubItems && (
+                  <div className="ml-6 pl-2 border-b border-gray-200">
+                    {progressItem[item.subItemKey].map(
+                      (subItem: any, subIndex: number) => (
+                        <div
+                          key={subIndex}
                             className="flex justify-between items-center py-4 border-b border-gray-100 last:border-b-0"
                           >
                             <div className="flex items-center gap-2">

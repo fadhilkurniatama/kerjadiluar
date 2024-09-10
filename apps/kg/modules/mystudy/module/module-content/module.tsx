@@ -23,6 +23,7 @@ interface ContentItem {
   id: string;
   title: string;
   description?: string;
+  content?: string;
   url?: string;
   document_file?: string;
   article_file?: string;
@@ -167,11 +168,13 @@ export const ModuleContentModule: FC = (): ReactElement => {
                   <div>
                     <h1 className="font-bold text-xl">{activeContent?.item.title}</h1>
                     <div className="w-full border-t rounded-lg border-gray-300 my-4"></div>
-                    <p className="text-gray-500">
-                      {!activeContent?.item.description || activeContent?.item.description === '-'
-                        ? 'Tidak ada deskripsi'
-                        : activeContent?.item.description}
-                    </p>
+                    <p className="text-gray-500"
+                      dangerouslySetInnerHTML={
+                        activeContent?.item.content
+                          ? { __html: activeContent.item.content }
+                          : { __html: activeContent?.item.description || '' }
+                      }
+                    ></p>
                   </div>
                 </div>
               </div>

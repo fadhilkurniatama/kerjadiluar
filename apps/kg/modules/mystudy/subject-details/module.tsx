@@ -32,7 +32,7 @@ const TipsAndTutorials: FC = () => {
             />
             <TipItem 
               icon={<FaClipboardCheck size={18} />} 
-              text="Selesaikan modul, kuis dan tugas untuk melacak progress belajar kamu"
+              text="Selesaikan modul, kuis dan tugas untuk meningkatkan progress belajar kamu"
             />
             <TipItem 
               icon={<FaComments size={18} />} 

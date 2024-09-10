@@ -1,194 +1,148 @@
 'use client';
 
+import React, { useEffect } from 'react';
 import EmptyState from '@kampus-gratis/apps/kg/components/empty-state';
 import { BreadCrumb, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useParams, usePathname } from 'next/navigation';
-import { FaArrowLeft } from 'react-icons/fa6';
+import { FaArrowLeft, FaClock, FaQuestionCircle, FaRedo, FaTrophy } from 'react-icons/fa';
 import { useGetQuizDescById } from '../../../../hooks/mystudy/quiz/hook';
-import { TQuizDescItem } from '../../../../types/quiz';
-import { useEffect } from 'react';
+
+const QuizInfoCard = ({ icon, title, value }: {
+  icon: React.ReactNode;
+  title: string;
+  value: string | number;
+}) => (
+  <div className="bg-white p-3 sm:p-4 rounded-lg shadow-md flex items-center space-x-3">
+    <div className="text-primary-500 text-xl">{icon}</div>
+    <div>
+      <h3 className="font-semibold text-gray-700 text-xs sm:text-sm">{title}</h3>
+      <p className="text-sm sm:text-base font-bold text-primary-500">{value}</p>
+    </div>
+  </div>
+);
+
+const formatDuration = (minutes: number): string => {
+  const hours = Math.floor(minutes / 60);
+  const remainingMinutes = minutes % 60;
+  const remainingSeconds = minutes * 60 % 60;
+  if (hours > 0) {
+    return `${hours} jam ${remainingMinutes} menit`;
+  }
+  return `${remainingMinutes.toFixed(0)} menit ${remainingSeconds.toFixed(0)} detik`;
+};
+
+const formatNumber = (num: number | string | undefined): string => {
+  if (num === undefined || num === null) return 'Tidak tersedia';
+  const parsedNum = typeof num === 'string' ? parseFloat(num) : num;
+  if (isNaN(parsedNum)) return 'Tidak tersedia';
+  return Number.isInteger(parsedNum) ? parsedNum.toString() : parsedNum.toFixed(2);
+};
 
 export const QuizDetailModule = () => {
   const { subjectId, sessionId, quizId } = useParams();
-  const { data, isLoading } = useGetQuizDescById(
-    subjectId as string,
-    sessionId as string,
-    quizId as string
-  );
+  const { data, isLoading } = useGetQuizDescById(subjectId?.toString() || '', sessionId?.toString() || '', quizId?.toString() || '');
   const pathname = usePathname();
-  const quizDesc: TQuizDescItem = data?.data?.quiz;
+  const quizDesc = data?.data?.quiz;
+
+  useEffect(() => {
+    if (data?.data?.subject?.name && quizDesc?.title) {
+      document.title = `Kuis ${quizDesc.title} Pertemuan ${data.data.session.session_no} - ${data.data.subject.name} | Kampus Gratis`;
+      
+      if (typeof window !== 'undefined') {
+        window.gtag('config', 'G-YWYY60L1FX', {
+          page_title: document.title,
+          page_location: window.location.href,
+          page_path: window.location.pathname,
+        });
+      }
+    }
+  }, [data, quizDesc]);
+
+  if (isLoading) return <LoadingSpinner />;
+  if (!data || !quizDesc) return <EmptyState text="Oops! Kuis tidak ditemukan" />;
 
   const detailQuizBreadcrumbs = [
     ...StudiKuBreadCumbs,
-    {
-      name: data?.data.subject.name,
-      link: `/studi-ku/${subjectId}`,
-    },
-    {
-      name: quizDesc?.title,
-      link: `/studi-ku/${subjectId}/session/${sessionId}/kuis/${quizId}`,
-    },
+    { name: data.data.subject.name, link: `/studi-ku/${subjectId}` },
+    { name: quizDesc.title, link: `/studi-ku/${subjectId}/session/${sessionId}/kuis/${quizId}` },
   ];
 
-  const dataSubjectDetails = data?.data?.subject;
-
-  useEffect(() => {
-    if (dataSubjectDetails?.name != undefined)
-      document.title = `Kuis ${quizDesc.title} Pertemuan ${data?.data?.session.session_no} - ${dataSubjectDetails?.name} | Kampus Gratis`;
-
-    if (
-      typeof window !== 'undefined' &&
-      dataSubjectDetails?.name != undefined
-    ) {
-      window.gtag('config', 'G-YWYY60L1FX', {
-        page_title: `Kuis ${quizDesc.title} Pertemuan ${data?.data?.session.session_no} - ${dataSubjectDetails?.name} | Kampus Gratis`,
-        page_location: window.location.href,
-        page_path: window.location.pathname,
-      });
-    }
-
-    console.log('dataSubjectDetails', dataSubjectDetails);
-  }, [dataSubjectDetails, quizDesc]);
-
-  if (isLoading) {
-    return <LoadingSpinner />;
-  }
-
-  if (!data) {
-    return <EmptyState text="Oops! Kuis tidak ditemukan" />;
-  }
+  const totalPoints = quizDesc.total_questions * (quizDesc.question_point || 0);
 
   return (
-    <>
-      {' '}
-      <BreadCrumb
-        bgColor="bg-white"
-        className="px-5 mt-10 sm:mt-0"
-        items={detailQuizBreadcrumbs}
-      />
-      <div className="flex flex-col items-center gap-y-4 h-full mt-8">
-        <div className="flex flex-col items-center gap-y-2">
-          <h1 className="text-4xl font-semibold text-neutral-900">
-            Kuis {quizDesc?.title}
-          </h1>
-          <p className="text-2xl font-normal text-neutral-500">
-            Pertemuan {data?.data?.session?.session_no}
-          </p>
-        </div>
-        <div className="flex flex-col md:flex-row min-h-[550px] items-center gap-11 text-neutral-900 px-8">
-          <div className="h-[220px] md:h-[550px] w-[220px] md:w-[550px] relative overflow-hidden">
-            <Image
-              src={'/images/mystudy/quiz-home-person.svg'}
-              width={0}
-              height={0}
-              priority
-              alt=""
-              style={{ width: '550px', height: 'auto' }}
-              className="m-auto h-full w-full scale-125 left-0 absolute top-0"
-            />
-          </div>
-          <div className="flex flex-col gap-y-[39px] h-[475px]">
-            <div className="flex flex-col justify-between text-sm h-[380px] gap-2">
-              <p>
-                Kuis ini bertujuan untuk menguji pengetahuan Anda tentang materi
-                yang telah dipelajari di pertemuan ini.
-              </p>
-              <p>Beberapa ketentuannya sebagai berikut:</p>
-              <p>
-                Terdapat{' '}
-                <span className="font-bold">
-                  {quizDesc?.total_questions} pertanyaan
-                </span>{' '}
-                yang harus dikerjakan dalam Kuis ini dan Setiap pertanyaan
-                mempunyai bobot Nilai{' '}
-                <span className="font-bold">
-                  {quizDesc?.question_point} Poin
-                </span>
-              </p>
-              {/* <p className="font-bold">
-              Syarat Nilai Kelulusan : {quizDesc?.last_score} Poin
-            </p> */}
-              <p className="font-bold">
-                Durasi Ujian : {quizDesc?.duration / 60} menit
-              </p>
-              <p>
-                Setelah dimulai, kuis tidak dapat dihentikan, anda harus
-                menyelesaikan kuis hingga selesai
-              </p>
-              <p>
-                Anda mempunyai{' '}
-                <span className="font-bold">
-                  {quizDesc?.remaining_attempts} kali kesempatan
-                </span>{' '}
-                mengulang kuis
-              </p>
-              <p>
-                Apabila tidak memenuhi syarat kelulusan, maka Anda harus
-                menunggu selama 1 menit untuk mengulang pengerjaan Quiz kembali.
-              </p>
-              <p>Selamat Mengerjakan!</p>
+    <div className="bg-gray-100 min-h-screen">
+      <BreadCrumb bgColor="bg-white" className="px-3 py-2 sm:px-4 sm:py-3" items={detailQuizBreadcrumbs} />
+      
+      <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 py-3 sm:py-6">
+        <div className="bg-white shadow-lg rounded-lg overflow-hidden">
+          <div className="p-4 sm:p-6">
+            <h1 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-900 mb-1">Kuis: {quizDesc.title}</h1>
+            <p className="text-sm sm:text-base text-gray-600 mb-3 sm:mb-4">Pertemuan {data.data.session.session_no}</p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 mb-4 sm:mb-6">
+              <QuizInfoCard icon={<FaQuestionCircle />} title="Jumlah Pertanyaan" value={quizDesc.total_questions || 0} />
+              <QuizInfoCard icon={<FaTrophy />} title="Poin per Pertanyaan" value={formatNumber(quizDesc.question_point)} />
+              <QuizInfoCard icon={<FaClock />} title="Durasi" value={formatDuration(quizDesc.duration / 60)} />
+              <QuizInfoCard icon={<FaRedo />} title="Sisa Kesempatan" value={quizDesc.remaining_attempts || 0} />
             </div>
 
-            <div className="w-full flex flex-col gap-y-2">
-              {quizDesc?.remaining_attempts > 0 &&
-                !localStorage.getItem(`selectedAnswers-${quizId}`) && (
-                  <Link
-                    href={`${pathname}/mulai?total_question=${quizDesc?.total_questions}`}
-                  >
-                    <button className="w-full h-[42px] lg:w-[328px] lg:h-[48px] text-[16px] font-medium bg-[#106FA4] text-white  flex gap-x-2 rounded justify-center items-center hover:opacity-75 duration-200">
-                      Mulai Kuis (Sisa {quizDesc?.remaining_attempts})
-                    </button>
-                  </Link>
-                )}
+            <div className="bg-blue-50 border-l-4 border-blue-500 p-2 sm:p-3 mb-3 sm:mb-4">
+              <p className="text-blue-700 text-xs sm:text-sm">
+                Kuis ini bertujuan untuk menguji pengetahuan Anda tentang materi yang telah dipelajari di pertemuan ini.
+                Setelah dimulai, kuis tidak dapat dihentikan, Anda harus menyelesaikan kuis hingga selesai.
+              </p>
+            </div>
 
-              {quizDesc?.remaining_attempts > 0 &&
-                localStorage.getItem(`selectedAnswers-${quizId}`) && (
-                  <Link
-                    href={`${pathname}/mulai?total_question=${quizDesc?.total_questions}`}
-                  >
-                    <button className="w-full h-[42px] lg:w-[328px] lg:h-[48px] text-[16px] font-medium bg-yellow-500 text-white  flex gap-x-2 rounded justify-center items-center hover:opacity-75 duration-200">
-                      Quiz Sedang Berlangsung ...
-                    </button>
-                  </Link>
-                )}
+            <div className="space-y-2 sm:space-y-3 text-gray-700 text-xs sm:text-sm">
+              <p>
+                Total nilai maksimum yang bisa didapatkan adalah <strong>{formatNumber(totalPoints)} poin</strong>.
+              </p>
+              <p>
+                Apabila tidak memenuhi syarat kelulusan, maka Anda harus menunggu selama 1 menit untuk mengulang pengerjaan Kuis kembali.
+              </p>
+              <p className="font-semibold text-sm sm:text-base">Selamat Mengerjakan!</p>
+            </div>
 
-              {quizDesc?.remaining_attempts === 0 && (
-                <button
-                  disabled={
-                    quizDesc?.remaining_attempts === 0 ||
-                    quizDesc?.total_questions === 0
-                  }
-                  className="w-full h-[42px] lg:w-[328px] lg:h-[48px] text-[16px] font-medium bg-neutral-400 text-white  flex gap-x-2 rounded justify-center items-center hover:opacity-75 duration-200 cursor-not-allowed"
-                >
+            <div className="mt-4 sm:mt-6 space-y-2 sm:space-y-3">
+              {quizDesc.remaining_attempts > 0 && !localStorage.getItem(`selectedAnswers-${quizId}`) && (
+                <Link href={`${pathname}/mulai?total_question=${quizDesc.total_questions}`} className="block">
+                  <button className="w-full py-2 bg-primary-500 text-white text-sm sm:text-base font-semibold rounded-lg hover:bg-primary-600 transition duration-300">
+                    Mulai Kuis (Sisa {quizDesc.remaining_attempts})
+                  </button>
+                </Link>
+              )}
+
+              {quizDesc.remaining_attempts > 0 && localStorage.getItem(`selectedAnswers-${quizId}`) && (
+                <Link href={`${pathname}/mulai?total_question=${quizDesc.total_questions}`} className="block">
+                  <button className="w-full py-2 bg-yellow-500 text-white text-sm sm:text-base font-semibold rounded-lg hover:bg-yellow-600 transition duration-300">
+                    Kuis Sedang Berlangsung ...
+                  </button>
+                </Link>
+              )}
+
+              {quizDesc.remaining_attempts === 0 && (
+                <button disabled className="w-full py-2 bg-gray-400 text-white text-sm sm:text-base font-semibold rounded-lg cursor-not-allowed">
                   Kesempatan Habis!
                 </button>
               )}
 
-              {quizDesc?.remaining_attempts < 20 && (
-                <Link
-                  href={`${pathname}/riwayat-quiz?total_question=${quizDesc?.total_questions}`}
-                >
-                  <button className="w-full h-[42px] lg:w-[328px] lg:h-[48px] text-[16px] font-medium border-2 border-[#106FA4] text-[#106FA4] flex gap-x-2 rounded justify-center items-center hover:opacity-75 duration-200">
-                    Lihat Riwayat
+              {quizDesc.remaining_attempts < 20 && (
+                <Link href={`${pathname}/riwayat-quiz?total_question=${quizDesc.total_questions}`} className="block">
+                  <button className="w-full py-2 border-2 border-primary-500 text-primary-500 text-sm sm:text-base font-semibold rounded-lg hover:bg-primary-50 transition duration-300">
+                    Riwayat Pengerjaan Kuis
                   </button>
                 </Link>
               )}
-              <div className="mt-4">
-                <Link
-                  href={`/studi-ku/${subjectId}`}
-                  className="text-blue-500 hover:text-blue-500/80 cursor-pointer flex items-center gap-x-2 underline"
-                >
-                  <FaArrowLeft />
-                  Kembali
-                </Link>
-              </div>
+
+              <Link href={`/studi-ku/${subjectId}`} className="inline-flex items-center text-primary-500 hover:text-primary-600 font-medium text-xs sm:text-sm">
+                <FaArrowLeft className="mr-1 sm:mr-2" /> Kembali ke List Pertemuan
+              </Link>
             </div>
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 };

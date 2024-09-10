@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import { FC, ReactElement, useState } from 'react';
 import { toast } from 'react-hot-toast';
 import { BsQuestionCircleFill } from 'react-icons/bs';
-import { FaCheckCircle, FaClipboardList, FaUserEdit } from 'react-icons/fa';
+import { FaCheckCircle, FaClipboardList, FaGlasses, FaHourglass, FaHourglassHalf, FaUserEdit } from 'react-icons/fa';
 import { FaCircleCheck } from 'react-icons/fa6';
 import { IoIosLock } from 'react-icons/io';
 import {
@@ -186,6 +186,7 @@ export const SessionSection: FC<{
             const isLocked = isProgressFinished(item.type) === 'LOCKED';
             const hasSubItems = item.subItemKey && progressItem && progressItem[item.subItemKey] && progressItem[item.subItemKey].length > 0;
             const shouldShowLock = isLocked || (!hasSubItems && ['MODULE', 'QUIZ', 'ASSIGNMENT'].includes(item.type));
+            const isOngoing = item.type === 'ASSESSMENT' && isProgressOnGoing(session.progress, item.type) === 'ONGOING';
 
             return (
               <div key={moduleIndex} className="mb-4 last:mb-0">
@@ -212,9 +213,17 @@ export const SessionSection: FC<{
                   <div>
                     {shouldShowLock ? (
                       <IoIosLock className="text-gray-400" size={24} />
-                    ) : item.type === 'ASSESSMENT' ||
-                      (item.type === 'REFLECTION' &&
-                        isProgressFinished(item.type) === 'FINISHED') ? (
+                    ) : item.type === 'ASSESSMENT' && isProgressFinished(item.type) === 'FINISHED' ? (
+                      <FaCircleCheck
+                        className="text-green-600 mr-0.5"
+                        size={20}
+                      />
+                    ) : item.type === 'ASSESSMENT' && isOngoing ? (
+                      <FaHourglassHalf
+                        className="text-yellow-500 mr-0.5"
+                        size={20}
+                      />
+                    ) : item.type === 'REFLECTION' && isProgressFinished(item.type) === 'FINISHED' ? (
                       <FaCircleCheck
                         className="text-green-600 mr-0.5"
                         size={20}
@@ -222,6 +231,7 @@ export const SessionSection: FC<{
                     ) : null}
                   </div>
                 </div>
+
                 {hasSubItems && (
                   <div className="ml-6 pl-2 border-b border-gray-200">
                     {progressItem[item.subItemKey].map(

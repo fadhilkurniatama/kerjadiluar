@@ -36,6 +36,7 @@ export const TabContentMyStudySection = (data: TMyStudyv2Response) => {
                 const thumbnailImg = subject.thumbnail.includes('.')
                   ? subject.thumbnail
                   : '';
+                const isCollege = subject.category.toLocaleUpperCase() === 'COLLEGE';
 
                 return (
                   <div
@@ -50,17 +51,25 @@ export const TabContentMyStudySection = (data: TMyStudyv2Response) => {
                         height={200}
                         className="rounded-lg w-full h-32 object-cover"
                       />
-
-                      <h1 className="text-lg mt-3 font-bold w-full">
-                        {subject.name}
-                      </h1>
-                      <div className="grid grid-cols-2 gap-2 mt-2">
-                        <div className="w-full text-sm font-semibold font-sans rounded-md flex items-center gap-2">
-                          <div className="bg-yellow-100 text-yellow-600 rounded-2xl p-3">
-                            <FaInbox className="" />
-                          </div>
-                          {subject.credit} SKS
-                        </div>
+                      <div className="mt-3">
+                        <h1 className="text-lg font-bold w-full truncate hover:text-clip hover:whitespace-normal" title={subject.name}>
+                          {subject.name}
+                        </h1>
+                        <p className="text-sm text-neutral-700">
+                          {isCollege ? 'Mata Kuliah' : 'Bootcamp'} - {subject.subject_code}
+                        </p>
+                      </div>
+                      <div className="grid grid-cols-2 gap-3 mt-2 border-t pt-3">
+                        {isCollege && (
+                          <>
+                            <div className="w-full text-sm font-semibold font-sans rounded-md flex items-center gap-2">
+                              <div className="bg-yellow-100 text-yellow-600 rounded-2xl p-3">
+                                <FaInbox />
+                              </div>
+                              {subject.credit} SKS
+                            </div>
+                          </>
+                        )}
                         <div className="w-full text-sm font-semibold font-sans rounded-md flex items-center gap-2">
                           <div className="bg-primary-100 text-primary-500 rounded-2xl p-3">
                             <FaFolderOpen />
@@ -73,38 +82,32 @@ export const TabContentMyStudySection = (data: TMyStudyv2Response) => {
                           </div>
                           {subject.student_count} Peserta
                         </div>
-                        <div className="w-full text-sm font-semibold font-sans rounded-md flex items-center gap-2">
-                          <div className="bg-green-100 text-green-500 rounded-2xl p-3">
-                            <FaFlag />
-                          </div>
-                          {subject.subject_code}
-                        </div>
                       </div>
                     </div>
-                    <div className="w-full space-y-2">
-                      <div className="flex justify-end font-sans">
-                        <p className="font-semibold">
-                          {subject.progress_percentage || 0}%
-                        </p>
+                    <div className="w-full space-y-2 border-t pt-2">
+                      <div className="flex justify-between items-center mb-2">
+                        <span className="text-sm font-semibold text-neutral-700">Progress</span>
+                        <p className="text-sm font-semibold">{subject.progress_percentage || 0}%</p>
                       </div>
-                      <div className="w-full">
-                        <div className="relative w-full bg-neutral-350 rounded-full h-2.5">
+                      <div className="w-full mb-3">
+                        <div className="relative w-full bg-neutral-300 rounded-full h-2.5">
                           <div
                             className="absolute bg-green-500 h-full rounded-full transition-all duration-300 ease-in-out"
-                            style={{
-                              width: `${subject.progress_percentage}%`,
-                            }}
+                            style={{ width: `${subject.progress_percentage > 
+                              100 ? 100 : subject.progress_percentage || 0
+                            }%` }}
                           ></div>
                         </div>
                       </div>
                       <div className="flex justify-between gap-2">
                         <div className="mt-2 flex items-center gap-2">
-                          <Avatar
-                            name={subject.teacher_name}
-                            size="40"
-                            round={true}
-                            color="#000"
-                          />
+                          <div className="bg-neutral-100 flex items-center justify-center overflow-hidden rounded-md h-9 w-9 cursor-pointer group">
+                            <Avatar
+                              name={subject.teacher_name}
+                              size="36"
+                              className="bg-white h-9 w-9 flex text-neutral-700 items-center justify-center font-[700] bg-center"
+                            />
+                          </div>
                           <div className="flex flex-col">
                             <span className="text-sm font-semibold">
                               {subject.teacher_name}

@@ -1,8 +1,8 @@
 'use client';
 
+import React, { FC, ReactElement, useEffect, useMemo } from 'react';
 import { Tab } from '@headlessui/react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { FC, ReactElement, useEffect, useMemo } from 'react';
 import { useGetMyStudyv2 } from '../../../hooks/mystudy/mystudy-module/hook';
 import SkeletonLoader from './SkeletonLoader';
 import { TabContentMyStudySection } from './tab-content/module';
@@ -11,14 +11,14 @@ const TabButton: FC<{
   isActive: boolean;
   onClick: () => void;
   children: React.ReactNode;
-  isCenter?: boolean;
-}> = ({ isActive, onClick, children, isCenter }) => (
+  isLast?: boolean;
+}> = ({ isActive, onClick, children, isLast }) => (
   <Tab
     className={`${
       isActive ? 'bg-primary-500 text-white' : 'text-primary-500'
     } py-2 w-full cursor-pointer font-semibold outline-none ${
       isActive ? 'border-b-2 border-primary-500' : ''
-    } ${isCenter ? 'border-x border-primary-500' : ''}`}
+    } ${!isLast ? 'border-r border-primary-500' : ''}`}
     onClick={onClick}
   >
     {children}
@@ -29,30 +29,25 @@ export const MyStudyModule: FC = (): ReactElement => {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const tab = searchParams.get('tab') || 'on-progress';
+  const tab = searchParams.get('tab') || 'semua';
 
   const { data: dataMyStudy, isLoading } = useGetMyStudyv2();
 
-  const { collegeSubject, bootcampSubject, isFinishedData } = useMemo(() => {
-    if (!dataMyStudy?.data)
-      return { collegeSubject: [], bootcampSubject: [], isFinishedData: [] };
+  const { allSubjects, collegeSubjects, bootcampSubjects, completedSubjects } = useMemo(() => {
+    if (!dataMyStudy?.data) return { allSubjects: [], collegeSubjects: [], bootcampSubjects: [], completedSubjects: [] };
     return {
-      collegeSubject: dataMyStudy.data.filter(
-        (item: any) =>
-          item.progress_percentage !== 100 && item.type === 'INDIVIDUAL'
-      ),
-      bootcampSubject: dataMyStudy.data.filter(
-        (item: any) => item.progress_percentage !== 100 && item.type === 'GROUP'
-      ),
-      isFinishedData: dataMyStudy.data.filter(
-        (item: any) => item.progress_percentage === 100
-      ),
+      allSubjects: dataMyStudy.data.filter((item: any) => item.progress_percentage !== 100),
+      collegeSubjects: dataMyStudy.data.filter((item: any) => item.progress_percentage !== 100 && item.type === 'INDIVIDUAL'),
+      bootcampSubjects: dataMyStudy.data.filter((item: any) => item.progress_percentage !== 100 && item.type === 'GROUP'),
+      completedSubjects: dataMyStudy.data.filter((item: any) => item.progress_percentage === 100),
     };
   }, [dataMyStudy]);
 
   useEffect(() => {
-    router.replace(`${pathname}?tab=${tab}`);
-  }, [tab, pathname, router]);
+    if (!searchParams.get('tab')) {
+      router.replace(`${pathname}?tab=semua`);
+    }
+  }, [pathname, router, searchParams]);
 
   const handleTabChange = (newTab: string) => {
     router.push(`${pathname}?tab=${newTab}`);
@@ -71,21 +66,27 @@ export const MyStudyModule: FC = (): ReactElement => {
           <Tab.Group as="div" className="w-full" defaultIndex={0}>
             <Tab.List className="flex text-sm sm:text-lg font-medium border border-primary-500 rounded-lg overflow-hidden">
               <TabButton
-                isActive={tab === 'on-progress'}
-                onClick={() => handleTabChange('on-progress')}
+                isActive={tab === 'semua'}
+                onClick={() => handleTabChange('semua')}
               >
-                Kuliah
+                Semua Studi
+              </TabButton>
+              <TabButton
+                isActive={tab === 'mata-kuliah'}
+                onClick={() => handleTabChange('mata-kuliah')}
+              >
+                Mata Kuliah
               </TabButton>
               <TabButton
                 isActive={tab === 'bootcamp'}
                 onClick={() => handleTabChange('bootcamp')}
-                isCenter={true}
               >
                 Bootcamp
               </TabButton>
               <TabButton
-                isActive={tab === 'finish'}
-                onClick={() => handleTabChange('finish')}
+                isActive={tab === 'selesai'}
+                onClick={() => handleTabChange('selesai')}
+                isLast
               >
                 Selesai
               </TabButton>
@@ -95,21 +96,28 @@ export const MyStudyModule: FC = (): ReactElement => {
                 {isLoading ? (
                   <SkeletonLoader />
                 ) : (
-                  <TabContentMyStudySection data={collegeSubject} />
+                  <TabContentMyStudySection data={allSubjects} />
                 )}
               </Tab.Panel>
               <Tab.Panel>
                 {isLoading ? (
                   <SkeletonLoader />
                 ) : (
-                  <TabContentMyStudySection data={bootcampSubject} />
+                  <TabContentMyStudySection data={collegeSubjects} />
                 )}
               </Tab.Panel>
               <Tab.Panel>
                 {isLoading ? (
                   <SkeletonLoader />
                 ) : (
-                  <TabContentMyStudySection data={isFinishedData} />
+                  <TabContentMyStudySection data={bootcampSubjects} />
+                )}
+              </Tab.Panel>
+              <Tab.Panel>
+                {isLoading ? (
+                  <SkeletonLoader />
+                ) : (
+                  <TabContentMyStudySection data={completedSubjects} />
                 )}
               </Tab.Panel>
             </Tab.Panels>
@@ -119,3 +127,5 @@ export const MyStudyModule: FC = (): ReactElement => {
     </div>
   );
 };
+
+export default MyStudyModule;

@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import { FC, ReactElement, useState } from 'react';
 import { toast } from 'react-hot-toast';
 import { BsQuestionCircleFill } from 'react-icons/bs';
-import { FaClipboardList, FaUserEdit } from 'react-icons/fa';
+import { FaCheckCircle, FaClipboardList, FaGlasses, FaHourglass, FaHourglassHalf, FaUserEdit } from 'react-icons/fa';
 import { FaCircleCheck } from 'react-icons/fa6';
 import { IoIosLock } from 'react-icons/io';
 import {
@@ -184,6 +184,10 @@ export const SessionSection: FC<{
               (p) => p.type === item.type
             );
             const isLocked = isProgressFinished(item.type) === 'LOCKED';
+            const hasSubItems = item.subItemKey && progressItem && progressItem[item.subItemKey] && progressItem[item.subItemKey].length > 0;
+            const shouldShowLock = isLocked || (!hasSubItems && ['MODULE', 'QUIZ', 'ASSIGNMENT'].includes(item.type));
+            const isOngoing = item.type === 'ASSESSMENT' && isProgressOnGoing(session.progress, item.type) === 'ONGOING';
+
             return (
               <div key={moduleIndex} className="mb-4 last:mb-0">
                 <div
@@ -193,30 +197,33 @@ export const SessionSection: FC<{
                 >
                   <div className="flex items-center gap-4">
                     {item.icon}
-                    <Link
-                      href={isLocked || !item.link ? '' : item.link}
-                      aria-disabled={isLocked}
-                      className={`font-medium ${
-                        isLocked
-                          ? 'text-gray-400 cursor-default'
-                          : 'text-gray-800'
-                      }
-                      ${
-                        item.link && !isLocked
-                          ? 'hover:underline'
-                          : 'cursor-default'
-                      }
-                      `}
-                    >
-                      {item.title}
-                    </Link>
+                    {shouldShowLock ? (
+                      <span className="font-medium text-gray-400 cursor-default">
+                        {item.title}
+                      </span>
+                    ) : (
+                      <Link
+                        href={item.link || '#'}
+                        className={`font-medium text-gray-800 hover:underline`}
+                      >
+                        {item.title}
+                      </Link>
+                    )}
                   </div>
                   <div>
-                    {isLocked ? (
+                    {shouldShowLock ? (
                       <IoIosLock className="text-gray-400" size={24} />
-                    ) : item.type === 'ASSESSMENT' ||
-                      (item.type === 'REFLECTION' &&
-                        isProgressFinished(item.type) === 'FINISHED') ? (
+                    ) : item.type === 'ASSESSMENT' && isProgressFinished(item.type) === 'FINISHED' ? (
+                      <FaCircleCheck
+                        className="text-green-600 mr-0.5"
+                        size={20}
+                      />
+                    ) : item.type === 'ASSESSMENT' && isOngoing ? (
+                      <FaHourglassHalf
+                        className="text-yellow-500 mr-0.5"
+                        size={20}
+                      />
+                    ) : item.type === 'REFLECTION' && isProgressFinished(item.type) === 'FINISHED' ? (
                       <FaCircleCheck
                         className="text-green-600 mr-0.5"
                         size={20}
@@ -224,14 +231,13 @@ export const SessionSection: FC<{
                     ) : null}
                   </div>
                 </div>
-                {progressItem &&
-                  item.subItemKey &&
-                  progressItem[item.subItemKey] && (
-                    <div className="ml-6 pl-2 border-b border-gray-200">
-                      {progressItem[item.subItemKey].map(
-                        (subItem: any, subIndex: number) => (
-                          <div
-                            key={subIndex}
+
+                {hasSubItems && (
+                  <div className="ml-6 pl-2 border-b border-gray-200">
+                    {progressItem[item.subItemKey].map(
+                      (subItem: any, subIndex: number) => (
+                        <div
+                          key={subIndex}
                             className="flex justify-between items-center py-4 border-b border-gray-100 last:border-b-0"
                           >
                             <div className="flex items-center gap-2">
@@ -291,13 +297,12 @@ export const SessionSection: FC<{
                             >
                               {isLocked ? (
                                 'LOCKED'
-                              ) : isProgressFinished(item.type) ===
-                                'FINISHED' ? (
-                                <FaCircleCheck
+                              ) : subItem.status === 'FINISHED' ? (
+                                <FaCheckCircle
                                   className="text-green-600 mr-0.5"
                                   size={20}
                                 />
-                              ) : isProgressFinished(item.type) === 'FAILED' ? (
+                              ) : subItem.status === 'FAILED' ? (
                                 <IoCloseCircle
                                   className="text-red-500"
                                   size={24}

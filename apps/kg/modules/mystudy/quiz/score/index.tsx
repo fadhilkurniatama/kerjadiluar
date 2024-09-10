@@ -146,7 +146,7 @@ export const QuizScoreModule = (): ReactElement => {
                             type="button"
                             className="text-primary-500 border-2 border-primary-500 bg-white hover:bg-neutral-50 w-full h-12 rounded-md shadow-sm font-bold transition-colors ease-out duration-300"
                           >
-                            Riwayat Quiz
+                            Riwayat Pengerjaan Kuis
                           </button>
                         </Link>
                       </div>

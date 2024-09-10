@@ -64,7 +64,7 @@ export const MyStudyModule: FC = (): ReactElement => {
         <div className="mt-5">
           <h1 className="text-3xl font-bold text-primary-500">Studi Ku</h1>
           <p className="text-sm text-neutral-base">
-            Lihat progress kuliah atau bootcamp kamu disini
+            Lihat progress kuliah dan bootcamp kamu di sini
           </p>
         </div>
         <div className="flex flex-col gap-4 mt-5">

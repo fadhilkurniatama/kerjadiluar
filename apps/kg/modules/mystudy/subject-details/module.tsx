@@ -5,11 +5,53 @@ import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 import Image from 'next/image';
 import { useParams } from 'next/navigation';
 import { FC, ReactElement, useEffect, useState } from 'react';
+import { FaBookOpen, FaCalendarCheck, FaClipboardCheck, FaComments, FaStar } from 'react-icons/fa';
 import { MdArrowDropDown } from 'react-icons/md';
 import YouTube from 'react-youtube';
 import { useGetSubjectDetailsById } from '../../../hooks/mystudy/subject-detail/hook';
 import { TDataSession } from '../../../types/subjectDetails';
 import { SessionSection } from './session';
+
+const TipItem: FC<{ icon: React.ReactNode; text: string }> = ({ icon, text }) => (
+  <li className="flex items-start mb-4 last:mb-0">
+    <span className="text-primary-500 mr-3 mt-1">{icon}</span>
+    <span>{text}</span>
+  </li>
+);
+
+const TipsAndTutorials: FC = () => {
+  return (
+    <div className="flex flex-col mb-5">
+      <div className="bg-white rounded-lg shadow-lg">
+        <div className="p-6">
+          <h4 className="font-bold text-xl mb-4 text-primary-500">Tips dan Tutorial Penggunaan Platform:</h4>
+          <ul className="space-y-3">
+            <TipItem 
+              icon={<FaBookOpen size={18} />} 
+              text="Klik pada setiap sesi / pertemuan untuk melihat detail materi"
+            />
+            <TipItem 
+              icon={<FaClipboardCheck size={18} />} 
+              text="Selesaikan modul, kuis dan tugas untuk meningkatkan progress belajar kamu"
+            />
+            <TipItem 
+              icon={<FaComments size={18} />} 
+              text="Gunakan fitur diskusi untuk bertanya atau berbagi wawasan dan meningkatkan point papan skor / leaderboard kamu"
+            />
+            <TipItem 
+              icon={<FaStar size={18} />} 
+              text="Jangan lupa untuk menilai pengajar untuk meningkatkan kualitas pembelajaran di Kampus Gratis"
+            />
+            <TipItem 
+              icon={<FaCalendarCheck size={18} />} 
+              text="Absensi kamu akan dihitung berdasarkan progress belajar kamu"
+            />
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+};
 
 export const SubjectDetailsModule: FC = (): ReactElement => {
   const { subjectId } = useParams();
@@ -62,7 +104,7 @@ export const SubjectDetailsModule: FC = (): ReactElement => {
   return (
     <>
       <BreadCrumb className="px-5" items={studyBreadcrumb} bgColor="bg-white" />
-      <div className="mx-auto px-[7%] my-8 flex flex-col gap-y-10 max-w-[1440px] w-full">
+      <div className="mx-auto px-[7%] my-8 flex flex-col gap-y-7 max-w-[1440px] w-full">
         <div className="flex flex-col gap-y-[30px] items-center">
           <h3 className="text-black text-[28px] text-center font-bold">
             {dataSubjectDetails?.name}
@@ -82,6 +124,8 @@ export const SubjectDetailsModule: FC = (): ReactElement => {
               : dataSubjectDetails?.name}
           </p>
         </div>
+
+        <TipsAndTutorials />
 
         <div className="flex flex-col gap-5 select-none">
           {overview?.link && (
@@ -111,6 +155,14 @@ export const SubjectDetailsModule: FC = (): ReactElement => {
               </div>
             </div>
           )}
+          <div className="flex justify-between items-center">
+            <h4 className="text-lg font-bold text-primary-500">
+              Pertemuan Studi:
+            </h4>
+            <p className="text-lg font-medium text-primary-500">
+              {dataSessions?.length} Pertemuan
+            </p>
+          </div>
           {dataSessions &&
             dataSessions?.map((session: TDataSession, index: number) => (
               <SessionSection

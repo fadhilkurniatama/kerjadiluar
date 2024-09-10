@@ -11,6 +11,7 @@ import {
   TMyStudyv2Response,
 } from '../../../../types/mystudy-module';
 import { SearchInput } from './search-input';
+import Link from 'next/link';
 
 export const TabContentMyStudySection = (data: TMyStudyv2Response) => {
   const [filteredData, setFilteredData] = useState(data);
@@ -117,13 +118,13 @@ export const TabContentMyStudySection = (data: TMyStudyv2Response) => {
                             </span>
                           </div>
                         </div>
-                        <button
+                        <Link
                           className="text-white bg-primary-500 text-sm font-semibold flex items-center gap-1 px-4 py-2 rounded-lg mt-2"
-                          onClick={() => router.push(`/studi-ku/${subject.id}`)}
+                          href={`/studi-ku/${subject.id}`}
                         >
                           Lanjut Belajar
                           <FaArrowRight />
-                        </button>
+                        </Link>
                       </div>
                     </div>
                   </div>

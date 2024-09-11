@@ -80,8 +80,8 @@ export type TPayloadRequest = {
 };
 
 export type TMyStudyAssignmentSubmissionPayload = {
-  files: File;
-  text: string;
+  files?: File;
+  text?: string;
 };
 
 

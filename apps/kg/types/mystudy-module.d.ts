@@ -34,6 +34,7 @@ export interface TMyStudyV2Item {
   id: string;
   subject_code: string;
   name: string;
+  category: string;
   thumbnail: string;
   teacher_name: string;
   credit: number;

@@ -1,7 +1,7 @@
-import Image from 'next/image';
-import Search from '../../../../assets/drill-simulasi/search.svg';
-import { useEffect, useState } from 'react';
 import { TMyStudyV2Item } from '@kampus-gratis/apps/kg/types/mystudy-module';
+import Image from 'next/image';
+import { useEffect } from 'react';
+import Search from '../../../../assets/drill-simulasi/search.svg';
 
 export const SearchInput = ({
   data,

@@ -1,15 +1,16 @@
 'use client';
 
+import React, { FC, Fragment, ReactElement, useEffect, useMemo, useState } from 'react';
+import { useParams } from 'next/navigation';
+import Link from 'next/link';
+import YouTube from 'react-youtube';
 import { BreadCrumb, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { Button } from '@nextui-org/react';
 import EmptyState from 'apps/kg/components/empty-state';
 import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
-import { useParams } from 'next/navigation';
-import { FC, Fragment, ReactElement, useEffect, useMemo, useState } from 'react';
 import { BsFillPlayCircleFill } from 'react-icons/bs';
 import { FaArrowLeft, FaCheckCircle, FaEye } from 'react-icons/fa';
 import { IoDocumentText } from 'react-icons/io5';
-import YouTube from 'react-youtube';
 import {
   useGetModuleContentById,
   usePopupConfirmModul,
@@ -18,7 +19,6 @@ import {
 import { TModuleContentItem } from '../../../../types/module-content';
 import { ModuleButton } from '../components/button';
 import { ModulePopup } from './pop-up';
-import Link from 'next/link';
 
 interface ContentItem {
   id: string;
@@ -36,6 +36,20 @@ interface ActiveContent {
   type: ContentType;
   item: ContentItem;
 }
+
+const TruncatedText = ({ text, maxLength }: {
+  text: string;
+  maxLength: number;
+}) => {
+  const [isTruncated, setIsTruncated] = useState(true);
+  const resultString = isTruncated ? text.slice(0, maxLength) : text;
+
+  return (
+    <p className="text-sm">
+      {resultString}
+    </p>
+  );
+};
 
 export const ModuleContentModule: FC = (): ReactElement => {
   const { subjectId, sessionId, moduleId } = useParams<{ subjectId: string; sessionId: string; moduleId: string }>();
@@ -210,7 +224,7 @@ export const ModuleContentModule: FC = (): ReactElement => {
                               ) : (
                                 <IoDocumentText size={36} className="text-red-base py-1" />
                               )}
-                              <p className="text-sm">{item.title}</p>
+                              <TruncatedText text={item.title} maxLength={50} />
                             </Button>
                           ))
                         ) : (
@@ -297,3 +311,5 @@ export const ModuleContentModule: FC = (): ReactElement => {
     </Fragment>
   );
 };
+
+export default ModuleContentModule;

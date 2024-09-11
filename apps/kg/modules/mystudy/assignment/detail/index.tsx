@@ -269,8 +269,8 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
     {
       namaTabel: 'Status Pengumpulan',
       response: 
-        !getMyStudyAssignmentItem?.assignment?.progress?.files &&
-        !getMyStudyAssignmentItem?.assignment?.progress?.text
+        getMyStudyAssignmentItem?.assignment?.progress?.files.length === 0 &&
+        getMyStudyAssignmentItem?.assignment?.progress?.text.length === 0
           ? 'Belum Mengumpulkan'
           : 'Sudah Dikumpulkan',
     },

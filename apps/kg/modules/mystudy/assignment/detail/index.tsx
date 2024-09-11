@@ -17,7 +17,8 @@ import { useParams } from 'next/navigation';
 import { FC, Fragment, ReactElement, ReactNode, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-hot-toast';
-import { FaFilePdf } from 'react-icons/fa';
+import { FaCheck, FaFilePdf, FaPencilAlt } from 'react-icons/fa';
+import { IoWarning } from 'react-icons/io5';
 import { MdOutlineRemoveCircle } from 'react-icons/md';
 import { z } from 'zod';
 import {
@@ -29,6 +30,99 @@ import {
   TMyStudyAssignmentItem,
   TMyStudyAssignmentSubmissionPayload,
 } from '../../../../types/mystudy-assignment';
+import { motion, AnimatePresence } from 'framer-motion';
+
+const AssignmentDetails = ({ getMyStudyAssignmentItem, setIsEdit, isEdit, renderFileList }: {
+  getMyStudyAssignmentItem: TMyStudyAssignmentItem;
+  setIsEdit: (value: boolean) => void;
+  isEdit: boolean;
+  renderFileList: () => ReactNode;
+}) => {
+  const [showFullText, setShowFullText] = useState(false);
+
+  if (getMyStudyAssignmentItem?.assignment?.progress?.status !== "GRADING") {
+    return null;
+  }
+
+  const { text, files } = getMyStudyAssignmentItem.assignment.progress;
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: -20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5 }}
+      className="bg-white border-2 rounded-lg p-6 mb-6 shadow-md"
+    >
+      <h3 className="text-xl font-bold mb-4 text-blue-800">
+        Detail Jawaban Tugas yang Kamu Kirim Saat Ini
+      </h3>
+      
+      {text && (
+        <div className="mb-6">
+          <h4 className="font-semibold mb-2 text-gray-700">Jawaban Teks:</h4>
+          <motion.div
+            initial={false}
+            animate={{ height: showFullText ? 'auto' : '100px' }}
+            className="bg-gray-50 p-4 rounded-md overflow-hidden"
+          >
+            <p className="text-gray-800">
+              {showFullText ? text : `${text.slice(0, 200)}...`}
+            </p>
+          </motion.div>
+          {text.length > 200 && (
+            <button
+              onClick={() => setShowFullText(!showFullText)}
+              className="mt-2 text-blue-600 hover:text-blue-800 transition-colors duration-200"
+            >
+              {showFullText ? 'Tampilkan Lebih Sedikit' : 'Tampilkan Lebih Banyak'}
+            </button>
+          )}
+        </div>
+      )}
+      
+      {files && files.length > 0 && (
+        <div className="mb-6">
+          <div className="flex justify-between items-center mb-3">
+            <h4 className="font-semibold text-gray-700">Unggahan Dokumen:</h4>
+            <button
+              className={`px-3 py-1 rounded-full text-sm font-medium transition-colors duration-200 flex items-center gap-2 ${
+                isEdit
+                  ? 'bg-green-100 text-green-700 hover:bg-green-200'
+                  : 'bg-blue-100 text-blue-700 hover:bg-blue-200'
+              }`}
+              onClick={() => setIsEdit(!isEdit)}
+            >
+              {isEdit ? (
+                <>
+                  <FaCheck /> Selesai
+                </>
+              ) : (
+                <>
+                  <FaPencilAlt /> Edit File
+                </>
+              )}
+            </button>
+          </div>
+          <AnimatePresence>
+            {renderFileList()}
+          </AnimatePresence>
+        </div>
+      )}
+      
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.3 }}
+        className="flex items-start gap-3 p-3 bg-yellow-50 rounded-md border border-yellow-600"
+      >
+        <IoWarning className="text-yellow-500 text-xl" />
+        <p className="text-sm text-yellow-700">
+          Status tugas kamu saat ini <b>sedang dinilai</b>. Kamu masih bisa melakukan perubahan jika diperlukan.
+        </p>
+      </motion.div>
+    </motion.div>
+  );
+};
 
 export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
   const { subjectId, sessionId, assignmentId } = useParams();
@@ -60,28 +154,21 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
   const ACCEPTED_MEDIA_TYPES = ['application/pdf'];
 
   const validationSchema = z.object({
-    text_answer: z
-      .string({
-        required_error: 'Text jawaban tidak boleh kosong',
-      })
-      .min(1, { message: 'Text jawaban tidak boleh kosong' }),
+    text_answer: z.string().optional(),
     files: z
       .any()
+      .optional()
       .refine(
-        (files: File) => files !== undefined && files !== null,
-        'File tidak boleh kosong'
-      )
-      .refine(
-        (files) => files?.every((file: File) => file.size <= MAX_FILE_SIZE),
+        (files) => !files || files?.every((file: File) => file.size <= MAX_FILE_SIZE),
         'Semua berkas harus memiliki ukuran maksimum 5mb.'
       )
       .refine(
-        (files) =>
-          files?.every((file: File) =>
-            ACCEPTED_MEDIA_TYPES.includes(file.type)
-          ),
+        (files) => !files || files?.every((file: File) => ACCEPTED_MEDIA_TYPES.includes(file.type)),
         'Semua berkas harus memiliki tipe .pdf'
       ),
+  }).refine((data) => data.text_answer || (data.files && data.files.length > 0), {
+    message: "Anda harus mengisi jawaban teks atau mengunggah file, atau keduanya.",
+    path: ["text_answer"],
   });
 
   type TValidationSchema = z.infer<typeof validationSchema>;
@@ -99,27 +186,38 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
   const onSubmitHandler = handleSubmit(async (data) => {
     const { files, text_answer } = data;
     try {
-      if (files.length > 0 && text_answer) {
-        const payload: TMyStudyAssignmentSubmissionPayload = {
-          files,
-          text: text_answer,
-        };
-
-        mutate(payload, {
-          onSuccess: () => {
-            queryClient.invalidateQueries(['mystudy-assignment-get']);
-            toast.success('Berhasil Mengunggah Tugas');
-            reset();
-          },
-          onError: (error) => {
-            toast.error(
-              error?.response?.data?.message || 'Gagal Mengunggah Tugas'
-            );
-          },
-        });
+      if (!text_answer && (!files || files.length === 0)) {
+        toast.error('Anda harus mengisi jawaban teks atau mengunggah file, atau keduanya.');
+        return;
       }
+  
+      const payload: TMyStudyAssignmentSubmissionPayload = {};
+  
+      if (text_answer) {
+        payload.text = text_answer;
+      }
+  
+      if (files && files.length > 0) {
+        payload.files = files;
+      }
+  
+      await mutate(payload, {
+        onSuccess: () => {
+          queryClient.invalidateQueries(['mystudy-assignment-get']);
+          toast.success('Berhasil Mengirim Tugas');
+          reset();
+        },
+        onError: (error) => {
+          toast.error(
+            error?.response?.data?.message || 'Gagal Mengirim Tugas'
+          );
+        },
+      });
+  
+      await queryClient.refetchQueries(['mystudy-assignment-get']);
     } catch (error) {
-      toast.error('Gagal Mengunggah Tugas');
+      console.error('Error submitting assignment:', error);
+      toast.error('Gagal Mengirim Tugas');
     }
   });
 
@@ -170,88 +268,104 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
   }[] = [
     {
       namaTabel: 'Status Pengumpulan',
-      response:
-        getMyStudyAssignmentItem?.assignment?.progress?.files === null ||
-        (getMyStudyAssignmentItem?.assignment?.progress?.files
-          .length as number) < 1
+      response: 
+        !getMyStudyAssignmentItem?.assignment?.progress?.files &&
+        !getMyStudyAssignmentItem?.assignment?.progress?.text
           ? 'Belum Mengumpulkan'
-          : 'Terkirim',
+          : 'Sudah Dikumpulkan',
     },
     {
       namaTabel: 'Status Penilaian',
-      response:
-        getMyStudyAssignmentItem?.assignment?.progress?.score === null
-          ? 'Belum dinilai'
-          : getMyStudyAssignmentItem?.assignment?.progress?.score,
+      response: getMyStudyAssignmentItem?.assignment?.progress?.score !== null
+        ? `${getMyStudyAssignmentItem?.assignment?.progress?.score}`
+        : 'Belum dinilai',
     },
     {
-      namaTabel: 'Tanggal batas pengumpulan ',
-      response:
-        new Date(
-          getMyStudyAssignmentItem?.assignment?.progress?.deadline as string
-        ).toLocaleDateString('id-ID', {
-          weekday: 'long',
-          year: 'numeric',
-          month: 'long',
-          day: 'numeric',
-        }) +
-        ' ' +
-        new Date(
-          getMyStudyAssignmentItem?.assignment?.progress?.deadline as string
-        ).toLocaleTimeString('id-ID', {
-          hour: '2-digit',
-          minute: '2-digit',
-        }) +
-        ' WIB',
-    },
-    { namaTabel: 'Waktu tersisa', response: timestamp_remaining },
-    {
-      namaTabel: 'Terakhir diubah',
-      response: getMyStudyAssignmentItem?.assignment?.progress
-        .timestamp_submitted
-        ? new Date(
-            getMyStudyAssignmentItem?.assignment?.progress
-              .timestamp_submitted as string
-          ).toLocaleDateString('id-ID', {
+      namaTabel: 'Tanggal batas pengumpulan',
+      response: getMyStudyAssignmentItem?.assignment?.progress?.deadline
+        ? new Date(getMyStudyAssignmentItem.assignment.progress.deadline).toLocaleString('id-ID', {
             weekday: 'long',
             year: 'numeric',
             month: 'long',
             day: 'numeric',
-          }) +
-          ' ' +
-          new Date(
-            getMyStudyAssignmentItem?.assignment?.progress
-              .timestamp_submitted as string
-          ).toLocaleTimeString('id-ID', {
             hour: '2-digit',
             minute: '2-digit',
-          }) +
-          ' WIB'
-        : '',
+            timeZone: 'Asia/Jakarta',
+          }) + ' WIB'
+        : '-',
+    },
+    { 
+      namaTabel: 'Waktu tersisa', 
+      response: timestamp_remaining 
     },
     {
-      namaTabel: 'Text Tugas',
-      response:
-        getMyStudyAssignmentItem?.assignment?.progress?.files === null
-          ? []
-          : getMyStudyAssignmentItem?.assignment?.progress?.text,
+      namaTabel: 'Terakhir diubah',
+      response: getMyStudyAssignmentItem?.assignment?.progress?.timestamp_submitted
+        ? new Date(getMyStudyAssignmentItem.assignment.progress.timestamp_submitted).toLocaleString('id-ID', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            timeZone: 'Asia/Jakarta',
+          }) + ' WIB'
+        : '-',
     },
-    {
-      namaTabel: 'Pengiriman Tugas',
-      response:
-        getMyStudyAssignmentItem?.assignment?.progress?.files === null
-          ? []
-          : getMyStudyAssignmentItem?.assignment?.progress?.files.map(
-              (link) => [link.document_url, link.document_filename, link.id]
-            ),
-    },
+    // {
+    //   namaTabel: 'Text Tugas',
+    //   response: getMyStudyAssignmentItem?.assignment?.progress?.text || '-',
+    // },
+    // {
+    //   namaTabel: 'Pengiriman Tugas',
+    //   response: getMyStudyAssignmentItem?.assignment?.progress?.files?.length > 0
+    //     ? getMyStudyAssignmentItem.assignment.progress.files.map((file) => [
+    //         file.document_url,
+    //         file.document_filename,
+    //         file.id,
+    //       ])
+    //     : [],
+    // },
   ];
-
+  
   const lateState = (): string => {
     if (tabelState[3].response === 'Telah Melewati Batas Waktu') {
       return 'bg-warning-550';
     }
     return 'bg-transparent';
+  };
+
+  const renderFileList = () => {
+    const files = getMyStudyAssignmentItem?.assignment?.progress?.files || [];
+    
+    return (
+      <div className="flex flex-col gap-2 mt-4">
+        {files.map((file, index) => (
+          <div key={index} className="flex items-center gap-2">
+            {isEdit && (
+              <MdOutlineRemoveCircle
+                className={`text-lg ${
+                  !isLoadingDeleteFile
+                    ? 'text-warning-base cursor-pointer'
+                    : 'text-neutral-300 cursor-not-allowed'
+                }`}
+                onClick={() => {
+                  !isLoadingDeleteFile && onRemoveFileHandler(file.id);
+                }}
+              />
+            )}
+            <Link
+              href={file.document_url}
+              target="_blank"
+              className="flex items-center gap-2 text-blue-600 hover:underline"
+            >
+              <FaFilePdf size={20} />
+              {file.document_filename}
+            </Link>
+          </div>
+        ))}
+      </div>
+    );
   };
 
   const studyAssigmentBreadcrumb = [
@@ -336,7 +450,7 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
                   ${
                     row.response === 'Belum Mengumpulkan'
                       ? lateState()
-                      : row.response === 'Terkirim' && 'bg-success-200'
+                      : row.response === 'Sudah Dikumpulkan' && 'bg-success-200'
                   }
                   ${
                     row.response === 'Telah Melewati Batas Waktu' &&
@@ -363,7 +477,7 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
                                         }`}
                                         onClick={() => {
                                           !isLoadingDeleteFile &&
-                                            onRemoveFileHandler(link[2]);
+                                          onRemoveFileHandler(link[2]);
                                         }}
                                       />
                                     )}
@@ -399,54 +513,67 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
               })}
             </div>
           </div>
-          <form onSubmit={onSubmitHandler}>
-            <div className="border-2 border-neutral-300 w-full rounded-lg mt-[36px]">
-              <TextField
-                variant="md"
-                control={control}
-                className="w-full h-[100px] p-4 rounded-t-lg border-none focus:outline-none focus:ring-0"
-                type="text"
-                isTextArea
-                name="text_answer"
-                placeholder={'Masukan jawaban... '}
-                required
-              />
-              <UploadDragbleField
-                control={control}
-                name="files"
-                className="-mt-4 rounded-t-none !border-x-0 !border-b-0 !border-t-2 border-dashed border-neutral-300"
-                variant={'sm'}
-                multiple
-              />
-            </div>
-            {errors.files?.message && (
-              <p className="text-[14px] text-red-500 mt-[8px] pt-2">
-                *{String(errors.files?.message)}
+          
+          <div className="mt-8">
+            <AssignmentDetails
+              getMyStudyAssignmentItem={getMyStudyAssignmentItem}
+              setIsEdit={setIsEdit}
+              isEdit={isEdit}
+              renderFileList={renderFileList}
+            />
+
+            <form onSubmit={onSubmitHandler}>
+              <div className="border-2 border-neutral-300 w-full rounded-lg mt-[36px]">
+                <TextField
+                  variant="md"
+                  control={control}
+                  className="w-full h-[100px] p-4 rounded-t-lg border-none focus:outline-none focus:ring-0"
+                  type="text"
+                  isTextArea
+                  name="text_answer"
+                  placeholder={'Masukan jawaban... '}
+                  required
+                />
+                <UploadDragbleField
+                  control={control}
+                  name="files"
+                  className="-mt-4 rounded-t-none !border-x-0 !border-b-0 !border-t-2 border-dashed border-neutral-300"
+                  variant={'sm'}
+                  multiple
+                />
+              </div>
+              {errors.files?.message && (
+                <p className="text-[14px] text-red-500 mt-[8px] pt-2">
+                  *{String(errors.files?.message)}
+                </p>
+              )}
+              {errors.text_answer?.message && (
+                <p className="text-[14px] text-red-500 mt-[8px] pt-2">
+                  *{String(errors.text_answer?.message)}
+                </p>
+              )}
+              <p className="text-neutral-base text-[14px] font-medium my-[24px]">
+                <span className="font-semibold">Note</span> : Pastikan berkas
+                sudah sesuai dengan ketentuan
               </p>
-            )}
-            {errors.text_answer?.message && (
-              <p className="text-[14px] text-red-500 mt-[8px] pt-2">
-                *{String(errors.text_answer?.message)}
-              </p>
-            )}
-            <p className="text-neutral-base text-[14px] font-medium my-[24px]">
-              <span className="font-semibold">Note</span> : Pastikan berkas
-              sudah sesuai dengan ketentuan
-            </p>
-            <Button
-              type={'submit'}
-              className={`mx-auto py-6 lg:py-0 w-full h-[27px] md:w-[160px] md:h-[48px] text-[16px] font-medium  text-white flex gap-x-2 rounded justify-center items-center hover:opacity-50 ${
-                isLoading
-                  ? 'bg-neutral-300 cursor-not-allowed'
-                  : 'bg-primary-500 cursor-pointer'
-              }`}
-              loading={isLoading && <LoadingButton />}
-            >
-              Kirim Tugas
-            </Button>
-          </form>
+              <Button
+                type={'submit'}
+                className={`mx-auto py-6 lg:py-0 w-full h-[27px] md:w-[160px] md:h-[48px] text-[16px] font-medium text-white flex gap-x-2 rounded justify-center items-center hover:opacity-50 ${
+                  isLoading
+                    ? 'bg-neutral-300 cursor-not-allowed'
+                    : 'bg-primary-500 cursor-pointer'
+                }`}
+                disabled={isLoading}
+                loading={isLoading && <LoadingButton />}
+              >
+                {isLoading ? 'Mengirim...' : 'Kirim Tugas'}
+              </Button>
+            </form>
+          </div>
         </div>
       </section>
     </div>
   );
 };
+
+export default StudyPlanAssigmentDetailModule;

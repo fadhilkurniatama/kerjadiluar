@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import { FC, ReactElement, useState } from 'react';
 import { toast } from 'react-hot-toast';
 import { BsQuestionCircleFill } from 'react-icons/bs';
-import { FaCheckCircle, FaClipboardList, FaGlasses, FaHourglass, FaHourglassHalf, FaUserEdit } from 'react-icons/fa';
+import { FaCheckCircle, FaClipboardList, FaHourglassHalf, FaUserEdit } from 'react-icons/fa';
 import { FaCircleCheck } from 'react-icons/fa6';
 import { IoIosLock } from 'react-icons/io';
 import {
@@ -187,6 +187,7 @@ export const SessionSection: FC<{
             const hasSubItems = item.subItemKey && progressItem && progressItem[item.subItemKey] && progressItem[item.subItemKey].length > 0;
             const shouldShowLock = isLocked || (!hasSubItems && ['MODULE', 'QUIZ', 'ASSIGNMENT'].includes(item.type));
             const isOngoing = item.type === 'ASSESSMENT' && isProgressOnGoing(session.progress, item.type) === 'ONGOING';
+            const isGrading = item.type === 'ASSIGNMENT' && isProgressOnGoing(session.progress, item.type) === 'GRADING';
 
             return (
               <div key={moduleIndex} className="mb-4 last:mb-0">
@@ -214,20 +215,11 @@ export const SessionSection: FC<{
                     {shouldShowLock ? (
                       <IoIosLock className="text-gray-400" size={24} />
                     ) : item.type === 'ASSESSMENT' && isProgressFinished(item.type) === 'FINISHED' ? (
-                      <FaCircleCheck
-                        className="text-green-600 mr-0.5"
-                        size={20}
-                      />
+                      <FaCircleCheck className="text-green-600 mr-0.5" size={20} />
                     ) : item.type === 'ASSESSMENT' && isOngoing ? (
-                      <FaHourglassHalf
-                        className="text-yellow-500 mr-0.5"
-                        size={20}
-                      />
+                      <FaUserEdit className="text-yellow-500 mr-0.5" size={20} />
                     ) : item.type === 'REFLECTION' && isProgressFinished(item.type) === 'FINISHED' ? (
-                      <FaCircleCheck
-                        className="text-green-600 mr-0.5"
-                        size={20}
-                      />
+                      <FaCircleCheck className="text-green-600 mr-0.5" size={20} />
                     ) : null}
                   </div>
                 </div>
@@ -282,36 +274,29 @@ export const SessionSection: FC<{
                                 </Link>
                               )}
                             </div>
-                            <span
-                              className={`text-sm font-medium ${
-                                isLocked
-                                  ? 'text-gray-400'
-                                  : subItem.status === 'FINISHED'
-                                  ? 'text-green-600'
-                                  : subItem.status === 'FAILED'
-                                  ? 'text-red-500'
-                                  : subItem.status === 'PENDING'
-                                  ? 'text-blue-500'
-                                  : 'text-gray-400'
-                              }`}
-                            >
+                            <span className={`text-sm font-medium ${
+                              isLocked
+                                ? 'text-gray-400'
+                                : subItem.status === 'FINISHED'
+                                ? 'text-green-600'
+                                : subItem.status === 'FAILED'
+                                ? 'text-red-500'
+                                : subItem.status === 'PENDING'
+                                ? 'text-blue-500'
+                                : subItem.status === 'GRADING'
+                                ? 'text-yellow-500'
+                                : 'text-gray-400'
+                            }`}>
                               {isLocked ? (
                                 'LOCKED'
                               ) : subItem.status === 'FINISHED' ? (
-                                <FaCheckCircle
-                                  className="text-green-600 mr-0.5"
-                                  size={20}
-                                />
+                                <FaCheckCircle className="text-green-600 mr-0.5" size={20} />
                               ) : subItem.status === 'FAILED' ? (
-                                <IoCloseCircle
-                                  className="text-red-500"
-                                  size={24}
-                                />
+                                <IoCloseCircle className="text-red-500" size={24} />
+                              ) : subItem.status === 'GRADING' ? (
+                                <FaHourglassHalf className="text-yellow-500 mr-0.5" size={20} />
                               ) : isLocked ? (
-                                <IoIosLock
-                                  className="text-gray-400"
-                                  size={24}
-                                />
+                                <IoIosLock className="text-gray-400" size={24} />
                               ) : null}
                             </span>
                           </div>

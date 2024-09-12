@@ -5,7 +5,7 @@ import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 import Image from 'next/image';
 import { useParams } from 'next/navigation';
 import { FC, ReactElement, useEffect, useState } from 'react';
-import { FaBookOpen, FaCalendarCheck, FaClipboardCheck, FaComments, FaStar } from 'react-icons/fa';
+import { FaBookOpen, FaCalendarCheck, FaClipboardCheck, FaComments, FaSort, FaStar } from 'react-icons/fa';
 import { MdArrowDropDown } from 'react-icons/md';
 import YouTube from 'react-youtube';
 import { useGetSubjectDetailsById } from '../../../hooks/mystudy/subject-detail/hook';
@@ -32,11 +32,11 @@ const TipsAndTutorials: FC = () => {
             />
             <TipItem 
               icon={<FaClipboardCheck size={18} />} 
-              text="Selesaikan modul, kuis dan tugas untuk meningkatkan progress belajar kamu"
+              text="Selesaikan modul, kuis dan tugas untuk meningkatkan progress belajar"
             />
             <TipItem 
               icon={<FaComments size={18} />} 
-              text="Gunakan fitur diskusi untuk bertanya atau berbagi wawasan dan meningkatkan point papan skor / leaderboard kamu"
+              text="Gunakan fitur diskusi untuk bertanya atau berbagi wawasan dan meningkatkan point kamu di papan skor / leaderboard"
             />
             <TipItem 
               icon={<FaStar size={18} />} 
@@ -44,7 +44,11 @@ const TipsAndTutorials: FC = () => {
             />
             <TipItem 
               icon={<FaCalendarCheck size={18} />} 
-              text="Absensi kamu akan dihitung berdasarkan progress belajar kamu"
+              text="Absensi kamu akan dihitung berdasarkan progress belajar yang telah selesai"
+            />
+            <TipItem
+              icon={<FaSort size={18} />}
+              text="Kerjakan modul, kuis, dan tugas sesuai urutan yang ada"
             />
           </ul>
         </div>

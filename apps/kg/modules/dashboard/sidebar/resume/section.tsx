@@ -32,8 +32,7 @@ export const ResumeSection: FC = () => {
           <div className="flex mb-1">
             <span className="text-white/75">Kamu mengambil</span>
             <span className="text-white border-b-2 border-white/70 decoration-white/70 mx-1">
-              {profile?.role === 'STUDENT' ? profile?.current_subjects : '-'}{' '}
-              Mata Kuliah
+              {profile?.current_subjects} Studi
             </span>
           </div>
         </div>

@@ -5,14 +5,14 @@ import { studyPlanBreadCumbs } from '../../utils/constantAdministrations';
 import { RencanaStudiModule } from '../../modules/rencana-studi';
 
 export const metadata: Metadata = {
-  title: 'Kampus Gratis - Rencana Studi - Fakultas',
+  title: 'Rencana Studi',
   description:
     'Platform belajar gratis pertama di Indonesia, belajar mudah dengan kampus gratis bisa diakses siapapun khususnya kaum marginal',
 };
 
 const StudyPlanPage: NextPage = () => {
   return (
-    <BaseLayout title="Pilih Fakultas">
+    <BaseLayout title="Rencana Studi">
       <BreadCrumb bgColor="bg-neutral-50" items={studyPlanBreadCumbs} />
       <RencanaStudiModule />
     </BaseLayout>

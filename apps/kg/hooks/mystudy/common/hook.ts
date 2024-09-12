@@ -21,7 +21,7 @@ export const useMyStudyBreadCrumbsItems = ({
       link: '/dashboard',
     },
     {
-      name: 'Studi-ku',
+      name: 'Studi-Ku',
       link: '/studi-ku',
     },
   ];

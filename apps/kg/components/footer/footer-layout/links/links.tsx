@@ -12,7 +12,7 @@ export const FooterLinks: FC = (): ReactElement => {
             <Link href={'/rencana-studi'}>Rencana Studi</Link>
           </li>
           <li className="hover:underline hover:text-version3-500 hover:underline-offset-2 transition-colors ease-in-out duration-300 cursor-pointer">
-            <Link href={'/studi-ku'}>Studiku</Link>
+            <Link href={'/studi-ku'}>Studi-Ku</Link>
           </li>
           <li className="hover:underline hover:text-version3-500 hover:underline-offset-2 transition-colors ease-in-out duration-300 cursor-pointer">
             <Link href={'/panduan'}>Panduan</Link>

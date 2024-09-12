@@ -5,7 +5,7 @@ import React, { ReactElement } from 'react';
 
 const PenilaianPengajarPage = (): ReactElement => {
   return (
-    <BaseLayout title="studi-ku">
+    <BaseLayout title="Studi-Ku">
       <PenilaianPengajarModule />
     </BaseLayout>
   );

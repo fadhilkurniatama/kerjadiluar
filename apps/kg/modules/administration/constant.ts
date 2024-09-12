@@ -6,7 +6,7 @@ export const navbarMenu = [
     link: '/dashboard',
   },
   {
-    name: 'Studi-ku',
+    name: 'Studi-Ku',
     link: '/studi-ku',
   },
   {
@@ -26,7 +26,7 @@ export const navbarMenu = [
 export const featureList = [
   { link: '/', name: 'Administrasi' },
   { link: '/', name: 'Rencana Study' },
-  { link: '/', name: 'Studi-ku' },
+  { link: '/', name: 'Studi-Ku' },
   { link: '/', name: 'Program Study' },
   { link: '/', name: 'Pelatihan-ku' },
   { link: '/', name: 'Nilai & Sertifikat' },
@@ -131,7 +131,7 @@ export const myStudyBreadCumbs = [
     link: '/beranda',
   },
   {
-    name: 'Studi-ku',
+    name: 'Studi-Ku',
     link: '/studi-ku',
   },
 ];
@@ -172,7 +172,7 @@ export const courseBreadCumbs = [
     link: '/beranda',
   },
   {
-    name: 'Studi-ku',
+    name: 'Studi-Ku',
     link: '/studi-ku',
   },
   {
@@ -187,7 +187,7 @@ export const modulCourseBreadCumbs = [
     link: '/beranda',
   },
   {
-    name: 'Studi-ku',
+    name: 'Studi-Ku',
     link: '/studi-ku',
   },
   {
@@ -206,7 +206,7 @@ export const quizBreadCumbs = [
     link: '/beranda',
   },
   {
-    name: 'Studi-ku',
+    name: 'Studi-Ku',
     link: '/studi-ku',
   },
   {
@@ -228,7 +228,7 @@ export const modulBreadCumbs = [
 
 export const tugasBreadCumbs = [
   {
-    name: 'Studi-ku',
+    name: 'Studi-Ku',
     link: '/studi-ku',
   },
   {
@@ -247,7 +247,7 @@ export const contentModulBreadCumbs = [
     link: '/beranda',
   },
   {
-    name: 'Studi-ku',
+    name: 'Studi-Ku',
     link: '/studi-ku',
   },
   {

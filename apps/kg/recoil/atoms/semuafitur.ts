@@ -27,7 +27,7 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
     },
     {
       id: 2,
-      namaFitur: 'Studi-ku',
+      namaFitur: 'Studi-Ku',
       icon: '/icons/semua-fitur/studiku.svg',
       warna: '#FEDBD7',
       slug: '/studi-ku',

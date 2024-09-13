@@ -18,7 +18,8 @@ const TabButton: FC<{
       isActive ? 'bg-primary-500 text-white' : 'text-primary-500'
     } py-2 w-full cursor-pointer font-semibold outline-none ${
       isActive ? 'border-b-2 border-primary-500' : ''
-    } ${!isLast ? 'border-r border-primary-500' : ''}`}
+    } ${!isLast ? 'border-r border-primary-500' : ''} 
+    text-xs sm:text-sm`} // Updated font size here
     onClick={onClick}
   >
     {children}
@@ -56,7 +57,6 @@ export const MyStudyModule: FC = (): ReactElement => {
 
   useEffect(() => {
     if (!isLoading) {
-      // Add a small delay to ensure SkeletonLoader is visible
       setTimeout(() => setIsInitialLoading(false), 500);
     }
   }, [isLoading]);
@@ -89,7 +89,7 @@ export const MyStudyModule: FC = (): ReactElement => {
         </div>
         <div className="flex flex-col gap-4 mt-5">
           <Tab.Group as="div" className="w-full" selectedIndex={getTabIndex(selectedTab)}>
-            <Tab.List className="flex text-sm sm:text-lg font-medium border border-primary-500 rounded-lg overflow-hidden">
+            <Tab.List className="flex font-medium border border-primary-500 rounded-lg overflow-hidden">
               <TabButton
                 isActive={selectedTab === 'semua'}
                 onClick={() => handleTabChange('semua')}

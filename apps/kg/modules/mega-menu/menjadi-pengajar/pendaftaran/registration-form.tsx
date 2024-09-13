@@ -13,10 +13,13 @@ export const EDUCATION_LEVEL_OPTIONS = [
 ];
 
 export const CONTRIBUTION_OPTIONS = [
-  { key: 'MENGAJAR', value: 'Mengajar' },
-  { key: 'MENILAI', value: 'Menilai' },
-  { key: 'MEMBUAT_KONTEN', value: 'Membuat Konten' },
-  { key: 'MENTORING', value: 'Mentoring' },
+  { key: 'MENGAJAR', value: 'Mengajar (di videokan)' },
+  { key: 'MENILAI', value: 'Menilai Tugas & Ujian' },
+  {
+    key: 'MEMBUAT_KONTEN',
+    value: 'Membuat Materi PPT, Artikel, Quiz, dan Tugas',
+  },
+  { key: 'MENTORING', value: 'Live Mentoring' },
   { key: 'RISET', value: 'Riset' },
   { key: 'PENGEMBANGAN_KURIKULUM', value: 'Pengembangan Kurikulum' },
 ];

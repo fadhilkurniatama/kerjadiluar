@@ -32,8 +32,8 @@ const SkeletonCard = () => (
 );
 
 const SkeletonLoader = () => (
-  <div className="w-full mx-auto px-2">
-    <div className="bg-gray-200 h-12 rounded-lg mb-6 animate-pulse"></div>
+  <div className="w-full mx-auto mt-4">
+    <div className="bg-gray-200 h-14 rounded-lg mb-6 animate-pulse"></div>
     <div className="grid lg:grid-cols-2 xl:grid-cols-3 grid-cols-1 gap-4 mt-6 pb-40">
       <SkeletonCard />
       <SkeletonCard />

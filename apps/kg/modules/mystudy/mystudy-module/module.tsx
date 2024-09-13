@@ -1,6 +1,6 @@
 'use client';
 
-import React, { FC, ReactElement, useEffect, useMemo } from 'react';
+import React, { FC, ReactElement, useEffect, useMemo, useState } from 'react';
 import { Tab } from '@headlessui/react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useGetMyStudyv2 } from '../../../hooks/mystudy/mystudy-module/hook';
@@ -29,7 +29,8 @@ export const MyStudyModule: FC = (): ReactElement => {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const tab = searchParams.get('tab') || 'semua';
+  const [selectedTab, setSelectedTab] = useState('semua');
+  const [isInitialLoading, setIsInitialLoading] = useState(true);
 
   const { data: dataMyStudy, isLoading } = useGetMyStudyv2();
 
@@ -44,13 +45,37 @@ export const MyStudyModule: FC = (): ReactElement => {
   }, [dataMyStudy]);
 
   useEffect(() => {
-    if (!searchParams.get('tab')) {
+    const tab = searchParams.get('tab');
+    if (tab && ['semua', 'mata-kuliah', 'bootcamp', 'selesai'].includes(tab)) {
+      setSelectedTab(tab);
+    } else {
       router.replace(`${pathname}?tab=semua`);
+      setSelectedTab('semua');
     }
   }, [pathname, router, searchParams]);
 
+  useEffect(() => {
+    if (!isLoading) {
+      // Add a small delay to ensure SkeletonLoader is visible
+      setTimeout(() => setIsInitialLoading(false), 500);
+    }
+  }, [isLoading]);
+
   const handleTabChange = (newTab: string) => {
     router.push(`${pathname}?tab=${newTab}`);
+    setSelectedTab(newTab);
+  };
+
+  const getTabIndex = (tab: string) => {
+    const tabOrder = ['semua', 'mata-kuliah', 'bootcamp', 'selesai'];
+    return tabOrder.indexOf(tab);
+  };
+
+  const renderTabContent = (data: any[]) => {
+    if (isInitialLoading) {
+      return <SkeletonLoader />;
+    }
+    return <TabContentMyStudySection data={data} />;
   };
 
   return (
@@ -63,28 +88,28 @@ export const MyStudyModule: FC = (): ReactElement => {
           </p>
         </div>
         <div className="flex flex-col gap-4 mt-5">
-          <Tab.Group as="div" className="w-full" defaultIndex={0}>
+          <Tab.Group as="div" className="w-full" selectedIndex={getTabIndex(selectedTab)}>
             <Tab.List className="flex text-sm sm:text-lg font-medium border border-primary-500 rounded-lg overflow-hidden">
               <TabButton
-                isActive={tab === 'semua'}
+                isActive={selectedTab === 'semua'}
                 onClick={() => handleTabChange('semua')}
               >
                 Semua Studi
               </TabButton>
               <TabButton
-                isActive={tab === 'mata-kuliah'}
+                isActive={selectedTab === 'mata-kuliah'}
                 onClick={() => handleTabChange('mata-kuliah')}
               >
                 Mata Kuliah
               </TabButton>
               <TabButton
-                isActive={tab === 'bootcamp'}
+                isActive={selectedTab === 'bootcamp'}
                 onClick={() => handleTabChange('bootcamp')}
               >
                 Bootcamp
               </TabButton>
               <TabButton
-                isActive={tab === 'selesai'}
+                isActive={selectedTab === 'selesai'}
                 onClick={() => handleTabChange('selesai')}
                 isLast
               >
@@ -92,34 +117,10 @@ export const MyStudyModule: FC = (): ReactElement => {
               </TabButton>
             </Tab.List>
             <Tab.Panels>
-              <Tab.Panel>
-                {isLoading ? (
-                  <SkeletonLoader />
-                ) : (
-                  <TabContentMyStudySection data={allSubjects} />
-                )}
-              </Tab.Panel>
-              <Tab.Panel>
-                {isLoading ? (
-                  <SkeletonLoader />
-                ) : (
-                  <TabContentMyStudySection data={collegeSubjects} />
-                )}
-              </Tab.Panel>
-              <Tab.Panel>
-                {isLoading ? (
-                  <SkeletonLoader />
-                ) : (
-                  <TabContentMyStudySection data={bootcampSubjects} />
-                )}
-              </Tab.Panel>
-              <Tab.Panel>
-                {isLoading ? (
-                  <SkeletonLoader />
-                ) : (
-                  <TabContentMyStudySection data={completedSubjects} />
-                )}
-              </Tab.Panel>
+              <Tab.Panel>{renderTabContent(allSubjects)}</Tab.Panel>
+              <Tab.Panel>{renderTabContent(collegeSubjects)}</Tab.Panel>
+              <Tab.Panel>{renderTabContent(bootcampSubjects)}</Tab.Panel>
+              <Tab.Panel>{renderTabContent(completedSubjects)}</Tab.Panel>
             </Tab.Panels>
           </Tab.Group>
         </div>

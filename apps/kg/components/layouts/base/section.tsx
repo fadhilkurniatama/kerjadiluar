@@ -68,7 +68,6 @@ import PendaftaranIcon from './assets/icons/proses/ic-pendaftaran';
 import PenyaluranKerjaIcon from './assets/icons/proses/ic-penyaluran';
 import PerbandinganIcon from './assets/icons/proses/ic-perbandingan';
 
-// Define a type for navigation items
 type ExtendedNavItem = {
   name: string;
   link: string;
@@ -112,6 +111,13 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
   const [getMobileNavbar, setMobileNavbar] = useRecoilState(MobileNavbarState);
   const lastPathRef = useRef<string | null>(null);
   const isConnectingRef = useRef<boolean>(false);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    if (status !== 'loading') {
+      setIsLoading(false);
+    }
+  }, [status]);
 
   useEffect(() => {
     if (status === 'authenticated' && session?.user?.token?.access_token) {
@@ -154,19 +160,17 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
     }
   }, [isSocketConnected, retryConnection]);
 
-  // Reconnect socket when location changes
   useEffect(() => {
     if (pathname !== lastPathRef.current) {
       if (accessToken && isSocketConnected) {
         socketService.reconnect(accessToken, 'inbox');
-        setIsSocketConnected(false); // This will trigger the connection process
+        setIsSocketConnected(false);
       }
       
       lastPathRef.current = pathname;
     }
   }, [pathname, accessToken, isSocketConnected]);
 
-  // on disconnect
   useEffect(() => {
     const handleDisconnect = () => {
       setIsSocketConnected(false);
@@ -559,7 +563,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         },
       },
     ],
-    []
+    [getMobileNavbar, setMobileNavbar]
   );
 
   const handleNavigation = useCallback(
@@ -573,10 +577,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
     [router]
   );
 
-  if (
-    status === 'loading' ||
-    (isSocketConnected === false && status === 'authenticated')
-  ) {
+  if (isLoading) {
     return <LoadingSpinner />;
   }
 
@@ -606,7 +607,6 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         {children}
       </section>
 
-      {/* Custom bottom navigation for small screens */}
       <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 sm:hidden z-40">
         <div className="flex justify-around">
           {(status === 'authenticated'

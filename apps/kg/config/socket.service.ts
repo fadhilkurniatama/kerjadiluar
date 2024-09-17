@@ -10,10 +10,10 @@ class SocketService {
   };
 
   private getURL(endpoint: SocketEndpoint): string {
-    // const BASE_URL = "https://api.kampusgratis.id/io";
-    // return `${BASE_URL}/${endpoint}`;
-    const BASE_URL_LOCAL = "http://localhost:7000/io";
-    return `${BASE_URL_LOCAL}/${endpoint}`;
+    const BASE_URL = "https://api.kampusgratis.id/io";
+    return `${BASE_URL}/${endpoint}`;
+    // const BASE_URL_LOCAL = "http://localhost:7000/io";
+    // return `${BASE_URL_LOCAL}/${endpoint}`;
   }
 
   connect(token: string, endpoint: SocketEndpoint) {

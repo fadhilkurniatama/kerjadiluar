@@ -19,7 +19,7 @@ const useScreenTimeTracker = (userId: string | undefined, accessToken: string | 
       lastActivityRef.current = Date.now();
       if (!isActiveRef.current) {
         isActiveRef.current = true;
-        console.log('Activity detected: User is now active');
+        // console.log('Activity detected: User is now active');
         sendHeartbeat();
       }
       
@@ -29,7 +29,7 @@ const useScreenTimeTracker = (userId: string | undefined, accessToken: string | 
       
       activityTimeoutRef.current = setTimeout(() => {
         isActiveRef.current = false;
-        console.log('Inactivity timeout: User is now inactive');
+        // console.log('Inactivity timeout: User is now inactive');
         sendHeartbeat();
       }, ACTIVITY_TIMEOUT);
     }
@@ -44,8 +44,8 @@ const useScreenTimeTracker = (userId: string | undefined, accessToken: string | 
     const isActive = isActiveRef.current && isTabActiveRef.current;
     
     if (!userId || !accessToken || !isTabActiveRef.current) {
-      console.log('Skipping normal heartbeat: User ID or access token missing, or tab inactive');
-      console.log('Sending inactive heartbeat instead');
+      // console.log('Skipping normal heartbeat: User ID or access token missing, or tab inactive');
+      // console.log('Sending inactive heartbeat instead');
       
       const inactiveHeartbeatData = {
         userId: userId || 'unknown',
@@ -56,7 +56,7 @@ const useScreenTimeTracker = (userId: string | undefined, accessToken: string | 
       };
       
       try {
-        console.log("Sending inactive heartbeat:", inactiveHeartbeatData);
+        // console.log("Sending inactive heartbeat:", inactiveHeartbeatData);
         socketService.emit('screen_time_heartbeat', inactiveHeartbeatData, 'inbox');
       } catch (error) {
         console.error("Error sending inactive heartbeat:", error);
@@ -65,7 +65,7 @@ const useScreenTimeTracker = (userId: string | undefined, accessToken: string | 
       return;
     }
   
-    console.log(`Sending heartbeat - Active: ${isActive}, Tab Active: ${isTabActiveRef.current}`);
+    // console.log(`Sending heartbeat - Active: ${isActive}, Tab Active: ${isTabActiveRef.current}`);
   
     const heartbeatData = {
       userId,
@@ -76,7 +76,7 @@ const useScreenTimeTracker = (userId: string | undefined, accessToken: string | 
     };
   
     try {
-      console.log("Sending heartbeat:", heartbeatData);
+      // console.log("Sending heartbeat:", heartbeatData);
       socketService.emit('screen_time_heartbeat', heartbeatData, 'inbox');
     } catch (error) {
       console.error("Error sending heartbeat:", error);
@@ -97,24 +97,24 @@ const useScreenTimeTracker = (userId: string | undefined, accessToken: string | 
 
     const handleVisibilityChange = () => {
       isTabActiveRef.current = !document.hidden;
-      console.log(`Tab visibility changed: ${isTabActiveRef.current ? 'Visible' : 'Hidden'}`);
+      // console.log(`Tab visibility changed: ${isTabActiveRef.current ? 'Visible' : 'Hidden'}`);
       if (document.hidden) {
         isActiveRef.current = false;
-        console.log('Tab hidden: User is now inactive');
+        // console.log('Tab hidden: User is now inactive');
       } else {
-        console.log('Tab visible: Updating activity');
+        // console.log('Tab visible: Updating activity');
         updateActivity();
       }
       sendHeartbeat();
     };
 
     const handleUserActivity = () => {
-      console.log('User activity detected');
+      // console.log('User activity detected');
       updateActivity();
     };
 
     const handleScreenTimeUpdate = (data: { sessionTime: number; connectedAt: string }) => {
-      console.log('Received screen time update:', data);
+      // console.log('Received screen time update:', data);
       setScreenTime(data.sessionTime);
       connectedAtRef.current = new Date(data.connectedAt).getTime();
     };
@@ -127,7 +127,7 @@ const useScreenTimeTracker = (userId: string | undefined, accessToken: string | 
 
     try {
       if (!socketService.isConnected('inbox')) {
-        console.log('Connecting to socket service');
+        // console.log('Connecting to socket service');
         socketService.connect(accessToken, 'inbox');
       }
 
@@ -138,10 +138,10 @@ const useScreenTimeTracker = (userId: string | undefined, accessToken: string | 
 
       heartbeatInterval = setInterval(() => {
         if (isTabActiveRef.current) {
-          console.log('Heartbeat interval triggered');
+          // console.log('Heartbeat interval triggered');
           sendHeartbeat();
         } else {
-          console.log('Tab inactive: Sending inactive heartbeat');
+          // console.log('Tab inactive: Sending inactive heartbeat');
           sendHeartbeat();
         }
       }, 10000);
@@ -150,13 +150,13 @@ const useScreenTimeTracker = (userId: string | undefined, accessToken: string | 
 
       activityTimeoutRef.current = setTimeout(() => {
         isActiveRef.current = false;
-        console.log('Initial inactivity timeout: User is now inactive');
+        // console.log('Initial inactivity timeout: User is now inactive');
         sendHeartbeat();
       }, ACTIVITY_TIMEOUT);
 
       screenTimeIntervalRef.current = setInterval(updateLocalScreenTime, 1000);
 
-      console.log('Sending initial heartbeat');
+      // console.log('Sending initial heartbeat');
       sendHeartbeat();
     } catch (error) {
       console.error("Error setting up screen time tracker:", error);
@@ -164,7 +164,7 @@ const useScreenTimeTracker = (userId: string | undefined, accessToken: string | 
     }
 
     return () => {
-      console.log('Cleaning up screen time tracker');
+      // console.log('Cleaning up screen time tracker');
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       ['mousemove', 'keydown', 'click', 'scroll', 'touchstart'].forEach(eventType => {
         window.removeEventListener(eventType, handleUserActivity);

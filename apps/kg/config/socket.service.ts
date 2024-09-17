@@ -38,13 +38,13 @@ class SocketService {
       this.reattachListeners(endpoint);
     });
 
-    this.sockets[endpoint]?.on('disconnect', () => {
-      console.log(`Disconnected from ${endpoint} socket server`);
-    });
+    // this.sockets[endpoint]?.on('disconnect', () => {
+    //   console.log(`Disconnected from ${endpoint} socket server`);
+    // });
 
-    this.sockets[endpoint]?.onAny((event, ...args) => {
-      console.log(`Received event on ${endpoint}:`, event, ...args);
-    });
+    // this.sockets[endpoint]?.onAny((event, ...args) => {
+    //   console.log(`Received event on ${endpoint}:`, event, ...args);
+    // });
 
     return this.sockets[endpoint];
   }

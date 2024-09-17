@@ -25,19 +25,36 @@ const QuizInfoCard = ({ icon, title, value }: {
 
 const formatDuration = (minutes: number): string => {
   const hours = Math.floor(minutes / 60);
-  const remainingMinutes = minutes % 60;
-  const remainingSeconds = minutes * 60 % 60;
+  const remainingMinutes = Math.floor(minutes % 60);
+  const remainingSeconds = Math.round((minutes * 60) % 60);
+
+  let result = '';
+  
   if (hours > 0) {
-    return `${hours} jam ${remainingMinutes} menit`;
+    result += `${hours} jam `;
   }
-  return `${remainingMinutes.toFixed(0)} menit ${remainingSeconds.toFixed(0)} detik`;
+  
+  if (remainingMinutes > 0) {
+    result += `${remainingMinutes} menit`;
+  }
+  
+  if (remainingSeconds > 0) {
+    if (result.length > 0) {
+      result += ' ';
+    }
+    result += `${remainingSeconds} detik`;
+  } else if (remainingMinutes === 0 && hours === 0) {
+    result = '0 detik'; // If only seconds are present and no hours or minutes, display "0 detik"
+  }
+
+  return result.trim() || '0 detik'; // Default to '0 detik' if no duration is provided
 };
 
 const formatNumber = (num: number | string | undefined): string => {
   if (num === undefined || num === null) return 'Tidak tersedia';
   const parsedNum = typeof num === 'string' ? parseFloat(num) : num;
   if (isNaN(parsedNum)) return 'Tidak tersedia';
-  return Number.isInteger(parsedNum) ? parsedNum.toString() : parsedNum.toFixed(2);
+  return Number.isInteger(parsedNum) ? parsedNum.toString() : parsedNum.toFixed(0);
 };
 
 export const QuizDetailModule = () => {
@@ -48,7 +65,15 @@ export const QuizDetailModule = () => {
 
   useEffect(() => {
     if (data?.data?.subject?.name && quizDesc?.title) {
-      document.title = `Kuis ${quizDesc.title} Pertemuan ${data.data.session.session_no} - ${data.data.subject.name} | Kampus Gratis`;
+      let title = quizDesc.title.trim();
+    
+      const titleUpper = title.toLocaleUpperCase();
+
+      if (titleUpper.startsWith('QUIZ') || titleUpper.startsWith('KUIS')) {
+        title = title.slice(4).trim();
+      }
+    
+      document.title = `Kuis ${title} Pertemuan ${data.data.session.session_no} - ${data.data.subject.name} | Kampus Gratis`;
       
       if (typeof window !== 'undefined') {
         window.gtag('config', 'G-YWYY60L1FX', {

@@ -319,7 +319,7 @@ export const SessionSection: React.FC<SessionSectionProps> = ({ session, index, 
         }`}
       >
         <span>
-          {index + 1}. {session.title}
+          Pertemuan {index + 1}: {session.title}
           {session.start_at && isSessionLocked()
             ? ` - ${new Date(session.start_at).toLocaleDateString('id-ID', {
                 year: 'numeric',

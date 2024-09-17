@@ -159,7 +159,7 @@ const StudentInboxModule: React.FC = () => {
     };
   }, [openedUser]);
 
-  if(!isSocketConnected && retryCount < 5) {
+  if(!isSocketConnected && retryCount < 5 && status === 'authenticated' && !socketService.isConnected('inbox')) {
     return (
       <BaseLayout>
         <div className="flex flex-col items-center justify-center h-[calc(100vh-186px)]">

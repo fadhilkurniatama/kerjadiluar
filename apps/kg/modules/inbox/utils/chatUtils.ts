@@ -59,7 +59,6 @@ export const formatDate = (date: Date): string => {
 
 export const sortAndGroupMessagesByDate = (messages: any[]): { date: Date; messages: any[] }[] => {
   if (!Array.isArray(messages) || messages.length === 0) {
-    console.warn('No messages to sort and group');
     return [];
   }
 
@@ -72,7 +71,6 @@ export const sortAndGroupMessagesByDate = (messages: any[]): { date: Date; messa
   const groups: { [key: string]: any[] } = {};
   sortedMessages.forEach(message => {
     if (!message) {
-      console.warn('Skipping undefined message');
       return;
     }
     

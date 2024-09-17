@@ -87,7 +87,6 @@ const StudentInboxChatWindow: React.FC<{
     socketService.emit('v1_get_chat_histories', { receiver_id: receiverId, page }, 'inbox');
   
     const handleResponse = (response: any) => {
-      console.log("Received response:", response); // Debugging line
       if (response.code === 200) {
         setTimeout(() => {
           setContact({ full_name: response.data.full_name });
@@ -97,7 +96,7 @@ const StudentInboxChatWindow: React.FC<{
           setMeta(response.meta);
           setIsLoading(false);
           setIsLoadingOlder(false);
-    
+
           if (scrollContainer) {
             const newScrollHeight = scrollContainer.scrollHeight;
             const heightDifference = newScrollHeight - previousScrollHeight;
@@ -224,9 +223,9 @@ const StudentInboxChatWindow: React.FC<{
     return () => {
       socketService.off('v1_chat_send_message_response', handleSendMessageResponse, 'inbox');
       socketService.off('v1_chat_send_message_error', handleSendMessageError, 'inbox');
-      socketService.off("v1_chat_receive_message_response", 'inbox');
+      socketService.off("v1_chat_receive_message_response", () => {}, 'inbox');
 
-      socketService.off("v1_messages_seen_response", 'inbox');
+      socketService.off("v1_messages_seen_response", () => {}, 'inbox');
     };
   }, [socketService]);
 
@@ -303,9 +302,9 @@ const StudentInboxChatWindow: React.FC<{
                       {formatDate(group.date)}
                     </span>
                   </div>
-                  {group.messages.map((message: Message) => (
+                  {group.messages.map((message: Message, messageIndex: number) => (
                     <MessageBubble 
-                      key={message.id} 
+                      key={`${message.id}-${messageIndex}`}  // Updated key to include index
                       message={message} 
                       isFromMe={message.is_message_from_current_user} 
                     />

@@ -12,12 +12,14 @@ const useScreenTimeTracker = (userId: string | undefined, accessToken: string | 
   const isActiveRef = useRef<boolean>(true);
   const isTabActiveRef = useRef<boolean>(true);
   const activityTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const screenTimeIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
   const updateActivity = useCallback(() => {
     if (isTabActiveRef.current) {
       lastActivityRef.current = Date.now();
       if (!isActiveRef.current) {
         isActiveRef.current = true;
+        console.log('Activity detected: User is now active');
         sendHeartbeat();
       }
       
@@ -27,29 +29,52 @@ const useScreenTimeTracker = (userId: string | undefined, accessToken: string | 
       
       activityTimeoutRef.current = setTimeout(() => {
         isActiveRef.current = false;
+        console.log('Inactivity timeout: User is now inactive');
         sendHeartbeat();
       }, ACTIVITY_TIMEOUT);
     }
   }, []);
 
   const sendHeartbeat = useCallback(() => {
-    if (!userId || !accessToken || !isTabActiveRef.current) {
-      return;
-    }
-
     const currentTime = Date.now();
     const timeSinceLastHeartbeat = currentTime - lastHeartbeatRef.current;
     const timeSinceSessionStart = currentTime - sessionStartTimeRef.current;
     lastHeartbeatRef.current = currentTime;
-
+  
+    const isActive = isActiveRef.current && isTabActiveRef.current;
+    
+    if (!userId || !accessToken || !isTabActiveRef.current) {
+      console.log('Skipping normal heartbeat: User ID or access token missing, or tab inactive');
+      console.log('Sending inactive heartbeat instead');
+      
+      const inactiveHeartbeatData = {
+        userId: userId || 'unknown',
+        timestamp: currentTime,
+        timeSinceLastHeartbeat,
+        timeSinceSessionStart,
+        isActive: false,
+      };
+      
+      try {
+        console.log("Sending inactive heartbeat:", inactiveHeartbeatData);
+        socketService.emit('screen_time_heartbeat', inactiveHeartbeatData, 'inbox');
+      } catch (error) {
+        console.error("Error sending inactive heartbeat:", error);
+      }
+      
+      return;
+    }
+  
+    console.log(`Sending heartbeat - Active: ${isActive}, Tab Active: ${isTabActiveRef.current}`);
+  
     const heartbeatData = {
       userId,
       timestamp: currentTime,
       timeSinceLastHeartbeat,
       timeSinceSessionStart,
-      isActive: isActiveRef.current && isTabActiveRef.current,
+      isActive,
     };
-
+  
     try {
       console.log("Sending heartbeat:", heartbeatData);
       socketService.emit('screen_time_heartbeat', heartbeatData, 'inbox');
@@ -60,9 +85,11 @@ const useScreenTimeTracker = (userId: string | undefined, accessToken: string | 
 
   useEffect(() => {
     if (!userId || !accessToken) {
+      console.log('Screen time tracker not initialized: User ID or access token missing');
       return;
     }
 
+    console.log('Initializing screen time tracker');
     sessionStartTimeRef.current = Date.now();
     lastActivityRef.current = Date.now();
 
@@ -70,25 +97,37 @@ const useScreenTimeTracker = (userId: string | undefined, accessToken: string | 
 
     const handleVisibilityChange = () => {
       isTabActiveRef.current = !document.hidden;
+      console.log(`Tab visibility changed: ${isTabActiveRef.current ? 'Visible' : 'Hidden'}`);
       if (document.hidden) {
         isActiveRef.current = false;
+        console.log('Tab hidden: User is now inactive');
       } else {
+        console.log('Tab visible: Updating activity');
         updateActivity();
       }
       sendHeartbeat();
     };
 
     const handleUserActivity = () => {
+      console.log('User activity detected');
       updateActivity();
     };
 
     const handleScreenTimeUpdate = (data: { sessionTime: number; connectedAt: string }) => {
+      console.log('Received screen time update:', data);
       setScreenTime(data.sessionTime);
       connectedAtRef.current = new Date(data.connectedAt).getTime();
     };
 
+    const updateLocalScreenTime = () => {
+      if (isActiveRef.current && isTabActiveRef.current) {
+        setScreenTime(prevTime => prevTime + 1);
+      }
+    };
+
     try {
       if (!socketService.isConnected('inbox')) {
+        console.log('Connecting to socket service');
         socketService.connect(accessToken, 'inbox');
       }
 
@@ -99,6 +138,10 @@ const useScreenTimeTracker = (userId: string | undefined, accessToken: string | 
 
       heartbeatInterval = setInterval(() => {
         if (isTabActiveRef.current) {
+          console.log('Heartbeat interval triggered');
+          sendHeartbeat();
+        } else {
+          console.log('Tab inactive: Sending inactive heartbeat');
           sendHeartbeat();
         }
       }, 10000);
@@ -107,9 +150,13 @@ const useScreenTimeTracker = (userId: string | undefined, accessToken: string | 
 
       activityTimeoutRef.current = setTimeout(() => {
         isActiveRef.current = false;
+        console.log('Initial inactivity timeout: User is now inactive');
         sendHeartbeat();
       }, ACTIVITY_TIMEOUT);
 
+      screenTimeIntervalRef.current = setInterval(updateLocalScreenTime, 1000);
+
+      console.log('Sending initial heartbeat');
       sendHeartbeat();
     } catch (error) {
       console.error("Error setting up screen time tracker:", error);
@@ -117,12 +164,14 @@ const useScreenTimeTracker = (userId: string | undefined, accessToken: string | 
     }
 
     return () => {
+      console.log('Cleaning up screen time tracker');
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       ['mousemove', 'keydown', 'click', 'scroll', 'touchstart'].forEach(eventType => {
         window.removeEventListener(eventType, handleUserActivity);
       });
       if (heartbeatInterval) clearInterval(heartbeatInterval);
       if (activityTimeoutRef.current) clearTimeout(activityTimeoutRef.current);
+      if (screenTimeIntervalRef.current) clearInterval(screenTimeIntervalRef.current);
       socketService.off('screen_time_update', handleScreenTimeUpdate, 'inbox');
     };
   }, [userId, accessToken, sendHeartbeat, updateActivity]);

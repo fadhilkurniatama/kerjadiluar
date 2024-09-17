@@ -611,11 +611,11 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         {children}
       </section>
 
-      {status === 'authenticated' && screenTime > 0 && (
+      {/* {status === 'authenticated' && screenTime > 0 && (
         <div className="fixed bottom-16 right-4 bg-white p-2 rounded-lg shadow-md">
           Screen time: {Math.floor(screenTime / 60)} minutes ({screenTime} seconds)
         </div>
-      )}
+      )} */}
 
       <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 sm:hidden z-40">
         <div className="flex justify-around">

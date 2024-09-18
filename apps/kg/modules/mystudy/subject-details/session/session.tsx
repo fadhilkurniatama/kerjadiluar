@@ -3,7 +3,13 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import React, { useState } from 'react';
 import { toast } from 'react-hot-toast';
-import { FaCheckCircle, FaClipboardList, FaHourglassHalf, FaRegCalendarAlt, FaUserEdit } from 'react-icons/fa';
+import {
+  FaCheckCircle,
+  FaClipboardList,
+  FaHourglassHalf,
+  FaRegCalendarAlt,
+  FaUserEdit,
+} from 'react-icons/fa';
 import { IoIosLock } from 'react-icons/io';
 import {
   IoChatboxEllipses,
@@ -46,7 +52,11 @@ type SessionSectionProps = {
   subjectSession: Session[];
 };
 
-export const SessionSection: React.FC<SessionSectionProps> = ({ session, index, subjectSession }) => {
+export const SessionSection: React.FC<SessionSectionProps> = ({
+  session,
+  index,
+  subjectSession,
+}) => {
   const [isOpen, setIsOpen] = useState('');
   const pathname = usePathname();
 
@@ -71,17 +81,23 @@ export const SessionSection: React.FC<SessionSectionProps> = ({ session, index, 
         .reverse()
         .find((s) => !s.is_locked && (!s.start_at || isSessionStarted()));
       if (lastOnGoingSession) {
-        const lastOnGoingContent = lastOnGoingSession.progress.find(p => p.status === 'ONGOING');
+        const lastOnGoingContent = lastOnGoingSession.progress.find(
+          (p) => p.status === 'ONGOING'
+        );
         if (lastOnGoingContent) {
           return toast.error(
-            `Anda harus mengerjakan ${lastOnGoingContent.type} pada pertemuan ${lastOnGoingSession.no} terlebih dahulu`
+            `Anda harus mengerjakan ${getTitle(
+              lastOnGoingContent.type
+            )} pada pertemuan ${lastOnGoingSession.no} terlebih dahulu`
           );
         }
         return toast.error('Pertemuan ini belum dibuka');
       }
       return toast.error('Pertemuan ini belum dibuka');
     }
-    setIsOpen(isOpen === `Accordion-${session.no}` ? '' : `Accordion-${session.no}`);
+    setIsOpen(
+      isOpen === `Accordion-${session.no}` ? '' : `Accordion-${session.no}`
+    );
   };
 
   const getIcon = (type: string) => {
@@ -167,7 +183,9 @@ export const SessionSection: React.FC<SessionSectionProps> = ({ session, index, 
     const isLocked = item.status === 'LOCKED';
     const subItems = getSubItems(item);
     const hasSubItems = subItems && subItems.length > 0;
-    const shouldShowLock = isLocked || (!hasSubItems && ['MODULE', 'QUIZ', 'ASSIGNMENT'].includes(item.type));
+    const shouldShowLock =
+      isLocked ||
+      (!hasSubItems && ['MODULE', 'QUIZ', 'ASSIGNMENT'].includes(item.type));
     const showIcon = !['MODULE', 'QUIZ', 'ASSIGNMENT'].includes(item.type);
 
     return (
@@ -183,7 +201,7 @@ export const SessionSection: React.FC<SessionSectionProps> = ({ session, index, 
               <span className="font-medium text-gray-400 cursor-default">
                 {getTitle(item.type)}
               </span>
-            ) : hasSubItems || item.type === "ATTENDANCE" ? (
+            ) : hasSubItems || item.type === 'ATTENDANCE' ? (
               <span className="font-medium text-gray-800">
                 {getTitle(item.type)}
               </span>
@@ -197,19 +215,21 @@ export const SessionSection: React.FC<SessionSectionProps> = ({ session, index, 
             )}
           </div>
           {showIcon && (
-            <span className={`text-sm font-medium ${
-              isLocked
-                ? 'text-gray-400'
-                : item.status === 'FINISHED'
-                ? 'text-green-600'
-                : item.status === 'FAILED'
-                ? 'text-red-500'
-                : item.status === 'ONGOING'
-                ? 'text-blue-500'
-                : item.status === 'GRADING'
-                ? 'text-yellow-500'
-                : 'text-gray-400'
-            }`}>
+            <span
+              className={`text-sm font-medium ${
+                isLocked
+                  ? 'text-gray-400'
+                  : item.status === 'FINISHED'
+                  ? 'text-green-600'
+                  : item.status === 'FAILED'
+                  ? 'text-red-500'
+                  : item.status === 'ONGOING'
+                  ? 'text-blue-500'
+                  : item.status === 'GRADING'
+                  ? 'text-yellow-500'
+                  : 'text-gray-400'
+              }`}
+            >
               {isLocked ? (
                 <IoIosLock className="text-gray-400" size={24} />
               ) : item.status === 'FINISHED' ? (
@@ -235,9 +255,7 @@ export const SessionSection: React.FC<SessionSectionProps> = ({ session, index, 
                 <div className="flex items-center gap-2">
                   <span
                     className={`
-                      ${
-                        isLocked ? 'text-gray-400' : 'text-gray-800'
-                      }
+                      ${isLocked ? 'text-gray-400' : 'text-gray-800'}
                     `}
                   >
                     {getIcon(item.type)}
@@ -261,27 +279,35 @@ export const SessionSection: React.FC<SessionSectionProps> = ({ session, index, 
                     </Link>
                   )}
                 </div>
-                <span className={`text-sm font-medium ${
-                  isLocked
-                    ? 'text-gray-400'
-                    : subItem.status === 'FINISHED'
-                    ? 'text-green-600'
-                    : subItem.status === 'FAILED'
-                    ? 'text-red-500'
-                    : subItem.status === 'ONGOING'
-                    ? 'text-blue-500'
-                    : subItem.status === 'GRADING'
-                    ? 'text-yellow-500'
-                    : 'text-gray-400'
-                }`}>
+                <span
+                  className={`text-sm font-medium ${
+                    isLocked
+                      ? 'text-gray-400'
+                      : subItem.status === 'FINISHED'
+                      ? 'text-green-600'
+                      : subItem.status === 'FAILED'
+                      ? 'text-red-500'
+                      : subItem.status === 'ONGOING'
+                      ? 'text-blue-500'
+                      : subItem.status === 'GRADING'
+                      ? 'text-yellow-500'
+                      : 'text-gray-400'
+                  }`}
+                >
                   {isLocked ? (
                     'LOCKED'
                   ) : subItem.status === 'FINISHED' ? (
-                    <FaCheckCircle className="text-green-600 mr-0.5" size={20} />
+                    <FaCheckCircle
+                      className="text-green-600 mr-0.5"
+                      size={20}
+                    />
                   ) : subItem.status === 'FAILED' ? (
                     <IoCloseCircle className="text-red-500" size={24} />
                   ) : subItem.status === 'GRADING' ? (
-                    <FaHourglassHalf className="text-yellow-500 mr-0.5" size={20} />
+                    <FaHourglassHalf
+                      className="text-yellow-500 mr-0.5"
+                      size={20}
+                    />
                   ) : isLocked ? (
                     <IoIosLock className="text-gray-400" size={24} />
                   ) : null}
@@ -319,7 +345,7 @@ export const SessionSection: React.FC<SessionSectionProps> = ({ session, index, 
         }`}
       >
         <span>
-          {index + 1}. {session.title}
+          Pertemuan {index + 1}: {session.title}
           {session.start_at && isSessionLocked()
             ? ` - ${new Date(session.start_at).toLocaleDateString('id-ID', {
                 year: 'numeric',
@@ -329,11 +355,7 @@ export const SessionSection: React.FC<SessionSectionProps> = ({ session, index, 
             : ''}
         </span>
         {isSessionLocked() ? (
-          <Image
-            src={imgLockIcon}
-            alt=""
-            className="relative"
-          />
+          <Image src={imgLockIcon} alt="" className="relative" />
         ) : (
           <MdArrowDropDown
             className={`text-3xl relative ${isOpen ? 'rotate-180' : ''}`}
@@ -343,32 +365,43 @@ export const SessionSection: React.FC<SessionSectionProps> = ({ session, index, 
 
       {isOpen === `Accordion-${session.no}` && !isSessionLocked() && (
         <div className="p-4 pb-0">
-          {session.progress.some((item: { type: string; }) => item.type === 'ATTENDANCE') && (
-            renderProgressItem(session.progress.find((item: { type: string; }) => item.type === 'ATTENDANCE'), -1)
-          )}
-          
+          {session.progress.some(
+            (item: { type: string }) => item.type === 'ATTENDANCE'
+          ) &&
+            renderProgressItem(
+              session.progress.find(
+                (item: { type: string }) => item.type === 'ATTENDANCE'
+              ),
+              -1
+            )}
+
           {(() => {
             let hasRenderedDiscussion = false;
-            return session.progress.map((item: ProgressItem, moduleIndex: number) => {
-              if (item.type === 'ATTENDANCE') return null; // Skip ATTENDANCE here as it's already rendered
-              
-              const isLastQuiz = item.type === 'QUIZ' && 
-                session.progress.slice(moduleIndex + 1).every((nextItem: {
-                  type: string;
-                }) => nextItem.type !== 'QUIZ');
-              
-              if (isLastQuiz) {
-                hasRenderedDiscussion = true;
-                return (
-                  <React.Fragment key={moduleIndex}>
-                    {renderProgressItem(item, moduleIndex)}
-                    {renderDiscussion()}
-                  </React.Fragment>
-                );
+            return session.progress.map(
+              (item: ProgressItem, moduleIndex: number) => {
+                if (item.type === 'ATTENDANCE') return null; // Skip ATTENDANCE here as it's already rendered
+
+                const isLastQuiz =
+                  item.type === 'QUIZ' &&
+                  session.progress
+                    .slice(moduleIndex + 1)
+                    .every(
+                      (nextItem: { type: string }) => nextItem.type !== 'QUIZ'
+                    );
+
+                if (isLastQuiz) {
+                  hasRenderedDiscussion = true;
+                  return (
+                    <React.Fragment key={moduleIndex}>
+                      {renderProgressItem(item, moduleIndex)}
+                      {renderDiscussion()}
+                    </React.Fragment>
+                  );
+                }
+
+                return renderProgressItem(item, moduleIndex);
               }
-              
-              return renderProgressItem(item, moduleIndex);
-            });
+            );
           })()}
         </div>
       )}

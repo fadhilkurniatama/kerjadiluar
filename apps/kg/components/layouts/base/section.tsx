@@ -25,6 +25,7 @@ import { logoutRequest } from '../../../hooks/authentications/request';
 import { socketService } from '@kampus-gratis/apps/kg/config/socket.service';
 import { TBaseLayoutProps } from './types';
 
+import useScreenTimeTracker from '@kampus-gratis/apps/kg/config/screen-time.hook';
 import { Button, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { Navbar } from '@kampus-gratis/components/molecules';
 import { MobileNavbarState } from 'libs/components/molecules/src/navbar/section/top-nav/dropdown-menu/store';
@@ -68,7 +69,6 @@ import PendaftaranIcon from './assets/icons/proses/ic-pendaftaran';
 import PenyaluranKerjaIcon from './assets/icons/proses/ic-penyaluran';
 import PerbandinganIcon from './assets/icons/proses/ic-perbandingan';
 
-// Define a type for navigation items
 type ExtendedNavItem = {
   name: string;
   link: string;
@@ -112,12 +112,21 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
   const [getMobileNavbar, setMobileNavbar] = useRecoilState(MobileNavbarState);
   const lastPathRef = useRef<string | null>(null);
   const isConnectingRef = useRef<boolean>(false);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    if (status !== 'loading') {
+      setIsLoading(false);
+    }
+  }, [status]);
 
   useEffect(() => {
     if (status === 'authenticated' && session?.user?.token?.access_token) {
       setAccessToken(session.user.token.access_token as string);
     }
   }, [status, session]);
+
+  const screenTime = useScreenTimeTracker(session?.user?.id, accessToken);
 
   const connectSocket = useCallback(() => {
     if (accessToken && !isSocketConnected && !isConnectingRef.current) {
@@ -154,19 +163,17 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
     }
   }, [isSocketConnected, retryConnection]);
 
-  // Reconnect socket when location changes
   useEffect(() => {
     if (pathname !== lastPathRef.current) {
       if (accessToken && isSocketConnected) {
         socketService.reconnect(accessToken, 'inbox');
-        setIsSocketConnected(false); // This will trigger the connection process
+        setIsSocketConnected(false);
       }
       
       lastPathRef.current = pathname;
     }
   }, [pathname, accessToken, isSocketConnected]);
 
-  // on disconnect
   useEffect(() => {
     const handleDisconnect = () => {
       setIsSocketConnected(false);
@@ -559,7 +566,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         },
       },
     ],
-    []
+    [getMobileNavbar, setMobileNavbar]
   );
 
   const handleNavigation = useCallback(
@@ -573,10 +580,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
     [router]
   );
 
-  if (
-    status === 'loading' ||
-    (isSocketConnected === false && status === 'authenticated')
-  ) {
+  if (isLoading) {
     return <LoadingSpinner />;
   }
 
@@ -602,11 +606,17 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         button={status === 'authenticated' ? null : <AuthButton />}
         withSearch={addSearch}
       />
+
       <section className="flex flex-col h-full pb-16 sm:pb-0">
         {children}
       </section>
 
-      {/* Custom bottom navigation for small screens */}
+      {/* {status === 'authenticated' && screenTime > 0 && (
+        <div className="fixed bottom-16 right-4 bg-white p-2 rounded-lg shadow-md">
+          Screen time: {Math.floor(screenTime / 60)} minutes ({screenTime} seconds)
+        </div>
+      )} */}
+
       <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 sm:hidden z-40">
         <div className="flex justify-around">
           {(status === 'authenticated'

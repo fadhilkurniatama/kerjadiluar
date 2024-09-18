@@ -11,8 +11,9 @@ class SocketService {
 
   private getURL(endpoint: SocketEndpoint): string {
     const BASE_URL = "https://api.kampusgratis.id/io";
-    // const BASE_URL_LOCAL = "http://localhost:7000/io";
     return `${BASE_URL}/${endpoint}`;
+    // const BASE_URL_LOCAL = "http://localhost:7000/io";
+    // return `${BASE_URL_LOCAL}/${endpoint}`;
   }
 
   connect(token: string, endpoint: SocketEndpoint) {
@@ -37,13 +38,13 @@ class SocketService {
       this.reattachListeners(endpoint);
     });
 
-    this.sockets[endpoint]?.on('disconnect', () => {
-      console.log(`Disconnected from ${endpoint} socket server`);
-    });
+    // this.sockets[endpoint]?.on('disconnect', () => {
+    //   console.log(`Disconnected from ${endpoint} socket server`);
+    // });
 
-    this.sockets[endpoint]?.onAny((event, ...args) => {
-      console.log(`Received event on ${endpoint}:`, event, ...args);
-    });
+    // this.sockets[endpoint]?.onAny((event, ...args) => {
+    //   console.log(`Received event on ${endpoint}:`, event, ...args);
+    // });
 
     return this.sockets[endpoint];
   }

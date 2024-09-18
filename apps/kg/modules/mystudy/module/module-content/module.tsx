@@ -1,6 +1,6 @@
 'use client';
 
-import React, { FC, Fragment, ReactElement, useEffect, useMemo, useState } from 'react';
+import React, { FC, Fragment, ReactElement, useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import YouTube from 'react-youtube';
@@ -28,6 +28,7 @@ interface ContentItem {
   url?: string;
   document_file?: string;
   article_file?: string;
+  is_video_seen?: boolean;
 }
 
 type ContentType = 'video' | 'document' | 'journal' | 'article';
@@ -56,12 +57,15 @@ export const ModuleContentModule: FC = (): ReactElement => {
   const { data, isLoading } = useGetModuleContentById(subjectId, sessionId, moduleId);
   const { setPopupStatus } = usePopupConfirmModul();
   const { mutate } = useWatchedVideoSubmitById();
-  const dataModuleContents: TModuleContentItem = useMemo(
-    () => data?.data.module as TModuleContentItem,
-    [data]
-  );
+  const [dataModuleContents, setDataModuleContents] = useState<TModuleContentItem | null>(null);
 
   const [activeContent, setActiveContent] = useState<ActiveContent | null>(null);
+
+  useEffect(() => {
+    if (data?.data.module) {
+      setDataModuleContents(data.data.module as TModuleContentItem);
+    }
+  }, [data]);
 
   useEffect(() => {
     if (dataModuleContents) {
@@ -86,6 +90,19 @@ export const ModuleContentModule: FC = (): ReactElement => {
     document.body.removeChild(link);
   };
 
+  const handleVideoEnd = (videoId: string) => {
+    mutate(videoId);
+    setDataModuleContents((prevContents) => {
+      if (!prevContents) return null;
+      return {
+        ...prevContents,
+        videos: prevContents.videos?.map((video) =>
+          video.id === videoId ? { ...video, is_video_seen: true } : video
+        ),
+      };
+    });
+  };
+
   const renderMainContent = (): ReactElement => {
     if (!activeContent) return <EmptyState text="Tidak ada konten tersedia" />;
 
@@ -102,7 +119,7 @@ export const ModuleContentModule: FC = (): ReactElement => {
             onReady={(event: any) => event.target.pauseVideo()}
             onStateChange={(event: any) => {
               if (event.data === YouTube.PlayerState.ENDED) {
-                mutate(activeContent.item.id);
+                handleVideoEnd(activeContent.item.id);
               }
             }}
             iframeClassName="xl:w-[728px] md:w-[728px] xl:h-[398px] lg:h-[508px] w-[350px] h-[240px]"
@@ -133,11 +150,11 @@ export const ModuleContentModule: FC = (): ReactElement => {
 
   useEffect(() => {
     if (data?.data.detail?.subject_name) {
-      document.title = `Modul ${dataModuleContents.title} - Pertemuan ${data.data.detail.session_no} - ${data.data.detail.subject_name} | Kampus Gratis`;
+      document.title = `Modul ${dataModuleContents?.title} - Pertemuan ${data.data.detail.session_no} - ${data.data.detail.subject_name} | Kampus Gratis`;
 
       if (typeof window !== 'undefined') {
         window.gtag('config', 'G-YWYY60L1FX', {
-          page_title: `Modul ${dataModuleContents.title} - Pertemuan ${data.data.detail.session_no} - ${data.data.detail.subject_name} | Kampus Gratis`,
+          page_title: `Modul ${dataModuleContents?.title} - Pertemuan ${data.data.detail.session_no} - ${data.data.detail.subject_name} | Kampus Gratis`,
           page_location: window.location.href,
           page_path: window.location.pathname,
         });
@@ -148,7 +165,7 @@ export const ModuleContentModule: FC = (): ReactElement => {
   if (isLoading) return <LoadingSpinner />;
   if (!data?.data) return <EmptyState text="Oops! Konten modul ini belum tersedia." />;
 
-  const hasModules = ['videos', 'documents', 'journals', 'articles'].some(
+  const hasModules = dataModuleContents && ['videos', 'documents', 'journals', 'articles'].some(
     (type) => dataModuleContents[type as keyof TModuleContentItem] && (dataModuleContents[type as keyof TModuleContentItem] as any[]).length > 0
   );
 
@@ -216,11 +233,17 @@ export const ModuleContentModule: FC = (): ReactElement => {
                               className={`flex items-center gap-x-2 w-full py-2 px-3 rounded-md shadow-sm text-start
                                 ${activeContent?.item.id === item.id
                                   ? 'bg-blue-base text-white'
+                                  : item.is_video_seen
+                                  ? 'bg-green-500 text-white'
                                   : 'text-gray-400 hover:bg-gray-100 hover:text-gray-500 border border-gray-100'
                                 }`}
                             >
                               {type === 'videos' ? (
-                                <BsFillPlayCircleFill size={36} className="text-success-base py-1" />
+                                item.is_video_seen ? (
+                                  <FaCheckCircle size={36} className="text-white py-1" />
+                                ) : (
+                                  <BsFillPlayCircleFill size={36} className="text-success-base py-1" />
+                                )
                               ) : (
                                 <IoDocumentText size={36} className="text-red-base py-1" />
                               )}

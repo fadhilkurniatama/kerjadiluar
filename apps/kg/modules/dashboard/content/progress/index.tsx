@@ -130,13 +130,15 @@ export const ProgressSection: FC = (): ReactElement => {
             height={280}
             alt="Empty"
           />
-          <p className="text-base font-medium">Kamu belum memulai bootcamp</p>
-          <Link
+          <p className="text-base font-medium">
+            Belum ada studi yang kamu ikuti
+          </p>
+          {/* <Link
             href={'/studi-ku'}
             className="bg-primary-500 text-white px-8 text-center py-2 rounded-md font-semibold"
           >
             Mulai Sekarang
-          </Link>
+          </Link> */}
         </div>
       )}
     </section>

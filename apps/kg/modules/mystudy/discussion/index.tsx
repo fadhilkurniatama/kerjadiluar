@@ -24,20 +24,6 @@ import { PostReportModal } from './modal/Post-Report';
 import { ReportSuccessModal } from './modal/Report-Success';
 import { isModalOpen, selectedOption } from './store';
 
-export function useDebounce(
-  effect: VoidFunction,
-  dependencies: DependencyList,
-  delay: number
-): void {
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const callback = useCallback(effect, dependencies);
-
-  useEffect(() => {
-    const timeout = setTimeout(callback, delay);
-    return () => clearTimeout(timeout);
-  }, [callback, delay]);
-}
-
 export const DiskusiStudikuModule = () => {
   const { subjectId, sessionId } = useParams();
   const searchParams = useSearchParams();
@@ -80,18 +66,18 @@ export const DiskusiStudikuModule = () => {
 
   return (
     <>
-      <BreadCrumb items={DiskusiStudikuBreadcrumb} bgColor="bg-neutral-50" />
-      <div className="mx-auto md:flex-nowrap flex-wrap py-8 lg:py-14 w-full max-w-[1440px] flex  h-full md:min-h-[calc(100vh-192px)] justify-around ">
+      <BreadCrumb items={DiskusiStudikuBreadcrumb} bgColor="" />
+      <div className="mx-auto md:flex-nowrap flex-wrap w-full mb-12 px-8 2xl:px-0 max-w-[1440px] flex h-full md:min-h-[calc(100vh-192px)] justify-around ">
         <div className=" flex w-full md:w-full rounded-md">
           {listDiscussionData && listDiscussionData?.length > 0 ? (
-            <div className="w-full bg-neutral-50 px-5">
+            <div className="w-full">
               {listDiscussionData?.map((discussion, index) => {
                 const isCommentOpen = openCommentStates[discussion.id] ?? false;
 
                 return (
                   <div
                     key={index}
-                    className="p-2 m-3 border-2 border-gray-200 rounded-lg"
+                    className="p-4 m-3 bg-white shadow-md border rounded-2xl max-w-[968px] mx-auto"
                   >
                     <DiscussionCard
                       avatar={discussion.author.avatar}
@@ -111,14 +97,19 @@ export const DiskusiStudikuModule = () => {
                       sessionId={selectedPertemuan}
                       commentId=""
                       role={discussion.author.role}
+                      index={index}
+                      comment={discussion?.comments}
                     >
                       <section>
                         <span
-                          className="mb-3 text-sm font-bold text-[#106FA4] m-3 justify-center text-center items-center flex"
+                          className="mb-3 text-xs sm:text-sm mt-4 justify-center text-center items-center flex transition hover:text-neutral-700 hover:underline decoration-neutral-300"
                           onClick={() => handleToggleComment(discussion.id)}
                           style={{ cursor: 'pointer' }}
                         >
-                          {discussion?.comments} balasan
+                          {/* {discussion?.comments} balasan */}
+                          {isCommentOpen
+                            ? 'Tutup Balasan'
+                            : 'Klik untuk melihat semua Balasan'}
                         </span>
                         {isCommentOpen && (
                           <CommentSection

@@ -56,7 +56,7 @@ export const ResumeSection: FC = () => {
                   />
                   <section>
                     <h1 className=" text-3xl font-bold text-neutral-600 mb-2">
-                      {profile?.role === 'STUDENT' ? ItemAmounts[index] : '-'}
+                      {ItemAmounts[index]}
                     </h1>
                     <h1 className="font-medium text-sm text-neutral-500">
                       {title}

@@ -14,7 +14,7 @@ export const getStudikuDisscussionRequest = async (
   session_id: string
 ): Promise<TDiscussionResponse> => {
   const { data } = await api(
-    `/v2/my-study/subjects/${subject_id}/sessions/${session_id}/discussions`
+    `/v2/my-study/subjects/${subject_id}/sessions/${session_id}/discussions?limit=50`
   );
   return data;
 };

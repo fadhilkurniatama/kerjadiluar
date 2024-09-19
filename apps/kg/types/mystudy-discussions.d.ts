@@ -1,4 +1,4 @@
-import { TMetaResponse, TMetaResponseSingle } from '@kampus-gratis/utils';
+import { TMetaResponseSingle, TMetaResponseSingleWithPagination } from '@kampus-gratis/utils';
 
 export type TDiscussion = {
   id: string;
@@ -175,7 +175,7 @@ export type TSessionSingleReply = {
   reply: TDiscussionComment;
 };
 
-export type TDiscussionResponse = TMetaResponseSingle<TSessionDiscussions> &
+export type TDiscussionResponse = TMetaResponseSingleWithPagination<TSessionDiscussions> &
   TmetaDiscussion;
 export type TCommentResponse = TMetaResponseSingle<TSessionComments> &
   TmetaDiscussion;

@@ -4,7 +4,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { FC, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { toast } from 'react-hot-toast';
-import { FaTelegramPlane } from 'react-icons/fa';
+import { FaRegImages, FaTelegramPlane } from 'react-icons/fa';
 import { MdCameraAlt } from 'react-icons/md';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
 import { z } from 'zod';
@@ -14,6 +14,7 @@ import {
   useCreateReply,
 } from '../../../../hooks/mystudy/discussion/hooks';
 import { isImageInputOpen, selectedPostId } from '../store';
+import { LuImagePlus } from 'react-icons/lu';
 
 type TCommentInputProps = {
   subject_id: string;
@@ -152,15 +153,15 @@ export const CommentInput: FC<TCommentInputProps> = ({
     <div className="h-fit">
       <form onSubmit={onSubmit} className="h-fit">
         <div>
-          <div className="flex items-center justify-between w-full gap-4 px-3 py-3 rounded-md bg-neutral-100 text-neutral-500 z-40">
+          <div className="flex items-center justify-between w-full gap-4 px-3 py-3 rounded-md  z-40">
             <Controller
               name="content"
               control={control}
               render={({ field }) => (
-                <div className="w-full px-2 text-xs bg-transparent outline-none bg-neutral-100 text-neutral-700 md:text-sm z-50">
+                <div className="w-full px-2 text-xs bg-transparent outline-none  md:text-sm z-50">
                   <textarea
                     {...field}
-                    className="w-full px-2 text-xs bg-transparent outline-none bg-neutral-100 text-neutral-700 md:text-sm z-50"
+                    className="w-full px-2 text-xs bg-transparent outline-none  md:text-sm z-50"
                     placeholder="Ketikan Balasan Disini"
                   />
                   {errors.content && (
@@ -172,7 +173,7 @@ export const CommentInput: FC<TCommentInputProps> = ({
               )}
             />
 
-            <section className="flex items-center gap-2 text-lg lg:text-xl z-10">
+            <section className="flex items-center gap-2 text-lg lg:text-xl z-10 pr-4">
               <Button
                 disabled={!isValid}
                 type="button"
@@ -184,7 +185,7 @@ export const CommentInput: FC<TCommentInputProps> = ({
                   }
                 }}
               >
-                <MdCameraAlt className="text-neutral-600 " size={20} />
+                <LuImagePlus className="text-neutral-800" size={20} />
               </Button>
 
               <Button
@@ -193,7 +194,7 @@ export const CommentInput: FC<TCommentInputProps> = ({
                 className="flex items-center justify-center text-sm font-bold transition-colors duration-300 ease-in-out hover:opacity-75"
               >
                 <FaTelegramPlane
-                  className="text-version3-500 text-[#106FA4]"
+                  className="text-version3-500 text-neutral-800"
                   size={20}
                 />
               </Button>

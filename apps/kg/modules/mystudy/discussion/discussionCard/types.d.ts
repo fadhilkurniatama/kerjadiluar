@@ -18,4 +18,6 @@ export type TDiscussinCardProps = {
   subjectId: string;
   commentId?: string;
   role?: string;
+  index?: number;
+  comment?: number;
 };

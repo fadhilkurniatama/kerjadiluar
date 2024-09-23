@@ -464,7 +464,7 @@ export const optionOccupation = [
     label: 'Tentara Nasional Indonesia',
   },
   {
-    value: 'KEPOLISISAN_RI',
+    value: 'KEPOLISIAN_RI',
     label: 'Kepolisian RI',
   },
   {

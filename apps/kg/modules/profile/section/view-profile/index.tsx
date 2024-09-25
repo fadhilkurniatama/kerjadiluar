@@ -59,11 +59,6 @@ export const ViewProfileModule: FC = (): ReactElement => {
             <p>{userData?.id}</p>
           </div>
         </div>
-        <div className="flex items-center w-full gap-0">
-          <span className="text-base text-neutral-600">
-            Pelajar
-          </span>
-        </div>
         <div className="flex flex-col sm:flex-row sm:items-center w-full gap-0 capitalize">
           {completeData?.data?.faculty && completeData?.data?.faculty !== "none" && <>
             <span className="text-base text-neutral-600">

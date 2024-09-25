@@ -1,16 +1,16 @@
 'use client';
 
-import React, { FC, Fragment, ReactElement, useEffect, useState } from 'react';
-import { useParams } from 'next/navigation';
-import Link from 'next/link';
-import YouTube from 'react-youtube';
 import { BreadCrumb, LoadingSpinner } from '@kampus-gratis/components/atoms';
 import { Button } from '@nextui-org/react';
 import EmptyState from 'apps/kg/components/empty-state';
 import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
+import Link from 'next/link';
+import { useParams } from 'next/navigation';
+import { FC, Fragment, ReactElement, useEffect, useState } from 'react';
 import { BsFillPlayCircleFill } from 'react-icons/bs';
 import { FaArrowLeft, FaCheckCircle, FaEye } from 'react-icons/fa';
 import { IoDocumentText } from 'react-icons/io5';
+import YouTube from 'react-youtube';
 import {
   useGetModuleContentById,
   usePopupConfirmModul,
@@ -38,28 +38,38 @@ interface ActiveContent {
   item: ContentItem;
 }
 
-const TruncatedText = ({ text, maxLength }: {
+const TruncatedText = ({
+  text,
+  maxLength,
+}: {
   text: string;
   maxLength: number;
 }) => {
   const [isTruncated, setIsTruncated] = useState(true);
   const resultString = isTruncated ? text.slice(0, maxLength) : text;
 
-  return (
-    <p className="text-sm">
-      {resultString}
-    </p>
-  );
+  return <p className="text-sm">{resultString}</p>;
 };
 
 export const ModuleContentModule: FC = (): ReactElement => {
-  const { subjectId, sessionId, moduleId } = useParams<{ subjectId: string; sessionId: string; moduleId: string }>();
-  const { data, isLoading } = useGetModuleContentById(subjectId, sessionId, moduleId);
+  const { subjectId, sessionId, moduleId } = useParams<{
+    subjectId: string;
+    sessionId: string;
+    moduleId: string;
+  }>();
+  const { data, isLoading } = useGetModuleContentById(
+    subjectId,
+    sessionId,
+    moduleId
+  );
   const { setPopupStatus } = usePopupConfirmModul();
   const { mutate } = useWatchedVideoSubmitById();
-  const [dataModuleContents, setDataModuleContents] = useState<TModuleContentItem | null>(null);
+  const [dataModuleContents, setDataModuleContents] =
+    useState<TModuleContentItem | null>(null);
 
-  const [activeContent, setActiveContent] = useState<ActiveContent | null>(null);
+  const [activeContent, setActiveContent] = useState<ActiveContent | null>(
+    null
+  );
 
   useEffect(() => {
     if (data?.data.module) {
@@ -71,12 +81,30 @@ export const ModuleContentModule: FC = (): ReactElement => {
     if (dataModuleContents) {
       if (dataModuleContents.videos && dataModuleContents.videos.length > 0) {
         setActiveContent({ type: 'video', item: dataModuleContents.videos[0] });
-      } else if (dataModuleContents.documents && dataModuleContents.documents.length > 0) {
-        setActiveContent({ type: 'document', item: dataModuleContents.documents[0] });
-      } else if (dataModuleContents.journals && dataModuleContents.journals.length > 0) {
-        setActiveContent({ type: 'journal', item: dataModuleContents.journals[0] });
-      } else if (dataModuleContents.articles && dataModuleContents.articles.length > 0) {
-        setActiveContent({ type: 'article', item: dataModuleContents.articles[0] });
+      } else if (
+        dataModuleContents.documents &&
+        dataModuleContents.documents.length > 0
+      ) {
+        setActiveContent({
+          type: 'document',
+          item: dataModuleContents.documents[0],
+        });
+      } else if (
+        dataModuleContents.journals &&
+        dataModuleContents.journals.length > 0
+      ) {
+        setActiveContent({
+          type: 'journal',
+          item: dataModuleContents.journals[0],
+        });
+      } else if (
+        dataModuleContents.articles &&
+        dataModuleContents.articles.length > 0
+      ) {
+        setActiveContent({
+          type: 'article',
+          item: dataModuleContents.articles[0],
+        });
       }
     }
   }, [dataModuleContents]);
@@ -110,7 +138,11 @@ export const ModuleContentModule: FC = (): ReactElement => {
       case 'video':
         return (
           <YouTube
-            videoId={activeContent.item.url?.match(/(?<=v=|v\/|vi\/|vi=|youtu\.be\/|\/v\/|\/embed\/|\/shorts\/|\/youtu.be\/|\/v=|\/e\/|\/u\/\w\/|\/embed\/|\/v\/|\/watch\?v=|youtube.com\/watch\?v=|youtu.be\/)([^#&?\n]*)/)?.[0]}
+            videoId={
+              activeContent.item.url?.match(
+                /(?<=v=|v\/|vi\/|vi=|youtu\.be\/|\/v\/|\/embed\/|\/shorts\/|\/youtu.be\/|\/v=|\/e\/|\/u\/\w\/|\/embed\/|\/v\/|\/watch\?v=|youtube.com\/watch\?v=|youtu.be\/)([^#&?\n]*)/
+              )?.[0]
+            }
             opts={{
               height: '300',
               width: '800',
@@ -130,13 +162,22 @@ export const ModuleContentModule: FC = (): ReactElement => {
       case 'article':
         return (
           <div className="relative">
-            <iframe 
-              src={activeContent.item.url || activeContent.item.document_file || activeContent.item.article_file} 
+            <iframe
+              src={
+                activeContent.item.url ||
+                activeContent.item.document_file ||
+                activeContent.item.article_file
+              }
               className="xl:w-[728px] md:w-[728px] xl:h-[398px] lg:h-[508px] w-[350px] h-[240px] border rounded"
             />
             {activeContent.type === 'journal' && (
               <Button
-                onClick={() => handleDownload(activeContent.item.url || '', `${activeContent.item.title}.pdf`)}
+                onClick={() =>
+                  handleDownload(
+                    activeContent.item.url || '',
+                    `${activeContent.item.title}.pdf`
+                  )
+                }
                 className="absolute top-2 right-2 bg-blue-base text-white px-3 py-2 rounded-md flex items-center gap-2"
               >
                 <FaEye />
@@ -163,11 +204,17 @@ export const ModuleContentModule: FC = (): ReactElement => {
   }, [data?.data.detail, dataModuleContents]);
 
   if (isLoading) return <LoadingSpinner />;
-  if (!data?.data) return <EmptyState text="Oops! Konten modul ini belum tersedia." />;
+  if (!data?.data)
+    return <EmptyState text="Oops! Konten modul ini belum tersedia." />;
 
-  const hasModules = dataModuleContents && ['videos', 'documents', 'journals', 'articles'].some(
-    (type) => dataModuleContents[type as keyof TModuleContentItem] && (dataModuleContents[type as keyof TModuleContentItem] as any[]).length > 0
-  );
+  const hasModules =
+    dataModuleContents &&
+    ['videos', 'documents', 'journals', 'articles'].some(
+      (type) =>
+        dataModuleContents[type as keyof TModuleContentItem] &&
+        (dataModuleContents[type as keyof TModuleContentItem] as any[]).length >
+          0
+    );
 
   return (
     <Fragment>
@@ -199,9 +246,12 @@ export const ModuleContentModule: FC = (): ReactElement => {
                   {renderMainContent()}
                   <div className="shadow-lg rounded-lg p-5 lg:p-10 w-full h-full mt-3 md:mt-6 lg:mt-0 flex flex-col justify-between">
                     <div>
-                      <h1 className="font-bold text-xl">{activeContent?.item.title}</h1>
+                      <h1 className="font-bold text-xl">
+                        {activeContent?.item.title}
+                      </h1>
                       <div className="w-full border-t rounded-lg border-gray-300 my-4"></div>
-                      <p className="text-gray-500"
+                      <p
+                        className="text-gray-500"
                         dangerouslySetInnerHTML={
                           activeContent?.item.content
                             ? { __html: activeContent.item.content }
@@ -218,40 +268,65 @@ export const ModuleContentModule: FC = (): ReactElement => {
                     { type: 'videos', title: 'Video' },
                     { type: 'documents', title: 'Dokumen' },
                     { type: 'journals', title: 'Jurnal' },
-                    { type: 'articles', title: 'Artikel' }
+                    { type: 'articles', title: 'Artikel' },
                   ].map(({ type, title }) => (
                     <Fragment key={type}>
                       <h1 className="font-bold text-xl">{title}</h1>
                       <div className="flex flex-col gap-y-2 pt-2 mb-4">
-                        {dataModuleContents[type as keyof TModuleContentItem] && 
-                        (dataModuleContents[type as keyof TModuleContentItem] as any[]).length > 0 ? (
-                          (dataModuleContents[type as keyof TModuleContentItem] as any[]).map((item: ContentItem, index: number) => (
+                        {dataModuleContents[type as keyof TModuleContentItem] &&
+                        (
+                          dataModuleContents[
+                            type as keyof TModuleContentItem
+                          ] as any[]
+                        ).length > 0 ? (
+                          (
+                            dataModuleContents[
+                              type as keyof TModuleContentItem
+                            ] as any[]
+                          ).map((item: ContentItem, index: number) => (
                             <Button
                               key={index}
                               type="button"
-                              onClick={() => setActiveContent({ type: type.slice(0, -1) as ContentType, item })}
+                              onClick={() =>
+                                setActiveContent({
+                                  type: type.slice(0, -1) as ContentType,
+                                  item,
+                                })
+                              }
                               className={`flex items-center gap-x-2 w-full py-2 px-3 rounded-md shadow-sm text-start
-                                ${activeContent?.item.id === item.id
-                                  ? 'bg-blue-base text-white'
-                                  : item.is_video_seen
-                                  ? 'bg-green-500 text-white'
-                                  : 'text-gray-400 hover:bg-gray-100 hover:text-gray-500 border border-gray-100'
+                                ${
+                                  activeContent?.item.id === item.id
+                                    ? 'bg-blue-base text-white'
+                                    : item.is_video_seen
+                                    ? 'bg-green-500 text-white'
+                                    : 'text-gray-400 hover:bg-gray-100 hover:text-gray-500 border border-gray-100'
                                 }`}
                             >
                               {type === 'videos' ? (
                                 item.is_video_seen ? (
-                                  <FaCheckCircle size={36} className="text-white py-1" />
+                                  <FaCheckCircle
+                                    size={36}
+                                    className="text-white py-1"
+                                  />
                                 ) : (
-                                  <BsFillPlayCircleFill size={36} className="text-success-base py-1" />
+                                  <BsFillPlayCircleFill
+                                    size={36}
+                                    className="text-success-base py-1"
+                                  />
                                 )
                               ) : (
-                                <IoDocumentText size={36} className="text-red-base py-1" />
+                                <IoDocumentText
+                                  size={36}
+                                  className="text-red-base py-1"
+                                />
                               )}
                               <TruncatedText text={item.title} maxLength={50} />
                             </Button>
                           ))
                         ) : (
-                          <p className="text-gray-500">Tidak ada {title.toLowerCase()}</p>
+                          <p className="text-gray-500">
+                            Dosen belum membuat {title.toLowerCase()}
+                          </p>
                         )}
                       </div>
                       <div className="w-full border-t rounded-lg border-gray-300 mb-4"></div>
@@ -266,7 +341,9 @@ export const ModuleContentModule: FC = (): ReactElement => {
                         color={'green'}
                         text="Modul Selesai"
                         size="regular"
-                        icon={<FaCheckCircle size={18} className="text-white" />}
+                        icon={
+                          <FaCheckCircle size={18} className="text-white" />
+                        }
                       />
                     ) : (
                       <ModuleButton
@@ -326,7 +403,10 @@ export const ModuleContentModule: FC = (): ReactElement => {
               </section>
             </div>
           </div>
-          <Link href={`/studi-ku/${subjectId}`} className="inline-flex text-primary-500 hover:text-primary-600 font-medium text-xs sm:text-sm mx-8">
+          <Link
+            href={`/studi-ku/${subjectId}`}
+            className="inline-flex text-primary-500 hover:text-primary-600 font-medium text-xs sm:text-sm mx-8"
+          >
             <FaArrowLeft className="mr-1 sm:mr-2" /> Kembali ke List Pertemuan
           </Link>
         </>

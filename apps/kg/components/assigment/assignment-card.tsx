@@ -23,11 +23,11 @@ export const Assigment: FC<AssigmentProps> = ({
           data-testid={bgLine}
           className={`flex absolute -left-0 rounded-tl-lg rounded-bl-lg h-full w-3 ${bgLine}`}
         />
-        <div className=" basis-3/4">
+        <div className="basis-3/4">
           <div className="banner px-8 py-9">
             {/* belom fix */}
             <Link
-              href={`/studi-ku/${courseId}/tugas/${assignmentSessionId}/${assignmentId}`}
+              href={`/studi-ku/${courseId}/session/${assignmentSessionId}/tugas/${assignmentId}`}
               className="text-[20px] font-[700] dark:text-gray-600 cursor-pointer"
             >
               {titleAssigment}

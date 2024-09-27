@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import React, { useState } from 'react';
@@ -18,9 +17,14 @@ import {
 } from 'react-icons/io5';
 import { MdArrowDropDown, MdMonitor, MdQuiz } from 'react-icons/md';
 import { TbCloudSearch } from 'react-icons/tb';
-import imgLockIcon from '../../../../public/images/mystudy/subject-details/lock-icon.svg';
 
-type ProgressStatus = 'LOCKED' | 'FINISHED' | 'ONGOING' | 'FAILED' | 'GRADING';
+type ProgressStatus =
+  | 'LOCKED'
+  | 'FINISHED'
+  | 'ONGOING'
+  | 'FAILED'
+  | 'GRADING'
+  | 'PENDING';
 
 type SubItem = {
   id: string;
@@ -82,7 +86,7 @@ export const SessionSection: React.FC<SessionSectionProps> = ({
         .find((s) => !s.is_locked && (!s.start_at || isSessionStarted()));
       if (lastOnGoingSession) {
         const lastOnGoingContent = lastOnGoingSession.progress.find(
-          (p) => p.status === 'ONGOING'
+          (p) => p.status === 'ONGOING' && p.type !== 'ATTENDANCE'
         );
         if (lastOnGoingContent) {
           return toast.error(
@@ -255,29 +259,56 @@ export const SessionSection: React.FC<SessionSectionProps> = ({
                 <div className="flex items-center gap-2">
                   <span
                     className={`
-                      ${isLocked ? 'text-gray-400' : 'text-gray-800'}
-                    `}
+                        ${isLocked ? 'text-gray-400' : 'text-gray-800'}
+                      `}
                   >
                     {getIcon(item.type)}
                   </span>
-                  {isLocked ? (
-                    <span className="text-sm text-gray-400">
-                      {subItem.title}
-                    </span>
-                  ) : (
-                    <Link
-                      href={`${pathname}/session/${session.id}/${
-                        item.type === 'MODULE'
-                          ? 'modul'
-                          : item.type === 'QUIZ'
-                          ? 'kuis'
-                          : 'tugas'
-                      }/${subItem.id}`}
-                      className="text-sm text-gray-600 hover:underline"
-                    >
-                      {subItem.title}
-                    </Link>
-                  )}
+                  <div className="flex flex-col gap-1">
+                    {isLocked ? (
+                      <span className="text-sm text-gray-400">
+                        {subIndex + 1}. {subItem.title}
+                      </span>
+                    ) : (
+                      <Link
+                        href={`${pathname}/session/${session.id}/${
+                          item.type === 'MODULE'
+                            ? 'modul'
+                            : item.type === 'QUIZ'
+                            ? 'kuis'
+                            : 'tugas'
+                        }/${subItem.id}`}
+                        className="text-sm text-gray-600 hover:underline"
+                      >
+                        {subIndex + 1}. {subItem.title}
+                      </Link>
+                    )}
+                    {isLocked ? (
+                      <span className="text-sm text-gray-400">
+                        Belum terbuka
+                      </span>
+                    ) : subItem.status === 'ONGOING' ? (
+                      <span className="text-sm text-gray-400">
+                        Belum dikerjakan
+                      </span>
+                    ) : subItem.status === 'PENDING' ? (
+                      <span className="text-sm text-gray-400">
+                        Belum dikerjakan
+                      </span>
+                    ) : subItem.status === 'FINISHED' ? (
+                      <span className="text-sm text-green-600">
+                        Telah dikerjakan
+                      </span>
+                    ) : subItem.status === 'FAILED' ? (
+                      <span className="text-sm text-red-500">Gagal</span>
+                    ) : subItem.status === 'GRADING' ? (
+                      <span className="text-sm text-yellow-500">
+                        Sedang dinilai
+                      </span>
+                    ) : subItem.status === 'LOCKED' ? (
+                      <span className="text-sm text-gray-400">Terkunci</span>
+                    ) : null}
+                  </div>
                 </div>
                 <span
                   className={`text-sm font-medium ${
@@ -295,7 +326,7 @@ export const SessionSection: React.FC<SessionSectionProps> = ({
                   }`}
                 >
                   {isLocked ? (
-                    'LOCKED'
+                    <IoIosLock className="text-gray-400" size={24} />
                   ) : subItem.status === 'FINISHED' ? (
                     <FaCheckCircle
                       className="text-green-600 mr-0.5"
@@ -355,7 +386,7 @@ export const SessionSection: React.FC<SessionSectionProps> = ({
             : ''}
         </span>
         {isSessionLocked() ? (
-          <Image src={imgLockIcon} alt="" className="relative" />
+          <IoIosLock className="text-gray-400" size={24} />
         ) : (
           <MdArrowDropDown
             className={`text-3xl relative ${isOpen ? 'rotate-180' : ''}`}
@@ -381,15 +412,15 @@ export const SessionSection: React.FC<SessionSectionProps> = ({
               (item: ProgressItem, moduleIndex: number) => {
                 if (item.type === 'ATTENDANCE') return null; // Skip ATTENDANCE here as it's already rendered
 
-                const isLastQuiz =
-                  item.type === 'QUIZ' &&
+                const isLastModule =
+                  item.type === 'MODULE' &&
                   session.progress
                     .slice(moduleIndex + 1)
                     .every(
-                      (nextItem: { type: string }) => nextItem.type !== 'QUIZ'
+                      (nextItem: { type: string }) => nextItem.type !== 'MODULE'
                     );
 
-                if (isLastQuiz) {
+                if (isLastModule) {
                   hasRenderedDiscussion = true;
                   return (
                     <React.Fragment key={moduleIndex}>

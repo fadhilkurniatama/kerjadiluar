@@ -170,20 +170,19 @@ export const ModuleContentModule: FC = (): ReactElement => {
               }
               className="xl:w-[728px] md:w-[728px] xl:h-[398px] lg:h-[508px] w-[350px] h-[240px] border rounded"
             />
-            {activeContent.type === 'journal' && (
-              <Button
-                onClick={() =>
-                  handleDownload(
-                    activeContent.item.url || '',
-                    `${activeContent.item.title}.pdf`
-                  )
-                }
-                className="absolute top-2 right-2 bg-blue-base text-white px-3 py-2 rounded-md flex items-center gap-2"
-              >
-                <FaEye />
-                Lihat Jurnal
-              </Button>
-            )}
+
+            <Button
+              onClick={() =>
+                handleDownload(
+                  activeContent.item.url || '',
+                  `${activeContent.item.title}.pdf`
+                )
+              }
+              className="absolute top-2 right-2 bg-blue-base text-white px-3 py-2 rounded-md flex items-center gap-2"
+            >
+              <FaEye />
+              Lihat Jurnal
+            </Button>
           </div>
         );
     }
@@ -215,6 +214,20 @@ export const ModuleContentModule: FC = (): ReactElement => {
         (dataModuleContents[type as keyof TModuleContentItem] as any[]).length >
           0
     );
+
+  const contentTypes = [
+    { type: 'videos', title: 'Video' },
+    { type: 'documents', title: 'Dokumen' },
+    { type: 'journals', title: 'Jurnal' },
+    { type: 'articles', title: 'Artikel' },
+  ];
+
+  const hasContent = contentTypes.some(({ type }) => {
+    const contentArray = dataModuleContents?.[
+      type as keyof TModuleContentItem
+    ] as any[];
+    return contentArray && contentArray.length > 0;
+  });
 
   return (
     <Fragment>
@@ -262,38 +275,43 @@ export const ModuleContentModule: FC = (): ReactElement => {
                   </div>
                 </div>
               </section>
-              <section className="flex flex-col w-full shadow-lg rounded-lg p-6 justify-between">
-                <div className="flex flex-col w-full">
-                  {[
-                    { type: 'videos', title: 'Video' },
-                    { type: 'documents', title: 'Dokumen' },
-                    { type: 'journals', title: 'Jurnal' },
-                    { type: 'articles', title: 'Artikel' },
-                  ].map(({ type, title }) => (
-                    <Fragment key={type}>
-                      <h1 className="font-bold text-xl">{title}</h1>
-                      <div className="flex flex-col gap-y-2 pt-2 mb-4">
-                        {dataModuleContents[type as keyof TModuleContentItem] &&
-                        (
-                          dataModuleContents[
-                            type as keyof TModuleContentItem
-                          ] as any[]
-                        ).length > 0 ? (
-                          (
-                            dataModuleContents[
+              {hasContent && (
+                <section className="flex flex-col w-full shadow-lg rounded-lg p-6 justify-between">
+                  <div className="flex flex-col w-full">
+                    {contentTypes.map(({ type, title }) => {
+                      const contentArray = dataModuleContents[
+                        type as keyof TModuleContentItem
+                      ] as any[];
+                      if (!contentArray || contentArray.length === 0) {
+                        return null; // Don't render anything if the array is empty
+                      }
+                      return (
+                        <Fragment key={type}>
+                          <h1 className="font-bold text-xl">{title}</h1>
+                          <div className="flex flex-col gap-y-2 pt-2 mb-4">
+                            {dataModuleContents[
                               type as keyof TModuleContentItem
-                            ] as any[]
-                          ).map((item: ContentItem, index: number) => (
-                            <Button
-                              key={index}
-                              type="button"
-                              onClick={() =>
-                                setActiveContent({
-                                  type: type.slice(0, -1) as ContentType,
-                                  item,
-                                })
-                              }
-                              className={`flex items-center gap-x-2 w-full py-2 px-3 rounded-md shadow-sm text-start
+                            ] &&
+                            (
+                              dataModuleContents[
+                                type as keyof TModuleContentItem
+                              ] as any[]
+                            ).length > 0 ? (
+                              (
+                                dataModuleContents[
+                                  type as keyof TModuleContentItem
+                                ] as any[]
+                              ).map((item: ContentItem, index: number) => (
+                                <Button
+                                  key={index}
+                                  type="button"
+                                  onClick={() =>
+                                    setActiveContent({
+                                      type: type.slice(0, -1) as ContentType,
+                                      item,
+                                    })
+                                  }
+                                  className={`flex items-center gap-x-2 w-full py-2 px-3 rounded-md shadow-sm text-start
                                 ${
                                   activeContent?.item.id === item.id
                                     ? 'bg-blue-base text-white'
@@ -301,106 +319,111 @@ export const ModuleContentModule: FC = (): ReactElement => {
                                     ? 'bg-green-500 text-white'
                                     : 'text-gray-400 hover:bg-gray-100 hover:text-gray-500 border border-gray-100'
                                 }`}
+                                >
+                                  {type === 'videos' ? (
+                                    item.is_video_seen ? (
+                                      <FaCheckCircle
+                                        size={36}
+                                        className="text-white py-1"
+                                      />
+                                    ) : (
+                                      <BsFillPlayCircleFill
+                                        size={36}
+                                        className="text-success-base py-1"
+                                      />
+                                    )
+                                  ) : (
+                                    <IoDocumentText
+                                      size={36}
+                                      className="text-red-base py-1"
+                                    />
+                                  )}
+                                  <TruncatedText
+                                    text={item.title}
+                                    maxLength={50}
+                                  />
+                                </Button>
+                              ))
+                            ) : (
+                              <p className="text-gray-500">
+                                Dosen belum membuat {title.toLowerCase()}
+                              </p>
+                            )}
+                          </div>
+                          <div className="w-full border-t rounded-lg border-gray-300 mb-4"></div>
+                        </Fragment>
+                      );
+                    })}
+                  </div>
+                  <div className="w-fit lg:mt-16 md:mt-10 mt-7 mb-5 mx-auto">
+                    {hasModules ? (
+                      dataModuleContents?.status === 'FINISHED' ? (
+                        <ModuleButton
+                          className="px-3 cursor-default"
+                          color={'green'}
+                          text="Modul Selesai"
+                          size="regular"
+                          icon={
+                            <FaCheckCircle size={18} className="text-white" />
+                          }
+                        />
+                      ) : (
+                        <ModuleButton
+                          className="px-3"
+                          color={'blue'}
+                          text="Selesaikan Modul"
+                          size="regular"
+                          onClick={() => setPopupStatus(true)}
+                          icon={
+                            <svg
+                              width="18"
+                              height="18"
+                              viewBox="0 0 18 18"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
                             >
-                              {type === 'videos' ? (
-                                item.is_video_seen ? (
-                                  <FaCheckCircle
-                                    size={36}
-                                    className="text-white py-1"
-                                  />
-                                ) : (
-                                  <BsFillPlayCircleFill
-                                    size={36}
-                                    className="text-success-base py-1"
-                                  />
-                                )
-                              ) : (
-                                <IoDocumentText
-                                  size={36}
-                                  className="text-red-base py-1"
-                                />
-                              )}
-                              <TruncatedText text={item.title} maxLength={50} />
-                            </Button>
-                          ))
-                        ) : (
-                          <p className="text-gray-500">
-                            Dosen belum membuat {title.toLowerCase()}
-                          </p>
-                        )}
-                      </div>
-                      <div className="w-full border-t rounded-lg border-gray-300 mb-4"></div>
-                    </Fragment>
-                  ))}
-                </div>
-                <div className="w-fit lg:mt-16 md:mt-10 mt-7 mb-5 mx-auto">
-                  {hasModules ? (
-                    dataModuleContents?.status === 'FINISHED' ? (
-                      <ModuleButton
-                        className="px-3 cursor-default"
-                        color={'green'}
-                        text="Modul Selesai"
-                        size="regular"
-                        icon={
-                          <FaCheckCircle size={18} className="text-white" />
-                        }
-                      />
+                              <path
+                                fillRule="evenodd"
+                                clipRule="evenodd"
+                                d="M16.0889 10.915L11.0011 16.0049L8.49951 16.5052L8.99982 14.0036L14.0903 8.91377C14.3548 8.64886 14.7137 8.5 15.088 8.5C15.4622 8.5 15.8212 8.64886 16.0856 8.91377L16.0916 8.91911C16.6419 9.47105 16.6407 10.3645 16.0889 10.915Z"
+                                stroke="white"
+                                strokeWidth="1.5"
+                              />
+                              <path
+                                d="M6.4958 14.5042H2.4933C1.94067 14.5042 1.49268 14.0562 1.49268 13.5036V2.49672C1.49268 1.94409 1.94067 1.49609 2.4933 1.49609H12.4996C13.0522 1.49609 13.5002 1.94409 13.5002 2.49672V6.99953"
+                                stroke="white"
+                                strokeWidth="1.5"
+                              />
+                              <path
+                                d="M6.49561 4.49609H10.4981"
+                                stroke="white"
+                                strokeWidth="1.5"
+                              />
+                              <path
+                                d="M4.49463 7.5H10.4984"
+                                stroke="white"
+                                strokeWidth="1.5"
+                              />
+                              <path
+                                d="M4.49463 10.5H9.49775"
+                                stroke="white"
+                                strokeWidth="1.5"
+                              />
+                            </svg>
+                          }
+                        />
+                      )
                     ) : (
                       <ModuleButton
-                        className="px-3"
-                        color={'blue'}
-                        text="Selesaikan Modul"
+                        className="px-3 cursor-default"
+                        color={'gray'}
+                        text="Modul Belum Tersedia"
                         size="regular"
-                        onClick={() => setPopupStatus(true)}
-                        icon={
-                          <svg
-                            width="18"
-                            height="18"
-                            viewBox="0 0 18 18"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path
-                              fillRule="evenodd"
-                              clipRule="evenodd"
-                              d="M16.0889 10.915L11.0011 16.0049L8.49951 16.5052L8.99982 14.0036L14.0903 8.91377C14.3548 8.64886 14.7137 8.5 15.088 8.5C15.4622 8.5 15.8212 8.64886 16.0856 8.91377L16.0916 8.91911C16.6419 9.47105 16.6407 10.3645 16.0889 10.915Z"
-                              stroke="white"
-                              strokeWidth="1.5"
-                            />
-                            <path
-                              d="M6.4958 14.5042H2.4933C1.94067 14.5042 1.49268 14.0562 1.49268 13.5036V2.49672C1.49268 1.94409 1.94067 1.49609 2.4933 1.49609H12.4996C13.0522 1.49609 13.5002 1.94409 13.5002 2.49672V6.99953"
-                              stroke="white"
-                              strokeWidth="1.5"
-                            />
-                            <path
-                              d="M6.49561 4.49609H10.4981"
-                              stroke="white"
-                              strokeWidth="1.5"
-                            />
-                            <path
-                              d="M4.49463 7.5H10.4984"
-                              stroke="white"
-                              strokeWidth="1.5"
-                            />
-                            <path
-                              d="M4.49463 10.5H9.49775"
-                              stroke="white"
-                              strokeWidth="1.5"
-                            />
-                          </svg>
-                        }
                       />
-                    )
-                  ) : (
-                    <ModuleButton
-                      className="px-3 cursor-default"
-                      color={'gray'}
-                      text="Modul Belum Tersedia"
-                      size="regular"
-                    />
-                  )}
-                </div>
-              </section>
+                    )}
+                  </div>
+                </section>
+              )}
             </div>
           </div>
           <Link

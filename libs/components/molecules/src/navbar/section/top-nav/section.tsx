@@ -9,9 +9,9 @@ import { useRecoilState } from 'recoil';
 import { TNavbarProps } from '../../types';
 import {
   HamburgerIcon,
-  NavMenuDropDown,
   NavbarFeatureMenu,
   NavbarMobileMenu,
+  NavbarNotification,
   NavbarUserMenu,
 } from './dropdown-menu';
 import { NavbarMegaMenu } from './dropdown-menu/megamenu';
@@ -76,6 +76,7 @@ export const TopNav: FC<TNavbarProps> = ({
           </div>
         ) : null}
         <NavbarFeatureMenu features={props.features} />
+        <NavbarNotification />
         {session ? (
           <NavbarUserMenu
             userData={{

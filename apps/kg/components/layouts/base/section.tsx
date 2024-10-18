@@ -114,18 +114,6 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
   const isConnectingRef = useRef<boolean>(false);
   const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
-    if (status !== 'loading') {
-      setIsLoading(false);
-    }
-  }, [status]);
-
-  useEffect(() => {
-    if (status === 'authenticated' && session?.user?.token?.access_token) {
-      setAccessToken(session.user.token.access_token as string);
-    }
-  }, [status, session]);
-
   const { activeTime, totalTime } = useScreenTimeTracker(
     session?.user?.id as string,
     accessToken
@@ -153,18 +141,26 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
       setTimeout(() => {
         connectSocket();
       }, 3000);
-    } 
+    }
   }, [retryCount, connectSocket]);
 
   useEffect(() => {
-    if (accessToken && !isSocketConnected) connectSocket();
-  }, [accessToken, isSocketConnected, connectSocket]);
+    if (status !== 'loading') {
+      setIsLoading(false);
+    }
+
+    if (status === 'authenticated' && session?.user?.token?.access_token) {
+      setAccessToken(session.user.token.access_token as string);
+    }
+  }, [status, session]);
 
   useEffect(() => {
-    if (!isSocketConnected && !isConnectingRef.current) {
+    if (accessToken && !isSocketConnected) {
+      connectSocket();
+    } else if (!isSocketConnected && !isConnectingRef.current) {
       retryConnection();
     }
-  }, [isSocketConnected, retryConnection]);
+  }, [accessToken, isSocketConnected, connectSocket, retryConnection]);
 
   useEffect(() => {
     if (pathname !== lastPathRef.current) {
@@ -614,13 +610,13 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         {children}
       </section>
 
-      {/* {status === 'authenticated' && (
+      {status === 'authenticated' && (
         <div className="fixed bottom-16 right-4 bg-white p-2 rounded-lg shadow-md">
           <p>User ID: {session?.user?.id}</p>
           <p>Total Waktu Aktif Layar: {activeTime}</p>
           <p>Total Waktu: {totalTime}</p>
         </div>
-      )} */}
+      )}
 
       <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 sm:hidden z-40">
         <div className="flex justify-around">

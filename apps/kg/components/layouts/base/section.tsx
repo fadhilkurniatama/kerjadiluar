@@ -610,13 +610,13 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         {children}
       </section>
 
-      {status === 'authenticated' && (
+      {/* {status === 'authenticated' && (
         <div className="fixed bottom-16 right-4 bg-white p-2 rounded-lg shadow-md">
           <p>User ID: {session?.user?.id}</p>
           <p>Total Waktu Aktif Layar: {activeTime}</p>
           <p>Total Waktu: {totalTime}</p>
         </div>
-      )}
+      )} */}
 
       <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 sm:hidden z-40">
         <div className="flex justify-around">

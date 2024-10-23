@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { FC, ReactElement } from 'react';
+import { FaArrowRight } from 'react-icons/fa';
 import { useGetLeaderboardScore } from '../../../../hooks/leaderboard/hook';
 import { LeaderboardEverDone } from './ever-done';
 
@@ -30,6 +31,14 @@ export const LeaderboardSection: FC = (): ReactElement => {
         </div>
       </section>
       <LeaderboardEverDone leaderboard={getRank} />
+      {/* lihat semua */}
+      <div className="flex justify-end">
+        <a href="/papan-skor" className="text-blue-base font-semibold text-sm">
+          Lihat Papan Skor
+          {/* right arrow */}
+          <FaArrowRight className="inline-block ml-2" />
+        </a>
+      </div>
     </section>
   );
 };

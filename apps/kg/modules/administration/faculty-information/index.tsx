@@ -8,11 +8,10 @@ import { Button, SelectField } from '@kampus-gratis/components/atoms';
 import { Accordion, LoadingButton } from '@kampus-gratis/components/molecules';
 import { useQueryClient } from '@tanstack/react-query';
 import Link from 'next/link';
-import { FC, ReactElement } from 'react';
+import { FC, ReactElement, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
-import { FaTelegram, FaWhatsapp } from 'react-icons/fa6';
-import 'react-toastify/dist/ReactToastify.css';
+import { FaTelegram, FaWhatsapp, FaYoutube } from 'react-icons/fa6';
 import { z } from 'zod';
 import { validationSchemaFacultyInformation } from '../../../config/validation/administration';
 import {
@@ -20,6 +19,55 @@ import {
   useGetAllAdministration,
   useJobInformationStatus,
 } from '../../../hooks/administration/hook';
+
+const ErrorMessage: FC<{ message: string }> = ({ message }) => {
+  const parts = message.split('https://');
+  const youtubeLink = 'https://' + parts[1];
+
+  return (
+    <div className="mb-6 p-6 bg-red-50 border-l-4 border-l-red-500 border border-red-200 rounded-lg">
+      <div className="space-y-4">
+        <div className="space-y-1">
+          <p className="text-lg font-bold text-gray-900">
+            Pendaftaran untuk perkuliahan yang dimulai bulan September 2024
+            telah selesai.
+          </p>
+          <p className=" text-gray-800">
+            Pendaftar baru beridentitas jelas PASTI diterima, dan bisa memulai
+            proses kuliah di Januari 2025.
+          </p>
+        </div>
+        <div className="pt-2">
+          <p className="text-base font-bold text-gray-900">
+            Pendaftaran kursus, pelatihan bootcamp masih dibuka.
+          </p>
+          <div className="mt-2 flex items-center gap-2">
+            <FaYoutube className="text-red-600 text-xl" />
+            <span className="text-gray-700">
+              Cek pengumuman kursus yang dibuka dengan subscribe
+            </span>
+            <Link
+              href={youtubeLink}
+              target="_blank"
+              className="text-blue-600 hover:text-blue-800 font-semibold hover:underline inline-flex items-center gap-1"
+            >
+              YouTube Kampus Gratis
+              <svg
+                className="w-4 h-4"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z" />
+                <path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z" />
+              </svg>
+            </Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
 
 export const FacultyInformation: FC = (): ReactElement => {
   const { setJobStatus } = useJobInformationStatus();
@@ -29,6 +77,7 @@ export const FacultyInformation: FC = (): ReactElement => {
   const { data } = useGetAllAdministration();
   const queryClient = useQueryClient();
   const administrationData = data?.data?.studies;
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   type ValidationSchema = z.infer<typeof validationSchemaFacultyInformation>;
 
@@ -66,10 +115,13 @@ export const FacultyInformation: FC = (): ReactElement => {
       mutate(data, {
         onSuccess: () => {
           queryClient.invalidateQueries(['get-all-administration']);
-          toast.success('Berhasil Menyimpan Data');
+          toast.success('Berhasil menyimpan data');
+          setErrorMessage(null);
         },
-        onError: (error) => {
-          toast.error(error.response?.data.message || 'Gagal Menyimpan Data');
+        onError: () => {
+          setErrorMessage(
+            'Pendaftaran untuk perkuliahan yang dimulai bulan September 2024 telah selesai. Pendaftar baru beridentitas jelas PASTI diterima, dan bisa memulai proses kuliah di Januari 2025.\n\nPendaftaran kursus, pelatihan bootcamp masih dibuka. Cek pengumuman kursus yg dibuka, dengan subscribe YouTube kampus gratis. https://youtube.com/@kampusgratis1?si=PTbzADNqDVHmkOlT'
+          );
         },
       });
     } catch (err) {
@@ -85,6 +137,7 @@ export const FacultyInformation: FC = (): ReactElement => {
     >
       {administrationData?.length === 0 ? (
         <form className="flex w-full flex-col" onSubmit={onSubmit}>
+          {errorMessage && <ErrorMessage message={errorMessage} />}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-[55px] gap-y-3">
             <SelectField
               variant="md"
@@ -115,11 +168,7 @@ export const FacultyInformation: FC = (): ReactElement => {
               type={'submit'}
               disabled={!isValid || isLoading}
             >
-              {isLoading ? (
-                <LoadingButton />
-              ) : (
-                'Simpan Fakultas dan Program Studi'
-              )}
+              {isLoading ? <LoadingButton /> : 'Simpan dan Lanjutkan'}
             </Button>
           </div>
         </form>
@@ -137,17 +186,6 @@ export const FacultyInformation: FC = (): ReactElement => {
             sesuai dengan jurusan yang dipilih. Jadi, Kamu tidak perlu memilih
             mata kuliah lagi.
           </p>
-          {/* <div className="">
-            <h2 className="mt-4 text-2xl font-bold">
-              Tahapan Pendaftaran, Orientasi dan Pengurusan KRS (Kartu Rencana
-              Studi)
-            </h2>
-            <ol className="pl-4 mt-2 list-decimal text-lg">
-              <li>Pendaftaran pelajar</li>
-              <li>Orientasi dan Pengurusan KRS</li>
-              <li>Kuliah dimulai</li>
-            </ol>
-          </div> */}
           <div className="mt-4 rounded-lg">
             <h2 className="mb-1 text-2xl font-bold">Gabung grup pelajar</h2>
             <p className="mb-4 text-gray-600">
@@ -192,7 +230,7 @@ const CommunityCard = ({
   return (
     <div className="w-full flex flex-col lg:flex-row gap-4 items-center justify-between p-4 bg-white border border-gray-300 rounded-lg shadow-sm">
       <div className="flex items-center">
-        <div className="flex-shrink-0 ">{icon}</div>
+        <div className="flex-shrink-0">{icon}</div>
         <div className="ml-4">
           <h3 className="text-lg font-bold text-gray-900">{title}</h3>
           <p className="text-sm text-gray-600">{description}</p>

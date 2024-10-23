@@ -3,7 +3,6 @@ import { usePathname } from 'next/navigation';
 import React, { useEffect, useRef, useState } from 'react';
 import { toast } from 'react-hot-toast';
 import {
-  FaBookOpen,
   FaCheckCircle,
   FaClipboardList,
   FaHourglassHalf,
@@ -96,7 +95,11 @@ export const SessionSection: React.FC<SessionSectionProps> = ({
         .find((s) => !s.is_locked && (!s.start_at || isSessionStarted()));
       if (lastOnGoingSession) {
         const lastOnGoingContent = lastOnGoingSession.progress.find(
-          (p) => p.status === 'ONGOING' && p.type !== 'ATTENDANCE' && p.type !== 'DISCUSSION' && p.type !== 'LIVE_MENTORING'
+          (p) =>
+            p.status === 'ONGOING' &&
+            p.type !== 'ATTENDANCE' &&
+            p.type !== 'DISCUSSION' &&
+            p.type !== 'LIVE_MENTORING'
         );
         if (lastOnGoingContent) {
           return toast.error(
@@ -212,11 +215,20 @@ export const SessionSection: React.FC<SessionSectionProps> = ({
 
   const calculateProgressPercentage = (session: Session) => {
     const totalActivities = session.progress.length;
-    const completedActivities = session.progress.filter(item => item.status === 'FINISHED' || item.status === 'GRADING' || item.status === 'FAILED').length;
+    const completedActivities = session.progress.filter(
+      (item) =>
+        item.status === 'FINISHED' ||
+        item.status === 'GRADING' ||
+        item.status === 'FAILED'
+    ).length;
     return Math.round((completedActivities / totalActivities) * 100);
   };
 
-  const renderProgressItem = (item: ProgressItem, moduleIndex: number) => {
+  const renderProgressItem = (
+    item: ProgressItem,
+    moduleIndex: number,
+    isLastQuiz: boolean
+  ) => {
     const isLocked = item.status === 'LOCKED';
     const subItems = getSubItems(item);
     const hasSubItems = subItems && subItems.length > 0;
@@ -224,7 +236,7 @@ export const SessionSection: React.FC<SessionSectionProps> = ({
       isLocked ||
       (!hasSubItems && ['MODULE', 'QUIZ', 'ASSIGNMENT'].includes(item.type));
     const showIcon = !['MODULE', 'QUIZ', 'ASSIGNMENT'].includes(item.type);
-  
+
     return (
       <div key={moduleIndex} className="mb-4 last:mb-0">
         {showIcon && (
@@ -234,9 +246,7 @@ export const SessionSection: React.FC<SessionSectionProps> = ({
             } border-gray-200`}
           >
             <div className="flex items-center gap-4">
-              <span className="flex-shrink-0">
-                {getIcon(item.type)}
-              </span>
+              <span className="flex-shrink-0">{getIcon(item.type)}</span>
               <div className="flex flex-col">
                 {shouldShowLock ? (
                   <span className="font-medium text-gray-400 cursor-default">
@@ -257,12 +267,14 @@ export const SessionSection: React.FC<SessionSectionProps> = ({
                 )}
                 {item.type === 'REFLECTION' && (
                   <span className="text-sm text-gray-600 mt-2">
-                    Refleksi pembelajaran adalah kesempatan untuk mengevaluasi pembelajaran yang telah kamu dapatkan pada pertemuan ini
+                    Refleksi pembelajaran adalah kesempatan untuk mengevaluasi
+                    pembelajaran yang telah kamu dapatkan pada pertemuan ini
                   </span>
                 )}
                 {item.type === 'ASSESSMENT' && (
                   <span className="text-sm text-gray-600 mt-2">
-                    Berikan nilai dan komentar kamu untuk pengajar pada pertemuan ini
+                    Berikan nilai dan komentar kamu untuk pengajar pada
+                    pertemuan ini
                   </span>
                 )}
               </div>
@@ -292,7 +304,10 @@ export const SessionSection: React.FC<SessionSectionProps> = ({
                 <FaHourglassHalf className="text-yellow-500 mr-0.5" size={20} />
               ) : item.status === 'ONGOING' ? (
                 item.type === 'ATTENDANCE' && (
-                  <FaHourglassHalf className="text-yellow-500 mr-0.5" size={20} />
+                  <FaHourglassHalf
+                    className="text-yellow-500 mr-0.5"
+                    size={20}
+                  />
                 )
               ) : null}
             </span>
@@ -305,26 +320,30 @@ export const SessionSection: React.FC<SessionSectionProps> = ({
               <IoDocumentText className="text-blue-500 text-xl" />
             </span>
             <span className="text-sm text-gray-600">
-              Materi pada pertemuan ini belum tersedia <strong><i>(tidak ada atau belum diunggah)</i></strong> oleh pengajar
+              Materi pada pertemuan ini belum tersedia{' '}
+              <strong>
+                <i>(tidak ada atau belum diunggah)</i>
+              </strong>{' '}
+              oleh pengajar
             </span>
           </div>
         )}
-  
+
         {hasSubItems && (
-          <div className={showIcon ? "" : "border-b border-gray-200"}>
+          <div className={showIcon ? '' : 'border-b border-gray-200'}>
             {subItems!.map((subItem, subIndex) => {
               globalCounterRef.current += 1;
               const currentCounter = globalCounterRef.current;
-            
+
               return (
                 <div
                   key={subIndex}
-                  className={`flex justify-between items-center ${!showIcon && subIndex === 0 ? "pt-0" : ""} py-4 border-b border-gray-200 last:border-b-0`}
+                  className={`flex justify-between items-center ${
+                    !showIcon && subIndex === 0 ? 'pt-0' : ''
+                  } py-4 border-b border-gray-200 last:border-b-0`}
                 >
                   <div className="flex items-center gap-4">
-                    <span className="flex-shrink-0">
-                      {getIcon(item.type)}
-                    </span>
+                    <span className="flex-shrink-0">{getIcon(item.type)}</span>
                     <div className="flex flex-col gap-1">
                       {isLocked ? (
                         <span className="text-sm text-gray-400">
@@ -350,14 +369,21 @@ export const SessionSection: React.FC<SessionSectionProps> = ({
                             {getNotificationText(item.type, subItem.status)}
                           </span>
                           {subItem.deadline && (
-                            <span className="text-sm text-gray-600 mt-1">- <strong>
-                              Tenggat waktu: {new Date(subItem.deadline).toLocaleDateString('id-ID', {
-                                year: 'numeric',
-                                month: 'short',
-                                day: 'numeric',
-                                minute: '2-digit',
-                                hour: '2-digit'
-                              })} WIB
+                            <span className="text-sm text-gray-600 mt-1">
+                              -{' '}
+                              <strong>
+                                Tenggat waktu:{' '}
+                                {new Date(subItem.deadline).toLocaleDateString(
+                                  'id-ID',
+                                  {
+                                    year: 'numeric',
+                                    month: 'short',
+                                    day: 'numeric',
+                                    minute: '2-digit',
+                                    hour: '2-digit',
+                                  }
+                                )}{' '}
+                                WIB
                               </strong>
                             </span>
                           )}
@@ -375,11 +401,18 @@ export const SessionSection: React.FC<SessionSectionProps> = ({
                         <span className="text-sm text-gray-400">
                           Kamu belum mengerjakan tugas ini
                           {subItem.deadline && (
-                            <span> - Deadline: {new Date(subItem.deadline).toLocaleDateString('id-ID', {
-                              year: 'numeric',
-                              month: 'short',
-                              day: 'numeric',
-                            })}</span>
+                            <span>
+                              {' '}
+                              - Deadline:{' '}
+                              {new Date(subItem.deadline).toLocaleDateString(
+                                'id-ID',
+                                {
+                                  year: 'numeric',
+                                  month: 'short',
+                                  day: 'numeric',
+                                }
+                              )}
+                            </span>
                           )}
                         </span>
                       ) : subItem.status === 'FINISHED' ? (
@@ -387,11 +420,15 @@ export const SessionSection: React.FC<SessionSectionProps> = ({
                           Tugas kamu telah selesai
                         </span>
                       ) : subItem.status === 'FAILED' ? (
-                        <span className="text-sm text-red-500">Nilai kamu di bawah rata-rata. Coba untuk lebih teliti lagi dalam mengerjakan
+                        <span className="text-sm text-red-500">
+                          Nilai kamu di bawah rata-rata. Coba untuk lebih teliti
+                          lagi dalam mengerjakan
                         </span>
                       ) : subItem.status === 'GRADING' ? (
                         <span className="text-sm text-black">
-                          Tugas kamu dalam status sedang dinilai. Tapi kamu masih bisa mengubah jawaban tugas sebelum batas waktu pengumpulan
+                          Tugas kamu dalam status sedang dinilai. Tapi kamu
+                          masih bisa mengubah jawaban tugas sebelum batas waktu
+                          pengumpulan
                         </span>
                       ) : subItem.status === 'LOCKED' ? (
                         <span className="text-sm text-gray-400">Terkunci</span>
@@ -442,14 +479,12 @@ export const SessionSection: React.FC<SessionSectionProps> = ({
       </div>
     );
   };
-  
+
   const renderDiscussion = () => (
     <div className="mt-4 mb-4 last:mb-0">
       <div className="flex items-center justify-between gap-3 pb-4 border-b border-gray-200">
         <div className="flex items-center gap-4">
-          <span className="flex-shrink-0">
-            {getIcon('DISCUSSION')}
-          </span>
+          <span className="flex-shrink-0">{getIcon('DISSCUSSION')}</span>
           <div className="flex flex-col">
             <Link
               href={`${pathname}/diskusi/${session.id}`}
@@ -458,7 +493,8 @@ export const SessionSection: React.FC<SessionSectionProps> = ({
               {getTitle('DISCUSSION')}
             </Link>
             <span className="text-sm text-gray-600 mt-2">
-              Kamu perlu memberikan minimal satu (1) komentar dan menyukai komentar atau balasan orang lain
+              Kamu perlu menjawab semua diskusi dan menyukai komentar atau
+              balasan orang lain minimal satu (1)
             </span>
           </div>
         </div>
@@ -470,9 +506,7 @@ export const SessionSection: React.FC<SessionSectionProps> = ({
     <div className="mt-4 mb-4 last:mb-0">
       <div className="flex items-center justify-between gap-3 pb-4 border-b border-gray-200">
         <div className="flex items-center gap-4">
-          <span className="flex-shrink-0">
-            {getIcon('LIVE_MENTORING')}
-          </span>
+          <span className="flex-shrink-0">{getIcon('LIVE_MENTORING')}</span>
           <div className="flex flex-col">
             <Link
               href={`${pathname}/live-mentoring/${session.id}`}
@@ -481,7 +515,11 @@ export const SessionSection: React.FC<SessionSectionProps> = ({
               {getTitle('LIVE_MENTORING')}
             </Link>
             <span className="text-sm text-gray-600 mt-2">
-              Live Mentoring berisi kilas balik dan diskusi bersama dengan pengajar <strong><i>(jika ada)</i></strong>
+              Live Mentoring berisi kilas balik dan diskusi bersama dengan
+              pengajar{' '}
+              <strong>
+                <i>(jika ada)</i>
+              </strong>
             </span>
           </div>
         </div>
@@ -489,43 +527,6 @@ export const SessionSection: React.FC<SessionSectionProps> = ({
     </div>
   );
 
-  const renderAttendance = () => (
-    <div className="flex items-center justify-between gap-3 pb-4 border-b border-gray-200 mb-4">
-      <div className="flex items-center gap-4">
-        <span className="flex-shrink-0">
-          <FaRegClock className="text-green-500 text-xl" />
-        </span>
-        <div className="flex flex-col">
-          <span className="font-medium text-gray-800">Kehadiran</span>
-          <span className="text-sm text-gray-600 mt-2">
-            {calculateProgressPercentage(session) === 100
-              ? "Kamu telah menyelesaikan semua aktivitas pada pertemuan ini"
-              : "Kamu perlu untuk menyelesaikan semua aktivitas"}
-          </span>
-        </div>
-      </div>
-      <div className="flex items-center">
-        <span className={`text-sm font-medium mr-2 ${
-          calculateProgressPercentage(session) === 100
-            ? 'text-green-500'
-            : 'text-blue-500'
-        }`}>
-          {calculateProgressPercentage(session)}%
-        </span>
-        <div className="w-20 bg-gray-200 rounded-full h-2.5">
-          <div
-            className={`h-2.5 rounded-full ${
-              calculateProgressPercentage(session) === 100
-                ? 'bg-green-500'
-                : 'bg-blue-500'
-            }`}
-            style={{ width: `${calculateProgressPercentage(session)}%` }}
-          ></div>
-        </div>
-      </div>
-    </div>
-  );
-  
   return (
     <div className="bg-white rounded-lg shadow-md overflow-hidden">
       <button
@@ -555,11 +556,80 @@ export const SessionSection: React.FC<SessionSectionProps> = ({
 
       {isOpen === `Accordion-${session.no}` && !isSessionLocked() && (
         <div className="p-4 pb-0">
-          {session.progress.some((item: { type: string }) => item.type === 'ATTENDANCE') && renderAttendance()}
+          {session.progress.some(
+            (item: { type: string }) => item.type === 'ATTENDANCE'
+          ) && (
+            <div className="flex items-center justify-between gap-3 pb-4 border-b border-gray-200 mb-4">
+              <div className="flex items-center gap-4">
+                <span className="flex-shrink-0">
+                  <FaRegClock className="text-green-500 text-xl" />
+                </span>
+                <div className="flex flex-col">
+                  <span className="font-medium text-gray-800">Kehadiran</span>
+                  <span className="text-sm text-gray-600 mt-2">
+                    {calculateProgressPercentage(session) === 100
+                      ? 'Kamu telah menyelesaikan semua aktivitas pada pertemuan ini'
+                      : 'Kamu perlu untuk menyelesaikan semua aktivitas'}
+                  </span>
+                </div>
+              </div>
+              <div className="flex items-center">
+                <span
+                  className={`text-sm font-medium mr-2 ${
+                    calculateProgressPercentage(session) === 100
+                      ? 'text-green-500'
+                      : 'text-blue-500'
+                  }`}
+                >
+                  {calculateProgressPercentage(session)}%
+                </span>
+                <div className="w-20 bg-gray-200 rounded-full h-2.5">
+                  <div
+                    className={`h-2.5 rounded-full ${
+                      calculateProgressPercentage(session) === 100
+                        ? 'bg-green-500'
+                        : 'bg-blue-500'
+                    }`}
+                    style={{
+                      width: `${calculateProgressPercentage(session)}%`,
+                    }}
+                  ></div>
+                </div>
+              </div>
+            </div>
+          )}
 
-          {session.progress
-            .filter((item: ProgressItem) => item.type !== 'ATTENDANCE' && item.type !== 'DISCUSSION' && item.type !== 'LIVE_MENTORING')
-            .map((item: ProgressItem, index: number) => renderProgressItem(item, index))}
+          {(() => {
+            // Create a custom order for rendering items
+            const customOrder = [
+              'MODULE',
+              'QUIZ',
+              'ASSIGNMENT',
+              'REFLECTION',
+              'ASSESSMENT',
+            ];
+
+            const lastQuizIndex = session.progress
+              .filter((item: ProgressItem) => customOrder.includes(item.type))
+              .map((item: ProgressItem) => item.type)
+              .lastIndexOf('QUIZ');
+
+            return customOrder.map((itemType, index) => {
+              const item = session.progress.find(
+                (p: ProgressItem) => p.type === itemType
+              );
+              if (item) {
+                const isLastQuiz =
+                  itemType === 'QUIZ' && index === lastQuizIndex;
+                return renderProgressItem(
+                  item,
+                  session.progress.indexOf(item),
+                  isLastQuiz
+                );
+              }
+              return null;
+            });
+          })()}
         </div>
       )}
     </div>

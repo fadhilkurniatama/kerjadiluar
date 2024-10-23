@@ -4,8 +4,8 @@ import { useQueryClient } from '@tanstack/react-query';
 import { FC, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { toast } from 'react-hot-toast';
-import { FaRegImages, FaTelegramPlane } from 'react-icons/fa';
-import { MdCameraAlt } from 'react-icons/md';
+import { FaTelegramPlane } from 'react-icons/fa';
+import { LuImagePlus } from 'react-icons/lu';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
 import { z } from 'zod';
 import { DraggableImageInput } from '../../../../components/draggableImageInput';
@@ -14,7 +14,6 @@ import {
   useCreateReply,
 } from '../../../../hooks/mystudy/discussion/hooks';
 import { isImageInputOpen, selectedPostId } from '../store';
-import { LuImagePlus } from 'react-icons/lu';
 
 type TCommentInputProps = {
   subject_id: string;
@@ -149,11 +148,16 @@ export const CommentInput: FC<TCommentInputProps> = ({
     }
   });
 
+  const adjustHeight = (element: any) => {
+    element.style.height = 'auto';
+    element.style.height = `${element.scrollHeight}px`;
+  };
+
   return (
     <div className="h-fit">
       <form onSubmit={onSubmit} className="h-fit">
         <div>
-          <div className="flex items-center justify-between w-full gap-4 px-3 py-3 rounded-md  z-40">
+          <div className="flex items-center justify-between w-full gap-4 px-3 py-3 rounded-md z-40">
             <Controller
               name="content"
               control={control}
@@ -163,6 +167,13 @@ export const CommentInput: FC<TCommentInputProps> = ({
                     {...field}
                     className="w-full px-2 text-xs bg-transparent outline-none  md:text-sm z-50"
                     placeholder="Ketikan Balasan Disini"
+                    onChange={(e) => {
+                      field.onChange(e);
+                      adjustHeight(e.target);
+                    }}
+                    style={{ resize: 'none' }}
+                    onInput={(e) => adjustHeight(e.target)}
+                    rows={1}
                   />
                   {errors.content && (
                     <p className="mt-2  text-xs text-red-500">

@@ -76,7 +76,7 @@ export const TopNav: FC<TNavbarProps> = ({
           </div>
         ) : null}
         <NavbarFeatureMenu features={props.features} />
-        {/* <NavbarNotification /> */}
+        <NavbarNotification />
         {session ? (
           <NavbarUserMenu
             userData={{

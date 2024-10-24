@@ -484,7 +484,7 @@ export const SessionSection: React.FC<SessionSectionProps> = ({
     <div className="mt-4 mb-4 last:mb-0">
       <div className="flex items-center justify-between gap-3 pb-4 border-b border-gray-200">
         <div className="flex items-center gap-4">
-          <span className="flex-shrink-0">{getIcon('DISSCUSSION')}</span>
+          <span className="flex-shrink-0">{getIcon('DISCUSSION')}</span>
           <div className="flex flex-col">
             <Link
               href={`${pathname}/diskusi/${session.id}`}

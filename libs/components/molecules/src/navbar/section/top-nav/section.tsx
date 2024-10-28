@@ -76,16 +76,18 @@ export const TopNav: FC<TNavbarProps> = ({
           </div>
         ) : null}
         <NavbarFeatureMenu features={props.features} />
-        <NavbarNotification />
         {session ? (
-          <NavbarUserMenu
-            userData={{
-              full_name: userData?.full_name,
-              email: userData?.email,
-              avatar: userData?.avatar,
-            }}
-            {...props}
-          />
+          <>
+            <NavbarNotification />
+            <NavbarUserMenu
+              userData={{
+                full_name: userData?.full_name,
+                email: userData?.email,
+                avatar: userData?.avatar,
+              }}
+              {...props}
+            />
+          </>
         ) : (
           <section className="xl:inline-block hidden font-semibold">
             {button}

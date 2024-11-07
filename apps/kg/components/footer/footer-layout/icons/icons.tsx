@@ -1,14 +1,15 @@
 import { FC, ReactElement } from 'react';
 
-import {
-  FaFacebookF,
-  FaTwitter,
-  FaLinkedinIn,
-  FaInstagram,
-} from 'react-icons/fa';
-import gplay from '../../assets/footerGPlay.svg';
 import Image from 'next/image';
 import Link from 'next/link';
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaLinkedinIn,
+  FaTwitter,
+} from 'react-icons/fa';
+import { FaYoutube } from 'react-icons/fa6';
+import gplay from '../../assets/footerGPlay.svg';
 
 export const FooterIcons: FC = (): ReactElement => {
   return (
@@ -22,15 +23,23 @@ export const FooterIcons: FC = (): ReactElement => {
         <Link href="https://www.instagram.com/kampus.gratis/">
           <FaInstagram className="hover:text-version3-500 cursor-pointer transition-colors ease-in-out duration-300" />
         </Link>
+        <Link href="https://www.youtube.com/@KampusGratis1">
+          <FaYoutube className="hover:text-version3-500 cursor-pointer transition-colors ease-in-out duration-300" />
+        </Link>
       </div>
-      <Image
-        src={gplay}
-        alt="goolePlay-view"
-        className=" w-[160px] -m-2"
-        height={100}
-        width={100}
-        loading="eager"
-      />
+      <Link
+        target="_blank"
+        href="https://play.google.com/store/apps/details?id=id.kampusgratis.app"
+      >
+        <Image
+          src={gplay}
+          alt="goolePlay-view"
+          className=" w-[160px] -m-2"
+          height={100}
+          width={100}
+          loading="eager"
+        />
+      </Link>
     </div>
   );
 };

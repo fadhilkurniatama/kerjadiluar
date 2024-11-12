@@ -20,3 +20,5 @@ export interface TNotificationData {
 }
 
 export type TNotificationResponse = TMetaResponseSingle<TNotificationData>;
+
+export type TNotificationUpdateResponse = TMetaResponseSingle<>;

@@ -1,17 +1,23 @@
 import EmptyState from '@kampus-gratis/apps/kg/components/empty-state';
+import { DM_Sans } from 'next/font/google';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import Avatar from 'react-avatar';
 import { BsFillPeopleFill } from 'react-icons/bs';
-import { FaArrowRight, FaFlag } from 'react-icons/fa';
+import { FaArrowRight } from 'react-icons/fa';
 import { FaFolderOpen, FaInbox } from 'react-icons/fa6';
 import {
   TMyStudyV2Item,
   TMyStudyv2Response,
 } from '../../../../types/mystudy-module';
 import { SearchInput } from './search-input';
-import Link from 'next/link';
+
+const font = DM_Sans({
+  weight: ['400', '500', '600', '700', '800', '900'],
+  subsets: ['latin'],
+});
 
 export const TabContentMyStudySection = (data: TMyStudyv2Response) => {
   const [filteredData, setFilteredData] = useState(data);
@@ -37,7 +43,8 @@ export const TabContentMyStudySection = (data: TMyStudyv2Response) => {
                 const thumbnailImg = subject.thumbnail.includes('.')
                   ? subject.thumbnail
                   : '';
-                const isCollege = subject.category.toLocaleUpperCase() === 'COLLEGE';
+                const isCollege =
+                  subject.category.toLocaleUpperCase() === 'COLLEGE';
 
                 return (
                   <div
@@ -53,17 +60,23 @@ export const TabContentMyStudySection = (data: TMyStudyv2Response) => {
                         className="rounded-lg w-full h-32 object-cover"
                       />
                       <div className="mt-3">
-                        <h1 className="text-lg font-bold w-full truncate hover:text-clip hover:whitespace-normal" title={subject.name}>
+                        <h1
+                          className="text-lg font-bold w-full truncate hover:text-clip hover:whitespace-normal"
+                          title={subject.name}
+                        >
                           {subject.name}
                         </h1>
                         <p className="text-sm text-neutral-700">
-                          {isCollege ? 'Mata Kuliah' : 'Bootcamp'} - {subject.subject_code}
+                          {isCollege ? 'Mata Kuliah' : 'Bootcamp'} -{' '}
+                          {subject.subject_code}
                         </p>
                       </div>
-                      <div className="grid grid-cols-2 gap-3 mt-2 border-t pt-3">
+                      <div
+                        className={`grid grid-cols-2 gap-3 mt-2 border-t pt-3 ${font.className}`}
+                      >
                         {isCollege && (
                           <>
-                            <div className="w-full text-sm font-semibold font-sans rounded-md flex items-center gap-2">
+                            <div className="w-full text-sm font-semibold rounded-md flex items-center gap-2">
                               <div className="bg-yellow-100 text-yellow-600 rounded-2xl p-3">
                                 <FaInbox />
                               </div>
@@ -71,13 +84,13 @@ export const TabContentMyStudySection = (data: TMyStudyv2Response) => {
                             </div>
                           </>
                         )}
-                        <div className="w-full text-sm font-semibold font-sans rounded-md flex items-center gap-2">
+                        <div className="w-full text-sm font-semibold rounded-md flex items-center gap-2">
                           <div className="bg-primary-100 text-primary-500 rounded-2xl p-3">
                             <FaFolderOpen />
                           </div>
                           {subject.session_count} Pertemuan
                         </div>
-                        <div className="w-full text-sm font-semibold font-sans rounded-md flex items-center gap-2">
+                        <div className="w-full text-sm font-semibold rounded-md flex items-center gap-2">
                           <div className="bg-red-100 text-red-500 rounded-2xl p-3">
                             <BsFillPeopleFill />
                           </div>
@@ -87,16 +100,24 @@ export const TabContentMyStudySection = (data: TMyStudyv2Response) => {
                     </div>
                     <div className="w-full space-y-2 border-t pt-2">
                       <div className="flex justify-between items-center mb-2">
-                        <span className="text-sm font-semibold text-neutral-700">Progress</span>
-                        <p className="text-sm font-semibold">{subject.progress_percentage || 0}%</p>
+                        <span className="text-sm font-semibold text-neutral-700">
+                          Progress
+                        </span>
+                        <p className="text-sm font-semibold">
+                          {subject.progress_percentage || 0}%
+                        </p>
                       </div>
                       <div className="w-full mb-3">
                         <div className="relative w-full bg-neutral-300 rounded-full h-2.5">
                           <div
                             className="absolute bg-green-500 h-full rounded-full transition-all duration-300 ease-in-out"
-                            style={{ width: `${subject.progress_percentage > 
-                              100 ? 100 : subject.progress_percentage || 0
-                            }%` }}
+                            style={{
+                              width: `${
+                                subject.progress_percentage > 100
+                                  ? 100
+                                  : subject.progress_percentage || 0
+                              }%`,
+                            }}
                           ></div>
                         </div>
                       </div>

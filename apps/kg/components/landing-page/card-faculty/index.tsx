@@ -35,28 +35,27 @@ export const ChoiceFacultyCard: FC<TChoiceFacultyCardProps> = (
       <div className="flex flex-col justify-between h-full pb-0 gap-4">
         <div className="flex flex-col p-[17px]">
           <div className="">
-            <h1 className="text-blue-base font-bold text-xl">{props.title}</h1>
+            <h1 className="text-blue-base font-extrabold text-xl flex gap-2 items-center">
+              <props.icon className="w-6 h-6" />
+              Fakultas {props.title}
+            </h1>
           </div>
           <div className="flex flex-col gap-1 mt-2">
             {props.major ? (
               props.major?.map((item, key) => (
                 <div
                   key={key}
-                  className="flex justify-between items-center align-mid"
+                  className="flex justify-between items-center align-mid gap-2"
                 >
-                  <p className="font-medium text-sm">
-                    {key + 1}. {item}
-                  </p>
+                  <p className="font-semibold text-sm">{item}</p>
                   <span
-                    className={`text-xs px-2 py-1 rounded-md ${
+                    className={`text-xs px-2 py-1 rounded-full font-semibold flex-shrink-0 ${
                       majorsOpen.includes(item)
-                        ? 'bg-green-100 text-dark border'
-                        : 'bg-red-100 text-black'
+                        ? 'bg-green-100 text-dark border text-green-700'
+                        : 'bg-red-100 text-red-700'
                     }`}
                   >
-                    {majorsOpen.includes(item)
-                      ? 'Dibuka'
-                      : 'Dibuka Pada September 2025'}
+                    {majorsOpen.includes(item) ? 'Dibuka' : 'September 2025'}
                   </span>
                 </div>
               ))
@@ -65,11 +64,15 @@ export const ChoiceFacultyCard: FC<TChoiceFacultyCardProps> = (
             )}
           </div>
         </div>
-        <div className="bg-blue-base w-full text-white font-bold text-sm p-4">
-          {props.title !== 'Bisnis'
-            ? 'Fakultas ini membutuhkan Komputer'
-            : 'Fakultas ini cukup menggunakan HP'}
-        </div>
+        {props.title !== 'Bisnis' ? (
+          <div className="bg-blue-100 text-blue-base w-full font-bold text-sm p-4">
+            Fakultas ini membutuhkan Komputer
+          </div>
+        ) : (
+          <div className="bg-green-100 text-green-700 w-full font-bold text-sm p-4">
+            Fakultas ini cukup menggunakan HP
+          </div>
+        )}
       </div>
     </section>
   );

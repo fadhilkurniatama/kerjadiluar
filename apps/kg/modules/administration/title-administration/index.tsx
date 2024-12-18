@@ -63,14 +63,18 @@ export const TitleAdministration: FC = (): ReactElement => {
         return 'Administrasi kamu sedang dalam proses persetujuan.';
       case AdministrationStatus.Accepted:
         return isBootcamp
-          ? 'Administrasi kamu sudah diterima, kamu bisa mengambil bootcamp'
-          : 'Administrasi kamu sudah diterima, silahkan gabung ke grup Telegram dan WhatsApp';
+          ? 'Administrasi kamu sudah selesai, kamu bisa mengambil bootcamp'
+          : 'Administrasi kamu sudah selesai, silahkan gabung ke grup Telegram dan WhatsApp';
       case AdministrationStatus.Approved:
         return isBootcamp
           ? 'Administrasi kamu sudah disetujui, kamu bisa mengambil bootcamp'
           : 'Administrasi kamu sudah disetujui, silahkan gabung ke grup Telegram dan WhatsApp. Sampai jumpa di kelas!';
       case AdministrationStatus.Rejected:
-        return `Administrasi kamu belum lengkap. ${details.reason ? `Alasan: ${details.reason}` : 'Silahkan hubungi admin untuk informasi lebih lanjut.'}`;
+        return `Administrasi kamu belum lengkap. ${
+          details.reason
+            ? `Alasan: ${details.reason}`
+            : 'Silahkan hubungi admin untuk informasi lebih lanjut.'
+        }`;
       default:
         return 'Kamu belum mengisi administrasi, silahkan isi administrasi terlebih dahulu.';
     }
@@ -80,10 +84,14 @@ export const TitleAdministration: FC = (): ReactElement => {
     <div className="title px-8 md:px-14 lg:px-16 w-full">
       <div className="max-w-[1440px] mx-auto">
         <h1 className="text-2xl mt-6 font-bold text-black md:text-left mb-4">
-          {isBootcamp ? 'Administrasi Bootcamp / Pelatihan' : 'Administrasi Perkuliahan'}
+          {isBootcamp
+            ? 'Administrasi Bootcamp / Pelatihan'
+            : 'Administrasi Perkuliahan'}
         </h1>
         <div
-          className={`${getStatusColor(getAdministrationStatus.status)} w-full flex items-center gap-x-2 px-4 py-2.5 rounded-lg`}
+          className={`${getStatusColor(
+            getAdministrationStatus.status
+          )} w-full flex items-center gap-x-2 px-4 py-2.5 rounded-lg`}
         >
           <span className="text-2xl">
             {getStatusIcon(getAdministrationStatus.status)}

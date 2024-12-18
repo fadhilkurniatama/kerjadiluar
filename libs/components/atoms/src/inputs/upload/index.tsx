@@ -1,5 +1,6 @@
 'use client';
 
+import { Info } from 'lucide-react';
 import { ReactElement, useState } from 'react';
 import { FieldValues, useController } from 'react-hook-form';
 import { TUploadFieldProps } from './types';
@@ -31,7 +32,12 @@ export const UploadField = <T extends FieldValues>(
               <span className="ml-1 font-bold  text-error-600">*</span>
             )}
           </label>
-          <span className="block text-xs">{props.hint}</span>
+          {props.hint && (
+            <span className="text-xs gap-1 font-medium flex items-center">
+              <Info size={14} />
+              {props.hint}
+            </span>
+          )}
         </div>
       )}
 

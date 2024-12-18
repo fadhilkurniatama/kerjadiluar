@@ -112,7 +112,7 @@ export const JobsInformation: FC = (): ReactElement => {
             control={control}
             options={optionSalary}
             name={'father_salary'}
-            label={'Penghasilan Ayah'}
+            label={'Penghasilan Ayah / Pasangan'}
             required
             placeholder="Pilih penghasilan ayah"
           />
@@ -140,7 +140,7 @@ export const JobsInformation: FC = (): ReactElement => {
             control={control}
             options={optionSalary}
             name={'mother_salary'}
-            label={'Penghasilan Ibu'}
+            label={'Penghasilan Ibu / Pasangan'}
             required
             placeholder="Pilih penghasilan ibu"
             styletext="!text-black text-[10px]"

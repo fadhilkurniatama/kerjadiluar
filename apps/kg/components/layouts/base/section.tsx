@@ -18,7 +18,7 @@ import {
   MdDashboard,
   MdLogout,
   MdOutlineDashboardCustomize,
-  MdSchool
+  MdSchool,
 } from 'react-icons/md';
 import { logoutRequest } from '../../../hooks/authentications/request';
 
@@ -32,7 +32,7 @@ import { MobileNavbarState } from 'libs/components/molecules/src/navbar/section/
 import {
   IoDocumentTextOutline,
   IoHomeOutline,
-  IoLogInOutline
+  IoLogInOutline,
 } from 'react-icons/io5';
 import { useRecoilState } from 'recoil';
 import { useProfile } from '../../../hooks/profile/hook';
@@ -168,7 +168,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         socketService.reconnect(accessToken, 'inbox');
         setIsSocketConnected(false);
       }
-      
+
       lastPathRef.current = pathname;
     }
   }, [pathname, accessToken, isSocketConnected]);

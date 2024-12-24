@@ -38,7 +38,7 @@ const FacultySection: FC = () => {
       <div className="flex gap-12 items-center flex-col lg:flex-row">
         <div className="rounded-lg overflow-hidden flex-shrink-0">
           <Image
-            src={'/images/RISMA.png'}
+            src={'/images/Poster KG update 2025.png'}
             width={360}
             height={360}
             alt={'Banner Risma'}

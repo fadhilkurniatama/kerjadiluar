@@ -40,14 +40,17 @@ export const ChoiceFacultyCard: FC<TChoiceFacultyCardProps> = (
               Fakultas {props.title}
             </h1>
           </div>
-          <div className="flex flex-col gap-1 mt-2">
+          <div className="flex flex-col gap-1 mt-2 space-y-2">
             {props.major ? (
               props.major?.map((item, key) => (
                 <div
                   key={key}
                   className="flex justify-between items-center align-mid gap-2"
                 >
-                  <p className="font-semibold text-sm">{item}</p>
+                  <p className="font-semibold text-sm">
+                    <span className="font-sans">{key + 1}. </span>
+                    {item}
+                  </p>
                   <span
                     className={`text-xs px-2 py-1 rounded-full font-semibold flex-shrink-0 ${
                       majorsOpen.includes(item)

@@ -40,32 +40,28 @@ export const ChoiceFacultyCard: FC<TChoiceFacultyCardProps> = (
               Fakultas {props.title}
             </h1>
           </div>
-          <div className="flex flex-col gap-1 mt-2 space-y-2">
+          <ol className="list-decimal ml-6 mt-2 font-semibold">
             {props.major ? (
               props.major?.map((item, key) => (
-                <div
-                  key={key}
-                  className="flex justify-between items-center align-mid gap-2"
-                >
-                  <p className="font-semibold text-sm">
-                    <span className="font-sans">{key + 1}. </span>
-                    {item}
-                  </p>
-                  <span
-                    className={`text-xs px-2 py-1 rounded-full font-semibold flex-shrink-0 ${
-                      majorsOpen.includes(item)
-                        ? 'bg-green-100 text-dark border text-green-700'
-                        : 'bg-red-100 text-red-700'
-                    }`}
-                  >
-                    {majorsOpen.includes(item) ? 'Dibuka' : 'September 2025'}
-                  </span>
-                </div>
+                <li key={key} className="mb-4">
+                  <div className="flex justify-between items-center gap-4">
+                    <p className="text-sm">{item}</p>
+                    <span
+                      className={`text-xs px-2 py-1 rounded-full font-semibold flex-shrink-0 ${
+                        majorsOpen.includes(item)
+                          ? 'bg-green-100 text-dark border text-green-700'
+                          : 'bg-red-100 text-red-700'
+                      }`}
+                    >
+                      {majorsOpen.includes(item) ? 'Dibuka' : 'September 2025'}
+                    </span>
+                  </div>
+                </li>
               ))
             ) : (
               <p className="text-neutral-500 font-medium">-</p>
             )}
-          </div>
+          </ol>
         </div>
         {props.title !== 'Bisnis' ? (
           <div className="bg-blue-100 text-blue-base w-full font-bold text-sm p-4">

@@ -1,107 +1,109 @@
-'use client';
-
+import { Check } from 'lucide-react';
+import { Inter } from 'next/font/google';
 import { FC, ReactElement } from 'react';
-import { BiCheck } from 'react-icons/bi';
 import {
+  useFacultyInformationStatus,
   useFileInformationStatus,
   useJobInformationStatus,
   usePrivateInformationStatus,
+  useSocialMediaInformationStatus,
 } from '../../../hooks/administration/hook';
 
+const inter = Inter({
+  subsets: ['latin', 'cyrillic-ext', 'greek'],
+  weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
+});
+
 export const Stepper: FC = (): ReactElement => {
+  const { getFacultyStatus } = useFacultyInformationStatus();
   const { getPrivateStatus } = usePrivateInformationStatus();
   const { getJobStatus } = useJobInformationStatus();
   const { getFileStatus } = useFileInformationStatus();
+  const { getSocialMediaStatus } = useSocialMediaInformationStatus();
+
+  const renderStep = (
+    step: number,
+    title: string,
+    isComplete: boolean,
+    isPrevComplete: boolean,
+    percentage: number,
+    isLast?: boolean
+  ): ReactElement => (
+    <div className="relative">
+      <section
+        key={step}
+        className="flex flex-col justify-center items-center gap-y-2 relative mr-2 lg:mr-14"
+      >
+        <span
+          className={`
+          ${isPrevComplete ? 'border-green-500' : 'border-gray-400'}
+          ${isComplete ? 'bg-green-500' : 'bg-white'}
+          h-7 w-7 flex justify-center items-center rounded-full border-2 relative
+        `}
+        >
+          {isComplete ? (
+            <Check className="w-4 h-4 text-white" />
+          ) : (
+            <span
+              className={`
+              ${isPrevComplete ? 'bg-green-500' : 'bg-gray-400'}
+              h-2 w-2 block rounded-full
+            `}
+            />
+          )}
+          {!isLast && (
+            <section
+              className={`
+              ${isComplete ? 'bg-green-500' : 'bg-gray-400/50'}
+              h-[2px] w-24 lg:w-36 absolute left-[25px]
+            `}
+            >
+              {isComplete && (
+                <span
+                  className={`text-sm text-green-500 absolute left-6 lg:left-14 bottom-2 ${inter.className}`}
+                >
+                  {percentage}%
+                </span>
+              )}
+            </section>
+          )}
+        </span>
+        <h1 className="md:text-xs text-[10px] text-center">{title}</h1>
+      </section>
+      {isLast && (
+        <section className="absolute h-[2px] w-24 lg:w-36 top-1/2  left-2">
+          <span
+            className={`text-sm text-green-500 absolute left-6 lg:left-14 bottom-2 ${inter.className}`}
+          >
+            100%
+          </span>
+        </section>
+      )}
+    </div>
+  );
 
   return (
-    <div className="flex justify-center mt-[48px] mb-[40px]">
-      <section className="flex flex-col justify-center items-center gap-y-2 relative mr-2 lg:mr-14">
-        <span
-          className={`${
-            getPrivateStatus
-              ? 'border-success-500 bg-success-500'
-              : 'border-[#9CA3AF] bg-white'
-          } h-7 w-7  flex justify-center items-center rounded-full border-2  relative`}
-        >
-          {getPrivateStatus ? (
-            <BiCheck color="white" />
-          ) : (
-            <span className="  bg-[#9CA3AF] h-2 w-2 block rounded-full"></span>
-          )}
-          <section
-            className={` ${
-              getPrivateStatus ? 'bg-success-500' : 'bg-[#9CA3AF]/50'
-            } h-[2px] w-24 lg:w-36  absolute left-[25px]`}
-          >
-            {getPrivateStatus && (
-              <span className="text-sm text-success-500 font-normal absolute left-6 lg:left-14 bottom-2">
-                30%
-              </span>
-            )}
-          </section>
-        </span>
-        <h1 className="md:text-xs text-[10px] text-center">
-          Informasi Pribadi
-        </h1>
-      </section>
-      <section className="flex flex-col justify-center items-center gap-y-2 relative mr-2 lg:mr-14">
-        <span
-          className={`${
-            getPrivateStatus ? 'border-success-500' : 'border-[#9CA3AF]'
-          } ${
-            getJobStatus ? 'bg-success-500' : 'bg-white'
-          } h-7 w-7  flex justify-center items-center rounded-full border-2   relative`}
-        >
-          {getJobStatus ? (
-            <BiCheck color="white" />
-          ) : (
-            <span
-              className={`${
-                getPrivateStatus ? 'bg-success-500' : 'bg-[#9CA3AF]'
-              }  h-2 w-2 block rounded-full`}
-            ></span>
-          )}
-          <section
-            className={`${
-              getJobStatus ? 'bg-success-500' : 'bg-[#9CA3AF]/50'
-            } h-[2px] w-24 lg:w-36  absolute left-[25px]`}
-          >
-            {getJobStatus && (
-              <span className="text-sm text-success-500 font-normal absolute left-6 lg:left-14 bottom-2">
-                80%
-              </span>
-            )}
-          </section>
-        </span>
-        <h1 className="md:text-xs text-[10px] text-center">
-          Informasi Pekerjaan
-        </h1>
-      </section>
-      <section className="flex flex-col justify-center items-center gap-y-2 relative">
-        <span
-          className={`${
-            getJobStatus ? 'border-success-500' : 'border-[#9CA3AF]'
-          } ${
-            getFileStatus ? 'bg-success-500' : 'bg-white'
-          } h-7 w-7  flex justify-center items-center rounded-full border-2   relative`}
-        >
-          {getFileStatus ? (
-            <BiCheck color="white" />
-          ) : (
-            <span
-              className={`${
-                getJobStatus ? 'bg-success-500' : 'bg-[#9CA3AF]'
-              }  h-2 w-2 block rounded-full`}
-            ></span>
-          )}
-          {getFileStatus && (
-            <p className="text-sm text-success-500 font-normal absolute left-12 bottom-1">
-              100%
-            </p>
-          )}
-        </span>
-        <h1 className="md:text-xs text-[10px] text-center">Informasi Berkas</h1>
-      </section>
+    <div className="flex justify-center mt-12 mb-10">
+      {renderStep(1, 'Fakultas', getFacultyStatus, true, 20)}
+      {renderStep(
+        2,
+        'Informasi Pribadi',
+        getPrivateStatus,
+        getFacultyStatus,
+        40
+      )}
+      {renderStep(3, 'Informasi Pekerjaan', getJobStatus, getPrivateStatus, 60)}
+      {renderStep(4, 'Informasi Berkas', getFileStatus, getJobStatus, 80)}
+      {renderStep(
+        5,
+        'Media Sosial',
+        getSocialMediaStatus,
+        getFileStatus,
+        100,
+        true
+      )}
     </div>
   );
 };
+
+export default Stepper;

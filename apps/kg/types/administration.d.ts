@@ -19,6 +19,16 @@ export type TStatusReturnAdministrationStudentRole = {
   getAdministrationStudentRole: 'REGULAR' | 'BOOTCAMP';
 };
 
+export type TReturnFacultyInformation = {
+  setFacultyStatus: (val: boolean) => void;
+  getFacultyStatus: boolean;
+};
+
+export type TReturnSocialMediaInformation = {
+  setSocialMediaStatus: (val: boolean) => void;
+  getSocialMediaStatus: boolean;
+};
+
 export type TAdministrationItem = {
   details: TDetailAdm;
   biodatas: TBiodataAdm;

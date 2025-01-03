@@ -36,3 +36,13 @@ export const FileInformationState = atom({
   key: 'file-information-state',
   default: false,
 });
+
+export const FacultyInformationState = atom<boolean>({
+  key: 'faculty-information-state',
+  default: false,
+});
+
+export const SocialMediaInformationState = atom<boolean>({
+  key: 'social-media-information-state',
+  default: false,
+});

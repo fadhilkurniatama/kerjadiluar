@@ -2,7 +2,11 @@
 
 import { usePathname } from 'next/navigation';
 import { FC, ReactElement } from 'react';
-import { RiCheckFill, RiErrorWarningFill, RiThumbUpFill } from 'react-icons/ri';
+import {
+  RiCheckboxCircleFill,
+  RiErrorWarningFill,
+  RiThumbUpFill,
+} from 'react-icons/ri';
 import { useGetAllAdministration } from '../../../hooks/administration/hook';
 import { AdministrationStatus } from '../enum';
 
@@ -25,17 +29,17 @@ export const TitleAdministration: FC = (): ReactElement => {
   const getStatusColor = (status: AdministrationStatus) => {
     switch (status) {
       case AdministrationStatus.NotSubmitted:
-        return 'bg-yellow-500';
+        return 'bg-red-100 text-red-600';
       case AdministrationStatus.Pending:
-        return 'bg-primary-500';
+        return 'bg-primary-100 text-primary-600';
       case AdministrationStatus.Accepted:
-        return 'bg-blue-500';
+        return 'bg-blue-100 text-primary-600';
       case AdministrationStatus.Approved:
-        return 'bg-green-600';
+        return 'bg-green-100 text-green-600';
       case AdministrationStatus.Rejected:
-        return 'bg-red-500';
+        return 'bg-red-100 text-red-600';
       default:
-        return 'bg-yellow-500';
+        return 'bg-red-100 text-red-600';
     }
   };
 
@@ -43,15 +47,15 @@ export const TitleAdministration: FC = (): ReactElement => {
     switch (status) {
       case AdministrationStatus.NotSubmitted:
       case AdministrationStatus.Pending:
-        return <RiErrorWarningFill className="text-white text-2xl" />;
+        return <RiErrorWarningFill className=" text-2xl" />;
       case AdministrationStatus.Accepted:
-        return <RiThumbUpFill className="text-white text-xl" />;
+        return <RiThumbUpFill className=" text-xl" />;
       case AdministrationStatus.Approved:
-        return <RiCheckFill className="text-white text-2xl" />;
+        return <RiCheckboxCircleFill className=" text-2xl" />;
       case AdministrationStatus.Rejected:
-        return <RiErrorWarningFill className="text-white text-2xl" />;
+        return <RiErrorWarningFill className=" text-2xl" />;
       default:
-        return <RiErrorWarningFill className="text-white text-2xl" />;
+        return <RiErrorWarningFill className=" text-2xl" />;
     }
   };
 
@@ -91,14 +95,12 @@ export const TitleAdministration: FC = (): ReactElement => {
         <div
           className={`${getStatusColor(
             getAdministrationStatus.status
-          )} w-full flex items-center gap-x-2 px-4 py-2.5 rounded-lg`}
+          )} w-full flex items-center gap-x-2 px-4 py-2.5 rounded-lg font-medium`}
         >
           <span className="text-2xl">
             {getStatusIcon(getAdministrationStatus.status)}
           </span>
-          <p className="text-white">
-            {getStatusMessage(getAdministrationStatus)}
-          </p>
+          <p className="">{getStatusMessage(getAdministrationStatus)}</p>
         </div>
       </div>
     </div>

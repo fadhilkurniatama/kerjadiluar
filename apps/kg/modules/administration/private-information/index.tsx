@@ -16,6 +16,7 @@ import { z } from 'zod';
 import { validationSchemaPrivateInformation } from '../../../config/validation/administration';
 import {
   useAdministrationStatus,
+  useFacultyInformationStatus,
   useGetAllAdministration,
   usePrivateInformation,
   usePrivateInformationStatus,
@@ -33,6 +34,7 @@ export const PrivateInformation: FC = (): ReactElement => {
   type ValidationSchema = z.infer<typeof validationSchemaPrivateInformation>;
 
   const queryClient = useQueryClient();
+  const { getFacultyStatus } = useFacultyInformationStatus();
   const { setPrivateStatus } = usePrivateInformationStatus();
   const { setAdministrationStatus } = useAdministrationStatus();
   const { mutate, isLoading } = usePrivateInformation();
@@ -162,7 +164,7 @@ export const PrivateInformation: FC = (): ReactElement => {
     <Accordion
       idAccordion={'private-information'}
       title="Informasi Pribadi"
-      defaultOpen
+      disabled={!getFacultyStatus}
     >
       <form onSubmit={onSubmit}>
         <div className="cursor-text">

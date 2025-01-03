@@ -2,8 +2,10 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
+  useFileInformationStatus,
   useGetAllAdministration,
   useSocialMediaInformation,
+  useSocialMediaInformationStatus,
 } from '@kampus-gratis/apps/kg/hooks/administration/hook';
 import {
   Button,
@@ -63,6 +65,8 @@ export const SocialMediaInformation: FC = (): ReactElement => {
   type ValidationSchema = z.infer<typeof validationSchemaSocialMedia>;
 
   const queryClient = useQueryClient();
+  const { getFileStatus } = useFileInformationStatus();
+  const { setSocialMediaStatus } = useSocialMediaInformationStatus();
   const { mutate, isLoading } = useSocialMediaInformation();
   const { data: getAll } = useGetAllAdministration();
 
@@ -100,6 +104,7 @@ export const SocialMediaInformation: FC = (): ReactElement => {
 
       mutate(payload, {
         onSuccess: () => {
+          setSocialMediaStatus(true);
           queryClient.invalidateQueries(['get-all-administration']);
           toast.success('Berhasil Menyimpan Data');
         },
@@ -108,7 +113,7 @@ export const SocialMediaInformation: FC = (): ReactElement => {
         },
       });
     } catch (err) {
-      console.error('Error submitting form:', err);
+      setSocialMediaStatus(false);
     }
   });
 
@@ -130,7 +135,7 @@ export const SocialMediaInformation: FC = (): ReactElement => {
     <Accordion
       idAccordion={'social-media-information'}
       title="Informasi Media Sosial"
-      defaultOpen
+      disabled={!getFileStatus}
     >
       <form onSubmit={onSubmit}>
         <div className="cursor-text">

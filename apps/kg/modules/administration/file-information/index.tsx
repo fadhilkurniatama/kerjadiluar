@@ -79,6 +79,12 @@ export const FileInformation: FC = (): ReactElement => {
   });
 
   useEffect(() => {
+    if (administrationData?.status === 'SUBMITTED') {
+      setFileStatus(true);
+    }
+  }, [administrationData, setFileStatus]);
+
+  useEffect(() => {
     reset(administrationData);
   }, [reset, administrationData]);
 

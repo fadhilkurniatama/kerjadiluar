@@ -10,6 +10,8 @@ import {
   AdministrationStatusState,
   AdministrationStudentRoleModalState,
   AdministrationStudentRoleState,
+  FacultyInformationState,
+  SocialMediaInformationState,
 } from '../../recoil/atoms/administration';
 import {
   TBiodataAdm,
@@ -21,6 +23,8 @@ import {
   TFileAdm,
   TFileResponse,
   TGetAdmResponse,
+  TReturnFacultyInformation,
+  TReturnSocialMediaInformation,
   TSocialMediaPayload,
   TStatusReturnAdministration,
   TStatusReturnAdministrationStudentRole,
@@ -70,6 +74,22 @@ export const useAdministrationStatus = (): TStatusReturnAdministration => {
   return {
     setAdministrationStatus: (val: string) => setStatus(val),
     getAdministrationStatus: getStatus,
+  };
+};
+
+export const useFacultyInformationStatus = (): TReturnFacultyInformation => {
+  const [get, set] = useRecoilState(FacultyInformationState);
+  return {
+    setFacultyStatus: (val: boolean) => set(val),
+    getFacultyStatus: get,
+  };
+};
+
+export const useSocialMediaInformationStatus = (): TReturnSocialMediaInformation => {
+  const [get, set] = useRecoilState(SocialMediaInformationState);
+  return {
+    setSocialMediaStatus: (val: boolean) => set(val),
+    getSocialMediaStatus: get,
   };
 };
 

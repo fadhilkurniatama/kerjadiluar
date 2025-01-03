@@ -3,12 +3,12 @@
 import { usePathname } from 'next/navigation';
 import { ReactElement } from 'react';
 import { BootcampInformation } from '../bootcamp-information';
+import { FacultyInformation } from '../faculty-information';
 import { FileInformation } from '../file-information';
 import { JobsInformation } from '../jobs-information';
 import { PrivateInformation } from '../private-information';
+import { SocialMediaInformation } from '../social-media-information';
 import { Stepper } from '../stepper';
-import { TextField } from '@kampus-gratis/components/atoms';
-import { FacultyInformation } from '../faculty-information';
 
 export const ContentAdministration = (): ReactElement => {
   const pathname = usePathname();
@@ -25,6 +25,7 @@ export const ContentAdministration = (): ReactElement => {
             <PrivateInformation />
             <JobsInformation />
             <FileInformation />
+            <SocialMediaInformation />
           </div>
         )}
       </div>

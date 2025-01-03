@@ -18,6 +18,7 @@ import {
   TFileAdm,
   TFileResponse,
   TGetAdmResponse,
+  TSocialMediaPayload,
   TTeacherRegistrationPayload,
 } from '../../types/administration';
 
@@ -76,3 +77,10 @@ export const teacherRegistrationRequest = async (
   const { data } = await api.post('v1/teacher/register', payload);
   return data;
 }
+
+export const socialMediaRequest = async (
+  payload: TSocialMediaPayload
+): Promise<TSocialMediaPayload> => {
+  const { data } = await api.put('/v1/user/profile/social-media', payload);
+  return data;
+};

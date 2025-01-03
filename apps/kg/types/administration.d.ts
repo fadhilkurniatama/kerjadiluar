@@ -186,3 +186,9 @@ export type TTeacherRegistrationPayload = {
   contributions: string[];
   linkedin_url: string;
 };
+
+export type TSocialMediaPayload = {
+  instagram: string | null;
+  tiktok: string | null;
+  youtube: string | null;
+};

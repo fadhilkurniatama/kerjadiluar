@@ -418,8 +418,8 @@ export const PrivateInformation: FC = (): ReactElement => {
               type={'text'}
               className="outline outline-none focus:outline-none !border-2 !border-grey-200"
               name={'nim'}
-              label={`NIM atau NPM (Optional)`}
-              placeholder={'Masukkan NIM atau NPM'}
+              label={`NIM / Nomor Induk Mahasiswa (Optional)`}
+              placeholder={'Masukkan Nomor Induk Mahasiswa'}
               status={errors.nim ? 'error' : 'none'}
               hint="Isi: belum pernah, jika belum pernah kuliah"
             />

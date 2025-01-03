@@ -21,6 +21,7 @@ import {
   TFileAdm,
   TFileResponse,
   TGetAdmResponse,
+  TSocialMediaPayload,
   TStatusReturnAdministration,
   TStatusReturnAdministrationStudentRole,
   TTeacherRegistrationPayload,
@@ -32,6 +33,7 @@ import {
   fileInformationRequest,
   getAdmRequest,
   privateInformationRequest,
+  socialMediaRequest,
   teacherRegistrationRequest
 } from './request';
 
@@ -169,3 +171,16 @@ export const useTeacherRegistration = (): UseMutationResult<
     mutationFn: async (payload) => await teacherRegistrationRequest(payload),
   });
 }
+
+export const useSocialMediaInformation = (): UseMutationResult<
+  TSocialMediaPayload,
+  TMetaErrorResponse,
+  TSocialMediaPayload,
+  unknown
+> => {
+  return useMutation({
+    mutationKey: ['social-media-put'],
+    mutationFn: async (payload: TSocialMediaPayload) =>
+      await socialMediaRequest(payload),
+  });
+};

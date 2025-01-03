@@ -45,13 +45,13 @@ const VisitButton: FC<{
   if (!username) return null;
 
   return (
-    <div className="flex items-center space-x-2 mb-2">
+    <div className="flex items-center space-x-2 mb-2 px-4 py-3 bg-neutral-200 text-black rounded-lg hover:bg-neutral-300 transition-colors duration-200">
       <Icon className="w-5 h-5" />
       <Link
-        href={`${baseUrl}${username}`}
+        href={`${baseUrl}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-primary-500 hover:text-primary-600 text-sm flex items-center transition-colors duration-200 font-medium"
+        className="text-sm flex items-center transition-colors duration-200 font-medium"
       >
         {platform} Profile <ExternalLink className="w-3 h-3 ml-1" />
       </Link>
@@ -169,16 +169,16 @@ export const SocialMediaInformation: FC = (): ReactElement => {
                 placeholder="Masukkan username Instagram"
                 status={errors.instagram_username ? 'error' : 'none'}
                 message={errors.instagram_username?.message}
+                hint={
+                  <VisitButton
+                    username={instagramUsername}
+                    baseUrl="https://www.instagram.com/kampus.gratis/"
+                    Icon={FaInstagram}
+                    platform="Instagram"
+                  />
+                }
                 required
               />
-              <div className="mt-0">
-                <VisitButton
-                  username={instagramUsername}
-                  baseUrl="https://www.instagram.com/kampus.gratis/"
-                  Icon={FaInstagram}
-                  platform="Instagram"
-                />
-              </div>
             </div>
           </div>
 
@@ -206,16 +206,16 @@ export const SocialMediaInformation: FC = (): ReactElement => {
                 placeholder="Masukkan username TikTok"
                 status={errors.tiktok_username ? 'error' : 'none'}
                 message={errors.tiktok_username?.message}
+                hint={
+                  <VisitButton
+                    username={tiktokUsername}
+                    baseUrl="https://www.tiktok.com/@kampusgratis.id"
+                    Icon={FaTiktok}
+                    platform="TikTok"
+                  />
+                }
                 required
               />
-              <div className="mt-0">
-                <VisitButton
-                  username={tiktokUsername}
-                  baseUrl="https://www.tiktok.com/@kampusgratis.id"
-                  Icon={FaTiktok}
-                  platform="TikTok"
-                />
-              </div>
             </div>
           </div>
 
@@ -243,16 +243,16 @@ export const SocialMediaInformation: FC = (): ReactElement => {
                 placeholder="Masukkan username YouTube Kampus Gratis"
                 status={errors.youtube_username ? 'error' : 'none'}
                 message={errors.youtube_username?.message}
+                hint={
+                  <VisitButton
+                    username={youtubeUsername}
+                    baseUrl="https://www.youtube.com/@KampusGratis1"
+                    Icon={FaYoutube}
+                    platform="YouTube"
+                  />
+                }
                 required
               />
-              <div className="mt-0">
-                <VisitButton
-                  username={youtubeUsername}
-                  baseUrl="https://www.youtube.com/@KampusGratis1"
-                  Icon={FaYoutube}
-                  platform="YouTube"
-                />
-              </div>
             </div>
           </div>
         </div>

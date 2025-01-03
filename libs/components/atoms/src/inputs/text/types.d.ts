@@ -20,7 +20,7 @@ export type TTextFieldProps<T extends FieldValues> = UseControllerProps<T> & {
   append?: ReactNode;
   prependColor?: string;
   appendColor?: string;
-  hint?: string;
+  hint?: string | ReactNode;
   isTextArea?: boolean;
   textAreaRow?: number;
 };

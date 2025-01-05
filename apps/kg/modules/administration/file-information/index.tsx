@@ -120,7 +120,7 @@ export const FileInformation: FC = (): ReactElement => {
             name={'photo'}
             accepted=".jpg, .png, .pdf"
             label={'Foto Diri'}
-            hint="Pas Foto menghadap depan untuk KTM nanti, Warna latar bebas"
+            hint="Mohon unggah pas foto menghadap depan untuk keperluan KTM ( Warna latar bebas )"
             message={errors.photo?.message?.toString()}
             status={errors.photo ? 'error' : 'none'}
           />
@@ -132,7 +132,7 @@ export const FileInformation: FC = (): ReactElement => {
             label={'Kartu Pelajar atau Kartu Tanda Mahasiswa (KTM)'}
             message={errors.student_card?.message?.toString()}
             status={errors.student_card ? 'error' : 'none'}
-            hint="Tidak Wajib Sekarang, Bisa menyusul"
+            hint="Kosongkan jika belum ada"
           />
           <UploadField
             variant="md"
@@ -142,7 +142,7 @@ export const FileInformation: FC = (): ReactElement => {
             label={'Transkrip Nilai Terbaru'}
             message={errors.transcript?.message?.toString()}
             status={errors.transcript ? 'error' : 'none'}
-            hint="Tidak Wajib Sekarang, Bisa menyusul"
+            hint="Kosongkan jika belum ada"
           />
           <UploadField
             variant="md"
@@ -152,7 +152,7 @@ export const FileInformation: FC = (): ReactElement => {
             label={'Ijazah terakhir'}
             message={errors.diploma_certificate?.message?.toString()}
             status={errors.diploma_certificate ? 'error' : 'none'}
-            hint="Tidak Wajib Sekarang, Bisa menyusul"
+            hint="Kosongkan jika belum ada"
           />
           <div className="flex w-full mt-4 justify-end">
             <Button

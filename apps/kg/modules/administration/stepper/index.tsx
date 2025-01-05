@@ -32,13 +32,13 @@ export const Stepper: FC = (): ReactElement => {
     <div className="relative">
       <section
         key={step}
-        className="flex flex-col justify-center items-center gap-y-2 relative mr-2 lg:mr-14"
+        className="flex flex-col justify-center items-center gap-y-2 relative sm:mr-2 md:mr-7 lg:mr-14"
       >
         <span
           className={`
           ${isPrevComplete ? 'border-green-500' : 'border-gray-400'}
           ${isComplete ? 'bg-green-500' : 'bg-white'}
-          h-7 w-7 flex justify-center items-center rounded-full border-2 relative
+          h-7 w-7 flex justify-center border-2 items-center rounded-full relative
         `}
         >
           {isComplete ? (
@@ -60,7 +60,7 @@ export const Stepper: FC = (): ReactElement => {
             >
               {isComplete && (
                 <span
-                  className={`text-sm text-green-500 absolute left-6 lg:left-14 bottom-2 ${inter.className}`}
+                  className={`text-sm font-semibold text-green-500 absolute left-6 lg:left-14 bottom-2 ${inter.className}`}
                 >
                   {percentage}%
                 </span>
@@ -68,12 +68,14 @@ export const Stepper: FC = (): ReactElement => {
             </section>
           )}
         </span>
-        <h1 className="md:text-xs text-[10px] text-center">{title}</h1>
+        <h1 className="lg:text-sm md:text-xs text-[10px] text-center font-medium">
+          {title}
+        </h1>
       </section>
-      {isLast && (
-        <section className="absolute h-[2px] w-24 lg:w-36 top-1/2  left-2">
+      {isLast && isComplete && (
+        <section className="absolute h-[2px] w-36 top-1/2  left-2">
           <span
-            className={`text-sm text-green-500 absolute left-6 lg:left-14 bottom-2 ${inter.className}`}
+            className={`text-sm text-green-500 absolute font-semibold left-14 bottom-2 ${inter.className}`}
           >
             100%
           </span>

@@ -118,6 +118,14 @@ export const SocialMediaInformation: FC = (): ReactElement => {
   });
 
   useEffect(() => {
+    const socialMedia = getAll?.data?.social_media;
+
+    if (socialMedia.instagram && socialMedia.tiktok && socialMedia.youtube) {
+      setSocialMediaStatus(true);
+    }
+  }, [getAll?.data?.social_media, setSocialMediaStatus]);
+
+  useEffect(() => {
     if (getAll?.data?.social_media) {
       const socialMedia = getAll.data.social_media;
       reset({

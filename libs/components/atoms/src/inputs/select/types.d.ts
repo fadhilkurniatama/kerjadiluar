@@ -1,6 +1,5 @@
 import { StaticImageData } from 'next/image';
-import { ReactNode } from 'react';
-import { ChangeEventHandler } from 'react';
+import { ChangeEventHandler, ReactNode } from 'react';
 import { FieldValues, UseControllerProps } from 'react-hook-form';
 export type TOptionFieldProps = {
   value: string;
@@ -47,7 +46,7 @@ export type ISelect<T extends FieldValues> = UseControllerProps<T> & {
   warning?: string;
   variant: 'lg' | 'md' | 'sm';
   icon?: ReactNode | StaticImageData;
-  hint?: string;
+  hint?: string | ReactNode;
   options: TOption[] | undefined;
   styletext?: string;
   defaultValue?: string;

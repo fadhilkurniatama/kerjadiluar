@@ -1,6 +1,7 @@
 'use client';
 
 import { Listbox } from '@headlessui/react';
+import { Info } from 'lucide-react';
 import { Key } from 'react';
 import { FieldValues, useController } from 'react-hook-form';
 import { ISelect, TOption } from './types';
@@ -127,8 +128,13 @@ export const SelectField = <T extends FieldValues>({
             )}
           </Listbox.Options>
 
-          <div className="flex flex-col items-start w-full gap-x-1">
-            <span className="text-neutral-600 text-sm mt-1">{props.hint}</span>
+          <div className="flex flex-col items-start w-full gap-x-1 pt-2">
+            {props.hint && (
+              <span className="text-xs gap-1 font-medium flex items-center">
+                <Info size={14} />
+                {props.hint}
+              </span>
+            )}
             {props.error && (
               <span className={`text-sm text-error-base`}>{props.error}</span>
             )}

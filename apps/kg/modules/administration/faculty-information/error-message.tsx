@@ -48,7 +48,7 @@ export const ErrorMessage: FC<{ message: string }> = ({ message }) => {
           </div>
         </div>
       ) : (
-        <p className="text-sm text-red-600">{message}</p>
+        <p className="text-sm text-red-600 font-semibold">{message}</p>
       )}
     </div>
   );

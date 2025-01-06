@@ -30,6 +30,7 @@ export const FacultyInformation: FC = (): ReactElement => {
   const { data } = useGetAllAdministration();
   const queryClient = useQueryClient();
   const administrationData = data?.data?.studies;
+  const isEligibleChangeMajor = true;
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   type ValidationSchema = z.infer<typeof validationSchemaFacultyInformation>;
@@ -69,7 +70,7 @@ export const FacultyInformation: FC = (): ReactElement => {
         onSuccess: () => {
           setFacultyStatus(true);
           queryClient.invalidateQueries(['get-all-administration']);
-          toast.success('Berhasil menyimpan data');
+          toast.success('Berhasil menyimpan data fakultas dan jurusan');
           setErrorMessage(null);
         },
         onError: (err) => {
@@ -77,9 +78,7 @@ export const FacultyInformation: FC = (): ReactElement => {
             setErrorMessage(err.response?.data.message);
             return;
           }
-          setErrorMessage(
-            'https://youtube.com/@kampusgratis1?si=PTbzADNqDVHmkOlT'
-          );
+          setErrorMessage('Terjadi kesalahan saat menyimpan data');
         },
       });
     } catch (err) {
@@ -93,13 +92,19 @@ export const FacultyInformation: FC = (): ReactElement => {
     }
   }, [administrationData]);
 
-  return (
-    <Accordion
-      title="Informasi Fakultas dan Program Studi"
-      idAccordion={'faculty-information'}
-      defaultOpen
-    >
-      {administrationData?.length === 0 ? (
+  if (!administrationData?.length) {
+    return (
+      <Accordion
+        title="Informasi Fakultas dan Program Studi"
+        idAccordion={'faculty-information'}
+        defaultOpen
+      >
+        <div className="px-6 py-4 rounded-lg bg-error-100 text-error-600 mb-4">
+          <p className="font-medium flex items-center gap-2">
+            <FaInfoCircle size={14} className="flex-shrink-0" />
+            Silakan pilih fakultas dan program studi yang ingin kamu ambil
+          </p>
+        </div>
         <form className="flex w-full flex-col" onSubmit={onSubmit}>
           {errorMessage && <ErrorMessage message={errorMessage} />}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-[55px] gap-y-3">
@@ -111,7 +116,6 @@ export const FacultyInformation: FC = (): ReactElement => {
               label={'Pilih Fakultas'}
               required
               placeholder="Pilih Fakultas"
-              styletext="!text-black text-[10px]"
               error={errors.faculty_id?.message}
             />
             <SelectField
@@ -123,6 +127,7 @@ export const FacultyInformation: FC = (): ReactElement => {
               disabled={!watchFaculty}
               placeholder="Pilih Jurusan"
               required
+              hint="Mata kuliah otomatis dipaketkan sesuai dengan jurusan yang dipilih"
               error={errors.major_id?.message}
             />
           </div>
@@ -136,43 +141,96 @@ export const FacultyInformation: FC = (): ReactElement => {
             </Button>
           </div>
         </form>
-      ) : (
-        <div className="flex flex-col w-full">
-          <div className="px-6 py-4 rounded-lg bg-success-100 text-success-600">
-            <p className="font-bold text-[16px]">
-              Kamu sudah mengambil
-              <span className="">
-                {' '}
-                Jurusan {administrationData[0].major_name}
-              </span>
-            </p>
-            <p className="text-blue-base flex items-center gap-2 font-medium">
-              <FaInfoCircle size={14} />
-              Mata kuliah otomatis dipaketkan sesuai dengan jurusan yang dipilih
-            </p>
+      </Accordion>
+    );
+  }
+
+  return (
+    <Accordion
+      title="Informasi Fakultas dan Program Studi"
+      idAccordion={'faculty-information'}
+      defaultOpen
+    >
+      <div className="px-6 py-4 rounded-lg bg-success-100 text-success-600 mb-4 space-y-2 md:space-y-0">
+        <p className="font-bold text-[16px]">
+          Kamu sudah mengambil
+          <span className=""> Jurusan {administrationData[0].major_name}</span>
+        </p>
+        {isEligibleChangeMajor ? (
+          <p className="text-blue-base flex items-center gap-2 font-medium">
+            <FaInfoCircle size={14} className="flex-shrink-0 hidden md:block" />
+            Kamu bisa mengganti jurusan yang sudah dipilih sebelum perkuliahan
+            dimulai.
+          </p>
+        ) : (
+          <p className="text-warning-600 flex items-center gap-2 font-medium">
+            <FaInfoCircle size={14} className="flex-shrink-0 hidden md:block" />
+            Kamu tidak dapat mengganti jurusan karena perkuliahan sudah dimulai.
+          </p>
+        )}
+      </div>
+
+      {isEligibleChangeMajor && (
+        <form className="flex w-full flex-col" onSubmit={onSubmit}>
+          {errorMessage && <ErrorMessage message={errorMessage} />}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-[55px] gap-y-3">
+            <SelectField
+              variant="md"
+              control={control}
+              options={facultyOption}
+              name={'faculty_id'}
+              label={'Pilih Fakultas'}
+              required
+              placeholder="Pilih Fakultas"
+              error={errors.faculty_id?.message}
+            />
+            <SelectField
+              variant="md"
+              control={control}
+              options={majorOption}
+              name={'major_id'}
+              label={'Pilih Jurusan'}
+              disabled={!watchFaculty}
+              placeholder="Pilih Jurusan"
+              required
+              hint="Mata kuliah otomatis dipaketkan sesuai dengan jurusan yang dipilih"
+              error={errors.major_id?.message}
+            />
           </div>
-          <div className="mt-4 rounded-lg">
-            <div className="flex gap-2 flex-col sm:flex-row justify-center">
-              <CommunityCard
-                title="Grup Telegram"
-                description="Bergabung dengan kami di Telegram."
-                className="bg-[#24A1DE] text-white"
-                icon={<FaTelegram size={32} className="text-white" />}
-                buttonText="Gabung"
-                href="https://t.me/+GY8KkO-tDyo3OWI1"
-              />
-              <CommunityCard
-                title="Grup WhatsApp"
-                description="Bergabung dengan kami di WhatsApp."
-                className="bg-green-600 text-white"
-                icon={<FaWhatsapp size={32} className="text-white" />}
-                buttonText="Gabung"
-                href="https://chat.whatsapp.com/KOT3DA2jGAD9i3itYw5bjl"
-              />
-            </div>
+          <div className="flex w-full mt-2 justify-end">
+            <Button
+              className="my-4 w-[250px] rounded-[8px] disabled:bg-grey-300 disabled:text-white bg-primary-500 text-white font-bold p-3 text-1xl disabled:cursor-not-allowed"
+              type={'submit'}
+              disabled={!isValid || isLoading}
+            >
+              {isLoading ? <LoadingButton /> : 'Simpan dan Lanjutkan'}
+            </Button>
+          </div>
+        </form>
+      )}
+
+      <div className="flex flex-col w-full">
+        <div className="mt-4 rounded-lg">
+          <div className="flex gap-2 flex-col sm:flex-row justify-center">
+            <CommunityCard
+              title="Grup Telegram"
+              description="Bergabung dengan kami di Telegram."
+              className="bg-[#24A1DE] text-white"
+              icon={<FaTelegram size={32} className="text-white" />}
+              buttonText="Gabung"
+              href="https://t.me/+GY8KkO-tDyo3OWI1"
+            />
+            <CommunityCard
+              title="Grup WhatsApp"
+              description="Bergabung dengan kami di WhatsApp."
+              className="bg-green-600 text-white"
+              icon={<FaWhatsapp size={32} className="text-white" />}
+              buttonText="Gabung"
+              href="https://chat.whatsapp.com/KOT3DA2jGAD9i3itYw5bjl"
+            />
           </div>
         </div>
-      )}
+      </div>
     </Accordion>
   );
 };

@@ -30,7 +30,7 @@ export const FacultyInformation: FC = (): ReactElement => {
   const { data } = useGetAllAdministration();
   const queryClient = useQueryClient();
   const administrationData = data?.data?.studies;
-  const isEligibleChangeMajor = true;
+  const isEligibleChangeMajor = data?.data?.is_eligible_change_major;
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   type ValidationSchema = z.infer<typeof validationSchemaFacultyInformation>;

@@ -1,6 +1,7 @@
 'use client';
 
 import clsx from 'clsx';
+import { Info } from 'lucide-react';
 import { FC, ReactElement, useState } from 'react';
 import { FieldValues, useController } from 'react-hook-form';
 import { MdChecklist } from 'react-icons/md';
@@ -165,8 +166,13 @@ export const TextField = <T extends FieldValues>({
         )}
       </section>
 
+      {props.hint && (
+        <span className="text-xs gap-1 font-medium flex items-center">
+          <Info size={14} />
+          {props.hint}
+        </span>
+      )}
       <div className="flex flex-col items-start w-full gap-x-1">
-        <span className="text-grey-600">{props.hint}</span>
         <span className={`${messageStatus} text-xs`}>{props.message}</span>
       </div>
     </section>

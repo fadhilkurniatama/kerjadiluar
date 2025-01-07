@@ -25,11 +25,17 @@ import 'react-toastify/dist/ReactToastify.css';
 import { z } from 'zod';
 
 const validationSchemaSocialMedia = z.object({
-  instagram_followed: z.enum(['y', 'n']),
+  instagram_followed: z.enum(['y'], {
+    errorMap: () => ({ message: 'Anda harus follow Instagram Kampus Gratis' }),
+  }),
   instagram_username: z.string().min(1, 'Username Instagram harus diisi'),
-  tiktok_followed: z.enum(['y', 'n']),
+  tiktok_followed: z.enum(['y'], {
+    errorMap: () => ({ message: 'Anda harus follow TikTok Kampus Gratis' }),
+  }),
   tiktok_username: z.string().min(1, 'Username TikTok harus diisi'),
-  youtube_subscribed: z.enum(['y', 'n']),
+  youtube_subscribed: z.enum(['y'], {
+    errorMap: () => ({ message: 'Anda harus subscribe YouTube Kampus Gratis' }),
+  }),
   youtube_username: z.string().min(1, 'Username YouTube harus diisi'),
 });
 
@@ -47,15 +53,14 @@ const VisitButton: FC<{
   if (!username) return null;
 
   return (
-    <div className="flex items-center space-x-2 mb-2 px-4 py-3 bg-neutral-200 text-black rounded-lg hover:bg-neutral-300 transition-colors duration-200">
-      <Icon className="w-5 h-5" />
+    <div className="flex items-center space-x-2">
       <Link
         href={`${baseUrl}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-sm flex items-center transition-colors duration-200 font-medium"
+        className=" flex items-center transition-colors duration-200 font-medium text-blue-500"
       >
-        {platform} Profile <ExternalLink className="w-3 h-3 ml-1" />
+        {platform} Kampus Gratis <ExternalLink className="w-3 h-3 ml-1" />
       </Link>
     </div>
   );
@@ -80,11 +85,8 @@ export const SocialMediaInformation: FC = (): ReactElement => {
     resolver: zodResolver(validationSchemaSocialMedia),
     mode: 'all',
     defaultValues: {
-      instagram_followed: 'n',
       instagram_username: '',
-      tiktok_followed: 'n',
       tiktok_username: '',
-      youtube_subscribed: 'n',
       youtube_username: '',
     },
   });
@@ -129,11 +131,8 @@ export const SocialMediaInformation: FC = (): ReactElement => {
     if (getAll?.data?.social_media) {
       const socialMedia = getAll.data.social_media;
       reset({
-        instagram_followed: socialMedia.instagram ? 'y' : 'n',
         instagram_username: socialMedia.instagram || '',
-        tiktok_followed: socialMedia.tiktok ? 'y' : 'n',
         tiktok_username: socialMedia.tiktok || '',
-        youtube_subscribed: socialMedia.youtube ? 'y' : 'n',
         youtube_username: socialMedia.youtube || '',
       });
     }
@@ -167,6 +166,7 @@ export const SocialMediaInformation: FC = (): ReactElement => {
               options={optionsYesNo}
               variant={'md'}
               styletext="text-[10px]"
+              error={errors.instagram_followed?.message}
               required
             />
           </div>
@@ -204,6 +204,7 @@ export const SocialMediaInformation: FC = (): ReactElement => {
               options={optionsYesNo}
               variant={'md'}
               styletext="text-[10px]"
+              error={errors.tiktok_followed?.message}
               required
             />
           </div>
@@ -241,6 +242,7 @@ export const SocialMediaInformation: FC = (): ReactElement => {
               options={optionsYesNo}
               variant={'md'}
               styletext="text-[10px]"
+              error={errors.youtube_subscribed?.message}
               required
             />
           </div>

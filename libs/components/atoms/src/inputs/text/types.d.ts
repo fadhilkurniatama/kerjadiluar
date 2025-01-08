@@ -13,7 +13,7 @@ export type TTextFieldProps<T extends FieldValues> = UseControllerProps<T> & {
   labelClassName?: string;
   onChange?: ChangeEventHandler<HTMLInputElement>;
   status?: 'success' | 'error' | 'warning' | 'none';
-  message?: string;
+  message?: string | ReactNode;
   variant: 'lg' | 'md' | 'sm';
   icon?: ReactNode | StaticImageData;
   prepend?: ReactNode;

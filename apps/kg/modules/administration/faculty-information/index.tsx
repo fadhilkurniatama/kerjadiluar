@@ -23,7 +23,7 @@ import {
 import { ErrorMessage } from './error-message';
 
 export const FacultyInformation: FC = (): ReactElement => {
-  const { setFacultyStatus } = useFacultyInformationStatus();
+  const { setFacultyStatus, getFacultyStatus } = useFacultyInformationStatus();
   const { mutate, isLoading } = useFacultyInformation();
   const { data: facultyData } = useFaculty();
   const { data: majorData } = useGetAllMajor();

@@ -32,7 +32,7 @@ export const DashboardModule: FC = () => {
 
   useEffect(() => {
     if (administrationStatus === 'NOT_SUBMITTED') {
-      redirect('/administrasi');
+      redirect('/administrasi/perkuliahan');
     }
   }, [getAdministration]);
 

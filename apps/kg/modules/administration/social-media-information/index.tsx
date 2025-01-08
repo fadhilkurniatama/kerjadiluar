@@ -20,23 +20,109 @@ import { FC, ReactElement, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-hot-toast';
 import { FaInfoCircle } from 'react-icons/fa';
-import { FaInstagram, FaTiktok, FaYoutube } from 'react-icons/fa6';
 import 'react-toastify/dist/ReactToastify.css';
 import { z } from 'zod';
 
+// Error message keys
+const ERROR_KEYS = {
+  INSTAGRAM_FOLLOW_REQUIRED: 'INSTAGRAM_FOLLOW_REQUIRED',
+  TIKTOK_FOLLOW_REQUIRED: 'TIKTOK_FOLLOW_REQUIRED',
+  YOUTUBE_SUBSCRIBE_REQUIRED: 'YOUTUBE_SUBSCRIBE_REQUIRED',
+  USERNAME_REQUIRED: 'USERNAME_REQUIRED',
+} as const;
+
+// Social media links
+const SOCIAL_MEDIA = {
+  INSTAGRAM: {
+    url: 'https://www.instagram.com/kampus.gratis/',
+    platform: 'Instagram',
+  },
+  TIKTOK: {
+    url: 'https://www.tiktok.com/@kampusgratis.id',
+    platform: 'TikTok',
+  },
+  YOUTUBE: {
+    url: 'https://www.youtube.com/@KampusGratis1',
+    platform: 'YouTube',
+  },
+} as const;
+
+// Custom error message component
+const ErrorMessage: FC<{ errorKey: string | undefined; platform?: string }> = ({
+  errorKey,
+  platform,
+}) => {
+  switch (errorKey) {
+    case ERROR_KEYS.INSTAGRAM_FOLLOW_REQUIRED:
+      return (
+        <div className="flex items-center text-sm font-medium text-error-500">
+          <span>Anda harus follow </span>
+          <Link
+            href={SOCIAL_MEDIA.INSTAGRAM.url}
+            className="ml-1 text-blue-500 hover:underline flex items-center"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Instagram Kampus Gratis
+            <ExternalLink className="w-3 h-3 ml-1" />
+          </Link>
+        </div>
+      );
+    case ERROR_KEYS.TIKTOK_FOLLOW_REQUIRED:
+      return (
+        <div className="flex items-center text-sm font-medium text-error-500">
+          <span>Anda harus follow </span>
+          <Link
+            href={SOCIAL_MEDIA.TIKTOK.url}
+            className="ml-1 text-blue-500 hover:underline flex items-center"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            TikTok Kampus Gratis
+            <ExternalLink className="w-3 h-3 ml-1" />
+          </Link>
+        </div>
+      );
+    case ERROR_KEYS.YOUTUBE_SUBSCRIBE_REQUIRED:
+      return (
+        <div className="flex items-center text-sm font-medium text-error-500">
+          <span>Anda harus subscribe </span>
+          <Link
+            href={SOCIAL_MEDIA.YOUTUBE.url}
+            className="ml-1 text-blue-500 hover:underline flex items-center"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            YouTube Kampus Gratis
+            <ExternalLink className="w-3 h-3 ml-1" />
+          </Link>
+        </div>
+      );
+    case ERROR_KEYS.USERNAME_REQUIRED:
+      return (
+        <div className="text-error-500">
+          {`Username ${platform} harus diisi`}
+        </div>
+      );
+    default:
+      return <div className="text-error-500">{errorKey}</div>;
+  }
+};
+
+// Validation schema
 const validationSchemaSocialMedia = z.object({
   instagram_followed: z.enum(['y'], {
-    errorMap: () => ({ message: 'Anda harus follow Instagram Kampus Gratis' }),
+    errorMap: () => ({ message: ERROR_KEYS.INSTAGRAM_FOLLOW_REQUIRED }),
   }),
-  instagram_username: z.string().min(1, 'Username Instagram harus diisi'),
+  instagram_username: z.string().min(1, ERROR_KEYS.USERNAME_REQUIRED),
   tiktok_followed: z.enum(['y'], {
-    errorMap: () => ({ message: 'Anda harus follow TikTok Kampus Gratis' }),
+    errorMap: () => ({ message: ERROR_KEYS.TIKTOK_FOLLOW_REQUIRED }),
   }),
-  tiktok_username: z.string().min(1, 'Username TikTok harus diisi'),
+  tiktok_username: z.string().min(1, ERROR_KEYS.USERNAME_REQUIRED),
   youtube_subscribed: z.enum(['y'], {
-    errorMap: () => ({ message: 'Anda harus subscribe YouTube Kampus Gratis' }),
+    errorMap: () => ({ message: ERROR_KEYS.YOUTUBE_SUBSCRIBE_REQUIRED }),
   }),
-  youtube_username: z.string().min(1, 'Username YouTube harus diisi'),
+  youtube_username: z.string().min(1, ERROR_KEYS.USERNAME_REQUIRED),
 });
 
 const optionsYesNo = [
@@ -53,16 +139,16 @@ const VisitButton: FC<{
   if (!username) return null;
 
   return (
-    <div className="flex items-center space-x-2">
-      <Link
-        href={`${baseUrl}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className=" flex items-center transition-colors duration-200 font-medium text-blue-500"
-      >
-        {platform} Kampus Gratis <ExternalLink className="w-3 h-3 ml-1" />
-      </Link>
-    </div>
+    <Link
+      href={baseUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex items-center transition-colors duration-200 font-medium text-blue-500 hover:text-blue-600"
+    >
+      <Icon className="w-4 h-4 mr-1" />
+      {platform} Kampus Gratis
+      <ExternalLink className="w-3 h-3 ml-1" />
+    </Link>
   );
 };
 
@@ -121,8 +207,7 @@ export const SocialMediaInformation: FC = (): ReactElement => {
 
   useEffect(() => {
     const socialMedia = getAll?.data?.social_media;
-
-    if (socialMedia.instagram && socialMedia.tiktok && socialMedia.youtube) {
+    if (socialMedia?.instagram && socialMedia?.tiktok && socialMedia?.youtube) {
       setSocialMediaStatus(true);
     }
   }, [getAll?.data?.social_media, setSocialMediaStatus]);
@@ -148,8 +233,8 @@ export const SocialMediaInformation: FC = (): ReactElement => {
         <div className="cursor-text">
           <h2 className="text-2xl font-bold">Informasi Media Sosial</h2>
           <div className="p-4 bg-error-100 rounded-lg my-4 flex items-center gap-2 text-error-500">
-            <FaInfoCircle size={18} className="" />
-            <p className="text-sm  font-semibold">
+            <FaInfoCircle size={18} />
+            <p className="text-sm font-semibold">
               Data media sosial akan digunakan untuk keperluan verifikasi data,
               pastikan username yang anda masukkan benar.
             </p>
@@ -157,6 +242,7 @@ export const SocialMediaInformation: FC = (): ReactElement => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-[55px] gap-y-0">
+          {/* Instagram Fields */}
           <div className="form-label mb-3">
             <SelectField
               control={control}
@@ -166,35 +252,37 @@ export const SocialMediaInformation: FC = (): ReactElement => {
               options={optionsYesNo}
               variant={'md'}
               styletext="text-[10px]"
-              error={errors.instagram_followed?.message}
+              error={
+                errors.instagram_followed && (
+                  <ErrorMessage errorKey={errors.instagram_followed.message} />
+                )
+              }
               required
             />
           </div>
           <div className="form-label mb-3">
-            <div className="flex flex-col">
-              <TextField
-                variant="md"
-                control={control}
-                className="outline outline-none focus:outline-none !border-2 !border-grey-200"
-                type="text"
-                label="Username Instagram"
-                name="instagram_username"
-                placeholder="Masukkan username Instagram"
-                status={errors.instagram_username ? 'error' : 'none'}
-                message={errors.instagram_username?.message}
-                hint={
-                  <VisitButton
-                    username={instagramUsername}
-                    baseUrl="https://www.instagram.com/kampus.gratis/"
-                    Icon={FaInstagram}
+            <TextField
+              variant="md"
+              control={control}
+              className="outline outline-none focus:outline-none !border-2 !border-grey-200"
+              type="text"
+              label="Username Instagram"
+              name="instagram_username"
+              placeholder="Masukkan username Instagram"
+              status={errors.instagram_username ? 'error' : 'none'}
+              message={
+                errors.instagram_username && (
+                  <ErrorMessage
+                    errorKey={errors.instagram_username.message}
                     platform="Instagram"
                   />
-                }
-                required
-              />
-            </div>
+                )
+              }
+              required
+            />
           </div>
 
+          {/* TikTok Fields */}
           <div className="form-label mb-3">
             <SelectField
               control={control}
@@ -204,35 +292,37 @@ export const SocialMediaInformation: FC = (): ReactElement => {
               options={optionsYesNo}
               variant={'md'}
               styletext="text-[10px]"
-              error={errors.tiktok_followed?.message}
+              error={
+                errors.tiktok_followed && (
+                  <ErrorMessage errorKey={errors.tiktok_followed.message} />
+                )
+              }
               required
             />
           </div>
           <div className="form-label mb-3">
-            <div className="flex flex-col">
-              <TextField
-                variant="md"
-                control={control}
-                className="outline outline-none focus:outline-none !border-2 !border-grey-200"
-                type="text"
-                label="Username TikTok"
-                name="tiktok_username"
-                placeholder="Masukkan username TikTok"
-                status={errors.tiktok_username ? 'error' : 'none'}
-                message={errors.tiktok_username?.message}
-                hint={
-                  <VisitButton
-                    username={tiktokUsername}
-                    baseUrl="https://www.tiktok.com/@kampusgratis.id"
-                    Icon={FaTiktok}
+            <TextField
+              variant="md"
+              control={control}
+              className="outline outline-none focus:outline-none !border-2 !border-grey-200"
+              type="text"
+              label="Username TikTok"
+              name="tiktok_username"
+              placeholder="Masukkan username TikTok"
+              status={errors.tiktok_username ? 'error' : 'none'}
+              message={
+                errors.tiktok_username && (
+                  <ErrorMessage
+                    errorKey={errors.tiktok_username.message}
                     platform="TikTok"
                   />
-                }
-                required
-              />
-            </div>
+                )
+              }
+              required
+            />
           </div>
 
+          {/* YouTube Fields */}
           <div className="form-label mb-3">
             <SelectField
               control={control}
@@ -242,33 +332,34 @@ export const SocialMediaInformation: FC = (): ReactElement => {
               options={optionsYesNo}
               variant={'md'}
               styletext="text-[10px]"
-              error={errors.youtube_subscribed?.message}
+              error={
+                errors.youtube_subscribed && (
+                  <ErrorMessage errorKey={errors.youtube_subscribed.message} />
+                )
+              }
               required
             />
           </div>
           <div className="form-label mb-3">
-            <div className="flex flex-col">
-              <TextField
-                variant="md"
-                control={control}
-                className="outline outline-none focus:outline-none !border-2 !border-grey-200"
-                type="text"
-                label="Username YouTube"
-                name="youtube_username"
-                placeholder="Masukkan username YouTube Kampus Gratis"
-                status={errors.youtube_username ? 'error' : 'none'}
-                message={errors.youtube_username?.message}
-                hint={
-                  <VisitButton
-                    username={youtubeUsername}
-                    baseUrl="https://www.youtube.com/@KampusGratis1"
-                    Icon={FaYoutube}
+            <TextField
+              variant="md"
+              control={control}
+              className="outline outline-none focus:outline-none !border-2 !border-grey-200"
+              type="text"
+              label="Username YouTube"
+              name="youtube_username"
+              placeholder="Masukkan username YouTube"
+              status={errors.youtube_username ? 'error' : 'none'}
+              message={
+                errors.youtube_username && (
+                  <ErrorMessage
+                    errorKey={errors.youtube_username.message}
                     platform="YouTube"
                   />
-                }
-                required
-              />
-            </div>
+                )
+              }
+              required
+            />
           </div>
         </div>
 

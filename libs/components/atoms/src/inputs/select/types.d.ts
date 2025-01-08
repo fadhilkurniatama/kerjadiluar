@@ -37,7 +37,7 @@ export type ISelect<T extends FieldValues> = UseControllerProps<T> & {
   placeholder?: string;
   required?: boolean;
   disabled?: boolean;
-  error?: string;
+  error?: string | ReactNode;
   value?: string | number;
   className?: string;
   labelClassName?: string;

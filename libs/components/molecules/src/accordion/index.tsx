@@ -16,7 +16,7 @@ export const Accordion: FC<TAccordionProps> = ({
   imgheight,
   imgwidth,
   styleImg,
-  defaultOpen,
+  defaultOpen = false,
 }): ReactElement => {
   const [isOpen, setIsOpen] = useState('');
 

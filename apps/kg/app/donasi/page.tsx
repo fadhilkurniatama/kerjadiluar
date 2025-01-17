@@ -1,5 +1,6 @@
 import { CheckCircle, Clock, Users } from 'lucide-react';
 import { Inter } from 'next/font/google';
+import Link from 'next/link';
 import { BaseLayout } from '../../components';
 import { Button } from './components/Button';
 import { Card, CardContent, CardHeader } from './components/Card';
@@ -61,7 +62,7 @@ export default function DonationPage() {
         className={`min-h-screen bg-gradient-to-b from-gray-50 to-blue-50 ${inter.className}`}
       >
         {/* Hero Section */}
-        <section className="bg-gradient-to-br from-blue-600 to-blue-700 text-white">
+        <section className="bg-gradient-to-br from-primary-base to-blue-700 text-white">
           <div className="container mx-auto px-4 py-20">
             <div className="max-w-3xl mx-auto text-center space-y-8">
               <h1 className="text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-100">
@@ -76,9 +77,20 @@ export default function DonationPage() {
                 <div className="text-4xl font-light text-blue-200">|</div>
                 <Statistics value={33} label="Provinsi" />
               </div>
-              <Button className="bg-white text-blue-600 hover:bg-blue-50 px-8 py-4 text-lg shadow-lg">
-                Dukung Sekarang
-              </Button>
+              <div className="flex gap-4 justify-center">
+                <Button className="bg-white text-primary-base hover:bg-blue-50 px-8 py-4 text-lg shadow-lg">
+                  Dukung Sekarang
+                </Button>
+                <Link
+                  href="https://sharinghappiness.org/berjuangdemipendidikan"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Button className="bg-yellow-500 text-white hover:bg-yellow-base px-8 py-4 text-lg shadow-lg">
+                    Sharing Happiness
+                  </Button>
+                </Link>
+              </div>
             </div>
           </div>
         </section>
@@ -88,7 +100,7 @@ export default function DonationPage() {
             {/* Impact Card */}
             <Card gradient>
               <CardHeader className="border-b border-blue-100/20">
-                <h3 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
+                <h3 className="text-2xl font-bold bg-gradient-to-r from-primary-base to-blue-800 bg-clip-text text-transparent">
                   Program Kami
                 </h3>
                 <p className="text-sm text-gray-600 mt-2">
@@ -105,7 +117,7 @@ export default function DonationPage() {
             {/* Statistics Card */}
             <Card gradient>
               <CardHeader className="border-b border-blue-100/20">
-                <h3 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
+                <h3 className="text-2xl font-bold bg-gradient-to-r from-primary-base to-blue-800 bg-clip-text text-transparent">
                   Pencapaian Kami
                 </h3>
                 <p className="text-sm text-gray-600 mt-2">
@@ -115,7 +127,7 @@ export default function DonationPage() {
               <CardContent className="space-y-6">
                 <div className="space-y-2">
                   <div className="flex items-start gap-4">
-                    <h2 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
+                    <h2 className="text-4xl font-bold bg-gradient-to-r from-primary-base to-blue-800 bg-clip-text text-transparent">
                       72.5%
                     </h2>
                     <p className="text-sm text-gray-600">
@@ -128,13 +140,15 @@ export default function DonationPage() {
                 <div className="grid grid-cols-2 gap-6">
                   <div className="space-y-3 p-4 rounded-lg bg-blue-50/50">
                     <div className="flex items-center gap-2">
-                      <Users className="h-5 w-5 text-blue-600" />
+                      <Users className="h-5 w-5 text-primary-base" />
                       <span className="text-sm font-medium text-blue-800 whitespace-nowrap">
                         Mahasiswa Aktif
                       </span>
                     </div>
                     <p className="text-3xl font-bold text-blue-900">719</p>
-                    <p className="text-xs text-blue-600">Dari 33 provinsi</p>
+                    <p className="text-xs text-primary-base">
+                      Dari 33 provinsi
+                    </p>
                   </div>
                   <div className="space-y-3 p-4 rounded-lg bg-purple-50/50">
                     <div className="flex items-center gap-2">
@@ -155,7 +169,7 @@ export default function DonationPage() {
             {/* Bank Transfer Card */}
             <Card gradient>
               <CardHeader className="border-b border-blue-100/20">
-                <h3 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
+                <h3 className="text-2xl font-bold bg-gradient-to-r from-primary-base to-blue-800 bg-clip-text text-transparent">
                   Informasi Transfer
                 </h3>
                 <p className="text-sm text-gray-600 mt-2">

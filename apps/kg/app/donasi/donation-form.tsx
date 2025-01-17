@@ -79,7 +79,7 @@ export const DonationForm = () => {
   return (
     <Card className="mt-12" gradient>
       <CardHeader className="border-b border-blue-100/20">
-        <h3 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
+        <h3 className="text-2xl font-bold bg-gradient-to-r from-primary-base to-blue-base bg-clip-text text-transparent">
           Konfirmasi Donasi
         </h3>
         <p className="text-sm text-gray-600 mt-2">
@@ -170,8 +170,8 @@ export const DonationForm = () => {
           <Button
             type="submit"
             disabled={loading}
-            className="w-full bg-gradient-to-r from-blue-600 to-blue-700 
-                text-white hover:from-blue-700 hover:to-blue-800 py-4 text-lg"
+            className="w-full bg-gradient-to-r from-primary-base to-blue-700 
+                text-white hover:from-blue-700 hover:to-blue-base py-4 text-lg"
           >
             {loading ? 'Memproses...' : 'Kirim Donasi'}
             {!loading && <ArrowRight className="ml-2 h-5 w-5" />}

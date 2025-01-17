@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { FC, ReactElement } from 'react';
-import { FaEnvelope, FaWhatsapp } from 'react-icons/fa';
+import { FaEnvelope, FaPhoneAlt, FaWhatsapp } from 'react-icons/fa';
 
 export const FooterLinks: FC = (): ReactElement => {
   return (
@@ -28,6 +28,10 @@ export const FooterLinks: FC = (): ReactElement => {
           <li>
             <FaWhatsapp className="inline-block text-neutral-700 mr-1" />
             085183004001
+          </li>
+          <li>
+            <FaPhoneAlt className="inline-block text-neutral-700 mr-1" />
+            +62 21 38890052
           </li>
           <li>
             <FaEnvelope className="inline-block text-neutral-700 mr-1" />

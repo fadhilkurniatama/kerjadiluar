@@ -129,6 +129,12 @@ export const NavbarMobileMenu: FC<TMobileMenuProps> = ({
             </div>
           );
         })}
+        <Link
+          href="/donasi"
+          className="text-base font-bold px-2 py-2 cursor-pointer hover:bg-neutral-50 border-b-2 border-neutral-200"
+        >
+          Donasi
+        </Link>
       </section>
 
       {session ? (

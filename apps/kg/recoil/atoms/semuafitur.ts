@@ -7,7 +7,6 @@ import { TSemuaFitur } from '../../types/semuafitur';
 export const semuaFiturState = atom<Array<TSemuaFitur>>({
   key: 'semua-fitur-state',
   default: [
-    // administrasi
     {
       id: 19,
       namaFitur: 'Administrasi',
@@ -32,7 +31,7 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       icon: '/icons/semua-fitur/rencana-studi.svg',
       warna: '#FEF6D0',
       slug: '/rencana-studi',
-      desc: 'Rencana studi berisi informasi rencana dan jadwal pembelajaran, untuk anda pilih.',
+      desc: 'Rencana studi adalah fitur pemilihan mata kuliah atau bootcamp yang akan anda ambil, dan informasi terkait silabus pembelajaran, untuk anda pilih.',
       status: true,
     },
     {
@@ -41,7 +40,7 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       icon: '/icons/semua-fitur/studiku.svg',
       warna: '#FEDBD7',
       slug: '/studi-ku',
-      desc: 'Studi Ku pada website KG memungkinkan kamu untuk mengetahui informasi dan riwayat pembelajaran yang telah kamu ikuti.',
+      desc: 'Studi Ku adalah tempat kamu menjalani pembelajaran saat ini, video, jurnal, tugas, quiz, refleksi, ujian, dan informasi pembelajaran akan datang, serta riwayat pembelajaran yang telah kamu ikuti.',
       status: true,
     },
     {
@@ -50,16 +49,7 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       icon: '/icons/semua-fitur/penugasan.svg',
       warna: '#FEDBD7',
       slug: '/penugasan',
-      desc: 'Penugasan berisikan informasi dan instruksi, mengenai tugas atau aktivitas yang harus dan belum kamu kerjakan.',
-      status: true,
-    },
-    {
-      id: 4,
-      namaFitur: 'Forum Diskusi',
-      icon: '/icons/semua-fitur/ruang-diskusi.svg',
-      warna: '#E3FBDA',
-      slug: '/ruang-diskusi',
-      desc: 'Forum Diskusi adalah tempat kamu berinteraksi dan berdiskusi diluar topik perkuliahan.',
+      desc: 'Penugasan berisi informasi tugas kuliah, yang sedang berjalan atau belum kamu kerjakan. Fitur ini berguna membantu kamu agar tidak terlambat, dan selalu mendapatkan nilai bagus, sehingga membuka peluang beasiswa dan menang di papan skor.',
       status: true,
     },
     {
@@ -68,7 +58,7 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       icon: '/icons/semua-fitur/nilai-sertifikat.svg',
       warna: '#E3FBDA',
       slug: '/nilai-dan-sertifikat?tab=nilai',
-      desc: 'Nilai & sertifikat berisi informasi mengenai nilai dan sertifikat yang kamu peroleh setelah menyelesaikan pembelajaran di fitur StudiKu.',
+      desc: 'Nilai & sertifikat berisi informasi mengenai nilai dan sertifikat yang kamu peroleh, setelah menyelesaikan pembelajaran di fitur StudiKu.',
       status: true,
     },
     {
@@ -77,7 +67,7 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       icon: '/icons/semua-fitur/konversi.svg',
       warna: '#E9F6FD',
       slug: '/konversi',
-      desc: 'Konversi SKS membuat pembelajaran KG bisa kamu konversi menjadi SKS di Kampus asal, atau di tabung menjadi SKS siap konversi pada program RPL (maksimal 105 SKS). Guna memuluskan konversi SKS mu, segera daftarkan kampus pilihanmu menjadi Mitra KG.',
+      desc: 'Konversi SKS membuat pembelajaran di KG bisa kamu konversi menjadi SKS (Satuan Kredit Semester) di Kampus asal, atau di tabung menjadi SKS siap konversi pada program RPL (maksimal 105 SKS). Guna memuluskan konversi SKS mu, segera usulkan kampus pilihan RPL mu nanti menjadi Mitra KG.',
       status: true,
     },
     {
@@ -86,7 +76,7 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       icon: '/icons/semua-fitur/analitik.svg',
       warna: '#FEDBD7',
       slug: '',
-      desc: 'analitik berfungsi menganalisis dan menyajikan data terkait aktivitas dan kinerja pengguna, pengajar dan program studi dalam platform pembelajaran.',
+      desc: 'Fitur analitik berfungsi menyajikan dan menganalisis data, terkait aktivitas dan kinerja pengguna, pengajar, materi ajar, kualitas belajar dan program studi, di platform Kampus Gratis.',
       status: false,
     },
     {
@@ -126,6 +116,15 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       slug: '/kalender-saya',
       desc: 'Kalender Saya membantu siswa dan instruktur mengelola jadwal belajar, tugas, dan kegiatan akademik secara terorganisir, menampilkan tenggat waktu dan acara penting, serta memberikan pengingat otomatis untuk memastikan semua aktivitas terpantau dengan baik dan selesai tepat waktu.',
       status: false,
+    },
+    {
+      id: 4,
+      namaFitur: 'Ruang Diskusi',
+      icon: '/icons/semua-fitur/ruang-diskusi.svg',
+      warna: '#E3FBDA',
+      slug: '/ruang-diskusi',
+      desc: 'Forum Diskusi adalah tempat kamu berinteraksi, berbagi dan berdiskusi dengan sesama mahasiswa diluar topik perkuliahan. Topik yang dibahas bisa mencakup hobi, komunitas, merencanakan kegiatan bersama, jalan-jalan, bisnis bareng, bahkan curhat gak jelas.',
+      status: true,
     },
     {
       id: 12,

@@ -7,13 +7,23 @@ import { TSemuaFitur } from '../../types/semuafitur';
 export const semuaFiturState = atom<Array<TSemuaFitur>>({
   key: 'semua-fitur-state',
   default: [
+    // administrasi
+    {
+      id: 19,
+      namaFitur: 'Administrasi',
+      icon: '/icons/semua-fitur/konversi.svg',
+      warna: '#E3FBDA',
+      slug: '/administrasi',
+      desc: 'Administrasi berisi informasi dan instruksi untuk mengubah dan mengupdate pilihan jurusan, data informasi pribadi, informasi keluarga, dokumen, berkas untuk diupload, sosial media',
+      status: true,
+    },
     {
       id: 0,
       namaFitur: 'Bootcamp',
       icon: '/icons/semua-fitur/studiku.svg',
       warna: '#E9F6FD',
       slug: '/bootcamp',
-      desc: 'Fitur Bootcamp dirancang untuk mengembangkan keterampilan dan pengetahuan teknis sesuai dengan tuntutan dunia kerja.',
+      desc: 'Bootcamp dirancang untuk mengembangkan keterampilan dan pengetahuan teknis sesuai dengan tuntutan dunia kerja.',
       status: true,
     },
     {
@@ -22,7 +32,7 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       icon: '/icons/semua-fitur/rencana-studi.svg',
       warna: '#FEF6D0',
       slug: '/rencana-studi',
-      desc: 'Fitur Rencana studi berisi informasi rencana dan jadwal pembelajaran, untuk anda pilih.',
+      desc: 'Rencana studi berisi informasi rencana dan jadwal pembelajaran, untuk anda pilih.',
       status: true,
     },
     {
@@ -31,7 +41,7 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       icon: '/icons/semua-fitur/studiku.svg',
       warna: '#FEDBD7',
       slug: '/studi-ku',
-      desc: 'Fitur Studi Ku pada website KG memungkinkan kamu untuk mengetahui informasi dan riwayat pembelajaran yang telah kamu ikuti.',
+      desc: 'Studi Ku pada website KG memungkinkan kamu untuk mengetahui informasi dan riwayat pembelajaran yang telah kamu ikuti.',
       status: true,
     },
     {
@@ -40,7 +50,7 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       icon: '/icons/semua-fitur/penugasan.svg',
       warna: '#FEDBD7',
       slug: '/penugasan',
-      desc: 'Fitur Penugasan berisikan informasi dan instruksi, mengenai tugas atau aktivitas yang harus dan belum kamu kerjakan.',
+      desc: 'Penugasan berisikan informasi dan instruksi, mengenai tugas atau aktivitas yang harus dan belum kamu kerjakan.',
       status: true,
     },
     {
@@ -49,7 +59,7 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       icon: '/icons/semua-fitur/ruang-diskusi.svg',
       warna: '#E3FBDA',
       slug: '/ruang-diskusi',
-      desc: 'Fitur Forum Diskusi adalah tempat kamu berinteraksi dan berdiskusi diluar topik perkuliahan.',
+      desc: 'Forum Diskusi adalah tempat kamu berinteraksi dan berdiskusi diluar topik perkuliahan.',
       status: true,
     },
     {
@@ -58,16 +68,16 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       icon: '/icons/semua-fitur/nilai-sertifikat.svg',
       warna: '#E3FBDA',
       slug: '/nilai-dan-sertifikat?tab=nilai',
-      desc: 'Fitur Nilai & sertifikat berisi informasi mengenai nilai dan sertifikat yang kamu peroleh setelah menyelesaikan pembelajaran di fitur StudiKu.',
+      desc: 'Nilai & sertifikat berisi informasi mengenai nilai dan sertifikat yang kamu peroleh setelah menyelesaikan pembelajaran di fitur StudiKu.',
       status: true,
     },
     {
       id: 6,
-      namaFitur: 'Konversi',
+      namaFitur: 'Konversi SKS',
       icon: '/icons/semua-fitur/konversi.svg',
       warna: '#E9F6FD',
       slug: '/konversi',
-      desc: 'Fitur Konversi SKS membuat pembelajaran KG bisa kamu konversi menjadi SKS di Kampus asal, atau di tabung menjadi SKS siap konversi pada program RPL (maksimal 105 SKS). Guna memuluskan konversi SKS mu, segera daftarkan kampus pilihanmu menjadi Mitra KG.',
+      desc: 'Konversi SKS membuat pembelajaran KG bisa kamu konversi menjadi SKS di Kampus asal, atau di tabung menjadi SKS siap konversi pada program RPL (maksimal 105 SKS). Guna memuluskan konversi SKS mu, segera daftarkan kampus pilihanmu menjadi Mitra KG.',
       status: true,
     },
     {
@@ -76,27 +86,27 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       icon: '/icons/semua-fitur/analitik.svg',
       warna: '#FEDBD7',
       slug: '',
-      desc: 'Fitur analitik berfungsi menganalisis dan menyajikan data terkait aktivitas dan kinerja pengguna, pengajar dan program studi dalam platform pembelajaran.',
+      desc: 'analitik berfungsi menganalisis dan menyajikan data terkait aktivitas dan kinerja pengguna, pengajar dan program studi dalam platform pembelajaran.',
       status: false,
     },
     {
       id: 8,
-      namaFitur: 'Roleplay & Assesmen',
+      namaFitur: 'Roleplay & Simulasi',
       icon: '/icons/semua-fitur/sekilas-ilmu.svg',
       warna: '#E9F6FD',
       slug: '/roleplay-dan-assesmen',
-      desc: 'Fitur Roleplay & Assesment',
-      // desc: 'Fitur Role-Play, Drill, dan Simulasi adalah ruang pembelajaran interaktif khusus dimana role-play mensimulasikan latihan peran antara 2 atau 3 peserta, drill merupakan latihan repetitif bersama mentor berbayar hingga mencapai penguasaan kompetensi yang ditargetkan, dan simulasi memberikan ruang virtual untuk praktik sekelompok orang dalam situasi yang kompleks.',
+      // desc: 'Roleplay & Assesment',
+      desc: 'Role play berfungsi melatih soft skills, seperti komunikasi atau empati, dengan memerankan peran tertentu dalam situasi interaktif. Simulasi berfokus pada keterampilan teknis atau prosedural, menciptakan lingkungan yang mereplikasi kondisi nyata untuk melatih pengambilan keputusan, respons, atau operasi. Keduanya meningkatkan pembelajaran, tetapi dengan fokus keterampilan yang berbeda.',
       status: false,
     },
     {
       id: 9,
-      namaFitur: 'Drill, Simulasi & Uji Kompetensi',
+      namaFitur: 'Drill, Assessment & Uji Kompetensi',
       icon: '/icons/semua-fitur/simulasi-drill.svg',
       warna: '#E9F6FD',
       slug: '',
-      desc: 'Fituer Drill, Simulasi & Uji Kompetensi',
-      // desc: 'Fitur Assessment & Uji Kompetensi memungkinkan evaluasi kemampuan siswa melalui berbagai metode tes, memberikan analisis mendetail atas standar kompetensi, menilai pemahaman dan keterampilan secara komprehensif. Assessment menggunakan standar kompetensi M-Knows Consulting, sementara Uji Kompetensi menggunakan standar kompetensi profesi BNSP.',
+      // desc: 'Fituer Drill, Simulasi & Uji Kompetensi',
+      desc: 'Drill berfungsi melatih keterampilan spesifik secara berulang untuk membentuk kebiasaan atau meningkatkan kecepatan dan akurasi, cocok untuk penguasaan dasar. Assessment bertujuan mengukur pemahaman, kemajuan, atau kemampuan melalui tes atau tugas. Uji kompetensi fokus mengevaluasi kemampuan praktis atau profesional terhadap standar BNSP atau M-Knows, digunakan untuk sertifikasi atau kualifikasi profesi.',
       status: false,
     },
     {
@@ -105,7 +115,7 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       icon: '/icons/semua-fitur/papan-skor.svg',
       warna: '#FEF6D0',
       slug: '/papan-skor',
-      desc: 'Fitur Papan Skor menampilkan peringkat dan pencapaian siswa secara real-time, memotivasi mereka melalui gamifikasi, dan mendorong persaingan sehat, membantu siswa mengetahui progres mereka dibandingkan yang lain, meningkatkan keterlibatan dan semangat belajar.',
+      desc: 'Papan Skor menampilkan peringkat dan pencapaian siswa secara real-time, memotivasi mereka melalui gamifikasi, dan mendorong persaingan sehat, membantu siswa mengetahui progres mereka dibandingkan yang lain, meningkatkan keterlibatan dan semangat belajar.',
       status: true,
     },
     {
@@ -114,7 +124,7 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       icon: '/icons/semua-fitur/kalender.svg',
       warna: '#E9F6FD',
       slug: '/kalender-saya',
-      desc: 'Fitur Kalender Saya membantu siswa dan instruktur mengelola jadwal belajar, tugas, dan kegiatan akademik secara terorganisir, menampilkan tenggat waktu dan acara penting, serta memberikan pengingat otomatis untuk memastikan semua aktivitas terpantau dengan baik dan selesai tepat waktu.',
+      desc: 'Kalender Saya membantu siswa dan instruktur mengelola jadwal belajar, tugas, dan kegiatan akademik secara terorganisir, menampilkan tenggat waktu dan acara penting, serta memberikan pengingat otomatis untuk memastikan semua aktivitas terpantau dengan baik dan selesai tepat waktu.',
       status: false,
     },
     {
@@ -123,7 +133,7 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       icon: '/icons/semua-fitur/acara-kampus.svg',
       warna: '#E9F6FD',
       slug: '',
-      desc: 'Fitur Acara Kampus menginformasikan dan mengelola kegiatan kampus seperti seminar, workshop, pertemuan, lomba, pameran, perekrutan kerja, seleksi beasiswa dan acara sosial lainnya, memudahkan semua untuk mendaftar, menerima pengingat, dan berpartisipasi aktif, meningkatkan keterlibatan komunitas kampus.',
+      desc: 'Acara Kampus menginformasikan dan mengelola kegiatan kampus seperti seminar, workshop, pertemuan, lomba, pameran, perekrutan kerja, seleksi beasiswa dan acara sosial lainnya, memudahkan semua untuk mendaftar, menerima pengingat, dan berpartisipasi aktif, meningkatkan keterlibatan komunitas kampus.',
       status: false,
     },
     {
@@ -132,7 +142,7 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       icon: '/icons/semua-fitur/sekilas-ilmu.svg',
       warna: '#FEDBD7',
       slug: '/sekilas-ilmu',
-      desc: 'Fitur Sekilas Ilmu menyediakan informasi singkat dan ringkas tentang informasi bermanfaat, membantu siswa mengakses pengetahuan tambahan atau konsep penting dengan cepat, selain info beasiswa, lowongan, peraturan dan isu yang sedang viral. Berguna untuk pemahaman cepat, revisi, atau pengenalan singkat sebelum mendalami materi lebih lanjut.',
+      desc: 'Sekilas Ilmu menyediakan informasi singkat dan ringkas tentang informasi bermanfaat, membantu siswa mengakses pengetahuan tambahan atau konsep penting dengan cepat, selain info beasiswa, lowongan, peraturan dan isu yang sedang viral. Berguna untuk pemahaman cepat, revisi, atau pengenalan singkat sebelum mendalami materi lebih lanjut.',
       status: true,
     },
     {
@@ -141,7 +151,7 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       icon: '/icons/semua-fitur/konsultasi-layanan.svg',
       warna: '#FEF6D0',
       slug: '',
-      desc: 'Fitur Konsultasi & Layanan memungkinkan siswa mengakses bimbingan akademik dan dukungan teknis, menjadwalkan sesi konsultasi dengan instruktur atau administrasi, serta mengajukan pertanyaan dan mendapatkan bantuan dengan cepat, mendukung optimalisasi proses belajar dan administrasi siswa.',
+      desc: 'Konsultasi & Layanan memungkinkan siswa mengakses bimbingan akademik dan dukungan teknis, menjadwalkan sesi konsultasi dengan instruktur atau administrasi, serta mengajukan pertanyaan dan mendapatkan bantuan dengan cepat, mendukung optimalisasi proses belajar dan administrasi siswa.',
       status: false,
     },
     {
@@ -150,7 +160,7 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       icon: '/icons/semua-fitur/panduan.svg',
       warna: '#E3FBDA',
       slug: '/panduan',
-      desc: 'Fitur Panduan memberikan akses mudah dan cepat untuk informasi yang dibutuhkan, seperti aturan pelatihan, petunjuk teknis, dan cara mengakses fitur-fitur pada website KG.',
+      desc: 'Panduan memberikan akses mudah dan cepat untuk informasi yang dibutuhkan, seperti aturan pelatihan, petunjuk teknis, dan cara mengakses fitur-fitur pada website KG.',
       status: true,
     },
     {
@@ -159,7 +169,7 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
       icon: '/icons/semua-fitur/perencanaan-karir.svg',
       warna: '#E3FBDA',
       slug: '',
-      desc: 'Fitur Perencanaan Karir dirancang khusus untuk membantu kamu mengembangkan keterampilan yang penting untuk kesuksesan dalam karir',
+      desc: 'Perencanaan Karir dirancang khusus untuk membantu kamu mengembangkan keterampilan yang penting untuk kesuksesan dalam karir',
       status: false,
     },
     {

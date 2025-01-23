@@ -44,6 +44,7 @@ export const TabContentMyStudySection = (data: TMyStudyv2Response) => {
                   ? subject.thumbnail
                   : '';
                 const isCollege =
+                  subject.category &&
                   subject.category.toLocaleUpperCase() === 'COLLEGE';
 
                 return (

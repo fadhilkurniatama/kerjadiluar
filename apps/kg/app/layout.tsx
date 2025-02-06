@@ -28,6 +28,9 @@ export const metadata: Metadata = {
     ...openGraphImage,
     title: 'Kampus Gratis',
   },
+  other: {
+    'google-adsense-account': 'ca-pub-3520797496480015',
+  },
 };
 
 export default function RootLayout({
@@ -38,7 +41,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <GoogleAnalytics gaId="G-YWYY60L1FX" />
-      <GoogleTagManager gtmId='AW-16665747725' />
+      <GoogleTagManager gtmId="AW-16665747725" />
       <body className={font.className}>
         <Provider>
           {children}

@@ -1,14 +1,14 @@
 import Image from 'next/image';
-import { useProfile, useProfileComplete } from '../../../../hooks/profile/hook';
 import { FC, ReactElement } from 'react';
-import { AiTwotoneCopy, AiTwotoneLike } from 'react-icons/ai';
+import Avatar from 'react-avatar';
+import { AiTwotoneLike } from 'react-icons/ai';
 import {
   BsBuildingsFill,
   BsClockFill,
   BsDot,
   BsFillChatLeftFill,
 } from 'react-icons/bs';
-import Avatar from 'react-avatar';
+import { useProfile, useProfileComplete } from '../../../../hooks/profile/hook';
 // import { useProfile } from "../profile-edit/hooks";
 
 export const ViewProfileModule: FC = (): ReactElement => {
@@ -54,23 +54,24 @@ export const ViewProfileModule: FC = (): ReactElement => {
           <span className="text-base font-bold text-neutral-800 capitalize">
             {userData?.full_name}
           </span>
-          <div className="flex items-center gap-2 text-sm text-neutral-500">
-            <AiTwotoneCopy className="text-xl cursor-pointer" />
-            <p>{userData?.id}</p>
-          </div>
         </div>
         <div className="flex flex-col sm:flex-row sm:items-center w-full gap-0 capitalize">
-          {completeData?.data?.faculty && completeData?.data?.faculty !== "none" && <>
-            <span className="text-base text-neutral-600">
-              Fakultas {completeData?.data?.faculty}
-            </span>
-          </>}
-          {completeData?.data?.major !== 'UNENROLLED' && <>
-            <BsDot className="hidden sm:block text-2xl text-version2-400" />
-            <span className="text-base text-neutral-600">
-              Program Studi {completeData?.data?.major}
-            </span>
-          </>}
+          {completeData?.data?.faculty &&
+            completeData?.data?.faculty !== 'none' && (
+              <>
+                <span className="text-base text-neutral-600">
+                  Fakultas {completeData?.data?.faculty}
+                </span>
+              </>
+            )}
+          {completeData?.data?.major !== 'UNENROLLED' && (
+            <>
+              <BsDot className="hidden sm:block text-2xl text-version2-400" />
+              <span className="text-base text-neutral-600">
+                Program Studi {completeData?.data?.major}
+              </span>
+            </>
+          )}
         </div>
       </section>
       {/* Profile Stats */}

@@ -1,11 +1,13 @@
 'use client';
 
+import { TMetaErrorResponse } from '@kampus-gratis/utils';
 import {
   UseMutationResult,
   UseQueryResult,
   useMutation,
   useQuery,
 } from '@tanstack/react-query';
+import { signOut, useSession } from 'next-auth/react';
 import {
   TAvatarPayload,
   TAvatarResponse,
@@ -15,9 +17,8 @@ import {
   TUserCompletePayload,
   TUserDetailResponse,
 } from '../../types/profile';
-import { getSession, useSession } from 'next-auth/react';
-import { TMetaErrorResponse } from '@kampus-gratis/utils';
 import {
+  DeleteAccount,
   UpdateAvatarProfile,
   UpdatePassword,
   UpdateUserProfile,
@@ -91,5 +92,20 @@ export const useUpdatePassword = (): UseMutationResult<
   return useMutation({
     mutationKey: ['update-password'],
     mutationFn: async (payload) => await UpdatePassword(payload),
+  });
+};
+
+export const useDeleteAccount = (): UseMutationResult<
+  { message: string },
+  TMetaErrorResponse,
+  void,
+  unknown
+> => {
+  return useMutation({
+    mutationKey: ['delete-account'],
+    mutationFn: async () => await DeleteAccount(),
+    onSuccess: async () => {
+      await signOut({ callbackUrl: '/auth/farewell' });
+    },
   });
 };

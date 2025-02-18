@@ -1,11 +1,10 @@
-import { FC, ReactElement } from 'react';
 import { useSession } from 'next-auth/react';
-import { usePathname } from 'next/navigation';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { FC, ReactElement } from 'react';
 
-import { FaEdit, FaKey, FaUser, FaSignOutAlt } from 'react-icons/fa';
-import { FaTicket } from 'react-icons/fa6';
 import { logoutRequest } from '@kampus-gratis/apps/kg/hooks/authentications/request';
+import { FaEdit, FaKey, FaSignOutAlt, FaTrash, FaUser } from 'react-icons/fa';
 
 export const ProfileSidebar: FC = (): ReactElement => {
   const pathname = usePathname();
@@ -25,6 +24,11 @@ export const ProfileSidebar: FC = (): ReactElement => {
           name: 'Ubah Profil',
           path: '/profile/edit-profile',
           icon: <FaEdit />,
+        },
+        {
+          name: 'Hapus Akun',
+          path: '/profile/delete-account',
+          icon: <FaTrash />,
         },
       ],
     },

@@ -1,14 +1,15 @@
 'use client';
 
-import { FC, ReactElement } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
 import { BreadCrumb } from '@kampus-gratis/components/atoms';
-import { ProfileSidebar } from './sidebar';
+import { usePathname, useRouter } from 'next/navigation';
+import { FC, ReactElement } from 'react';
 import { ViewProfileBreadCumbs } from '../../utils/constantProfile';
-import { ViewProfileModule } from './section/view-profile';
-import { EditProfileSection } from './section/edit-profile';
-import { ChangePasswordSection } from './section/change-password';
 import { LaporanDanBantuanSection } from './section/bantuan-dan-laporan';
+import { ChangePasswordSection } from './section/change-password';
+import { DeleteAccountSection } from './section/delete-account';
+import { EditProfileSection } from './section/edit-profile';
+import { ViewProfileModule } from './section/view-profile';
+import { ProfileSidebar } from './sidebar';
 
 export const ProfileModule: FC = (): ReactElement => {
   const router = useRouter();
@@ -19,6 +20,7 @@ export const ProfileModule: FC = (): ReactElement => {
     '/profile/edit-profile',
     '/profile/ubah-password',
     '/profile/bantuan-dan-laporan',
+    '/profile/delete-account',
   ];
 
   if (!eventPath.includes(pathname)) {
@@ -45,6 +47,9 @@ export const ProfileModule: FC = (): ReactElement => {
               )}
               {pathname === '/profile/bantuan-dan-laporan' && (
                 <LaporanDanBantuanSection />
+              )}
+              {pathname === '/profile/delete-account' && (
+                <DeleteAccountSection />
               )}
             </div>
           </div>

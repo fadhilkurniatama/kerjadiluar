@@ -4,17 +4,17 @@ import {
   USER_PROFILE_ME,
   USER_PROFILE_ME_AVATAR,
 } from '@kampus-gratis/utils';
+import { serialize } from 'object-to-formdata';
 import { api } from '../../config/api/apiConfig';
 import {
   TAvatarPayload,
   TAvatarResponse,
-  TUserCompletePayload,
-  TProfilePayload,
-  TUserDetailResponse,
-  TPasswordResponse,
   TPasswordPayload,
+  TPasswordResponse,
+  TProfilePayload,
+  TUserCompletePayload,
+  TUserDetailResponse,
 } from '../../types/profile';
-import { serialize } from 'object-to-formdata';
 
 export const profileRequest = async (): Promise<TUserDetailResponse> => {
   const { data } = await api.get(USER_PROFILE_ME);
@@ -52,5 +52,10 @@ export const UpdatePassword = async (
   payload: TPasswordPayload
 ): Promise<TPasswordResponse> => {
   const { data } = await api.put(CHANGE_PASSWORD, payload);
+  return data;
+};
+
+export const DeleteAccount = async (): Promise<{ message: string }> => {
+  const { data } = await api.delete('/v5/account/delete');
   return data;
 };

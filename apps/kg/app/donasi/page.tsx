@@ -78,15 +78,23 @@ export default function DonationPage() {
                 <Statistics value={33} label="Provinsi" />
               </div>
               <div className="flex gap-4 justify-center">
-                <Button className="bg-white text-primary-base hover:bg-blue-50 px-8 py-4 text-lg shadow-lg">
-                  Dukung Sekarang
-                </Button>
+                <Link href="#donasi">
+                  <Button
+                    className="bg-white text-primary-base hover:bg-blue-50 shadow-lg"
+                    size="lg"
+                  >
+                    Dukung Sekarang
+                  </Button>
+                </Link>
                 <Link
                   href="https://sharinghappiness.org/berjuangdemipendidikan"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <Button className="bg-yellow-500 text-white hover:bg-yellow-base px-8 py-4 text-lg shadow-lg">
+                  <Button
+                    className="bg-yellow-500 text-white hover:bg-yellow-base shadow-lg"
+                    size="lg"
+                  >
                     Sharing Happiness
                   </Button>
                 </Link>
@@ -196,8 +204,10 @@ export default function DonationPage() {
             </Card>
           </div>
 
-          {/* Donation Form */}
-          <DonationForm />
+          <div id="donasi">
+            {/* Donation Form */}
+            <DonationForm />
+          </div>
         </div>
       </div>
     </BaseLayout>

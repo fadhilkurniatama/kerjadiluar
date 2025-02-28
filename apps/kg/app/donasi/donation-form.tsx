@@ -1,7 +1,9 @@
 'use client';
 
+import { LoadingButton } from '@kampus-gratis/components/molecules';
 import { ArrowRight, Check, Copy } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import toast from 'react-hot-toast';
 import { Button } from './components/Button';
 import { Card, CardContent, CardHeader } from './components/Card';
 import { Input } from './components/Input';
@@ -45,12 +47,14 @@ export const DonationForm = () => {
 
   // Predefined donation amounts
   const donationOptions = [
+    { label: 'Rp5.000', value: '5000' },
+    { label: 'Rp10.000', value: '10000' },
+    { label: 'Rp20.000', value: '20000' },
     { label: 'Rp50.000', value: '50000' },
     { label: 'Rp100.000', value: '100000' },
     { label: 'Rp200.000', value: '200000' },
     { label: 'Rp500.000', value: '500000' },
     { label: 'Rp1.000.000', value: '1000000' },
-    { label: 'Rp2.000.000', value: '2000000' },
   ];
 
   // Generate random amount by adding random 3 digits at the end
@@ -115,11 +119,13 @@ export const DonationForm = () => {
       });
 
       if (!response.ok) {
-        throw new Error('Gagal mengirim donasi. Silakan coba lagi.');
+        const errorData = await response.json();
+        throw new Error(errorData.message);
       }
 
       const result = await response.json();
       setSuccess('Terima kasih! Donasi Anda telah berhasil dikirim.');
+      toast.success('Terima kasih! Donasi Anda telah berhasil dikirim.');
       setFormData({
         full_name: '',
         email: '',
@@ -128,6 +134,8 @@ export const DonationForm = () => {
         proof_image: null,
       });
       setStep(1);
+      setSuccess('');
+      setError('');
     } catch (err: any) {
       setError(err.message);
     } finally {
@@ -173,8 +181,8 @@ export const DonationForm = () => {
             id="custom_amount"
             name="amount"
             type="number"
-            min="10000"
-            placeholder="Minimal Rp10.000"
+            min="5000"
+            placeholder="Minimal Rp5.000"
             value={formData.amount}
             onChange={handleInputChange}
             className="mb-4"
@@ -397,9 +405,9 @@ export const DonationForm = () => {
               type="submit"
               disabled={loading}
               className="flex-1 bg-gradient-to-r from-primary-base to-blue-700 
-                text-white hover:from-blue-700 hover:to-blue-base py-4 text-lg"
+                text-white hover:from-blue-700 hover:to-blue-base py-4"
             >
-              {loading ? 'Memproses...' : 'Kirim Donasi'}
+              {loading ? <LoadingButton /> : 'Kirim Donasi'}
               {!loading && <ArrowRight className="ml-2 h-5 w-5" />}
             </Button>
           </div>

@@ -190,7 +190,7 @@ export const DonationForm = () => {
           <Button
             type="button"
             onClick={() =>
-              formData.amount && parseInt(formData.amount) >= 10000
+              formData.amount && parseInt(formData.amount) >= 5000
                 ? setStep(2)
                 : null
             }

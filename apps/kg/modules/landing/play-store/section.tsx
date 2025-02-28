@@ -18,6 +18,11 @@ const PlayStoreSection: FC = () => {
               alt="Kampus Gratis di Play Store"
               className=" w-full h-auto transform transition-all duration-300 hover:brightness-110"
             />
+          </div>
+        </Link>
+
+        <Link href="/donasi">
+          <div className="relative w-full">
             <Image
               src="/images/donation-banner.png"
               width={1400}

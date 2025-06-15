@@ -8,8 +8,8 @@ const AboutSection: FC = () => {
       <Image
         width={400}
         height={400}
-        src="/images/kerjadiluar/landingPage/aboutUs/wave1.svg"
-        alt="hero-background"
+        src="/images/kerjadiluar/landingPage/aboutUs/Wave1.svg"
+        alt="about-background"
         className="absolute z-5 left-0 top-0 w-full h-full object-fit"
         priority={true}
       />

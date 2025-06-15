@@ -4,7 +4,7 @@ export const assignmentBreadCumbs = [
     link: '/beranda',
   },
   {
-    name: 'Penugasan',
+    name: 'PR & Tugas',
     link: '/penugasan',
   },
 ];

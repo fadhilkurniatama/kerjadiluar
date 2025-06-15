@@ -4,7 +4,8 @@ import { Metadata, NextPage } from 'next';
 import { ReactElement } from 'react';
 import { BaseLayout } from '../../components';
 import FooterCredit from '../../components/footer/footer-credit/footer-credit';
-import { MyStudyModule } from '../../modules/mystudy/mystudy-module/module';
+import MyStudyModule from '../../modules/mystudy/mystudy-module/module';
+// import { MyStudyModule } from '../../modules/mystudy/mystudy-module/module';
 
 export const metadata: Metadata = {
   title: 'Studi-Ku',

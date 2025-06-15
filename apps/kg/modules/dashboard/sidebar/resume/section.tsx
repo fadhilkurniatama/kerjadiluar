@@ -21,7 +21,7 @@ export const ResumeSection: FC = () => {
 
   return (
     <div className="w-full bg-white shadow-sm shadow-neutral-100 rounded-md min-h-[540px] mb-10 overflow-hidden">
-      <section className="bg-primary-500 rounded-md relative px-4 md:px-6 pt-12 pb-28">
+      <section className="bg-[#43a7ff] rounded-md relative px-4 md:px-6 pt-12 pb-28">
         <h1 className="text-white font-bold text-2xl">
           Hai, {profile?.full_name}
         </h1>

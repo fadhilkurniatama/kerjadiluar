@@ -76,7 +76,7 @@ export const TaskSection: FC = (): ReactElement => {
                     </h1>
                     <section className="flex gap-2 items-start lg:items-center mb-2">
                       <div className="w-5 h-5 rounded-full bg-primary-100 flex items-center justify-center">
-                        <MdNavigateNext className="text-primary-500" />
+                        <MdNavigateNext className="text-[#43a7ff]" />
                       </div>
                       <p className="text-xs lg:text-sm text-neutral-400 ">
                         {limitString(assignment?.assignment_desc, 40)}
@@ -84,7 +84,7 @@ export const TaskSection: FC = (): ReactElement => {
                     </section>
                     <section className="flex gap-2 items-start lg:items-centers">
                       <div className="w-5 h-5 rounded-full bg-primary-100 flex items-center justify-center">
-                        <MdNavigateNext className="text-primary-500" />
+                        <MdNavigateNext className="text-[#43a7ff]" />
                       </div>
                       <p className="text-xs lg:text-sm text-neutral-400">
                         {assignment?.subject_name}
@@ -95,7 +95,7 @@ export const TaskSection: FC = (): ReactElement => {
                 <section className="flex flex-col md:flex-row justify-between gap-4 items-center">
                   <Link
                     href={`studi-ku/${assignment.subject_id}/tugas/${assignment.assignment_session_id}`}
-                    className="text-white w-[95%] lg:w-44 mx-auto md:mx-0  mb-2  bg-primary-500 text-xs lg:text-sm py-3 px-4 rounded-md hover:bg-primary-600 transition-colors ease-in-out duration-300 text-center"
+                    className="text-white w-[95%] lg:w-44 mx-auto md:mx-0  mb-2  bg-[#43a7ff] text-xs lg:text-sm py-3 px-4 rounded-md hover:bg-primary-600 transition-colors ease-in-out duration-300 text-center"
                   >
                     Kerjakan Sekarang
                   </Link>

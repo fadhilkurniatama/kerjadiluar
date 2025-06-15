@@ -17,12 +17,12 @@ module.exports = {
         white: '#FFFF',
         black: '#000000',
         primary: {
-          base: '#40A0C8',
+          base: '#43a7ff',
           100: '#CDF5FA',
           200: '#9DE6F5',
           300: '#68C6E3',
           400: '#40A0C8',
-          500: '#106FA4',
+          500: '#43a7ff',
           600: '#0B568D',
           700: '#084076',
           800: '#052E5F',
@@ -103,13 +103,22 @@ module.exports = {
           400: '#C5C8Ca',
         },
         blue: {
-          base: '#106FA4',
+          base: '#1161FF',
         },
         orange: {
           base: '#FAB317',
         },
         red: {
-          base: '#ED3768',
+          base: '#C33149',
+        },
+        crimson: {
+          base: '#D0104C',
+        },
+        gold: {
+          base: '#FFC408',
+        },
+        amber: {
+          base: '#FFD601',
         },
       },
       utilities: {

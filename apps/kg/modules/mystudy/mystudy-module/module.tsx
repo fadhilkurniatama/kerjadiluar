@@ -15,10 +15,10 @@ const TabButton: FC<{
 }> = ({ isActive, onClick, children, isLast }) => (
   <Tab
     className={`${
-      isActive ? 'bg-primary-500 text-white' : 'text-primary-500'
+      isActive ? 'bg-[#43a7ff] text-white' : 'text-[#43a7ff]'
     } py-2 w-full cursor-pointer font-semibold outline-none ${
-      isActive ? 'border-b-2 border-primary-500' : ''
-    } ${!isLast ? 'border-r border-primary-500' : ''} 
+      isActive ? 'border-b-2 border-[#43a7ff]' : ''
+    } ${!isLast ? 'border-r border-[#43a7ff]' : ''} 
     text-xs sm:text-sm`} // Updated font size here
     onClick={onClick}
   >
@@ -35,15 +35,32 @@ export const MyStudyModule: FC = (): ReactElement => {
 
   const { data: dataMyStudy, isLoading } = useGetMyStudyv2();
 
-  const { allSubjects, collegeSubjects, bootcampSubjects, completedSubjects } = useMemo(() => {
-    if (!dataMyStudy?.data) return { allSubjects: [], collegeSubjects: [], bootcampSubjects: [], completedSubjects: [] };
-    return {
-      allSubjects: dataMyStudy.data.filter((item: any) => item.progress_percentage !== 100),
-      collegeSubjects: dataMyStudy.data.filter((item: any) => item.progress_percentage !== 100 && item.type === 'INDIVIDUAL'),
-      bootcampSubjects: dataMyStudy.data.filter((item: any) => item.progress_percentage !== 100 && item.type === 'GROUP'),
-      completedSubjects: dataMyStudy.data.filter((item: any) => item.progress_percentage === 100),
-    };
-  }, [dataMyStudy]);
+  const { allSubjects, collegeSubjects, bootcampSubjects, completedSubjects } =
+    useMemo(() => {
+      if (!dataMyStudy?.data)
+        return {
+          allSubjects: [],
+          collegeSubjects: [],
+          bootcampSubjects: [],
+          completedSubjects: [],
+        };
+      return {
+        allSubjects: dataMyStudy.data.filter(
+          (item: any) => item.progress_percentage !== 100
+        ),
+        collegeSubjects: dataMyStudy.data.filter(
+          (item: any) =>
+            item.progress_percentage !== 100 && item.type === 'INDIVIDUAL'
+        ),
+        bootcampSubjects: dataMyStudy.data.filter(
+          (item: any) =>
+            item.progress_percentage !== 100 && item.type === 'GROUP'
+        ),
+        completedSubjects: dataMyStudy.data.filter(
+          (item: any) => item.progress_percentage === 100
+        ),
+      };
+    }, [dataMyStudy]);
 
   useEffect(() => {
     const tab = searchParams.get('tab');
@@ -82,14 +99,18 @@ export const MyStudyModule: FC = (): ReactElement => {
     <div className="min-h-[calc(100vh-192px)] bg-white px-6 pt-2 md:px-14 lg:px-16">
       <div className="max-w-[1440px] mx-auto">
         <div className="mt-5">
-          <h1 className="text-3xl font-bold text-primary-500">Studi Ku</h1>
+          <h1 className="text-3xl font-bold text-[#43a7ff]">Studi Ku</h1>
           <p className="text-sm text-neutral-base">
             Lihat progress kuliah dan bootcamp kamu di sini
           </p>
         </div>
         <div className="flex flex-col gap-4 mt-5">
-          <Tab.Group as="div" className="w-full" selectedIndex={getTabIndex(selectedTab)}>
-            <Tab.List className="flex font-medium border border-primary-500 rounded-lg overflow-hidden">
+          <Tab.Group
+            as="div"
+            className="w-full"
+            selectedIndex={getTabIndex(selectedTab)}
+          >
+            <Tab.List className="flex font-medium border border-[#43a7ff] rounded-lg overflow-hidden">
               <TabButton
                 isActive={selectedTab === 'semua'}
                 onClick={() => handleTabChange('semua')}

@@ -34,7 +34,7 @@ export const TopNav: FC<TNavbarProps> = ({
     useRecoilState(navSearchKeyword);
 
   return (
-    <header className="flex w-full justify-between bg-white">
+    <header className="flex w-full justify-between bg-red-base">
       <div className="flex gap-2 md:gap-4 items-center">
         <div className="relative">
           <Link href={'/'} className="flex items-center">
@@ -42,16 +42,16 @@ export const TopNav: FC<TNavbarProps> = ({
               src={logo}
               alt="platform-logo"
               loading="eager"
-              width={40}
-              height={45}
-              className={`${logoStyle} w-auto h-2 md:h-8 lg:h-10`}
-              quality={75}
+              width={100}
+              height={100}
+              className={`${logoStyle} w-auto h-5 md:h-10`}
+              quality={100}
               priority
             />
           </Link>
-          <div className="absolute top-0 right-0 font-bold text-[7px] text-white px-2 pt-[1px] rounded-full bg-warning-base -translate-y-2 translate-x-0.5 select-none">
+          {/* <div className="absolute top-0 right-0 font-bold text-[7px] text-white px-2 pt-[1px] rounded-full bg-warning-base -translate-y-2 translate-x-0.5 select-none">
             <span>BETA</span>
-          </div>
+          </div> */}
         </div>
         {/* {session && props?.bottomNavRules?.includes(pathname) && (
           <NavMenuDropDown
@@ -61,7 +61,7 @@ export const TopNav: FC<TNavbarProps> = ({
         )} */}
       </div>
       <NavbarMegaMenu megaMenuItems={props.megaMenuItems} />
-      <div className="flex gap-2 md:gap-3 lg:gap-4 items-center ">
+      {/* <div className="flex gap-2 md:gap-3 lg:gap-4 items-center ">
         {topNavLinks?.length !== 0 ? (
           <div className="gap-4 hidden lg:flex mr-2  w-full">
             {topNavLinks?.map((item) => {
@@ -94,8 +94,8 @@ export const TopNav: FC<TNavbarProps> = ({
           </section>
         )}
 
-        <HamburgerIcon />
-      </div>
+        </div> */}
+      <HamburgerIcon />
       <NavbarMobileMenu
         mobileitems={mobileMenuItems}
         userData={{

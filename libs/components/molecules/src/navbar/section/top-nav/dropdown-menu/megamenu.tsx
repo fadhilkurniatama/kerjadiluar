@@ -17,7 +17,7 @@ export const NavbarMegaMenu: FC<TNavbarMegaMenuProps> = ({
           key={index}
           className={'relative hidden xl:inline-block text-left z-50 left-0 '}
         >
-          <div className="flex flex-row gap-3 items-center">
+          <div className="flex flex-row gap-10 items-center">
             <Menu.Button
               key={index}
               as="button"
@@ -25,10 +25,10 @@ export const NavbarMegaMenu: FC<TNavbarMegaMenuProps> = ({
               name="feature-menu"
               onClick={() => setActiveIndex(index)}
               id="feature-menu"
-              className="text-base font-semibold text-primary-500 pl-4 pr-2.5 py-2 rounded-lg transition-all duration-300 ease-in-out cursor-pointer hover:bg-neutral-100"
+              className="text-base font-semibold text-white pl-4 pr-2.5 py-2 rounded-lg transition-all duration-300 ease-in-out cursor-pointer hover:text-amber-base"
             >
               {item.name}
-              <RiArrowDownSLine className="inline-block ms-1" />
+              {/* <RiArrowDownSLine className="inline-block ms-1" /> */}
             </Menu.Button>
           </div>
           <Transition
@@ -39,7 +39,7 @@ export const NavbarMegaMenu: FC<TNavbarMegaMenuProps> = ({
             leaveFrom="opacity-100 translate-y-0"
             leaveTo="opacity-0 -translate-y-12"
           >
-            {activeIndex !== null && (
+            {/* {activeIndex !== null && (
               <Menu.Items className="absolute -left-16 top-2 origin-top-right bg-white shadow-md rounded-md overflow-hidden h-auto w-[240px] md:w-[500px] border-s-8 border-primary-500">
                 <div className="grid grid-cols-2 text-start justify-start items-center">
                   {megaMenuItems[activeIndex].submenus.map((submenu, idx) => (
@@ -75,16 +75,16 @@ export const NavbarMegaMenu: FC<TNavbarMegaMenuProps> = ({
                   ))}
                 </div>
               </Menu.Items>
-            )}
+            )} */}
           </Transition>
         </Menu>
       ))}
-      <Link
+      {/* <Link
         href="/donasi"
         className="text-base font-semibold text-primary-500 px-4 py-2 rounded-lg transition-all duration-300 ease-in-out cursor-pointer hover:bg-neutral-100 hidden xl:inline-block"
       >
         Donasi
-      </Link>
+      </Link> */}
     </div>
   );
 };

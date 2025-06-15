@@ -49,7 +49,7 @@ export default function BootcampModule() {
     <section className="py-1 bg-[#FAFAFA] px-6 md:px-14 lg:px-16">
       <main className="max-w-[1440px] mx-auto py-4 bg-white rounded-lg px-2 md:px-6 mb-10 pb-10">
         <div className="my-10">
-          <h1 className="text-5xl font-bold text-blue-base text-center">
+          <h1 className="text-5xl font-bold text-[#3D8D7A] text-center">
             Program Bootcamp
           </h1>
           <div className="w-full md:w-2/3 my-6 text-center mx-auto">

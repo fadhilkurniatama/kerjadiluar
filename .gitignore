@@ -50,3 +50,6 @@ Thumbs.db
 
 # ENV MASUKIN KONTOL
 .env
+
+.cursor/rules/nx-rules.mdc
+.github/instructions/nx.instructions.md

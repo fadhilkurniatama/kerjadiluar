@@ -6,7 +6,7 @@ import { BreadCrumb } from '@kampus-gratis/components/atoms';
 import { discussionRoomBreadCumbs } from '../../utils/constantAdministrations';
 
 export const metadata: Metadata = {
-  title: 'Kampus Gratis - Ruang Diskusi',
+  title: 'Kampus Gratis - Forum Diskusi',
   description:
     'Platform belajar gratis pertama di Indonesia, belajar mudah dengan kampus gratis bisa diakses siapapun khususnya kaum marginal',
 };

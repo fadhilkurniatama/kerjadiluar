@@ -1,64 +1,76 @@
 import { TChoiceTestimonyCardProps } from '../../../components/landing-page/card-testimony/types';
+import Card1 from './assets/kerjadiluar-cewe-1.png';
+import Card2 from './assets/kerjadiluar-cewe-2.png';
+import Card3 from './assets/kerjadiluar-cewe-3.png';
+import Card4 from './assets/kerjadiluar-cewe-4.png';
+import Card5 from './assets/kerjadiluar-cewe-5.png';
+import Card6 from './assets/kerjadiluar-cowo-1.png';
+import Card7 from './assets/kerjadiluar-cowo-2.png';
+import Card8 from './assets/kerjadiluar-cowo-3.png';
+import Card9 from './assets/kerjadiluar-cowo-4.png';
 
 export const ContentCardTestimony: Array<TChoiceTestimonyCardProps> = [
   {
-    name: 'Nayla Dwita',
-    job: 'Script Writer',
-    desc: 'Sebagai mahasiswa, belajar di platform kampus gratis bukan hanya tentang mengakses informasi, tapi juga tentang pengalaman belajar yang mendalam dan berharga. Saya tidak hanya mendapatkan pengetahuan, tetapi juga keterampilan praktis yang relevan untuk dunia kerja. Terima kasih, Kampus Gratis, telah membuat pendidikan lebih mudah diakses untuk semua orang',
-    src: '/images/Nayla.PNG',
+    name: 'Arif Ramadhan',
+    job: 'Operator Mesin',
+    country: 'Jepang',
+    desc: '"Mulai dari les bahasa Jepang, bikin CV, sampai wawancara — semuanya dibimbing step by step. Prosesnya jelas dan bikin saya tenang karena tahu selalu ada yang bantu sampai visa keluar."',
+    src: Card6,
   },
   {
-    name: 'Clara',
-    job: 'UI Designer',
-    desc: 'Saya senang banget dengan pengalaman menggunakan web kampus gratis ini. Web kampus gratis ini benar-benar membantu saya dalam mengakses materi kuliah. Fitur-fiturnya juga cukup lengkap untuk membantu saya dalam belajar online dengan mudah. Terima kasih kepada tim-tim yang sudah mengembangkan web kampus ini',
-    src: '/images/Clara.PNG',
+    name: 'Dewi Lestari',
+    job: 'Caregiver',
+    country: 'Jepang',
+    desc: '"Saya sempat bingung mulai dari mana, tapi platform ini bantu banget. Semua dijelaskan dari awal sampai kerja di Jepang. Les-nya efektif, dokumen dibantu, dan saya terus dipantau perkembangannya."',
+    src: Card3,
   },
   {
-    name: 'Nurul Husna',
-    job: 'Digital Marketing',
-    desc: 'Semenjak belajar di platform kampus gratis dengan materi yang terstruktur dengan baik dan tutor yang sangat berpengalaman, saya merasa semakin siap menghadapi tantangan akademik. Terima kasih, platform kampus gratis atas kesempatan belajar yang luar biasa ini dan telah membuka pintu bagi para pencari ilmu seperti saya tanpa membebani dompet. Sukses selalu! ',
-    src: '/images/Nurul.PNG',
+    name: 'Bagus Hidayat',
+    job: 'Welder',
+    country: 'Jepang',
+    desc: '"Awalnya saya ragu bisa kerja di Jepang, tapi berkat bimbingan dari platform ini, saya bisa lolos seleksi. Mulai dari latihan bahasa, persiapan interview, sampai pengurusan visa — semua dibantu."',
+    src: Card7,
   },
   {
-    name: 'Zara',
-    job: 'Script Writer',
-    desc: 'Situs web kampus gratis ini menggunakan pembelajaran yang benar-benar mengubah cara saya belajar. Materi yang disajikan dengan jelas dan interaktif membuat saya lebih mudah memahami konsep-konsep sulit. Saya sangat merekomendasikan kepada siapa pun yang ingin meningkatkan pemahaman mereka dalam berbagai subjek.',
-    src: '/images/Zara.PNG',
+    name: 'Rani Aprilia',
+    job: 'Pekerja Pabrik',
+    country: 'Jepang',
+    desc: '"Programnya lengkap banget! Saya diajarin bahasa, dibantu bikin dokumen, sampai akhirnya kerja di Jepang. Pendampingannya terasa banget, jadi saya nggak pernah merasa sendirian."',
+    src: Card5,
   },
   {
-    name: 'Kyla',
-    job: 'Digital Marketing',
-    desc: 'Platform web kampus gratis ini memberikan pengalaman belajar yang istimewa dengan menyediakan materi terkini, interaktif, dan mudah diakses. Proses belajar pun menjadi lebih menyenangkan dan efektif berkat sumber daya pembelajaran yang melimpah dan fitur kolaboratifnya yang memberikan dukungan maksimal, menjadikan pengalaman mengejar pendidikan online sangat bernilai.',
-    src: '/images/Kyla.PNG',
+    name: 'Yusuf Maulana',
+    job: 'Teknisi Otomotif',
+    country: 'Jepang',
+    desc: '"Setiap tahapan dijelaskan dengan rinci, dari belajar sampai berangkat. Saya dibantu terus dari proses awal sampai benar-benar kerja di Jepang. Platform ini sangat saya rekomendasikan."',
+    src: Card8,
   },
   {
-    name: 'Liza',
-    job: 'Project Management Officer',
-    desc: 'Saya senang dengan kemampuan web kampus gratis ini yang bisa memberikan saya akses kapan saja dan dimana saja saat saya membutuhkan. Jadi, pembelajaran yang saya dapatkan sesuai dengan kebutuhan saya dan sangat fleksibel untuk melakukan aktivitas web kampus gratis ini. Terima kasih kepada tim kampus gratis yang sudah membuat web yang bagus ini.',
-    src: '/images/Liza.PNG',
+    name: 'Sinta Wahyuni',
+    job: 'Asisten Perawat',
+    country: 'Jepang',
+    desc: '"Program ini luar biasa! Saya dilatih bahasa Jepang, diajari cara menghadapi interview, dan semua proses dokumen dibantu. Berkat platform ini saya berhasil kerja di Jepang dengan percaya diri."',
+    src: Card1,
   },
   {
-    name: 'Aldiansyah Yoga',
-    job: 'IT Researcher',
-    desc: 'Fitur-fitur yang tersedia di web ini pun sangat bermanfaat. Saya dapat mengakses materi pembelajaran, mengikuti kelas online, dan berdiskusi dengan teman-teman sekelas dengan mudah. Selain itu, web ini juga menyediakan berbagai sumber daya belajar yang dapat membantu saya untuk memperdalam pemahaman saya terhadap materi yang dipelajari.',
-    src: '/images/testimony-1.png',
+    name: 'Reza Firmansyah',
+    job: 'Quality Control',
+    country: 'Jepang',
+    desc: '"Les bahasa Jepangnya mudah dipahami, pengurusan dokumen jelas dan cepat, dan saya dipandu terus sampai akhirnya visa saya keluar. Sekarang saya sudah kerja di Jepang, terima kasih platform ini!"',
+    src: Card9,
   },
   {
-    name: 'Rio Jelang',
-    job: 'IT Researcher',
-    desc: 'Saya berkesempatan bekerja sama dengan seorang Project Management Officer (PMO) yang luar biasa dalam proyek Kampus Gratis. PMO ini menunjukkan dedikasi dan kegigihan yang luar biasa dalam memastikan kelancaran dan keberhasilan proyek. Bekerja sama dengan PMO yang handal merupakan suatu pengalaman yang sangat berharga. Dedikasi, kegigihan, dan keahlian PMO terbukti mampu membawa proyek menuju kesuksesan. Saya highly recommend PMO ini kepada siapapun yang membutuhkan bantuan dalam mengelola proyek.',
-    src: '/images/Rio.PNG',
+    name: 'Nabila Zahra',
+    job: 'Perawat Lansia',
+    country: 'Jepang',
+    desc: '"Dari nol saya dibimbing. Saya nggak bisa bahasa Jepang sama sekali, tapi lewat program ini saya belajar sampai bisa. Semua proses dokumen dan keberangkatan juga dibantu sampai tuntas."',
+    src: Card2,
   },
   {
-    name: 'Ghyas Irfan',
-    job: 'Project Management Officer',
-    desc: 'Kampus Gratis menjadi platform yang sangat mengedukasi bagi masyarakat. Tidak hanya memberikan pembelajaran mata kuliah yang update namun juga dibimbing oleh mentor profesional.',
-    src: '/images/Ghyas.PNG',
-  },
-  {
-    name: 'Rizki',
-    job: 'Project Management Officer',
-    desc: 'Kampus Gratis menjadi platform yang sangat mengedukasi bagi masyarakat. Tidak hanya memberikan pembelajaran mata kuliah yang update namun juga dibimbing oleh mentor profesional.',
-    src: '/images/Rizki.PNG',
+    name: 'Tia Marlina',
+    job: 'Asisten Rumah Tangga (ART)',
+    country: 'Jepang',
+    desc: '"Saya diajari dari dasar sampai mahir bahasa Jepang. Timnya bantu semua proses, dari bikin CV, interview, sampai visa keluar. Sekarang saya kerja resmi di Jepang dan sangat bersyukur ikut program ini."',
+    src: Card4,
   },
 ];

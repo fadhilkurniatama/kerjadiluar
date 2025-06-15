@@ -3,7 +3,6 @@ import { Swiper as SwiperType } from 'swiper';
 import { ChoiceProgramCard } from '../../../components/landing-page/card-program';
 import { ContentCardProgram } from './constant';
 
-
 const SwiperProgram = () => {
   const [screenWidth, setScreenWidth] = useState(1);
   const swiperRef = useRef<SwiperType>();
@@ -34,7 +33,7 @@ const SwiperProgram = () => {
   return (
     <>
       <div className="sm:flex justify-center items-center lg:w-full relative w-full">
-        <div className="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-4 gap-y-3 justify-center gap-2 mt-6 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-3 gap-y-3 justify-center gap-2 mt-6 items-stretch">
           {ContentCardProgram.map((card, key) => (
             <ChoiceProgramCard key={key} {...card} />
           ))}

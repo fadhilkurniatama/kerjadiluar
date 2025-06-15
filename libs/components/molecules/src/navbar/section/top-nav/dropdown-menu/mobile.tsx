@@ -51,7 +51,8 @@ export const NavbarMobileMenu: FC<TMobileMenuProps> = ({
     >
       <section className="w-full flex justify-between pr-4 py-1.5 mb-4 pl-1">
         <Image
-          src={logo as string}
+          // src={logo as string}
+          src="/images/logo-kerjadiluar-footer.png"
           alt="platform-logo"
           loading="eager"
           width={40}
@@ -101,13 +102,13 @@ export const NavbarMobileMenu: FC<TMobileMenuProps> = ({
                   <>
                     <Disclosure.Button className="flex w-full justify-between bg-transparent p-2 text-left text-sm md:text-base text-black border-b-2 font-bold">
                       <span>{item.name}</span>
-                      <RiArrowUpSLine
+                      {/* <RiArrowUpSLine
                         className={`${
                           !open ? 'rotate-180 transform' : ''
                         } h-5 w-5 text-black`}
-                      />
+                      /> */}
                     </Disclosure.Button>
-                    <Disclosure.Panel className="px-4 pb-2 pt-4 text-base text-gray-500">
+                    {/* <Disclosure.Panel className="px-4 pb-2 pt-4 text-base text-gray-500">
                       {item.submenus.map((submenu, idx) => (
                         <div
                           key={idx}
@@ -122,22 +123,22 @@ export const NavbarMobileMenu: FC<TMobileMenuProps> = ({
                           </Link>
                         </div>
                       ))}
-                    </Disclosure.Panel>
+                    </Disclosure.Panel> */}
                   </>
                 )}
               </Disclosure>
             </div>
           );
         })}
-        <Link
+        {/* <Link
           href="/donasi"
           className="text-base font-bold px-2 py-2 cursor-pointer hover:bg-neutral-50 border-b-2 border-neutral-200"
         >
           Donasi
-        </Link>
+        </Link> */}
       </section>
 
-      {session ? (
+      {/* {session ? (
         <section className=" px-1 py-2">
           <Link
             href="/semua-fitur"
@@ -177,7 +178,7 @@ export const NavbarMobileMenu: FC<TMobileMenuProps> = ({
           </Link>
           {button}
         </section>
-      )}
+      )} */}
     </div>
   );
 };

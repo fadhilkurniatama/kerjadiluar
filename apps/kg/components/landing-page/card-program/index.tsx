@@ -29,7 +29,7 @@ export const ChoiceProgramCard: FC<TChoiceProgramCardProps> = (
       </div>
       <Link
         href={props.link}
-        className="bg-blue-base py-4 px-4 text-white text-base font-semibold flex justify-between items-center hover:bg-blue-base/90 text-[12px]"
+        className="bg-[#43a7ff] py-4 px-4 text-white text-base font-semibold flex justify-between items-center hover:bg-blue-base/90 text-[12px]"
       >
         <div className="text-[13px] md:text-[20px]">
           <p>Telusuri Program</p>

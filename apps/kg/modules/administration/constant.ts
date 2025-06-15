@@ -10,7 +10,7 @@ export const navbarMenu = [
     link: '/studi-ku',
   },
   {
-    name: 'Penugasan',
+    name: 'Penugasannn',
     link: '/penugasan',
   },
   {
@@ -345,7 +345,7 @@ export const kalendarSayaBreadCumbs = [
     link: '/beranda',
   },
   {
-    name: 'Kalender Saya',
+    name: 'Jadwal-Ku',
     link: '/kalender-saya',
   },
 ];

@@ -6,29 +6,59 @@ import Card4 from './assets/program-card-4.jpg';
 
 export const ContentCardProgram: Array<TChoiceProgramCardProps> = [
   {
-    title: 'Kuliah',
-    tag: '6 Program Studi',
+    title: 'Pekerjaan Rumah Tangga',
+    tag: '',
     src: Card1,
-    link: '/rencana-studi',
+    link: '/syarat-prt',
+    descriptions: [
+      'Negara: Hong Kong, Singapura, Taiwan',
+      'Tugas: Membersihkan rumah, memasak, merawat anak/lansia',
+      'Gaji: Rp8-9 juta/bulan',
+      'Benefit: Akomodasi & makan ditanggung',
+    ],
   },
   {
-    title: 'Bootcamp & Pelatihan',
-    tag: 'Sertifikasi Bootcamp',
+    title: 'Perawatan Lansia',
+    tag: '',
     src: Card2,
-    link: '/bootcamp',
+    link: '/perawatan-lansia',
+    descriptions: [
+      'Negara: Jepang, Jerman, Kanada',
+      'Tugas: Merawat lansia, bantu aktivitas sehari-hari',
+      'Gaji: Rp9-15 juta/bulan',
+      'Benefit: Akomodasi & bonus tahunan',
+    ],
   },
   {
-    title: 'Magang',
-    tag: 'Sertifikasi Kerja',
+    title: 'Industri Lainnya',
+    tag: '',
     src: Card3,
-    link: '/magang',
+    link: '/lowongan-lainnya',
+    descriptions: [
+      'Pabrik Makanan Korea Selatan',
+      'Perhotelan (Timur Tengah)',
+      'Konstruksi (Malaysia)',
+    ],
   },
-  {
-    title: 'Kerja Part-Time',
-    tag: '3 Mitra Terhubung (MI, MPI, Barnella)',
-    src: Card4,
-    link: '/partime',
-  },
+
+  // {
+  //   title: 'Paket C (Setara SMA)',
+  //   tag: '6 Program Studi',
+  //   src: Card1,
+  //   link: '/administrasi',
+  // },
+  // {
+  //   title: 'Tes Minat & Bakat',
+  //   tag: 'Sertifikasi Bootcamp',
+  //   src: Card2,
+  //   link: '/tes-minat-bakat',
+  // },
+  // {
+  //   title: 'Tes Kepemimpinan',
+  //   tag: 'Sertifikasi Bootcamp',
+  //   src: Card3,
+  //   link: '/tes-minat-bakat',
+  // },
 ];
 
 export const ITProgram = [

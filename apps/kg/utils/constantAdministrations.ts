@@ -65,7 +65,7 @@ export const publicRoutes = [
 export const assigmentBreadCumbs = [
   {
     name: 'Beranda',
-    link: '/beranda'
+    link: '/beranda',
   },
   {
     name: 'Penugasan',
@@ -76,7 +76,7 @@ export const assigmentBreadCumbs = [
 export const administrationBreadCumbs = [
   {
     name: 'Beranda',
-    link: '/beranda'
+    link: '/beranda',
   },
   {
     name: 'Administrasi',
@@ -86,10 +86,10 @@ export const administrationBreadCumbs = [
 export const discussionRoomBreadCumbs = [
   {
     name: 'Beranda',
-    link: '/beranda'
+    link: '/beranda',
   },
   {
-    name: 'Ruang Diskusi',
+    name: 'Forum Diskusi',
     link: '/ruang-diskusi',
   },
 ];
@@ -134,7 +134,7 @@ export const studyProgramBreadcumbs = [
 export const studyContractBreadCumbs = [
   {
     name: 'Beranda',
-    link: '/beranda'
+    link: '/beranda',
   },
   {
     name: 'Fakultas',
@@ -153,7 +153,7 @@ export const studyContractBreadCumbs = [
 export const courseBreadCumbs = [
   {
     name: 'Beranda',
-    link: '/beranda'
+    link: '/beranda',
   },
   {
     name: 'Studi-Ku',
@@ -168,7 +168,7 @@ export const courseBreadCumbs = [
 export const modulCourseBreadCumbs = [
   {
     name: 'Beranda',
-    link: '/beranda'
+    link: '/beranda',
   },
   {
     name: 'Studi-Ku',
@@ -187,7 +187,7 @@ export const modulCourseBreadCumbs = [
 export const quizBreadCumbs = [
   {
     name: 'Beranda',
-    link: '/beranda'
+    link: '/beranda',
   },
   {
     name: 'Studi-Ku',
@@ -206,7 +206,7 @@ export const quizBreadCumbs = [
 export const modulBreadCumbs = [
   {
     name: 'Beranda',
-    link: '/beranda'
+    link: '/beranda',
   },
 ];
 
@@ -228,7 +228,7 @@ export const tugasBreadCumbs = [
 export const contentModulBreadCumbs = [
   {
     name: 'Beranda',
-    link: '/beranda'
+    link: '/beranda',
   },
   {
     name: 'Studi-Ku',
@@ -266,7 +266,7 @@ export const studyProgramBreadCumbs = [
 export const contractStudyBreadCumbs = [
   {
     name: 'Beranda',
-    link: '/beranda'
+    link: '/beranda',
   },
   {
     name: 'Fakultas',
@@ -285,7 +285,7 @@ export const contractStudyBreadCumbs = [
 export const scoreBreadCumbs = [
   {
     name: 'Beranda',
-    link: '/beranda'
+    link: '/beranda',
   },
   {
     name: 'Nilai & Sertfikat',
@@ -295,7 +295,7 @@ export const scoreBreadCumbs = [
 export const dashboardBreadCumbs = [
   {
     name: 'Beranda',
-    link: '/beranda'
+    link: '/beranda',
   },
   {
     name: 'Beranda',
@@ -305,7 +305,7 @@ export const dashboardBreadCumbs = [
 export const leaderBoardBreadCumbs = [
   {
     name: 'Beranda',
-    link: '/beranda'
+    link: '/beranda',
   },
   {
     name: 'Beranda',
@@ -319,7 +319,7 @@ export const leaderBoardBreadCumbs = [
 export const acaraKampusBreadCumbs = [
   {
     name: 'Beranda',
-    link: '/beranda'
+    link: '/beranda',
   },
   {
     name: 'Acara Kampus',
@@ -329,7 +329,7 @@ export const acaraKampusBreadCumbs = [
 export const drillSimulation = [
   {
     name: 'Beranda',
-    link: '/beranda'
+    link: '/beranda',
   },
   {
     name: 'Simulasi, Drill & Assessment',
@@ -339,7 +339,7 @@ export const drillSimulation = [
 export const allFeatures = [
   {
     name: 'Beranda',
-    link: '/beranda'
+    link: '/beranda',
   },
   {
     name: 'Semua Fitur',
@@ -350,7 +350,7 @@ export const allFeatures = [
 export const rescheduleSimulationBreadCumbs = [
   {
     name: 'Beranda',
-    link: '/beranda'
+    link: '/beranda',
   },
   {
     name: 'Simulasi, Drill & Assessment',
@@ -857,7 +857,7 @@ export const optionCollegeFeesPaid = [
 export const guideBookBreadCumbs = [
   {
     name: 'Beranda',
-    link: '/beranda'
+    link: '/beranda',
   },
   {
     name: 'Panduan',
@@ -871,7 +871,7 @@ export const guideBookBreadCumbs = [
 export const guideVideoBreadCumbs = [
   {
     name: 'Beranda',
-    link: '/beranda'
+    link: '/beranda',
   },
   {
     name: 'Panduan',
@@ -886,7 +886,7 @@ export const guideVideoBreadCumbs = [
 export const guideRegistrationBreadCumbs = [
   {
     name: 'Beranda',
-    link: '/beranda'
+    link: '/beranda',
   },
   {
     name: 'Panduan',
@@ -905,7 +905,7 @@ export const guideRegistrationBreadCumbs = [
 export const guideRegistrationVideo = [
   {
     name: 'Beranda',
-    link: '/beranda'
+    link: '/beranda',
   },
   {
     name: 'Panduan',

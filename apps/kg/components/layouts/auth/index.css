@@ -3,7 +3,7 @@
 }
 
 .swiper-pagination-bullet-active {
-  @apply w-12 bg-primary-500 h-3  transition-all rounded-full !important;
+  @apply w-12 bg-[#43a7ff] h-3  transition-all rounded-full !important;
 }
 
 .swiper-pagination {

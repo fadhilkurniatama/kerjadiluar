@@ -29,11 +29,11 @@ export default function BootcampSection() {
     <section className="w-full px-12 2xl:px-0 max-w-[1440px] mx-auto">
       <div className="space-y-8" id="bootcamp">
         <div className="">
-          <h2 className="text-3xl font-bold text-blue-base text-center mt-16">
-            Daftar Bootcamp
+          <h2 className="text-3xl font-bold text-black text-center mt-16">
+            Daftar Pelatihan Berbasis Kompetensi
           </h2>
           <p className="text-lg text-gray-500 text-center mt-2">
-            Temukan bootcamp yang sesuai dengan minat dan kebutuhan Anda.
+            Temukan pelatihan yang sesuai dengan minat dan kebutuhan Anda.
           </p>
         </div>
         {/* {topicData.data.topics ? (
@@ -74,7 +74,7 @@ export default function BootcampSection() {
           </div>
         )} */}
         {filteredData.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-3 mb-12">
             {filteredData.map((subject: TSubject, index: number) => (
               <CardBootcamp key={index} {...subject} />
             ))}

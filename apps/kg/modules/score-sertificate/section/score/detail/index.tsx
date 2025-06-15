@@ -36,7 +36,7 @@ export default function DetailScoreModule() {
           </div>
           <div className="border rounded-lg shadow overflow-auto dark:border-white dark:shadow-gray-900">
             <table className="min-w-full divide-y divide-neutral-400">
-              <thead className="bg-primary-500">
+              <thead className="bg-[#43a7ff]">
                 <tr className="divide-x divide-neutral-300">
                   <th
                     scope="col"
@@ -82,7 +82,7 @@ export default function DetailScoreModule() {
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-neutral-200 text-center text-primary-600 font-bold">
+              <tbody className="divide-y divide-neutral-200 text-center text-black font-bold">
                 {sessionData &&
                   sessionData?.map((item) => (
                     <>
@@ -126,7 +126,7 @@ export default function DetailScoreModule() {
           </div>
           <div className="mt-8">
             <button
-              className="bg-primary-500 text-white px-4 py-2 rounded-lg flex items-center gap-2"
+              className="bg-[#43a7ff] text-white px-4 py-2 rounded-lg flex items-center gap-2"
               onClick={() => router.push('/nilai-dan-sertifikat')}
             >
               <FaArrowLeftLong className="inline-block" />

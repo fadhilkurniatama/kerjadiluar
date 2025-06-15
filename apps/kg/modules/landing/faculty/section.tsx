@@ -5,12 +5,20 @@ import { useRouter } from 'next/navigation';
 import { FC, useEffect, useState } from 'react';
 import { ChoiceFacultyCard } from '../../../components/landing-page/card-faculty';
 import { ContentCardFaculty } from './constant';
+import Link from 'next/link';
 
 const FacultySection: FC = () => {
   const facultyCard = ContentCardFaculty;
   const router = useRouter();
 
   const [screenWidth, setScreenWidth] = useState(1);
+  const [selectedLang, setSelectedLang] = useState<'jepang' | 'korea'>(
+    'jepang'
+  );
+
+  const facultyContent = ContentCardFaculty[selectedLang];
+  const facultyCards = facultyContent.cards;
+  const mainDescription = facultyContent.descriptionMain;
 
   useEffect(() => {
     const handleResize = () => {
@@ -34,64 +42,58 @@ const FacultySection: FC = () => {
     };
   }, []);
   return (
-    <section className="lg:flex flex-col gap-y-[20px] px-8 2xl:px-0 py-5 mx-auto max-w-[1440px] relative w-full">
-      <div className="flex gap-12 items-center flex-col lg:flex-row">
-        <div className="rounded-lg overflow-hidden flex-shrink-0">
-          <Image
-            src={'/images/Poster KG update 2025.png'}
-            width={360}
-            height={360}
-            alt={'Banner Risma'}
-            className="object-cover rounded-xl overflow-hidden"
-          />
+    <section className="px-6 md:px-14 lg:px-16">
+      <div className="w-full max-w-[1440px] mx-auto mt-10">
+        {/* Title */}
+        <h1 className="font-bold text-3xl text-red-base text-center">
+          PROGRAM BAHASA
+        </h1>
+        <p className="text-black font-semibold md:text-2xl mb-5 text-center">
+          Program Khusus untuk Kamu yang Lebih Cakap
+        </p>
+
+        {/* Pilihan Bahasa */}
+        <div className="flex gap-2 justify-center mb-4">
+          <button
+            onClick={() => setSelectedLang('jepang')}
+            className={`rounded-3xl px-6 py-2 text-white ${
+              selectedLang === 'jepang'
+                ? 'bg-red-base'
+                : 'bg-neutral-300 text-black'
+            }`}
+          >
+            Bahasa Jepang
+          </button>
+          {/* <button
+              onClick={() => setSelectedLang('korea')}
+              className={`rounded-md px-6 py-2 text-white border-2 ${
+                selectedLang === 'korea'
+                  ? 'bg-red-base'
+                  : 'bg-neutral-300 text-black'
+              }`}
+            >
+              Bahasa Korea
+            </button> */}
         </div>
-        <div className="w-full">
-          <h1 className="absolute z-40 text-black font-[700] text-[36px]">
-            Pilihan Fakultas
-          </h1>
-          <div className="flex absolute z-0 mt-4">
-            <Image
-              src="/images/faculty-bg-text.svg"
-              alt={'card-landing'}
-              width={0}
-              height={43}
-              loading={'lazy'}
-              priority={false}
-              className="object-cover w-auto"
-            />
-          </div>
-          <p className="mt-16 font-semibold tracking-normal text-xl mb-4">
-            Tersedia 3 Fakultas Unggulan Kampus Gratis{' '}
-          </p>
-          <div className="flex flex-col lg:flex-row gap-y-5 lg:gap-x-5 lg:gap-y-0 justify-between">
-            {facultyCard ? (
-              facultyCard.map((card, key) => (
-                <ChoiceFacultyCard key={key} {...card} />
-              ))
-            ) : (
-              <div className="flex justify-center items-center w-full h-[300px]">
-                <p className="text-neutral-500 font-medium text-[14px]">
-                  Tidak ada fakultas
-                </p>
-              </div>
-            )}
-          </div>
+
+        {/* Deskripsi Dinamis */}
+        <p className="text-black pt-4 mb-8 text-lg text-center">
+          {mainDescription}
+        </p>
+
+        {/* Card List */}
+        <div className="flex flex-col lg:flex-row gap-y-5 lg:gap-x-5 lg:gap-y-0 justify-between">
+          {facultyCards?.length ? (
+            facultyCards.map((card, key) => (
+              <ChoiceFacultyCard key={key} {...card} />
+            ))
+          ) : (
+            <div className="text-center w-full text-neutral-500">
+              Tidak ada program yang tersedia.
+            </div>
+          )}
         </div>
       </div>
-      {/* <div className="justify-center flex md:justify-start">
-        <Link
-          href="/auth/register"
-          className="text-white flex justify-center items-center bg-green-600 py-3 px-8 text-lg rounded-lg font-semibold border border-green-200 text-green-50 hover:bg-green-600/80 transition"
-        >
-          Daftar Kuliah <FaArrowRight className="ml-2" />
-        </Link>
-        <Link
-          href="/auth/register"
-          className="flex justify-center items-center bg-transparent py-3 px-8 text-lg rounded-lg font-semibold ml-4 border border-neutral-800 hover:bg-neutral-100/10 transition"
-        >
-          Daftar Bootcamp
-        </Link>
-      </div> */}
     </section>
   );
 };

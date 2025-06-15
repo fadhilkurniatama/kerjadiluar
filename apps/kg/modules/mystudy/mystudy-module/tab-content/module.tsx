@@ -86,7 +86,7 @@ export const TabContentMyStudySection = (data: TMyStudyv2Response) => {
                           </>
                         )}
                         <div className="w-full text-sm font-semibold rounded-md flex items-center gap-2">
-                          <div className="bg-primary-100 text-primary-500 rounded-2xl p-3">
+                          <div className="bg-primary-100 text-[#43a7ff] rounded-2xl p-3">
                             <FaFolderOpen />
                           </div>
                           {subject.session_count} Pertemuan
@@ -141,7 +141,7 @@ export const TabContentMyStudySection = (data: TMyStudyv2Response) => {
                           </div>
                         </div>
                         <Link
-                          className="text-white bg-primary-500 text-sm font-semibold flex items-center gap-1 px-4 py-2 rounded-lg mt-2"
+                          className="text-white bg-[#43a7ff] text-sm font-semibold flex items-center gap-1 px-4 py-2 rounded-lg mt-2"
                           href={`/studi-ku/${subject.id}`}
                         >
                           Lanjut Belajar

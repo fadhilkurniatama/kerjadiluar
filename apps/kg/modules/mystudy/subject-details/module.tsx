@@ -5,14 +5,24 @@ import { StudiKuBreadCumbs } from 'apps/kg/utils/constantStudiKu';
 import Image from 'next/image';
 import { useParams } from 'next/navigation';
 import { FC, ReactElement, useEffect, useState } from 'react';
-import { FaBookOpen, FaCalendarCheck, FaClipboardCheck, FaComments, FaSort, FaStar } from 'react-icons/fa';
+import {
+  FaBookOpen,
+  FaCalendarCheck,
+  FaClipboardCheck,
+  FaComments,
+  FaSort,
+  FaStar,
+} from 'react-icons/fa';
 import { MdArrowDropDown } from 'react-icons/md';
 import YouTube from 'react-youtube';
 import { useGetSubjectDetailsById } from '../../../hooks/mystudy/subject-detail/hook';
 import { TDataSession } from '../../../types/subjectDetails';
 import { SessionSection } from './session';
 
-const TipItem: FC<{ icon: React.ReactNode; text: string }> = ({ icon, text }) => (
+const TipItem: FC<{ icon: React.ReactNode; text: string }> = ({
+  icon,
+  text,
+}) => (
   <li className="flex items-start mb-4 last:mb-0">
     <span className="text-primary-500 mr-3 mt-1">{icon}</span>
     <span>{text}</span>
@@ -24,26 +34,28 @@ const TipsAndTutorials: FC = () => {
     <div className="flex flex-col mb-5">
       <div className="bg-white rounded-lg shadow-lg">
         <div className="p-6">
-          <h4 className="font-bold text-xl mb-4 text-primary-500">Tips dan Tutorial Penggunaan Platform:</h4>
+          <h4 className="font-bold text-xl mb-4 text-[#43a7ff]">
+            Tips dan Tutorial Penggunaan Platform:
+          </h4>
           <ul className="space-y-3">
-            <TipItem 
-              icon={<FaBookOpen size={18} />} 
+            <TipItem
+              icon={<FaBookOpen size={18} />}
               text="Klik pada setiap sesi / pertemuan untuk melihat detail materi"
             />
-            <TipItem 
-              icon={<FaClipboardCheck size={18} />} 
+            <TipItem
+              icon={<FaClipboardCheck size={18} />}
               text="Selesaikan modul, kuis dan tugas untuk meningkatkan progress belajar"
             />
-            <TipItem 
-              icon={<FaComments size={18} />} 
+            <TipItem
+              icon={<FaComments size={18} />}
               text="Gunakan fitur diskusi untuk bertanya atau berbagi wawasan dan meningkatkan point kamu di papan skor / leaderboard"
             />
-            <TipItem 
-              icon={<FaStar size={18} />} 
+            <TipItem
+              icon={<FaStar size={18} />}
               text="Jangan lupa untuk menilai pengajar untuk meningkatkan kualitas pembelajaran di Kampus Gratis"
             />
-            <TipItem 
-              icon={<FaCalendarCheck size={18} />} 
+            <TipItem
+              icon={<FaCalendarCheck size={18} />}
               text="Absensi kamu akan dihitung berdasarkan progress belajar yang telah selesai"
             />
             <TipItem
@@ -139,7 +151,7 @@ export const SubjectDetailsModule: FC = (): ReactElement => {
                   onClick={() =>
                     isOpen == '' ? setIsOpen(`pendahuluan`) : setIsOpen('')
                   }
-                  className={`px-[30px] py-[14px] bg-primary-500 text-white flex justify-between items-center rounded-lg text-black cursor-pointer w-full`}
+                  className={`px-[30px] py-[14px] bg-[#43a7ff] text-white flex justify-between items-center rounded-lg text-black cursor-pointer w-full`}
                 >
                   <p className="text-lg font-medium">Pendahuluan</p>
                   <MdArrowDropDown
@@ -160,10 +172,10 @@ export const SubjectDetailsModule: FC = (): ReactElement => {
             </div>
           )}
           <div className="flex justify-between items-center">
-            <h4 className="text-lg font-bold text-primary-500">
+            <h4 className="text-lg font-bold text-[#43a7ff]">
               Pertemuan Studi:
             </h4>
-            <p className="text-lg font-medium text-primary-500">
+            <p className="text-lg font-medium text-[#43a7ff]">
               {dataSessions?.length} Pertemuan
             </p>
           </div>

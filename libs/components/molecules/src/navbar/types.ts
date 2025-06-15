@@ -43,11 +43,11 @@ export type TNavbarProps = {
   topNavLinks?: { name: string; href: string }[];
   mobileMenuItems: Array<{
     name: string;
-    submenus: Array<{
-      name: string;
-      link: string;
-      icon: ReactNode;
-    }>;
+    // submenus: Array<{
+    //   name: string;
+    //   link: string;
+    //   icon: ReactNode;
+    // }>;
   }>;
   // avatar?: string;
   userData?: {

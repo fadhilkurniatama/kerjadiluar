@@ -1,72 +1,72 @@
 export type Progress = {
-  id?: string
-  student_id?: string
-  module_id: any
-  quiz_id?: string
-  session_id?: string
-  subject_id?: string
-  status?: string
-  type?: string
-  score: any
-  is_late?: boolean
-  timestamp_taken?: string
-  timestamp_scored: any
-  timestamp_submitted: any
-  deadline: any
-}
+  id?: string;
+  student_id?: string;
+  module_id: any;
+  quiz_id?: string;
+  session_id?: string;
+  subject_id?: string;
+  status?: string;
+  type?: string;
+  score: any;
+  is_late?: boolean;
+  timestamp_taken?: string;
+  timestamp_scored: any;
+  timestamp_submitted: any;
+  deadline: any;
+};
 
 export type TQuizItem = {
-  id: string
-  type: string
-  title: string
-  session_id: string
-  module_id: any
-  start_date: any
-  end_date: any
-  duration: number
-  progress: Progress
-}
+  id: string;
+  type: string;
+  title: string;
+  session_id: string;
+  module_id: any;
+  start_date: any;
+  end_date: any;
+  duration: number;
+  progress: Progress;
+};
 
 export type TQuizDetailItem = {
-  subject_id: string
-  subject_name: string
-  session_id: string
-  session_no: number
-  session_type: string
-}
+  subject_id: string;
+  subject_name: string;
+  session_id: string;
+  session_no: number;
+  session_type: string;
+};
 
 export type TQuizData = {
-  detail: TQuizDetailItem
-  quizzes: TQuizItem[]
-}
+  detail: TQuizDetailItem;
+  quizzes: TQuizItem[];
+};
 
-export type TQuizResponse = TMetaResponseSingle<TQuizData>
+export type TQuizResponse = TMetaResponseSingle<TQuizData>;
 
 export interface TQuizDescSubject {
-  id: string
-  name: string
+  id: string;
+  name: string;
 }
 
 export interface TQuizDescSession {
-  id: string
-  session_no: number
-  session_type: string
+  id: string;
+  session_no: number;
+  session_type: string;
 }
 
 export interface TQuizDescItem {
-  id: string
-  title: string
-  duration: number
-  question_point: string
-  total_questions: number
-  remaining_attempts: number
-  last_score: string
+  id: string;
+  title: string;
+  duration: number;
+  question_point: string;
+  total_questions: number;
+  remaining_attempts: number;
+  last_score: string;
 }
 
 export interface TQuizDescData {
-  subject: TQuizDescSubject
-  session: TQuizDescSession
-  quiz: TQuizDescItem
+  subject: TQuizDescSubject;
+  session: TQuizDescSession;
+  quiz: TQuizDescItem;
 }
 
 export type TQuizDescResponse = TMetaResponseSingle<TQuizDescData>;
@@ -148,6 +148,18 @@ export type TQuizHistoryData = {
   timestamp_taken: string;
   score: number;
   correct: number;
+  wrong: number;
+  status: string;
+  total_question: number;
+  time_elapsed: number;
+};
+
+export type TQuizHistoryData2 = {
+  id: string;
+  index: number;
+  timestamp_taken: string;
+  score: number;
+  right: number;
   wrong: number;
   status: string;
   total_question: number;

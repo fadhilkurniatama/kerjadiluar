@@ -29,7 +29,7 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
       name: 'Beranda',
       link: '/beranda',
     },
-    { name: 'Sekilas Ilmu', link: '/sekilas-ilmu' },
+    { name: 'Tahukah kamu', link: '/sekilas-ilmu' },
     {
       name: 'Detail',
       link: `/sekilas-ilmu/${_slug}`,
@@ -105,9 +105,9 @@ export const DetailSekilasIlmuModule: FC<any> = ({ slug }): ReactElement => {
                 </div>
               </section>
               <section className="col-span-3 lg:col-span-1 mt-6">
-                <h1 className="font-bold">Lainnya dari Sekilas Ilmu</h1>
-                <span className="h-[4px] w-24 bg-blue-base block rounded-md mb-2"></span>
-                <div className="h-[400px] overflow-auto scrollbar-thin scrollbar-thumb-blue-base scrollbar-thumb-rounded-lg">
+                <h1 className="font-bold">Lainnya dari Tahukah Kamu</h1>
+                <span className="h-[4px] w-24 bg-[#43a7ff] block rounded-md mb-2"></span>
+                <div className="h-[400px] overflow-auto scrollbar-thin scrollbar-thumb-[#43a7ff] scrollbar-thumb-rounded-lg">
                   {relatedArticles ? (
                     relatedArticles?.map((article: any) => {
                       return (

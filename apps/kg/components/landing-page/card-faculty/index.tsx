@@ -2,6 +2,8 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { FC, ReactElement } from 'react';
 import { TChoiceFacultyCardProps } from './types';
+import Link from 'next/link';
+import { AlarmClock } from 'lucide-react';
 
 export const ChoiceFacultyCard: FC<TChoiceFacultyCardProps> = (
   props
@@ -9,15 +11,18 @@ export const ChoiceFacultyCard: FC<TChoiceFacultyCardProps> = (
   const router = useRouter();
 
   const majorsOpen = [
-    'Pembiayaan dan Optimalisasi Bisnis',
-    'Desain Digital',
-    'Teknologi BlockChain, AI & Data Science',
+    'Jepang',
+    'Kimia',
+    'Fisika',
+    'Ekonomi',
+    'Geografi',
+    'Sosiologi',
   ];
 
   return (
     <section
-      className="flex flex-col border border-neutral-100 shadow-md w-full rounded-lg h-auto bg-white pb-4 overflow-hidden cursor-pointer hover:bg-neutral-100 transition"
-      onClick={() => router.push('/rencana-studi')}
+      className="flex flex-col border border-neutral-100 shadow-md w-full rounded-lg h-auto bg-white pb-4 overflow-hidden hover:bg-neutral-100 transition"
+      // onClick={() => router.push('/rencana-studi')}
     >
       <Image
         src={props.src}
@@ -32,12 +37,96 @@ export const ChoiceFacultyCard: FC<TChoiceFacultyCardProps> = (
           height: '208px',
         }}
       />
-      <div className="flex flex-col justify-between h-full pb-0 gap-4">
+
+      {/* Konten */}
+      <div className="flex flex-col p-[17px] gap-4">
+        <div>
+          <h1 className="text-red-base font-extrabold text-xl flex gap-2 items-center">
+            <props.icon className="w-6 h-6" />
+            {props.title}
+          </h1>
+          {props.subtitle && (
+            <p className="text-sm text-neutral-600 font-semibold mt-1">
+              {props.subtitle}
+            </p>
+          )}
+        </div>
+
+        {/* Deskripsi */}
+        {props.description && (
+          <p className="text-sm text-neutral-700 leading-relaxed">
+            {props.description}
+          </p>
+        )}
+
+        {/* Keunggulan */}
+        {props.highlights && (
+          <>
+            <span className="font-semibold text-sm">📌 Keunggulan Program</span>
+            <ul className="list-disc list-inside space-y-2 text-sm text-neutral-700 mb-4">
+              {props.highlights.map((point, idx) => (
+                <li key={idx}>{point}</li>
+              ))}
+            </ul>
+          </>
+        )}
+
+        {/* Target Peserta */}
+        {props.target && (
+          <div className="text-sm mt-2 ">
+            <span className="font-semibold ">🎯 Target Peserta</span>
+            <p className="text-neutral-700 mt-2">{props.target}</p>
+          </div>
+        )}
+
+        <div className="flex flex-col items-center justify-center mt-4">
+          {/* Teks ikon jam di atas tombol */}
+          <p className="inline-flex items-center text-sm font-semibold text-red-base">
+            <AlarmClock className="w-4 h-4 mr-2" />
+            Persiapan JLPT-mu dari sekarang!
+          </p>
+
+          {/* Buttons */}
+          <div className="flex flex-col sm:flex-row gap-2 mt-4 justify-center items-center text-center">
+            {props.ctaLabel1 && (
+              <Link
+                href="" // Daftar Sekarang
+                className="bg-red-base text-white text-sm font-semibold py-2 px-4 rounded-lg hover:bg-crimson-base transition-all text-center"
+              >
+                {props.ctaLabel1}
+              </Link>
+            )}
+            {props.ctaLabel2 && (
+              <Link
+                href="" // Konsultasi Gratis
+                className="text-red-base border border-red-base text-sm font-semibold py-2 px-4 rounded-lg hover:bg-crimson-base hover:text-white text-center transition-all"
+              >
+                {props.ctaLabel2}
+              </Link>
+            )}
+          </div>
+        </div>
+
+        {/* <div className="flex flex-col sm:flex-row gap-2 mt-4">
+          {props.ctaLabel1 && (
+            <button className="bg-red-base text-white text-sm font-semibold py-2 px-4 rounded-lg">
+              {props.ctaLabel1}
+            </button>
+          )}
+          {props.ctaLabel2 && (
+            <button className="text-red-base border border-red-base text-sm font-semibold py-2 px-4 rounded-lg">
+              {props.ctaLabel2}
+            </button>
+          )}
+        </div> */}
+      </div>
+
+      {/* <div className="flex flex-col justify-between h-full pb-0 gap-4">
         <div className="flex flex-col p-[17px]">
           <div className="">
             <h1 className="text-blue-base font-extrabold text-xl flex gap-2 items-center">
               <props.icon className="w-6 h-6" />
-              Fakultas {props.title}
+              {props.title}
             </h1>
           </div>
           <ol className="list-decimal ml-6 mt-2 font-semibold">
@@ -63,7 +152,7 @@ export const ChoiceFacultyCard: FC<TChoiceFacultyCardProps> = (
             )}
           </ol>
         </div>
-        {props.title !== 'Bisnis' ? (
+        {props.title !== 'Ilmu Pengetahuan Alam (IPA)' ? (
           <div className="bg-blue-100 text-blue-base w-full font-bold text-sm p-4">
             Fakultas ini membutuhkan Komputer
           </div>
@@ -72,7 +161,7 @@ export const ChoiceFacultyCard: FC<TChoiceFacultyCardProps> = (
             Fakultas ini cukup menggunakan HP
           </div>
         )}
-      </div>
+      </div> */}
     </section>
   );
 };

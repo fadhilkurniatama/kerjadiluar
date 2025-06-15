@@ -70,14 +70,14 @@ export const PopUpSubmit: FC<TMyModal> = ({
                     <button
                       type="button"
                       onClick={closeModal}
-                      className="w-[250px] text-primary-500 px-5 py-2 bg-white rounded-lg border-2 border-primary-500 border-solid"
+                      className="w-[250px] text-[#43a7ff] px-5 py-2 bg-white rounded-lg border-2 border-primary-500 border-solid"
                     >
                       Batal
                     </button>
                     <button
                       type="button"
                       onClick={handleClickSubmit}
-                      className="w-[250px] text-white px-5 py-2 bg-primary-500 rounded-lg border-2 border-transparent border-solid"
+                      className="w-[250px] text-white px-5 py-2 bg-[#43a7ff] rounded-lg border-2 border-transparent border-solid"
                     >
                       Yakin
                     </button>

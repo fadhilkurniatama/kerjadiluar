@@ -31,14 +31,14 @@ export const FooterIcons: FC = (): ReactElement => {
         target="_blank"
         href="https://play.google.com/store/apps/details?id=id.kampusgratis.app"
       >
-        <Image
+        {/* <Image
           src={gplay}
           alt="goolePlay-view"
           className=" w-[160px] -m-2"
           height={100}
           width={100}
           loading="eager"
-        />
+        /> */}
       </Link>
     </div>
   );

@@ -57,7 +57,7 @@ export default function CardList({
         <div className="flex items-center gap-2 text-gray-500 ">
           <Link
             href={href}
-            className="text-blue-base hover:underline hover:cursor-pointer"
+            className="text-red-base hover:underline hover:cursor-pointer"
           >
             {link}
           </Link>

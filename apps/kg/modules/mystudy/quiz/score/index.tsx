@@ -157,7 +157,7 @@ export const QuizScoreModule = (): ReactElement => {
                           >
                             <button
                               type="button"
-                              className="bg-primary-500 border-2 border-primary-500 text-white hover:bg-primary-600  w-full h-12 rounded-md shadow-sm font-bold  transition-colors ease-out duration-300"
+                              className="bg-[#43a7ff] border-2 border-primary-500 text-white hover:bg-primary-600  w-full h-12 rounded-md shadow-sm font-bold  transition-colors ease-out duration-300"
                             >
                               Coba Kembali (Sisa{' '}
                               {dataQuizScores?.remaining_attempt})

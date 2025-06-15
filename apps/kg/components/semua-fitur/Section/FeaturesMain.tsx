@@ -13,8 +13,8 @@ const Features: FC = (): ReactElement => {
   const getSemuafitur = useRecoilValue(filterSemuaFitur);
 
   return (
-    <section className="dark:bg-[#222529] w-full max-w-[1440px] mx-auto pb-10 relative">
-      <div className="bg-[#106FA4] w-full max-w-[1440px] h-[300px] absolute"></div>
+    <section className="dark:bg-[#f5ece0] w-full max-w-[1440px] mx-auto pb-10 relative">
+      <div className="bg-[#43a7ff] w-full max-w-[1440px] h-[300px] absolute"></div>
 
       <div className="flex absolute z-0 top-0 left-0 lg:top-30">
         <Image

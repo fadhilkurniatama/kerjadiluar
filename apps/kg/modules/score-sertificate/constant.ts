@@ -4,7 +4,7 @@ export const scoreBreadCumbs = [
     link: '/beranda',
   },
   {
-    name: 'Nilai & Sertfikat',
+    name: 'Nilai & Rapot',
     link: '/nilai-dan-sertifikat',
   },
 ];
@@ -15,7 +15,7 @@ export const detailScoreBreadCumbs = [
     link: '/beranda',
   },
   {
-    name: 'Nilai & Sertfikat',
+    name: 'Nilai & Rapot',
     link: '/nilai-dan-sertifikat',
   },
   {

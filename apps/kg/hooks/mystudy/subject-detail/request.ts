@@ -1,6 +1,6 @@
 // import { STUDI_KU_SUBJECTS_v2 } from '@kampus-gratis/utils';
+import { TSubjectSessionsResponse } from '@kampus-gratis/apps/kg/types/subjectDetails';
 import { api } from '../../../config/api/apiConfig';
-import { TSubjectSessionsResponse } from '../../../types/subjectDetails';
 
 export const subjectDetailsGetRequest = async (
   subject_id: string | number

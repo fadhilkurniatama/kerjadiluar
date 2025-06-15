@@ -67,7 +67,7 @@ export const ScoreModule: FC = (): ReactElement => {
                   router.push(`${pathName}?tab=sertifikat`);
                 }}
               >
-                Sertifikat
+                Rapot
               </Tab>
             </Tab.List>
             <Tab.Panels>

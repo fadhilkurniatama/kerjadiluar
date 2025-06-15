@@ -28,7 +28,7 @@ export const PopupProfil: FC<PopupProfilProps> = ({
           : props.author?.discussion_likes
       }`,
       colorBg: 'bg-[#CDF5FA]',
-      colorText: 'text-[#106FA4]',
+      colorText: 'text-[#43a7ff]',
     },
     {
       src: Chat,

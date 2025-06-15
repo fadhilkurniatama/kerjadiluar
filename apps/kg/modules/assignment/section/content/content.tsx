@@ -44,9 +44,9 @@ export const ContentSection: FC = (): ReactElement => {
                   className={`inline-block p-4 ${
                     query.get('tab') === 'semua-tugas' ||
                     query.get('tab') === null
-                      ? 'text-[#0B568D] border-[#0B568D] dark:text-[#0B568D] dark:border-[#0B568D] border-b-2'
+                      ? 'text-[#43a7ff] border-[#43a7ff] dark:text-[#43a7ff] dark:border-[#43a7ff] border-b-2'
                       : ''
-                  }     rounded-t-lg active hover:border-gray-300 dark:hover:text-gray-300 dark:text-[#0B568D]  `}
+                  }     rounded-t-lg active hover:border-gray-300 dark:hover:text-gray-300 dark:text-[#43a7ff]  `}
                   aria-current="page"
                   onClick={() => setactive('semua-tugas')}
                 >
@@ -58,9 +58,9 @@ export const ContentSection: FC = (): ReactElement => {
                   href={'/penugasan?tab=ditugaskan'}
                   className={`inline-block p-4 ${
                     query.get('tab') === 'ditugaskan'
-                      ? 'text-[#0B568D] border-[#0B568D] dark:text-[#0B568D] dark:border-[#0B568D] border-b-2'
+                      ? 'text-[#43a7ff] border-[#43a7ff] dark:text-[#43a7ff] dark:border-[#43a7ff] border-b-2'
                       : ''
-                  }     rounded-t-lg active hover:border-gray-300 dark:hover:text-gray-300  dark:text-[#0B568D] `}
+                  }     rounded-t-lg active hover:border-gray-300 dark:hover:text-gray-300  dark:text-[#43a7ff] `}
                   aria-current="page"
                   onClick={() => setactive('ONGOING')}
                 >
@@ -72,9 +72,9 @@ export const ContentSection: FC = (): ReactElement => {
                   href={'/penugasan?tab=terlambat'}
                   className={`inline-block p-4 ${
                     query.get('tab') === 'terlambat'
-                      ? 'text-[#0B568D] border-[#0B568D] dark:text-[#0B568D] dark:border-[#0B568D] border-b-2'
+                      ? 'text-[#43a7ff] border-[#43a7ff] dark:text-[#43a7ff] dark:border-[#43a7ff] border-b-2'
                       : ''
-                  }     rounded-t-lg active hover:border-gray-300 dark:hover:text-gray-300 dark:text-[#0B568D]  `}
+                  }     rounded-t-lg active hover:border-gray-300 dark:hover:text-gray-300 dark:text-[#43a7ff]  `}
                   aria-current="page"
                   onClick={() => setactive('LATE')}
                 >
@@ -86,9 +86,9 @@ export const ContentSection: FC = (): ReactElement => {
                   href={'/penugasan?tab=sedang-dinilai'}
                   className={`inline-block p-4 ${
                     query.get('tab') === 'sedang-dinilai'
-                      ? 'text-[#0B568D] border-[#0B568D] dark:text-[#0B568D] dark:border-[#0B568D] border-b-2'
+                      ? 'text-[#43a7ff] border-[#43a7ff] dark:text-[#43a7ff] dark:border-[#43a7ff] border-b-2'
                       : ''
-                  }     rounded-t-lg active hover:border-gray-300 dark:hover:text-gray-300 dark:text-[#0B568D] `}
+                  }     rounded-t-lg active hover:border-gray-300 dark:hover:text-gray-300 dark:text-[#43a7ff] `}
                   aria-current="page"
                   onClick={() => setactive('GRADING')}
                 >
@@ -100,9 +100,9 @@ export const ContentSection: FC = (): ReactElement => {
                   href={'/penugasan?tab=selesai'}
                   className={`inline-block p-4 ${
                     query.get('tab') === 'selesai'
-                      ? 'text-[#0B568D] border-[#0B568D] dark:text-[#0B568D] dark:border-[#0B568D] border-b-2'
+                      ? 'text-[#43a7ff] border-[#43a7ff] dark:text-[#43a7ff] dark:border-[#43a7ff] border-b-2'
                       : ''
-                  }     rounded-t-lg active hover:border-gray-300 dark:hover:text-gray-300 dark:text-[#0B568D]`}
+                  }     rounded-t-lg active hover:border-gray-300 dark:hover:text-gray-300 dark:text-[#43a7ff]`}
                   aria-current="page"
                   onClick={() => setactive('FINISHED')}
                 >
@@ -136,7 +136,7 @@ export const ContentSection: FC = (): ReactElement => {
                   time={item.progress_deadline}
                   bgLine={
                     item.progress_status === 'ONGOING'
-                      ? 'bg-[#0B568D]'
+                      ? 'bg-[#43a7ff]'
                       : item.progress_status === 'LATE'
                       ? 'bg-[#D79210]'
                       : item.progress_status === 'FINISHED'
@@ -147,7 +147,7 @@ export const ContentSection: FC = (): ReactElement => {
                   }
                   classNameCategory={
                     item.progress_status === 'ONGOING'
-                      ? 'text-[#0B568D]'
+                      ? 'text-[#43a7ff]'
                       : item.progress_status === 'LATE'
                       ? 'text-[#D79210]'
                       : item.progress_status === 'FINISHED'
@@ -209,7 +209,7 @@ export const ContentSection: FC = (): ReactElement => {
                     time={item.progress_deadline}
                     bgLine={
                       item.progress_status === 'ONGOING'
-                        ? 'bg-[#0B568D]'
+                        ? 'bg-[#43a7ff]'
                         : item.progress_status === 'LATE'
                         ? 'bg-[#D79210]'
                         : item.progress_status === 'FINISHED'
@@ -220,7 +220,7 @@ export const ContentSection: FC = (): ReactElement => {
                     }
                     classNameCategory={
                       item.progress_status === 'ONGOING'
-                        ? 'text-[#0B568D]'
+                        ? 'text-[#43a7ff]'
                         : item.progress_status === 'LATE'
                         ? 'text-[#D79210]'
                         : item.progress_status === 'FINISHED'

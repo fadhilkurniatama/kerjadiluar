@@ -105,8 +105,8 @@ export const LoginModule: FC = () => {
     }
   };
 
-  if(status === 'loading') {
-    return <LoadingSpinner />
+  if (status === 'loading') {
+    return <LoadingSpinner />;
   }
 
   return (
@@ -152,7 +152,7 @@ export const LoginModule: FC = () => {
                 label="Ingat Saya"
               />
               <div
-                className="text-primary-base cursor-pointer"
+                className="text-black font-bold cursor-pointer"
                 onClick={() => setPopupStatus(true)}
               >
                 Lupa Kata Sandi?
@@ -163,7 +163,7 @@ export const LoginModule: FC = () => {
                 type="submit"
                 disabled={!isValid}
                 loading={loading && <LoadingButton />}
-                className={`w-auto disabled:bg-neutral-300 h-auto text-[18px] text-white p-4 rounded-lg border-2 border-neutral-200 appearance-none bg-primary-600 font-[700] ${
+                className={`w-auto disabled:bg-neutral-300 h-auto text-[18px] text-white p-4 rounded-lg border-2 border-neutral-200 appearance-none bg-[#43a7ff] font-[700] ${
                   loading ? 'cursor-not-allowed' : ''
                 }`}
               >

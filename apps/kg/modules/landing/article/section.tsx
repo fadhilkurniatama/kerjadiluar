@@ -50,7 +50,7 @@ const ArticleSection = () => {
       <div className="flex w-full justify-center items-center pt-8">
         <Button
           type="button"
-          className="bg-blue-base text-white font-semibold p-3 rounded-lg w-[328px]"
+          className="bg-[#43a7ff] text-white font-semibold p-3 rounded-lg w-[328px]"
           onClick={handleClick}
         >
           Lihat Semua

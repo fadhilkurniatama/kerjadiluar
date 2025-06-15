@@ -1,6 +1,6 @@
 'use client';
 import { NextPage } from 'next';
-import { LandingPageModules } from '../../modules';
+import { LandingPageModules } from '../../modules/landing';
 
 import 'swiper/css';
 import 'swiper/css/navigation';

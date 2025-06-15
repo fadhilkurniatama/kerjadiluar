@@ -32,7 +32,12 @@ import {
 } from '../../../../types/mystudy-assignment';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const AssignmentDetails = ({ getMyStudyAssignmentItem, setIsEdit, isEdit, renderFileList }: {
+const AssignmentDetails = ({
+  getMyStudyAssignmentItem,
+  setIsEdit,
+  isEdit,
+  renderFileList,
+}: {
   getMyStudyAssignmentItem: TMyStudyAssignmentItem;
   setIsEdit: (value: boolean) => void;
   isEdit: boolean;
@@ -40,7 +45,7 @@ const AssignmentDetails = ({ getMyStudyAssignmentItem, setIsEdit, isEdit, render
 }) => {
   const [showFullText, setShowFullText] = useState(false);
 
-  if (getMyStudyAssignmentItem?.assignment?.progress?.status !== "GRADING") {
+  if (getMyStudyAssignmentItem?.assignment?.progress?.status !== 'GRADING') {
     return null;
   }
 
@@ -56,7 +61,7 @@ const AssignmentDetails = ({ getMyStudyAssignmentItem, setIsEdit, isEdit, render
       <h3 className="text-xl font-bold mb-4 text-blue-800">
         Detail Jawaban Tugas yang Kamu Kirim Saat Ini
       </h3>
-      
+
       {text && (
         <div className="mb-6">
           <h4 className="font-semibold mb-2 text-gray-700">Jawaban Teks:</h4>
@@ -74,12 +79,14 @@ const AssignmentDetails = ({ getMyStudyAssignmentItem, setIsEdit, isEdit, render
               onClick={() => setShowFullText(!showFullText)}
               className="mt-2 text-blue-600 hover:text-blue-800 transition-colors duration-200"
             >
-              {showFullText ? 'Tampilkan Lebih Sedikit' : 'Tampilkan Lebih Banyak'}
+              {showFullText
+                ? 'Tampilkan Lebih Sedikit'
+                : 'Tampilkan Lebih Banyak'}
             </button>
           )}
         </div>
       )}
-      
+
       {files && files.length > 0 && (
         <div className="mb-6">
           <div className="flex justify-between items-center mb-3">
@@ -103,12 +110,10 @@ const AssignmentDetails = ({ getMyStudyAssignmentItem, setIsEdit, isEdit, render
               )}
             </button>
           </div>
-          <AnimatePresence>
-            {renderFileList()}
-          </AnimatePresence>
+          <AnimatePresence>{renderFileList()}</AnimatePresence>
         </div>
       )}
-      
+
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
@@ -117,7 +122,8 @@ const AssignmentDetails = ({ getMyStudyAssignmentItem, setIsEdit, isEdit, render
       >
         <IoWarning className="text-yellow-500 text-xl" />
         <p className="text-sm text-yellow-700">
-          Status tugas kamu saat ini <b>sedang dinilai</b>. Kamu masih bisa melakukan perubahan jika diperlukan.
+          Status tugas kamu saat ini <b>sedang dinilai</b>. Kamu masih bisa
+          melakukan perubahan jika diperlukan.
         </p>
       </motion.div>
     </motion.div>
@@ -153,23 +159,34 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
   const MAX_FILE_SIZE = 5 * 1024 * 1024;
   const ACCEPTED_MEDIA_TYPES = ['application/pdf'];
 
-  const validationSchema = z.object({
-    text_answer: z.string().optional(),
-    files: z
-      .any()
-      .optional()
-      .refine(
-        (files) => !files || files?.every((file: File) => file.size <= MAX_FILE_SIZE),
-        'Semua berkas harus memiliki ukuran maksimum 5mb.'
-      )
-      .refine(
-        (files) => !files || files?.every((file: File) => ACCEPTED_MEDIA_TYPES.includes(file.type)),
-        'Semua berkas harus memiliki tipe .pdf'
-      ),
-  }).refine((data) => data.text_answer || (data.files && data.files.length > 0), {
-    message: "Anda harus mengisi jawaban teks atau mengunggah file, atau keduanya.",
-    path: ["text_answer"],
-  });
+  const validationSchema = z
+    .object({
+      text_answer: z.string().optional(),
+      files: z
+        .any()
+        .optional()
+        .refine(
+          (files) =>
+            !files || files?.every((file: File) => file.size <= MAX_FILE_SIZE),
+          'Semua berkas harus memiliki ukuran maksimum 5mb.'
+        )
+        .refine(
+          (files) =>
+            !files ||
+            files?.every((file: File) =>
+              ACCEPTED_MEDIA_TYPES.includes(file.type)
+            ),
+          'Semua berkas harus memiliki tipe .pdf'
+        ),
+    })
+    .refine(
+      (data) => data.text_answer || (data.files && data.files.length > 0),
+      {
+        message:
+          'Anda harus mengisi jawaban teks atau mengunggah file, atau keduanya.',
+        path: ['text_answer'],
+      }
+    );
 
   type TValidationSchema = z.infer<typeof validationSchema>;
 
@@ -187,20 +204,22 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
     const { files, text_answer } = data;
     try {
       if (!text_answer && (!files || files.length === 0)) {
-        toast.error('Anda harus mengisi jawaban teks atau mengunggah file, atau keduanya.');
+        toast.error(
+          'Anda harus mengisi jawaban teks atau mengunggah file, atau keduanya.'
+        );
         return;
       }
-  
+
       const payload: TMyStudyAssignmentSubmissionPayload = {};
-  
+
       if (text_answer) {
         payload.text = text_answer;
       }
-  
+
       if (files && files.length > 0) {
         payload.files = files;
       }
-  
+
       await mutate(payload, {
         onSuccess: () => {
           queryClient.invalidateQueries(['mystudy-assignment-get']);
@@ -208,12 +227,10 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
           reset();
         },
         onError: (error) => {
-          toast.error(
-            error?.response?.data?.message || 'Gagal Mengirim Tugas'
-          );
+          toast.error(error?.response?.data?.message || 'Gagal Mengirim Tugas');
         },
       });
-  
+
       await queryClient.refetchQueries(['mystudy-assignment-get']);
     } catch (error) {
       console.error('Error submitting assignment:', error);
@@ -268,7 +285,7 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
   }[] = [
     {
       namaTabel: 'Status Pengumpulan',
-      response: 
+      response:
         getMyStudyAssignmentItem?.assignment?.progress?.files?.length === 0 &&
         !getMyStudyAssignmentItem?.assignment?.progress?.text
           ? 'Belum Mengumpulkan'
@@ -276,14 +293,17 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
     },
     {
       namaTabel: 'Status Penilaian',
-      response: getMyStudyAssignmentItem?.assignment?.progress?.score !== null
-        ? `${getMyStudyAssignmentItem?.assignment?.progress?.score}`
-        : 'Belum dinilai',
+      response:
+        getMyStudyAssignmentItem?.assignment?.progress?.score !== null
+          ? `${getMyStudyAssignmentItem?.assignment?.progress?.score}`
+          : 'Belum dinilai',
     },
     {
       namaTabel: 'Tanggal batas pengumpulan',
       response: getMyStudyAssignmentItem?.assignment?.progress?.deadline
-        ? new Date(getMyStudyAssignmentItem.assignment.progress.deadline).toLocaleString('id-ID', {
+        ? new Date(
+            getMyStudyAssignmentItem.assignment.progress.deadline
+          ).toLocaleString('id-ID', {
             weekday: 'long',
             year: 'numeric',
             month: 'long',
@@ -294,14 +314,17 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
           }) + ' WIB'
         : '-',
     },
-    { 
-      namaTabel: 'Waktu tersisa', 
-      response: timestamp_remaining 
+    {
+      namaTabel: 'Waktu tersisa',
+      response: timestamp_remaining,
     },
     {
       namaTabel: 'Terakhir diubah',
-      response: getMyStudyAssignmentItem?.assignment?.progress?.timestamp_submitted
-        ? new Date(getMyStudyAssignmentItem.assignment.progress.timestamp_submitted).toLocaleString('id-ID', {
+      response: getMyStudyAssignmentItem?.assignment?.progress
+        ?.timestamp_submitted
+        ? new Date(
+            getMyStudyAssignmentItem.assignment.progress.timestamp_submitted
+          ).toLocaleString('id-ID', {
             weekday: 'long',
             year: 'numeric',
             month: 'long',
@@ -327,7 +350,7 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
     //     : [],
     // },
   ];
-  
+
   const lateState = (): string => {
     if (tabelState[3].response === 'Telah Melewati Batas Waktu') {
       return 'bg-warning-550';
@@ -337,7 +360,7 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
 
   const renderFileList = () => {
     const files = getMyStudyAssignmentItem?.assignment?.progress?.files || [];
-    
+
     return (
       <div className="flex flex-col gap-2 mt-4">
         {files.map((file, index) => (
@@ -477,7 +500,7 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
                                         }`}
                                         onClick={() => {
                                           !isLoadingDeleteFile &&
-                                          onRemoveFileHandler(link[2]);
+                                            onRemoveFileHandler(link[2]);
                                         }}
                                       />
                                     )}
@@ -513,7 +536,7 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
               })}
             </div>
           </div>
-          
+
           <div className="mt-8">
             <AssignmentDetails
               getMyStudyAssignmentItem={getMyStudyAssignmentItem}
@@ -561,7 +584,7 @@ export const StudyPlanAssigmentDetailModule: FC = (): ReactElement => {
                 className={`mx-auto py-6 lg:py-0 w-full h-[27px] md:w-[160px] md:h-[48px] text-[16px] font-medium text-white flex gap-x-2 rounded justify-center items-center hover:opacity-50 ${
                   isLoading
                     ? 'bg-neutral-300 cursor-not-allowed'
-                    : 'bg-primary-500 cursor-pointer'
+                    : 'bg-[#43a7ff] cursor-pointer'
                 }`}
                 disabled={isLoading}
                 loading={isLoading && <LoadingButton />}

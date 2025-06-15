@@ -90,7 +90,7 @@ export const StudyPlanAssigmentModule = (): ReactElement => {
           <div className="mt-8">
             <Link
               href={`/studi-ku/${subjectId}`}
-              className="text-blue-500 hover:text-blue-500/80 cursor-pointer flex items-center gap-x-2 underline"
+              className="text-[#43a7ff] hover:text-blue-500/80 cursor-pointer flex items-center gap-x-2 underline"
             >
               <FaArrowLeft />
               Kembali

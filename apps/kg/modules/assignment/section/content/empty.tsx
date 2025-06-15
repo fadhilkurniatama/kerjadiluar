@@ -20,7 +20,7 @@ export const Empty: FC = (): ReactElement => {
       <Link href={'/studi-ku'}>
         <Button
           type={'button'}
-          className="bg-[#106FA4] text-white py-2.5 px-6 rounded-md mt-5 lg:text-[16px] md:text-[14px] font-[600]"
+          className="bg-[#43a7ff] text-white py-2.5 px-6 rounded-md mt-5 lg:text-[16px] md:text-[14px] font-[600]"
         >
           Kembali ke Studi-Ku
         </Button>

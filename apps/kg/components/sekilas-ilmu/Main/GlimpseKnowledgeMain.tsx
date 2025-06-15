@@ -126,28 +126,28 @@ export const GlimpseKnowledgeMain: FC = (): ReactElement => {
             <Link
               href={'/sekilas-ilmu'}
               className={`text-${
-                isFavoritePage ? 'gray' : '[#106FA4]'
+                isFavoritePage ? 'gray' : '[#43a7ff]'
               } text-[16px] font-semibold`}
               scroll={true}
             >
               Sekilas Ilmu
             </Link>
             {!isFavoritePage && (
-              <span className="h-[2px] w-full bg-[#106FA4] block rounded-md mt-2 mb-10 mx-auto"></span>
+              <span className="h-[2px] w-full bg-[#43a7ff] block rounded-md mt-2 mb-10 mx-auto"></span>
             )}
           </div>
           <div>
             <Link
               href={'/sekilas-ilmu/favorite'}
               className={`text-${
-                isFavoritePage ? '[#106FA4]' : 'gray'
+                isFavoritePage ? '[#43a7ff]' : 'gray'
               } text-[16px] font-semibold`}
               scroll={true}
             >
               Disimpan
             </Link>
             {isFavoritePage && (
-              <span className="h-[2px] w-full bg-[#106FA4] block rounded-md mt-2 mb-10 mx-auto"></span>
+              <span className="h-[2px] w-full bg-[#43a7ff] block rounded-md mt-2 mb-10 mx-auto"></span>
             )}
           </div>
         </div>

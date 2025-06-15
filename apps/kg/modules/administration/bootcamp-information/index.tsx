@@ -188,7 +188,7 @@ export const BootcampInformation: FC = (): ReactElement => {
               control={control}
               className="outline outline-none focus:outline-none !border-2 !border-grey-200"
               type="text"
-              label={'Nama Lengkap Sesuai KTP'}
+              label={'Nama Lengkap Sesuai Kartu Keluarga'}
               name="full_name"
               placeholder={'Masukkan nama lengkap'}
               status={errors.full_name ? 'error' : 'none'}

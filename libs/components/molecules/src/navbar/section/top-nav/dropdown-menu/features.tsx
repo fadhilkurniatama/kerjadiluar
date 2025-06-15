@@ -18,7 +18,7 @@ export const NavbarFeatureMenu: FC<TNavbarFeaturesProps> = ({
         name="feature-menu"
         id="feature-menu"
       >
-        <div className="h-[38px] w-[160px] px-4 flex items-center justify-center rounded-md shadow-sm font-semibold gap-1 text-base bg-sky-700 hover:bg-sky-600 text-white transition-colors ease-in-out duration-300">
+        <div className="h-[38px] w-[160px] px-4 flex items-center justify-center rounded-md shadow-sm font-semibold gap-1 text-base bg-blue-base hover:opacity-80 text-white transition-all">
           Semua Fitur
           <HiMiniSquaresPlus className="text-[20px] transition-colors ease-in-out duration-300" />
         </div>

@@ -20,9 +20,9 @@ export const Calenderku: FC = (): ReactElement => {
           <div className=" w-full pb-32 max-w-[1440px] mx-auto">
             <BreadCrumb items={kalendarSayaBreadCumbs} />
             <div className="w-full mx-auto px-4 sm:px-8 md:px-16 bg-white py-2 md:py-8 rounded-lg">
-              <h1 className="text-3xl font-bold text-start">Kalender Saya</h1>
+              <h1 className="text-3xl font-bold text-start">Jadwal-Ku</h1>
               <p className="text-gray-500 mb-4 text-sm md:text-md">
-                Lihat jadwal kuliah, ujian, tugas, dan lainnya
+                Lihat jadwal pembelajaran, ujian, PR, dan lainnya
               </p>
               {data?.data ? (
                 <CalendarEvent events={data.data} />

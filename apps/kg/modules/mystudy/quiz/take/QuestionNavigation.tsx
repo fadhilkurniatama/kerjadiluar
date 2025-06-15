@@ -27,7 +27,7 @@ const QuestionNavigation = ({
         Ragu-ragu
       </button>
       <button
-        className={` flex items-center justify-center bg-primary-500 hover:bg-primary-700 hover:border-primary-700 border-2 border-primary-500 text-white font-bold py-3 px-2 w-full sm:w-1/3 md:w-[160px] rounded`}
+        className={` flex items-center justify-center bg-[#43a7ff] hover:bg-primary-700 hover:border-primary-700 border-2 border-primary-500 text-white font-bold py-3 px-2 w-full sm:w-1/3 md:w-[160px] rounded`}
         onClick={() => {
           if (currentQuestion === lengthQuestions - 1) handleSubmit();
           else onNext();

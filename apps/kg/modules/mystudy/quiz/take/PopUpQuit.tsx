@@ -84,7 +84,7 @@ export const PopUpQuit: FC = () => {
                     </Button>
                     <Link
                       href={getQuizQuitPopup.link}
-                      className="w-full py-3 rounded-lg bg-primary-500 hover:opacity-75"
+                      className="w-full py-3 rounded-lg bg-[#43a7ff] hover:opacity-75"
                     >
                       <button
                         onClick={onClose}

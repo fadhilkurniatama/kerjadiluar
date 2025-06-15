@@ -11,16 +11,16 @@ export const FaqSection = () => {
 
   return (
     <section
-      className="flex flex-col items-center bg-white w-full pb-8"
+      className="flex flex-col items-center bg-[#F6F7EA] w-full pb-8"
       id="faq"
     >
       <div className=" py-8 flex flex-col items-center">
-        <h1 className="font-bold text-3xl text-center text-slate-800 dark:text-white">
+        <h1 className="font-bold text-3xl text-center text-red-base dark:text-white">
           Paling Sering Ditanyakan
         </h1>
       </div>
 
-      <div className="lg:px-16 px-8 md:px-8 md:w-3/4 bg-white">
+      <div className="lg:px-16 px-8 md:px-8 md:w-3/4 bg-[#F6F7EA]">
         {faqData ? (
           faqData.map((item, index) => (
             <div key={index} className="my-2">
@@ -37,7 +37,7 @@ export const FaqSection = () => {
                         />
                       </div>
                     </Disclosure.Button>
-                    <Disclosure.Panel className="px-4 pb-2 pt-4 text-sm md:text-base text-gray-500">
+                    <Disclosure.Panel className="px-4 pb-2 pt-4 text-sm md:text-base text-black">
                       <p dangerouslySetInnerHTML={{ __html: item.content }}></p>
                     </Disclosure.Panel>
                   </>

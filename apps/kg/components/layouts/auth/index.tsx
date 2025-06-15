@@ -37,7 +37,7 @@ const SliderLayout: FC = () => {
               />
             </figure>
             <section className="min-h-[120px] w-full px-14 text-center mb-4 pb-4">
-              <div className="text-[#171717] text-[22px] font-[700]">
+              <div className="text-[#43a7ff] text-[22px] font-[700]">
                 Selamat Datang di Kampus Gratis
               </div>
               <div className="w-full flex justify-center pt-2">

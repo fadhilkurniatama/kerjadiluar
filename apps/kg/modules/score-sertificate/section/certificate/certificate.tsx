@@ -31,10 +31,8 @@ export const CertificateSection = (): ReactElement => {
           onClick={() => setOpen(open == true ? false : true)}
         >
           <div className="my-auto flex justify-center gap-[10px] items-center">
-            <p className="text-primary-500 text-[14px] dark:text-white">
-              Filter
-            </p>
-            <RxSlider className="text-primary-500 dark:text-white" />
+            <p className="text-[#43a7ff] text-[14px] dark:text-white">Filter</p>
+            <RxSlider className="text-[#43a7ff] dark:text-white" />
           </div>
           {open && (
             <div className="flex justify-end container mt-[10px] z-[9000] absolute w-[150px] -bottom-[163px] ease-in-out ">
@@ -142,7 +140,7 @@ export const CertificateSection = (): ReactElement => {
                     >
                       <div className="flex md:flex-row flex-col md:gap-3 gap-0 items-center ">
                         <Link href={item?.link} download>
-                          <button className="w-[230px] h-[56px] bg-primary-500 rounded-[8px] text-white mb-3 md:mb-0">
+                          <button className="w-[230px] h-[56px] bg-[#43a7ff] rounded-[8px] text-white mb-3 md:mb-0">
                             <div className=" flex justify-center gap-3">
                               <div>
                                 <Image src={download} alt={'download-icon'} />
@@ -154,7 +152,7 @@ export const CertificateSection = (): ReactElement => {
                         </Link>
 
                         <button
-                          className="w-[230px] h-[56px] border-primary-500 border-2 rounded-[8px] text-primary-500 "
+                          className="w-[230px] h-[56px] border-[#43a7ff] border-2 rounded-[8px] text-[#43a7ff] "
                           onClick={() => setPopupStatus(false)}
                         >
                           Kembali
@@ -169,7 +167,7 @@ export const CertificateSection = (): ReactElement => {
             <div className="md:col-span-12 grid place-content-center  ">
               <Image src={ImageNull} alt="image-null" />
               <p className="text-center text-neutral-900 text-[18px] font-[500] dark:text-white">
-                Kamu belum mempunyai sertifikat
+                Kamu belum mempunyai mata pelajaran
               </p>
             </div>
           )
@@ -237,7 +235,7 @@ export const CertificateSection = (): ReactElement => {
                     >
                       <div className="flex md:flex-row flex-col md:gap-3 gap-0 items-center ">
                         <Link href={item?.link} download>
-                          <button className="w-[230px] h-[56px] bg-primary-500 rounded-[8px] text-white mb-3 md:mb-0">
+                          <button className="w-[230px] h-[56px] bg-[#43a7ff] rounded-[8px] text-white mb-3 md:mb-0">
                             <div className=" flex justify-center gap-3">
                               <div>
                                 <Image src={download} alt={'download-icon'} />
@@ -249,7 +247,7 @@ export const CertificateSection = (): ReactElement => {
                         </Link>
 
                         <button
-                          className="w-[230px] h-[56px] border-primary-500 border-2 rounded-[8px] text-primary-500 "
+                          className="w-[230px] h-[56px] border-[#43a7ff] border-2 rounded-[8px] text-[#43a7ff] "
                           onClick={() => setPopupStatus(false)}
                         >
                           Kembali

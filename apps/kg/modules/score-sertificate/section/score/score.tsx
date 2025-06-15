@@ -34,7 +34,7 @@ const ScoreSection: FC = (): ReactElement => {
             <div className="">
               <Link
                 href={`/nilai-dan-sertifikat/nilai/${item.id}`}
-                className="inline-flex gap-2 items-center px-3 py-2 text-sm font-medium text-center text-white bg-blue-base rounded-lg hover:bg-blue-base/80"
+                className="inline-flex gap-2 items-center px-3 py-2 text-sm font-medium text-center text-white bg-[#43a7ff] rounded-lg hover:bg-blue-base/80"
               >
                 Lihat Detail
                 <FaArrowRight />

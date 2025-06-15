@@ -13,7 +13,7 @@ export const ErrorArticle: FC = (): ReactElement => {
       />
       <h1>Oops, Website sedang error. Tunggu sebentar yaa!!.</h1>
       <Link href={'/'}>
-        <p className="text-[#106FA4] px-6 py-2 mt-2 mb-4 border rounded-xl hover:text-white hover:bg-[#106FA4] transition-all">
+        <p className="text-[#43a7ff] px-6 py-2 mt-2 mb-4 border rounded-xl hover:text-white hover:bg-[#43a7ff] transition-all">
           Kembali ke Halaman Utama
         </p>
       </Link>

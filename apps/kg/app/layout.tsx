@@ -14,19 +14,19 @@ const font = Raleway({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://kampusgratis.id/'),
+  metadataBase: new URL('https://kerjadiluar.id/'),
   title: {
-    default: 'Kampus Gratis',
-    template: '%s | Kampus Gratis',
+    default: 'Kerjadiluar',
+    template: '%s | Kerjadiluar',
   },
   description:
-    'Platform belajar gratis pertama di Indonesia, belajar mudah dengan kampus gratis bisa diakses siapapun khususnya kaum marginal',
+    'Platform persiapan kerja luar negeri! Bantu kamu kerja ke lauar negeri lebih mudah, cepat, dan terjangkau! Terbuka untuk semua, terutama untuk generasi muda dari kalangan marginal yang ingin mengubah hidup dalam 1-2 tahun.',
   icons: {
     icon: '/favicon.ico',
   },
   openGraph: {
     ...openGraphImage,
-    title: 'Kampus Gratis',
+    title: 'Kerjadiluar',
   },
   other: {
     'google-adsense-account': 'ca-pub-3520797496480015',

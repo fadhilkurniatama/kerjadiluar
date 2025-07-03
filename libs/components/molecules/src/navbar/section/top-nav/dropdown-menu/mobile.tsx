@@ -138,14 +138,14 @@ export const NavbarMobileMenu: FC<TMobileMenuProps> = ({
         </Link> */}
       </section>
 
-      {/* {session ? (
+      {session ? (
         <section className=" px-1 py-2">
           <Link
             href="/semua-fitur"
             onClick={() => {
               setMobileNavbar(!getMobileNavbar);
             }}
-            className=" h-[38px] px-4 flex items-center justify-center rounded-md shadow-sm font-semibold gap-1 text-base bg-orange-base text-white hover:bg-orange-300 transition-colors ease-in-out duration-300 mb-4"
+            className=" h-[38px] px-4 flex items-center justify-center rounded-md shadow-sm font-semibold gap-1 text-base bg-blue-base hover:opacity-80 text-white transition-all mb-4"
           >
             Semua Fitur
             <HiMiniSquaresPlus className="text-[20px] transition-colors ease-in-out duration-300" />
@@ -171,14 +171,14 @@ export const NavbarMobileMenu: FC<TMobileMenuProps> = ({
         <section className="flex gap-x-2 py-4 px-1 justify-between flex-wrap">
           <Link
             href="/semua-fitur"
-            className="h-[38px] px-4 flex items-center justify-center rounded-md shadow-sm font-semibold gap-1 text-base bg-orange-base text-white hover:bg-orange-300 transition-colors ease-in-out duration-300 mb-4"
+            className="h-[38px] px-4 flex items-center justify-center rounded-md shadow-sm font-semibold gap-1 text-base bg-blue-base hover:opacity-80 text-white transition-all mb-4"
           >
             <span className="w-max">Semua Fitur</span>
             <HiMiniSquaresPlus className="text-[20px] transition-colors ease-in-out duration-300" />
           </Link>
           {button}
         </section>
-      )} */}
+      )}
     </div>
   );
 };

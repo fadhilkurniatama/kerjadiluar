@@ -61,7 +61,7 @@ export const TopNav: FC<TNavbarProps> = ({
         )} */}
       </div>
       <NavbarMegaMenu megaMenuItems={props.megaMenuItems} />
-      {/* <div className="flex gap-2 md:gap-3 lg:gap-4 items-center ">
+      <div className="flex gap-2 md:gap-3 lg:gap-4 items-center ">
         {topNavLinks?.length !== 0 ? (
           <div className="gap-4 hidden lg:flex mr-2  w-full">
             {topNavLinks?.map((item) => {
@@ -93,8 +93,7 @@ export const TopNav: FC<TNavbarProps> = ({
             {button}
           </section>
         )}
-
-        </div> */}
+      </div>
       <HamburgerIcon />
       <NavbarMobileMenu
         mobileitems={mobileMenuItems}

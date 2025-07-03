@@ -13,8 +13,8 @@ const Features: FC = (): ReactElement => {
   const getSemuafitur = useRecoilValue(filterSemuaFitur);
 
   return (
-    <section className="dark:bg-[#f5ece0] w-full max-w-[1440px] mx-auto pb-10 relative">
-      <div className="bg-[#43a7ff] w-full max-w-[1440px] h-[300px] absolute"></div>
+    <section className="dark:bg-gray-100 w-full max-w-[1440px] mx-auto pb-10 relative">
+      <div className="bg-red-base w-full max-w-[1440px] h-[300px] absolute"></div>
 
       <div className="flex absolute z-0 top-0 left-0 lg:top-30">
         <Image
@@ -36,11 +36,12 @@ const Features: FC = (): ReactElement => {
       </div>
       <div className="flex relative flex-col items-center mt-8">
         <h1 className="font-bold text-[28px] text-center text-white">
-          Fitur Kampus Gratis
+          Fitur Kerjadiluar
         </h1>
         <p className="text-white font-semibold text-[16px] max-w-1/2 text-center px-4">
-          Kembangkan keterampilan Kamu dengan kursus dan sertifikasi online di
-          Kampus Gratis. Berbagai macam jenis materi tersedia.
+          Wujudkan impian kerja ke luar negeri bersama kerjadiluar.id. Ikuti
+          pelatihan, konsultasi, dan proses legal yang transparan dan
+          terpercaya.
         </p>
         <div className="flex bg-white my-[36px] z-10 rounded-lg py-[16px] px-[26px] w-4/5  items-center">
           <Image

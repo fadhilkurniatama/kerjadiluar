@@ -5,7 +5,7 @@ import { MdChevronRight } from 'react-icons/md';
 
 export const BreadCrumb: FC<TBreadCrumbProps> = ({
   items,
-  textColor = 'text-[#43a7ff]',
+  textColor = 'text-red-base',
   bgColor = 'bg-light',
 }): ReactElement => {
   return (

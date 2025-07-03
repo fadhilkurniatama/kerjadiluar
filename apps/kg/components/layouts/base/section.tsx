@@ -68,6 +68,9 @@ import MetodeBelajarIcon from './assets/icons/proses/ic-metode';
 import PendaftaranIcon from './assets/icons/proses/ic-pendaftaran';
 import PenyaluranKerjaIcon from './assets/icons/proses/ic-penyaluran';
 import PerbandinganIcon from './assets/icons/proses/ic-perbandingan';
+import { CareerPlanIcon } from './assets/icons/ic-career-plan';
+import { ConsultationIcon } from './assets/icons/ic-consultation';
+import { WorkOpportunityIcon } from './assets/icons/ic-work';
 
 type ExtendedNavItem = {
   name: string;
@@ -252,34 +255,39 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
   const _features = useMemo(
     () => [
       {
-        name: 'Beranda',
-        link: '/beranda',
-        icon: <HomeIcon />,
+        name: 'Rekrutmen & Kerjasama',
+        // link: '/rekrutmen-kerjasama',
+        link: '/',
+        icon: <CareerPlanIcon />,
       },
       {
-        name: 'Bootcamp',
+        name: 'Visa & Izin Tinggal',
+        // link: '/visa-izin-tinggal',
+        link: '/',
+        icon: <GradingIcon />,
+      },
+      {
+        name: 'Pelatihan',
         link: '/bootcamp',
-        icon: <BootcampIcon />,
-      },
-      {
-        name: 'Rencana Studi',
-        link: '/rencana-studi',
         icon: <StudyplanIcon />,
       },
       {
-        name: 'Konversi SKS',
-        link: '/konversi',
-        icon: <ConvertionIcon />,
-      },
-      {
-        name: 'Studi-Ku',
-        link: '/studi-ku',
+        name: 'Tes & Sertifikasi',
+        // link: '/tes-sertifikasi',
+        link: '/',
         icon: <MystudyIcon />,
       },
       {
-        name: 'Nilai & Sertifikat',
-        link: '/nilai-dan-sertifikat',
-        icon: <GradingIcon />,
+        name: 'Wawancara & Persetujuan',
+        // link: '/wawancara-persetujuan',
+        link: '/',
+        icon: <WorkOpportunityIcon />,
+      },
+      {
+        name: 'Pendampingan & Tempat Tinggal',
+        // link: '/nilai-dan-sertifikat',
+        link: '/',
+        icon: <HomeIcon />,
       },
     ],
     []

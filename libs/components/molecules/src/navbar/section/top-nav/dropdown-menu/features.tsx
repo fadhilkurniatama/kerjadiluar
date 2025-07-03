@@ -33,11 +33,11 @@ export const NavbarFeatureMenu: FC<TNavbarFeaturesProps> = ({
         leaveTo="opacity-0 -translate-y-12"
       >
         <Menu.Items className="absolute right-0 top-2 origin-top-right bg-white shadow-md rounded-md overflow-hidden">
-          <div className="bg-sky-200 h-[108px] w-[240px] md:w-[270px] flex gap-1 flex-col items-center justify-center">
+          <div className="bg-red-200 h-[108px] w-[240px] md:w-[270px] flex gap-1 flex-col items-center justify-center">
             <h1 className="text-gray-800 font-bold text-xl">Fitur</h1>
             <Link href="/semua-fitur">
-              <p className="text-white font-semibold bg-sky-700 text-sm px-2.5 py-1.5 rounded-lg shadow-sm">
-                Total 19 Fitur
+              <p className="text-white font-semibold bg-red-base text-sm px-2.5 py-1.5 rounded-lg shadow-sm">
+                Total 13 Fitur
               </p>
             </Link>
           </div>
@@ -64,7 +64,7 @@ export const NavbarFeatureMenu: FC<TNavbarFeaturesProps> = ({
             })}
           </div>
           <Link href={'/semua-fitur'} passHref>
-            <div className="bg-sky-300 hover:bg-sky-200 cursor-pointer transition-colors ease-in-out duration-300 w-full flex items-center group justify-center py-4">
+            <div className="bg-red-300 hover:bg-red-200 cursor-pointer transition-colors ease-in-out duration-300 w-full flex items-center group justify-center py-4">
               <h1 className="text-sm font-semibold text-gray-800">
                 Lihat Semua
               </h1>

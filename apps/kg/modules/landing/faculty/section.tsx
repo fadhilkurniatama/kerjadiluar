@@ -42,21 +42,20 @@ const FacultySection: FC = () => {
     };
   }, []);
   return (
-    <section className="px-6 md:px-14 lg:px-16">
-      <div className="w-full max-w-[1440px] mx-auto mt-10">
-        {/* Title */}
-        <h1 className="font-bold text-3xl text-red-base text-center">
-          PROGRAM BAHASA
+    <section className="px-6 md:px-14 lg:px-16 bg-[#FFCCD5]">
+      <div className="w-full max-w-[1440px] mx-auto py-10">
+        <h1 className="font-bold text-3xl text-red-base text-center uppercase mb-5">
+          Sertifikasi Bahasa Asing
         </h1>
-        <p className="text-black font-semibold md:text-2xl mb-5 text-center">
-          Program Khusus untuk Kamu yang Lebih Cakap
+        <p className="text-black font-bold md:text-3xl mb-5 text-center">
+          Menyiapkan Kamu Agar Lulus Persyaratan Kerjadiluar
         </p>
 
         {/* Pilihan Bahasa */}
         <div className="flex gap-2 justify-center mb-4">
           <button
             onClick={() => setSelectedLang('jepang')}
-            className={`rounded-3xl px-6 py-2 text-white ${
+            className={`rounded-3xl px-6 py-2 text-white font-semibold ${
               selectedLang === 'jepang'
                 ? 'bg-red-base'
                 : 'bg-neutral-300 text-black'
@@ -77,15 +76,19 @@ const FacultySection: FC = () => {
         </div>
 
         {/* Deskripsi Dinamis */}
-        <p className="text-black pt-4 mb-8 text-lg text-center">
+        <p className="max-w-[1150px] mx-auto text-black pt-4 mb-8 text-xl text-center font-medium">
           {mainDescription}
         </p>
 
         {/* Card List */}
-        <div className="flex flex-col lg:flex-row gap-y-5 lg:gap-x-5 lg:gap-y-0 justify-between">
+        <div className="flex flex-wrap justify-center gap-5 items-stretch">
           {facultyCards?.length ? (
             facultyCards.map((card, key) => (
-              <ChoiceFacultyCard key={key} {...card} />
+              <div key={key} className="w-full md:w-[350px] flex">
+                <div className="flex flex-col w-full h-full">
+                  <ChoiceFacultyCard {...card} />
+                </div>
+              </div>
             ))
           ) : (
             <div className="text-center w-full text-neutral-500">

@@ -18,18 +18,36 @@ import JenisPekerjaanSection from './jenis-pekerjaan/section';
 import LayananDukunganSection from './layanan-dukungan/section';
 import TimelineSection from './timeline/section';
 import AboutSection from './about/section';
+import WorkflowSection from './workflow/section';
+import BenefitSection from './benefit/section';
+import QuotaSection from './quota/section';
+import CompetencySection from './competency/section';
+import TrainingProgramSection from './training-program/section';
+import CareerSection from './career/section';
+import PaketSection from './paket/section';
 
 export const LandingPageModules: FC = () => {
   return (
     <>
       <HeroSection />
       <AboutSection />
-      <FacultySection />
-      <InvitationSection />
-      <JenisPekerjaanSection />
+      <CareerSection />
+      <BenefitSection />
       <LayananDukunganSection />
+      <WorkflowSection />
+      <TrainingProgramSection />
+      <FacultySection /> {/* INI YG SERTIFIKASI */}
+      <QuotaSection />
+      <PaketSection />
+      <CompetencySection />
+      <PaketSection />
+      {/*  */}
+      {/* 3 dibawah ini tambahan */}
+      <JenisPekerjaanSection />
       <TimelineSection />
       <TestimonySection />
+      {/*  */}
+      {/* <InvitationSection /> */}
       {/* <PlayStoreSection /> */}
       {/* <BootcampSection /> */}
       {/* <ProgramSection />

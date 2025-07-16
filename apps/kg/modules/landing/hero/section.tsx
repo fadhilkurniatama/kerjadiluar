@@ -27,22 +27,27 @@ const HeroSection: FC = () => {
                   Kami urus & jamin kamu pasti dapat kerjadiluar dalam 1-2 tahun
                   !!!
                 </h2>
-                <div className="flex justify-center lg:justify-start mt-6 gap-4">
+                <div className="flex flex-col md:flex-row justify-center lg:justify-start mt-6 gap-4">
                   <Link
-                    href=""
-                    className="flex justify-center items-center bg-red-base text-white text-sm lg:text-lg font-semibold py-2 px-4 lg:py-3 lg:px-8 rounded-lg border-2 border-white hover:bg-crimson-base hover:border-crimson-base transition-all"
+                    href="/auth/register"
+                    className="flex justify-center items-center bg-red-base text-white text-lg font-semibold py-3 px-8 rounded-lg border-2 border-white hover:bg-crimson-base hover:border-crimson-base transition-all"
                   >
                     Daftar Sekarang <FaArrowRight className="ml-2" />
                   </Link>
                   <Link
-                    href=""
-                    className="flex items-center bg-amber-base text-neutral-800 text-sm lg:text-lg font-semibold py-2 px-4 lg:py-3 lg:px-8 rounded-lg border-2 border-black hover:bg-opacity-80 transition-all"
+                    href="/semua-fitur"
+                    className="flex justify-center items-center bg-amber-base text-neutral-800 text-lg font-semibold py-3 px-8 rounded-lg border-2 border-black hover:bg-opacity-80 transition-all"
                   >
                     Lihat Program <FaPlay className="ml-2" />
                   </Link>
                 </div>
+                <div className="max-w-xl mx-auto lg:mx-0 bg-crimson-base text-white justify-center lg:justify-start text-center text-sm md:text-base font-medium px-6 py-3 mt-10 rounded-md shadow-lg hover:translate-y-[-5px] hover:bg-crimson-base/80 transition-all">
+                  <p>
+                    Untuk tahun 2025, KerjaDiluar.id fokus pada kerja di Jepang.
+                    Untuk negara lain, akan diluncurkan pada tahun 2026
+                  </p>
+                </div>
               </div>
-
               <div className="w-full flex justify-center self-center">
                 <Image
                   width={600}

@@ -33,19 +33,20 @@ export const ContentCardFaculty: TContentCardFaculty = {
         icon: PenTool,
         title: 'Bahasa Jepang Sehari-hari',
         src: Card2,
-        subtitle: 'Praktik komunikasi untuk pemula hingga menengah',
+        subtitle: 'Praktik komunikasi pemula hingga menengah',
         description:
-          'Belajar percakapan dasar untuk keperluan sehari-hari di Jepang, cocok untuk traveler atau calon pekerja magang.',
+          'Belajar percakapan dasar untuk keperluan sehari-hari di Jepang, cocok untuk traveler, calon pekerja magang, pelajar, wisatawan, dan pemula.',
         highlights: [
           'Dialog praktis & simulasi situasi nyata',
           'Pengajar bersertifikat',
           'Materi ringan & aplikatif',
           'Tersedia kelas akhir pekan',
+          'Fokus percakapan sehari-hari',
         ],
         target:
           'Pemula, traveler, dan pekerja yang akan tinggal sementara di Jepang',
         ctaLabel1: 'Gabung Sekarang',
-        ctaLabel2: 'Lihat Jadwal',
+        ctaLabel2: 'Konsultasi Gratis',
         major: ['Jepang'],
       },
     ],

@@ -33,20 +33,12 @@ const SwiperDukungan = () => {
   return (
     <>
       <div className="flex justify-center px-4 sm:px-6 lg:px-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-y-8 gap-x-6 mt-8 w-full max-w-screen-xl">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-y-8 gap-x-6 mt-8 w-full max-w-screen-xl">
           {ContentCardDukungan.map((card, key) => (
             <ChoiceDukunganCard key={key} {...card} />
           ))}
         </div>
       </div>
-
-      {/* <div className="sm:flex justify-center items-center lg:w-full relative w-full">
-        <div className="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-3 gap-y-6 gap-x-8 justify-center mt-6 items-stretch">
-          {ContentCardDukungan.map((card, key) => (
-            <ChoiceDukunganCard key={key} {...card} />
-          ))}
-        </div>
-      </div> */}
     </>
   );
 };

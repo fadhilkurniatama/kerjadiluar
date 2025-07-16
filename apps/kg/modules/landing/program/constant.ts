@@ -1,16 +1,16 @@
-import { TChoiceProgramCardProps } from '../../../components/landing-page/card-program/types';
+import { TChoiceTrainingCardProps } from '@kampus-gratis/apps/kg/components/landing-page/card-program/types';
 import Card1 from './assets/program-card-1.jpg';
 import Card2 from './assets/program-card-2.png';
 import Card3 from './assets/program-card-3.png';
 import Card4 from './assets/program-card-4.jpg';
 
-export const ContentCardProgram: Array<TChoiceProgramCardProps> = [
+export const ContentCardProgram: Array<TChoiceTrainingCardProps> = [
   {
     title: 'Pekerjaan Rumah Tangga',
     tag: '',
     src: Card1,
-    link: '/syarat-prt',
-    descriptions: [
+    slug: '/syarat-prt',
+    description: [
       'Negara: Hong Kong, Singapura, Taiwan',
       'Tugas: Membersihkan rumah, memasak, merawat anak/lansia',
       'Gaji: Rp8-9 juta/bulan',
@@ -21,8 +21,8 @@ export const ContentCardProgram: Array<TChoiceProgramCardProps> = [
     title: 'Perawatan Lansia',
     tag: '',
     src: Card2,
-    link: '/perawatan-lansia',
-    descriptions: [
+    slug: '/perawatan-lansia',
+    description: [
       'Negara: Jepang, Jerman, Kanada',
       'Tugas: Merawat lansia, bantu aktivitas sehari-hari',
       'Gaji: Rp9-15 juta/bulan',
@@ -33,8 +33,8 @@ export const ContentCardProgram: Array<TChoiceProgramCardProps> = [
     title: 'Industri Lainnya',
     tag: '',
     src: Card3,
-    link: '/lowongan-lainnya',
-    descriptions: [
+    slug: '/lowongan-lainnya',
+    description: [
       'Pabrik Makanan Korea Selatan',
       'Perhotelan (Timur Tengah)',
       'Konstruksi (Malaysia)',
@@ -45,19 +45,19 @@ export const ContentCardProgram: Array<TChoiceProgramCardProps> = [
   //   title: 'Paket C (Setara SMA)',
   //   tag: '6 Program Studi',
   //   src: Card1,
-  //   link: '/administrasi',
+  //   slug: '/administrasi',
   // },
   // {
   //   title: 'Tes Minat & Bakat',
   //   tag: 'Sertifikasi Bootcamp',
   //   src: Card2,
-  //   link: '/tes-minat-bakat',
+  //   slug: '/tes-minat-bakat',
   // },
   // {
   //   title: 'Tes Kepemimpinan',
   //   tag: 'Sertifikasi Bootcamp',
   //   src: Card3,
-  //   link: '/tes-minat-bakat',
+  //   slug: '/tes-minat-bakat',
   // },
 ];
 

@@ -21,7 +21,7 @@ export const ChoiceFacultyCard: FC<TChoiceFacultyCardProps> = (
 
   return (
     <section
-      className="flex flex-col border border-neutral-100 shadow-md w-full rounded-lg h-auto bg-white pb-4 overflow-hidden hover:bg-neutral-100 transition"
+      className="flex flex-col border border-neutral-100 shadow-md w-full h-full rounded-lg bg-white pb-4 overflow-hidden hover:bg-neutral-100 transition"
       // onClick={() => router.push('/rencana-studi')}
     >
       <Image

@@ -6,29 +6,18 @@ const SwiperDukungan = dynamic(() => import('./swiper-dukungan'), {
 
 const LayananDukunganSection = () => {
   return (
-    // Asli
-    // <section className="bg-[#f1999f] lg:flex flex-col pt-10 px-8 md:px-16 2xl:px-0 w-full max-w-[1440px] mx-auto pb-8 relative">
-    //   <h1 className="text-red-base font-bold text-[36px] leading-none text-center">
-    //     Layanan Dukungan
-    //   </h1>
-    //   <SwiperDukungan />
-    // </section>
-
     <section className="relative px-6 md:px-14 lg:px-16">
       <div className="w-full max-w-[1440px] mx-auto pb-12 overflow-hidden">
-        {/* Background atas merah muda */}
-        <div className="absolute top-0 left-0 w-full h-[320px] bg-red-base z-0" />
-
-        {/* Background bawah biru */}
-        <div className="absolute top-[250px] left-0 w-full h-[330px] bg-[#ffe4e8] z-0" />
-
-        {/* Konten */}
+        <div className="absolute top-0 left-0 w-full h-1/2 bg-red-base z-0" />
+        <div className="absolute bottom-0 left-0 w-full h-1/2 bg-[#ffe4e8] z-0" />
         <div className="relative z-10 pt-10 px-8 md:px-16 2xl:px-0">
-          <h1 className="text-white text-2xl font-bold leading-none text-center mb-5">
-            Layanan Dukungan Lengkap Kerjadiluar.id
+          <h1 className="text-white text-3xl font-bold leading-none text-center mb-5">
+            ✨ Beda Layanan Kami Dengan Yang Lain ✨
           </h1>
-          <p className="text-center leading-relaxed mt-1 text-[20px] font-seminold text-[#ffe4e8]">
-            Kami Bantu Sampai Anda Berhasil!
+          <p className="max-w-[1200px] mx-auto text-center leading-relaxed mt-1 text-[20px] font-semibold text-[#ffe4e8]">
+            Biar kamu nggak jalan sendiri, kami siap dampingi setiap langkah
+            proses kerja ke luar negeri—dari daftar kerja, ikut pelatihan,
+            ngurus visa, sampai kamu aman tiba di negara tujuan.
           </p>
           <SwiperDukungan />
         </div>

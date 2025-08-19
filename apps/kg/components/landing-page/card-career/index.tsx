@@ -2,7 +2,7 @@ import { FC, ReactElement } from 'react';
 import { TChoiceCareerCardProps } from './types';
 import Image from 'next/image';
 import { IoShieldCheckmark } from 'react-icons/io5';
-import { FaLocationDot } from 'react-icons/fa6';
+import { FaBookmark, FaLocationDot, FaRegBookmark } from 'react-icons/fa6';
 
 export const ChoiceCareerCard: FC<TChoiceCareerCardProps> = ({
   title,
@@ -64,6 +64,10 @@ export const ChoiceCareerCard: FC<TChoiceCareerCardProps> = ({
             {tag}
           </span>
         ))}
+        <div className="ml-auto self-center w-5 h-5 cursor-pointer relative group">
+          <FaRegBookmark className="absolute text-red-base w-5 h-5 group-hover:hidden" />
+          <FaBookmark className="absolute text-red-base w-5 h-5 hidden group-hover:block" />
+        </div>
       </div>
       <hr className="my-4 border-t border-neutral-200" />
       <div className="text-sm text-red-base font-semibold">{postedTime}</div>

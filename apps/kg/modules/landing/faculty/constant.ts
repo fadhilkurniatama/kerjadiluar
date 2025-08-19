@@ -7,7 +7,7 @@ import { TContentCardFaculty } from '@kampus-gratis/apps/kg/components/landing-p
 export const ContentCardFaculty: TContentCardFaculty = {
   jepang: {
     descriptionMain:
-      'Persiapkan dirimu menghadapi ujian JLPT (Japanese-Language Proficiency Test) dengan metode belajar yang terstruktur dan intensif. Cocok untuk kamu yang ingin lanjut studi, kerja, atau tinggal di Jepang.',
+      'Persiapkan dirimu lulus ujian JLPT (Japanese Language Proficiency Test), dengan 2 pilihan metode belajar: gratis atau intensif. Wajib untuk kamu yang ingin kerja dan tinggal di Jepang.',
     cards: [
       {
         icon: PenTool,

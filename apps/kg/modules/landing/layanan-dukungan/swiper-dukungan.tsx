@@ -1,45 +1,31 @@
-import { useEffect, useRef, useState } from 'react';
-import { Swiper as SwiperType } from 'swiper';
+import { useState } from 'react';
 import { ContentCardDukungan } from './constant';
 import { ChoiceDukunganCard } from '@kampus-gratis/apps/kg/components/landing-page/card-dukungan';
 
 const SwiperDukungan = () => {
-  const [screenWidth, setScreenWidth] = useState(1);
-  const swiperRef = useRef<SwiperType>();
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
-  useEffect(() => {
-    const handleResize = () => {
-      const width = window.innerWidth;
-
-      if (width < 640) {
-        setScreenWidth(1);
-      } else if (width >= 640 && width < 1028) {
-        setScreenWidth(2);
-      } else if (width >= 1028 && width < 1279) {
-        setScreenWidth(3);
-      } else {
-        setScreenWidth(4);
-      }
-    };
-
-    handleResize();
-
-    window.addEventListener('resize', handleResize);
-
-    return () => {
-      window.removeEventListener('resize', handleResize);
-    };
-  }, []);
   return (
-    <>
-      <div className="flex justify-center px-4 sm:px-6 lg:px-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-y-8 gap-x-6 mt-8 w-full max-w-screen-xl">
-          {ContentCardDukungan.map((card, key) => (
-            <ChoiceDukunganCard key={key} {...card} />
-          ))}
-        </div>
+    <div className="flex justify-center px-4 sm:px-6 lg:px-12">
+      {/* CHANGED: hilangkan gap-x; gunakan gutters (-mx / px) + center */}
+      <div className="flex flex-wrap justify-center gap-y-8 -mx-3 mt-8 w-full max-w-screen-xl">
+        {' '}
+        {/* CHANGED */}
+        {ContentCardDukungan.map((card, idx) => (
+          <div
+            key={idx}
+            className="w-full md:w-1/2 lg:w-1/3 px-3" /* CHANGED: gutters + kolom 1/2/3 */
+          >
+            {/* <ChoiceDukunganCard
+              {...card}
+              isOpen={openIndex === idx}
+              onToggle={() => setOpenIndex((cur) => (cur === idx ? null : idx))}
+            /> */}
+            <ChoiceDukunganCard {...card} />
+          </div>
+        ))}
       </div>
-    </>
+    </div>
   );
 };
 

@@ -9,7 +9,7 @@ const BenefitSection: FC = () => {
         <main className="flex flex-col md:flex-row mx-auto items-center gap-6 lg:gap-10 py-8">
           <div className="w-full md:w-1/2 flex justify-center">
             <Image
-              src="/images/kerjadiluar/landingPage/benefit/benefit-image.png"
+              src="/images/kerjadiluar/landingPage/benefit/benefit-poster.png"
               width={400}
               height={400}
               alt="Poster Benefit"
@@ -18,9 +18,11 @@ const BenefitSection: FC = () => {
               className="w-3/4 md:w-full h-auto rounded-xl"
             />
           </div>
-          <div className="w-full mx-auto md:w-1/2 py-6 lg:py-10">
+          <div className="w-full mx-auto md:w-4/4 py-6 lg:py-10">
             <h1 className="font-bold text-2xl lg:text-2xl text-red-base text-center md:text-start mb-2">
-              Kerja Legal & Resmi di Jepang? Bisa Banget!
+              Kerja Legal & Resmi di Jepang & Korea?
+              <br />
+              Bisa Banget!
             </h1>
             <p className="mb-3 leading-relaxed mt-1 text-gray-600 font-semibold text-center md:text-start">
               Daftar Sekarang, Kami Bantu Prosesnya dari Awal Sampai Berangkat!
@@ -43,8 +45,9 @@ const BenefitSection: FC = () => {
                 Gratis Konsultasi Sekarang
               </button>
             </Link>
-            <h1 className="font-bold text-2xl lg:text-2xl text-red-base mt-5">
-              &quot;Kami Bantu Sampai Anda Berhasil Kerja di Jepang !!&quot;
+            <h1 className="font-bold text-lg text-red-base mt-5">
+              &quot;Kami Bantu Sampai Anda Berhasil Kerja di Jepang & Korea
+              !!&quot;
             </h1>
           </div>
         </main>

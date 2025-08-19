@@ -43,9 +43,9 @@ export const LandingPageModules: FC = () => {
       <PaketSection />
       {/*  */}
       {/* 3 dibawah ini tambahan */}
-      <JenisPekerjaanSection />
-      <TimelineSection />
-      <TestimonySection />
+      {/* <JenisPekerjaanSection /> */}
+      {/* <TimelineSection /> */}
+      {/* <TestimonySection /> */}
       {/*  */}
       {/* <InvitationSection /> */}
       {/* <PlayStoreSection /> */}

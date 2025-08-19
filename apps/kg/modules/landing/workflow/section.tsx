@@ -1,5 +1,6 @@
 import { FC } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 
 const WorkflowSection: FC = () => {
   return (
@@ -24,7 +25,7 @@ const WorkflowSection: FC = () => {
           pulang ke Indonesia dengan aman dan terjamin.
         </p>
       </div>
-      <div className="max-w-[1200px] mx-auto rounded-lg overflow-hidden">
+      <div className="max-w-[1200px] mx-auto rounded-lg overflow-hidden mb-5">
         <div className="relative w-full">
           <Image
             src="/images/kerjadiluar/landingPage/workflow/workflow-flowchart-kerjadiluar.png"
@@ -34,6 +35,14 @@ const WorkflowSection: FC = () => {
             className=" w-full h-auto transform transition-all duration-300 hover:brightness-110"
           />
         </div>
+      </div>
+      <div className="justify-center flex mt-5">
+        <Link
+          href="/"
+          className="max-w-xl text-white flex justify-center items-center bg-red-base py-3 px-8 text-lg rounded-lg font-semibold border hover:opacity-90 transition-all"
+        >
+          Lihat Selengkapnya
+        </Link>
       </div>
     </section>
   );

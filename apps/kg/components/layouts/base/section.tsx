@@ -82,14 +82,16 @@ type ExtendedNavItem = {
 const AuthButton: FC = (): ReactElement => (
   <div className="flex gap-4">
     <Button
-      href="/auth/login"
+      // href="/auth/login"
+      href="/"
       type="button"
       className="border-2 border-white text-white px-4 py-1.5 rounded-lg w-auto h-auto  bg-red-base hover:bg-crimson-base hover:border-crimson-base transition-all"
     >
       Masuk
     </Button>
     <Button
-      href="/auth/register"
+      // href="/auth/register"
+      href="/"
       type="button"
       className="text-black px-4 py-1.5 border-2 border-gold-base bg-gold-base rounded-lg w-auto h-auto hover:opacity-80 transition-all"
     >

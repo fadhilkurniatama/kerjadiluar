@@ -21,11 +21,12 @@ const HeroSection: FC = () => {
             <div className="flex flex-col-reverse lg:flex-row justify-between">
               <div className="w-full self-center">
                 <h1 className="w-full xl:min-w-[720px] md:text-[44px] md:leading-[54px] text-center lg:text-start text-white text-2xl font-bold leading-[34px]">
-                  YUKS KERJA DULU DI JEPANG, BERSAMA KERJADILUAR.ID!
+                  YUKS KERJA DULU DI <br />
+                  JEPANG & KOREA, BERSAMA KERJADILUAR.ID !!
                 </h1>
                 <h2 className="w-full md:text-[28px] md:leading-[38px] text-center lg:text-start text-gold-base text-xl font-bold leading-[27px] pt-6">
-                  Kami urus & jamin kamu pasti dapat kerjadiluar dalam 1-2 tahun
-                  !!!
+                  Kami urus & jamin kamu pasti dapat kerja diluar, <br />
+                  gaji ratusan juta, dalam 1-2 tahun !!
                 </h2>
                 <div className="flex flex-col md:flex-row justify-center lg:justify-start mt-6 gap-4">
                   <Link
@@ -43,8 +44,8 @@ const HeroSection: FC = () => {
                 </div>
                 <div className="max-w-xl mx-auto lg:mx-0 bg-crimson-base text-white justify-center lg:justify-start text-center text-sm md:text-base font-medium px-6 py-3 mt-10 rounded-md shadow-lg hover:translate-y-[-5px] hover:bg-crimson-base/80 transition-all">
                   <p>
-                    Untuk tahun 2025, KerjaDiluar.id fokus pada kerja di Jepang.
-                    Untuk negara lain, akan diluncurkan pada tahun 2026
+                    Untuk tahun 2025, Kerjadiluar.id fokus pada kerja di Jepang
+                    & Korea. Untuk negara lain, akan diluncurkan pada tahun 2026
                   </p>
                 </div>
               </div>

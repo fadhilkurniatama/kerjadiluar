@@ -638,7 +638,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         </div>
       )} */}
 
-      <div className="fixed bottom-0 left-0 right-0 bg-[white] border-t border-gray-200 sm:hidden z-40">
+      {/* <div className="fixed bottom-0 left-0 right-0 bg-[white] border-t border-gray-200 sm:hidden z-40">
         <div className="flex justify-around">
           {(status === 'authenticated'
             ? _bottom_nav_items_logged_in
@@ -660,7 +660,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
             </button>
           ))}
         </div>
-      </div>
+      </div> */}
     </Fragment>
   );
 };

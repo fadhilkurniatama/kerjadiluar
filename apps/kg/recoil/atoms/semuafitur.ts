@@ -91,7 +91,7 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
     {
       id: 9,
       namaFitur: 'Pembekalan Kerja',
-      icon: '/icons/semua-fitur/perencanaan-karir.svg',
+      icon: '/icons/semua-fitur/rencana-studi.svg',
       warna: '#FEF6D0',
       // slug: '/pembekalan-kerja',
       slug: '/semua-fitur',
@@ -111,7 +111,7 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
     {
       id: 11,
       namaFitur: 'Penutupan Kontrak',
-      icon: '/icons/semua-fitur/perencanaan-karir.svg',
+      icon: '/icons/semua-fitur/panduan.svg',
       warna: '#E3FBDA',
       // slug: '/penutupan-kontrak',
       slug: '/semua-fitur',
@@ -121,7 +121,7 @@ export const semuaFiturState = atom<Array<TSemuaFitur>>({
     {
       id: 12,
       namaFitur: 'Manajemen Komunitas',
-      icon: '/icons/semua-fitur/perencanaan-karir.svg',
+      icon: '/icons/semua-fitur/ruang-diskusi.svg',
       warna: '#FEF6D0',
       // slug: '/manajemen-komunitas',
       slug: '/semua-fitur',

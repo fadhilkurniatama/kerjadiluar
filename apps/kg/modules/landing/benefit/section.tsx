@@ -45,7 +45,7 @@ const BenefitSection: FC = () => {
                 Gratis Konsultasi Sekarang
               </button>
             </Link>
-            <h1 className="font-bold text-lg text-red-base mt-5">
+            <h1 className="font-bold text-lg text-center text-red-base mt-5">
               &quot;Kami Bantu Sampai Anda Berhasil Kerja di Jepang & Korea
               !!&quot;
             </h1>

@@ -10,7 +10,7 @@ export const NavbarMegaMenu: FC<TNavbarMegaMenuProps> = ({
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   return (
-    <div>
+    <div className="self-center">
       {megaMenuItems.map((item, index) => (
         <Menu
           as="div"
@@ -25,7 +25,7 @@ export const NavbarMegaMenu: FC<TNavbarMegaMenuProps> = ({
               name="feature-menu"
               onClick={() => setActiveIndex(index)}
               id="feature-menu"
-              className="text-base font-semibold text-white pl-4 pr-2.5 py-2 rounded-lg transition-all duration-300 ease-in-out cursor-pointer hover:text-amber-base"
+              className="text-base xl:text-sm 2xl:text-base font-semibold text-white px-3 py-2 rounded-lg transition-all duration-300 ease-in-out cursor-pointer hover:text-amber-base"
             >
               {item.name}
               {/* <RiArrowDownSLine className="inline-block ms-1" /> */}

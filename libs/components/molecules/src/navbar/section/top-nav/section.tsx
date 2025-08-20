@@ -44,7 +44,7 @@ export const TopNav: FC<TNavbarProps> = ({
               loading="eager"
               width={100}
               height={100}
-              className={`${logoStyle} w-auto h-5 md:h-10`}
+              className={`${logoStyle} w-auto h-5 md:h-10 xl:h-9 2xl:h-10`}
               quality={100}
               priority
             />
@@ -93,8 +93,8 @@ export const TopNav: FC<TNavbarProps> = ({
             {button}
           </section>
         )}
+        <HamburgerIcon />
       </div>
-      <HamburgerIcon />
       <NavbarMobileMenu
         mobileitems={mobileMenuItems}
         userData={{

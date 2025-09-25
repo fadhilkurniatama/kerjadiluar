@@ -270,7 +270,8 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
       },
       {
         name: 'Pelatihan',
-        link: '/bootcamp',
+        // link: '/bootcamp',
+        link: '/',
         icon: <StudyplanIcon />,
       },
       {

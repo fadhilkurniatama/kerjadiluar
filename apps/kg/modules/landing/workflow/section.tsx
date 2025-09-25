@@ -25,14 +25,14 @@ const WorkflowSection: FC = () => {
           pulang ke Indonesia dengan aman dan terjamin.
         </p>
       </div>
-      <div className="max-w-[1200px] mx-auto rounded-lg overflow-hidden mb-5">
+      <div className="w-full mx-auto rounded-lg overflow-hidden mb-5">
         <div className="relative w-full">
           <Image
-            src="/images/kerjadiluar/landingPage/workflow/workflow-flowchart-kerjadiluar.png"
+            src="/images/kerjadiluar/landingPage/workflow/workflow-flowchart-kerjadiluar-rev2.jpeg"
             width={1400}
             height={1400}
             alt="workflow-flowchart-kerjadiluar"
-            className=" w-full h-auto transform transition-all duration-300 hover:brightness-110"
+            className="w-full xl:w-[80%] h-auto mx-auto rounded-xl transform transition-all duration-300 hover:brightness-110"
           />
         </div>
       </div>

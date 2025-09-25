@@ -6,7 +6,6 @@ import { TNavbarUserProps } from './typed';
 
 export const NavbarUserMenu: FC<TNavbarUserProps> = ({ items, userData }) => {
   return (
-    // ➜ jadikan parent positioning context
     <Menu as="div" className="relative hidden lg:inline-block h-9 w-9 z-50">
       <Menu.Button as="button" type="button" className="block">
         <div className="bg-neutral-100 flex items-center justify-center overflow-hidden rounded-md h-9 w-9 cursor-pointer group">

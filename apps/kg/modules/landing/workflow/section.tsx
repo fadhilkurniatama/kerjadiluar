@@ -28,7 +28,7 @@ const WorkflowSection: FC = () => {
       <div className="w-full mx-auto rounded-lg overflow-hidden mb-5">
         <div className="relative w-full">
           <Image
-            src="/images/kerjadiluar/landingPage/workflow/workflow-flowchart-kerjadiluar-rev2.jpeg"
+            src="/images/kerjadiluar/landingPage/workflow/workflow-flowchart-kerjadiluar-rev3.jpeg"
             width={1400}
             height={1400}
             alt="workflow-flowchart-kerjadiluar"

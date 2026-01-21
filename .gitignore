@@ -4,12 +4,16 @@
 dist
 tmp
 /out-tsc
+build
 
 # dependencies
 node_modules
-*yarn.lock
-package-lock.json
-.nx
+.pnp
+.pnp.js
+
+# Nx
+.nx/cache
+.nx/workspace-data
 
 # IDEs and editors
 /.idea
@@ -32,24 +36,52 @@ package-lock.json
 /connect.lock
 /coverage
 /libpeerconnection.log
-npm-debug.log
-yarn-error.log
-yarn.lock
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 testem.log
 /typings
 
 # System Files
 .DS_Store
 Thumbs.db
+*.pem
 
 # Next.js
 .next
+out
 
-# Unlighouse
-.unlightouse/*
+# Unlighthouse
+.unlighthouse/*
 
-# ENV MASUKIN KONTOL
+# Environment variables
 .env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.development
+.env.production
 
-.cursor/rules/nx-rules.mdc
-.github/instructions/nx.instructions.md
+# Testing
+coverage
+*.lcov
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Turbo
+.turbo
+
+# Vercel
+.vercel
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Cursor/GitHub instructions (if any)
+.cursor/
+.github/instructions/

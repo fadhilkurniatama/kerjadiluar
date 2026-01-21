@@ -1,0 +1,182 @@
+name: Deploy to Production
+
+on:
+  push:
+    branches:
+      - production
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+
+jobs:
+  # ============================================
+  # Job 1: Build App & Push Docker Image
+  # ============================================
+  build:
+    name: Build & Push Image
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Free up disk space (aggressive)
+        run: |
+          echo "=== Before cleanup ==="
+          df -h
+          # Remove pre-installed tools we don't need
+          sudo rm -rf /usr/share/dotnet
+          sudo rm -rf /usr/local/lib/android
+          sudo rm -rf /opt/ghc
+          sudo rm -rf /opt/hostedtoolcache/CodeQL
+          sudo rm -rf /opt/hostedtoolcache/go
+          sudo rm -rf /opt/hostedtoolcache/Ruby
+          sudo rm -rf /opt/hostedtoolcache/node
+          sudo rm -rf /usr/local/share/boost
+          sudo rm -rf /usr/share/swift
+          sudo rm -rf /usr/local/.ghcup
+          # Clean Docker
+          sudo docker system prune -af --volumes
+          # Clean apt cache
+          sudo apt-get clean
+          sudo rm -rf /var/lib/apt/lists/*
+          echo "=== After cleanup ==="
+          df -h
+
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # ============================================
+      # Build App with Caching (Outside Docker)
+      # ============================================
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'yarn'
+
+      - name: Cache Nx
+        uses: actions/cache@v4
+        with:
+          path: .nx/cache
+          key: nx-${{ runner.os }}-${{ hashFiles('yarn.lock') }}-${{ github.sha }}
+          restore-keys: |
+            nx-${{ runner.os }}-${{ hashFiles('yarn.lock') }}-
+            nx-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Build app with Nx
+        run: yarn nx build kg --configuration=production
+        env:
+          NEXT_PUBLIC_API_URL: ${{ secrets.NEXT_PUBLIC_API_URL }}
+          NEXT_PUBLIC_API_URL_PRODUCTION: ${{ secrets.NEXT_PUBLIC_API_URL_PRODUCTION }}
+          NEXT_TELEMETRY_DISABLED: 1
+          NODE_OPTIONS: '--no-deprecation'
+
+      - name: Verify build output
+        run: |
+          echo "Checking dist folder..."
+          ls -la dist/
+          ls -la dist/apps/
+          ls -la dist/apps/kg/
+          echo "Build output verified!"
+
+      - name: Cleanup before Docker build
+        run: |
+          echo "=== Disk before cleanup ==="
+          df -h
+          # Remove dev dependencies and caches (keep only what Docker needs)
+          rm -rf node_modules/.cache
+          rm -rf .nx/cache
+          rm -rf .next/cache
+          # Remove source files not needed for Docker (dist is already built)
+          rm -rf apps/*/src
+          rm -rf libs/*/src
+          echo "=== Disk after cleanup ==="
+          df -h
+
+      # ============================================
+      # Docker Build & Push (Package Only)
+      # ============================================
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata for Docker
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          tags: |
+            type=sha,prefix=
+            type=raw,value=latest
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: Dockerfile.production
+          push: ${{ github.event_name == 'push' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          provenance: false
+
+  # ============================================
+  # Job 2: Deploy to VPS (only on push, not PR)
+  # ============================================
+  deploy:
+    name: Deploy to VPS
+    runs-on: ubuntu-latest
+    needs: build
+    if: github.event_name == 'push'
+
+    steps:
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_KEY }}
+          port: ${{ secrets.SSH_PORT }}
+          script: |
+            # Login to GHCR
+            echo ${{ secrets.GHCR_TOKEN }} | docker login ghcr.io -u ${{ secrets.GHCR_USERNAME }} --password-stdin
+
+            # Go to app directory
+            cd ~/fe-kerjadiluar
+
+            # Pull latest image
+            docker compose pull
+
+            # Restart with new image
+            docker compose up -d --remove-orphans
+
+            # Cleanup old images
+            docker image prune -f
+
+            # Health check with retry (container needs time to start)
+            echo "Waiting for container to be ready..."
+            for i in 1 2 3 4 5 6; do
+              echo "Health check attempt $i/6..."
+              sleep 15
+              if curl -sf http://localhost:4202/; then
+                echo "Frontend deployment successful!"
+                exit 0
+              fi
+              echo "Not ready yet, retrying..."
+            done
+            echo "Health check failed after 90 seconds"
+            docker logs fe-kerjadiluar --tail 50
+            exit 1

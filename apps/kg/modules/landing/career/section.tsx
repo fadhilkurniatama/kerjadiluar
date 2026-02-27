@@ -21,7 +21,7 @@ const CareerSection = () => {
       <div className="flex justify-center mt-8">
         <div className="w-full max-w-md">
           <Link
-            href="/"
+            href="/lowongan-diluar"
             className="block text-center text-white bg-red-base py-3 px-8 text-lg rounded-lg font-semibold hover:opacity-90 transition-all"
           >
             Lihat selengkapnya

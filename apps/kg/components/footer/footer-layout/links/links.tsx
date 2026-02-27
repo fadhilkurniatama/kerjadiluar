@@ -9,19 +9,19 @@ export const FooterLinks: FC = (): ReactElement => {
         <h1 className=" mb-3 lg:mb-6 font-bold text-base">Halaman</h1>
         <ul className="flex text-xs md:text-sm flex-col gap-1 lg:gap-3 xl:gap-4">
           <li className="hover:underline hover:text-version3-500 hover:underline-offset-2 transition-colors ease-in-out duration-300 cursor-pointer">
-            <Link href={'/'}>Lowongan Diluar</Link>
+            <Link href={'/lowongan-diluar'}>Lowongan Diluar</Link>
           </li>
           <li className="hover:underline hover:text-version3-500 hover:underline-offset-2 transition-colors ease-in-out duration-300 cursor-pointer">
-            <Link href={'/'}>Program Persiapan</Link>
+            <Link href={'/program-persiapan'}>Program Persiapan</Link>
           </li>
           <li className="hover:underline hover:text-version3-500 hover:underline-offset-2 transition-colors ease-in-out duration-300 cursor-pointer">
-            <Link href={'/'}>Solusi Lengkap</Link>
+            <Link href={'/solusi-lengkap'}>Solusi Lengkap</Link>
           </li>
           <li className="hover:underline hover:text-version3-500 hover:underline-offset-2 transition-colors ease-in-out duration-300 cursor-pointer">
-            <Link href={'/'}>Pilihan Paket</Link>
+            <Link href={'/pilihan-paket'}>Pilihan Paket</Link>
           </li>
           <li className="hover:underline hover:text-version3-500 hover:underline-offset-2 transition-colors ease-in-out duration-300 cursor-pointer">
-            <Link href={'/'}>Cara Daftar</Link>
+            <Link href={'/cara-daftar'}>Cara Daftar</Link>
           </li>
           <li className="hover:underline hover:text-version3-500 hover:underline-offset-2 transition-colors ease-in-out duration-300 cursor-pointer">
             <Link href={'/'}>Beranda</Link>

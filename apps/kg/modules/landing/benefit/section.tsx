@@ -40,7 +40,7 @@ const BenefitSection: FC = () => {
                 ✔ Jaminan Keberangkatan - Garansi uang kembali jika gagal.
               </li>
             </ul>
-            <Link href="" className="block w-full md:w-fit">
+            <Link href="/solusi-lengkap" className="block w-full md:w-fit">
               <button className="rounded-lg font-semibold px-6 py-2 border border-red-base text-red-base hover:bg-crimson-base hover:text-white transition-all w-full md:w-fit uppercase">
                 Gratis Konsultasi Sekarang
               </button>

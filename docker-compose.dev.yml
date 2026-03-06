@@ -1,0 +1,22 @@
+services:
+  fe-kerjadiluar-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: fe-kerjadiluar-dev
+    ports:
+      - "4202:4200"
+    environment:
+      - NODE_ENV=development
+      - NEXT_TELEMETRY_DISABLED=1
+    env_file:
+      - .env.development
+    volumes:
+      # Mount source code for hot-reload
+      - ./apps:/app/apps
+      - ./libs:/app/libs
+      - ./nx.json:/app/nx.json
+      - ./tsconfig.base.json:/app/tsconfig.base.json
+      # Exclude node_modules (use container's version)
+      - /app/node_modules
+    restart: unless-stopped

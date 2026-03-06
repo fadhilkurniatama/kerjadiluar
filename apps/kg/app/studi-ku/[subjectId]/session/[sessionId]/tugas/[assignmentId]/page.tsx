@@ -1,0 +1,22 @@
+import { BaseLayout } from 'apps/kg/components';
+import { StudyPlanAssigmentDetailModule } from 'apps/kg/modules/mystudy/assignment/detail';
+import { Metadata } from 'next';
+import { ReactElement } from 'react';
+
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: `Kampus Gratis - Studi Ku - Detail Tugas`,
+    description:
+      'Platform belajar gratis pertama di Indonesia, belajar mudah dengan kampus gratis bisa diakses siapapun khususnya kaum marginal',
+  };
+}
+
+const StudyPlanAssigmentPage = (): ReactElement => {
+  return (
+    <BaseLayout title="Tugas">
+      <StudyPlanAssigmentDetailModule />
+    </BaseLayout>
+  );
+};
+
+export default StudyPlanAssigmentPage;

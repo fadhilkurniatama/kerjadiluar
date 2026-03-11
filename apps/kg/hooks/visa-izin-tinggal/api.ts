@@ -1,6 +1,6 @@
 import { api } from '../../config/api/apiConfig';
 import { TVisaIzinTinggalResponse } from './type';
-import { DUMMY_VISA_IZIN_TINGGAL_DATA } from './constant';
+import { VISA_DATA as DUMMY_VISA_IZIN_TINGGAL_DATA } from './constant';
 
 // TODO: Replace with actual API endpoint
 export const getVisaIzinTinggalList = async (): Promise<TVisaIzinTinggalResponse> => {
@@ -13,6 +13,6 @@ export const getVisaIzinTinggalList = async (): Promise<TVisaIzinTinggalResponse
     code: 200,
     status: 'success',
     message: 'Data retrieved successfully',
-    data: DUMMY_VISA_IZIN_TINGGAL_DATA,
+    data: DUMMY_VISA_IZIN_TINGGAL_DATA as any,
   };
 };

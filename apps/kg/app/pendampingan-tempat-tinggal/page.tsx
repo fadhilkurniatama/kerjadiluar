@@ -1,18 +1,15 @@
-import { Metadata } from 'next';
-import PendampinganTempatTinggalModule from '../../modules/pendampingan-tempat-tinggal/module';
-import { BaseLayout } from '../../components/layouts/base/section';
+import { PendampinganTempatTinggalModule } from '../../modules/pendampingan-tempat-tinggal/module';
+import { Metadata, NextPage } from 'next';
+import { ReactElement } from 'react';
 
 export const metadata: Metadata = {
-  title: 'Pendampingan & Tempat Tinggal',
-  description: 'Layanan pendampingan dan bantuan tempat tinggal di luar negeri',
+  title: 'Pendampingan Tempat Tinggal',
+  description:
+    'Layanan pendampingan tempat tinggal di Jepang. Temukan asrama, apartemen, dan share house dengan fasilitas lengkap dan harga terjangkau.',
 };
 
-export default function PendampinganTempatTinggalPage() {
-  return (
-    <BaseLayout>
-      <section className="min-h-screen bg-neutral-50">
-        <PendampinganTempatTinggalModule />
-      </section>
-    </BaseLayout>
-  );
-}
+const PendampinganTempatTinggalPage: NextPage = (): ReactElement => {
+  return <PendampinganTempatTinggalModule />;
+};
+
+export default PendampinganTempatTinggalPage;

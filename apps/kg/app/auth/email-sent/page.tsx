@@ -2,9 +2,9 @@ import { EmailSentModule } from '../../../modules/auth/email-sent';
 import { Metadata, NextPage } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Kampus Gratis - Email Terkirim',
+  title: 'Kerjadiluar - Email Terkirim',
   description:
-    'Platform belajar gratis pertama di Indonesia, belajar mudah dengan kampus gratis bisa diakses siapapun khususnya kaum marginal',
+    'Platform persiapan kerja ke luar negeri terlengkap di Indonesia, dari pelatihan hingga penempatan kerja',
 };
 
 const EmailSentPages: NextPage = () => {

@@ -11,10 +11,10 @@ const FooterCredit: FC = () => {
           </h1>
         </div>
         <div className="w-full md:w-1/2 md:flex justify-end text-sm gap-x-8">
-          <Link href={'/'} className="pr-4">
+          <Link href={'/syarat-ketentuan'} className="pr-4">
             Terms of use
           </Link>
-          <Link href={'/'}>Privacy policy</Link>
+          <Link href={'/kebijakan-privasi'}>Privacy policy</Link>
         </div>
       </section>
     </div>

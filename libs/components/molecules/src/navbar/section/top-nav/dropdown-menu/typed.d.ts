@@ -11,11 +11,11 @@ export type TNavbarFeaturesProps = {
 export type TNavbarMegaMenuProps = {
   megaMenuItems: Array<{
     name: string;
-    // submenus: Array<{
-    //   name: string;
-    //   link: string;
-    //   icon: ReactNode;
-    // }>;
+    submenus?: Array<{
+      name: string;
+      link: string;
+      icon: ReactNode;
+    }>;
   }>;
 };
 
@@ -37,11 +37,11 @@ export type TNavbarUserProps = {
 export type TMobileMenuProps = {
   mobileitems: Array<{
     name: string;
-    // submenus: Array<{
-    //   name: string;
-    //   link: string;
-    //   icon: ReactNode;
-    // }>;
+    submenus?: Array<{
+      name: string;
+      link: string;
+      icon: ReactNode;
+    }>;
   }>;
   button: ReactNode;
   logo?: string;

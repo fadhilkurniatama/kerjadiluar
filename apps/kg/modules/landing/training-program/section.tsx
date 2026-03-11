@@ -34,7 +34,7 @@ const TrainingProgramSection = () => {
       <SwiperProgram />
       <div className="justify-center flex mt-5">
         <Link
-          href="/"
+          href="/pelatihan"
           className="max-w-xl text-white flex justify-center items-center bg-red-base py-3 px-8 text-lg rounded-lg font-semibold border hover:opacity-90 transition-all"
         >
           Lihat Selengkapnya

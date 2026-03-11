@@ -38,7 +38,7 @@ const WorkflowSection: FC = () => {
       </div>
       <div className="justify-center flex mt-5">
         <Link
-          href="/"
+          href="/program-persiapan"
           className="max-w-xl text-white flex justify-center items-center bg-red-base py-3 px-8 text-lg rounded-lg font-semibold border hover:opacity-90 transition-all"
         >
           Lihat Selengkapnya

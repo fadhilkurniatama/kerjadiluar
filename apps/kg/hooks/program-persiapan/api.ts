@@ -1,6 +1,6 @@
 import { api } from '../../config/api/apiConfig';
 import { TProgramPersiapanResponse } from './type';
-import { DUMMY_PROGRAM_PERSIAPAN_DATA } from './constant';
+import { DUMMY_PROGRAM_PERSIAPAN as DUMMY_PROGRAM_PERSIAPAN_DATA } from './constant';
 
 // TODO: Replace with actual API endpoint
 export const getProgramPersiapanList = async (): Promise<TProgramPersiapanResponse> => {
@@ -13,6 +13,6 @@ export const getProgramPersiapanList = async (): Promise<TProgramPersiapanRespon
     code: 200,
     status: 'success',
     message: 'Data retrieved successfully',
-    data: DUMMY_PROGRAM_PERSIAPAN_DATA,
+    data: DUMMY_PROGRAM_PERSIAPAN_DATA as any,
   };
 };

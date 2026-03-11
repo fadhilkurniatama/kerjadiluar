@@ -16,7 +16,7 @@ const SliderLayout: FC = () => {
     <div className="sm:flex hidden justify-center items-center lg:w-1/2  relative w-full">
       <Link href={'/'} className="absolute top-0 left-12">
         <Image
-          src={'/images/logo_nav.svg'}
+          src={'/images/logo-kerjadiluar-nav.png'}
           width={120}
           height={120}
           alt="Logo"
@@ -37,14 +37,13 @@ const SliderLayout: FC = () => {
               />
             </figure>
             <section className="min-h-[120px] w-full px-14 text-center mb-4 pb-4">
-              <div className="text-[#43a7ff] text-[22px] font-[700]">
-                Selamat Datang di Kampus Gratis
+              <div className="text-red-base text-[22px] font-[700]">
+                Selamat Datang di Kerjadiluar
               </div>
               <div className="w-full flex justify-center pt-2">
                 <p className="text-[#737373] text-[13px] font-[500] max-w-[350px]">
-                  Platform belajar gratis pertama di Indonesia, belajar mudah
-                  dengan kampus gratis bisa diakses siapapun khususnya kaum
-                  marginal
+                  Platform persiapan kerja ke luar negeri terlengkap di
+                  Indonesia, dari pelatihan hingga penempatan kerja
                 </p>
               </div>
             </section>
@@ -79,7 +78,7 @@ export const AuthLayout: FC<TAuthLayoutProps> = ({
         <div className="flex-col md:gap-y-[57px] gap-y-6 items-center justify-center px-6 flex h-full w-full lg:w-1/2 pt-[57px] lg:pt-0">
           <Link href={'/'} className="sm:hidden">
             <Image
-              src={'/images/logo_nav.svg'}
+              src={'/images/logo-kerjadiluar-nav.png'}
               width={120}
               height={120}
               alt="Logo"

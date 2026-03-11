@@ -1,5 +1,5 @@
 import { TWawancaraPersetujuanResponse } from './type';
-import { DUMMY_WAWANCARA_PERSETUJUAN_DATA } from './constant';
+import { WAWANCARA_DATA as DUMMY_WAWANCARA_PERSETUJUAN_DATA } from './constant';
 
 // TODO: Replace with actual API endpoint
 export const getWawancaraPersetujuanList = async (): Promise<TWawancaraPersetujuanResponse> => {
@@ -12,6 +12,6 @@ export const getWawancaraPersetujuanList = async (): Promise<TWawancaraPersetuju
     code: 200,
     status: 'success',
     message: 'Data retrieved successfully',
-    data: DUMMY_WAWANCARA_PERSETUJUAN_DATA,
+    data: DUMMY_WAWANCARA_PERSETUJUAN_DATA as any,
   };
 };

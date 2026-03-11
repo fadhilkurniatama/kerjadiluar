@@ -13,7 +13,7 @@ const QuotaSection: FC = () => {
               Daftar Sebelum 30 September 2025!
             </h1>
             <div className="flex gap-2 text-center font-semibold w-full flex-col lg:flex-row">
-              <Link href="/" className="w-full">
+              <Link href="/auth/register" className="w-full">
                 <button className="rounded-lg px-6 py-2 text-white border-2 bg-red-base hover:bg-crimson-base hover:border-[#f4899b] transition-all">
                   Daftar Sekarang Gratis!
                 </button>

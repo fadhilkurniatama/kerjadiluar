@@ -1,6 +1,6 @@
 import { api } from '../../config/api/apiConfig';
 import { TPelatihanResponse } from './type';
-import { DUMMY_PELATIHAN_DATA } from './constant';
+import { DUMMY_PELATIHAN as DUMMY_PELATIHAN_DATA } from './constant';
 
 // TODO: Replace with actual API endpoint
 export const getPelatihanList = async (): Promise<TPelatihanResponse> => {
@@ -13,6 +13,6 @@ export const getPelatihanList = async (): Promise<TPelatihanResponse> => {
     code: 200,
     status: 'success',
     message: 'Data retrieved successfully',
-    data: DUMMY_PELATIHAN_DATA,
+    data: DUMMY_PELATIHAN_DATA as any,
   };
 };

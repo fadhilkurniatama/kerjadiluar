@@ -1,6 +1,6 @@
 import { api } from '../../config/api/apiConfig';
 import { TPilihanPaketResponse } from './type';
-import { DUMMY_PILIHAN_PAKET_DATA } from './constant';
+import { PaketPricingData as DUMMY_PILIHAN_PAKET_DATA } from './constant';
 
 // TODO: Replace with actual API endpoint
 export const getPilihanPaketList = async (): Promise<TPilihanPaketResponse> => {
@@ -13,6 +13,6 @@ export const getPilihanPaketList = async (): Promise<TPilihanPaketResponse> => {
     code: 200,
     status: 'success',
     message: 'Data retrieved successfully',
-    data: DUMMY_PILIHAN_PAKET_DATA,
+    data: DUMMY_PILIHAN_PAKET_DATA as any,
   };
 };

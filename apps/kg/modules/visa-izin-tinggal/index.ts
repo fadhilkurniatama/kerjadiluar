@@ -1,1 +1,1 @@
-export { default } from './module';
+export { VisaIzinTinggalModule } from "./module";

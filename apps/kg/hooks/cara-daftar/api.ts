@@ -1,5 +1,5 @@
 import { TCaraDaftarResponse } from './type';
-import { DUMMY_CARA_DAFTAR_DATA } from './constant';
+import { CaraDaftarSteps as DUMMY_CARA_DAFTAR_DATA } from './constant';
 
 // TODO: Replace with actual API endpoint
 export const getCaraDaftarList = async (): Promise<TCaraDaftarResponse> => {
@@ -12,6 +12,6 @@ export const getCaraDaftarList = async (): Promise<TCaraDaftarResponse> => {
     code: 200,
     status: 'success',
     message: 'Data retrieved successfully',
-    data: DUMMY_CARA_DAFTAR_DATA,
+    data: DUMMY_CARA_DAFTAR_DATA as any,
   };
 };

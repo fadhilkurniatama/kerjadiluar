@@ -90,7 +90,7 @@ export const ChoiceFacultyCard: FC<TChoiceFacultyCardProps> = (
           <div className="flex flex-col sm:flex-row gap-2 mt-4 justify-center items-center text-center">
             {props.ctaLabel1 && (
               <Link
-                href="" // Daftar Sekarang
+                href="/auth/register"
                 className="bg-red-base text-white text-sm font-semibold py-2 px-4 rounded-lg hover:bg-crimson-base transition-all text-center"
               >
                 {props.ctaLabel1}
@@ -98,7 +98,7 @@ export const ChoiceFacultyCard: FC<TChoiceFacultyCardProps> = (
             )}
             {props.ctaLabel2 && (
               <Link
-                href="" // Konsultasi Gratis
+                href="/solusi-lengkap"
                 className="text-red-base border border-red-base text-sm font-semibold py-2 px-4 rounded-lg hover:bg-crimson-base hover:text-white text-center transition-all"
               >
                 {props.ctaLabel2}

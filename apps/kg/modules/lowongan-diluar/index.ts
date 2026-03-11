@@ -1,1 +1,1 @@
-export { default } from './module';
+export { LowonganDiluarModule } from './module';

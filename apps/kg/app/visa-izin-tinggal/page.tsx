@@ -1,18 +1,15 @@
-import { Metadata } from 'next';
-import VisaIzinTinggalModule from '../../modules/visa-izin-tinggal/module';
-import { BaseLayout } from '../../components/layouts/base/section';
+import { VisaIzinTinggalModule } from '../../modules/visa-izin-tinggal/module';
+import { Metadata, NextPage } from 'next';
+import { ReactElement } from 'react';
 
 export const metadata: Metadata = {
-  title: 'Visa & Izin Tinggal',
-  description: 'Bantuan pengurusan visa dan izin tinggal',
+  title: 'Kampus Gratis - Visa & Izin Tinggal',
+  description:
+    'Layanan pengurusan visa dan izin tinggal untuk bekerja, belajar, atau tinggal di luar negeri dengan proses yang mudah dan terpercaya.',
 };
 
-export default function VisaIzinTinggalPage() {
-  return (
-    <BaseLayout>
-      <section className="min-h-screen bg-neutral-50">
-        <VisaIzinTinggalModule />
-      </section>
-    </BaseLayout>
-  );
-}
+const VisaIzinTinggalPage: NextPage = (): ReactElement => {
+  return <VisaIzinTinggalModule />;
+};
+
+export default VisaIzinTinggalPage;

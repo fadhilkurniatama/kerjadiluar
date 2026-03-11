@@ -3,7 +3,7 @@ import { TChoicePaketCardProps } from '@kampus-gratis/apps/kg/components/landing
 export const ContentCardPaket: Array<TChoicePaketCardProps> = [
   {
     title: 'Paket Intensif Bagi Skilled Worker (Pekerja berpengalaman)',
-    src: '/',
+    src: '/pilihan-paket',
     description:
       'Punya pengalaman kerja 1-5 tahun & portofolio keren? Kamu tinggal lengkapi sertifikasi bahasa Jepang dan latihan kisi-kisi wawancara.',
     quote:
@@ -18,7 +18,7 @@ export const ContentCardPaket: Array<TChoicePaketCardProps> = [
   },
   {
     title: 'Paket Intensif Bagi Mahasiswa & Baru Lulus',
-    src: '/',
+    src: '/pilihan-paket',
     description:
       'Biar tembus kerja di Jepang, kamu butuh sertifikat bahasa, skill yang didukung portofolio, pengalaman kerja atau magang, plus paham kisi-kisi wawancara dan punya CV yang kuat.',
     quote: 'Kalau belum semua, tenang aja, kami bantu siapin.',
@@ -32,7 +32,7 @@ export const ContentCardPaket: Array<TChoicePaketCardProps> = [
   },
   {
     title: 'Paket Santai & Gratis Bagi Yang Mau Kerja di Jepang',
-    src: '/',
+    src: '/pilihan-paket',
     description:
       'Belajar tanpa tekanan. Waktunya bisa kamu atur sesuai kemampuan dan kesiapanmu.',
     quote:

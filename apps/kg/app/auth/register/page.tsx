@@ -6,9 +6,9 @@ import { RegisterModule } from '../../../modules/auth/register/module';
 import { authOptions } from '../../api/auth/[...nextauth]/options';
 
 export const metadata: Metadata = {
-  title: 'Kampus Gratis - Register',
+  title: 'Kerjadiluar - Register',
   description:
-    'Platform belajar gratis pertama di Indonesia, belajar mudah dengan kampus gratis bisa diakses siapapun khususnya kaum marginal',
+    'Platform persiapan kerja ke luar negeri terlengkap di Indonesia, dari pelatihan hingga penempatan kerja',
 };
 
 const RegisterPages: NextPage = async () => {

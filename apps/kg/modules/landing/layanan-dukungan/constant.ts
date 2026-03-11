@@ -10,7 +10,7 @@ import Card7 from './assets/layanan-dukungan-arrow-7.png';
 export const ContentCardDukungan: Array<TChoiceDukunganCardProps> = [
   {
     title: 'Rekrutmen & Kerjasama',
-    link: '/',
+    link: '/rekrutmen-kerjasama',
     description: [
       {
         text: 'Lowongan Kerja di perusahaan Jepang & Korea yang telah terdaftar dan tersertifikasi.',
@@ -25,11 +25,11 @@ export const ContentCardDukungan: Array<TChoiceDukunganCardProps> = [
         icon: Card3,
       },
     ],
-    buttonText: 'Cek Semua Lowongan',
+    buttonText: 'Lihat Selengkapnya',
   },
   {
     title: 'Pelatihan, Pembuatan Portofolio & Magang',
-    link: '/',
+    link: '/pelatihan',
     description: [
       {
         text: 'Kursus bahasa dengan berbagai tingkatan.',
@@ -60,11 +60,11 @@ export const ContentCardDukungan: Array<TChoiceDukunganCardProps> = [
         icon: Card7,
       },
     ],
-    buttonText: 'Cek Semua Lowongan',
+    buttonText: 'Lihat Selengkapnya',
   },
   {
     title: 'Sertifikasi, Tes & Asesmen Kompetensi',
-    link: '/',
+    link: '/tes-sertifikasi',
     description: [
       {
         text: 'Tes kemampuan bahasa asing (JLPT/NAT/SSW).',
@@ -75,11 +75,11 @@ export const ContentCardDukungan: Array<TChoiceDukunganCardProps> = [
         icon: Card2,
       },
     ],
-    buttonText: 'Cek Semua Lowongan',
+    buttonText: 'Lihat Selengkapnya',
   },
   {
     title: 'Layanan Permit, Visa & Asuransi',
-    link: '/',
+    link: '/visa-izin-tinggal',
     description: [
       {
         text: 'Pengurusan visa kerja dan izin tinggal.',
@@ -94,11 +94,11 @@ export const ContentCardDukungan: Array<TChoiceDukunganCardProps> = [
         icon: Card3,
       },
     ],
-    buttonText: 'Cek Semua Lowongan',
+    buttonText: 'Lihat Selengkapnya',
   },
   {
     title: 'Pembiayaan',
-    link: '/',
+    link: '/solusi-lengkap',
     description: [
       {
         text: 'Fasilitas pembiayaan untuk transportasi pesawat, biaya hidup di negara asing, pembiayaan visa & permit.',
@@ -109,11 +109,11 @@ export const ContentCardDukungan: Array<TChoiceDukunganCardProps> = [
         icon: Card2,
       },
     ],
-    buttonText: 'Cek Semua Lowongan',
+    buttonText: 'Lihat Selengkapnya',
   },
   {
     title: 'Layanan Kedatangan & Pusat Bantuan',
-    link: '/',
+    link: '/solusi-lengkap',
     description: [
       {
         text: 'Bantuan saat tiba di negara tujuan.',
@@ -132,6 +132,6 @@ export const ContentCardDukungan: Array<TChoiceDukunganCardProps> = [
         icon: Card4,
       },
     ],
-    buttonText: 'Cek Semua Lowongan',
+    buttonText: 'Lihat Selengkapnya',
   },
 ];

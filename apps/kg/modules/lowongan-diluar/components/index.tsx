@@ -176,14 +176,26 @@ export const CardLowonganDiluar: FC<CardLowonganDiluarProps> = ({
         </div>
 
         {/* Action Bottom */}
-        <div className="pt-5 border-t border-[#C33149]/15 flex justify-between items-center mt-auto">
-          <svg
-            className="w-6 h-6 text-[#C33149]/30 group-hover:text-[#C33149]/80 transition-colors"
-            fill="currentColor"
-            viewBox="0 0 24 24"
+        <div className="pt-5 border-t border-[#C33149]/15 flex justify-between items-center mt-auto gap-3">
+          <Link
+            href={`/lowongan-diluar/detail/${data.id}`}
+            className="flex items-center gap-2 font-bold text-[11px] uppercase tracking-[0.15em] text-neutral-600 hover:text-[#C33149] transition-all"
           >
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-          </svg>
+            <svg
+              className="w-4 h-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2.5}
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+              />
+            </svg>
+            Deskripsi
+          </Link>
           <Link
             href={isOpen ? `/lowongan-diluar/apply/${data.id}` : '#'}
             className={`flex items-center gap-2 font-black text-[11px] uppercase tracking-[0.2em] transition-transform ${

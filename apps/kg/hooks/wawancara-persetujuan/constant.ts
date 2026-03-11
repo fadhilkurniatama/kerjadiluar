@@ -1,48 +1,131 @@
-import { TWawancaraPersetujuanItem } from './type';
+export type TWawancara = {
+  id: string;
+  namaPerusahaan: string;
+  logo: string;
+  posisi: string;
+  tanggalWawancara: string;
+  waktu: string;
+  tipe: 'online' | 'offline';
+  lokasi: string;
+  status: 'scheduled' | 'completed' | 'cancelled';
+  catatan: string;
+  interviewer?: string;
+  linkMeeting?: string;
+};
 
-export const DUMMY_WAWANCARA_PERSETUJUAN_DATA: TWawancaraPersetujuanItem[] = [
+export const WAWANCARA_DATA: TWawancara[] = [
   {
-    id: 1,
-    company_name: 'Toyota Motor Corporation',
-    position: 'Teknisi Mesin Produksi',
-    interview_date: '2026-04-10T09:00:00',
-    interview_type: 'online',
-    location: 'Zoom Meeting',
+    id: '1',
+    namaPerusahaan: 'Toyota Motor Corporation',
+    logo: '🚗',
+    posisi: 'Production Engineer',
+    tanggalWawancara: '2025-03-15',
+    waktu: '10:00 - 11:00 WIB',
+    tipe: 'online',
+    lokasi: 'Zoom Meeting',
     status: 'scheduled',
-    notes:
-      'Siapkan dokumen CV, ijazah, dan sertifikat JLPT. Wawancara akan dilakukan dalam bahasa Jepang dan Indonesia.',
+    catatan:
+      'Siapkan portfolio dan sertifikat teknik. Wawancara akan dilakukan dalam bahasa Inggris dan Jepang.',
+    interviewer: 'Mr. Tanaka Hiroshi',
+    linkMeeting: 'https://zoom.us/j/123456789',
   },
   {
-    id: 2,
-    company_name: 'Samsung Electronics',
-    position: 'Operator Lini Produksi',
-    interview_date: '2026-04-15T10:00:00',
-    interview_type: 'offline',
-    location: 'Kantor BP2MI Jakarta, Jl. MT Haryono No.23',
+    id: '2',
+    namaPerusahaan: 'Samsung Electronics',
+    logo: '📱',
+    posisi: 'Software Developer',
+    tanggalWawancara: '2025-03-18',
+    waktu: '14:00 - 15:30 WIB',
+    tipe: 'offline',
+    lokasi: 'Samsung Office, Jakarta - Ruang Meeting Lt. 5',
     status: 'scheduled',
-    notes:
-      'Bawa dokumen asli (KTP, paspor, ijazah, sertifikat TOPIK). Datang 30 menit sebelum jadwal.',
+    catatan: 'Bawa laptop untuk technical test. Dress code: Business Casual.',
+    interviewer: 'Ms. Kim Ji-won',
   },
   {
-    id: 3,
-    company_name: 'Panasonic Holdings',
-    position: 'Quality Control Inspector',
-    interview_date: '2026-03-20T14:00:00',
-    interview_type: 'online',
-    location: 'Google Meet',
+    id: '3',
+    namaPerusahaan: 'Siemens AG',
+    logo: '⚡',
+    posisi: 'Electrical Engineer',
+    tanggalWawancara: '2025-03-12',
+    waktu: '09:00 - 10:30 WIB',
+    tipe: 'online',
+    lokasi: 'Microsoft Teams',
     status: 'completed',
-    notes:
-      'Wawancara selesai. Menunggu hasil seleksi dalam 2 minggu. Pelamar dinyatakan memenuhi kualifikasi awal.',
+    catatan:
+      'Wawancara telah selesai. Menunggu hasil dari HR dalam 1-2 minggu.',
+    interviewer: 'Dr. Hans Mueller',
+    linkMeeting: 'https://teams.microsoft.com/l/meetup-join/...',
   },
   {
-    id: 4,
-    company_name: 'Hyundai Engineering',
-    position: 'Welder & Fabricator',
-    interview_date: '2026-03-05T11:00:00',
-    interview_type: 'offline',
-    location: 'Balai Latihan Kerja Bekasi',
+    id: '4',
+    namaPerusahaan: 'Unilever',
+    logo: '🧴',
+    posisi: 'Marketing Manager',
+    tanggalWawancara: '2025-03-20',
+    waktu: '13:00 - 14:00 WIB',
+    tipe: 'offline',
+    lokasi: 'Unilever Indonesia HQ, BSD City - Meeting Room A',
+    status: 'scheduled',
+    catatan:
+      'Presentasi marketing strategy untuk produk baru (15 menit). Bawa proposal dalam bentuk PDF.',
+    interviewer: 'Mrs. Sarah Johnson',
+  },
+  {
+    id: '5',
+    namaPerusahaan: 'Volkswagen Group',
+    logo: '🚙',
+    posisi: 'Quality Control Specialist',
+    tanggalWawancara: '2025-03-08',
+    waktu: '15:00 - 16:00 WIB',
+    tipe: 'online',
+    lokasi: 'Google Meet',
     status: 'cancelled',
-    notes:
-      'Wawancara dibatalkan karena kuota posisi sudah terpenuhi. Akan dijadwalkan ulang untuk batch berikutnya.',
+    catatan:
+      'Wawancara dibatalkan oleh perusahaan. Akan dijadwalkan ulang minggu depan.',
+    interviewer: 'Mr. Schmidt',
+  },
+  {
+    id: '6',
+    namaPerusahaan: 'Nestlé',
+    logo: '☕',
+    posisi: 'Food Technologist',
+    tanggalWawancara: '2025-03-22',
+    waktu: '10:30 - 12:00 WIB',
+    tipe: 'offline',
+    lokasi: 'Nestlé Factory, Karawang - Lab Quality Control',
+    status: 'scheduled',
+    catatan:
+      'Tour pabrik setelah wawancara. Gunakan sepatu safety (disediakan). Bawa CV dan sertifikat HACCP.',
+    interviewer: 'Dr. Maria Santos',
+  },
+  {
+    id: '7',
+    namaPerusahaan: 'LG Electronics',
+    logo: '📺',
+    posisi: 'Product Designer',
+    tanggalWawancara: '2025-03-10',
+    waktu: '11:00 - 12:30 WIB',
+    tipe: 'online',
+    lokasi: 'Zoom Meeting',
+    status: 'completed',
+    catatan:
+      'Wawancara berjalan lancar. Portfolio design mendapat apresiasi positif dari tim.',
+    interviewer: 'Mr. Lee Sung-min',
+    linkMeeting: 'https://zoom.us/j/987654321',
+  },
+  {
+    id: '8',
+    namaPerusahaan: 'BMW Group',
+    logo: '🏎️',
+    posisi: 'Automotive Engineer',
+    tanggalWawancara: '2025-03-25',
+    waktu: '09:30 - 11:00 WIB',
+    tipe: 'offline',
+    lokasi: 'BMW Office, Munich - Engineering Department',
+    status: 'scheduled',
+    catatan:
+      'Wawancara final dengan Head of Engineering. Siapkan presentasi tentang inovasi teknologi otomotif.',
+    interviewer: 'Eng. Wolfgang Bauer',
   },
 ];

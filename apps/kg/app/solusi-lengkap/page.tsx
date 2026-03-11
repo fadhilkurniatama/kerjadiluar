@@ -1,18 +1,15 @@
-import { Metadata } from 'next';
-import SolusiLengkapModule from '../../modules/solusi-lengkap/module';
-import { BaseLayout } from '../../components/layouts/base/section';
+import { SolusiLengkapModule } from '../../modules/solusi-lengkap/module';
+import { Metadata, NextPage } from 'next';
+import { ReactElement } from 'react';
 
 export const metadata: Metadata = {
-  title: 'Solusi Lengkap',
-  description: 'Solusi lengkap dari pendaftaran hingga keberangkatan',
+  title: 'Kampus Gratis - Solusi Lengkap',
+  description:
+    'Panduan lengkap dari pendaftaran hingga keberangkatan menuju karir impian Anda bersama Kampus Gratis.',
 };
 
-export default function SolusiLengkapPage() {
-  return (
-    <BaseLayout>
-      <section className="min-h-screen bg-neutral-50">
-        <SolusiLengkapModule />
-      </section>
-    </BaseLayout>
-  );
-}
+const SolusiLengkapPage: NextPage = (): ReactElement => {
+  return <SolusiLengkapModule />;
+};
+
+export default SolusiLengkapPage;

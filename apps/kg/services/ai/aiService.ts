@@ -39,9 +39,13 @@ export class AIService {
         
         // Out of scope topics
         const outOfScopeKeywords = [
-            'politik', 'political', 'pemilu', 'pilpres', 'partai',
-            'agama', 'religion', 'islam', 'kristen', 'hindu', 'buddha',
-            'sex', 'seks', 'porno', 'judi', 'gambling',
+            'politik', 'political', 'pemilu', 'pilpres', 'partai', 'presiden', 'menteri',
+            'agama', 'religion', 'islam', 'kristen', 'hindu', 'buddha', 'katolik',
+            'sex', 'seks', 'porno', 'judi', 'gambling', 'togel',
+            'saham', 'crypto', 'bitcoin', 'trading', 'forex',
+            'resep', 'masak', 'makanan', 'restoran',
+            'film', 'movie', 'drama', 'musik', 'lagu',
+            'sepak bola', 'football', 'basket', 'olahraga',
         ];
         
         // Check if contains out of scope keywords
@@ -52,6 +56,44 @@ export class AIService {
         }
         
         return true;
+    }
+
+    // Check if question is relevant to KerjaDiluar services
+    private isRelevantQuestion(userMessage: string): boolean {
+        const msg = userMessage.toLowerCase();
+        
+        // Relevant keywords
+        const relevantKeywords = [
+            // Services
+            'program', 'pelatihan', 'training', 'pembiayaan', 'biaya', 'cicilan', 'beasiswa',
+            'sponsor', 'darurat', 'emergency', 'bantuan',
+            // Languages
+            'bahasa', 'jepang', 'japan', 'korea', 'korean', 'inggris', 'english',
+            // Skills
+            'teknis', 'soft skill', 'komunikasi', 'budaya', 'etos kerja',
+            // Actions
+            'daftar', 'registrasi', 'mendaftar', 'ikut', 'join',
+            'syarat', 'persyaratan', 'requirement',
+            'jadwal', 'schedule', 'kapan', 'when',
+            'durasi', 'lama', 'waktu',
+            'gratis', 'free',
+            // Contact
+            'kontak', 'hubungi', 'telepon', 'whatsapp', 'email', 'cs',
+            // Countries
+            'luar negeri', 'overseas', 'abroad',
+            // Greetings (always relevant)
+            'halo', 'hai', 'hello', 'hi', 'selamat', 'pagi', 'siang', 'sore', 'malam',
+            'terima kasih', 'thanks', 'thank you',
+        ];
+        
+        // Check if contains any relevant keyword
+        for (const keyword of relevantKeywords) {
+            if (msg.includes(keyword)) {
+                return true;
+            }
+        }
+        
+        return false;
     }
 
     // OpenAI (ChatGPT) Integration
@@ -127,9 +169,14 @@ export class AIService {
     private async chatWithLocal(messages: ChatMessage[]): Promise<string> {
         const userMessage = messages[messages.length - 1].content.toLowerCase();
         
-        // Validate scope first
+        // Validate scope first - reject inappropriate topics
         if (!this.isValidScope(userMessage)) {
-            return 'Maaf, saya hanya bisa membantu pertanyaan seputar layanan KerjaDiluar (Program Persiapan, Pelatihan, Pembiayaan, dan Bantuan Darurat). Untuk pertanyaan lain, silakan hubungi CS kami di +62 817-4481-7180 atau email kontak@kerjadiluar.com';
+            return 'Maaf, saya tidak bisa membantu dengan topik tersebut. Saya hanya dapat menjawab pertanyaan seputar:\n\n✓ Program Persiapan\n✓ Pelatihan\n✓ Pembiayaan\n✓ Bantuan Darurat\n✓ Prosedur Pendaftaran\n✓ Kerja di Jepang/Korea\n\nUntuk pertanyaan lain, silakan hubungi CS kami:\n📞 +62 817-4481-7180\n📧 kontak@kerjadiluar.com';
+        }
+        
+        // Check if question is relevant to our services
+        if (!this.isRelevantQuestion(userMessage)) {
+            return 'Maaf, saya kurang memahami pertanyaan Anda. Saya adalah AI Assistant KerjaDiluar yang dapat membantu dengan:\n\n📚 Program Persiapan (Bahasa, Teknis, Soft Skill)\n📅 Pelatihan (Jadwal, Instruktur, Pendaftaran)\n💰 Pembiayaan (Cicilan, Beasiswa, Sponsor)\n🚨 Bantuan Darurat (24/7)\n📝 Prosedur Pendaftaran\n🌏 Informasi Kerja di Jepang/Korea\n\nBisakah Anda menjelaskan lebih spesifik apa yang ingin Anda tanyakan? Atau hubungi CS kami untuk bantuan lebih lanjut:\n📞 +62 817-4481-7180\n💬 WhatsApp: +62 817-4481-7180\n📧 kontak@kerjadiluar.com';
         }
         
         // Simulate thinking delay
@@ -247,8 +294,23 @@ export class AIService {
             return `Program & Pelatihan GRATIS:\n\n📚 Program Persiapan (${freePrograms.length} program):\n${freePrograms.map((p, i) => `${i + 1}. ${p.name} (${p.duration})`).join('\n')}\n\n📅 Pelatihan (${freeTraining.length} pelatihan):\n${freeTraining.map((p, i) => `${i + 1}. ${p.name} (${p.duration})`).join('\n')}\n\nSemua program gratis ini berkualitas tinggi dan dipandu instruktur berpengalaman!\n\nMau langsung daftar?`;
         }
 
-        // Default response
-        return 'Terima kasih atas pertanyaan Anda. Saya akan mencoba membantu sebaik mungkin.\n\nSaya bisa membantu Anda dengan:\n✓ Informasi Program Persiapan\n✓ Jadwal & Pendaftaran Pelatihan\n✓ Skema Pembiayaan\n✓ Bantuan Darurat\n✓ Prosedur Pendaftaran\n\nUntuk informasi lebih detail, Anda bisa:\n📞 Hubungi CS: +62 817-4481-7180\n💬 Chat WhatsApp\n📧 Email: kontak@kerjadiluar.com\n\nAda yang bisa saya bantu lagi?';
+        // Thank you / Terima kasih
+        if (msg.match(/terima kasih|thanks|thank you|makasih/)) {
+            return 'Sama-sama! Senang bisa membantu Anda 😊\n\nJika ada pertanyaan lain tentang Program Persiapan, Pelatihan, atau Pembiayaan, jangan ragu untuk bertanya.\n\nSemoga sukses dalam perjalanan Anda untuk bekerja di luar negeri! 🌏';
+        }
+
+        // Goodbye
+        if (msg.match(/bye|dadah|sampai jumpa|selamat tinggal/)) {
+            return 'Sampai jumpa! Semoga hari Anda menyenangkan 👋\n\nJika butuh bantuan lagi, saya selalu di sini. Untuk bantuan darurat 24/7, hubungi:\n📞 +62 817-4481-7180\n💬 WhatsApp: +62 817-4481-7180\n\nSukses selalu! 🌟';
+        }
+
+        // Confused / Tidak mengerti
+        if (msg.match(/bingung|tidak mengerti|tidak paham|kurang jelas|apa itu/)) {
+            return 'Tidak masalah, saya akan coba jelaskan dengan lebih sederhana 😊\n\nKerjaDiluar membantu Anda bekerja di luar negeri (Jepang & Korea) dengan:\n\n1️⃣ Program Persiapan - Belajar bahasa & skill dasar\n2️⃣ Pelatihan - Training dengan instruktur\n3️⃣ Pembiayaan - Bantuan biaya (cicilan/beasiswa)\n\nApa yang ingin Anda ketahui lebih detail? Atau saya bisa hubungkan Anda dengan CS kami:\n📞 +62 817-4481-7180\n💬 WhatsApp: +62 817-4481-7180';
+        }
+
+        // Default response - when question is relevant but not matched
+        return 'Terima kasih atas pertanyaan Anda. Saya akan mencoba membantu sebaik mungkin.\n\nSaya bisa membantu Anda dengan:\n✓ Informasi Program Persiapan\n✓ Jadwal & Pendaftaran Pelatihan\n✓ Skema Pembiayaan\n✓ Bantuan Darurat\n✓ Prosedur Pendaftaran\n\nUntuk informasi lebih detail atau pertanyaan spesifik, Anda bisa:\n📞 Hubungi CS: +62 817-4481-7180\n💬 Chat WhatsApp: +62 817-4481-7180\n📧 Email: kontak@kerjadiluar.com\n\nBisakah Anda menjelaskan lebih detail apa yang ingin Anda ketahui?';
     }
 }
 

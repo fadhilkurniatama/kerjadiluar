@@ -189,6 +189,11 @@ Full system prompt includes:
 9. **Syarat**: syarat, persyaratan, requirement, kriteria
 10. **Durasi**: berapa lama, durasi, waktu
 11. **Gratis**: gratis, free, tanpa biaya
+12. **Thank You**: terima kasih, thanks, makasih
+13. **Goodbye**: bye, dadah, sampai jumpa
+14. **Confused**: bingung, tidak mengerti, tidak paham, kurang jelas
+15. **Out of Scope**: Politik, agama, topik sensitif (rejected)
+16. **Unclear Question**: Pertanyaan tidak relevan (ask for clarification)
 
 ### Example Responses
 
@@ -262,7 +267,65 @@ Skema mana yang sesuai dengan kondisi Anda?"
 ```
 User: "Siapa presiden Indonesia?"
 
-AI: "Maaf, saya hanya bisa membantu pertanyaan seputar layanan KerjaDiluar (Program Persiapan, Pelatihan, Pembiayaan, dan Bantuan Darurat). Untuk pertanyaan lain, silakan hubungi CS kami di +62 817-4481-7180 atau email kontak@kerjadiluar.com"
+AI: "Maaf, saya tidak bisa membantu dengan topik tersebut. Saya hanya dapat menjawab pertanyaan seputar:
+
+✓ Program Persiapan
+✓ Pelatihan
+✓ Pembiayaan
+✓ Bantuan Darurat
+✓ Prosedur Pendaftaran
+✓ Kerja di Jepang/Korea
+
+Untuk pertanyaan lain, silakan hubungi CS kami:
+📞 +62 817-4481-7180
+📧 kontak@kerjadiluar.com"
+```
+
+#### Unclear Question
+```
+User: "asdfghjkl"
+
+AI: "Maaf, saya kurang memahami pertanyaan Anda. Saya adalah AI Assistant KerjaDiluar yang dapat membantu dengan:
+
+📚 Program Persiapan (Bahasa, Teknis, Soft Skill)
+📅 Pelatihan (Jadwal, Instruktur, Pendaftaran)
+💰 Pembiayaan (Cicilan, Beasiswa, Sponsor)
+🚨 Bantuan Darurat (24/7)
+📝 Prosedur Pendaftaran
+🌏 Informasi Kerja di Jepang/Korea
+
+Bisakah Anda menjelaskan lebih spesifik apa yang ingin Anda tanyakan? Atau hubungi CS kami untuk bantuan lebih lanjut:
+📞 +62 817-4481-7180
+💬 WhatsApp: +62 817-4481-7180
+📧 kontak@kerjadiluar.com"
+```
+
+#### Confused User
+```
+User: "Saya bingung, tidak mengerti"
+
+AI: "Tidak masalah, saya akan coba jelaskan dengan lebih sederhana 😊
+
+KerjaDiluar membantu Anda bekerja di luar negeri (Jepang & Korea) dengan:
+
+1️⃣ Program Persiapan - Belajar bahasa & skill dasar
+2️⃣ Pelatihan - Training dengan instruktur
+3️⃣ Pembiayaan - Bantuan biaya (cicilan/beasiswa)
+
+Apa yang ingin Anda ketahui lebih detail? Atau saya bisa hubungkan Anda dengan CS kami:
+📞 +62 817-4481-7180
+💬 WhatsApp: +62 817-4481-7180"
+```
+
+#### Thank You
+```
+User: "Terima kasih"
+
+AI: "Sama-sama! Senang bisa membantu Anda 😊
+
+Jika ada pertanyaan lain tentang Program Persiapan, Pelatihan, atau Pembiayaan, jangan ragu untuk bertanya.
+
+Semoga sukses dalam perjalanan Anda untuk bekerja di luar negeri! 🌏"
 ```
 
 ## Testing
@@ -279,15 +342,22 @@ AI: "Maaf, saya hanya bisa membantu pertanyaan seputar layanan KerjaDiluar (Prog
 8. **Free Programs**: "Program apa yang gratis?"
 9. **Duration**: "Berapa lama program bahasa Jepang?"
 10. **Out of Scope**: "Siapa presiden Indonesia?" (should reject)
+11. **Unclear Question**: "asdfghjkl" (should ask for clarification)
+12. **Confused**: "Saya bingung" (should explain simply)
+13. **Thank You**: "Terima kasih" (should respond politely)
+14. **Goodbye**: "Sampai jumpa" (should say goodbye)
 
 ### Expected Behavior
 
 - ✅ Answers with specific data from knowledge base
 - ✅ Provides detailed information (names, dates, prices, availability)
-- ✅ Rejects off-topic questions politely
+- ✅ Rejects off-topic questions politely (politik, agama, dll)
+- ✅ Asks for clarification when question is unclear
+- ✅ Explains simply when user is confused
 - ✅ Prioritizes emergency situations
 - ✅ Redirects to human CS when uncertain
 - ✅ Uses friendly, professional Indonesian
+- ✅ Responds to thank you and goodbye appropriately
 
 ## Performance
 

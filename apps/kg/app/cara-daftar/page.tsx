@@ -1,18 +1,15 @@
-import { Metadata } from 'next';
-import CaraDaftarModule from '../../modules/cara-daftar/module';
-import { BaseLayout } from '../../components/layouts/base/section';
+import { CaraDaftarModule } from '../../modules/cara-daftar/module';
+import { Metadata, NextPage } from 'next';
+import { ReactElement } from 'react';
 
 export const metadata: Metadata = {
   title: 'Cara Daftar',
-  description: 'Panduan lengkap cara mendaftar program kerja luar negeri',
+  description:
+    'Panduan lengkap cara daftar di Kerjadiluar.id. Ikuti 8 langkah mudah dari pendaftaran hingga penempatan kerja di Jepang.',
 };
 
-export default function CaraDaftarPage() {
-  return (
-    <BaseLayout>
-      <section className="min-h-screen bg-neutral-50">
-        <CaraDaftarModule />
-      </section>
-    </BaseLayout>
-  );
-}
+const CaraDaftarPage: NextPage = (): ReactElement => {
+  return <CaraDaftarModule />;
+};
+
+export default CaraDaftarPage;

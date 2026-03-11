@@ -1,8 +1,9 @@
 'use client';
 
-import { FC, useState } from 'react';
+import { FC, useState, useRef, useEffect } from 'react';
 import { Phone, Users, Clock, Globe, AlertTriangle, MessageCircle, Ambulance, Scale, HardHat, FileX, ShieldAlert, Send, Bot } from 'lucide-react';
 import { DUMMY_EMERGENCY_CONTACTS, EMERGENCY_STATS } from '../../hooks/bantuan-darurat/constant';
+import { aiService } from '../../services/ai';
 
 interface ChatMessage {
     id: string;
@@ -21,12 +22,30 @@ export const BantuanDaruratModule: FC = () => {
         {
             id: '1',
             type: 'ai',
-            message: 'Halo! Saya AI Assistant KerjaDiluar. Saya siap membantu Anda dalam situasi darurat. Silakan pilih jenis bantuan yang Anda butuhkan:',
+            message: 'Halo! Saya AI Assistant KerjaDiluar. Saya siap membantu Anda dalam situasi darurat. Silakan pilih jenis bantuan yang Anda butuhkan atau ketik pertanyaan Anda:',
             timestamp: new Date(),
         }
     ]);
     const [inputMessage, setInputMessage] = useState('');
     const [isTyping, setIsTyping] = useState(false);
+    const chatEndRef = useRef<HTMLDivElement>(null);
+    const chatContainerRef = useRef<HTMLDivElement>(null);
+
+    // Scroll chat area (not page) to bottom
+    const scrollToBottom = () => {
+        if (chatContainerRef.current) {
+            chatContainerRef.current.scrollTop = chatContainerRef.current.scrollHeight;
+        }
+    };
+
+    // Auto scroll only chat area when messages change
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            scrollToBottom();
+        }, 100);
+        
+        return () => clearTimeout(timer);
+    }, [messages, isTyping]);
 
     const handleEmergencySelect = (contact: typeof DUMMY_EMERGENCY_CONTACTS[0]) => {
         // Add user message
@@ -70,7 +89,7 @@ export const BantuanDaruratModule: FC = () => {
         }, 1000);
     };
 
-    const handleSendMessage = () => {
+    const handleSendMessage = async () => {
         if (!inputMessage.trim()) return;
 
         const userMsg: ChatMessage = {
@@ -84,17 +103,42 @@ export const BantuanDaruratModule: FC = () => {
         setInputMessage('');
         setIsTyping(true);
 
-        // Simulate AI response
-        setTimeout(() => {
+        try {
+            // Prepare conversation history for AI
+            const conversationHistory = messages.map(msg => ({
+                role: msg.type === 'user' ? 'user' as const : 'assistant' as const,
+                content: msg.message,
+            }));
+
+            // Add current user message
+            conversationHistory.push({
+                role: 'user',
+                content: inputMessage,
+            });
+
+            // Get AI response
+            const aiResponse = await aiService.chat(conversationHistory);
+
             const aiMsg: ChatMessage = {
                 id: (Date.now() + 1).toString(),
                 type: 'ai',
-                message: 'Terima kasih atas pesan Anda. Untuk bantuan darurat, silakan pilih kategori di bawah ini atau hubungi nomor darurat langsung.',
+                message: aiResponse,
                 timestamp: new Date(),
             };
+            
             setMessages(prev => [...prev, aiMsg]);
+        } catch (error) {
+            console.error('Error getting AI response:', error);
+            const errorMsg: ChatMessage = {
+                id: (Date.now() + 1).toString(),
+                type: 'ai',
+                message: 'Maaf, terjadi kesalahan. Silakan coba lagi atau hubungi CS kami di +62 817-4481-7180',
+                timestamp: new Date(),
+            };
+            setMessages(prev => [...prev, errorMsg]);
+        } finally {
             setIsTyping(false);
-        }, 1000);
+        }
     };
 
     const getStatIcon = (iconName: string) => {
@@ -190,7 +234,10 @@ export const BantuanDaruratModule: FC = () => {
                         </div>
 
                         {/* Chat Messages */}
-                        <div className="h-[500px] overflow-y-auto p-6 bg-gray-50">
+                        <div 
+                            ref={chatContainerRef}
+                            className="h-[500px] overflow-y-auto p-6 bg-gray-50"
+                        >
                             <div className="space-y-4">
                                 {messages.map((msg) => (
                                     <div key={msg.id}>
@@ -260,6 +307,8 @@ export const BantuanDaruratModule: FC = () => {
                                         </div>
                                     </div>
                                 )}
+
+                                {/* Auto scroll anchor - not used anymore */}
                             </div>
                         </div>
 

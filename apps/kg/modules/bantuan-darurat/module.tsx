@@ -1,106 +1,102 @@
 'use client';
 
-import { FC } from 'react';
-import { Phone, Users, Clock, Globe, AlertTriangle, MessageCircle, Ambulance, Scale, HardHat, FileX, ShieldAlert } from 'lucide-react';
-import { DUMMY_EMERGENCY_CONTACTS, EMERGENCY_STATS, EmergencyContact } from '../../hooks/bantuan-darurat/constant';
+import { FC, useState } from 'react';
+import { Phone, Users, Clock, Globe, AlertTriangle, MessageCircle, Ambulance, Scale, HardHat, FileX, ShieldAlert, Send, Bot } from 'lucide-react';
+import { DUMMY_EMERGENCY_CONTACTS, EMERGENCY_STATS } from '../../hooks/bantuan-darurat/constant';
 
-// Emergency Contact Card Component (All-in-One)
-const EmergencyContactCard: FC<{ contact: EmergencyContact }> = ({ contact }) => {
-    const getIcon = (iconName: string) => {
-        const iconMap: { [key: string]: any } = {
-            'ambulance': Ambulance,
-            'scale': Scale,
-            'hard-hat': HardHat,
-            'file-x': FileX,
-            'shield-alert': ShieldAlert,
-        };
-        const IconComponent = iconMap[iconName] || Phone;
-        return <IconComponent className="w-8 h-8" />;
-    };
-
-    const getUrgencyColor = (level: string) => {
-        const colorMap: { [key: string]: string } = {
-            'critical': 'from-red-600 to-red-700',
-            'high': 'from-orange-600 to-orange-700',
-            'medium': 'from-yellow-600 to-yellow-700',
-        };
-        return colorMap[level] || 'from-gray-600 to-gray-700';
-    };
-
-    const handleCall = () => {
-        window.location.href = `tel:${contact.phoneNumber}`;
-    };
-
-    const handleWhatsApp = () => {
-        const message = encodeURIComponent(
-            `Halo, saya memerlukan bantuan darurat terkait ${contact.type}`
-        );
-        window.open(
-            `https://wa.me/${contact.whatsappNumber}?text=${message}`,
-            '_blank'
-        );
-    };
-
-    return (
-        <div className="bg-white rounded-xl shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 overflow-hidden border-2 border-gray-100">
-            {/* Header dengan Icon */}
-            <div className={`bg-gradient-to-r ${getUrgencyColor(contact.urgencyLevel)} p-6 text-white relative`}>
-                <div className="flex items-start justify-between">
-                    <div className="flex items-center gap-4">
-                        <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center">
-                            {getIcon(contact.icon)}
-                        </div>
-                        <div>
-                            <h3 className="text-xl font-bold mb-1">{contact.type}</h3>
-                            {contact.is24Hours && (
-                                <span className="inline-block bg-white/30 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold">
-                                    24/7 Available
-                                </span>
-                            )}
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            {/* Content */}
-            <div className="p-6">
-                {/* Description */}
-                <p className="text-gray-600 mb-6 leading-relaxed">
-                    {contact.description}
-                </p>
-
-                {/* Operating Hours */}
-                <div className="flex items-center gap-2 mb-6 text-sm text-gray-500">
-                    <Clock className="w-4 h-4" />
-                    <span>{contact.operatingHours}</span>
-                </div>
-
-                {/* Action Buttons */}
-                <div className="space-y-3">
-                    {/* Call Button */}
-                    <button
-                        onClick={handleCall}
-                        className="w-full flex items-center justify-center gap-3 bg-red-500 text-white px-6 py-3 rounded-lg hover:bg-red-600 transition-colors font-semibold"
-                    >
-                        <Phone className="w-5 h-5" />
-                        <span>Hubungi: {contact.phoneNumber}</span>
-                    </button>
-
-                    {/* WhatsApp Button */}
-                    <button
-                        onClick={handleWhatsApp}
-                        className="w-full flex items-center justify-center gap-3 bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-600 transition-colors font-semibold"
-                    >
-                        <MessageCircle className="w-5 h-5" />
-                        <span>Chat WhatsApp</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-    );
-};
+interface ChatMessage {
+    id: string;
+    type: 'user' | 'ai';
+    message: string;
+    timestamp: Date;
+    options?: {
+        label: string;
+        action: () => void;
+        icon?: any;
+    }[];
+}
 
 export const BantuanDaruratModule: FC = () => {
+    const [messages, setMessages] = useState<ChatMessage[]>([
+        {
+            id: '1',
+            type: 'ai',
+            message: 'Halo! Saya AI Assistant KerjaDiluar. Saya siap membantu Anda dalam situasi darurat. Silakan pilih jenis bantuan yang Anda butuhkan:',
+            timestamp: new Date(),
+        }
+    ]);
+    const [inputMessage, setInputMessage] = useState('');
+    const [isTyping, setIsTyping] = useState(false);
+
+    const handleEmergencySelect = (contact: typeof DUMMY_EMERGENCY_CONTACTS[0]) => {
+        // Add user message
+        const userMsg: ChatMessage = {
+            id: Date.now().toString(),
+            type: 'user',
+            message: `Saya butuh bantuan untuk ${contact.type}`,
+            timestamp: new Date(),
+        };
+
+        setMessages(prev => [...prev, userMsg]);
+        setIsTyping(true);
+
+        // Simulate AI typing
+        setTimeout(() => {
+            const aiMsg: ChatMessage = {
+                id: (Date.now() + 1).toString(),
+                type: 'ai',
+                message: `Baik, saya akan menghubungkan Anda dengan ${contact.csName} (${contact.specialization}). Silakan pilih cara menghubungi:`,
+                timestamp: new Date(),
+                options: [
+                    {
+                        label: `📞 Telepon: ${contact.phoneNumber}`,
+                        action: () => window.location.href = `tel:${contact.phoneNumber}`,
+                        icon: Phone,
+                    },
+                    {
+                        label: '💬 Chat WhatsApp',
+                        action: () => {
+                            const message = encodeURIComponent(
+                                `Halo ${contact.csName}, saya memerlukan bantuan darurat terkait ${contact.type}`
+                            );
+                            window.open(`https://wa.me/${contact.whatsappNumber}?text=${message}`, '_blank');
+                        },
+                        icon: MessageCircle,
+                    }
+                ]
+            };
+            setMessages(prev => [...prev, aiMsg]);
+            setIsTyping(false);
+        }, 1000);
+    };
+
+    const handleSendMessage = () => {
+        if (!inputMessage.trim()) return;
+
+        const userMsg: ChatMessage = {
+            id: Date.now().toString(),
+            type: 'user',
+            message: inputMessage,
+            timestamp: new Date(),
+        };
+
+        setMessages(prev => [...prev, userMsg]);
+        setInputMessage('');
+        setIsTyping(true);
+
+        // Simulate AI response
+        setTimeout(() => {
+            const aiMsg: ChatMessage = {
+                id: (Date.now() + 1).toString(),
+                type: 'ai',
+                message: 'Terima kasih atas pesan Anda. Untuk bantuan darurat, silakan pilih kategori di bawah ini atau hubungi nomor darurat langsung.',
+                timestamp: new Date(),
+            };
+            setMessages(prev => [...prev, aiMsg]);
+            setIsTyping(false);
+        }, 1000);
+    };
+
     const getStatIcon = (iconName: string) => {
         const iconMap: { [key: string]: any } = {
             'phone': Phone,
@@ -171,25 +167,158 @@ export const BantuanDaruratModule: FC = () => {
             </div>
 
             {/* ═══════════════════════════════════
-                EMERGENCY CONTACT CARDS
+                AI CHATBOT INTERFACE
             ═══════════════════════════════════ */}
             <div className="max-w-[1440px] mx-auto px-6 md:px-14 lg:px-16 py-16">
-                {/* Section Header */}
-                <div className="text-center mb-12">
-                    <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                        Kontak Darurat
-                    </h2>
-                    <p className="text-gray-600 max-w-2xl mx-auto">
-                        Pilih jenis bantuan yang Anda butuhkan dan hubungi kami segera. 
-                        Tim kami siap membantu Anda 24/7.
-                    </p>
-                </div>
+                <div className="max-w-4xl mx-auto">
+                    {/* Chat Container */}
+                    <div className="bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-200">
+                        {/* Chat Header */}
+                        <div className="bg-gradient-to-r from-red-600 to-red-700 p-6 text-white">
+                            <div className="flex items-center gap-4">
+                                <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center">
+                                    <Bot className="w-6 h-6" />
+                                </div>
+                                <div>
+                                    <h3 className="text-lg font-bold">AI Assistant - Bantuan Darurat</h3>
+                                    <div className="flex items-center gap-2 text-sm text-white/90">
+                                        <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                                        <span>Online 24/7</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
 
-                {/* Emergency Cards Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {DUMMY_EMERGENCY_CONTACTS.map((contact) => (
-                        <EmergencyContactCard key={contact.id} contact={contact} />
-                    ))}
+                        {/* Chat Messages */}
+                        <div className="h-[500px] overflow-y-auto p-6 bg-gray-50">
+                            <div className="space-y-4">
+                                {messages.map((msg) => (
+                                    <div key={msg.id}>
+                                        {msg.type === 'ai' ? (
+                                            // AI Message
+                                            <div className="flex items-start gap-3">
+                                                <div className="w-8 h-8 bg-gradient-to-br from-red-500 to-pink-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                                    <Bot className="w-4 h-4 text-white" />
+                                                </div>
+                                                <div className="flex-1">
+                                                    <div className="bg-white rounded-2xl rounded-tl-sm px-4 py-3 shadow-md border border-gray-100 max-w-lg">
+                                                        <p className="text-sm text-gray-700 leading-relaxed">
+                                                            {msg.message}
+                                                        </p>
+                                                    </div>
+                                                    {msg.options && (
+                                                        <div className="mt-3 space-y-2">
+                                                            {msg.options.map((option, idx) => (
+                                                                <button
+                                                                    key={idx}
+                                                                    onClick={option.action}
+                                                                    className="w-full flex items-center gap-3 bg-white hover:bg-red-50 border border-gray-200 hover:border-red-300 rounded-xl px-4 py-3 transition-all group shadow-sm"
+                                                                >
+                                                                    {option.icon && (
+                                                                        <div className="w-8 h-8 bg-red-100 group-hover:bg-red-500 rounded-full flex items-center justify-center transition-colors">
+                                                                            <option.icon className="w-4 h-4 text-red-600 group-hover:text-white transition-colors" />
+                                                                        </div>
+                                                                    )}
+                                                                    <span className="text-sm font-semibold text-gray-900">
+                                                                        {option.label}
+                                                                    </span>
+                                                                </button>
+                                                            ))}
+                                                        </div>
+                                                    )}
+                                                    <span className="text-xs text-gray-400 mt-1 block">
+                                                        {msg.timestamp.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        ) : (
+                                            // User Message
+                                            <div className="flex justify-end">
+                                                <div className="bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-2xl rounded-tr-sm px-4 py-3 max-w-lg shadow-md">
+                                                    <p className="text-sm leading-relaxed">{msg.message}</p>
+                                                    <span className="text-xs text-white/70 mt-1 block text-right">
+                                                        {msg.timestamp.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        )}
+                                    </div>
+                                ))}
+
+                                {/* Typing Indicator */}
+                                {isTyping && (
+                                    <div className="flex items-start gap-3">
+                                        <div className="w-8 h-8 bg-gradient-to-br from-red-500 to-pink-500 rounded-full flex items-center justify-center">
+                                            <Bot className="w-4 h-4 text-white" />
+                                        </div>
+                                        <div className="bg-white rounded-2xl rounded-tl-sm px-4 py-3 shadow-md border border-gray-100">
+                                            <div className="flex gap-1">
+                                                <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
+                                                <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
+                                                <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+
+                        {/* Quick Actions - Emergency Categories */}
+                        <div className="p-4 bg-white border-t border-gray-200">
+                            <p className="text-xs text-gray-500 mb-3 font-semibold">Pilih Kategori Bantuan:</p>
+                            <div className="grid grid-cols-2 md:grid-cols-5 gap-2">
+                                {DUMMY_EMERGENCY_CONTACTS.map((contact) => {
+                                    const getIcon = (iconName: string) => {
+                                        const iconMap: { [key: string]: any } = {
+                                            'ambulance': Ambulance,
+                                            'scale': Scale,
+                                            'hard-hat': HardHat,
+                                            'file-x': FileX,
+                                            'shield-alert': ShieldAlert,
+                                        };
+                                        return iconMap[iconName] || Phone;
+                                    };
+                                    const Icon = getIcon(contact.icon);
+
+                                    return (
+                                        <button
+                                            key={contact.id}
+                                            onClick={() => handleEmergencySelect(contact)}
+                                            className="flex flex-col items-center gap-2 p-3 bg-gray-50 hover:bg-red-50 border border-gray-200 hover:border-red-300 rounded-xl transition-all group"
+                                        >
+                                            <div className="w-10 h-10 bg-red-100 group-hover:bg-red-500 rounded-full flex items-center justify-center transition-colors">
+                                                <Icon className="w-5 h-5 text-red-600 group-hover:text-white transition-colors" />
+                                            </div>
+                                            <span className="text-xs font-semibold text-gray-700 text-center leading-tight">
+                                                {contact.type}
+                                            </span>
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        </div>
+
+                        {/* Chat Input */}
+                        <div className="p-4 bg-white border-t border-gray-200">
+                            <div className="flex gap-2">
+                                <input
+                                    type="text"
+                                    value={inputMessage}
+                                    onChange={(e) => setInputMessage(e.target.value)}
+                                    onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
+                                    placeholder="Ketik pesan Anda..."
+                                    className="flex-1 px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-200 focus:border-red-500"
+                                />
+                                <button
+                                    onClick={handleSendMessage}
+                                    className="px-6 py-3 bg-red-500 text-white rounded-xl hover:bg-red-600 transition-colors flex items-center gap-2 font-semibold"
+                                >
+                                    <Send className="w-4 h-4" />
+                                    <span className="hidden sm:inline">Kirim</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 {/* Important Notice */}

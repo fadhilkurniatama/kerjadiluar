@@ -23,11 +23,25 @@ export const ProsesVisaModule: FC = (): ReactElement => {
     message: '',
   });
 
+  const [isSubmitted, setIsSubmitted] = useState(false);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     // Handle form submission
     console.log('Form submitted:', formData);
-    alert('Terima kasih! Tim kami akan segera menghubungi Anda.');
+    setIsSubmitted(true);
+
+    // Reset form after 3 seconds
+    setTimeout(() => {
+      setIsSubmitted(false);
+      setFormData({
+        fullName: '',
+        email: '',
+        phone: '',
+        visaType: '',
+        message: '',
+      });
+    }, 3000);
   };
 
   const handleChange = (

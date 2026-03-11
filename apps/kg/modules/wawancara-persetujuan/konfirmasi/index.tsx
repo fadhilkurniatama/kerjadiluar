@@ -5,7 +5,6 @@ import { BaseLayout } from '../../../components';
 import { WAWANCARA_DATA } from '../../../hooks/wawancara-persetujuan/constant';
 import {
   Calendar as CalendarIcon,
-  Clock,
   MapPin,
   User,
   ChevronRight,
@@ -37,7 +36,7 @@ export const WawancaraKonfirmasiModule: FC<WawancaraKonfirmasiModuleProps> = ({
   if (!wawancara) {
     return (
       <BaseLayout>
-        <div className="min-h-screen bg-pink-100 dark:bg-neutral-900 flex items-center justify-center">
+        <div className="min-h-screen bg-white dark:bg-neutral-900 flex items-center justify-center">
           <div className="text-center">
             <h1 className="text-4xl font-bold text-neutral-900 dark:text-neutral-50 mb-4">
               Data Tidak Ditemukan
@@ -90,7 +89,7 @@ export const WawancaraKonfirmasiModule: FC<WawancaraKonfirmasiModuleProps> = ({
   if (isSuccess) {
     return (
       <BaseLayout>
-        <div className="min-h-screen bg-pink-100 dark:bg-neutral-900 flex items-center justify-center px-4">
+        <div className="min-h-screen bg-white dark:bg-neutral-900 flex items-center justify-center px-4">
           <div className="max-w-2xl w-full bg-white dark:bg-neutral-800 rounded-2xl shadow-2xl p-12 text-center">
             <div className="w-20 h-20 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mx-auto mb-6">
               <CheckCircle className="w-12 h-12 text-green-600 dark:text-green-400" />
@@ -124,7 +123,7 @@ export const WawancaraKonfirmasiModule: FC<WawancaraKonfirmasiModuleProps> = ({
 
   return (
     <BaseLayout>
-      <div className="min-h-screen bg-pink-100 dark:bg-neutral-900">
+      <div className="min-h-screen bg-white dark:bg-neutral-900">
         <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           {/* Breadcrumb */}
           <nav className="flex items-center gap-2 text-sm mb-8">

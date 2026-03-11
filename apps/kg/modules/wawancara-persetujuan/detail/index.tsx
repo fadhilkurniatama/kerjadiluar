@@ -29,7 +29,7 @@ export const WawancaraDetailModule: FC<WawancaraDetailModuleProps> = ({
   if (!wawancara) {
     return (
       <BaseLayout>
-        <div className="min-h-screen bg-pink-100 dark:bg-neutral-900 flex items-center justify-center">
+        <div className="min-h-screen bg-white dark:bg-neutral-900 flex items-center justify-center">
           <div className="text-center">
             <h1 className="text-4xl font-bold text-neutral-900 dark:text-neutral-50 mb-4">
               Data Tidak Ditemukan
@@ -62,7 +62,7 @@ export const WawancaraDetailModule: FC<WawancaraDetailModuleProps> = ({
       case 'scheduled':
         return {
           badge:
-            'bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-300',
+            'bg-white text-neutral-700 dark:bg-neutral-700 dark:text-neutral-300 border border-neutral-300',
           text: 'Dijadwalkan',
         };
       case 'completed':
@@ -88,7 +88,7 @@ export const WawancaraDetailModule: FC<WawancaraDetailModuleProps> = ({
 
   return (
     <BaseLayout>
-      <div className="min-h-screen bg-pink-100 dark:bg-neutral-900">
+      <div className="min-h-screen bg-white dark:bg-neutral-900">
         <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           {/* Breadcrumb */}
           <nav className="flex items-center gap-2 text-sm mb-8">

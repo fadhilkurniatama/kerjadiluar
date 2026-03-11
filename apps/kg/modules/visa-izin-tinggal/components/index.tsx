@@ -3,8 +3,10 @@
 import { FC, ReactElement, useState } from 'react';
 import { ChevronDown, CheckCircle, Circle } from 'lucide-react';
 import { TVisa } from '../../../hooks/visa-izin-tinggal/constant';
+import Link from 'next/link';
 
 export const VisaCard: FC<TVisa> = ({
+  id,
   tipeVisa,
   negara,
   flag,
@@ -125,16 +127,18 @@ export const VisaCard: FC<TVisa> = ({
         </div>
 
         {/* Action Button */}
-        <button
-          disabled={status === 'unavailable'}
-          className={`w-full mt-4 py-3 rounded-lg font-semibold transition-all ${
-            status === 'available'
-              ? 'bg-blue-600 hover:bg-blue-700 text-white hover:scale-105 active:scale-95'
-              : 'bg-neutral-200 dark:bg-neutral-700 text-neutral-500 dark:text-neutral-500 cursor-not-allowed'
-          }`}
-        >
-          {status === 'available' ? 'Ajukan Sekarang' : 'Tidak Tersedia'}
-        </button>
+        <Link href={`/visa-izin-tinggal/${id}`}>
+          <button
+            disabled={status === 'unavailable'}
+            className={`w-full mt-4 py-3 rounded-lg font-semibold transition-all ${
+              status === 'available'
+                ? 'bg-gradient-to-r from-pink-600 to-red-600 text-white hover:from-pink-700 hover:to-red-700 hover:scale-105 active:scale-95'
+                : 'bg-neutral-200 dark:bg-neutral-700 text-neutral-500 dark:text-neutral-500 cursor-not-allowed'
+            }`}
+          >
+            {status === 'available' ? 'Lihat Detail' : 'Tidak Tersedia'}
+          </button>
+        </Link>
       </div>
     </div>
   );

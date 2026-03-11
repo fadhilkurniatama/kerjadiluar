@@ -37,27 +37,27 @@ export const WawancaraCard: FC<TWawancara> = ({
     switch (status) {
       case 'scheduled':
         return {
-          border: 'border-l-yellow-500',
+          border: '',
           badge:
-            'bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-300',
+            'bg-white text-neutral-700 dark:bg-neutral-700 dark:text-neutral-300 border border-neutral-300',
           text: 'Dijadwalkan',
         };
       case 'completed':
         return {
-          border: 'border-l-green-500',
+          border: '',
           badge:
             'bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300',
           text: 'Selesai',
         };
       case 'cancelled':
         return {
-          border: 'border-l-red-500',
+          border: '',
           badge: 'bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300',
           text: 'Dibatalkan',
         };
       default:
         return {
-          border: 'border-l-neutral-500',
+          border: '',
           badge: 'bg-neutral-100 text-neutral-700',
           text: status,
         };
@@ -69,7 +69,7 @@ export const WawancaraCard: FC<TWawancara> = ({
   return (
     <Link href={`/wawancara-persetujuan/${id}`}>
       <div
-        className={`bg-white dark:bg-neutral-800 rounded-xl shadow-md hover:shadow-2xl transition-all duration-300 border-l-4 ${styles.border} hover:border-l-8 border border-neutral-200 dark:border-neutral-700 overflow-hidden group cursor-pointer`}
+        className={`bg-white dark:bg-neutral-800 rounded-xl shadow-md hover:shadow-2xl transition-all duration-300 ${styles.border} border border-neutral-200 dark:border-neutral-700 overflow-hidden group cursor-pointer`}
       >
         <div className="p-6">
           <div className="flex items-center justify-between mb-4">
@@ -127,7 +127,7 @@ export const WawancaraCard: FC<TWawancara> = ({
 
 export const WawancaraCardSkeleton: FC = (): ReactElement => {
   return (
-    <div className="bg-white dark:bg-neutral-800 rounded-xl shadow-md border-l-4 border-l-neutral-300 border border-neutral-200 dark:border-neutral-700 overflow-hidden animate-pulse">
+    <div className="bg-white dark:bg-neutral-800 rounded-xl shadow-md border border-neutral-200 dark:border-neutral-700 overflow-hidden animate-pulse">
       <div className="p-6">
         <div className="flex items-center justify-between mb-4">
           <div className="h-6 bg-neutral-200 dark:bg-neutral-700 rounded w-24"></div>

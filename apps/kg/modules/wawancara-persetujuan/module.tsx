@@ -18,7 +18,7 @@ export const WawancaraPersetujuanModule: FC = (): ReactElement => {
 
   return (
     <BaseLayout>
-      <div className="min-h-screen bg-pink-100 dark:bg-neutral-900">
+      <div className="min-h-screen bg-white dark:bg-neutral-900">
         {/* Hero Banner */}
         <section className="bg-gradient-to-r from-pink-600 to-red-600 dark:from-pink-800 dark:to-red-800 py-16 px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto text-center">

@@ -191,18 +191,21 @@ export const VisaDetailModule: FC<VisaDetailProps> = ({
               <ArrowLeft className="w-4 h-4" />
               Kembali
             </Link>
-            <button
-              disabled={visa.status === 'unavailable'}
-              className={`inline-flex items-center gap-2 font-bold text-[14px] px-8 py-3 rounded-xl transition-all duration-200 shadow-md hover:shadow-lg ${
-                visa.status === 'unavailable'
-                  ? 'bg-neutral-300 text-neutral-500 cursor-not-allowed'
-                  : 'bg-red-base text-white hover:bg-yellow-400 hover:text-neutral-900'
-              }`}
-            >
-              {visa.status === 'unavailable'
-                ? 'Tidak Tersedia'
-                : 'Mulai Proses Visa'}
-            </button>
+            {visa.status === 'unavailable' ? (
+              <button
+                disabled
+                className="inline-flex items-center gap-2 font-bold text-[14px] px-8 py-3 rounded-xl transition-all duration-200 shadow-md bg-neutral-300 text-neutral-500 cursor-not-allowed"
+              >
+                Tidak Tersedia
+              </button>
+            ) : (
+              <Link
+                href="/visa-izin-tinggal/proses"
+                className="inline-flex items-center gap-2 bg-red-base text-white font-bold text-[14px] px-8 py-3 rounded-xl hover:bg-yellow-400 hover:text-neutral-900 transition-all duration-200 shadow-md hover:shadow-lg"
+              >
+                Mulai Proses Visa
+              </Link>
+            )}
           </div>
           {visa.status === 'unavailable' && (
             <p className="text-center text-neutral-500 text-[13px] mt-4">

@@ -331,6 +331,16 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         ],
       },
       {
+        name: 'Pelatihan',
+        submenus: [
+          {
+            name: 'Lihat Semua Pelatihan',
+            link: '/pelatihan',
+            icon: <BootcampProgramIcon />,
+          },
+        ],
+      },
+      {
         name: 'Solusi Lengkap',
         submenus: [
           {

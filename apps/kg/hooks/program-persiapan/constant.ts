@@ -1,4 +1,4 @@
-export interface ProgramPersiapan {
+﻿export interface ProgramPersiapan {
   id: string;
   name: string;
   description: string;
@@ -94,7 +94,7 @@ export const DUMMY_TESTIMONIALS: Testimonial[] = [
     id: '1',
     name: 'Rina Kusuma',
     origin: 'Surabaya, Jawa Timur',
-    destination: 'Jepang 🇯🇵',
+    destination: 'Jepang ­ƒç»­ƒçÁ',
     quote: 'Berkat program bahasa Jepang dan bimbingan dari KerjaDiluar, saya bisa lolos seleksi dan sekarang bekerja di Toyota, Nagoya. Program ini benar-benar mengubah hidup saya!',
     avatar: 'R',
     program: 'Persiapan Bahasa Jepang Level N4',
@@ -103,7 +103,7 @@ export const DUMMY_TESTIMONIALS: Testimonial[] = [
     id: '2',
     name: 'Dimas Pratama',
     origin: 'Bandung, Jawa Barat',
-    destination: 'Korea Selatan 🇰🇷',
+    destination: 'Korea Selatan ­ƒç░­ƒçÀ',
     quote: 'Modul komunikasi lintas budaya sangat membantu saya adaptasi di korea. dalam 2 bulan saya sudah bisa ngobrol sama rekan kerja dengan lancar!',
     avatar: 'D',
     program: 'Komunikasi Lintas Budaya',
@@ -112,7 +112,7 @@ export const DUMMY_TESTIMONIALS: Testimonial[] = [
     id: '3',
     name: 'Siti Nuraeni',
     origin: 'Tasikmalaya, Jawa Barat',
-    destination: 'Jepang 🇯🇵',
+    destination: 'Jepang ­ƒç»­ƒçÁ',
     quote: 'Program teknis manufaktur di sini lengkap banget. Saya yang awalnya sama sekali tidak paham mesin, sekarang jadi operator produksi di perusahaan elektronik di Osaka.',
     avatar: 'S',
     program: 'Teknisi Manufaktur Dasar',

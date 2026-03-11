@@ -244,6 +244,7 @@ export const PelatihanDetailModule: React.FC<PelatihanDetailModuleProps> = ({ id
                         Kembali
                     </button>
                     <button
+                        onClick={() => !isFull && router.push(`/pelatihan/${id}/daftar`)}
                         disabled={isFull}
                         className={`flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl font-bold transition-all text-white ${
                             isFull 

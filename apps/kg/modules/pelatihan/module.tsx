@@ -1,8 +1,8 @@
 'use client';
 import React, { useState } from 'react';
 import { DUMMY_PELATIHAN } from '../../hooks/pelatihan/constant';
-import { PelatihanCard } from './components';
-import { Search, Globe, Languages, Settings, Users, BookOpen, Award, Star, GraduationCap, SearchX } from 'lucide-react';
+import { PelatihanCard, EmptyState, PelatihanCardSkeleton } from './components';
+import { Search, Globe, Languages, Settings, Users, BookOpen, Award, Star, GraduationCap } from 'lucide-react';
 
 const STATS = [
     { value: '8', label: 'Pelatihan Aktif', icon: <BookOpen className="w-8 h-8 text-blue-400" /> },
@@ -177,27 +177,10 @@ export const PelatihanModule = () => {
             <div className="container mx-auto px-4 py-6 max-w-7xl">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                     {filteredPelatihan.length === 0 ? (
-                        <div className="col-span-full flex flex-col items-center justify-center py-20 text-center bg-white rounded-2xl border-2 border-dashed border-gray-200">
-                            <div className="mb-4">
-                                <SearchX className="w-16 h-16 text-gray-400 mx-auto" />
-                            </div>
-                            <h3 className="text-xl font-bold text-gray-900 mb-2">
-                                Pelatihan Tidak Ditemukan
-                            </h3>
-                            <p className="text-gray-500 max-w-xs mb-6">
-                                Tidak ada pelatihan yang sesuai dengan pencarian atau filter Anda.
-                            </p>
-                            <button
-                                onClick={handleResetFilters}
-                                className="px-6 py-3 rounded-full text-white text-sm font-bold shadow-lg transition-all hover:scale-105"
-                                style={{
-                                    background: 'linear-gradient(135deg, #c0392b, #d81b60)',
-                                }}
-                            >
-                                Reset Pencarian & Filter
-                            </button>
-                        </div>
+                        // Show empty state when no results
+                        <EmptyState onReset={handleResetFilters} />
                     ) : (
+                        // Show actual pelatihan cards
                         filteredPelatihan.map((pelatihan) => (
                             <PelatihanCard key={pelatihan.id} pelatihan={pelatihan} />
                         ))

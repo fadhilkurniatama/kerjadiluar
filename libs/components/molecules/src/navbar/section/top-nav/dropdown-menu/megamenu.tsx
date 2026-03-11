@@ -39,8 +39,8 @@ export const NavbarMegaMenu: FC<TNavbarMegaMenuProps> = ({
             leaveFrom="opacity-100 translate-y-0"
             leaveTo="opacity-0 -translate-y-12"
           >
-            {/* {activeIndex !== null && (
-              <Menu.Items className="absolute -left-16 top-2 origin-top-right bg-white shadow-md rounded-md overflow-hidden h-auto w-[240px] md:w-[500px] border-s-8 border-primary-500">
+            {activeIndex !== null && megaMenuItems[activeIndex]?.submenus && (
+              <Menu.Items className="absolute -left-16 top-2 origin-top-right bg-white shadow-md rounded-md overflow-hidden h-auto w-[240px] md:w-[500px] border-s-8 border-red-500">
                 <div className="grid grid-cols-2 text-start justify-start items-center">
                   {megaMenuItems[activeIndex].submenus.map((submenu, idx) => (
                     <Link href={submenu.link && submenu.link} key={idx}>
@@ -75,7 +75,7 @@ export const NavbarMegaMenu: FC<TNavbarMegaMenuProps> = ({
                   ))}
                 </div>
               </Menu.Items>
-            )} */}
+            )}
           </Transition>
         </Menu>
       ))}

@@ -34,41 +34,38 @@ export const ProgramPersiapanSuksesModule: React.FC<Props> = ({ id }) => {
     }
 
     return (
-        <div className="min-h-screen relative overflow-hidden" style={{ background: 'linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%)' }}>
+        <div className="min-h-screen relative overflow-hidden" style={{ background: '#faf6f0' }}>
             {/* Animated Background Elements */}
-            <div className="absolute inset-0 overflow-hidden">
+            <div className="absolute inset-0 overflow-hidden opacity-20">
                 {/* Floating Circles */}
-                <div className="absolute top-10 left-10 w-32 h-32 bg-yellow-300 rounded-full opacity-20 animate-bounce" style={{ animationDelay: '0s', animationDuration: '3s' }}></div>
-                <div className="absolute top-40 right-20 w-24 h-24 bg-pink-300 rounded-full opacity-20 animate-bounce" style={{ animationDelay: '0.5s', animationDuration: '4s' }}></div>
-                <div className="absolute bottom-20 left-1/4 w-40 h-40 bg-blue-300 rounded-full opacity-20 animate-bounce" style={{ animationDelay: '1s', animationDuration: '5s' }}></div>
-                <div className="absolute bottom-40 right-1/3 w-28 h-28 bg-green-300 rounded-full opacity-20 animate-bounce" style={{ animationDelay: '1.5s', animationDuration: '3.5s' }}></div>
+                <div className="absolute top-10 left-10 w-32 h-32 bg-red-200 rounded-full opacity-30 animate-bounce" style={{ animationDelay: '0s', animationDuration: '3s' }}></div>
+                <div className="absolute top-40 right-20 w-24 h-24 bg-pink-200 rounded-full opacity-30 animate-bounce" style={{ animationDelay: '0.5s', animationDuration: '4s' }}></div>
+                <div className="absolute bottom-20 left-1/4 w-40 h-40 bg-orange-200 rounded-full opacity-30 animate-bounce" style={{ animationDelay: '1s', animationDuration: '5s' }}></div>
+                <div className="absolute bottom-40 right-1/3 w-28 h-28 bg-yellow-200 rounded-full opacity-30 animate-bounce" style={{ animationDelay: '1.5s', animationDuration: '3.5s' }}></div>
                 
                 {/* Confetti-like elements */}
-                <div className="absolute top-20 left-1/3 w-4 h-4 bg-red-400 rotate-45 animate-ping" style={{ animationDelay: '0.2s' }}></div>
-                <div className="absolute top-32 right-1/4 w-3 h-3 bg-yellow-400 rotate-12 animate-ping" style={{ animationDelay: '0.4s' }}></div>
-                <div className="absolute bottom-32 left-1/2 w-5 h-5 bg-green-400 rotate-45 animate-ping" style={{ animationDelay: '0.6s' }}></div>
-                <div className="absolute top-1/2 right-20 w-4 h-4 bg-blue-400 rotate-12 animate-ping" style={{ animationDelay: '0.8s' }}></div>
+                <div className="absolute top-20 left-1/3 w-4 h-4 bg-red-300 rotate-45 animate-ping" style={{ animationDelay: '0.2s' }}></div>
+                <div className="absolute top-32 right-1/4 w-3 h-3 bg-pink-300 rotate-12 animate-ping" style={{ animationDelay: '0.4s' }}></div>
+                <div className="absolute bottom-32 left-1/2 w-5 h-5 bg-orange-300 rotate-45 animate-ping" style={{ animationDelay: '0.6s' }}></div>
+                <div className="absolute top-1/2 right-20 w-4 h-4 bg-yellow-300 rotate-12 animate-ping" style={{ animationDelay: '0.8s' }}></div>
                 
                 {/* Stars */}
                 <div className="absolute top-16 right-1/3 animate-pulse" style={{ animationDelay: '0s' }}>
-                    <Star className="w-10 h-10 text-yellow-300 fill-yellow-300" />
+                    <Star className="w-10 h-10 text-red-300 fill-red-300" />
                 </div>
                 <div className="absolute top-1/3 left-20 animate-pulse" style={{ animationDelay: '0.5s' }}>
-                    <Sparkles className="w-8 h-8 text-yellow-200 fill-yellow-200" />
+                    <Sparkles className="w-8 h-8 text-pink-300 fill-pink-300" />
                 </div>
                 <div className="absolute bottom-1/4 right-16 animate-pulse" style={{ animationDelay: '1s' }}>
-                    <PartyPopper className="w-12 h-12 text-pink-300 fill-pink-300" />
+                    <PartyPopper className="w-12 h-12 text-orange-300 fill-orange-300" />
                 </div>
                 <div className="absolute top-1/4 right-10 animate-pulse" style={{ animationDelay: '1.5s' }}>
-                    <Zap className="w-8 h-8 text-purple-300 fill-purple-300" />
+                    <Zap className="w-8 h-8 text-yellow-300 fill-yellow-300" />
                 </div>
                 <div className="absolute bottom-16 left-16 animate-pulse" style={{ animationDelay: '2s' }}>
-                    <Star className="w-10 h-10 text-yellow-400 fill-yellow-400" />
+                    <Star className="w-10 h-10 text-red-400 fill-red-400" />
                 </div>
             </div>
-
-            {/* Background Image with Overlay */}
-            <div className="absolute inset-0 bg-cover bg-center opacity-5" style={{ backgroundImage: 'url(/images/kerjadiluar/landingPage/career/career-background.png)' }} />
             
             <div className="relative container mx-auto px-4 py-16 max-w-4xl">
                 {/* Success Animation */}
@@ -76,13 +73,13 @@ export const ProgramPersiapanSuksesModule: React.FC<Props> = ({ id }) => {
                     <div className="inline-flex items-center justify-center w-24 h-24 rounded-full bg-gradient-to-br from-emerald-400 to-green-500 shadow-2xl mb-6 animate-bounce">
                         <CheckCircle className="w-12 h-12 text-white" strokeWidth={3} />
                     </div>
-                    <h1 className="text-3xl md:text-[44px] font-bold uppercase text-white mb-3 drop-shadow-lg flex items-center justify-center gap-3">
-                        Pendaftaran Berhasil! <PartyPopper className="w-10 h-10 md:w-12 md:h-12 text-yellow-300" />
+                    <h1 className="text-3xl md:text-[44px] font-bold uppercase text-gray-900 mb-3 drop-shadow-sm flex items-center justify-center gap-3">
+                        Pendaftaran Berhasil! <PartyPopper className="w-10 h-10 md:w-12 md:h-12 text-red-600" />
                     </h1>
-                    <p className="text-base md:text-[22px] text-yellow-200 max-w-2xl mx-auto font-bold drop-shadow-md">
+                    <p className="text-base md:text-[22px] text-gray-700 max-w-2xl mx-auto font-bold drop-shadow-sm">
                         Selamat! Anda telah berhasil mendaftar program
                     </p>
-                    <p className="text-xl md:text-2xl font-bold text-white mt-2 drop-shadow-lg">
+                    <p className="text-xl md:text-2xl font-bold text-red-600 mt-2 drop-shadow-sm">
                         {program.name}
                     </p>
                 </div>

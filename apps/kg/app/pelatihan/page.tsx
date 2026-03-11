@@ -1,7 +1,7 @@
 import { Metadata, NextPage } from 'next';
 import { LayoutFooter } from '../../components/footer';
 import { BaseLayout } from '../../components/layouts/base/section';
-import { PelatihanModule } from '../../modules/pelatihan/module';
+import { PelatihanModule } from '../../modules/pelatihan';
 
 export const metadata: Metadata = {
   title: 'Pelatihan Kerja Luar Negeri | KerjaDiluar',

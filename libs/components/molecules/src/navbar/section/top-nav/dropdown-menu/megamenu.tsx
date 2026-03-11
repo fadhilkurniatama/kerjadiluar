@@ -33,14 +33,15 @@ export const NavbarMegaMenu: FC<TNavbarMegaMenuProps> = ({
           </div>
           <Transition
             as="div"
-            enter="transition ease duration-500 transform"
-            enterFrom="opacity-0 -translate-y-1"
-            enterTo="opacity-100 translate-y-0"
-            leaveFrom="opacity-100 translate-y-0"
-            leaveTo="opacity-0 -translate-y-12"
+            enter="transition-none"
+            enterFrom="opacity-0"
+            enterTo="opacity-100"
+            leave="transition-none"
+            leaveFrom="opacity-100"
+            leaveTo="opacity-0"
           >
             {activeIndex !== null && megaMenuItems[activeIndex]?.submenus && (
-              <Menu.Items className="absolute -left-16 top-2 origin-top-right bg-white shadow-md rounded-md overflow-hidden h-auto w-[240px] md:w-[500px] border-s-8 border-red-500">
+              <Menu.Items className="absolute -left-16 top-12 origin-top-right bg-white shadow-md rounded-md overflow-hidden h-auto w-[240px] md:w-[500px] border-s-8 border-red-500">
                 <div className="grid grid-cols-2 text-start justify-start items-center">
                   {megaMenuItems[activeIndex]?.submenus?.map((submenu, idx) => (
                     <Link href={submenu.link && submenu.link} key={idx}>

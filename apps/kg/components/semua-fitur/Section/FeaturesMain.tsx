@@ -68,7 +68,7 @@ const Features: FC = (): ReactElement => {
             >
               <CardSemuaFitur
                 className="items-start justify-start flex "
-                href={fitur.slug}
+                href={fitur.status ? fitur.slug : undefined}
                 hasImage={true}
                 src={fitur.icon}
                 imgStyle="ml-3 mb-2"

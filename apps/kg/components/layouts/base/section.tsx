@@ -36,6 +36,7 @@ import {
 } from 'react-icons/io5';
 import { useRecoilState } from 'recoil';
 import { useProfile } from '../../../hooks/profile/hook';
+import { FloatingCSButton } from '../../floating-cs-button';
 import { BootcampIcon } from './assets/icons/ic-bootcamp';
 import { ConvertionIcon } from './assets/icons/ic-convertion';
 import { GradingIcon } from './assets/icons/ic-grading';
@@ -309,11 +310,6 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         name: 'Program Persiapan',
         submenus: [
           {
-            name: 'Pelatihan',
-            link: '/pelatihan',
-            icon: <BootcampProgramIcon />,
-          },
-          {
             name: 'Tes & Sertifikasi',
             link: '/tes-sertifikasi',
             icon: <MystudyIcon />,
@@ -327,6 +323,16 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
             name: 'Lihat Semua Program',
             link: '/program-persiapan',
             icon: <KuliahIcon />,
+          },
+        ],
+      },
+      {
+        name: 'Pelatihan',
+        submenus: [
+          {
+            name: 'Lihat Semua Pelatihan',
+            link: '/pelatihan',
+            icon: <BootcampProgramIcon />,
           },
         ],
       },
@@ -487,6 +493,9 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
       <section className="flex flex-col h-full pb-16 sm:pb-0">
         {children}
       </section>
+
+      {/* Floating CS Button - Global */}
+      <FloatingCSButton />
 
       {/* {status === 'authenticated' && (
         <div className="fixed bottom-16 right-4 bg-white p-2 rounded-lg shadow-md">

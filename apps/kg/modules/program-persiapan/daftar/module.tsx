@@ -1,7 +1,7 @@
 'use client';
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { User, Mail, Phone, GraduationCap, Clock, MessageSquare, CheckCircle, Settings, Target, Star, Globe } from 'lucide-react';
+import { User, Mail, Phone, GraduationCap, Clock, MessageSquare, CheckCircle, Settings, Target, Star, Globe, Lightbulb, Briefcase } from 'lucide-react';
 import { DUMMY_PROGRAM_PERSIAPAN } from '../../../hooks/program-persiapan/constant';
 
 interface Props {
@@ -17,6 +17,7 @@ export const ProgramPersiapanDaftarModule: React.FC<Props> = ({ id }) => {
         email: '',
         nomorTelepon: '',
         pendidikanTerakhir: '',
+        pengalamanKerja: '',
         motivasi: '',
         jadwalPreferensi: 'pagi',
         persetujuan: false,
@@ -159,7 +160,7 @@ export const ProgramPersiapanDaftarModule: React.FC<Props> = ({ id }) => {
                                         required
                                         value={formData.namaLengkap}
                                         onChange={handleChange}
-                                        className="w-full px-5 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all text-gray-900 font-medium placeholder:text-gray-400"
+                                        className="w-full px-5 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-red-200 focus:border-red-500 transition-all text-gray-900 font-medium placeholder:text-gray-400"
                                         placeholder="Masukkan nama lengkap Anda"
                                     />
                                 </div>
@@ -177,7 +178,7 @@ export const ProgramPersiapanDaftarModule: React.FC<Props> = ({ id }) => {
                                         required
                                         value={formData.email}
                                         onChange={handleChange}
-                                        className="w-full px-5 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all text-gray-900 font-medium placeholder:text-gray-400"
+                                        className="w-full px-5 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-red-200 focus:border-red-500 transition-all text-gray-900 font-medium placeholder:text-gray-400"
                                         placeholder="nama@email.com"
                                     />
                                 </div>
@@ -195,13 +196,13 @@ export const ProgramPersiapanDaftarModule: React.FC<Props> = ({ id }) => {
                                         required
                                         value={formData.nomorTelepon}
                                         onChange={handleChange}
-                                        className="w-full px-5 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all text-gray-900 font-medium placeholder:text-gray-400"
+                                        className="w-full px-5 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-red-200 focus:border-red-500 transition-all text-gray-900 font-medium placeholder:text-gray-400"
                                         placeholder="08xxxxxxxxxx"
                                     />
                                 </div>
 
                                 {/* Pendidikan Terakhir */}
-                                <div className="md:col-span-2">
+                                <div>
                                     <label htmlFor="pendidikanTerakhir" className="flex items-center gap-2 text-sm font-bold text-gray-700 mb-3">
                                         <GraduationCap className="w-4 h-4 text-red-600" />
                                         Pendidikan Terakhir <span className="text-red-500">*</span>
@@ -212,7 +213,7 @@ export const ProgramPersiapanDaftarModule: React.FC<Props> = ({ id }) => {
                                         required
                                         value={formData.pendidikanTerakhir}
                                         onChange={handleChange}
-                                        className="w-full px-5 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all text-gray-900 font-medium bg-white cursor-pointer"
+                                        className="w-full px-5 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-red-200 focus:border-red-500 transition-all text-gray-900 font-medium bg-white cursor-pointer"
                                     >
                                         <option value="">Pilih pendidikan terakhir</option>
                                         <option value="SMA/SMK">SMA/SMK</option>
@@ -220,6 +221,29 @@ export const ProgramPersiapanDaftarModule: React.FC<Props> = ({ id }) => {
                                         <option value="S1">S1</option>
                                         <option value="S2">S2</option>
                                         <option value="S3">S3</option>
+                                    </select>
+                                </div>
+
+                                {/* Pengalaman Kerja */}
+                                <div>
+                                    <label htmlFor="pengalamanKerja" className="flex items-center gap-2 text-sm font-bold text-gray-700 mb-3">
+                                        <Briefcase className="w-4 h-4 text-red-600" />
+                                        Pengalaman Kerja <span className="text-red-500">*</span>
+                                    </label>
+                                    <select
+                                        id="pengalamanKerja"
+                                        name="pengalamanKerja"
+                                        required
+                                        value={formData.pengalamanKerja}
+                                        onChange={handleChange}
+                                        className="w-full px-5 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-red-200 focus:border-red-500 transition-all text-gray-900 font-medium bg-white cursor-pointer"
+                                    >
+                                        <option value="">Pilih pengalaman kerja</option>
+                                        <option value="Belum Ada">Belum Ada Pengalaman</option>
+                                        <option value="< 1 Tahun">Kurang dari 1 Tahun</option>
+                                        <option value="1-3 Tahun">1-3 Tahun</option>
+                                        <option value="3-5 Tahun">3-5 Tahun</option>
+                                        <option value="> 5 Tahun">Lebih dari 5 Tahun</option>
                                     </select>
                                 </div>
                             </div>
@@ -286,7 +310,7 @@ export const ProgramPersiapanDaftarModule: React.FC<Props> = ({ id }) => {
                                         value={formData.motivasi}
                                         onChange={handleChange}
                                         rows={5}
-                                        className="w-full px-5 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all resize-none text-gray-900 font-medium placeholder:text-gray-400"
+                                        className="w-full px-5 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-red-200 focus:border-red-500 transition-all resize-none text-gray-900 font-medium placeholder:text-gray-400"
                                         placeholder="Ceritakan motivasi Anda mengikuti program ini... Apa yang ingin Anda capai?"
                                     />
                                     <p className="text-xs text-gray-500 mt-2">Minimal 50 karakter</p>
@@ -357,8 +381,8 @@ export const ProgramPersiapanDaftarModule: React.FC<Props> = ({ id }) => {
                                         </>
                                     ) : (
                                         <>
+                                            <CheckCircle className="w-5 h-5" />
                                             Daftar Sekarang
-                                            <span className="text-xl">🚀</span>
                                         </>
                                     )}
                                 </span>
@@ -371,7 +395,9 @@ export const ProgramPersiapanDaftarModule: React.FC<Props> = ({ id }) => {
                 {/* Info Box */}
                 <div className="mt-8 bg-white/95 backdrop-blur-sm border-2 border-blue-200 rounded-2xl p-6 shadow-xl">
                     <div className="flex gap-4">
-                        <div className="text-3xl">💡</div>
+                        <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                            <Lightbulb className="w-6 h-6 text-blue-600" />
+                        </div>
                         <div>
                             <h3 className="font-black text-blue-900 mb-3 text-lg">Informasi Penting</h3>
                             <ul className="text-sm text-blue-800 space-y-2">

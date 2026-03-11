@@ -33,12 +33,12 @@ export const NavbarMegaMenu: FC<TNavbarMegaMenuProps> = ({
           </div>
           <Transition
             as="div"
-            enter="transition ease-out duration-100"
-            enterFrom="opacity-0 scale-95"
-            enterTo="opacity-100 scale-100"
-            leave="transition ease-in duration-75"
-            leaveFrom="opacity-100 scale-100"
-            leaveTo="opacity-0 scale-95"
+            enter="transition-none"
+            enterFrom="opacity-0"
+            enterTo="opacity-100"
+            leave="transition-none"
+            leaveFrom="opacity-100"
+            leaveTo="opacity-0"
           >
             {activeIndex !== null && megaMenuItems[activeIndex]?.submenus && (
               <Menu.Items className="absolute -left-16 top-12 origin-top-right bg-white shadow-md rounded-md overflow-hidden h-auto w-[240px] md:w-[500px] border-s-8 border-red-500">

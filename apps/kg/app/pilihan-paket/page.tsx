@@ -1,15 +1,18 @@
-import { PilihPaketModule } from '../../modules/pilihan-paket/module';
-import { Metadata, NextPage } from 'next';
-import { ReactElement } from 'react';
+import { Metadata } from 'next';
+import PilihanPaketModule from '../../modules/pilihan-paket/module';
+import { BaseLayout } from '../../components/layouts/base/section';
 
 export const metadata: Metadata = {
   title: 'Pilihan Paket',
-  description:
-    'Pilih paket yang sesuai dengan pengalaman dan kesiapanmu. Dari paket gratis hingga intensif bagi skilled worker — kami bantu sampai kamu tembus kerja di Jepang.',
+  description: 'Pilih paket yang sesuai dengan kebutuhan Anda',
 };
 
-const PilihPaketPage: NextPage = (): ReactElement => {
-  return <PilihPaketModule />;
-};
-
-export default PilihPaketPage;
+export default function PilihanPaketPage() {
+  return (
+    <BaseLayout>
+      <section className="min-h-screen bg-neutral-50">
+        <PilihanPaketModule />
+      </section>
+    </BaseLayout>
+  );
+}

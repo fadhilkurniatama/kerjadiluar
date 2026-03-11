@@ -1,133 +1,84 @@
-export type TVisaDocument = {
-  name: string;
-  required: boolean;
-};
+import { TVisaIzinTinggalItem } from './type';
 
-export type TVisa = {
-  id: number;
-  tipeVisa: string;
-  negara: string;
-  flag: string;
-  deskripsi: string;
-  waktuProses: string;
-  dokumen: TVisaDocument[];
-  biaya: string;
-  status: 'available' | 'unavailable';
-};
-
-export const VISA_DATA: TVisa[] = [
+export const DUMMY_VISA_IZIN_TINGGAL_DATA: TVisaIzinTinggalItem[] = [
   {
     id: 1,
-    tipeVisa: 'Working Holiday Visa',
-    negara: 'Jepang',
-    flag: '🇯🇵',
-    deskripsi:
-      'Visa untuk bekerja sambil berlibur di Jepang hingga 1 tahun. Cocok untuk usia 18-30 tahun.',
-    waktuProses: '4-6 minggu',
-    dokumen: [
-      { name: 'Paspor (minimal 6 bulan)', required: true },
-      { name: 'Foto 4x6 (2 lembar)', required: true },
-      { name: 'Surat sponsor dari perusahaan', required: true },
-      { name: 'Rekening koran 3 bulan terakhir', required: true },
-      { name: 'Sertifikat bahasa Jepang', required: false },
-      { name: 'Asuransi perjalanan', required: true },
+    visa_type: 'Visa Kerja (Technical Intern Training)',
+    country: 'Jepang',
+    description:
+      'Visa untuk program pelatihan teknis di Jepang. Berlaku untuk pekerja yang mengikuti program magang teknis resmi melalui JITCO atau organisasi pengirim yang terdaftar.',
+    processing_time: '2-3 bulan',
+    documents_required: [
+      'Paspor dengan masa berlaku minimal 2 tahun',
+      'Formulir aplikasi visa (telah diisi lengkap)',
+      'Foto paspor 4x3 cm (2 lembar)',
+      'Surat penerimaan dari perusahaan Jepang',
+      'Certificate of Eligibility (CoE)',
+      'Ijazah dan transkrip nilai terakhir',
+      'Surat keterangan sehat dari rumah sakit',
+      'Sertifikat kemampuan bahasa Jepang (JLPT)',
     ],
-    biaya: 'Rp 3.500.000',
+    fee: 'Rp 500.000 - Rp 1.000.000',
     status: 'available',
   },
   {
     id: 2,
-    tipeVisa: 'Work Permit Visa',
-    negara: 'Korea Selatan',
-    flag: '🇰🇷',
-    deskripsi:
-      'Visa kerja untuk bekerja di Korea Selatan dengan kontrak minimal 1 tahun.',
-    waktuProses: '6-8 minggu',
-    dokumen: [
-      { name: 'Paspor (minimal 6 bulan)', required: true },
-      { name: 'Foto 3x4 (4 lembar)', required: true },
-      { name: 'Kontrak kerja dari perusahaan Korea', required: true },
-      { name: 'Ijazah terakhir (legalisir)', required: true },
-      { name: 'SKCK', required: true },
-      { name: 'Sertifikat TOPIK', required: false },
+    visa_type: 'Visa Kerja E-9 (Non-Professional Employment)',
+    country: 'Korea Selatan',
+    description:
+      'Visa kerja untuk tenaga kerja asing non-profesional di Korea Selatan melalui program Employment Permit System (EPS). Wajib lulus tes EPS-TOPIK.',
+    processing_time: '1-2 bulan',
+    documents_required: [
+      'Paspor dengan masa berlaku minimal 1.5 tahun',
+      'Formulir aplikasi visa Korea',
+      'Foto paspor 3.5x4.5 cm (2 lembar)',
+      'Kontrak kerja dari perusahaan Korea',
+      'Sertifikat lulus EPS-TOPIK',
+      'Surat keterangan catatan kepolisian (SKCK)',
+      'Hasil medical check-up',
+      'Bukti pelatihan pra-keberangkatan',
     ],
-    biaya: 'Rp 4.200.000',
+    fee: 'Rp 600.000 - Rp 1.200.000',
     status: 'available',
   },
   {
     id: 3,
-    tipeVisa: 'Skilled Worker Visa',
-    negara: 'Jerman',
-    flag: '🇩🇪',
-    deskripsi:
-      'Visa untuk pekerja terampil dengan kualifikasi khusus di bidang IT, engineering, atau kesehatan.',
-    waktuProses: '8-12 minggu',
-    dokumen: [
-      { name: 'Paspor (minimal 6 bulan)', required: true },
-      { name: 'Foto biometrik', required: true },
-      { name: 'Kontrak kerja', required: true },
-      { name: 'Ijazah dan transkrip (terjemahan tersumpah)', required: true },
-      { name: 'CV lengkap', required: true },
-      { name: 'Sertifikat bahasa Jerman (B1)', required: false },
+    visa_type: 'Specified Skilled Worker (SSW) Visa',
+    country: 'Jepang',
+    description:
+      'Visa untuk pekerja terampil di 14 sektor industri Jepang. Memerlukan kelulusan ujian keterampilan dan bahasa Jepang yang ditentukan pemerintah Jepang.',
+    processing_time: '3-4 bulan',
+    documents_required: [
+      'Paspor dengan masa berlaku minimal 2 tahun',
+      'Certificate of Eligibility (CoE)',
+      'Sertifikat lulus ujian keterampilan sektor terkait',
+      'Sertifikat JLPT N4 atau JFT-Basic A2',
+      'Kontrak kerja dari perusahaan Jepang',
+      'Riwayat hidup (CV) dalam bahasa Jepang',
+      'Surat keterangan pengalaman kerja',
+      'Hasil pemeriksaan kesehatan',
     ],
-    biaya: 'Rp 5.800.000',
-    status: 'unavailable',
+    fee: 'Rp 500.000 - Rp 1.500.000',
+    status: 'available',
   },
   {
     id: 4,
-    tipeVisa: 'Temporary Work Visa',
-    negara: 'Australia',
-    flag: '🇦🇺',
-    deskripsi:
-      'Visa kerja sementara untuk bekerja di Australia hingga 4 tahun dengan sponsor perusahaan.',
-    waktuProses: '3-5 bulan',
-    dokumen: [
-      { name: 'Paspor (minimal 6 bulan)', required: true },
-      { name: 'Foto paspor', required: true },
-      { name: 'Nomination dari sponsor', required: true },
-      { name: 'Skill assessment', required: true },
-      { name: 'Tes kesehatan', required: true },
-      { name: 'IELTS/TOEFL', required: true },
+    visa_type: 'Visa Kerja E-7 (Special Occupation)',
+    country: 'Korea Selatan',
+    description:
+      'Visa untuk tenaga profesional dengan keahlian khusus di Korea Selatan. Ditujukan bagi pekerja dengan kualifikasi tinggi di bidang IT, teknik, dan profesi khusus lainnya.',
+    processing_time: '2-3 bulan',
+    documents_required: [
+      'Paspor dengan masa berlaku minimal 1.5 tahun',
+      'Ijazah S1 atau sertifikat keahlian terkait',
+      'Surat rekomendasi dari perusahaan Korea',
+      'Kontrak kerja resmi',
+      'Portofolio atau bukti pengalaman kerja',
+      'Sertifikat TOPIK Level 4 atau lebih',
+      'Surat keterangan catatan kepolisian (SKCK)',
+      'Foto paspor 3.5x4.5 cm (2 lembar)',
     ],
-    biaya: 'Rp 8.500.000',
-    status: 'available',
-  },
-  {
-    id: 5,
-    tipeVisa: 'Tier 2 Work Visa',
-    negara: 'Inggris',
-    flag: '🇬🇧',
-    deskripsi:
-      'Visa kerja untuk profesional dengan sponsor dari perusahaan UK yang terdaftar.',
-    waktuProses: '3-4 bulan',
-    dokumen: [
-      { name: 'Paspor (minimal 6 bulan)', required: true },
-      { name: 'Certificate of Sponsorship', required: true },
-      { name: 'Bukti kemampuan bahasa Inggris', required: true },
-      { name: 'Bukti keuangan', required: true },
-      { name: 'TB test certificate', required: true },
-      { name: 'Criminal record certificate', required: false },
-    ],
-    biaya: 'Rp 12.000.000',
+    fee: 'Rp 800.000 - Rp 1.500.000',
     status: 'unavailable',
-  },
-  {
-    id: 6,
-    tipeVisa: 'Employment Pass',
-    negara: 'Singapura',
-    flag: '🇸🇬',
-    deskripsi:
-      'Visa kerja untuk profesional, manajer, dan eksekutif dengan gaji minimum SGD 5,000.',
-    waktuProses: '2-4 minggu',
-    dokumen: [
-      { name: 'Paspor (minimal 6 bulan)', required: true },
-      { name: 'Foto paspor', required: true },
-      { name: 'Ijazah terakhir', required: true },
-      { name: 'Transkrip nilai', required: true },
-      { name: 'Surat penawaran kerja', required: true },
-      { name: 'CV lengkap', required: true },
-    ],
-    biaya: 'Rp 2.800.000',
-    status: 'available',
   },
 ];

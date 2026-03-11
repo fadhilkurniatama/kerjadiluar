@@ -1,18 +1,21 @@
-import { Metadata } from 'next';
-import PelatihanModule from '../../modules/pelatihan/module';
+import { Metadata, NextPage } from 'next';
+import { LayoutFooter } from '../../components/footer';
 import { BaseLayout } from '../../components/layouts/base/section';
+import { PelatihanModule } from '../../modules/pelatihan';
 
 export const metadata: Metadata = {
-  title: 'Pelatihan',
-  description: 'Program pelatihan untuk mempersiapkan kerja di luar negeri',
+  title: 'Pelatihan Kerja Luar Negeri | KerjaDiluar',
+  description:
+    'Ikuti pelatihan intensif dari instruktur berpengalaman untuk mempersiapkan diri bekerja di luar negeri dengan skill profesional.',
 };
 
-export default function PelatihanPage() {
+const PelatihanPage: NextPage = () => {
   return (
-    <BaseLayout>
-      <section className="min-h-screen bg-neutral-50">
-        <PelatihanModule />
-      </section>
+    <BaseLayout title="Pelatihan">
+      <PelatihanModule />
+      <LayoutFooter />
     </BaseLayout>
   );
-}
+};
+
+export default PelatihanPage;

@@ -1,91 +1,64 @@
-export type TStep = {
-  title: string;
-  description: string;
-};
+import { TSolusiLengkapItem } from './type';
 
-export type TSolusiLengkap = {
-  title: string;
-  description: string;
-  category: 'dokumen' | 'pelatihan' | 'penempatan';
-  steps: TStep[];
-};
-
-export const SOLUSI_LENGKAP_DATA: TSolusiLengkap[] = [
+export const DUMMY_SOLUSI_LENGKAP_DATA: TSolusiLengkapItem[] = [
   {
-    title: 'Pendaftaran & Seleksi Berkas',
-    description: 'Tahap awal pendaftaran dan verifikasi dokumen administrasi.',
+    id: '1',
+    title: 'Pengurusan Dokumen & Visa',
+    description:
+      'Layanan pengurusan dokumen lengkap mulai dari paspor, visa kerja, hingga dokumen pendukung lainnya yang diperlukan untuk bekerja di Jepang dan Korea.',
+    icon: 'DocumentTextIcon',
     category: 'dokumen',
     steps: [
-      {
-        title: 'Registrasi Akun',
-        description: 'Membuat akun di platform Kampus Gratis.',
-      },
-      {
-        title: 'Upload Dokumen',
-        description:
-          'Mengunggah KTP, Ijazah, CV, dan dokumen pendukung lainnya.',
-      },
-      {
-        title: 'Verifikasi',
-        description:
-          'Tim ahli kami melakukan pengecekan dan validasi keaslian dokumen.',
-      },
+      'Konsultasi awal dan pengecekan kelengkapan dokumen',
+      'Pengumpulan dan verifikasi dokumen persyaratan',
+      'Pengajuan visa kerja ke kedutaan besar',
+      'Monitoring status pengajuan visa',
+      'Penerimaan visa dan persiapan keberangkatan',
     ],
   },
   {
-    title: 'Pelatihan Kompetensi',
+    id: '2',
+    title: 'Pelatihan Bahasa & Budaya',
     description:
-      'Program pelatihan intensif untuk meningkatkan skill teknis dan non-teknis.',
+      'Program pelatihan bahasa Jepang atau Korea intensif disertai pemahaman budaya kerja dan kehidupan sehari-hari di negara tujuan.',
+    icon: 'AcademicCapIcon',
     category: 'pelatihan',
     steps: [
-      {
-        title: 'Pre-Test',
-        description:
-          'Mengukur kemampuan awal peserta untuk penyesuaian materi.',
-      },
-      {
-        title: 'Pelatihan Intensif',
-        description:
-          'Mengikuti materi pembelajaran, roleplay, dan bimbingan mentor.',
-      },
-      {
-        title: 'Post-Test & Sertifikasi',
-        description:
-          'Ujian akhir kompetensi untuk mendapatkan sertifikat resmi.',
-      },
+      'Tes penempatan level bahasa awal',
+      'Mengikuti kelas bahasa intensif sesuai level',
+      'Pelatihan budaya dan etika kerja negara tujuan',
+      'Simulasi percakapan dan situasi kerja nyata',
+      'Ujian sertifikasi bahasa (JLPT/TOPIK)',
     ],
   },
   {
-    title: 'Penempatan & Keberangkatan',
+    id: '3',
+    title: 'Penempatan & Pendampingan Kerja',
     description:
-      'Proses penyaluran kerja ke mitra perusahaan luar negeri hingga keberangkatan.',
+      'Layanan penempatan kerja di perusahaan mitra di Jepang dan Korea dengan pendampingan selama masa awal bekerja hingga adaptasi selesai.',
+    icon: 'BriefcaseIcon',
     category: 'penempatan',
     steps: [
-      {
-        title: 'Matching Perusahaan',
-        description:
-          'Mencocokkan profil kandidat dengan kebutuhan spesifik mitra perusahaan.',
-      },
-      {
-        title: 'Interview Mitra',
-        description:
-          'Sesi wawancara langsung dengan pihak perusahaan penyerap tenaga kerja.',
-      },
-      {
-        title: 'Penandatanganan Kontrak',
-        description:
-          'Kesepakatan tawaran kerja (Offering) dan penandatanganan kontrak kerja.',
-      },
-      {
-        title: 'Medical Check-up',
-        description:
-          'Pemeriksaan kesehatan akhir untuk memastikan kesiapan fisik.',
-      },
-      {
-        title: 'Keberangkatan',
-        description:
-          'Pengurusan Visa, tiket, dan proses pemberangkatan menuju negara tujuan.',
-      },
+      'Matching profil kandidat dengan lowongan tersedia',
+      'Wawancara dan seleksi oleh perusahaan mitra',
+      'Penandatanganan kontrak kerja',
+      'Persiapan keberangkatan dan orientasi',
+      'Pendampingan selama 3 bulan pertama di tempat kerja',
+    ],
+  },
+  {
+    id: '4',
+    title: 'Pelatihan Keterampilan Teknis',
+    description:
+      'Program pelatihan keterampilan teknis sesuai bidang pekerjaan yang dituju, mengikuti standar industri Jepang dan Korea.',
+    icon: 'WrenchScrewdriverIcon',
+    category: 'pelatihan',
+    steps: [
+      'Asesmen keterampilan awal kandidat',
+      'Penyusunan program pelatihan sesuai kebutuhan',
+      'Pelaksanaan pelatihan teknis di workshop',
+      'Praktik kerja dan simulasi lingkungan kerja nyata',
+      'Ujian kompetensi dan penerbitan sertifikat',
     ],
   },
 ];

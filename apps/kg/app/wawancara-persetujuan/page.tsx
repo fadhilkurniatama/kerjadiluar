@@ -1,15 +1,18 @@
-import { WawancaraPersetujuanModule } from '../../modules/wawancara-persetujuan/module';
-import { Metadata, NextPage } from 'next';
-import { ReactElement } from 'react';
+import { Metadata } from 'next';
+import WawancaraPersetujuanModule from '../../modules/wawancara-persetujuan/module';
+import { BaseLayout } from '../../components/layouts/base/section';
 
 export const metadata: Metadata = {
-  title: 'Kampus Gratis - Jadwal Wawancara & Persetujuan',
-  description:
-    'Kelola dan pantau semua jadwal wawancara dengan perusahaan mitra. Jangan lewatkan kesempatan emas untuk karir impian Anda.',
+  title: 'Wawancara & Persetujuan',
+  description: 'Persiapan wawancara dan proses persetujuan kerja di luar negeri',
 };
 
-const WawancaraPersetujuanPage: NextPage = (): ReactElement => {
-  return <WawancaraPersetujuanModule />;
-};
-
-export default WawancaraPersetujuanPage;
+export default function WawancaraPersetujuanPage() {
+  return (
+    <BaseLayout>
+      <section className="min-h-screen bg-neutral-50">
+        <WawancaraPersetujuanModule />
+      </section>
+    </BaseLayout>
+  );
+}

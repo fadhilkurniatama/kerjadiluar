@@ -1,174 +1,75 @@
-export type TFeatureComparison = {
-  feature: string;
-  gratis: boolean;
-  mahasiswa: boolean;
-  skilledWorker: boolean;
-};
+import { TPilihanPaketItem } from './type';
 
-export const FeatureComparisonData: TFeatureComparison[] = [
+export const DUMMY_PILIHAN_PAKET_DATA: TPilihanPaketItem[] = [
   {
-    feature: 'Pelatihan Bahasa Jepang bersertifikasi JLPT',
-    gratis: true,
-    mahasiswa: true,
-    skilledWorker: true,
-  },
-  {
-    feature: 'Akses materi belajar mandiri',
-    gratis: true,
-    mahasiswa: true,
-    skilledWorker: true,
-  },
-  {
-    feature: 'Mentoring persiapan interview & pembuatan CV',
-    gratis: true,
-    mahasiswa: true,
-    skilledWorker: true,
-  },
-  {
-    feature: 'Kesempatan magang sambil belajar',
-    gratis: true,
-    mahasiswa: false,
-    skilledWorker: false,
-  },
-  {
-    feature: 'Pengembangan CV dan portofolio dari awal',
-    gratis: true,
-    mahasiswa: false,
-    skilledWorker: false,
-  },
-  {
-    feature: 'Pengembangan portofolio profesional',
-    gratis: false,
-    mahasiswa: true,
-    skilledWorker: false,
-  },
-  {
-    feature: 'Program magang sudah disiapkan',
-    gratis: false,
-    mahasiswa: true,
-    skilledWorker: false,
-  },
-  {
-    feature: 'Pelatihan skill sesuai kebutuhan industri',
-    gratis: false,
-    mahasiswa: true,
-    skilledWorker: false,
-  },
-  {
-    feature: 'Pendampingan penuh hingga penempatan kerja',
-    gratis: false,
-    mahasiswa: true,
-    skilledWorker: false,
-  },
-  {
-    feature: 'Tanpa pelatihan umum, langsung kerja',
-    gratis: false,
-    mahasiswa: false,
-    skilledWorker: true,
-  },
-  {
-    feature: 'Pilih lowongan dan gaji impian di Jepang',
-    gratis: false,
-    mahasiswa: false,
-    skilledWorker: true,
-  },
-  {
-    feature: 'Langsung kerja tanpa magang',
-    gratis: false,
-    mahasiswa: false,
-    skilledWorker: true,
-  },
-  {
-    feature: 'Durasi fleksibel',
-    gratis: true,
-    mahasiswa: false,
-    skilledWorker: false,
-  },
-  {
-    feature: 'Durasi terstruktur 6-12 bulan',
-    gratis: false,
-    mahasiswa: true,
-    skilledWorker: false,
-  },
-  {
-    feature: 'Durasi intensif 3-6 bulan',
-    gratis: false,
-    mahasiswa: false,
-    skilledWorker: true,
-  },
-];
-
-export type TPaketPricingItem = {
-  id: number;
-  name: string;
-  subName: string;
-  price: string;
-  priceNote: string;
-  duration: string;
-  isPopular: boolean;
-  features: string[];
-  buttonText: string;
-  buttonHref: string;
-  showContactButton?: boolean;
-};
-
-export const PaketPricingData: TPaketPricingItem[] = [
-  {
-    id: 1,
-    name: 'Paket Santai & Gratis',
-    subName: 'Bagi Yang Mau Kerja di Jepang & Korea',
-    price: 'Gratis',
-    priceNote: 'Tanpa biaya apapun',
-    duration: 'Fleksibel, sesuai kemampuan',
-    isPopular: false,
+    id: '1',
+    name: 'Paket Dasar',
+    description:
+      'Paket entry-level untuk Anda yang baru memulai persiapan kerja di luar negeri. Cocok untuk yang ingin memahami proses dan persyaratan dasar.',
+    price: 'Rp 2.500.000',
     features: [
-      'Pelatihan Bahasa Jepang bersertifikasi JLPT',
-      'Kesempatan magang sambil belajar',
-      'Pengembangan CV dan portofolio dari awal',
-      'Mentoring hingga siap interview kerja',
-      'Akses materi belajar mandiri',
+      'Konsultasi awal kebutuhan kerja luar negeri',
+      'Akses materi belajar bahasa dasar (Jepang/Korea)',
+      'Panduan lengkap persyaratan dokumen',
+      'Grup komunitas peserta program',
+      'Sertifikat keikutsertaan program',
     ],
-    buttonText: 'Pilih Paket',
-    buttonHref: '/cara-daftar',
-    showContactButton: false,
+    is_popular: false,
+    duration: '3 bulan',
   },
   {
-    id: 2,
-    name: 'Paket Intensif',
-    subName: 'Bagi Mahasiswa & Baru Lulus',
+    id: '2',
+    name: 'Paket Reguler',
+    description:
+      'Paket lengkap dengan pelatihan bahasa intensif dan bimbingan dokumen. Pilihan terbaik untuk persiapan yang lebih matang sebelum berangkat kerja.',
+    price: 'Rp 7.500.000',
+    features: [
+      'Semua fitur Paket Dasar',
+      'Kursus bahasa intensif (JLPT N4 atau TOPIK Level 2)',
+      'Bimbingan pengurusan visa dan dokumen',
+      'Pelatihan budaya dan etika kerja',
+      'Simulasi wawancara kerja',
+      'Akses video pembelajaran premium',
+      'Pendampingan hingga keberangkatan',
+    ],
+    is_popular: true,
+    duration: '6 bulan',
+  },
+  {
+    id: '3',
+    name: 'Paket Premium',
+    description:
+      'Paket all-in-one dari persiapan hingga penempatan kerja. Termasuk pelatihan teknis, bahasa, dan jaminan penempatan di perusahaan mitra.',
+    price: 'Rp 15.000.000',
+    features: [
+      'Semua fitur Paket Reguler',
+      'Kursus bahasa level lanjut (JLPT N3 atau TOPIK Level 3)',
+      'Pelatihan keterampilan teknis sesuai bidang',
+      'Jaminan penempatan kerja di perusahaan mitra',
+      'Asuransi perjalanan dan kesehatan tahun pertama',
+      'Pendampingan 6 bulan setelah penempatan',
+      'Bantuan akomodasi awal di negara tujuan',
+      'Layanan darurat 24/7 selama di luar negeri',
+    ],
+    is_popular: false,
+    duration: '12 bulan',
+  },
+  {
+    id: '4',
+    name: 'Paket Perusahaan',
+    description:
+      'Paket khusus untuk perusahaan atau lembaga yang ingin mengirimkan karyawan atau peserta dalam jumlah banyak dengan harga khusus dan program kustom.',
     price: 'Hubungi Kami',
-    priceNote: 'Konsultasi harga terbaik',
-    duration: '6 – 12 bulan terstruktur',
-    isPopular: true,
     features: [
-      'Pelatihan Bahasa Jepang bersertifikasi JLPT',
-      'Pengembangan portofolio profesional',
-      'Program magang sudah disiapkan',
-      'Pelatihan skill sesuai kebutuhan industri',
-      'Mentoring persiapan interview & pembuatan CV',
-      'Pendampingan penuh hingga penempatan kerja',
+      'Program kustom sesuai kebutuhan perusahaan',
+      'Pelatihan bahasa dan teknis untuk grup',
+      'Pengurusan dokumen dan visa secara kolektif',
+      'Dedicated account manager',
+      'Laporan progress berkala',
+      'Diskon khusus untuk pengiriman lebih dari 10 orang',
+      'Kontrak kerjasama jangka panjang',
     ],
-    buttonText: 'Pilih Paket',
-    buttonHref: '/cara-daftar',
-    showContactButton: true,
-  },
-  {
-    id: 3,
-    name: 'Paket Intensif',
-    subName: 'Bagi Skilled Worker (Pekerja Berpengalaman)',
-    price: 'Hubungi Kami',
-    priceNote: 'Negosiasi paket khusus',
-    duration: '3 – 6 bulan intensif',
-    isPopular: false,
-    features: [
-      'Pelatihan Bahasa Jepang bersertifikasi JLPT',
-      'Tanpa pelatihan umum, langsung kerja',
-      'Mentoring persiapan interview & pembuatan CV',
-      'Pilih lowongan dan gaji impian di Jepang & Korea',
-      'Langsung kerja tanpa magang',
-    ],
-    buttonText: 'Pilih Paket',
-    buttonHref: '/cara-daftar',
-    showContactButton: true,
+    is_popular: false,
+    duration: 'Fleksibel',
   },
 ];

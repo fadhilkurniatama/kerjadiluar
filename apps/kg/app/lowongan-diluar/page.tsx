@@ -1,18 +1,20 @@
-import { Metadata } from 'next';
-import LowonganDiluarModule from '../../modules/lowongan-diluar/module';
-import { BaseLayout } from '../../components/layouts/base/section';
+import { BaseLayout } from '../../components';
+import { Metadata, NextPage } from 'next';
+import { ReactElement } from 'react';
+import { LowonganDiluarModule } from '../../modules/lowongan-diluar/module';
 
 export const metadata: Metadata = {
-  title: 'Lowongan Diluar',
-  description: 'Temukan berbagai lowongan kerja legal di Jepang dan Korea',
+  title: 'Kerjadiluar - Lowongan Kerja Jepang & Korea',
+  description:
+    'Temukan peluang karir terbaik di Jepang dan Korea. Cari lowongan kerja luar negeri, lamar sekarang dan raih impianmu bersama Kerjadiluar!',
 };
 
-export default function LowonganDiluarPage() {
+const LowonganDiluarPage: NextPage = (): ReactElement => {
   return (
     <BaseLayout>
-      <section className="min-h-screen bg-neutral-50">
-        <LowonganDiluarModule />
-      </section>
+      <LowonganDiluarModule />
     </BaseLayout>
   );
-}
+};
+
+export default LowonganDiluarPage;

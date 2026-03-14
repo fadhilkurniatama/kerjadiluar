@@ -1,0 +1,236 @@
+export type TAkomodasiItem = {
+  id: number;
+  name: string;
+  type: 'Asrama' | 'Apartemen' | 'Share House';
+  country: string;
+  city: string;
+  monthlyPrice: string;
+  priceNote: string;
+  isFree?: boolean;
+  description: string;
+  facilities: string[];
+  capacity: string;
+  availableUnits: number;
+  image?: string;
+  isRecommended?: boolean;
+};
+
+export const AkomodasiData: TAkomodasiItem[] = [
+  {
+    id: 1,
+    name: 'Sakura Dormitory',
+    type: 'Asrama',
+    country: 'Jepang',
+    city: 'Tokyo',
+    monthlyPrice: '¥45,000',
+    priceNote: '~Rp 4.500.000/bulan',
+    isFree: false,
+    description:
+      'Asrama nyaman di pusat kota Tokyo dengan fasilitas lengkap dan akses mudah ke transportasi umum. Cocok untuk pelajar dan pekerja muda.',
+    facilities: [
+      'WiFi gratis',
+      'Kamar mandi dalam',
+      'Dapur bersama',
+      'Laundry',
+      'Ruang belajar',
+      'Security 24 jam',
+      'Dekat stasiun',
+      'Minimarket',
+    ],
+    capacity: '1-2 orang/kamar',
+    availableUnits: 5,
+    isRecommended: true,
+  },
+  {
+    id: 2,
+    name: 'Tokyo Modern Apartment',
+    type: 'Apartemen',
+    country: 'Jepang',
+    city: 'Tokyo',
+    monthlyPrice: '¥80,000',
+    priceNote: '~Rp 8.000.000/bulan',
+    isFree: false,
+    description:
+      'Apartemen modern dengan desain minimalis di area Shibuya. Fully furnished dengan peralatan lengkap dan pemandangan kota yang indah.',
+    facilities: [
+      'Fully furnished',
+      'WiFi & TV',
+      'AC & Pemanas',
+      'Dapur lengkap',
+      'Kamar mandi pribadi',
+      'Balkon',
+      'Parkir motor',
+      'Lift',
+    ],
+    capacity: '1-2 orang',
+    availableUnits: 3,
+    isRecommended: false,
+  },
+  {
+    id: 3,
+    name: 'Kyoto Share House',
+    type: 'Share House',
+    country: 'Jepang',
+    city: 'Kyoto',
+    monthlyPrice: '¥35,000',
+    priceNote: '~Rp 3.500.000/bulan',
+    isFree: false,
+    description:
+      'Share house dengan suasana tradisional Jepang di Kyoto. Komunitas internasional yang ramah dan lokasi strategis dekat kuil-kuil bersejarah.',
+    facilities: [
+      'WiFi gratis',
+      'Dapur bersama',
+      'Ruang tamu bersama',
+      'Laundry',
+      'Kamar tidur pribadi',
+      'Komunitas internasional',
+      'Event rutin',
+      'Sepeda gratis',
+    ],
+    capacity: '1 orang/kamar',
+    availableUnits: 8,
+    isRecommended: true,
+  },
+  {
+    id: 4,
+    name: 'Osaka Student Dormitory',
+    type: 'Asrama',
+    country: 'Jepang',
+    city: 'Osaka',
+    monthlyPrice: '¥40,000',
+    priceNote: '~Rp 4.000.000/bulan',
+    isFree: false,
+    description:
+      'Asrama khusus pelajar dengan fasilitas gym dan ruang belajar. Lingkungan kondusif untuk belajar dengan harga terjangkau.',
+    facilities: [
+      'WiFi gratis',
+      'Kamar mandi bersama',
+      'Dapur bersama',
+      'Laundry',
+      'Gym',
+      'Dekat stasiun',
+    ],
+    capacity: '2 orang/kamar',
+    availableUnits: 12,
+    isRecommended: false,
+  },
+  {
+    id: 5,
+    name: 'Shibuya Premium Apartment',
+    type: 'Apartemen',
+    country: 'Jepang',
+    city: 'Tokyo',
+    monthlyPrice: '¥120,000',
+    priceNote: '~Rp 12.000.000/bulan',
+    isFree: false,
+    description:
+      'Apartemen mewah di jantung Shibuya dengan fasilitas premium. Dilengkapi gym, pool, dan concierge 24 jam untuk kenyamanan maksimal.',
+    facilities: [
+      'Fully furnished',
+      'WiFi & Smart TV',
+      'AC & Pemanas',
+      'Dapur modern',
+      'Kamar mandi mewah',
+      'Gym & Pool',
+      'Concierge 24 jam',
+      'Rooftop lounge',
+    ],
+    capacity: '1-3 orang',
+    availableUnits: 2,
+    isRecommended: false,
+  },
+  {
+    id: 6,
+    name: 'Nagoya International House',
+    type: 'Share House',
+    country: 'Jepang',
+    city: 'Nagoya',
+    monthlyPrice: '¥38,000',
+    priceNote: '~Rp 3.800.000/bulan',
+    isFree: false,
+    description:
+      'Share house internasional dengan event rutin dan komunitas yang aktif. Lokasi strategis di Nagoya dengan akses mudah ke berbagai tempat.',
+    facilities: [
+      'WiFi gratis',
+      'Dapur bersama',
+      'Lounge',
+      'Laundry',
+      'Bike parking',
+      'Event rutin',
+    ],
+    capacity: '1 orang/kamar',
+    availableUnits: 6,
+    isRecommended: true,
+  },
+  {
+    id: 7,
+    name: 'Seoul Student House',
+    type: 'Share House',
+    country: 'Korea',
+    city: 'Seoul',
+    monthlyPrice: '₩450,000',
+    priceNote: '~Rp 5.000.000/bulan',
+    isFree: false,
+    description:
+      'Share house modern di Gangnam dengan fasilitas lengkap. Dekat dengan universitas dan pusat bisnis Seoul.',
+    facilities: [
+      'WiFi super cepat',
+      'Dapur modern',
+      'Ruang belajar',
+      'Laundry',
+      'AC',
+      'Dekat subway',
+      'Minimarket 24 jam',
+    ],
+    capacity: '1 orang/kamar',
+    availableUnits: 15,
+    isRecommended: true,
+  },
+  {
+    id: 8,
+    name: 'Busan Beach Apartment',
+    type: 'Apartemen',
+    country: 'Korea',
+    city: 'Busan',
+    monthlyPrice: '₩600,000',
+    priceNote: '~Rp 6.500.000/bulan',
+    isFree: false,
+    description:
+      'Apartemen dengan pemandangan pantai Haeundae. Lokasi strategis dekat dengan pantai dan pusat kota Busan.',
+    facilities: [
+      'Fully furnished',
+      'WiFi & TV',
+      'AC',
+      'Dapur lengkap',
+      'Balkon view laut',
+      'Parkir',
+      'Security 24 jam',
+    ],
+    capacity: '1-2 orang',
+    availableUnits: 4,
+    isRecommended: false,
+  },
+  {
+    id: 9,
+    name: 'Incheon Free Dormitory',
+    type: 'Asrama',
+    country: 'Korea',
+    city: 'Incheon',
+    monthlyPrice: 'Gratis',
+    priceNote: 'Program beasiswa',
+    isFree: true,
+    description:
+      'Asrama gratis untuk peserta program beasiswa. Fasilitas lengkap dengan lingkungan yang mendukung untuk belajar dan bekerja.',
+    facilities: [
+      'WiFi gratis',
+      'Kamar mandi dalam',
+      'Dapur bersama',
+      'Laundry gratis',
+      'Ruang belajar',
+      'Gym',
+    ],
+    capacity: '2 orang/kamar',
+    availableUnits: 0,
+    isRecommended: false,
+  },
+];

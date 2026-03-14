@@ -1,0 +1,1 @@
+export { SolusiLengkapModule } from "./module";

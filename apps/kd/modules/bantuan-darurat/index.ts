@@ -1,0 +1,1 @@
+export { BantuanDaruratModule } from './module';

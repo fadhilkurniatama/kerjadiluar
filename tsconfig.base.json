@@ -33,7 +33,7 @@
       "@kampus-gratis/organisms/server": ["libs/organisms/src/server.ts"],
       "@kampus-gratis/utils": ["libs/utils/src/index.ts"],
       "@kampus-gratis/utils/server": ["libs/utils/src/server.ts"],
-      "@kampus-gratis/apps/kg/*": ["apps/kg/*"]
+      "@kampus-gratis/apps/kd/*": ["apps/kd/*"]
     }
   },
   "exclude": ["node_modules", "tmp"]

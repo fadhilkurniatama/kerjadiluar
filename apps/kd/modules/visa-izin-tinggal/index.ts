@@ -1,0 +1,1 @@
+export { VisaIzinTinggalModule } from './module';

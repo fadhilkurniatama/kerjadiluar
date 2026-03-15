@@ -1,7 +1,7 @@
 # Assignment: Intern 5 — Visa & Perizinan + Akomodasi + Perjalanan & Asuransi
 
 ## Overview
-Kamu bertanggung jawab membangun 3 modul admin di `apps/kd-admin`:
+Kamu bertanggung jawab membangun 3 modul admin di the admin section (`app/admin/`):
 1. **Kelola Visa & Perizinan** — CRUD tipe visa + pengajuan peserta + statistik
 2. **Kelola Akomodasi** — CRUD tempat tinggal + ketersediaan
 3. **Kelola Perjalanan & Asuransi** — 2 tab (perjalanan + asuransi) + update status
@@ -10,12 +10,12 @@ Semua modul ini berhubungan dengan **logistik & keberangkatan**.
 
 ## Referensi (Golden Example)
 Pelajari modul **Peserta**:
-- Data layer: `apps/kd-admin/hooks/peserta/`
-- UI layer: `apps/kd-admin/modules/peserta/`
-- Page layer: `apps/kd-admin/app/peserta/`
+- Data layer: `hooks/admin/peserta/`
+- UI layer: `modules/admin/peserta/`
+- Page layer: `app/admin/peserta/`
 
 ## Cara Kerja & Rules
-- `yarn kd-admin:serve` → dev, `yarn kd-admin:build` → verify
+- `yarn dev` → dev, `yarn build` → verify
 - **JANGAN ubah file di luar folder yang di-assign**
 - Mock data + `setTimeout(resolve, 500)`, loading skeleton, error state
 - `lucide-react` icons, Tailwind CSS, responsive mobile-first
@@ -34,7 +34,7 @@ Pelajari modul **Peserta**:
 
 ### File Yang Harus Dibuat
 
-#### Data Layer: `apps/kd-admin/hooks/visa/`
+#### Data Layer: `hooks/admin/visa/`
 
 **1. `type.d.ts`**
 ```typescript
@@ -105,7 +105,7 @@ export type TVisaTypeForm = {
 **4. `hook.ts`** — useVisaTypes, useVisaApplications, useVisaStats, useVisaApplicationDetail, useCreateVisaType, useUpdateVisaType, useUpdateApplicationStatus
 **5. `index.ts`**
 
-#### UI Layer: `apps/kd-admin/modules/visa/`
+#### UI Layer: `modules/admin/visa/`
 
 **6. `components/visa-stats.tsx`** — 4 stat cards (pending kuning, in-process biru, approved hijau, rejected merah)
 **7. `components/visa-type-table.tsx`** — Nama, Negara, Process Time, Cost, Requirements count, Status, Aksi
@@ -113,12 +113,12 @@ export type TVisaTypeForm = {
 **9. `components/visa-application-table.tsx`** — Peserta, Tipe Visa, Negara, Status (badge), Tanggal Submit, Aksi
 **10. `module.tsx`** — 2 tab: "Tipe Visa" + "Pengajuan Peserta". Stats cards di atas
 
-#### Detail: `apps/kd-admin/modules/visa/detail/`
+#### Detail: `modules/admin/visa/detail/`
 **11. `components/visa-application-info.tsx`** — Info peserta + info visa + dokumen review (approve/reject per dokumen)
 **12. `components/visa-timeline.tsx`** — Timeline progress: submitted → in-process → approved/rejected
 **13. `module.tsx`** — Detail assembly + tombol update status
 
-#### Pages: `apps/kd-admin/app/visa/`
+#### Pages: `app/admin/visa/`
 **14. `page.tsx`** + **15. `[id]/page.tsx`**
 
 ### Commit Sequence
@@ -141,7 +141,7 @@ feat(visa): add application table and detail page
 
 ### File Yang Harus Dibuat
 
-#### Data Layer: `apps/kd-admin/hooks/akomodasi/`
+#### Data Layer: `hooks/admin/akomodasi/`
 
 **1. `type.d.ts`**
 ```typescript
@@ -193,14 +193,14 @@ export type TAkomodasiForm = {
 **2. `constant.ts`** — 8 akomodasi (mix tipe, negara, ketersediaan bervariasi 0-20)
 **3-5. `request.ts`, `hook.ts`, `index.ts`** — Standard CRUD
 
-#### UI Layer: `apps/kd-admin/modules/akomodasi/`
+#### UI Layer: `modules/admin/akomodasi/`
 
 **6. `components/akomodasi-filters.tsx`** — Search, Tipe, Negara, Status
 **7. `components/akomodasi-table.tsx`** — Nama, Tipe, Negara+Kota, Biaya, Kapasitas, Tersedia (badge warna: hijau >10/oranye 1-10/merah 0), Status, Aksi
 **8. `components/akomodasi-form.tsx`** — Form + dynamic facilities list + Gratis toggle
 **9. `module.tsx`** — List page
 
-#### Pages: `apps/kd-admin/app/akomodasi/`
+#### Pages: `app/admin/akomodasi/`
 **10. `page.tsx`**
 
 ### Commit Sequence
@@ -222,7 +222,7 @@ feat(akomodasi): add list page with availability badges and form
 
 ### File Yang Harus Dibuat
 
-#### Data Layer: `apps/kd-admin/hooks/perjalanan/`
+#### Data Layer: `hooks/admin/perjalanan/`
 
 **1. `type.d.ts`**
 ```typescript
@@ -271,19 +271,19 @@ export type TAsuransiFilters = {
 **4. `hook.ts`** — usePerjalanan, useAsuransi, useUpdatePerjalananStatus, usePerjalananDetail
 **5. `index.ts`**
 
-#### UI Layer: `apps/kd-admin/modules/perjalanan/`
+#### UI Layer: `modules/admin/perjalanan/`
 
 **6. `components/perjalanan-table.tsx`** — Peserta, Rute, Maskapai, Tanggal, No Tiket, Status (badge berwarna per status), Aksi (Update Status)
 **7. `components/asuransi-table.tsx`** — Peserta, Paket, Provider, Premi, Berlaku Sampai, Status (badge), Aksi
 **8. `components/status-update-modal.tsx`** — Modal dropdown status + tombol simpan
 **9. `module.tsx`** — 2 tab: "Perjalanan" + "Asuransi"
 
-#### Detail: `apps/kd-admin/modules/perjalanan/detail/`
+#### Detail: `modules/admin/perjalanan/detail/`
 **10. `components/perjalanan-info.tsx`** — Info lengkap
 **11. `components/perjalanan-timeline.tsx`** — Timeline: planned → booked → departed → arrived
 **12. `module.tsx`** — Detail assembly
 
-#### Pages: `apps/kd-admin/app/perjalanan/`
+#### Pages: `app/admin/perjalanan/`
 **13. `page.tsx`** + **14. `[id]/page.tsx`**
 
 ### Commit Sequence
@@ -303,17 +303,17 @@ feat(perjalanan): add detail page with timeline
 - [ ] modules/visa/ (stats, type-table, type-form, application-table, module)
 - [ ] modules/visa/detail/ (info, timeline, module)
 - [ ] app/visa/page.tsx + [id]/page.tsx
-- [ ] `yarn kd-admin:build` PASS
+- [ ] `yarn build` PASS
 
 ### Akomodasi
 - [ ] hooks/akomodasi/ (type, constant, request, hook, index)
 - [ ] modules/akomodasi/ (filters, table, form, module)
 - [ ] app/akomodasi/page.tsx
-- [ ] `yarn kd-admin:build` PASS
+- [ ] `yarn build` PASS
 
 ### Perjalanan & Asuransi
 - [ ] hooks/perjalanan/ (type, constant, request, hook, index)
 - [ ] modules/perjalanan/ (perjalanan-table, asuransi-table, status-modal, module)
 - [ ] modules/perjalanan/detail/ (info, timeline, module)
 - [ ] app/perjalanan/page.tsx + [id]/page.tsx
-- [ ] `yarn kd-admin:build` PASS
+- [ ] `yarn build` PASS

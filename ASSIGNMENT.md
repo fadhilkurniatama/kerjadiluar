@@ -1,21 +1,21 @@
 # Assignment: Intern 2 — Matching & CV + Komunitas + Bantuan Darurat
 
 ## Overview
-Kamu bertanggung jawab membangun 3 modul admin di `apps/kd-admin`:
+Kamu bertanggung jawab membangun 3 modul admin di the admin section (`app/admin/`):
 1. **Kelola Matching & CV** — Hasil matching peserta-lowongan, review CV, approve/reject
 2. **Kelola Komunitas** — CRUD grup komunitas + moderasi post
 3. **Kelola Bantuan Darurat** — CRUD kontak darurat + laporan darurat
 
 ## Referensi (Golden Example)
 Pelajari modul **Peserta** sebagai contoh pattern:
-- Data layer: `apps/kd-admin/hooks/peserta/`
-- UI layer: `apps/kd-admin/modules/peserta/`
-- Page layer: `apps/kd-admin/app/peserta/`
+- Data layer: `hooks/admin/peserta/`
+- UI layer: `modules/admin/peserta/`
+- Page layer: `app/admin/peserta/`
 
 ## Cara Kerja
-1. `yarn kd-admin:serve` — jalankan dev server
+1. `yarn dev` — jalankan dev server
 2. Buat file sesuai daftar di bawah
-3. `yarn kd-admin:build` — WAJIB jalankan setiap selesai 1 modul untuk verify
+3. `yarn build` — WAJIB jalankan setiap selesai 1 modul untuk verify
 4. Commit: `feat(matching): deskripsi singkat`
 5. Push ke branch ini: `git push origin intern/2-matching-komunitas-darurat`
 
@@ -58,7 +58,7 @@ Hasil: skor 0-100%. Threshold minimum 60% untuk di-suggest ke admin.
 
 ### File Yang Harus Dibuat
 
-#### Data Layer: `apps/kd-admin/hooks/matching/`
+#### Data Layer: `hooks/admin/matching/`
 
 **1. `type.d.ts`**
 ```typescript
@@ -123,7 +123,7 @@ export async function overrideMatch(participantId: string, lowonganId: string): 
 
 **5. `index.ts`** — Barrel export
 
-#### UI Layer: `apps/kd-admin/modules/matching/`
+#### UI Layer: `modules/admin/matching/`
 
 **6. `components/matching-filters.tsx`** — Search, filter status, minimum score slider
 
@@ -141,7 +141,7 @@ export async function overrideMatch(participantId: string, lowonganId: string): 
 
 **10. `module.tsx`** — 2 tab: "Hasil Matching" + "Review CV"
 
-#### Pages: `apps/kd-admin/app/matching/`
+#### Pages: `app/admin/matching/`
 **11. `page.tsx`**
 
 ### Commit Sequence
@@ -163,7 +163,7 @@ feat(matching): add CV review table and override modal
 
 ### File Yang Harus Dibuat
 
-#### Data Layer: `apps/kd-admin/hooks/komunitas/`
+#### Data Layer: `hooks/admin/komunitas/`
 
 **1. `type.d.ts`**
 ```typescript
@@ -214,18 +214,18 @@ export type TKomunitasForm = {
 
 **3-5. `request.ts`, `hook.ts`, `index.ts`** — CRUD komunitas + moderasi post (hidePost, flagPost, deletePost)
 
-#### UI Layer: `apps/kd-admin/modules/komunitas/`
+#### UI Layer: `modules/admin/komunitas/`
 
 **6. `components/komunitas-table.tsx`** — Nama, Negara, Members, Posts, Status, Aksi
 **7. `components/komunitas-form.tsx`** — Form create/edit
 **8. `module.tsx`** — List page
 
-#### Detail: `apps/kd-admin/modules/komunitas/detail/`
+#### Detail: `modules/admin/komunitas/detail/`
 **9. `components/komunitas-info.tsx`** — Info komunitas
 **10. `components/post-feed.tsx`** — Feed posts + tombol moderasi (Hide/Flag/Delete) per post
 **11. `module.tsx`** — Detail assembly
 
-#### Pages: `apps/kd-admin/app/komunitas/`
+#### Pages: `app/admin/komunitas/`
 **12. `page.tsx`** + **13. `[id]/page.tsx`**
 
 ### Commit Sequence
@@ -248,7 +248,7 @@ feat(komunitas): add create/edit form
 
 ### File Yang Harus Dibuat
 
-#### Data Layer: `apps/kd-admin/hooks/bantuan-darurat/`
+#### Data Layer: `hooks/admin/bantuan-darurat/`
 
 **1. `type.d.ts`**
 ```typescript
@@ -295,18 +295,18 @@ export type TEmergencyContactForm = {
 
 **3-5. `request.ts`, `hook.ts`, `index.ts`** — CRUD kontak + update laporan status
 
-#### UI Layer: `apps/kd-admin/modules/bantuan-darurat/`
+#### UI Layer: `modules/admin/bantuan-darurat/`
 
 **6. `components/contact-table.tsx`** — Jenis (badge warna), Nama, Telepon, WhatsApp, 24/7 (badge), Negara, Aksi
 **7. `components/contact-form.tsx`** — Form create/edit kontak
 **8. `components/report-table.tsx`** — Peserta, Jenis, Deskripsi, Status (badge), Tanggal, Aksi
 **9. `module.tsx`** — 2 tab: "Kontak Darurat" + "Laporan Darurat"
 
-#### Detail Laporan: `apps/kd-admin/modules/bantuan-darurat/detail/`
+#### Detail Laporan: `modules/admin/bantuan-darurat/detail/`
 **10. `components/report-detail.tsx`** — Info lengkap + form update status + textarea catatan
 **11. `module.tsx`** — Detail assembly
 
-#### Pages: `apps/kd-admin/app/bantuan-darurat/`
+#### Pages: `app/admin/bantuan-darurat/`
 **12. `page.tsx`** + **13. `[id]/page.tsx`** (untuk detail laporan)
 
 ### Commit Sequence
@@ -331,7 +331,7 @@ feat(bantuan-darurat): add report table and detail page
 - [ ] matching-override.tsx
 - [ ] module.tsx (2 tab)
 - [ ] app/matching/page.tsx
-- [ ] `yarn kd-admin:build` PASS
+- [ ] `yarn build` PASS
 
 ### Komunitas
 - [ ] type.d.ts + constant.ts
@@ -340,7 +340,7 @@ feat(bantuan-darurat): add report table and detail page
 - [ ] module.tsx
 - [ ] detail/ (info, post-feed, module)
 - [ ] app/komunitas/page.tsx + [id]/page.tsx
-- [ ] `yarn kd-admin:build` PASS
+- [ ] `yarn build` PASS
 
 ### Bantuan Darurat
 - [ ] type.d.ts + constant.ts
@@ -349,4 +349,4 @@ feat(bantuan-darurat): add report table and detail page
 - [ ] module.tsx (2 tab)
 - [ ] detail/ (report-detail, module)
 - [ ] app/bantuan-darurat/page.tsx + [id]/page.tsx
-- [ ] `yarn kd-admin:build` PASS
+- [ ] `yarn build` PASS

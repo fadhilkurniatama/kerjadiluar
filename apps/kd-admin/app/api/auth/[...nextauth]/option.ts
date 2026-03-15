@@ -1,7 +1,5 @@
 import { NextAuthOptions } from 'next-auth';
 import CredentialsProvider from 'next-auth/providers/credentials';
-import { TLoginData } from '../../../../types';
-import { loginRequest } from '../../../../hooks/auth/request';
 
 // Mock admin accounts for development
 const MOCK_ADMINS = [
@@ -31,21 +29,20 @@ export const authOptions: NextAuthOptions = {
       id: 'login',
       type: 'credentials',
       credentials: {
-        email: {
-          label: 'Email',
-          type: 'text',
-        },
-        password: {
-          label: 'Password',
-          type: 'password',
-        },
+        email: { label: 'Email', type: 'text' },
+        password: { label: 'Password', type: 'password' },
       },
       async authorize(credentials): Promise<any> {
-        // Mock auth for development
+        const email = credentials?.email?.trim();
+        const password = credentials?.password;
+
+        if (!email || !password) {
+          throw new Error('Email dan password harus diisi');
+        }
+
+        // Mock auth — always check mock accounts first
         const mockUser = MOCK_ADMINS.find(
-          (u) =>
-            u.email === credentials?.email &&
-            u.password === credentials?.password
+          (u) => u.email === email && u.password === password
         );
 
         if (mockUser) {
@@ -61,52 +58,30 @@ export const authOptions: NextAuthOptions = {
           };
         }
 
-        // Fallback to real API
-        try {
-          const data = await loginRequest({
-            email: credentials?.email,
-            password: credentials?.password,
-            role: 'ADMIN',
-          });
+        // TODO: Enable real API login when backend is ready
+        // const { loginRequest } = await import('../../../../hooks/auth/request');
+        // const data = await loginRequest({ email, password, role: 'ADMIN' });
+        // return data;
 
-          return data;
-        } catch (error: any) {
-          if (error.response?.status === 422) {
-            throw new Error(error.response.data.message);
-          }
-
-          throw new Error(
-            typeof error.response?.data === 'string'
-              ? error.response.data
-              : error.response?.data?.message || 'Login gagal'
-          );
-        }
+        throw new Error('Email atau password salah');
       },
     }),
   ],
   callbacks: {
     async signIn({ user }) {
-      if (user) return true;
-      return false;
+      return !!user;
     },
-
     async jwt({ token, user, account }) {
-      const currentUser = user as unknown as TLoginData;
-      if (account?.provider === 'login' && currentUser) {
-        token.access_token = currentUser.data.access_token;
-        token.refresh_token = currentUser.data.refresh_token;
-        token.role = (currentUser as any).role || 'admin';
-        currentUser.name = user.name;
-        currentUser.email = user.email;
+      if (account?.provider === 'login' && user) {
+        token.access_token = (user as any).data?.access_token;
+        token.refresh_token = (user as any).data?.refresh_token;
+        token.role = (user as any).role || 'admin';
+        token.name = user.name;
+        token.email = user.email;
       }
-
-      return { ...token, ...currentUser };
+      return token;
     },
     async session({ session, token }) {
-      const jwt_token = {
-        access_token: token?.access_token,
-        refresh_token: token?.refresh_token,
-      };
       session = {
         expires: token?.expires as string,
         user: {
@@ -114,7 +89,10 @@ export const authOptions: NextAuthOptions = {
           name: token.name,
           email: token.email,
           role: token.role as string,
-          token: jwt_token,
+          token: {
+            access_token: token?.access_token,
+            refresh_token: token?.refresh_token,
+          },
         },
       };
       return session;

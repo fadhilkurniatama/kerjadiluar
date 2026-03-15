@@ -1,20 +1,20 @@
 # Assignment: Intern 1 — Kelola Lowongan + Kelola Rekrutmen Mitra
 
 ## Overview
-Kamu bertanggung jawab membangun 2 modul admin di `apps/kd-admin`:
+Kamu bertanggung jawab membangun 2 modul admin di the admin section (`app/admin/`):
 1. **Kelola Lowongan** — CRUD lowongan kerja Jepang & Korea
 2. **Kelola Rekrutmen Mitra** — CRUD perusahaan mitra rekrutmen
 
 ## Referensi (Golden Example)
 Sebelum mulai, pelajari modul **Peserta** sebagai contoh pattern yang harus diikuti:
-- Data layer: `apps/kd-admin/hooks/peserta/`
-- UI layer: `apps/kd-admin/modules/peserta/`
-- Page layer: `apps/kd-admin/app/peserta/`
+- Data layer: `hooks/admin/peserta/`
+- UI layer: `modules/admin/peserta/`
+- Page layer: `app/admin/peserta/`
 
 ## Cara Kerja
-1. `yarn kd-admin:serve` — jalankan dev server
+1. `yarn dev` — jalankan dev server
 2. Buat file sesuai daftar di bawah
-3. `yarn kd-admin:build` — WAJIB jalankan setiap selesai 1 modul untuk verify tidak ada error
+3. `yarn build` — WAJIB jalankan setiap selesai 1 modul untuk verify tidak ada error
 4. Commit dengan format: `feat(lowongan): deskripsi singkat`
 5. Push ke branch ini: `git push origin intern/1-lowongan-rekrutmen`
 
@@ -48,7 +48,7 @@ Sebelum mulai, pelajari modul **Peserta** sebagai contoh pattern yang harus diik
 
 ### File Yang Harus Dibuat
 
-#### Data Layer: `apps/kd-admin/hooks/lowongan/`
+#### Data Layer: `hooks/admin/lowongan/`
 
 **1. `type.d.ts`**
 ```typescript
@@ -133,7 +133,7 @@ export function useDeleteLowongan() // useMutation + invalidate
 
 **5. `index.ts`** — Barrel export semua
 
-#### UI Layer: `apps/kd-admin/modules/lowongan/`
+#### UI Layer: `modules/admin/lowongan/`
 
 **6. `components/lowongan-filters.tsx`**
 - Search input (placeholder: "Cari judul atau perusahaan...")
@@ -158,7 +158,7 @@ export function useDeleteLowongan() // useMutation + invalidate
 - Loading skeleton + error state
 - Modal form untuk create/edit
 
-#### Detail Page: `apps/kd-admin/modules/lowongan/detail/`
+#### Detail Page: `modules/admin/lowongan/detail/`
 
 **10. `components/lowongan-info.tsx`**
 - Card info lengkap: judul, perusahaan, negara, tipe, gaji, deadline, status
@@ -175,7 +175,7 @@ export function useDeleteLowongan() // useMutation + invalidate
 - LowonganApplicants
 - Tombol Edit + Hapus
 
-#### Page Layer: `apps/kd-admin/app/lowongan/`
+#### Page Layer: `app/admin/lowongan/`
 
 **13. `page.tsx`**
 ```typescript
@@ -226,7 +226,7 @@ feat(lowongan): add create/edit form
 
 ### File Yang Harus Dibuat
 
-#### Data Layer: `apps/kd-admin/hooks/rekrutmen/`
+#### Data Layer: `hooks/admin/rekrutmen/`
 
 **1. `type.d.ts`**
 ```typescript
@@ -302,7 +302,7 @@ export async function deleteRekrutmen(id: string): Promise<void>
 
 **5. `index.ts`** — Barrel export
 
-#### UI Layer: `apps/kd-admin/modules/rekrutmen/`
+#### UI Layer: `modules/admin/rekrutmen/`
 
 **6. `components/rekrutmen-filters.tsx`**
 - Search, filter: Negara, Industri, Status
@@ -318,14 +318,14 @@ export async function deleteRekrutmen(id: string): Promise<void>
 
 **9. `module.tsx`** — List page assembly
 
-#### Detail: `apps/kd-admin/modules/rekrutmen/detail/`
+#### Detail: `modules/admin/rekrutmen/detail/`
 
 **10. `components/rekrutmen-info.tsx`** — Info perusahaan
 **11. `components/rekrutmen-positions.tsx`** — Card grid posisi tersedia
 **12. `components/rekrutmen-participants.tsx`** — Tabel peserta yang di-assign
 **13. `module.tsx`** — Detail assembly
 
-#### Pages: `apps/kd-admin/app/rekrutmen/`
+#### Pages: `app/admin/rekrutmen/`
 **14. `page.tsx`** + **15. `[id]/page.tsx`**
 
 ### Commit Sequence
@@ -354,7 +354,7 @@ feat(rekrutmen): add create/edit form
 - [ ] detail/components/lowongan-applicants.tsx
 - [ ] detail/module.tsx
 - [ ] app/lowongan/page.tsx + [id]/page.tsx
-- [ ] `yarn kd-admin:build` PASS
+- [ ] `yarn build` PASS
 
 ### Rekrutmen
 - [ ] type.d.ts
@@ -368,4 +368,4 @@ feat(rekrutmen): add create/edit form
 - [ ] detail/components (info, positions, participants)
 - [ ] detail/module.tsx
 - [ ] app/rekrutmen/page.tsx + [id]/page.tsx
-- [ ] `yarn kd-admin:build` PASS
+- [ ] `yarn build` PASS

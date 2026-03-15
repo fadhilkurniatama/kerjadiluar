@@ -1,1 +1,0 @@
-export { WawancaraPersetujuanModule } from "./module";

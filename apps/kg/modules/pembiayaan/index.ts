@@ -1,1 +1,0 @@
-export { PembiayaanModule } from './module';

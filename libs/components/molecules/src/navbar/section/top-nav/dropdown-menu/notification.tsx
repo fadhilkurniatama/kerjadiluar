@@ -3,7 +3,7 @@ import {
   useGetNotification,
   useUpdateAllNotification,
   useUpdateSingleNotification,
-} from '@kampus-gratis/apps/kg/hooks/notification/hook';
+} from '@kampus-gratis/apps/kd/hooks/notification/hook';
 import { useQueryClient } from '@tanstack/react-query';
 import { DM_Sans } from 'next/font/google';
 import {

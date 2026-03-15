@@ -1,1 +1,0 @@
-export { LowonganDiluarModule } from './module';

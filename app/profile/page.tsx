@@ -6,7 +6,7 @@ import { ReactElement } from 'react';
 export const metadata: Metadata = {
   title: 'Profil',
   description:
-    'Platform belajar gratis pertama di Indonesia, belajar mudah dengan kampus gratis bisa diakses siapapun khususnya kaum marginal',
+    'Platform persiapan kerja luar negeri — bantu kamu kerja ke Jepang & Korea lebih mudah, cepat, dan terjangkau',
 };
 
 const ProfilePage: NextPage = (): ReactElement => {

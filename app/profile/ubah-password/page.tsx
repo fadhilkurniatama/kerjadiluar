@@ -5,7 +5,7 @@ import { Metadata, NextPage } from 'next';
 export const metadata: Metadata = {
   title: 'Ubah Password',
   description:
-    'Platform belajar gratis pertama di Indonesia, belajar mudah dengan kampus gratis bisa diakses siapapun khususnya kaum marginal',
+    'Platform persiapan kerja luar negeri — bantu kamu kerja ke Jepang & Korea lebih mudah, cepat, dan terjangkau',
 };
 
 const ProfileEditPage: NextPage = () => {

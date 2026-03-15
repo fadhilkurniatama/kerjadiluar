@@ -1,11 +1,34 @@
 # Kerjadiluar — Project Guide
 
 ## Overview
-Platform persiapan dan penempatan tenaga kerja Indonesia ke Jepang & Korea Selatan. Monorepo Nx dengan 2 apps.
+Platform persiapan dan penempatan tenaga kerja Indonesia ke Jepang & Korea Selatan. Standalone Next.js app.
 
-## Apps
-- `apps/kd` — User-facing app (peserta)
-- `apps/kd-admin` — Admin panel
+## Structure
+```
+fe-kerjadiluar/
+├── app/                  # Next.js App Router
+│   ├── admin/            # Admin panel routes (/admin/*)
+│   └── ...               # User-facing routes
+├── components/           # Shared + admin components
+│   ├── atoms/            # Basic UI components
+│   ├── molecules/        # Composite components (navbar, modal, etc)
+│   ├── organisms/        # Complex components
+│   ├── layouts/          # Layout components
+│   └── admin/            # Admin-specific components
+├── modules/              # Feature modules
+│   ├── admin/            # Admin modules (dashboard, peserta, etc)
+│   └── ...               # User modules
+├── hooks/                # Data hooks
+│   ├── admin/            # Admin hooks
+│   └── ...               # User hooks
+├── types/                # TypeScript types
+├── config/               # API config, validation
+├── context/              # React context providers
+├── store/                # Recoil atoms & selectors
+├── utils/                # Shared utilities
+├── services/             # Service layer
+└── public/               # Static assets
+```
 
 ## Tech Stack
 - Next.js 14 (App Router) + TypeScript 5.1
@@ -19,13 +42,14 @@ Platform persiapan dan penempatan tenaga kerja Indonesia ke Jepang & Korea Selat
 
 ## Scripts
 ```bash
-yarn kd:serve          # Dev server user app (port 4200)
-yarn kd:build          # Build user app
-yarn kd:lint           # Lint user app
-yarn kd-admin:serve    # Dev server admin app
-yarn kd-admin:build    # Build admin app
-yarn kd-admin:lint     # Lint admin app
+yarn dev          # Dev server (port 4200)
+yarn build        # Build
+yarn start        # Start production
+yarn lint         # Lint
 ```
+
+## Path Alias
+- `@/*` → root directory (e.g., `@/components/atoms`, `@/hooks/admin/peserta/hook`)
 
 ## Branch Strategy
 - `development` — main branch, PR target
@@ -36,9 +60,9 @@ yarn kd-admin:lint     # Lint admin app
 
 Setiap modul admin mengikuti pattern yang sama:
 
-### Data Layer (`hooks/[feature]/`)
+### Data Layer (`hooks/admin/[feature]/`)
 ```
-hooks/[feature]/
+hooks/admin/[feature]/
 ├── type.d.ts      # TypeScript interfaces
 ├── constant.ts    # Mock data untuk development
 ├── request.ts     # API functions (mock dulu, real API nanti)
@@ -46,9 +70,9 @@ hooks/[feature]/
 └── index.ts       # Barrel export
 ```
 
-### UI Layer (`modules/[feature]/`)
+### UI Layer (`modules/admin/[feature]/`)
 ```
-modules/[feature]/
+modules/admin/[feature]/
 ├── module.tsx                    # Main module assembly
 ├── components/
 │   ├── [feature]-table.tsx       # List + filter + pagination
@@ -60,9 +84,9 @@ modules/[feature]/
         └── [feature]-detail.tsx  # Detail view components
 ```
 
-### Page Layer (`app/[feature]/`)
+### Page Layer (`app/admin/[feature]/`)
 ```
-app/[feature]/
+app/admin/[feature]/
 ├── page.tsx                      # List page (import module + BaseLayout)
 └── [id]/
     └── page.tsx                  # Detail page
@@ -70,9 +94,9 @@ app/[feature]/
 
 ## Contoh Referensi (Golden Example)
 Lihat modul `peserta` sebagai contoh lengkap:
-- `hooks/peserta/` — data layer
-- `modules/peserta/` — UI layer
-- `app/peserta/` — page layer
+- `hooks/admin/peserta/` — data layer
+- `modules/admin/peserta/` — UI layer
+- `app/admin/peserta/` — page layer
 
 ## Shared Types
 - `types/pipeline.ts` — 14 tahap pipeline + PipelineStep type
@@ -95,15 +119,6 @@ chore: maintenance task
 docs: dokumentasi
 ```
 
-Contoh:
-```
-feat(lowongan): add type definitions and mock data
-feat(lowongan): add hooks and request layer
-feat(lowongan): add list page with filters and pagination
-feat(lowongan): add detail page with applicant list
-feat(lowongan): add create/edit form
-```
-
 ## Rules
 - Selalu mock data dulu, real API integration nanti
 - Setiap mock request pakai `setTimeout 500ms` untuk simulasi loading
@@ -111,7 +126,7 @@ feat(lowongan): add create/edit form
 - Gunakan lucide-react untuk icons
 - Gunakan Tailwind CSS, JANGAN inline styles
 - Responsive: mobile-first (1 col mobile, 2 tablet, 3-4 desktop)
-- Setiap selesai 1 task, `yarn kd-admin:build` untuk verify
+- Setiap selesai 1 task, `yarn build` untuk verify
 - JANGAN commit file dist/ atau .next/
 
 ## Design Spec

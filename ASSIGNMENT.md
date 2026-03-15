@@ -1,7 +1,7 @@
 # Assignment: Intern 6 — Kontrak + Pembiayaan + Paket & Pembayaran
 
 ## Overview
-Kamu bertanggung jawab membangun 3 modul admin di `apps/kd-admin`:
+Kamu bertanggung jawab membangun 3 modul admin di the admin section (`app/admin/`):
 1. **Kelola Kontrak** — Kontrak program + kontrak kerja LN, upload PDF, timeline status
 2. **Kelola Pembiayaan** — CRUD skema + review pengajuan
 3. **Kelola Paket & Pembayaran** — CRUD paket harga + riwayat pembayaran
@@ -10,12 +10,12 @@ Semua modul ini berhubungan dengan **keuangan & kontrak**.
 
 ## Referensi (Golden Example)
 Pelajari modul **Peserta**:
-- Data layer: `apps/kd-admin/hooks/peserta/`
-- UI layer: `apps/kd-admin/modules/peserta/`
-- Page layer: `apps/kd-admin/app/peserta/`
+- Data layer: `hooks/admin/peserta/`
+- UI layer: `modules/admin/peserta/`
+- Page layer: `app/admin/peserta/`
 
 ## Cara Kerja & Rules
-- `yarn kd-admin:serve` → dev, `yarn kd-admin:build` → verify
+- `yarn dev` → dev, `yarn build` → verify
 - **JANGAN ubah file di luar folder yang di-assign**
 - Mock data + `setTimeout(resolve, 500)`, loading skeleton, error state
 - `lucide-react` icons, Tailwind CSS, responsive mobile-first
@@ -36,7 +36,7 @@ Pelajari modul **Peserta**:
 
 ### File Yang Harus Dibuat
 
-#### Data Layer: `apps/kd-admin/hooks/kontrak/`
+#### Data Layer: `hooks/admin/kontrak/`
 
 **1. `type.d.ts`**
 ```typescript
@@ -98,19 +98,19 @@ export async function updateKontrakStatus(id: string, status: TKontrakStatus): P
 **4. `hook.ts`** — useKontrak, useKontrakDetail, useCreateKontrak, useUpdateKontrak, useDeleteKontrak, useUpdateKontrakStatus
 **5. `index.ts`**
 
-#### UI Layer: `apps/kd-admin/modules/kontrak/`
+#### UI Layer: `modules/admin/kontrak/`
 
 **6. `components/kontrak-filters.tsx`** — Search, Tipe (Program/Kerja LN), Status (6 pilihan)
 **7. `components/kontrak-table.tsx`** — Peserta, Tipe (badge), Perusahaan, Posisi, Durasi, Status (badge berwarna per status), Aksi
 **8. `components/kontrak-form.tsx`** — Form create/edit + dynamic benefits list + file upload (mock)
 **9. `module.tsx`** — List page
 
-#### Detail: `apps/kd-admin/modules/kontrak/detail/`
+#### Detail: `modules/admin/kontrak/detail/`
 **10. `components/kontrak-info.tsx`** — Info lengkap + link download PDF
 **11. `components/kontrak-timeline.tsx`** — Timeline visual: draft → in-review → pending-signature → active → completed. Step yang sudah dilalui: hijau. Aktif: biru pulse. Belum: gray dashed
 **12. `module.tsx`** — Detail assembly + tombol update status
 
-#### Pages: `apps/kd-admin/app/kontrak/`
+#### Pages: `app/admin/kontrak/`
 **13. `page.tsx`** + **14. `[id]/page.tsx`**
 
 ### Commit Sequence
@@ -134,7 +134,7 @@ feat(kontrak): add create/edit form
 
 ### File Yang Harus Dibuat
 
-#### Data Layer: `apps/kd-admin/hooks/pembiayaan/`
+#### Data Layer: `hooks/admin/pembiayaan/`
 
 **1. `type.d.ts`**
 ```typescript
@@ -186,7 +186,7 @@ export type TPembiayaanSkemaForm = {
 **4. `hook.ts`** — usePembiayaanSkema, usePembiayaanPengajuan, useCreateSkema, useUpdateSkema, useDeleteSkema, useApprovePengajuan, useRejectPengajuan
 **5. `index.ts`**
 
-#### UI Layer: `apps/kd-admin/modules/pembiayaan/`
+#### UI Layer: `modules/admin/pembiayaan/`
 
 **6. `components/skema-cards.tsx`** — Card grid skema: nama, tipe (badge), range amount, bunga, status. Tombol Edit/Hapus per card
 **7. `components/skema-form.tsx`** — Form create/edit skema + dynamic terms list
@@ -194,7 +194,7 @@ export type TPembiayaanSkemaForm = {
 **9. `components/pengajuan-review-modal.tsx`** — Modal: info pengajuan + tombol Approve/Reject + textarea catatan
 **10. `module.tsx`** — 2 tab: "Skema Pembiayaan" + "Pengajuan"
 
-#### Pages: `apps/kd-admin/app/pembiayaan/`
+#### Pages: `app/admin/pembiayaan/`
 **11. `page.tsx`**
 
 ### Commit Sequence
@@ -217,7 +217,7 @@ feat(pembiayaan): add pengajuan table with review modal
 
 ### File Yang Harus Dibuat
 
-#### Data Layer: `apps/kd-admin/hooks/paket/`
+#### Data Layer: `hooks/admin/paket/`
 
 **1. `type.d.ts`**
 ```typescript
@@ -271,14 +271,14 @@ export type TPaymentFilters = {
 **4. `hook.ts`** — usePaket, usePaymentHistory, useCreatePaket, useUpdatePaket, useDeletePaket, useExportPayments
 **5. `index.ts`**
 
-#### UI Layer: `apps/kd-admin/modules/paket/`
+#### UI Layer: `modules/admin/paket/`
 
 **6. `components/paket-cards.tsx`** — Card grid paket: nama, harga (format Rp), durasi, features list, popular ribbon, enterprise badge, subscriber count, tombol Edit/Hapus
 **7. `components/paket-form.tsx`** — Form + dynamic features list (tambah/hapus/reorder) + Popular toggle + Enterprise toggle
 **8. `components/payment-table.tsx`** — Peserta, Paket, Jumlah (Rp), Metode, Status (badge), Tanggal, Aksi. Tombol Export di atas tabel
 **9. `module.tsx`** — 2 tab: "Kelola Paket" + "Riwayat Pembayaran"
 
-#### Pages: `apps/kd-admin/app/paket/`
+#### Pages: `app/admin/paket/`
 **10. `page.tsx`**
 
 ### Commit Sequence
@@ -298,16 +298,16 @@ feat(paket): add payment history table with export
 - [ ] modules/kontrak/ (filters, table, form, module)
 - [ ] modules/kontrak/detail/ (info, timeline, module)
 - [ ] app/kontrak/page.tsx + [id]/page.tsx
-- [ ] `yarn kd-admin:build` PASS
+- [ ] `yarn build` PASS
 
 ### Pembiayaan
 - [ ] hooks/pembiayaan/ (type, constant, request, hook, index)
 - [ ] modules/pembiayaan/ (skema-cards, skema-form, pengajuan-table, review-modal, module)
 - [ ] app/pembiayaan/page.tsx
-- [ ] `yarn kd-admin:build` PASS
+- [ ] `yarn build` PASS
 
 ### Paket & Pembayaran
 - [ ] hooks/paket/ (type, constant, request, hook, index)
 - [ ] modules/paket/ (paket-cards, paket-form, payment-table, module)
 - [ ] app/paket/page.tsx
-- [ ] `yarn kd-admin:build` PASS
+- [ ] `yarn build` PASS

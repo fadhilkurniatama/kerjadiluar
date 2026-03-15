@@ -8,6 +8,7 @@ type Token = {
 
 interface IUser extends DefaultUser {
   token?: Token;
+  role?: string;
 }
 declare module 'next-auth' {
   type User = IUser;

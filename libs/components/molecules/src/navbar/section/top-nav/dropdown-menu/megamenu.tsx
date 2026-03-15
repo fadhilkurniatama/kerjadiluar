@@ -1,91 +1,88 @@
 import { Menu, Transition } from '@headlessui/react';
 import Link from 'next/link';
-import { FC, ReactElement, useState } from 'react';
+import { FC, Fragment, ReactElement } from 'react';
 import { RiArrowDownSLine } from 'react-icons/ri';
 import { TNavbarMegaMenuProps } from './typed';
 
 export const NavbarMegaMenu: FC<TNavbarMegaMenuProps> = ({
   megaMenuItems,
 }): ReactElement => {
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
-
   return (
-    <div className="self-center">
-      {megaMenuItems.map((item, index) => (
-        <Menu
-          as="div"
-          key={index}
-          className={'relative hidden xl:inline-block text-left z-50 left-0 '}
-        >
-          <div className="flex flex-row gap-10 items-center">
-            <Menu.Button
+    <div className="self-center flex items-center">
+      {megaMenuItems.map((item, index) => {
+        // Direct link — no dropdown
+        if (item.link && !item.submenus) {
+          return (
+            <Link
               key={index}
-              as="button"
-              aria-label="feature-menu"
-              name="feature-menu"
-              onClick={() => setActiveIndex(index)}
-              id="feature-menu"
-              className="text-base xl:text-sm 2xl:text-base font-semibold text-white px-3 py-2 rounded-lg transition-all duration-300 ease-in-out cursor-pointer hover:text-amber-base"
+              href={item.link}
+              className="hidden xl:inline-block text-base xl:text-sm 2xl:text-base font-semibold text-white px-3 py-2 rounded-lg transition-all duration-300 ease-in-out cursor-pointer hover:text-amber-base"
             >
               {item.name}
-              {/* <RiArrowDownSLine className="inline-block ms-1" /> */}
-            </Menu.Button>
-          </div>
-          <Transition
+            </Link>
+          );
+        }
+
+        // Dropdown menu
+        return (
+          <Menu
             as="div"
-            enter="transition-none"
-            enterFrom="opacity-0"
-            enterTo="opacity-100"
-            leave="transition-none"
-            leaveFrom="opacity-100"
-            leaveTo="opacity-0"
+            key={index}
+            className="relative hidden xl:inline-block text-left z-50"
           >
-            {activeIndex !== null && megaMenuItems[activeIndex]?.submenus && (
-              <Menu.Items className="absolute -left-16 top-12 origin-top-right bg-white shadow-md rounded-md overflow-hidden h-auto w-[240px] md:w-[500px] border-s-8 border-red-500">
-                <div className="grid grid-cols-2 text-start justify-start items-center">
-                  {megaMenuItems[activeIndex]?.submenus?.map((submenu, idx) => (
-                    <Link href={submenu.link && submenu.link} key={idx}>
-                      <Menu.Item
-                        as="a"
-                        className={`
-                        flex flex-col gap-2 rounded-md p-2 mx-4 my-2 transition-all duration-300 ease-in-out
-                        ${
-                          submenu.link
-                            ? 'hover:bg-neutral-200 cursor-pointer '
-                            : 'cursor-default'
-                        }
-                        `}
-                      >
-                        <div className="flex flex-row gap-2 items-center">
-                          <div>{submenu.icon}</div>
-                          <h1
-                            className={`
-                          text-sm font-bold
-                          ${
-                            submenu.link
-                              ? 'text-neutral-900'
-                              : 'text-neutral-300'
-                          }
-                          `}
-                          >
-                            {submenu.name}
-                          </h1>
-                        </div>
-                      </Menu.Item>
-                    </Link>
-                  ))}
-                </div>
-              </Menu.Items>
+            {({ open }) => (
+              <Fragment>
+                <Menu.Button
+                  as="button"
+                  aria-label={`${item.name}-menu`}
+                  name={`${item.name}-menu`}
+                  className={`text-base xl:text-sm 2xl:text-base font-semibold text-white px-3 py-2 rounded-lg transition-all duration-300 ease-in-out cursor-pointer hover:text-amber-base flex items-center gap-0.5 ${open ? 'text-amber-base' : ''}`}
+                >
+                  {item.name}
+                  <RiArrowDownSLine
+                    className={`text-lg transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
+                  />
+                </Menu.Button>
+                <Transition
+                  as={Fragment}
+                  enter="transition ease-out duration-200"
+                  enterFrom="opacity-0 -translate-y-1"
+                  enterTo="opacity-100 translate-y-0"
+                  leave="transition ease-in duration-150"
+                  leaveFrom="opacity-100 translate-y-0"
+                  leaveTo="opacity-0 -translate-y-1"
+                >
+                  <Menu.Items className="absolute -left-4 top-full mt-3 origin-top bg-white shadow-xl rounded-xl overflow-hidden w-[240px] ring-1 ring-black/5">
+                    <div className="py-2">
+                      {item.submenus?.map((submenu, idx) => (
+                        <Menu.Item key={idx}>
+                          {({ active }) => (
+                            <Link
+                              href={submenu.link}
+                              className={`flex items-center gap-3 px-4 py-3 text-sm transition-colors duration-150 ${
+                                active
+                                  ? 'bg-red-50 text-red-600'
+                                  : 'text-gray-700'
+                              }`}
+                            >
+                              <div className="w-6 h-6 flex items-center justify-center flex-shrink-0">
+                                {submenu.icon}
+                              </div>
+                              <span className="font-medium">
+                                {submenu.name}
+                              </span>
+                            </Link>
+                          )}
+                        </Menu.Item>
+                      ))}
+                    </div>
+                  </Menu.Items>
+                </Transition>
+              </Fragment>
             )}
-          </Transition>
-        </Menu>
-      ))}
-      {/* <Link
-        href="/donasi"
-        className="text-base font-semibold text-primary-500 px-4 py-2 rounded-lg transition-all duration-300 ease-in-out cursor-pointer hover:bg-neutral-100 hidden xl:inline-block"
-      >
-        Donasi
-      </Link> */}
+          </Menu>
+        );
+      })}
     </div>
   );
 };

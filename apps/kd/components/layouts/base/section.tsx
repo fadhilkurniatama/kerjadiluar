@@ -37,41 +37,17 @@ import {
 import { useRecoilState } from 'recoil';
 import { useProfile } from '../../../hooks/profile/hook';
 import { FloatingCSButton } from '../../floating-cs-button';
-import { BootcampIcon } from './assets/icons/ic-bootcamp';
+import { ConsultationIcon } from './assets/icons/ic-consultation';
 import { ConvertionIcon } from './assets/icons/ic-convertion';
 import { GradingIcon } from './assets/icons/ic-grading';
+import { WorkOpportunityIcon } from './assets/icons/ic-work';
+import SeleksiIcon from './assets/icons/menjadi-pengajar/ic-seleksi';
 import { HomeIcon } from './assets/icons/ic-home';
 import { MystudyIcon } from './assets/icons/ic-mystudy';
 import { StudyplanIcon } from './assets/icons/ic-studyplan';
-import BlogIcon from './assets/icons/kepustakaan/ic-blog';
-import KGpediaIcon from './assets/icons/kepustakaan/ic-kgpedia';
-import PodcastIcon from './assets/icons/kepustakaan/ic-podcast';
-import YoutubeIcon from './assets/icons/kepustakaan/ic-youtube';
-import EvaluasiIcon from './assets/icons/menjadi-pengajar/ic-evaluasi';
-import MateriIcon from './assets/icons/menjadi-pengajar/ic-materi';
-import OrientasiIcon from './assets/icons/menjadi-pengajar/ic-orientasi';
-import PenugasanIcon from './assets/icons/menjadi-pengajar/ic-penugasan';
-import SeleksiIcon from './assets/icons/menjadi-pengajar/ic-seleksi';
-import StandarisasiIcon from './assets/icons/menjadi-pengajar/ic-standarisasi';
-import TopikIcon from './assets/icons/menjadi-pengajar/ic-topik';
-import CSRIcon from './assets/icons/mitra/ic-csr';
-import DonorIcon from './assets/icons/mitra/ic-donor';
-import IklanIcon from './assets/icons/mitra/ic-iklan';
-import KerjasamaIcon from './assets/icons/mitra/ic-kerjasama';
-import BootcampProgramIcon from './assets/icons/program/ic-bootcamp';
 import KuliahIcon from './assets/icons/program/ic-kuliah';
-import MagangIcon from './assets/icons/program/ic-magang';
-import PartTimeIcon from './assets/icons/program/ic-partTime';
 import KomunitasIcon from './assets/icons/proses/ic-komunitas';
-import KonversiIcon from './assets/icons/proses/ic-konversi';
-import KurikulumIcon from './assets/icons/proses/ic-kurikulum';
-import MetodeBelajarIcon from './assets/icons/proses/ic-metode';
-import PendaftaranIcon from './assets/icons/proses/ic-pendaftaran';
-import PenyaluranKerjaIcon from './assets/icons/proses/ic-penyaluran';
-import PerbandinganIcon from './assets/icons/proses/ic-perbandingan';
 import { CareerPlanIcon } from './assets/icons/ic-career-plan';
-import { ConsultationIcon } from './assets/icons/ic-consultation';
-import { WorkOpportunityIcon } from './assets/icons/ic-work';
 
 type ExtendedNavItem = {
   name: string;
@@ -256,7 +232,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
   const _features = useMemo(
     () => [
       {
-        name: 'Rekrutmen & Kerjasama',
+        name: 'Rekrutmen Mitra',
         link: '/rekrutmen-kerjasama',
         icon: <CareerPlanIcon />,
       },
@@ -276,14 +252,29 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         icon: <MystudyIcon />,
       },
       {
-        name: 'Wawancara & Persetujuan',
+        name: 'Akomodasi',
+        link: '/pendampingan-tempat-tinggal',
+        icon: <HomeIcon />,
+      },
+      {
+        name: 'Pembiayaan',
+        link: '/pembiayaan',
+        icon: <ConvertionIcon />,
+      },
+      {
+        name: 'Wawancara',
         link: '/wawancara-persetujuan',
+        icon: <SeleksiIcon />,
+      },
+      {
+        name: 'Perjalanan & Asuransi',
+        link: '/perjalanan-asuransi',
         icon: <WorkOpportunityIcon />,
       },
       {
-        name: 'Pendampingan & Tempat Tinggal',
-        link: '/pendampingan-tempat-tinggal',
-        icon: <HomeIcon />,
+        name: 'Bantuan Darurat',
+        link: '/bantuan-darurat',
+        icon: <ConsultationIcon />,
       },
     ],
     []
@@ -292,89 +283,55 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
   const _megaMenuItems = useMemo(
     () => [
       {
-        name: 'Lowongan Diluar',
+        name: 'Lowongan',
+        link: '/lowongan-diluar',
+      },
+      {
+        name: 'Pelatihan',
+        link: '/pelatihan',
+      },
+      {
+        name: 'Layanan',
         submenus: [
           {
-            name: 'Rekrutmen & Kerjasama',
+            name: 'Rekrutmen Mitra',
             link: '/rekrutmen-kerjasama',
             icon: <CareerPlanIcon />,
           },
           {
-            name: 'Lihat Semua Lowongan',
-            link: '/lowongan-diluar',
-            icon: <PenyaluranKerjaIcon />,
-          },
-        ],
-      },
-      {
-        name: 'Program Persiapan',
-        submenus: [
-          {
-            name: 'Tes & Sertifikasi',
-            link: '/tes-sertifikasi',
-            icon: <MystudyIcon />,
-          },
-          {
-            name: 'Wawancara & Persetujuan',
-            link: '/wawancara-persetujuan',
-            icon: <SeleksiIcon />,
-          },
-          {
-            name: 'Lihat Semua Program',
+            name: 'Program Persiapan',
             link: '/program-persiapan',
             icon: <KuliahIcon />,
           },
-        ],
-      },
-      {
-        name: 'Pelatihan',
-        submenus: [
-          {
-            name: 'Lihat Semua Pelatihan',
-            link: '/pelatihan',
-            icon: <BootcampProgramIcon />,
-          },
-        ],
-      },
-      {
-        name: 'Solusi Lengkap',
-        submenus: [
           {
             name: 'Visa & Izin Tinggal',
             link: '/visa-izin-tinggal',
             icon: <GradingIcon />,
           },
           {
-            name: 'Pendampingan & Tempat Tinggal',
+            name: 'Akomodasi',
             link: '/pendampingan-tempat-tinggal',
             icon: <HomeIcon />,
           },
           {
-            name: 'Lihat Semua Solusi',
+            name: 'Pembiayaan',
+            link: '/pembiayaan',
+            icon: <ConvertionIcon />,
+          },
+          {
+            name: 'Solusi Lengkap',
             link: '/solusi-lengkap',
             icon: <KomunitasIcon />,
           },
         ],
       },
       {
-        name: 'Pilihan Paket',
-        submenus: [
-          {
-            name: 'Lihat Pilihan Paket',
-            link: '/pilihan-paket',
-            icon: <ConvertionIcon />,
-          },
-        ],
+        name: 'Paket',
+        link: '/pilihan-paket',
       },
       {
-        name: 'Cara Daftar',
-        submenus: [
-          {
-            name: 'Panduan Pendaftaran',
-            link: '/cara-daftar',
-            icon: <PendaftaranIcon />,
-          },
-        ],
+        name: 'Cara Kerja',
+        link: '/cara-daftar',
       },
     ],
     []

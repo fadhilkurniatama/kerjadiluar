@@ -11,6 +11,7 @@ export type TNavbarFeaturesProps = {
 export type TNavbarMegaMenuProps = {
   megaMenuItems: Array<{
     name: string;
+    link?: string;
     submenus?: Array<{
       name: string;
       link: string;
@@ -37,6 +38,7 @@ export type TNavbarUserProps = {
 export type TMobileMenuProps = {
   mobileitems: Array<{
     name: string;
+    link?: string;
     submenus?: Array<{
       name: string;
       link: string;

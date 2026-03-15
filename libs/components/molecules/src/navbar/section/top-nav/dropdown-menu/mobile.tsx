@@ -7,8 +7,7 @@ import Link from 'next/link';
 import { FC, ReactElement } from 'react';
 import Avatar from 'react-avatar';
 import { AiOutlineClose, AiOutlineMenu } from 'react-icons/ai';
-import { HiMiniSquaresPlus } from 'react-icons/hi2';
-import { RiArrowUpSLine } from 'react-icons/ri';
+import { RiArrowDownSLine } from 'react-icons/ri';
 import { useRecoilState } from 'recoil';
 import { MobileNavbarState } from './store';
 import { TMobileMenuProps } from './typed';
@@ -51,7 +50,6 @@ export const NavbarMobileMenu: FC<TMobileMenuProps> = ({
     >
       <section className="w-full flex justify-between pr-4 py-1.5 mb-4 pl-1">
         <Image
-          // src={logo as string}
           src="/images/logo-kerjadiluar-footer.png"
           alt="platform-logo"
           loading="eager"
@@ -93,63 +91,61 @@ export const NavbarMobileMenu: FC<TMobileMenuProps> = ({
           </section>
         </section>
       ) : null}
-      <section className="border-neutral-200 pb-2 flex flex-col gap-y-2">
+      <section className="border-neutral-200 pb-2 flex flex-col gap-y-1">
         {mobileitems.map((item, index) => {
+          // Direct link — no submenus
+          if (item.link && !item.submenus) {
+            return (
+              <Link
+                key={index}
+                href={item.link}
+                onClick={() => setMobileNavbar(false)}
+                className="flex w-full bg-transparent p-2 text-left text-sm md:text-base text-black border-b font-bold hover:bg-gray-50 rounded-md"
+              >
+                {item.name}
+              </Link>
+            );
+          }
+
+          // Dropdown with submenus
           return (
-            <div key={index} className="my-2">
+            <div key={index}>
               <Disclosure>
                 {({ open }) => (
                   <>
-                    <Disclosure.Button className="flex w-full justify-between bg-transparent p-2 text-left text-sm md:text-base text-black border-b-2 font-bold">
+                    <Disclosure.Button className="flex w-full justify-between bg-transparent p-2 text-left text-sm md:text-base text-black border-b font-bold hover:bg-gray-50 rounded-md">
                       <span>{item.name}</span>
-                      {/* <RiArrowUpSLine
+                      <RiArrowDownSLine
                         className={`${
-                          !open ? 'rotate-180 transform' : ''
-                        } h-5 w-5 text-black`}
-                      /> */}
+                          open ? 'rotate-180 transform' : ''
+                        } h-5 w-5 text-black transition-transform`}
+                      />
                     </Disclosure.Button>
-                    {/* <Disclosure.Panel className="px-4 pb-2 pt-4 text-base text-gray-500">
-                      {item.submenus.map((submenu, idx) => (
-                        <div
+                    <Disclosure.Panel className="px-2 pb-2 pt-1">
+                      {item.submenus?.map((submenu, idx) => (
+                        <Link
                           key={idx}
-                          className="flex flex-col gap-2 border-s-4 border-primary-500 p-2 mb-1 hover:bg-gray-100 rounded-r-md"
+                          href={submenu.link}
+                          onClick={() => setMobileNavbar(false)}
+                          className="flex items-center gap-2 p-2.5 text-sm text-gray-700 hover:bg-red-50 hover:text-red-600 rounded-md transition-colors"
                         >
-                          <Link
-                            href={submenu.link}
-                            key={idx}
-                            onClick={() => setMobileNavbar(false)}
-                          >
-                            {submenu.name}
-                          </Link>
-                        </div>
+                          <span className="w-5 h-5 flex-shrink-0">
+                            {submenu.icon}
+                          </span>
+                          <span className="font-medium">{submenu.name}</span>
+                        </Link>
                       ))}
-                    </Disclosure.Panel> */}
+                    </Disclosure.Panel>
                   </>
                 )}
               </Disclosure>
             </div>
           );
         })}
-        {/* <Link
-          href="/donasi"
-          className="text-base font-bold px-2 py-2 cursor-pointer hover:bg-neutral-50 border-b-2 border-neutral-200"
-        >
-          Donasi
-        </Link> */}
       </section>
 
       {session ? (
-        <section className=" px-1 py-2">
-          <Link
-            href="/semua-fitur"
-            onClick={() => {
-              setMobileNavbar(!getMobileNavbar);
-            }}
-            className=" h-[38px] px-4 flex items-center justify-center rounded-md shadow-sm font-semibold gap-1 text-base bg-blue-base hover:opacity-80 text-white transition-all mb-4"
-          >
-            Semua Fitur
-            <HiMiniSquaresPlus className="text-[20px] transition-colors ease-in-out duration-300" />
-          </Link>
+        <section className="px-1 py-2">
           {items.map(({ icon, name, onClick }, index) => (
             <div key={index} className={'flex gap-3 items-center  py-3 '}>
               {icon}
@@ -169,13 +165,6 @@ export const NavbarMobileMenu: FC<TMobileMenuProps> = ({
         </section>
       ) : (
         <section className="flex gap-x-2 py-4 px-1 justify-between flex-wrap">
-          <Link
-            href="/semua-fitur"
-            className="h-[38px] px-4 flex items-center justify-center rounded-md shadow-sm font-semibold gap-1 text-base bg-blue-base hover:opacity-80 text-white transition-all mb-4"
-          >
-            <span className="w-max">Semua Fitur</span>
-            <HiMiniSquaresPlus className="text-[20px] transition-colors ease-in-out duration-300" />
-          </Link>
           {button}
         </section>
       )}

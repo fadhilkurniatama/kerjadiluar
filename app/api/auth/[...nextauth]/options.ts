@@ -7,13 +7,29 @@ import {
 } from '../../../../hooks/authentications/request';
 import { TLoginData } from '../../../../types';
 
+// Mock admin accounts for development
+const MOCK_ADMINS = [
+  {
+    email: 'admin@kerjadiluar.id',
+    password: 'admin123',
+    name: 'Admin Kerjadiluar',
+    role: 'superadmin',
+  },
+  {
+    email: 'staff@kerjadiluar.id',
+    password: 'staff123',
+    name: 'Staff Admin',
+    role: 'admin',
+  },
+];
+
 export const authOptions: NextAuthOptions = {
   pages: {
     signIn: '/auth/login',
     signOut: '/auth/logout',
   },
   session: {
-    maxAge: 3 * 24 * 60 * 60, // 3 * 24 hour * 60 minutes * 60 seconds
+    maxAge: 3 * 24 * 60 * 60,
   },
   providers: [
     GoogleProvider({
@@ -33,26 +49,53 @@ export const authOptions: NextAuthOptions = {
           type: 'password',
         },
       },
-      async authorize(credentials, req): Promise<TLoginData> {
+      async authorize(credentials, req): Promise<any> {
+        const email = credentials?.email?.trim();
+        const password = credentials?.password;
+
+        if (!email || !password) {
+          throw new Error('Email dan password harus diisi');
+        }
+
+        // Check mock admin accounts first
+        const mockAdmin = MOCK_ADMINS.find(
+          (u) => u.email === email && u.password === password
+        );
+
+        if (mockAdmin) {
+          return {
+            id: mockAdmin.email,
+            name: mockAdmin.name,
+            email: mockAdmin.email,
+            role: mockAdmin.role,
+            data: {
+              user_id: mockAdmin.email,
+              access_token: 'mock-access-token',
+              refresh_token: 'mock-refresh-token',
+            },
+          };
+        }
+
+        // Real API login for regular users
         try {
           const userAgent = req?.headers?.['user-agent'] || 'Unknown User Agent';
 
           const data = await loginRequest({
-            email: credentials?.email,
-            password: credentials?.password,
+            email,
+            password,
             user_agent: userAgent,
           });
 
           return data;
         } catch (error: any) {
-          if (error.response.status === 422) {
+          if (error.response?.status === 422) {
             throw new Error(error.response.data.message);
           }
 
           throw new Error(
-            typeof error.response.data === 'string'
+            typeof error.response?.data === 'string'
               ? error.response.data
-              : error.response.data?.message
+              : error.response?.data?.message || 'Email atau password salah'
           );
         }
       },

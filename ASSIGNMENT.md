@@ -179,8 +179,8 @@ export function useDeleteLowongan() // useMutation + invalidate
 
 **13. `page.tsx`**
 ```typescript
-import LowonganModule from '../../modules/lowongan/module';
-import BaseLayout from '../../modules/base/BaseLayout';
+import LowonganModule from '@/modules/admin/lowongan/module';
+import BaseLayout from '@/modules/admin/base/BaseLayout';
 
 export default function LowonganPage() {
   return (
@@ -193,8 +193,8 @@ export default function LowonganPage() {
 
 **14. `[id]/page.tsx`**
 ```typescript
-import LowonganDetailModule from '../../../modules/lowongan/detail/module';
-import BaseLayout from '../../../modules/base/BaseLayout';
+import LowonganDetailModule from '@/modules/admin/lowongan/detail/module';
+import BaseLayout from '@/modules/admin/base/BaseLayout';
 
 export default function LowonganDetailPage({ params }: { params: { id: string } }) {
   return (

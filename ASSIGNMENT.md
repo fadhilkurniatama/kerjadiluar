@@ -1,7 +1,7 @@
 # Assignment: Intern 4 — Tes & Sertifikasi + Wawancara
 
 ## Overview
-Kamu bertanggung jawab membangun 2 modul admin di `apps/kd-admin`:
+Kamu bertanggung jawab membangun 2 modul admin di the admin section (`app/admin/`):
 1. **Kelola Tes & Sertifikasi** — CRUD tes + hasil peserta + export CSV + sertifikat
 2. **Kelola Wawancara** — Jadwalkan, list, update hasil, batalkan
 
@@ -9,14 +9,14 @@ Kedua modul ini berhubungan dengan **proses seleksi**.
 
 ## Referensi (Golden Example)
 Pelajari modul **Peserta**:
-- Data layer: `apps/kd-admin/hooks/peserta/`
-- UI layer: `apps/kd-admin/modules/peserta/`
-- Page layer: `apps/kd-admin/app/peserta/`
+- Data layer: `hooks/admin/peserta/`
+- UI layer: `modules/admin/peserta/`
+- Page layer: `app/admin/peserta/`
 
 ## Cara Kerja
-1. `yarn kd-admin:serve` — dev server
+1. `yarn dev` — dev server
 2. Buat file sesuai daftar
-3. `yarn kd-admin:build` — WAJIB setiap selesai 1 modul
+3. `yarn build` — WAJIB setiap selesai 1 modul
 4. Commit: `feat(tes-sertifikasi): deskripsi`
 5. Push: `git push origin intern/4-tes-wawancara`
 
@@ -38,7 +38,7 @@ Pelajari modul **Peserta**:
 
 ### File Yang Harus Dibuat
 
-#### Data Layer: `apps/kd-admin/hooks/tes-sertifikasi/`
+#### Data Layer: `hooks/admin/tes-sertifikasi/`
 
 **1. `type.d.ts`**
 ```typescript
@@ -120,19 +120,19 @@ export async function exportTesResults(tesId: string): Promise<void> // trigger 
 **4. `hook.ts`** — useTes, useTesDetail, useCreateTes, useUpdateTes, useDeleteTes, useExportResults
 **5. `index.ts`**
 
-#### UI Layer: `apps/kd-admin/modules/tes-sertifikasi/`
+#### UI Layer: `modules/admin/tes-sertifikasi/`
 
 **6. `components/tes-filters.tsx`** — Search, Tipe, Level, Wajib/Opsional, Status
 **7. `components/tes-table.tsx`** — Nama, Tipe (badge), Level, Passing Score, Peserta, Pass Rate (%), Wajib (badge), Status, Aksi
 **8. `components/tes-form.tsx`** — Form create/edit. Wajib toggle + Gratis toggle
 **9. `module.tsx`** — List page + tombol Tambah Tes
 
-#### Detail: `apps/kd-admin/modules/tes-sertifikasi/detail/`
+#### Detail: `modules/admin/tes-sertifikasi/detail/`
 **10. `components/tes-info.tsx`** — Info tes lengkap + statistik (total peserta, pass rate, avg score)
 **11. `components/tes-results.tsx`** — Tabel hasil: Peserta, Skor (progress bar, hijau lulus/merah gagal), Lulus (badge), Tanggal, Sertifikat (link download jika ada). Tombol "Export CSV" di atas tabel
 **12. `module.tsx`** — Detail assembly
 
-#### Pages: `apps/kd-admin/app/tes-sertifikasi/`
+#### Pages: `app/admin/tes-sertifikasi/`
 **13. `page.tsx`** + **14. `[id]/page.tsx`**
 
 ### Commit Sequence
@@ -157,7 +157,7 @@ feat(tes-sertifikasi): add create/edit form
 
 ### File Yang Harus Dibuat
 
-#### Data Layer: `apps/kd-admin/hooks/wawancara/`
+#### Data Layer: `hooks/admin/wawancara/`
 
 **1. `type.d.ts`**
 ```typescript
@@ -214,7 +214,7 @@ export async function cancelWawancara(id: string, reason: string): Promise<void>
 **4. `hook.ts`** — useWawancara, useWawancaraDetail, useCreateWawancara, useUpdateResult, useCancelWawancara
 **5. `index.ts`**
 
-#### UI Layer: `apps/kd-admin/modules/wawancara/`
+#### UI Layer: `modules/admin/wawancara/`
 
 **6. `components/wawancara-filters.tsx`** — Search, Status, Tipe, Hasil
 **7. `components/wawancara-table.tsx`** — Peserta, Perusahaan, Posisi, Tanggal+Jam, Tipe (badge online/offline), Status (badge), Hasil (badge hijau/merah/kuning), Aksi
@@ -223,11 +223,11 @@ export async function cancelWawancara(id: string, reason: string): Promise<void>
 **10. `components/wawancara-cancel-modal.tsx`** — Modal cancel: textarea alasan + tombol konfirmasi
 **11. `module.tsx`** — List page + tombol "Jadwalkan Wawancara"
 
-#### Detail: `apps/kd-admin/modules/wawancara/detail/`
+#### Detail: `modules/admin/wawancara/detail/`
 **12. `components/wawancara-info.tsx`** — Info lengkap wawancara
 **13. `module.tsx`** — Detail + tombol Update Hasil / Batalkan
 
-#### Pages: `apps/kd-admin/app/wawancara/`
+#### Pages: `app/admin/wawancara/`
 **14. `page.tsx`** + **15. `[id]/page.tsx`**
 
 ### Commit Sequence
@@ -248,11 +248,11 @@ feat(wawancara): add detail page
 - [ ] modules/tes-sertifikasi/ (filters, table, form, module)
 - [ ] modules/tes-sertifikasi/detail/ (info, results+export, module)
 - [ ] app/tes-sertifikasi/page.tsx + [id]/page.tsx
-- [ ] `yarn kd-admin:build` PASS
+- [ ] `yarn build` PASS
 
 ### Wawancara
 - [ ] hooks/wawancara/ (type, constant, request, hook, index)
 - [ ] modules/wawancara/ (filters, table, form, result-modal, cancel-modal, module)
 - [ ] modules/wawancara/detail/ (info, module)
 - [ ] app/wawancara/page.tsx + [id]/page.tsx
-- [ ] `yarn kd-admin:build` PASS
+- [ ] `yarn build` PASS

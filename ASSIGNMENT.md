@@ -1,7 +1,7 @@
 # Assignment: Intern 3 — Pelatihan + Program Persiapan + Pembekalan
 
 ## Overview
-Kamu bertanggung jawab membangun 3 modul admin di `apps/kd-admin`:
+Kamu bertanggung jawab membangun 3 modul admin di the admin section (`app/admin/`):
 1. **Kelola Pelatihan** — CRUD pelatihan + progress peserta
 2. **Kelola Program Persiapan** — CRUD program upgrade diri
 3. **Kelola Pembekalan** — CRUD pembekalan + modul dinamis + progress peserta
@@ -10,14 +10,14 @@ Semua modul ini berhubungan dengan **training/pembelajaran**.
 
 ## Referensi (Golden Example)
 Pelajari modul **Peserta** sebagai contoh pattern:
-- Data layer: `apps/kd-admin/hooks/peserta/`
-- UI layer: `apps/kd-admin/modules/peserta/`
-- Page layer: `apps/kd-admin/app/peserta/`
+- Data layer: `hooks/admin/peserta/`
+- UI layer: `modules/admin/peserta/`
+- Page layer: `app/admin/peserta/`
 
 ## Cara Kerja
-1. `yarn kd-admin:serve` — dev server
+1. `yarn dev` — dev server
 2. Buat file sesuai daftar di bawah
-3. `yarn kd-admin:build` — WAJIB setiap selesai 1 modul
+3. `yarn build` — WAJIB setiap selesai 1 modul
 4. Commit: `feat(pelatihan): deskripsi`
 5. Push: `git push origin intern/3-pelatihan-program-pembekalan`
 
@@ -44,7 +44,7 @@ Pelajari modul **Peserta** sebagai contoh pattern:
 
 ### File Yang Harus Dibuat
 
-#### Data Layer: `apps/kd-admin/hooks/pelatihan/`
+#### Data Layer: `hooks/admin/pelatihan/`
 
 **1. `type.d.ts`**
 ```typescript
@@ -115,19 +115,19 @@ export type TPelatihanForm = {
 **4. `hook.ts`** — usePelatihan, usePelatihanDetail, useCreatePelatihan, useUpdatePelatihan, useDeletePelatihan
 **5. `index.ts`**
 
-#### UI Layer: `apps/kd-admin/modules/pelatihan/`
+#### UI Layer: `modules/admin/pelatihan/`
 
 **6. `components/pelatihan-filters.tsx`** — Search, Kategori (6 pilihan), Status, Gratis/Berbayar toggle
 **7. `components/pelatihan-table.tsx`** — Nama, Kategori (badge), Instruktur, Kapasitas (enrolled/total), Harga, Status (badge), Aksi
 **8. `components/pelatihan-form.tsx`** — Form create/edit. Gratis toggle harus auto-set harga ke 0
 **9. `module.tsx`** — List page
 
-#### Detail: `apps/kd-admin/modules/pelatihan/detail/`
+#### Detail: `modules/admin/pelatihan/detail/`
 **10. `components/pelatihan-info.tsx`** — Info lengkap pelatihan
 **11. `components/pelatihan-progress.tsx`** — Tabel progress peserta: Nama, Progress (progress bar), Modul Selesai, Status, Tanggal Mulai
 **12. `module.tsx`** — Detail assembly
 
-#### Pages: `apps/kd-admin/app/pelatihan/`
+#### Pages: `app/admin/pelatihan/`
 **13. `page.tsx`** + **14. `[id]/page.tsx`**
 
 ### Commit Sequence
@@ -150,7 +150,7 @@ feat(pelatihan): add create/edit form
 
 ### File Yang Harus Dibuat
 
-#### Data Layer: `apps/kd-admin/hooks/program-persiapan/`
+#### Data Layer: `hooks/admin/program-persiapan/`
 
 **1. `type.d.ts`**
 ```typescript
@@ -197,13 +197,13 @@ export type TProgramForm = {
 **2. `constant.ts`** — 8 program (mix kategori, level)
 **3-5. `request.ts`, `hook.ts`, `index.ts`** — Standard CRUD
 
-#### UI Layer: `apps/kd-admin/modules/program-persiapan/`
+#### UI Layer: `modules/admin/program-persiapan/`
 **6. `components/program-filters.tsx`** — Search, Kategori, Level, Status, Gratis
 **7. `components/program-table.tsx`** — Nama, Kategori, Level (badge), Modul, Harga, Status, Aksi
 **8. `components/program-form.tsx`** — Form create/edit
 **9. `module.tsx`** — List page
 
-#### Pages: `apps/kd-admin/app/program-persiapan/`
+#### Pages: `app/admin/program-persiapan/`
 **10. `page.tsx`**
 
 ### Commit Sequence
@@ -225,7 +225,7 @@ feat(program-persiapan): add list page with filters and form
 
 ### File Yang Harus Dibuat
 
-#### Data Layer: `apps/kd-admin/hooks/pembekalan/`
+#### Data Layer: `hooks/admin/pembekalan/`
 
 **1. `type.d.ts`**
 ```typescript
@@ -274,18 +274,18 @@ export type TPembekalanForm = {
 
 **3-5. `request.ts`, `hook.ts`, `index.ts`** — CRUD + getProgress
 
-#### UI Layer: `apps/kd-admin/modules/pembekalan/`
+#### UI Layer: `modules/admin/pembekalan/`
 
 **6. `components/pembekalan-table.tsx`** — Judul, Jumlah Modul, Status, Aksi
 **7. `components/pembekalan-form.tsx`** — Form dengan dynamic modul list (tambah/hapus/reorder modul). Per modul: judul, deskripsi, durasi
 **8. `module.tsx`** — List page
 
-#### Detail: `apps/kd-admin/modules/pembekalan/detail/`
+#### Detail: `modules/admin/pembekalan/detail/`
 **9. `components/pembekalan-info.tsx`** — Info + list modul (accordion)
 **10. `components/pembekalan-progress.tsx`** — Tabel progress peserta
 **11. `module.tsx`** — Detail assembly
 
-#### Pages: `apps/kd-admin/app/pembekalan/`
+#### Pages: `app/admin/pembekalan/`
 **12. `page.tsx`** + **13. `[id]/page.tsx`**
 
 ### Commit Sequence
@@ -305,17 +305,17 @@ feat(pembekalan): add detail page with progress tracking
 - [ ] modules/pelatihan/ (filters, table, form, module)
 - [ ] modules/pelatihan/detail/ (info, progress, module)
 - [ ] app/pelatihan/page.tsx + [id]/page.tsx
-- [ ] `yarn kd-admin:build` PASS
+- [ ] `yarn build` PASS
 
 ### Program Persiapan
 - [ ] hooks/program-persiapan/ (type, constant, request, hook, index)
 - [ ] modules/program-persiapan/ (filters, table, form, module)
 - [ ] app/program-persiapan/page.tsx
-- [ ] `yarn kd-admin:build` PASS
+- [ ] `yarn build` PASS
 
 ### Pembekalan
 - [ ] hooks/pembekalan/ (type, constant, request, hook, index)
 - [ ] modules/pembekalan/ (table, form, module)
 - [ ] modules/pembekalan/detail/ (info, progress, module)
 - [ ] app/pembekalan/page.tsx + [id]/page.tsx
-- [ ] `yarn kd-admin:build` PASS
+- [ ] `yarn build` PASS

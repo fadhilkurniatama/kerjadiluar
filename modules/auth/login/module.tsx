@@ -67,10 +67,18 @@ export const LoginModule: FC = () => {
       });
 
       if (response?.ok && response?.url !== null) {
+        // Check session for role-based redirect
+        const sessionRes = await fetch('/api/auth/session');
+        const session = await sessionRes.json();
+
         const callbackURL = searchParams.get('callbackUrl');
-        callbackURL
-          ? router.push(decodeURIComponent(callbackURL))
-          : router.push('/beranda');
+        if (callbackURL) {
+          router.push(decodeURIComponent(callbackURL));
+        } else if (session?.user?.role === 'superadmin' || session?.user?.role === 'admin') {
+          router.push('/admin/dashboard');
+        } else {
+          router.push('/beranda');
+        }
       } else if (response?.error) {
         switch (response.error) {
           case 'Invalid email and password combination':

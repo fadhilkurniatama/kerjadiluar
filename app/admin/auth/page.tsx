@@ -50,6 +50,7 @@ const Login = () => {
       }
 
       if (response?.ok && response?.url !== null) {
+        router.refresh();
         router.push('/admin/dashboard');
       } else {
         setError(response?.error);

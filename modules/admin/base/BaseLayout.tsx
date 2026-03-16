@@ -1,7 +1,9 @@
-import { TBaseLayout } from '@/types/admin';
+'use client';
+
 import Sidebar from '@/components/admin/sidebar/Sidebar';
 import React from 'react';
 import Navbar from '@/components/admin/navbar/Navbar';
+import { useSession } from 'next-auth/react';
 import {
   LayoutDashboard,
   Users,
@@ -21,8 +23,6 @@ import {
   ShieldAlert,
   Headphones,
   RotateCcw,
-  ListOrdered,
-  Lightbulb,
   Package,
   Wallet,
   BarChart3,
@@ -31,157 +31,68 @@ import {
   Bell,
   ScrollText,
 } from 'lucide-react';
+import { RBAC_MAP } from '@/types/rbac';
+import type { AdminRole } from '@/types/roles';
 
 const iconSize = 18;
 
-const DataSidebar = [
-  {
-    title: 'Dashboard',
-    path: '/dashboard',
-    icon: <LayoutDashboard size={iconSize} />,
-  },
+type SidebarItemConfig = {
+  title: string;
+  path: string;
+  module: string;
+  icon: React.ReactNode;
+};
+
+const ALL_SIDEBAR_ITEMS: SidebarItemConfig[] = [
+  // UTAMA
+  { title: 'Dashboard', path: '/admin/dashboard', module: 'dashboard', icon: <LayoutDashboard size={iconSize} /> },
+  { title: 'Peserta', path: '/admin/peserta', module: 'peserta', icon: <Users size={iconSize} /> },
   // KELOLA DATA
-  {
-    title: 'Peserta',
-    path: '/peserta',
-    icon: <Users size={iconSize} />,
-  },
-  {
-    title: 'Lowongan',
-    path: '/lowongan',
-    icon: <Briefcase size={iconSize} />,
-  },
-  {
-    title: 'Matching & CV',
-    path: '/matching',
-    icon: <GitCompare size={iconSize} />,
-  },
-  {
-    title: 'Rekrutmen Mitra',
-    path: '/rekrutmen',
-    icon: <Handshake size={iconSize} />,
-  },
+  { title: 'Lowongan', path: '/admin/lowongan', module: 'lowongan', icon: <Briefcase size={iconSize} /> },
+  { title: 'Matching & CV', path: '/admin/matching', module: 'matching', icon: <GitCompare size={iconSize} /> },
+  { title: 'Rekrutmen Mitra', path: '/admin/rekrutmen', module: 'rekrutmen', icon: <Handshake size={iconSize} /> },
   // PELATIHAN & TES
-  {
-    title: 'Pelatihan',
-    path: '/pelatihan',
-    icon: <GraduationCap size={iconSize} />,
-  },
-  {
-    title: 'Program Persiapan',
-    path: '/program-persiapan',
-    icon: <BookOpen size={iconSize} />,
-  },
-  {
-    title: 'Tes & Sertifikasi',
-    path: '/tes-sertifikasi',
-    icon: <ClipboardCheck size={iconSize} />,
-  },
-  {
-    title: 'Pembekalan',
-    path: '/pembekalan',
-    icon: <BookMarked size={iconSize} />,
-  },
-  // PROSES & KONTRAK
-  {
-    title: 'Wawancara',
-    path: '/wawancara',
-    icon: <Video size={iconSize} />,
-  },
-  {
-    title: 'Kontrak',
-    path: '/kontrak',
-    icon: <FileSignature size={iconSize} />,
-  },
-  {
-    title: 'Visa & Perizinan',
-    path: '/visa',
-    icon: <FileText size={iconSize} />,
-  },
-  {
-    title: 'Perjalanan & Asuransi',
-    path: '/perjalanan',
-    icon: <Plane size={iconSize} />,
-  },
-  {
-    title: 'Akomodasi',
-    path: '/akomodasi',
-    icon: <Home size={iconSize} />,
-  },
-  // SUPPORT
-  {
-    title: 'Komunitas',
-    path: '/komunitas',
-    icon: <Users2 size={iconSize} />,
-  },
-  {
-    title: 'Bantuan Darurat',
-    path: '/bantuan-darurat',
-    icon: <ShieldAlert size={iconSize} />,
-  },
-  {
-    title: 'Customer Care',
-    path: '/customer-care',
-    icon: <Headphones size={iconSize} />,
-  },
-  {
-    title: 'Repatriasi',
-    path: '/repatriasi',
-    icon: <RotateCcw size={iconSize} />,
-  },
-  // KONTEN
-  {
-    title: 'Cara Kerja',
-    path: '/cara-kerja',
-    icon: <ListOrdered size={iconSize} />,
-  },
-  {
-    title: 'Solusi Lengkap',
-    path: '/solusi-lengkap',
-    icon: <Lightbulb size={iconSize} />,
-  },
+  { title: 'Pelatihan', path: '/admin/pelatihan', module: 'pelatihan', icon: <GraduationCap size={iconSize} /> },
+  { title: 'Program Persiapan', path: '/admin/program-persiapan', module: 'program-persiapan', icon: <BookOpen size={iconSize} /> },
+  { title: 'Tes & Sertifikasi', path: '/admin/tes-sertifikasi', module: 'tes-sertifikasi', icon: <ClipboardCheck size={iconSize} /> },
+  { title: 'Pembekalan', path: '/admin/pembekalan', module: 'pembekalan', icon: <BookMarked size={iconSize} /> },
+  // PROSES
+  { title: 'Wawancara', path: '/admin/wawancara', module: 'wawancara', icon: <Video size={iconSize} /> },
+  { title: 'Kontrak', path: '/admin/kontrak', module: 'kontrak', icon: <FileSignature size={iconSize} /> },
+  { title: 'Visa & Perizinan', path: '/admin/visa', module: 'visa', icon: <FileText size={iconSize} /> },
+  { title: 'Akomodasi', path: '/admin/akomodasi', module: 'akomodasi', icon: <Home size={iconSize} /> },
+  { title: 'Perjalanan', path: '/admin/perjalanan', module: 'perjalanan', icon: <Plane size={iconSize} /> },
   // KEUANGAN
-  {
-    title: 'Paket & Pembayaran',
-    path: '/paket',
-    icon: <Package size={iconSize} />,
-  },
-  {
-    title: 'Pembiayaan',
-    path: '/pembiayaan',
-    icon: <Wallet size={iconSize} />,
-  },
-  // SISTEM (Superadmin)
-  {
-    title: 'Laporan & Export',
-    path: '/laporan',
-    icon: <BarChart3 size={iconSize} />,
-  },
-  {
-    title: 'Pengaturan',
-    path: '/pengaturan',
-    icon: <Settings size={iconSize} />,
-  },
-  {
-    title: 'Kelola Admin',
-    path: '/pengaturan/admin',
-    icon: <UserCog size={iconSize} />,
-  },
-  {
-    title: 'Notifikasi Broadcast',
-    path: '/notifikasi',
-    icon: <Bell size={iconSize} />,
-  },
-  {
-    title: 'Audit Log',
-    path: '/audit-log',
-    icon: <ScrollText size={iconSize} />,
-  },
+  { title: 'Paket & Pembayaran', path: '/admin/paket', module: 'paket', icon: <Package size={iconSize} /> },
+  { title: 'Pembiayaan', path: '/admin/pembiayaan', module: 'pembiayaan', icon: <Wallet size={iconSize} /> },
+  // SUPPORT
+  { title: 'Komunitas', path: '/admin/komunitas', module: 'komunitas', icon: <Users2 size={iconSize} /> },
+  { title: 'Bantuan Darurat', path: '/admin/bantuan-darurat', module: 'bantuan-darurat', icon: <ShieldAlert size={iconSize} /> },
+  { title: 'Customer Care', path: '/admin/customer-care', module: 'customer-care', icon: <Headphones size={iconSize} /> },
+  { title: 'Repatriasi', path: '/admin/repatriasi', module: 'repatriasi', icon: <RotateCcw size={iconSize} /> },
+  // SISTEM (Superadmin only)
+  { title: 'Laporan & Export', path: '/admin/laporan', module: 'laporan', icon: <BarChart3 size={iconSize} /> },
+  { title: 'Pengaturan', path: '/admin/pengaturan', module: 'pengaturan', icon: <Settings size={iconSize} /> },
+  { title: 'Kelola Admin', path: '/admin/kelola-admin', module: 'kelola-admin', icon: <UserCog size={iconSize} /> },
+  { title: 'Notifikasi Broadcast', path: '/admin/notifikasi', module: 'notifikasi', icon: <Bell size={iconSize} /> },
+  { title: 'Audit Log', path: '/admin/audit-log', module: 'audit-log', icon: <ScrollText size={iconSize} /> },
 ];
 
-const BaseLayout = ({ children }: TBaseLayout) => {
+function getSidebarForRole(role: AdminRole) {
+  return ALL_SIDEBAR_ITEMS.filter((item) => {
+    const perms = RBAC_MAP[item.module];
+    if (!perms) return false;
+    return perms[role] !== 'none';
+  }).map(({ title, path, icon }) => ({ title, path, icon }));
+}
+
+const BaseLayout = ({ children }: { children: React.ReactNode }) => {
+  const { data: session } = useSession();
+  const role = (session?.user as any)?.role as AdminRole || 'admin';
+  const dataSidebar = getSidebarForRole(role);
+
   return (
-    <Sidebar dataSidebar={DataSidebar}>
+    <Sidebar dataSidebar={dataSidebar}>
       <div className="flex justify-end bg-neutral-100">
         <Navbar />
       </div>

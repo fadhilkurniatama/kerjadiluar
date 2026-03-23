@@ -83,7 +83,7 @@ export const authOptions: NextAuthOptions = {
     },
     async session({ session, token }) {
       session = {
-        expires: token?.expires as string,
+        expires: session.expires,
         user: {
           id: token?.sub || 'mock-id',
           name: token.name,

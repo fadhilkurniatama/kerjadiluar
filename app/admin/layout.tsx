@@ -1,7 +1,4 @@
 import { Montserrat } from 'next/font/google';
-import { Provider } from './utils/Provider';
-import { ToastContainer } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
 import BaseLayout from '@/modules/admin/base/BaseLayout';
 
 export const metadata = {
@@ -19,13 +16,10 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   return (
-    <Provider>
-      <div className={Monst.className}>
-        <BaseLayout>
-          {children}
-        </BaseLayout>
-        <ToastContainer />
-      </div>
-    </Provider>
+    <div className={Monst.className}>
+      <BaseLayout>
+        {children}
+      </BaseLayout>
+    </div>
   );
 }

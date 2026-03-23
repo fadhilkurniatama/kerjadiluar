@@ -1,7 +1,7 @@
 'use client';
 
-import pembekalanModule from '@/modules/admin/pembekalan/module';
+import PembekalanModule from '@/modules/admin/pembekalan/module';
 
 export default function pembekalanPage() {
-  return <pembekalanModule />;
+  return <PembekalanModule />;
 }

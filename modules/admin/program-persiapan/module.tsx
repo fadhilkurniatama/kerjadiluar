@@ -5,7 +5,7 @@ import { PageHeader } from '@/components/admin/shared/PageHeader';
 import { EmptyState } from '@/components/admin/shared/EmptyState';
 import { LayoutPanelLeft } from 'lucide-react';
 
-const program_persiapanModule = () => {
+const Program_persiapanModule = () => {
   return (
     <section className="w-full">
       <PageHeader 
@@ -26,4 +26,4 @@ const program_persiapanModule = () => {
   );
 };
 
-export default program_persiapanModule;
+export default Program_persiapanModule;

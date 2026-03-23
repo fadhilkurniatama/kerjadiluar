@@ -1,7 +1,7 @@
 'use client';
 
-import paketModule from '@/modules/admin/paket/module';
+import PaketModule from '@/modules/admin/paket/module';
 
 export default function paketPage() {
-  return <paketModule />;
+  return <PaketModule />;
 }

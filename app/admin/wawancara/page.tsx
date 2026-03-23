@@ -1,7 +1,7 @@
 'use client';
 
-import wawancaraModule from '@/modules/admin/wawancara/module';
+import WawancaraModule from '@/modules/admin/wawancara/module';
 
 export default function wawancaraPage() {
-  return <wawancaraModule />;
+  return <WawancaraModule />;
 }

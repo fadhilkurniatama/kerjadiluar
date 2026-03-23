@@ -5,7 +5,7 @@ import { PageHeader } from '@/components/admin/shared/PageHeader';
 import { EmptyState } from '@/components/admin/shared/EmptyState';
 import { LayoutPanelLeft } from 'lucide-react';
 
-const repatriasiModule = () => {
+const RepatriasiModule = () => {
   return (
     <section className="w-full">
       <PageHeader 
@@ -26,4 +26,4 @@ const repatriasiModule = () => {
   );
 };
 
-export default repatriasiModule;
+export default RepatriasiModule;

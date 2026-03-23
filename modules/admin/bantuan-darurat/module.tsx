@@ -5,7 +5,7 @@ import { PageHeader } from '@/components/admin/shared/PageHeader';
 import { EmptyState } from '@/components/admin/shared/EmptyState';
 import { LayoutPanelLeft } from 'lucide-react';
 
-const bantuan_daruratModule = () => {
+const Bantuan_daruratModule = () => {
   return (
     <section className="w-full">
       <PageHeader 
@@ -26,4 +26,4 @@ const bantuan_daruratModule = () => {
   );
 };
 
-export default bantuan_daruratModule;
+export default Bantuan_daruratModule;

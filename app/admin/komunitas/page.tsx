@@ -1,7 +1,7 @@
 'use client';
 
-import komunitasModule from '@/modules/admin/komunitas/module';
+import KomunitasModule from '@/modules/admin/komunitas/module';
 
 export default function komunitasPage() {
-  return <komunitasModule />;
+  return <KomunitasModule />;
 }

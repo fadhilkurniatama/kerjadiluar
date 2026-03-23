@@ -5,7 +5,7 @@ import { PageHeader } from '@/components/admin/shared/PageHeader';
 import { EmptyState } from '@/components/admin/shared/EmptyState';
 import { LayoutPanelLeft } from 'lucide-react';
 
-const pembiayaanModule = () => {
+const PembiayaanModule = () => {
   return (
     <section className="w-full">
       <PageHeader 
@@ -26,4 +26,4 @@ const pembiayaanModule = () => {
   );
 };
 
-export default pembiayaanModule;
+export default PembiayaanModule;

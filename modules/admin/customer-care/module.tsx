@@ -5,7 +5,7 @@ import { PageHeader } from '@/components/admin/shared/PageHeader';
 import { EmptyState } from '@/components/admin/shared/EmptyState';
 import { LayoutPanelLeft } from 'lucide-react';
 
-const customer_careModule = () => {
+const Customer_careModule = () => {
   return (
     <section className="w-full">
       <PageHeader 
@@ -26,4 +26,4 @@ const customer_careModule = () => {
   );
 };
 
-export default customer_careModule;
+export default Customer_careModule;

@@ -1,7 +1,7 @@
 'use client';
 
-import notifikasiModule from '@/modules/admin/notifikasi/module';
+import NotifikasiModule from '@/modules/admin/notifikasi/module';
 
 export default function notifikasiPage() {
-  return <notifikasiModule />;
+  return <NotifikasiModule />;
 }

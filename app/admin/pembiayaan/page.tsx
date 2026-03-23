@@ -1,7 +1,7 @@
 'use client';
 
-import pembiayaanModule from '@/modules/admin/pembiayaan/module';
+import PembiayaanModule from '@/modules/admin/pembiayaan/module';
 
 export default function pembiayaanPage() {
-  return <pembiayaanModule />;
+  return <PembiayaanModule />;
 }

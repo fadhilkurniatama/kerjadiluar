@@ -5,7 +5,7 @@ import { PageHeader } from '@/components/admin/shared/PageHeader';
 import { EmptyState } from '@/components/admin/shared/EmptyState';
 import { LayoutPanelLeft } from 'lucide-react';
 
-const kelola_adminModule = () => {
+const Kelola_adminModule = () => {
   return (
     <section className="w-full">
       <PageHeader 
@@ -26,4 +26,4 @@ const kelola_adminModule = () => {
   );
 };
 
-export default kelola_adminModule;
+export default Kelola_adminModule;

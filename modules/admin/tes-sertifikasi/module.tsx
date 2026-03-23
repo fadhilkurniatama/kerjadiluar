@@ -5,7 +5,7 @@ import { PageHeader } from '@/components/admin/shared/PageHeader';
 import { EmptyState } from '@/components/admin/shared/EmptyState';
 import { LayoutPanelLeft } from 'lucide-react';
 
-const tes_sertifikasiModule = () => {
+const Tes_sertifikasiModule = () => {
   return (
     <section className="w-full">
       <PageHeader 
@@ -26,4 +26,4 @@ const tes_sertifikasiModule = () => {
   );
 };
 
-export default tes_sertifikasiModule;
+export default Tes_sertifikasiModule;

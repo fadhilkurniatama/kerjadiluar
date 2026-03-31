@@ -14,9 +14,15 @@ export const useProfile = (): UseQueryResult<
   TMetaErrorResponse
 > => {
   const { data: session } = useSession();
+  const sessionUser = session?.user as any;
   return useQuery({
     enabled: !!session,
-    queryKey: ['get-user-me'],
-    queryFn: async () => await profileRequest(),
+    queryKey: ['get-user-me', sessionUser?.id],
+    queryFn: async () => await profileRequest({
+      id: sessionUser?.id,
+      name: sessionUser?.name,
+      email: sessionUser?.email,
+      role: sessionUser?.role,
+    }),
   });
 };

@@ -32,84 +32,115 @@ export default function PembekalanTable({ data, onEdit, onDelete }: Props) {
   };
 
   return (
-    <div className="overflow-x-auto rounded-xl bg-white shadow-sm">
-      <table className="w-full text-left text-sm">
-        <thead>
-          <tr className="border-b bg-gray-50 text-gray-500">
-            <th className="px-4 py-3 font-medium">Judul Pembekalan</th>
-            <th className="px-4 py-3 font-medium">Jumlah Modul</th>
-            <th className="px-4 py-3 font-medium">Status</th>
-            <th className="px-4 py-3 font-medium">Aksi</th>
-          </tr>
-        </thead>
-        <tbody>
-          {data.map((p) => (
-            <tr
-              key={p.id}
-              className="border-b last:border-0 hover:bg-gray-50 transition-colors"
-            >
-              <td className="px-4 py-3">
-                <p className="font-medium text-gray-900">{p.title}</p>
-                <p className="text-xs text-gray-400 line-clamp-1">
+    <div className="grid grid-cols-1 gap-4">
+      {data.map((p) => (
+        <div
+          key={p.id}
+          className="group relative overflow-hidden rounded-2xl bg-white border border-gray-100 shadow-sm hover:shadow-xl hover:border-red-200 transition-all duration-300"
+        >
+          <div className="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-red-500 to-orange-500" />
+
+          <div className="p-6 pl-8">
+            <div className="flex items-start justify-between">
+              <div className="flex-1">
+                <div className="flex items-center gap-3 mb-2">
+                  <h3 className="text-xl font-bold text-gray-900 group-hover:text-red-600 transition-colors">
+                    {p.title}
+                  </h3>
+                  <span
+                    className={`inline-block rounded-full px-3 py-1 text-xs font-semibold ${getStatusBadgeColor(
+                      p.status
+                    )}`}
+                  >
+                    {p.status}
+                  </span>
+                </div>
+                <p className="text-sm text-gray-600 line-clamp-2 mb-3">
                   {p.description}
                 </p>
-              </td>
-              <td className="px-4 py-3 text-gray-600">
-                {p.modules.length} modul
-              </td>
-              <td className="px-4 py-3">
-                <span
-                  className={`inline-block rounded-full px-2.5 py-1 text-xs font-medium ${getStatusBadgeColor(
-                    p.status
-                  )}`}
-                >
-                  {p.status}
-                </span>
-              </td>
-              <td className="px-4 py-3">
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={() => router.push(`/admin/pembekalan/${p.id}`)}
-                    className="flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-blue-600 hover:bg-blue-50 transition-colors"
-                    title="Detail"
-                  >
-                    <Eye className="h-3.5 w-3.5" />
-                  </button>
-                  <button
-                    onClick={() => onEdit(p)}
-                    className="flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-green-600 hover:bg-green-50 transition-colors"
-                    title="Edit"
-                  >
-                    <Edit className="h-3.5 w-3.5" />
-                  </button>
-                  <button
-                    onClick={() => handleDelete(p.id)}
-                    className={`flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium transition-colors ${
-                      deleteConfirm === p.id
-                        ? 'bg-red-600 text-white'
-                        : 'text-red-600 hover:bg-red-50'
-                    }`}
-                    title={
-                      deleteConfirm === p.id
-                        ? 'Klik lagi untuk konfirmasi'
-                        : 'Hapus'
-                    }
-                  >
-                    <Trash2 className="h-3.5 w-3.5" />
-                  </button>
+                <div className="flex items-center gap-4 text-sm">
+                  <span className="inline-flex items-center gap-1.5 text-blue-600 font-medium">
+                    <svg
+                      className="w-4 h-4"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                      />
+                    </svg>
+                    {p.modules.length} modul
+                  </span>
                 </div>
-              </td>
-            </tr>
-          ))}
-          {data.length === 0 && (
-            <tr>
-              <td colSpan={4} className="px-4 py-12 text-center text-gray-400">
-                Tidak ada pembekalan ditemukan.
-              </td>
-            </tr>
-          )}
-        </tbody>
-      </table>
+              </div>
+
+              <div className="flex items-center gap-2 ml-4">
+                <button
+                  onClick={() => router.push(`/admin/pembekalan/${p.id}`)}
+                  className="flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium text-blue-600 bg-blue-50 hover:bg-blue-100 transition-colors"
+                  title="Detail"
+                >
+                  <Eye className="h-4 w-4" />
+                  Detail
+                </button>
+                <button
+                  onClick={() => onEdit(p)}
+                  className="flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium text-green-600 bg-green-50 hover:bg-green-100 transition-colors"
+                  title="Edit"
+                >
+                  <Edit className="h-4 w-4" />
+                  Edit
+                </button>
+                <button
+                  onClick={() => handleDelete(p.id)}
+                  className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium transition-colors ${
+                    deleteConfirm === p.id
+                      ? 'bg-red-600 text-white'
+                      : 'text-red-600 bg-red-50 hover:bg-red-100'
+                  }`}
+                  title={
+                    deleteConfirm === p.id
+                      ? 'Klik lagi untuk konfirmasi'
+                      : 'Hapus'
+                  }
+                >
+                  <Trash2 className="h-4 w-4" />
+                  {deleteConfirm === p.id ? 'Konfirmasi?' : 'Hapus'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+      {data.length === 0 && (
+        <div className="rounded-2xl bg-white border-2 border-dashed border-gray-200 p-12 text-center">
+          <div className="mx-auto w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center mb-4">
+            <svg
+              className="w-8 h-8 text-gray-400"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+              />
+            </svg>
+          </div>
+          <p className="text-gray-500 font-medium">
+            Tidak ada pembekalan ditemukan
+          </p>
+          <p className="text-sm text-gray-400 mt-1">
+            Klik tombol "Tambah Pembekalan" untuk membuat yang baru
+          </p>
+        </div>
+      )}
     </div>
   );
 }

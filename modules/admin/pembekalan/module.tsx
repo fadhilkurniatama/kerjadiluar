@@ -94,20 +94,23 @@ const PembekalanModule = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between bg-gradient-to-r from-red-50 to-orange-50 rounded-2xl p-6 shadow-sm border border-red-100">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">
+          <h1 className="text-3xl font-bold bg-gradient-to-r from-red-600 to-orange-600 bg-clip-text text-transparent">
             Kelola Pembekalan
           </h1>
-          <p className="mt-1 text-sm text-gray-500">
-            Total {data?.length || 0} pembekalan
+          <p className="mt-2 text-sm text-gray-600 flex items-center gap-2">
+            <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-red-100 text-red-600 text-xs font-bold">
+              {data?.length || 0}
+            </span>
+            Total pembekalan tersedia
           </p>
         </div>
         <button
           onClick={handleCreate}
-          className="flex items-center gap-2 rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700"
+          className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-red-700 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-red-500/30 hover:shadow-xl hover:shadow-red-500/40 hover:scale-105 transition-all duration-200"
         >
-          <Plus className="h-4 w-4" />
+          <Plus className="h-5 w-5" />
           Tambah Pembekalan
         </button>
       </div>

@@ -69,21 +69,26 @@ const PelatihanModule = () => {
           id: editingPelatihan.id,
           data: formData,
         });
+        alert('Pelatihan berhasil diupdate!');
       } else {
         await createMutation.mutateAsync(formData);
+        alert('Pelatihan berhasil ditambahkan!');
       }
       setShowForm(false);
       setEditingPelatihan(null);
     } catch (error) {
       console.error('Error saving pelatihan:', error);
+      alert('Gagal menyimpan pelatihan. Silakan coba lagi.');
     }
   };
 
   const handleDelete = async (id: string) => {
     try {
       await deleteMutation.mutateAsync(id);
+      alert('Pelatihan berhasil dihapus!');
     } catch (error) {
       console.error('Error deleting pelatihan:', error);
+      alert('Gagal menghapus pelatihan. Silakan coba lagi.');
     }
   };
 

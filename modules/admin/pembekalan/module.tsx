@@ -48,21 +48,26 @@ const PembekalanModule = () => {
           id: editingPembekalan.id,
           data: formData,
         });
+        alert('Pembekalan berhasil diupdate!');
       } else {
         await createMutation.mutateAsync(formData);
+        alert('Pembekalan berhasil ditambahkan!');
       }
       setShowForm(false);
       setEditingPembekalan(null);
     } catch (error) {
       console.error('Error saving pembekalan:', error);
+      alert('Gagal menyimpan pembekalan. Silakan coba lagi.');
     }
   };
 
   const handleDelete = async (id: string) => {
     try {
       await deleteMutation.mutateAsync(id);
+      alert('Pembekalan berhasil dihapus!');
     } catch (error) {
       console.error('Error deleting pembekalan:', error);
+      alert('Gagal menghapus pembekalan. Silakan coba lagi.');
     }
   };
 

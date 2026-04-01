@@ -68,21 +68,26 @@ const ProgramPersiapanModule = () => {
           id: editingProgram.id,
           data: formData,
         });
+        alert('Program berhasil diupdate!');
       } else {
         await createMutation.mutateAsync(formData);
+        alert('Program berhasil ditambahkan!');
       }
       setShowForm(false);
       setEditingProgram(null);
     } catch (error) {
       console.error('Error saving program:', error);
+      alert('Gagal menyimpan program. Silakan coba lagi.');
     }
   };
 
   const handleDelete = async (id: string) => {
     try {
       await deleteMutation.mutateAsync(id);
+      alert('Program berhasil dihapus!');
     } catch (error) {
       console.error('Error deleting program:', error);
+      alert('Gagal menghapus program. Silakan coba lagi.');
     }
   };
 

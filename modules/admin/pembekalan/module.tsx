@@ -11,6 +11,7 @@ import {
 import { TPembekalanForm, TPembekalan } from '@/hooks/admin/pembekalan/type.d';
 import PembekalanTable from './components/pembekalan-table';
 import PembekalanForm from './components/pembekalan-form';
+import DeleteConfirmationModal from './components/delete-confirmation-modal';
 
 function ListSkeleton() {
   return (
@@ -25,6 +26,15 @@ const PembekalanModule = () => {
   const [showForm, setShowForm] = useState(false);
   const [editingPembekalan, setEditingPembekalan] =
     useState<TPembekalan | null>(null);
+  const [deleteModal, setDeleteModal] = useState<{
+    isOpen: boolean;
+    id: string;
+    title: string;
+  }>({
+    isOpen: false,
+    id: '',
+    title: '',
+  });
 
   const { data, isLoading, isError, refetch } = usePembekalan();
   const createMutation = useCreatePembekalan();
@@ -62,13 +72,29 @@ const PembekalanModule = () => {
   };
 
   const handleDelete = async (id: string) => {
+    const pembekalan = data?.find((p) => p.id === id);
+    if (pembekalan) {
+      setDeleteModal({
+        isOpen: true,
+        id,
+        title: pembekalan.title,
+      });
+    }
+  };
+
+  const confirmDelete = async () => {
     try {
-      await deleteMutation.mutateAsync(id);
+      await deleteMutation.mutateAsync(deleteModal.id);
+      setDeleteModal({ isOpen: false, id: '', title: '' });
       alert('Pembekalan berhasil dihapus!');
     } catch (error) {
       console.error('Error deleting pembekalan:', error);
       alert('Gagal menghapus pembekalan. Silakan coba lagi.');
     }
+  };
+
+  const cancelDelete = () => {
+    setDeleteModal({ isOpen: false, id: '', title: '' });
   };
 
   const handleCancel = () => {
@@ -131,6 +157,15 @@ const PembekalanModule = () => {
           isLoading={createMutation.isPending || updateMutation.isPending}
         />
       )}
+
+      <DeleteConfirmationModal
+        isOpen={deleteModal.isOpen}
+        title={deleteModal.title}
+        message="Apakah Anda yakin ingin menghapus pembekalan ini? Semua data terkait akan hilang dan tidak dapat dikembalikan."
+        onConfirm={confirmDelete}
+        onCancel={cancelDelete}
+        isLoading={deleteMutation.isPending}
+      />
     </div>
   );
 };

@@ -3,7 +3,6 @@
 import { useRouter } from 'next/navigation';
 import { Eye, Edit, Trash2 } from 'lucide-react';
 import { TPembekalan } from '@/hooks/admin/pembekalan/type.d';
-import { useState } from 'react';
 
 function getStatusBadgeColor(status: string): string {
   if (status === 'published') return 'bg-green-100 text-green-700';
@@ -19,17 +18,6 @@ type Props = {
 
 export default function PembekalanTable({ data, onEdit, onDelete }: Props) {
   const router = useRouter();
-  const [deleteConfirm, setDeleteConfirm] = useState<string | null>(null);
-
-  const handleDelete = (id: string) => {
-    if (deleteConfirm === id) {
-      onDelete(id);
-      setDeleteConfirm(null);
-    } else {
-      setDeleteConfirm(id);
-      setTimeout(() => setDeleteConfirm(null), 3000);
-    }
-  };
 
   return (
     <div className="grid grid-cols-1 gap-4">
@@ -96,20 +84,12 @@ export default function PembekalanTable({ data, onEdit, onDelete }: Props) {
                   Edit
                 </button>
                 <button
-                  onClick={() => handleDelete(p.id)}
-                  className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium transition-colors ${
-                    deleteConfirm === p.id
-                      ? 'bg-red-600 text-white'
-                      : 'text-red-600 bg-red-50 hover:bg-red-100'
-                  }`}
-                  title={
-                    deleteConfirm === p.id
-                      ? 'Klik lagi untuk konfirmasi'
-                      : 'Hapus'
-                  }
+                  onClick={() => onDelete(p.id)}
+                  className="flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium text-red-600 bg-red-50 hover:bg-red-100 transition-colors"
+                  title="Hapus"
                 >
                   <Trash2 className="h-4 w-4" />
-                  {deleteConfirm === p.id ? 'Konfirmasi?' : 'Hapus'}
+                  Hapus
                 </button>
               </div>
             </div>

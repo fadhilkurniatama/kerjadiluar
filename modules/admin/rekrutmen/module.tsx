@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
+import toast, { Toaster } from 'react-hot-toast';
 import {
   useRekrutmen,
   useCreateRekrutmen,
@@ -47,21 +48,83 @@ export default function RekrutmenModule() {
     try {
       if (editingRekrutmen) {
         await updateMutation.mutateAsync({ id: editingRekrutmen.id, data: formData });
+        toast.success('Perusahaan mitra berhasil diperbarui!', {
+          duration: 3000,
+          position: 'top-right',
+          style: {
+            background: '#10B981',
+            color: '#fff',
+            padding: '16px',
+            borderRadius: '8px',
+          },
+          iconTheme: {
+            primary: '#fff',
+            secondary: '#10B981',
+          },
+        });
       } else {
         await createMutation.mutateAsync(formData);
+        toast.success('Perusahaan mitra berhasil ditambahkan!', {
+          duration: 3000,
+          position: 'top-right',
+          style: {
+            background: '#10B981',
+            color: '#fff',
+            padding: '16px',
+            borderRadius: '8px',
+          },
+          iconTheme: {
+            primary: '#fff',
+            secondary: '#10B981',
+          },
+        });
       }
       setShowForm(false);
       setEditingRekrutmen(null);
     } catch (error) {
       console.error('Error saving rekrutmen:', error);
+      toast.error('Gagal menyimpan perusahaan mitra. Silakan coba lagi.', {
+        duration: 3000,
+        position: 'top-right',
+        style: {
+          background: '#EF4444',
+          color: '#fff',
+          padding: '16px',
+          borderRadius: '8px',
+        },
+      });
     }
   };
 
   const handleDelete = async (id: string) => {
     try {
       await deleteMutation.mutateAsync(id);
+      toast.success('Perusahaan mitra berhasil dihapus!', {
+        duration: 3000,
+        position: 'top-right',
+        style: {
+          background: '#10B981',
+          color: '#fff',
+          padding: '16px',
+          borderRadius: '8px',
+        },
+        iconTheme: {
+          primary: '#fff',
+          secondary: '#10B981',
+        },
+      });
     } catch (error) {
       console.error('Error deleting rekrutmen:', error);
+      toast.error('Gagal menghapus perusahaan mitra. Silakan coba lagi.', {
+        duration: 3000,
+        position: 'top-right',
+        style: {
+          background: '#EF4444',
+          color: '#fff',
+          padding: '16px',
+          borderRadius: '8px',
+        },
+      });
     }
   };
 
@@ -82,6 +145,7 @@ export default function RekrutmenModule() {
 
   return (
     <div className="p-6">
+      <Toaster />
       {/* Header */}
       <div className="mb-6 flex items-center justify-between">
         <div>

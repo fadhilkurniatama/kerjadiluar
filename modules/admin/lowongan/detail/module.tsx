@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { ChevronLeft, Edit, Trash2 } from 'lucide-react';
+import toast, { Toaster } from 'react-hot-toast';
 import { useLowonganDetail, useDeleteLowongan } from '@/hooks/admin/lowongan';
 import { LowonganInfo } from './components/lowongan-info';
 import { LowonganApplicants } from './components/lowongan-applicants';
@@ -24,9 +25,35 @@ export default function LowonganDetailModule({ id }: LowonganDetailModuleProps) 
     if (confirm('Yakin ingin menghapus lowongan ini?')) {
       try {
         await deleteMutation.mutateAsync(id);
-        router.push('/admin/lowongan');
+        toast.success('Lowongan berhasil dihapus!', {
+          duration: 2000,
+          position: 'top-right',
+          style: {
+            background: '#10B981',
+            color: '#fff',
+            padding: '16px',
+            borderRadius: '8px',
+          },
+          iconTheme: {
+            primary: '#fff',
+            secondary: '#10B981',
+          },
+        });
+        setTimeout(() => {
+          router.push('/admin/lowongan');
+        }, 500);
       } catch (error) {
         console.error('Error deleting lowongan:', error);
+        toast.error('Gagal menghapus lowongan. Silakan coba lagi.', {
+          duration: 3000,
+          position: 'top-right',
+          style: {
+            background: '#EF4444',
+            color: '#fff',
+            padding: '16px',
+            borderRadius: '8px',
+          },
+        });
       }
     }
   };
@@ -67,6 +94,7 @@ export default function LowonganDetailModule({ id }: LowonganDetailModuleProps) 
 
   return (
     <div className="p-6">
+      <Toaster />
       {/* Breadcrumb */}
       <div className="mb-6">
         <button

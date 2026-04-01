@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { ChevronLeft, Edit, Trash2 } from 'lucide-react';
+import toast, { Toaster } from 'react-hot-toast';
 import { useRekrutmenDetail, useDeleteRekrutmen } from '@/hooks/admin/rekrutmen';
 import { RekrutmenInfo } from './components/rekrutmen-info';
 import { RekrutmenPositions } from './components/rekrutmen-positions';
@@ -24,9 +25,35 @@ export default function RekrutmenDetailModule({ id }: RekrutmenDetailModuleProps
     if (confirm('Yakin ingin menghapus perusahaan mitra ini?')) {
       try {
         await deleteMutation.mutateAsync(id);
-        router.push('/admin/rekrutmen');
+        toast.success('Perusahaan mitra berhasil dihapus!', {
+          duration: 2000,
+          position: 'top-right',
+          style: {
+            background: '#10B981',
+            color: '#fff',
+            padding: '16px',
+            borderRadius: '8px',
+          },
+          iconTheme: {
+            primary: '#fff',
+            secondary: '#10B981',
+          },
+        });
+        setTimeout(() => {
+          router.push('/admin/rekrutmen');
+        }, 500);
       } catch (error) {
         console.error('Error deleting rekrutmen:', error);
+        toast.error('Gagal menghapus perusahaan mitra. Silakan coba lagi.', {
+          duration: 3000,
+          position: 'top-right',
+          style: {
+            background: '#EF4444',
+            color: '#fff',
+            padding: '16px',
+            borderRadius: '8px',
+          },
+        });
       }
     }
   };
@@ -61,6 +88,7 @@ export default function RekrutmenDetailModule({ id }: RekrutmenDetailModuleProps
 
   return (
     <div className="p-6">
+      <Toaster />
       {/* Breadcrumb */}
       <div className="mb-6">
         <button

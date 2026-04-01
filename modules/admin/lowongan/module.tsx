@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
+import toast, { Toaster } from 'react-hot-toast';
 import {
   useLowongan,
   useCreateLowongan,
@@ -47,21 +48,83 @@ export default function LowonganModule() {
     try {
       if (editingLowongan) {
         await updateMutation.mutateAsync({ id: editingLowongan.id, data: formData });
+        toast.success('Lowongan berhasil diperbarui!', {
+          duration: 3000,
+          position: 'top-right',
+          style: {
+            background: '#10B981',
+            color: '#fff',
+            padding: '16px',
+            borderRadius: '8px',
+          },
+          iconTheme: {
+            primary: '#fff',
+            secondary: '#10B981',
+          },
+        });
       } else {
         await createMutation.mutateAsync(formData);
+        toast.success('Lowongan berhasil ditambahkan!', {
+          duration: 3000,
+          position: 'top-right',
+          style: {
+            background: '#10B981',
+            color: '#fff',
+            padding: '16px',
+            borderRadius: '8px',
+          },
+          iconTheme: {
+            primary: '#fff',
+            secondary: '#10B981',
+          },
+        });
       }
       setShowForm(false);
       setEditingLowongan(null);
     } catch (error) {
       console.error('Error saving lowongan:', error);
+      toast.error('Gagal menyimpan lowongan. Silakan coba lagi.', {
+        duration: 3000,
+        position: 'top-right',
+        style: {
+          background: '#EF4444',
+          color: '#fff',
+          padding: '16px',
+          borderRadius: '8px',
+        },
+      });
     }
   };
 
   const handleDelete = async (id: string) => {
     try {
       await deleteMutation.mutateAsync(id);
+      toast.success('Lowongan berhasil dihapus!', {
+        duration: 3000,
+        position: 'top-right',
+        style: {
+          background: '#10B981',
+          color: '#fff',
+          padding: '16px',
+          borderRadius: '8px',
+        },
+        iconTheme: {
+          primary: '#fff',
+          secondary: '#10B981',
+        },
+      });
     } catch (error) {
       console.error('Error deleting lowongan:', error);
+      toast.error('Gagal menghapus lowongan. Silakan coba lagi.', {
+        duration: 3000,
+        position: 'top-right',
+        style: {
+          background: '#EF4444',
+          color: '#fff',
+          padding: '16px',
+          borderRadius: '8px',
+        },
+      });
     }
   };
 
@@ -82,6 +145,7 @@ export default function LowonganModule() {
 
   return (
     <div className="p-6">
+      <Toaster />
       {/* Header */}
       <div className="mb-6 flex items-center justify-between">
         <div>

@@ -15,11 +15,16 @@ import {
 import { LowonganFilters } from './components/lowongan-filters';
 import { LowonganTable, LowonganTableSkeleton } from './components/lowongan-table';
 import { LowonganForm } from './components/lowongan-form';
+import { ConfirmDialog } from '@/components/admin/ConfirmDialog';
 
 export default function LowonganModule() {
   const [filters, setFilters] = useState<TLowonganFilters>({ page: 1, limit: 10 });
   const [showForm, setShowForm] = useState(false);
   const [editingLowongan, setEditingLowongan] = useState<TLowongan | null>(null);
+  const [deleteConfirm, setDeleteConfirm] = useState<{ show: boolean; id: string | null }>({
+    show: false,
+    id: null,
+  });
 
   const { data, isLoading, error } = useLowongan(filters);
   const createMutation = useCreateLowongan();
@@ -97,8 +102,14 @@ export default function LowonganModule() {
   };
 
   const handleDelete = async (id: string) => {
+    setDeleteConfirm({ show: true, id });
+  };
+
+  const confirmDelete = async () => {
+    if (!deleteConfirm.id) return;
+
     try {
-      await deleteMutation.mutateAsync(id);
+      await deleteMutation.mutateAsync(deleteConfirm.id);
       toast.success('Lowongan berhasil dihapus!', {
         duration: 3000,
         position: 'top-right',
@@ -125,6 +136,8 @@ export default function LowonganModule() {
           borderRadius: '8px',
         },
       });
+    } finally {
+      setDeleteConfirm({ show: false, id: null });
     }
   };
 
@@ -192,6 +205,18 @@ export default function LowonganModule() {
           isLoading={createMutation.isLoading || updateMutation.isLoading}
         />
       )}
+
+      {/* Delete Confirmation */}
+      <ConfirmDialog
+        isOpen={deleteConfirm.show}
+        title="Yakin ingin menghapus?"
+        message="Lowongan yang dihapus tidak dapat dikembalikan. Apakah Anda yakin ingin melanjutkan?"
+        confirmText="Hapus"
+        cancelText="Batal"
+        onConfirm={confirmDelete}
+        onCancel={() => setDeleteConfirm({ show: false, id: null })}
+        variant="danger"
+      />
     </div>
   );
 }

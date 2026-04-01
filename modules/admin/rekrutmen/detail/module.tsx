@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ChevronLeft, Edit, Trash2 } from 'lucide-react';
 import toast, { Toaster } from 'react-hot-toast';
@@ -7,6 +8,7 @@ import { useRekrutmenDetail, useDeleteRekrutmen } from '@/hooks/admin/rekrutmen'
 import { RekrutmenInfo } from './components/rekrutmen-info';
 import { RekrutmenPositions } from './components/rekrutmen-positions';
 import { RekrutmenParticipants } from './components/rekrutmen-participants';
+import { ConfirmDialog } from '@/components/admin/ConfirmDialog';
 
 type RekrutmenDetailModuleProps = {
   id: string;
@@ -16,45 +18,50 @@ export default function RekrutmenDetailModule({ id }: RekrutmenDetailModuleProps
   const router = useRouter();
   const { data: rekrutmen, isLoading, error } = useRekrutmenDetail(id);
   const deleteMutation = useDeleteRekrutmen();
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
   const handleEdit = () => {
     router.push('/admin/rekrutmen');
   };
 
   const handleDelete = async () => {
-    if (confirm('Yakin ingin menghapus perusahaan mitra ini?')) {
-      try {
-        await deleteMutation.mutateAsync(id);
-        toast.success('Perusahaan mitra berhasil dihapus!', {
-          duration: 2000,
-          position: 'top-right',
-          style: {
-            background: '#10B981',
-            color: '#fff',
-            padding: '16px',
-            borderRadius: '8px',
-          },
-          iconTheme: {
-            primary: '#fff',
-            secondary: '#10B981',
-          },
-        });
-        setTimeout(() => {
-          router.push('/admin/rekrutmen');
-        }, 500);
-      } catch (error) {
-        console.error('Error deleting rekrutmen:', error);
-        toast.error('Gagal menghapus perusahaan mitra. Silakan coba lagi.', {
-          duration: 3000,
-          position: 'top-right',
-          style: {
-            background: '#EF4444',
-            color: '#fff',
-            padding: '16px',
-            borderRadius: '8px',
-          },
-        });
-      }
+    setShowDeleteConfirm(true);
+  };
+
+  const confirmDelete = async () => {
+    try {
+      await deleteMutation.mutateAsync(id);
+      toast.success('Perusahaan mitra berhasil dihapus!', {
+        duration: 2000,
+        position: 'top-right',
+        style: {
+          background: '#10B981',
+          color: '#fff',
+          padding: '16px',
+          borderRadius: '8px',
+        },
+        iconTheme: {
+          primary: '#fff',
+          secondary: '#10B981',
+        },
+      });
+      setTimeout(() => {
+        router.push('/admin/rekrutmen');
+      }, 500);
+    } catch (error) {
+      console.error('Error deleting rekrutmen:', error);
+      toast.error('Gagal menghapus perusahaan mitra. Silakan coba lagi.', {
+        duration: 3000,
+        position: 'top-right',
+        style: {
+          background: '#EF4444',
+          color: '#fff',
+          padding: '16px',
+          borderRadius: '8px',
+        },
+      });
+    } finally {
+      setShowDeleteConfirm(false);
     }
   };
 
@@ -129,6 +136,18 @@ export default function RekrutmenDetailModule({ id }: RekrutmenDetailModuleProps
         <RekrutmenPositions positions={rekrutmen.positions} />
         <RekrutmenParticipants participants={rekrutmen.assignedParticipants} />
       </div>
+
+      {/* Delete Confirmation */}
+      <ConfirmDialog
+        isOpen={showDeleteConfirm}
+        title="Yakin ingin menghapus?"
+        message="Perusahaan mitra yang dihapus tidak dapat dikembalikan. Apakah Anda yakin ingin melanjutkan?"
+        confirmText="Hapus"
+        cancelText="Batal"
+        onConfirm={confirmDelete}
+        onCancel={() => setShowDeleteConfirm(false)}
+        variant="danger"
+      />
     </div>
   );
 }

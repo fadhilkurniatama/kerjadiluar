@@ -104,9 +104,7 @@ export function RekrutmenTable({
                     </button>
                     <button
                       onClick={() => {
-                        if (confirm('Yakin ingin menghapus perusahaan mitra ini?')) {
-                          onDelete(rekrutmen.id);
-                        }
+                        onDelete(rekrutmen.id);
                       }}
                       className="p-1 text-red-600 hover:bg-red-50 rounded transition-colors"
                       title="Hapus"

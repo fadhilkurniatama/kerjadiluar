@@ -15,11 +15,16 @@ import {
 import { RekrutmenFilters } from './components/rekrutmen-filters';
 import { RekrutmenTable, RekrutmenTableSkeleton } from './components/rekrutmen-table';
 import { RekrutmenForm } from './components/rekrutmen-form';
+import { ConfirmDialog } from '@/components/admin/ConfirmDialog';
 
 export default function RekrutmenModule() {
   const [filters, setFilters] = useState<TRekrutmenFilters>({ page: 1, limit: 10 });
   const [showForm, setShowForm] = useState(false);
   const [editingRekrutmen, setEditingRekrutmen] = useState<TRekrutmen | null>(null);
+  const [deleteConfirm, setDeleteConfirm] = useState<{ show: boolean; id: string | null }>({
+    show: false,
+    id: null,
+  });
 
   const { data, isLoading, error } = useRekrutmen(filters);
   const createMutation = useCreateRekrutmen();
@@ -97,8 +102,14 @@ export default function RekrutmenModule() {
   };
 
   const handleDelete = async (id: string) => {
+    setDeleteConfirm({ show: true, id });
+  };
+
+  const confirmDelete = async () => {
+    if (!deleteConfirm.id) return;
+
     try {
-      await deleteMutation.mutateAsync(id);
+      await deleteMutation.mutateAsync(deleteConfirm.id);
       toast.success('Perusahaan mitra berhasil dihapus!', {
         duration: 3000,
         position: 'top-right',
@@ -125,6 +136,8 @@ export default function RekrutmenModule() {
           borderRadius: '8px',
         },
       });
+    } finally {
+      setDeleteConfirm({ show: false, id: null });
     }
   };
 
@@ -192,6 +205,18 @@ export default function RekrutmenModule() {
           isLoading={createMutation.isLoading || updateMutation.isLoading}
         />
       )}
+
+      {/* Delete Confirmation */}
+      <ConfirmDialog
+        isOpen={deleteConfirm.show}
+        title="Yakin ingin menghapus?"
+        message="Perusahaan mitra yang dihapus tidak dapat dikembalikan. Apakah Anda yakin ingin melanjutkan?"
+        confirmText="Hapus"
+        cancelText="Batal"
+        onConfirm={confirmDelete}
+        onCancel={() => setDeleteConfirm({ show: false, id: null })}
+        variant="danger"
+      />
     </div>
   );
 }

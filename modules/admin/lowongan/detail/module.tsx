@@ -1,11 +1,13 @@
 'use client';
 
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ChevronLeft, Edit, Trash2 } from 'lucide-react';
 import toast, { Toaster } from 'react-hot-toast';
 import { useLowonganDetail, useDeleteLowongan } from '@/hooks/admin/lowongan';
 import { LowonganInfo } from './components/lowongan-info';
 import { LowonganApplicants } from './components/lowongan-applicants';
+import { ConfirmDialog } from '@/components/admin/ConfirmDialog';
 
 type LowonganDetailModuleProps = {
   id: string;
@@ -15,6 +17,7 @@ export default function LowonganDetailModule({ id }: LowonganDetailModuleProps) 
   const router = useRouter();
   const { data: lowongan, isLoading, error } = useLowonganDetail(id);
   const deleteMutation = useDeleteLowongan();
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
   const handleEdit = () => {
     // Navigate back to list with edit mode
@@ -22,39 +25,43 @@ export default function LowonganDetailModule({ id }: LowonganDetailModuleProps) 
   };
 
   const handleDelete = async () => {
-    if (confirm('Yakin ingin menghapus lowongan ini?')) {
-      try {
-        await deleteMutation.mutateAsync(id);
-        toast.success('Lowongan berhasil dihapus!', {
-          duration: 2000,
-          position: 'top-right',
-          style: {
-            background: '#10B981',
-            color: '#fff',
-            padding: '16px',
-            borderRadius: '8px',
-          },
-          iconTheme: {
-            primary: '#fff',
-            secondary: '#10B981',
-          },
-        });
-        setTimeout(() => {
-          router.push('/admin/lowongan');
-        }, 500);
-      } catch (error) {
-        console.error('Error deleting lowongan:', error);
-        toast.error('Gagal menghapus lowongan. Silakan coba lagi.', {
-          duration: 3000,
-          position: 'top-right',
-          style: {
-            background: '#EF4444',
-            color: '#fff',
-            padding: '16px',
-            borderRadius: '8px',
-          },
-        });
-      }
+    setShowDeleteConfirm(true);
+  };
+
+  const confirmDelete = async () => {
+    try {
+      await deleteMutation.mutateAsync(id);
+      toast.success('Lowongan berhasil dihapus!', {
+        duration: 2000,
+        position: 'top-right',
+        style: {
+          background: '#10B981',
+          color: '#fff',
+          padding: '16px',
+          borderRadius: '8px',
+        },
+        iconTheme: {
+          primary: '#fff',
+          secondary: '#10B981',
+        },
+      });
+      setTimeout(() => {
+        router.push('/admin/lowongan');
+      }, 500);
+    } catch (error) {
+      console.error('Error deleting lowongan:', error);
+      toast.error('Gagal menghapus lowongan. Silakan coba lagi.', {
+        duration: 3000,
+        position: 'top-right',
+        style: {
+          background: '#EF4444',
+          color: '#fff',
+          padding: '16px',
+          borderRadius: '8px',
+        },
+      });
+    } finally {
+      setShowDeleteConfirm(false);
     }
   };
 
@@ -134,6 +141,18 @@ export default function LowonganDetailModule({ id }: LowonganDetailModuleProps) 
         <LowonganInfo lowongan={lowongan} />
         <LowonganApplicants applicants={lowongan.applicants} />
       </div>
+
+      {/* Delete Confirmation */}
+      <ConfirmDialog
+        isOpen={showDeleteConfirm}
+        title="Yakin ingin menghapus?"
+        message="Lowongan yang dihapus tidak dapat dikembalikan. Apakah Anda yakin ingin melanjutkan?"
+        confirmText="Hapus"
+        cancelText="Batal"
+        onConfirm={confirmDelete}
+        onCancel={() => setShowDeleteConfirm(false)}
+        variant="danger"
+      />
     </div>
   );
 }

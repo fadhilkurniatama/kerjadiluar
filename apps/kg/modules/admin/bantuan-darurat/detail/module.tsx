@@ -3,17 +3,16 @@
 import { ArrowLeft } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import {
-  useEmergencyReportDetail,
-  useUpdateReportStatus,
-} from '@/hooks/admin/bantuan-darurat';
+  useEmergencyReportById,
+  useUpdateEmergencyReportStatus,
+} from '../../../../hooks/admin/bantuan-darurat';
 import { ReportDetail } from './components/report-detail';
 
 function DetailSkeleton() {
   return (
     <div className="space-y-6">
-      <div className="animate-pulse bg-gray-200 h-32 rounded-lg" />
       <div className="animate-pulse bg-gray-200 h-48 rounded-lg" />
-      <div className="animate-pulse bg-gray-200 h-64 rounded-lg" />
+      <div className="animate-pulse bg-gray-200 h-96 rounded-lg" />
     </div>
   );
 }
@@ -22,14 +21,14 @@ interface Props {
   id: string;
 }
 
-export function BantuanDaruratDetailModule({ id }: Props) {
+export default function BantuanDaruratDetailModule({ id }: Props) {
   const router = useRouter();
 
   // Queries
-  const { data: report, isLoading, error } = useEmergencyReportDetail(id);
+  const { data: report, isLoading, error } = useEmergencyReportById(id);
 
   // Mutations
-  const updateStatus = useUpdateReportStatus();
+  const updateStatus = useUpdateEmergencyReportStatus();
 
   const handleBack = () => {
     router.push('/admin/bantuan-darurat');
@@ -94,11 +93,7 @@ export function BantuanDaruratDetailModule({ id }: Props) {
       </button>
 
       {/* Report Detail */}
-      <ReportDetail
-        report={report}
-        onUpdateStatus={handleUpdateStatus}
-        isLoading={updateStatus.isPending}
-      />
+      <ReportDetail report={report} onUpdateStatus={handleUpdateStatus} />
     </div>
   );
 }

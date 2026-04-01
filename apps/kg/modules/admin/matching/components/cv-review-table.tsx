@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Download, Eye, Star } from 'lucide-react';
-import { TCVReview } from '@/hooks/admin/matching';
+import { TCVReview } from '../../../../hooks/admin/matching';
 
 interface Props {
   data: TCVReview[];

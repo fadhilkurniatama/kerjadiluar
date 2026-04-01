@@ -1,5 +1,5 @@
-import { KomunitasDetailModule } from '@/modules/admin/komunitas/detail/module';
-import { BaseLayout } from '@/modules/admin/base/BaseLayout';
+import KomunitasDetailModule from '../../../../modules/admin/komunitas/detail/module';
+import BaseLayout from '../../../../modules/admin/base/BaseLayout';
 
 interface Props {
   params: {

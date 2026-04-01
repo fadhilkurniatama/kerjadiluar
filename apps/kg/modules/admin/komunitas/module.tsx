@@ -10,7 +10,7 @@ import {
   useDeleteKomunitas,
   TKomunitasFilters,
   TKomunitas,
-} from '@/hooks/admin/komunitas';
+} from '../../../hooks/admin/komunitas';
 import { KomunitasTable } from './components/komunitas-table';
 import { KomunitasForm } from './components/komunitas-form';
 
@@ -24,7 +24,7 @@ function ListSkeleton() {
   );
 }
 
-export function KomunitasModule() {
+export default function KomunitasModule() {
   const router = useRouter();
   const [filters, setFilters] = useState<TKomunitasFilters>({
     page: 1,
@@ -215,7 +215,7 @@ export function KomunitasModule() {
         }}
         onSubmit={handleFormSubmit}
         editData={editData}
-        isLoading={createKomunitas.isPending || updateKomunitas.isPending}
+        isLoading={createKomunitas.isLoading || updateKomunitas.isLoading}
       />
     </div>
   );

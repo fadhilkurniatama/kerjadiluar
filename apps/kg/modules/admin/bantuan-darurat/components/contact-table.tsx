@@ -4,7 +4,7 @@ import { Edit, Trash2, Phone, MessageCircle, Clock } from 'lucide-react';
 import {
   TEmergencyContact,
   PaginatedResponse,
-} from '@/hooks/admin/bantuan-darurat';
+} from '../../../../hooks/admin/bantuan-darurat';
 
 interface Props {
   data: PaginatedResponse<TEmergencyContact>;

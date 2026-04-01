@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { User, Calendar, AlertTriangle } from 'lucide-react';
-import { TEmergencyReport } from '@/hooks/admin/bantuan-darurat';
+import { Save, Clock, User, AlertTriangle } from 'lucide-react';
+import { TEmergencyReport } from '../../../../../hooks/admin/bantuan-darurat';
 
 interface Props {
   report: TEmergencyReport;
@@ -10,7 +10,6 @@ interface Props {
     status: 'reported' | 'in-progress' | 'resolved',
     notes?: string
   ) => void;
-  isLoading?: boolean;
 }
 
 function getTypeBadge(type: string) {
@@ -50,7 +49,7 @@ function getStatusBadge(status: string) {
 
   const labels = {
     reported: 'Dilaporkan',
-    'in-progress': 'Dalam Proses',
+    'in-progress': 'Sedang Ditangani',
     resolved: 'Selesai',
   };
 
@@ -75,66 +74,95 @@ function formatDate(dateStr: string): string {
   });
 }
 
-export function ReportDetail({ report, onUpdateStatus, isLoading }: Props) {
-  const [newStatus, setNewStatus] = useState<
-    'reported' | 'in-progress' | 'resolved'
-  >(report.status);
+export function ReportDetail({ report, onUpdateStatus }: Props) {
+  const [newStatus, setNewStatus] = useState(report.status);
   const [handlingNotes, setHandlingNotes] = useState(
     report.handlingNotes || ''
   );
+  const [isUpdating, setIsUpdating] = useState(false);
 
-  const handleUpdateStatus = () => {
-    if (
-      newStatus !== report.status ||
-      handlingNotes !== (report.handlingNotes || '')
-    ) {
-      onUpdateStatus(newStatus, handlingNotes);
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsUpdating(true);
+
+    try {
+      await onUpdateStatus(newStatus, handlingNotes);
+    } finally {
+      setIsUpdating(false);
     }
   };
+
+  const canUpdate =
+    newStatus !== report.status ||
+    handlingNotes !== (report.handlingNotes || '');
 
   return (
     <div className="space-y-6">
       {/* Header Info */}
       <div className="bg-white rounded-lg border p-6">
         <div className="flex items-start justify-between mb-4">
-          <div className="flex items-center space-x-3">
-            <div className="p-2 bg-red-100 rounded-lg">
-              <AlertTriangle className="w-6 h-6 text-red-600" />
-            </div>
-            <div>
-              <h2 className="text-xl font-bold text-gray-900">
-                Laporan Darurat
-              </h2>
-              <p className="text-gray-600">ID: {report.id}</p>
+          <div>
+            <h1 className="text-2xl font-bold text-gray-900 mb-2">
+              Detail Laporan Darurat
+            </h1>
+            <div className="flex items-center space-x-3">
+              {getTypeBadge(report.type)}
+              {getStatusBadge(report.status)}
             </div>
           </div>
-          {getStatusBadge(report.status)}
+          <div className="text-right text-sm text-gray-500">
+            <div className="flex items-center space-x-1">
+              <Clock className="w-4 h-4" />
+              <span>Dilaporkan: {formatDate(report.reportedAt)}</span>
+            </div>
+            {report.resolvedAt && (
+              <div className="flex items-center space-x-1 mt-1">
+                <Clock className="w-4 h-4" />
+                <span>Diselesaikan: {formatDate(report.resolvedAt)}</span>
+              </div>
+            )}
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="flex items-center space-x-3">
-            <User className="w-5 h-5 text-gray-400" />
-            <div>
-              <div className="font-medium text-gray-900">
-                {report.participantName}
+        {/* Participant Info */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <h3 className="font-semibold text-gray-900 mb-3 flex items-center">
+              <User className="w-4 h-4 mr-2" />
+              Informasi Pelapor
+            </h3>
+            <div className="space-y-2 text-sm">
+              <div>
+                <span className="text-gray-600">Nama:</span>
+                <span className="ml-2 font-medium">
+                  {report.participantName}
+                </span>
               </div>
-              <div className="text-sm text-gray-500">Pelapor</div>
+              <div>
+                <span className="text-gray-600">ID Peserta:</span>
+                <span className="ml-2 font-mono text-xs bg-gray-100 px-2 py-1 rounded">
+                  {report.participantId}
+                </span>
+              </div>
             </div>
           </div>
 
-          <div className="flex items-center space-x-3">
-            <Calendar className="w-5 h-5 text-gray-400" />
-            <div>
-              <div className="font-medium text-gray-900">
-                {formatDate(report.reportedAt)}
+          <div>
+            <h3 className="font-semibold text-gray-900 mb-3 flex items-center">
+              <AlertTriangle className="w-4 h-4 mr-2" />
+              Status Penanganan
+            </h3>
+            <div className="space-y-2 text-sm">
+              {report.handledBy && (
+                <div>
+                  <span className="text-gray-600">Ditangani oleh:</span>
+                  <span className="ml-2 font-medium">{report.handledBy}</span>
+                </div>
+              )}
+              <div>
+                <span className="text-gray-600">Status saat ini:</span>
+                <span className="ml-2">{getStatusBadge(report.status)}</span>
               </div>
-              <div className="text-sm text-gray-500">Tanggal Laporan</div>
-            </div>
-          </div>
-
-          <div className="flex items-center space-x-3">
-            <div className="w-5 h-5 flex items-center justify-center">
-              {getTypeBadge(report.type)}
             </div>
           </div>
         </div>
@@ -142,21 +170,22 @@ export function ReportDetail({ report, onUpdateStatus, isLoading }: Props) {
 
       {/* Description */}
       <div className="bg-white rounded-lg border p-6">
-        <h3 className="text-lg font-medium text-gray-900 mb-3">
-          Deskripsi Kejadian
-        </h3>
-        <p className="text-gray-700 whitespace-pre-wrap">
-          {report.description}
-        </p>
+        <h3 className="font-semibold text-gray-900 mb-3">Deskripsi Laporan</h3>
+        <div className="bg-gray-50 rounded-lg p-4">
+          <p className="text-gray-700 whitespace-pre-wrap">
+            {report.description}
+          </p>
+        </div>
       </div>
 
-      {/* Status Update */}
+      {/* Handling Notes & Status Update */}
       <div className="bg-white rounded-lg border p-6">
-        <h3 className="text-lg font-medium text-gray-900 mb-4">
-          Update Status & Catatan
+        <h3 className="font-semibold text-gray-900 mb-4">
+          Update Status & Catatan Penanganan
         </h3>
 
-        <div className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-4">
+          {/* Status Update */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Status Penanganan
@@ -164,14 +193,15 @@ export function ReportDetail({ report, onUpdateStatus, isLoading }: Props) {
             <select
               value={newStatus}
               onChange={(e) => setNewStatus(e.target.value as any)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             >
               <option value="reported">Dilaporkan</option>
-              <option value="in-progress">Dalam Proses</option>
+              <option value="in-progress">Sedang Ditangani</option>
               <option value="resolved">Selesai</option>
             </select>
           </div>
 
+          {/* Handling Notes */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Catatan Penanganan
@@ -180,68 +210,36 @@ export function ReportDetail({ report, onUpdateStatus, isLoading }: Props) {
               value={handlingNotes}
               onChange={(e) => setHandlingNotes(e.target.value)}
               rows={4}
-              placeholder="Masukkan catatan penanganan..."
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+              placeholder="Tambahkan catatan tentang tindakan yang diambil, progress penanganan, atau informasi penting lainnya..."
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
             />
           </div>
 
-          <button
-            onClick={handleUpdateStatus}
-            disabled={
-              isLoading ||
-              (newStatus === report.status &&
-                handlingNotes === (report.handlingNotes || ''))
-            }
-            className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {isLoading ? 'Menyimpan...' : 'Update Status'}
-          </button>
-        </div>
-      </div>
-
-      {/* Handling History */}
-      {(report.handledBy || report.handlingNotes) && (
-        <div className="bg-white rounded-lg border p-6">
-          <h3 className="text-lg font-medium text-gray-900 mb-4">
-            Riwayat Penanganan
-          </h3>
-
-          <div className="space-y-3">
-            {report.handledBy && (
-              <div>
-                <span className="text-sm font-medium text-gray-700">
-                  Ditangani oleh:{' '}
-                </span>
-                <span className="text-sm text-gray-900">
-                  {report.handledBy}
-                </span>
+          {/* Current Notes Display */}
+          {report.handlingNotes && (
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Catatan Sebelumnya
+              </label>
+              <div className="bg-gray-50 rounded-lg p-3 text-sm text-gray-700">
+                {report.handlingNotes}
               </div>
-            )}
+            </div>
+          )}
 
-            {report.handlingNotes && (
-              <div>
-                <span className="text-sm font-medium text-gray-700">
-                  Catatan:{' '}
-                </span>
-                <p className="text-sm text-gray-900 mt-1 whitespace-pre-wrap">
-                  {report.handlingNotes}
-                </p>
-              </div>
-            )}
-
-            {report.resolvedAt && (
-              <div>
-                <span className="text-sm font-medium text-gray-700">
-                  Diselesaikan pada:{' '}
-                </span>
-                <span className="text-sm text-gray-900">
-                  {formatDate(report.resolvedAt)}
-                </span>
-              </div>
-            )}
+          {/* Submit Button */}
+          <div className="flex justify-end">
+            <button
+              type="submit"
+              disabled={!canUpdate || isUpdating}
+              className="flex items-center space-x-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              <Save className="w-4 h-4" />
+              <span>{isUpdating ? 'Menyimpan...' : 'Simpan Perubahan'}</span>
+            </button>
           </div>
-        </div>
-      )}
+        </form>
+      </div>
     </div>
   );
 }

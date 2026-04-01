@@ -32,7 +32,7 @@ export async function getMatchingResults(
 
       if (filters?.minScore) {
         filteredData = filteredData.filter(
-          (item) => item.score >= filters.minScore
+          (item) => item.score >= filters.minScore!
         );
       }
 

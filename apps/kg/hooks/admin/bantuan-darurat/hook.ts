@@ -39,6 +39,9 @@ export function useEmergencyReportDetail(id: string) {
   });
 }
 
+// Alias for consistency with module usage
+export const useEmergencyReportById = useEmergencyReportDetail;
+
 export function useCreateEmergencyContact() {
   const queryClient = useQueryClient();
 
@@ -92,3 +95,6 @@ export function useUpdateReportStatus() {
     },
   });
 }
+
+// Alias for consistency with module usage
+export const useUpdateEmergencyReportStatus = useUpdateReportStatus;

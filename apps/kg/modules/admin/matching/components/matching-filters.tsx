@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Search, Filter } from 'lucide-react';
-import { TMatchingFilters } from '@/hooks/admin/matching';
+import { TMatchingFilters } from '../../../../hooks/admin/matching';
 
 interface Props {
   filters: TMatchingFilters;

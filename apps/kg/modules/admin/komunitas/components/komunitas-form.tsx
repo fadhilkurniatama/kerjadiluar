@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
-import { TKomunitas, TKomunitasForm } from '@/hooks/admin/komunitas';
+import { TKomunitas, TKomunitasForm } from '../../../../hooks/admin/komunitas';
 
 interface Props {
   isOpen: boolean;

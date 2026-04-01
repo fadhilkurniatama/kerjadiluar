@@ -1,7 +1,7 @@
 'use client';
 
 import { Users, MessageSquare, Calendar } from 'lucide-react';
-import { TKomunitasDetail } from '@/hooks/admin/komunitas';
+import { TKomunitasDetail } from '../../../../../hooks/admin/komunitas';
 
 interface Props {
   komunitas: TKomunitasDetail;

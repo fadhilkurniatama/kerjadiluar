@@ -10,7 +10,7 @@ import {
   Trash2,
   RotateCcw,
 } from 'lucide-react';
-import { TPost } from '@/hooks/admin/komunitas';
+import { TPost } from '../../../../../hooks/admin/komunitas';
 
 interface Props {
   posts: TPost[];

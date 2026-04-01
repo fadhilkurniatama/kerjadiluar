@@ -2,7 +2,10 @@
 
 import { useState } from 'react';
 import { Edit, Trash2, Users, MessageSquare, Eye } from 'lucide-react';
-import { TKomunitas, PaginatedResponse } from '@/hooks/admin/komunitas';
+import {
+  TKomunitas,
+  PaginatedResponse,
+} from '../../../../hooks/admin/komunitas';
 
 interface Props {
   data: PaginatedResponse<TKomunitas>;

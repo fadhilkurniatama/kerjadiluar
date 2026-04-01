@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Eye, Check, X, ChevronDown, ChevronUp } from 'lucide-react';
-import { TMatching, PaginatedResponse } from '@/hooks/admin/matching';
+import { TMatching, PaginatedResponse } from '../../../../hooks/admin/matching';
 
 interface Props {
   data: PaginatedResponse<TMatching>;

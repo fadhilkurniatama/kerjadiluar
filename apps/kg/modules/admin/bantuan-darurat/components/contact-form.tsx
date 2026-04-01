@@ -5,7 +5,7 @@ import { X } from 'lucide-react';
 import {
   TEmergencyContact,
   TEmergencyContactForm,
-} from '@/hooks/admin/bantuan-darurat';
+} from '../../../../hooks/admin/bantuan-darurat';
 
 interface Props {
   isOpen: boolean;

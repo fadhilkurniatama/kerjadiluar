@@ -12,7 +12,7 @@ import {
   TEmergencyFilters,
   TReportFilters,
   TEmergencyContact,
-} from '@/hooks/admin/bantuan-darurat';
+} from '../../../hooks/admin/bantuan-darurat';
 import { ContactTable } from './components/contact-table';
 import { ContactForm } from './components/contact-form';
 import { ReportTable } from './components/report-table';
@@ -27,7 +27,7 @@ function ListSkeleton() {
   );
 }
 
-export function BantuanDaruratModule() {
+export default function BantuanDaruratModule() {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<'contacts' | 'reports'>(
     'contacts'
@@ -225,7 +225,7 @@ export function BantuanDaruratModule() {
         }}
         onSubmit={handleFormSubmit}
         editData={editData}
-        isLoading={createContact.isPending || updateContact.isPending}
+        isLoading={createContact.isLoading || updateContact.isLoading}
       />
     </div>
   );

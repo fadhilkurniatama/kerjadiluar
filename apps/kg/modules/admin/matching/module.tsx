@@ -10,7 +10,7 @@ import {
   useReviewCV,
   useOverrideMatch,
   TMatchingFilters,
-} from '@/hooks/admin/matching';
+} from '../../../hooks/admin/matching';
 import { MatchingFilters } from './components/matching-filters';
 import { MatchingTable } from './components/matching-table';
 import { CVReviewTable } from './components/cv-review-table';
@@ -26,7 +26,7 @@ function ListSkeleton() {
   );
 }
 
-export function MatchingModule() {
+export default function MatchingModule() {
   const [activeTab, setActiveTab] = useState<'matching' | 'cv-review'>(
     'matching'
   );

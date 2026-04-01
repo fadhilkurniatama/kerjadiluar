@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { BaseLayout } from '@/modules/admin/base/BaseLayout';
+import BaseLayout from '@/modules/admin/base/BaseLayout';
 
 export default function AdminPage() {
   return (

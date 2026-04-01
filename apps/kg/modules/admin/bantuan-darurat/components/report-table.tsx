@@ -4,7 +4,7 @@ import { Eye } from 'lucide-react';
 import {
   TEmergencyReport,
   PaginatedResponse,
-} from '@/hooks/admin/bantuan-darurat';
+} from '../../../../hooks/admin/bantuan-darurat';
 
 interface Props {
   data: PaginatedResponse<TEmergencyReport>;

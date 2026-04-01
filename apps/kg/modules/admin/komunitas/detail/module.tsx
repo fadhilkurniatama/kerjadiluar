@@ -8,7 +8,7 @@ import {
   useFlagPost,
   useDeletePost,
   usePublishPost,
-} from '@/hooks/admin/komunitas';
+} from '../../../../hooks/admin/komunitas';
 import { KomunitasInfo } from './components/komunitas-info';
 import { PostFeed } from './components/post-feed';
 
@@ -25,7 +25,7 @@ interface Props {
   id: string;
 }
 
-export function KomunitasDetailModule({ id }: Props) {
+export default function KomunitasDetailModule({ id }: Props) {
   const router = useRouter();
 
   // Queries

@@ -1,29 +1,133 @@
 'use client';
 
-import React from 'react';
-import { PageHeader } from '@/components/admin/shared/PageHeader';
-import { EmptyState } from '@/components/admin/shared/EmptyState';
-import { LayoutPanelLeft } from 'lucide-react';
+import { useState } from 'react';
+import { Plus } from 'lucide-react';
+import {
+  useRekrutmen,
+  useCreateRekrutmen,
+  useUpdateRekrutmen,
+  useDeleteRekrutmen,
+  TRekrutmen,
+  TRekrutmenFilters,
+  TRekrutmenForm,
+} from '@/hooks/admin/rekrutmen';
+import { RekrutmenFilters } from './components/rekrutmen-filters';
+import { RekrutmenTable, RekrutmenTableSkeleton } from './components/rekrutmen-table';
+import { RekrutmenForm } from './components/rekrutmen-form';
 
-const RekrutmenModule = () => {
+export default function RekrutmenModule() {
+  const [filters, setFilters] = useState<TRekrutmenFilters>({ page: 1, limit: 10 });
+  const [showForm, setShowForm] = useState(false);
+  const [editingRekrutmen, setEditingRekrutmen] = useState<TRekrutmen | null>(null);
+
+  const { data, isLoading, error } = useRekrutmen(filters);
+  const createMutation = useCreateRekrutmen();
+  const updateMutation = useUpdateRekrutmen();
+  const deleteMutation = useDeleteRekrutmen();
+
+  const handleFilterChange = (newFilters: TRekrutmenFilters) => {
+    setFilters({ ...newFilters, limit: filters.limit });
+  };
+
+  const handlePageChange = (page: number) => {
+    setFilters({ ...filters, page });
+  };
+
+  const handleCreate = () => {
+    setEditingRekrutmen(null);
+    setShowForm(true);
+  };
+
+  const handleEdit = (rekrutmen: TRekrutmen) => {
+    setEditingRekrutmen(rekrutmen);
+    setShowForm(true);
+  };
+
+  const handleSubmit = async (formData: TRekrutmenForm) => {
+    try {
+      if (editingRekrutmen) {
+        await updateMutation.mutateAsync({ id: editingRekrutmen.id, data: formData });
+      } else {
+        await createMutation.mutateAsync(formData);
+      }
+      setShowForm(false);
+      setEditingRekrutmen(null);
+    } catch (error) {
+      console.error('Error saving rekrutmen:', error);
+    }
+  };
+
+  const handleDelete = async (id: string) => {
+    try {
+      await deleteMutation.mutateAsync(id);
+    } catch (error) {
+      console.error('Error deleting rekrutmen:', error);
+    }
+  };
+
+  const handleCancel = () => {
+    setShowForm(false);
+    setEditingRekrutmen(null);
+  };
+
+  if (error) {
+    return (
+      <div className="p-6">
+        <div className="bg-red-50 border border-red-200 rounded-lg p-4 text-red-800">
+          Terjadi kesalahan saat memuat data perusahaan mitra. Silakan coba lagi.
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <section className="w-full">
-      <PageHeader 
-        title="Rekrutmen Mitra" 
-        breadcrumbs={[
-          { label: 'Admin', href: '/admin/dashboard' },
-          { label: 'Rekrutmen Mitra' }
-        ]} 
-      />
-      
-      <EmptyState 
-        title="Halaman Rekrutmen Mitra Segera Hadir" 
-        description="Halaman ini sedang dalam proses pengembangan oleh tim magang."
-        icon={LayoutPanelLeft}
-        suggestedComponents={['Card', 'Table', 'Button', 'Input', 'Badge']}
-      />
-    </section>
-  );
-};
+    <div className="p-6">
+      {/* Header */}
+      <div className="mb-6 flex items-center justify-between">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900">Kelola Rekrutmen Mitra</h1>
+          <p className="text-gray-600 mt-1">
+            Kelola perusahaan mitra rekrutmen Jepang & Korea Selatan
+          </p>
+        </div>
+        <button
+          onClick={handleCreate}
+          className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-red-600 via-pink-600 to-red-500 text-white rounded-lg hover:shadow-lg transition-all"
+        >
+          <Plus className="w-4 h-4" />
+          Tambah Perusahaan
+        </button>
+      </div>
 
-export default RekrutmenModule;
+      {/* Filters */}
+      <RekrutmenFilters filters={filters} onFilterChange={handleFilterChange} />
+
+      {/* Table */}
+      {isLoading ? (
+        <RekrutmenTableSkeleton />
+      ) : data ? (
+        <RekrutmenTable
+          data={data.data}
+          total={data.total}
+          page={data.page}
+          limit={data.limit}
+          totalPages={data.totalPages}
+          onPageChange={handlePageChange}
+          onEdit={handleEdit}
+          onDelete={handleDelete}
+        />
+      ) : null}
+
+      {/* Form Modal */}
+      {showForm && (
+        <RekrutmenForm
+          mode={editingRekrutmen ? 'edit' : 'create'}
+          initialData={editingRekrutmen || undefined}
+          onSubmit={handleSubmit}
+          onCancel={handleCancel}
+          isLoading={createMutation.isLoading || updateMutation.isLoading}
+        />
+      )}
+    </div>
+  );
+}

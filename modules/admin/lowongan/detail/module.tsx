@@ -1,0 +1,111 @@
+'use client';
+
+import { useRouter } from 'next/navigation';
+import { ChevronLeft, Edit, Trash2 } from 'lucide-react';
+import { useLowonganDetail, useDeleteLowongan } from '@/hooks/admin/lowongan';
+import { LowonganInfo } from './components/lowongan-info';
+import { LowonganApplicants } from './components/lowongan-applicants';
+
+type LowonganDetailModuleProps = {
+  id: string;
+};
+
+export default function LowonganDetailModule({ id }: LowonganDetailModuleProps) {
+  const router = useRouter();
+  const { data: lowongan, isLoading, error } = useLowonganDetail(id);
+  const deleteMutation = useDeleteLowongan();
+
+  const handleEdit = () => {
+    // Navigate back to list with edit mode
+    router.push('/admin/lowongan');
+  };
+
+  const handleDelete = async () => {
+    if (confirm('Yakin ingin menghapus lowongan ini?')) {
+      try {
+        await deleteMutation.mutateAsync(id);
+        router.push('/admin/lowongan');
+      } catch (error) {
+        console.error('Error deleting lowongan:', error);
+      }
+    }
+  };
+
+  if (isLoading) {
+    return (
+      <div className="p-6">
+        <div className="animate-pulse space-y-6">
+          <div className="h-8 bg-gray-200 rounded w-1/3"></div>
+          <div className="bg-white rounded-lg shadow-sm p-6 space-y-4">
+            <div className="h-6 bg-gray-200 rounded w-2/3"></div>
+            <div className="h-4 bg-gray-200 rounded w-1/2"></div>
+            <div className="grid grid-cols-3 gap-4">
+              <div className="h-20 bg-gray-200 rounded"></div>
+              <div className="h-20 bg-gray-200 rounded"></div>
+              <div className="h-20 bg-gray-200 rounded"></div>
+            </div>
+            <div className="space-y-2">
+              <div className="h-4 bg-gray-200 rounded"></div>
+              <div className="h-4 bg-gray-200 rounded"></div>
+              <div className="h-4 bg-gray-200 rounded w-3/4"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (error || !lowongan) {
+    return (
+      <div className="p-6">
+        <div className="bg-red-50 border border-red-200 rounded-lg p-4 text-red-800">
+          Lowongan tidak ditemukan atau terjadi kesalahan.
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="p-6">
+      {/* Breadcrumb */}
+      <div className="mb-6">
+        <button
+          onClick={() => router.push('/admin/lowongan')}
+          className="flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors mb-4"
+        >
+          <ChevronLeft className="w-4 h-4" />
+          Kembali ke Daftar Lowongan
+        </button>
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-2xl font-bold text-gray-900">Detail Lowongan</h1>
+            <p className="text-gray-600 mt-1">Informasi lengkap lowongan dan pelamar</p>
+          </div>
+          <div className="flex items-center gap-3">
+            <button
+              onClick={handleEdit}
+              className="flex items-center gap-2 px-4 py-2 text-yellow-600 hover:bg-yellow-50 rounded-lg transition-colors"
+            >
+              <Edit className="w-4 h-4" />
+              Edit
+            </button>
+            <button
+              onClick={handleDelete}
+              disabled={deleteMutation.isLoading}
+              className="flex items-center gap-2 px-4 py-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors disabled:opacity-50"
+            >
+              <Trash2 className="w-4 h-4" />
+              {deleteMutation.isLoading ? 'Menghapus...' : 'Hapus'}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Content */}
+      <div className="space-y-6">
+        <LowonganInfo lowongan={lowongan} />
+        <LowonganApplicants applicants={lowongan.applicants} />
+      </div>
+    </div>
+  );
+}

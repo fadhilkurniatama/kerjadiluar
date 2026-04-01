@@ -1,4 +1,4 @@
-import { MOCK_PELATIHAN, MOCK_PROGRESS } from './constant';
+import { MOCK_PELATIHAN, MOCK_PROGRESS, CATEGORY_LABELS } from './constant';
 import {
   TPelatihan,
   TPelatihanFilters,
@@ -8,12 +8,16 @@ import {
 } from './type.d';
 import { PaginatedResponse } from '@/types/common';
 
+// Mutable mock data untuk development
+let mockPelatihanData = [...MOCK_PELATIHAN];
+let mockProgressData = { ...MOCK_PROGRESS };
+
 export async function getPelatihan(
   filters?: TPelatihanFilters
 ): Promise<PaginatedResponse<TPelatihan>> {
   return new Promise((resolve) => {
     setTimeout(() => {
-      let filtered = [...MOCK_PELATIHAN];
+      let filtered = [...mockPelatihanData];
 
       if (filters?.search) {
         const q = filters.search.toLowerCase();
@@ -54,12 +58,12 @@ export async function getPelatihanById(
 ): Promise<TPelatihanDetail | null> {
   return new Promise((resolve) => {
     setTimeout(() => {
-      const found = MOCK_PELATIHAN.find((p) => p.id === id);
+      const found = mockPelatihanData.find((p) => p.id === id);
       if (!found) {
         resolve(null);
         return;
       }
-      const participants = MOCK_PROGRESS[id] || [];
+      const participants = mockProgressData[id] || [];
       resolve({
         ...found,
         participants,
@@ -73,14 +77,15 @@ export async function createPelatihan(
 ): Promise<TPelatihan> {
   return new Promise((resolve) => {
     setTimeout(() => {
-      // TODO: Replace with real API call
       const newPelatihan: TPelatihan = {
         id: `plt-${Date.now()}`,
         ...data,
-        categoryLabel: data.category,
+        categoryLabel: CATEGORY_LABELS[data.category] || data.category,
         enrolled: 0,
         createdAt: new Date().toISOString(),
       };
+      // Add to mock data
+      mockPelatihanData.push(newPelatihan);
       console.log('Create pelatihan:', newPelatihan);
       resolve(newPelatihan);
     }, 500);
@@ -93,16 +98,28 @@ export async function updatePelatihan(
 ): Promise<TPelatihan> {
   return new Promise((resolve) => {
     setTimeout(() => {
-      // TODO: Replace with real API call
-      const updated: TPelatihan = {
-        id,
-        ...data,
-        categoryLabel: data.category,
-        enrolled: 0,
-        createdAt: new Date().toISOString(),
-      };
-      console.log('Update pelatihan:', id, updated);
-      resolve(updated);
+      const index = mockPelatihanData.findIndex((p) => p.id === id);
+      if (index !== -1) {
+        const updated: TPelatihan = {
+          id,
+          ...data,
+          categoryLabel: CATEGORY_LABELS[data.category] || data.category,
+          enrolled: mockPelatihanData[index].enrolled,
+          createdAt: mockPelatihanData[index].createdAt,
+        };
+        // Update mock data
+        mockPelatihanData[index] = updated;
+        console.log('Update pelatihan:', id, updated);
+        resolve(updated);
+      } else {
+        resolve({
+          id,
+          ...data,
+          categoryLabel: CATEGORY_LABELS[data.category] || data.category,
+          enrolled: 0,
+          createdAt: new Date().toISOString(),
+        });
+      }
     }, 500);
   });
 }
@@ -110,7 +127,8 @@ export async function updatePelatihan(
 export async function deletePelatihan(id: string): Promise<void> {
   return new Promise((resolve) => {
     setTimeout(() => {
-      // TODO: Replace with real API call
+      // Remove from mock data
+      mockPelatihanData = mockPelatihanData.filter((p) => p.id !== id);
       console.log('Delete pelatihan:', id);
       resolve();
     }, 500);
@@ -122,7 +140,7 @@ export async function getPelatihanProgress(
 ): Promise<TPelatihanProgress[]> {
   return new Promise((resolve) => {
     setTimeout(() => {
-      const progress = MOCK_PROGRESS[pelatihanId] || [];
+      const progress = mockProgressData[pelatihanId] || [];
       resolve(progress);
     }, 500);
   });

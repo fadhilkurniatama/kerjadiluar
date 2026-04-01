@@ -1,13 +1,16 @@
-import { MOCK_PROGRAM } from './constant';
+import { MOCK_PROGRAM, CATEGORY_LABELS } from './constant';
 import { TProgramPersiapan, TProgramFilters, TProgramForm } from './type.d';
 import { PaginatedResponse } from '@/types/common';
+
+// Mutable mock data untuk development
+let mockProgramData = [...MOCK_PROGRAM];
 
 export async function getProgram(
   filters?: TProgramFilters
 ): Promise<PaginatedResponse<TProgramPersiapan>> {
   return new Promise((resolve) => {
     setTimeout(() => {
-      let filtered = [...MOCK_PROGRAM];
+      let filtered = [...mockProgramData];
 
       if (filters?.search) {
         const q = filters.search.toLowerCase();
@@ -47,7 +50,7 @@ export async function getProgramById(
 ): Promise<TProgramPersiapan | null> {
   return new Promise((resolve) => {
     setTimeout(() => {
-      const found = MOCK_PROGRAM.find((p) => p.id === id) || null;
+      const found = mockProgramData.find((p) => p.id === id) || null;
       resolve(found);
     }, 500);
   });
@@ -58,13 +61,14 @@ export async function createProgram(
 ): Promise<TProgramPersiapan> {
   return new Promise((resolve) => {
     setTimeout(() => {
-      // TODO: Replace with real API call
       const newProgram: TProgramPersiapan = {
         id: `prg-${Date.now()}`,
         ...data,
-        categoryLabel: data.category,
+        categoryLabel: CATEGORY_LABELS[data.category] || data.category,
         createdAt: new Date().toISOString(),
       };
+      // Add to mock data
+      mockProgramData.push(newProgram);
       console.log('Create program:', newProgram);
       resolve(newProgram);
     }, 500);
@@ -77,15 +81,26 @@ export async function updateProgram(
 ): Promise<TProgramPersiapan> {
   return new Promise((resolve) => {
     setTimeout(() => {
-      // TODO: Replace with real API call
-      const updated: TProgramPersiapan = {
-        id,
-        ...data,
-        categoryLabel: data.category,
-        createdAt: new Date().toISOString(),
-      };
-      console.log('Update program:', id, updated);
-      resolve(updated);
+      const index = mockProgramData.findIndex((p) => p.id === id);
+      if (index !== -1) {
+        const updated: TProgramPersiapan = {
+          id,
+          ...data,
+          categoryLabel: CATEGORY_LABELS[data.category] || data.category,
+          createdAt: mockProgramData[index].createdAt,
+        };
+        // Update mock data
+        mockProgramData[index] = updated;
+        console.log('Update program:', id, updated);
+        resolve(updated);
+      } else {
+        resolve({
+          id,
+          ...data,
+          categoryLabel: CATEGORY_LABELS[data.category] || data.category,
+          createdAt: new Date().toISOString(),
+        });
+      }
     }, 500);
   });
 }
@@ -93,7 +108,8 @@ export async function updateProgram(
 export async function deleteProgram(id: string): Promise<void> {
   return new Promise((resolve) => {
     setTimeout(() => {
-      // TODO: Replace with real API call
+      // Remove from mock data
+      mockProgramData = mockProgramData.filter((p) => p.id !== id);
       console.log('Delete program:', id);
       resolve();
     }, 500);

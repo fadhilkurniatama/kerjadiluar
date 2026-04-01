@@ -72,7 +72,8 @@ export async function createLowongan(data: TLowonganForm): Promise<TLowongan> {
         postedAt: new Date().toISOString(),
         applicantCount: 0,
       };
-      // TODO: Replace with real API call
+      // Add to mock array so it appears in list
+      MOCK_LOWONGAN.unshift(newLowongan);
       console.log('Create lowongan:', newLowongan);
       resolve(newLowongan);
     }, 500);
@@ -92,7 +93,11 @@ export async function updateLowongan(
         postedAt: existing?.postedAt || new Date().toISOString(),
         applicantCount: existing?.applicantCount || 0,
       };
-      // TODO: Replace with real API call
+      // Update in mock array
+      const index = MOCK_LOWONGAN.findIndex((l) => l.id === id);
+      if (index !== -1) {
+        MOCK_LOWONGAN[index] = updated;
+      }
       console.log('Update lowongan:', updated);
       resolve(updated);
     }, 500);
@@ -102,7 +107,11 @@ export async function updateLowongan(
 export async function deleteLowongan(id: string): Promise<void> {
   return new Promise((resolve) => {
     setTimeout(() => {
-      // TODO: Replace with real API call
+      // Remove from mock array
+      const index = MOCK_LOWONGAN.findIndex((l) => l.id === id);
+      if (index !== -1) {
+        MOCK_LOWONGAN.splice(index, 1);
+      }
       console.log(`Delete lowongan: ${id}`);
       resolve();
     }, 500);

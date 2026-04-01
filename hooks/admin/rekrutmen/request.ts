@@ -72,7 +72,8 @@ export async function createRekrutmen(data: TRekrutmenForm): Promise<TRekrutmen>
         })),
         createdAt: new Date().toISOString(),
       };
-      // TODO: Replace with real API call
+      // Add to mock array so it appears in list
+      MOCK_REKRUTMEN.unshift(newRekrutmen);
       console.log('Create rekrutmen:', newRekrutmen);
       resolve(newRekrutmen);
     }, 500);
@@ -96,7 +97,11 @@ export async function updateRekrutmen(
         })),
         createdAt: existing?.createdAt || new Date().toISOString(),
       };
-      // TODO: Replace with real API call
+      // Update in mock array
+      const index = MOCK_REKRUTMEN.findIndex((r) => r.id === id);
+      if (index !== -1) {
+        MOCK_REKRUTMEN[index] = updated;
+      }
       console.log('Update rekrutmen:', updated);
       resolve(updated);
     }, 500);
@@ -106,7 +111,11 @@ export async function updateRekrutmen(
 export async function deleteRekrutmen(id: string): Promise<void> {
   return new Promise((resolve) => {
     setTimeout(() => {
-      // TODO: Replace with real API call
+      // Remove from mock array
+      const index = MOCK_REKRUTMEN.findIndex((r) => r.id === id);
+      if (index !== -1) {
+        MOCK_REKRUTMEN.splice(index, 1);
+      }
       console.log(`Delete rekrutmen: ${id}`);
       resolve();
     }, 500);

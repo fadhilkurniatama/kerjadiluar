@@ -1,12 +1,12 @@
-# Assignment: Intern 5 — Visa & Perizinan + Akomodasi + Perjalanan & Asuransi
+# Assignment: Intern 6 — Kontrak + Pembiayaan + Paket & Pembayaran
 
 ## Overview
 Kamu bertanggung jawab membangun 3 modul admin di the admin section (`app/admin/`):
-1. **Kelola Visa & Perizinan** — CRUD tipe visa + pengajuan peserta + statistik
-2. **Kelola Akomodasi** — CRUD tempat tinggal + ketersediaan
-3. **Kelola Perjalanan & Asuransi** — 2 tab (perjalanan + asuransi) + update status
+1. **Kelola Kontrak** — Kontrak program + kontrak kerja LN, upload PDF, timeline status
+2. **Kelola Pembiayaan** — CRUD skema + review pengajuan
+3. **Kelola Paket & Pembayaran** — CRUD paket harga + riwayat pembayaran
 
-Semua modul ini berhubungan dengan **logistik & keberangkatan**.
+Semua modul ini berhubungan dengan **keuangan & kontrak**.
 
 ## Referensi (Golden Example)
 Pelajari modul **Peserta**:
@@ -19,301 +19,295 @@ Pelajari modul **Peserta**:
 - **JANGAN ubah file di luar folder yang di-assign**
 - Mock data + `setTimeout(resolve, 500)`, loading skeleton, error state
 - `lucide-react` icons, Tailwind CSS, responsive mobile-first
-- Commit: `feat(visa): deskripsi`
-- Push: `git push origin intern/5-visa-akomodasi-perjalanan`
+- Commit: `feat(kontrak): deskripsi`
+- Push: `git push origin intern/6-kontrak-pembiayaan-paket`
 
 ---
 
-## Modul 1: Kelola Visa & Perizinan
+## Modul 1: Kelola Kontrak
 
-### Spec (design doc section 6.12)
-- **CRUD Tipe Visa:** Kelola tipe visa Jepang/Korea + persyaratan dokumen (dynamic list)
-- **Pengajuan Peserta:** List pengajuan + review dokumen + update status (pending → in-process → approved/rejected)
-- **Statistik:** Cards total pending/in-process/approved/rejected
-- **Detail:** Info peserta + info visa + dokumen review + timeline progress
+### Spec (design doc section 6.11)
+- **Kontrak Program:** CRUD kontrak peserta dengan platform
+- **Kontrak Kerja LN:** CRUD kontrak peserta dengan perusahaan LN
+- **List:** Filter status (draft/in-review/pending-signature/active/completed/terminated) + pagination
+- **Upload Dokumen:** Upload PDF kontrak
+- **Timeline Status:** Visual track draft → review → signature → active → completed
+- **Form:** Peserta, Perusahaan, Posisi, Durasi, Tanggal Mulai/Selesai, Gaji, Benefits (dynamic), Dokumen PDF, Status
 
 ### File Yang Harus Dibuat
 
-#### Data Layer: `hooks/admin/visa/`
+#### Data Layer: `hooks/admin/kontrak/`
 
 **1. `type.d.ts`**
 ```typescript
-export type TVisaType = {
-  id: string;
-  name: string;
-  country: 'jp' | 'kr';
-  description: string;
-  requirements: string[];
-  processTime: string;
-  cost: string;
-  status: 'active' | 'inactive';
-};
+export type TKontrakType = 'program' | 'kerja-ln';
+export type TKontrakStatus = 'draft' | 'in-review' | 'pending-signature' | 'active' | 'completed' | 'terminated';
 
-export type TVisaApplication = {
+export type TKontrak = {
   id: string;
+  type: TKontrakType;
+  typeLabel: string;
   participantId: string;
   participantName: string;
-  participantEmail: string;
-  visaTypeId: string;
-  visaTypeName: string;
-  country: 'jp' | 'kr';
-  status: 'pending' | 'in-process' | 'approved' | 'rejected';
-  documents: TVisaDocument[];
-  submittedAt: string;
+  company: string;
+  position: string;
+  duration: string;
+  startDate: string;
+  endDate: string;
+  salary: string;
+  benefits: string[];
+  documentUrl?: string;
+  status: TKontrakStatus;
   reviewedBy?: string;
-  reviewedAt?: string;
-  notes?: string;
-};
-
-export type TVisaDocument = {
-  id: string;
-  name: string;
-  fileUrl: string;
-  status: 'pending' | 'approved' | 'rejected';
-  notes?: string;
-};
-
-export type TVisaStats = {
-  pending: number;
-  inProcess: number;
-  approved: number;
-  rejected: number;
-};
-
-export type TVisaFilters = {
-  search?: string;
-  country?: 'jp' | 'kr';
-  status?: 'pending' | 'in-process' | 'approved' | 'rejected';
-  page?: number;
-  limit?: number;
-};
-
-export type TVisaTypeForm = {
-  name: string;
-  country: 'jp' | 'kr';
-  description: string;
-  requirements: string[];
-  processTime: string;
-  cost: string;
-  status: 'active' | 'inactive';
-};
-```
-
-**2. `constant.ts`** — 5 tipe visa + 12 pengajuan (mix status) + stats
-
-**3. `request.ts`** — CRUD tipe visa + list pengajuan + updateApplicationStatus + getStats
-**4. `hook.ts`** — useVisaTypes, useVisaApplications, useVisaStats, useVisaApplicationDetail, useCreateVisaType, useUpdateVisaType, useUpdateApplicationStatus
-**5. `index.ts`**
-
-#### UI Layer: `modules/admin/visa/`
-
-**6. `components/visa-stats.tsx`** — 4 stat cards (pending kuning, in-process biru, approved hijau, rejected merah)
-**7. `components/visa-type-table.tsx`** — Nama, Negara, Process Time, Cost, Requirements count, Status, Aksi
-**8. `components/visa-type-form.tsx`** — Form CRUD tipe visa + dynamic requirements list
-**9. `components/visa-application-table.tsx`** — Peserta, Tipe Visa, Negara, Status (badge), Tanggal Submit, Aksi
-**10. `module.tsx`** — 2 tab: "Tipe Visa" + "Pengajuan Peserta". Stats cards di atas
-
-#### Detail: `modules/admin/visa/detail/`
-**11. `components/visa-application-info.tsx`** — Info peserta + info visa + dokumen review (approve/reject per dokumen)
-**12. `components/visa-timeline.tsx`** — Timeline progress: submitted → in-process → approved/rejected
-**13. `module.tsx`** — Detail assembly + tombol update status
-
-#### Pages: `app/admin/visa/`
-**14. `page.tsx`** + **15. `[id]/page.tsx`**
-
-### Commit Sequence
-```
-feat(visa): add type definitions and mock data
-feat(visa): add hooks and request layer
-feat(visa): add stats cards and visa type management
-feat(visa): add application table and detail page
-```
-
----
-
-## Modul 2: Kelola Akomodasi
-
-### Spec (design doc section 6.13)
-- **CRUD:** Create/edit/delete (asrama/share house/apartemen)
-- **List:** Filter negara, tipe, status + pagination
-- **Ketersediaan:** Track unit tersedia, badge warna (hijau >10 / oranye 1-10 / merah 0)
-- **Form:** Nama, Tipe, Negara, Kota, Biaya, Gratis toggle, Deskripsi, Fasilitas (dynamic), Kapasitas, Unit Tersedia, Images, Status
-
-### File Yang Harus Dibuat
-
-#### Data Layer: `hooks/admin/akomodasi/`
-
-**1. `type.d.ts`**
-```typescript
-export type TAkomodasiType = 'asrama' | 'share-house' | 'apartemen';
-
-export type TAkomodasi = {
-  id: string;
-  name: string;
-  type: TAkomodasiType;
-  typeLabel: string;
-  country: 'jp' | 'kr';
-  city: string;
-  monthlyFee: number;
-  isFree: boolean;
-  description: string;
-  facilities: string[];
-  capacity: number;
-  availableUnits: number;
-  images: string[];
-  status: 'active' | 'inactive';
   createdAt: string;
 };
 
-export type TAkomodasiFilters = {
+export type TKontrakFilters = {
   search?: string;
-  type?: TAkomodasiType;
-  country?: 'jp' | 'kr';
-  status?: 'active' | 'inactive';
+  type?: TKontrakType;
+  status?: TKontrakStatus;
   page?: number;
   limit?: number;
 };
 
-export type TAkomodasiForm = {
-  name: string;
-  type: TAkomodasiType;
-  country: 'jp' | 'kr';
-  city: string;
-  monthlyFee: number;
-  isFree: boolean;
-  description: string;
-  facilities: string[];
-  capacity: number;
-  availableUnits: number;
-  images: string[];
-  status: 'active' | 'inactive';
+export type TKontrakForm = {
+  type: TKontrakType;
+  participantId: string;
+  company: string;
+  position: string;
+  duration: string;
+  startDate: string;
+  endDate: string;
+  salary: string;
+  benefits: string[];
+  documentUrl?: string;
+  status: TKontrakStatus;
 };
 ```
 
-**2. `constant.ts`** — 8 akomodasi (mix tipe, negara, ketersediaan bervariasi 0-20)
-**3-5. `request.ts`, `hook.ts`, `index.ts`** — Standard CRUD
-
-#### UI Layer: `modules/admin/akomodasi/`
-
-**6. `components/akomodasi-filters.tsx`** — Search, Tipe, Negara, Status
-**7. `components/akomodasi-table.tsx`** — Nama, Tipe, Negara+Kota, Biaya, Kapasitas, Tersedia (badge warna: hijau >10/oranye 1-10/merah 0), Status, Aksi
-**8. `components/akomodasi-form.tsx`** — Form + dynamic facilities list + Gratis toggle
-**9. `module.tsx`** — List page
-
-#### Pages: `app/admin/akomodasi/`
-**10. `page.tsx`**
-
-### Commit Sequence
-```
-feat(akomodasi): add type definitions and mock data
-feat(akomodasi): add hooks and request layer
-feat(akomodasi): add list page with availability badges and form
-```
-
----
-
-## Modul 3: Kelola Perjalanan & Asuransi
-
-### Spec (design doc section 6.14)
-- **Tab Perjalanan:** Tabel peserta + rute + maskapai + tanggal + status (planned/booked/departed/arrived) + no tiket
-- **Tab Asuransi:** Tabel peserta + paket + provider + premi + berlaku sampai + status (active/expired/pending)
-- **Update Status:** Admin update status perjalanan per peserta
-- **Detail:** Info lengkap + timeline progress perjalanan
-
-### File Yang Harus Dibuat
-
-#### Data Layer: `hooks/admin/perjalanan/`
-
-**1. `type.d.ts`**
+**2. `constant.ts`** — 10 kontrak (mix program/kerja-ln, berbagai status)
+**3. `request.ts`** — CRUD + uploadDocument
 ```typescript
-export type TPerjalanan = {
-  id: string;
-  participantId: string;
-  participantName: string;
-  route: string;
-  airline: string;
-  departureDate: string;
-  status: 'planned' | 'booked' | 'departed' | 'arrived';
-  ticketNumber?: string;
-  estimatedCost: string;
-  notes?: string;
-};
-
-export type TAsuransi = {
-  id: string;
-  participantId: string;
-  participantName: string;
-  packageName: string;
-  provider: string;
-  coverage: string[];
-  premiumMonthly: string;
-  validUntil: string;
-  status: 'active' | 'expired' | 'pending';
-};
-
-export type TPerjalananFilters = {
-  search?: string;
-  status?: 'planned' | 'booked' | 'departed' | 'arrived';
-  page?: number;
-  limit?: number;
-};
-
-export type TAsuransiFilters = {
-  search?: string;
-  status?: 'active' | 'expired' | 'pending';
-  page?: number;
-  limit?: number;
-};
+export async function getKontrak(filters?: TKontrakFilters): Promise<PaginatedResponse<TKontrak>>
+export async function getKontrakById(id: string): Promise<TKontrak>
+export async function createKontrak(data: TKontrakForm): Promise<TKontrak>
+export async function updateKontrak(id: string, data: TKontrakForm): Promise<TKontrak>
+export async function deleteKontrak(id: string): Promise<void>
+export async function updateKontrakStatus(id: string, status: TKontrakStatus): Promise<void>
 ```
-
-**2. `constant.ts`** — 10 perjalanan (mix status) + 10 asuransi (mix status)
-**3. `request.ts`** — getPerjalanan, getAsuransi, updatePerjalananStatus, getPerjalananDetail
-**4. `hook.ts`** — usePerjalanan, useAsuransi, useUpdatePerjalananStatus, usePerjalananDetail
+**4. `hook.ts`** — useKontrak, useKontrakDetail, useCreateKontrak, useUpdateKontrak, useDeleteKontrak, useUpdateKontrakStatus
 **5. `index.ts`**
 
-#### UI Layer: `modules/admin/perjalanan/`
+#### UI Layer: `modules/admin/kontrak/`
 
-**6. `components/perjalanan-table.tsx`** — Peserta, Rute, Maskapai, Tanggal, No Tiket, Status (badge berwarna per status), Aksi (Update Status)
-**7. `components/asuransi-table.tsx`** — Peserta, Paket, Provider, Premi, Berlaku Sampai, Status (badge), Aksi
-**8. `components/status-update-modal.tsx`** — Modal dropdown status + tombol simpan
-**9. `module.tsx`** — 2 tab: "Perjalanan" + "Asuransi"
+**6. `components/kontrak-filters.tsx`** — Search, Tipe (Program/Kerja LN), Status (6 pilihan)
+**7. `components/kontrak-table.tsx`** — Peserta, Tipe (badge), Perusahaan, Posisi, Durasi, Status (badge berwarna per status), Aksi
+**8. `components/kontrak-form.tsx`** — Form create/edit + dynamic benefits list + file upload (mock)
+**9. `module.tsx`** — List page
 
-#### Detail: `modules/admin/perjalanan/detail/`
-**10. `components/perjalanan-info.tsx`** — Info lengkap
-**11. `components/perjalanan-timeline.tsx`** — Timeline: planned → booked → departed → arrived
-**12. `module.tsx`** — Detail assembly
+#### Detail: `modules/admin/kontrak/detail/`
+**10. `components/kontrak-info.tsx`** — Info lengkap + link download PDF
+**11. `components/kontrak-timeline.tsx`** — Timeline visual: draft → in-review → pending-signature → active → completed. Step yang sudah dilalui: hijau. Aktif: biru pulse. Belum: gray dashed
+**12. `module.tsx`** — Detail assembly + tombol update status
 
-#### Pages: `app/admin/perjalanan/`
+#### Pages: `app/admin/kontrak/`
 **13. `page.tsx`** + **14. `[id]/page.tsx`**
 
 ### Commit Sequence
 ```
-feat(perjalanan): add type definitions and mock data
-feat(perjalanan): add hooks and request layer
-feat(perjalanan): add perjalanan and asuransi tables with tabs
-feat(perjalanan): add detail page with timeline
+feat(kontrak): add type definitions and mock data
+feat(kontrak): add hooks and request layer
+feat(kontrak): add list page with filters
+feat(kontrak): add detail page with status timeline
+feat(kontrak): add create/edit form
+```
+
+---
+
+## Modul 2: Kelola Pembiayaan
+
+### Spec (design doc section 6.16)
+- **Tab Skema:** Card grid skema (Cicilan/Beasiswa/Sponsor) + CRUD
+- **Tab Pengajuan:** Tabel pengajuan peserta + filter status (pending/approved/rejected/disbursed) + pagination
+- **Review Pengajuan:** Detail + approve/reject + catatan
+- **Form Skema:** Nama, Tipe, Deskripsi, Syarat (dynamic), Min/Max Amount, Bunga, Status
+
+### File Yang Harus Dibuat
+
+#### Data Layer: `hooks/admin/pembiayaan/`
+
+**1. `type.d.ts`**
+```typescript
+export type TPembiayaanType = 'cicilan' | 'beasiswa' | 'sponsor';
+
+export type TPembiayaanSkema = {
+  id: string;
+  name: string;
+  type: TPembiayaanType;
+  typeLabel: string;
+  description: string;
+  terms: string[];
+  minAmount: number;
+  maxAmount: number;
+  interestRate: number; // percentage, 0 for beasiswa
+  status: 'active' | 'inactive';
+  createdAt: string;
+};
+
+export type TPembiayaanPengajuan = {
+  id: string;
+  participantId: string;
+  participantName: string;
+  participantEmail: string;
+  skemaId: string;
+  skemaName: string;
+  skemaType: TPembiayaanType;
+  amount: number;
+  status: 'pending' | 'approved' | 'rejected' | 'disbursed';
+  reviewedBy?: string;
+  notes?: string;
+  createdAt: string;
+};
+
+export type TPembiayaanSkemaForm = {
+  name: string;
+  type: TPembiayaanType;
+  description: string;
+  terms: string[];
+  minAmount: number;
+  maxAmount: number;
+  interestRate: number;
+  status: 'active' | 'inactive';
+};
+```
+
+**2. `constant.ts`** — 5 skema (mix cicilan/beasiswa/sponsor) + 12 pengajuan
+**3. `request.ts`** — CRUD skema + list pengajuan + approvePengajuan + rejectPengajuan
+**4. `hook.ts`** — usePembiayaanSkema, usePembiayaanPengajuan, useCreateSkema, useUpdateSkema, useDeleteSkema, useApprovePengajuan, useRejectPengajuan
+**5. `index.ts`**
+
+#### UI Layer: `modules/admin/pembiayaan/`
+
+**6. `components/skema-cards.tsx`** — Card grid skema: nama, tipe (badge), range amount, bunga, status. Tombol Edit/Hapus per card
+**7. `components/skema-form.tsx`** — Form create/edit skema + dynamic terms list
+**8. `components/pengajuan-table.tsx`** — Peserta, Skema, Tipe, Jumlah (format Rp), Status (badge), Tanggal, Aksi (Review)
+**9. `components/pengajuan-review-modal.tsx`** — Modal: info pengajuan + tombol Approve/Reject + textarea catatan
+**10. `module.tsx`** — 2 tab: "Skema Pembiayaan" + "Pengajuan"
+
+#### Pages: `app/admin/pembiayaan/`
+**11. `page.tsx`**
+
+### Commit Sequence
+```
+feat(pembiayaan): add type definitions and mock data
+feat(pembiayaan): add hooks and request layer
+feat(pembiayaan): add skema cards and form
+feat(pembiayaan): add pengajuan table with review modal
+```
+
+---
+
+## Modul 3: Kelola Paket & Pembayaran
+
+### Spec (design doc section 6.17)
+- **CRUD Paket:** Create/edit/delete paket harga (Starter/Basic/Premium/Enterprise)
+- **Card Grid:** Highlight paket popular
+- **Riwayat Pembayaran:** Tabel transaksi peserta + filter + export
+- **Form:** Nama, Harga, Durasi, Deskripsi, Features (dynamic, reorder), Popular toggle, Enterprise toggle, Status
+
+### File Yang Harus Dibuat
+
+#### Data Layer: `hooks/admin/paket/`
+
+**1. `type.d.ts`**
+```typescript
+export type TPaket = {
+  id: string;
+  name: string;
+  price: number;
+  duration: string;
+  description: string;
+  features: string[];
+  isPopular: boolean;
+  isEnterprise: boolean;
+  status: 'active' | 'inactive';
+  subscriberCount: number;
+  createdAt: string;
+};
+
+export type TPaymentHistory = {
+  id: string;
+  participantId: string;
+  participantName: string;
+  participantEmail: string;
+  paketName: string;
+  amount: number;
+  paymentMethod: string;
+  status: 'paid' | 'pending' | 'failed' | 'refunded';
+  paidAt: string;
+};
+
+export type TPaketForm = {
+  name: string;
+  price: number;
+  duration: string;
+  description: string;
+  features: string[];
+  isPopular: boolean;
+  isEnterprise: boolean;
+  status: 'active' | 'inactive';
+};
+
+export type TPaymentFilters = {
+  search?: string;
+  status?: 'paid' | 'pending' | 'failed' | 'refunded';
+  page?: number;
+  limit?: number;
+};
+```
+
+**2. `constant.ts`** — 4 paket (Starter Rp0, Basic Rp299k, Premium Rp599k, Enterprise custom) + 15 payment history
+**3. `request.ts`** — CRUD paket + getPaymentHistory + exportPayments
+**4. `hook.ts`** — usePaket, usePaymentHistory, useCreatePaket, useUpdatePaket, useDeletePaket, useExportPayments
+**5. `index.ts`**
+
+#### UI Layer: `modules/admin/paket/`
+
+**6. `components/paket-cards.tsx`** — Card grid paket: nama, harga (format Rp), durasi, features list, popular ribbon, enterprise badge, subscriber count, tombol Edit/Hapus
+**7. `components/paket-form.tsx`** — Form + dynamic features list (tambah/hapus/reorder) + Popular toggle + Enterprise toggle
+**8. `components/payment-table.tsx`** — Peserta, Paket, Jumlah (Rp), Metode, Status (badge), Tanggal, Aksi. Tombol Export di atas tabel
+**9. `module.tsx`** — 2 tab: "Kelola Paket" + "Riwayat Pembayaran"
+
+#### Pages: `app/admin/paket/`
+**10. `page.tsx`**
+
+### Commit Sequence
+```
+feat(paket): add type definitions and mock data
+feat(paket): add hooks and request layer
+feat(paket): add paket cards with form
+feat(paket): add payment history table with export
 ```
 
 ---
 
 ## Checklist Progress
 
-### Visa & Perizinan
-- [ ] hooks/visa/ (type, constant, request, hook, index)
-- [ ] modules/visa/ (stats, type-table, type-form, application-table, module)
-- [ ] modules/visa/detail/ (info, timeline, module)
-- [ ] app/visa/page.tsx + [id]/page.tsx
+### Kontrak
+- [ ] hooks/kontrak/ (type, constant, request, hook, index)
+- [ ] modules/kontrak/ (filters, table, form, module)
+- [ ] modules/kontrak/detail/ (info, timeline, module)
+- [ ] app/kontrak/page.tsx + [id]/page.tsx
 - [ ] `yarn build` PASS
 
-### Akomodasi
-- [ ] hooks/akomodasi/ (type, constant, request, hook, index)
-- [ ] modules/akomodasi/ (filters, table, form, module)
-- [ ] app/akomodasi/page.tsx
+### Pembiayaan
+- [ ] hooks/pembiayaan/ (type, constant, request, hook, index)
+- [ ] modules/pembiayaan/ (skema-cards, skema-form, pengajuan-table, review-modal, module)
+- [ ] app/pembiayaan/page.tsx
 - [ ] `yarn build` PASS
 
-### Perjalanan & Asuransi
-- [ ] hooks/perjalanan/ (type, constant, request, hook, index)
-- [ ] modules/perjalanan/ (perjalanan-table, asuransi-table, status-modal, module)
-- [ ] modules/perjalanan/detail/ (info, timeline, module)
-- [ ] app/perjalanan/page.tsx + [id]/page.tsx
+### Paket & Pembayaran
+- [ ] hooks/paket/ (type, constant, request, hook, index)
+- [ ] modules/paket/ (paket-cards, paket-form, payment-table, module)
+- [ ] app/paket/page.tsx
 - [ ] `yarn build` PASS

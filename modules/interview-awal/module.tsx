@@ -6,6 +6,8 @@ import {
   useConfirmInterview,
 } from '@/hooks/interview-awal/hook';
 import { TInterview, TInterviewFilters } from '@/hooks/interview-awal/type.d';
+import { BaseLayout } from '@/components';
+import { LayoutFooter } from '@/components/footer/footer-layout';
 import InterviewHero from './components/interview-hero';
 import InterviewFilters from './components/interview-filters';
 import InterviewCard from './components/interview-card';
@@ -33,56 +35,60 @@ export default function InterviewAwalModule() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <InterviewHero interviews={interviews || []} />
+    <BaseLayout>
+      <div className="min-h-screen" style={{ background: '#f5f3ee' }}>
+        <InterviewHero interviews={interviews || []} />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        {/* Filters */}
-        <div className="mb-6">
-          <InterviewFilters filters={filters} onChange={setFilters} />
-        </div>
+        <main className="container mx-auto px-4 py-8 max-w-7xl">
+          <div className="mb-6">
+            <InterviewFilters filters={filters} onChange={setFilters} />
+          </div>
 
-        {/* Content */}
-        {isLoading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {[...Array(4)].map((_, i) => (
-              <InterviewCardSkeleton key={i} />
-            ))}
-          </div>
-        ) : isError ? (
-          <div className="flex flex-col items-center justify-center py-20">
-            <p className="text-gray-500">Gagal memuat data interview.</p>
-            <button
-              onClick={() => refetch()}
-              className="mt-3 rounded-lg bg-blue-600 px-4 py-2 text-sm text-white hover:bg-blue-700"
-            >
-              Coba Lagi
-            </button>
-          </div>
-        ) : !interviews || interviews.length === 0 ? (
-          <EmptyState />
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {interviews.map((iv) => (
-              <InterviewCard
-                key={iv.id}
-                interview={iv}
-                onConfirm={setConfirmTarget}
-              />
-            ))}
-          </div>
+          {isLoading ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {[...Array(4)].map((_, i) => (
+                <InterviewCardSkeleton key={i} />
+              ))}
+            </div>
+          ) : isError ? (
+            <div className="flex flex-col items-center justify-center py-20">
+              <p className="text-gray-500">Gagal memuat data interview.</p>
+              <button
+                onClick={() => refetch()}
+                className="mt-3 rounded-full px-4 py-2 text-sm font-semibold text-white"
+                style={{
+                  background:
+                    'linear-gradient(135deg, #c0392b 0%, #d81b60 100%)',
+                }}
+              >
+                Coba Lagi
+              </button>
+            </div>
+          ) : !interviews || interviews.length === 0 ? (
+            <EmptyState />
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {interviews.map((iv) => (
+                <InterviewCard
+                  key={iv.id}
+                  interview={iv}
+                  onConfirm={setConfirmTarget}
+                />
+              ))}
+            </div>
+          )}
+        </main>
+
+        {confirmTarget && (
+          <ConfirmModal
+            interview={confirmTarget}
+            onConfirm={handleConfirm}
+            onCancel={() => setConfirmTarget(null)}
+            isLoading={confirmMutation.isLoading}
+          />
         )}
-      </main>
-
-      {/* Confirm Modal */}
-      {confirmTarget && (
-        <ConfirmModal
-          interview={confirmTarget}
-          onConfirm={handleConfirm}
-          onCancel={() => setConfirmTarget(null)}
-          isLoading={confirmMutation.isLoading}
-        />
-      )}
-    </div>
+      </div>
+      <LayoutFooter />
+    </BaseLayout>
   );
 }

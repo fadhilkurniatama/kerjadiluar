@@ -1,12 +1,13 @@
-# Assignment: Intern 1 — Kelola Lowongan + Kelola Rekrutmen Mitra
+# Assignment: Intern 2 — Matching & CV + Komunitas + Bantuan Darurat
 
 ## Overview
-Kamu bertanggung jawab membangun 2 modul admin di the admin section (`app/admin/`):
-1. **Kelola Lowongan** — CRUD lowongan kerja Jepang & Korea
-2. **Kelola Rekrutmen Mitra** — CRUD perusahaan mitra rekrutmen
+Kamu bertanggung jawab membangun 3 modul admin di the admin section (`app/admin/`):
+1. **Kelola Matching & CV** — Hasil matching peserta-lowongan, review CV, approve/reject
+2. **Kelola Komunitas** — CRUD grup komunitas + moderasi post
+3. **Kelola Bantuan Darurat** — CRUD kontak darurat + laporan darurat
 
 ## Referensi (Golden Example)
-Sebelum mulai, pelajari modul **Peserta** sebagai contoh pattern yang harus diikuti:
+Pelajari modul **Peserta** sebagai contoh pattern:
 - Data layer: `hooks/admin/peserta/`
 - UI layer: `modules/admin/peserta/`
 - Page layer: `app/admin/peserta/`
@@ -14,358 +15,338 @@ Sebelum mulai, pelajari modul **Peserta** sebagai contoh pattern yang harus diik
 ## Cara Kerja
 1. `yarn dev` — jalankan dev server
 2. Buat file sesuai daftar di bawah
-3. `yarn build` — WAJIB jalankan setiap selesai 1 modul untuk verify tidak ada error
-4. Commit dengan format: `feat(lowongan): deskripsi singkat`
-5. Push ke branch ini: `git push origin intern/1-lowongan-rekrutmen`
+3. `yarn build` — WAJIB jalankan setiap selesai 1 modul untuk verify
+4. Commit: `feat(matching): deskripsi singkat`
+5. Push ke branch ini: `git push origin intern/2-matching-komunitas-darurat`
 
 ## Rules
-- **JANGAN ubah file di luar folder yang di-assign** (jangan ubah sidebar, layout, atau file modul lain)
-- Selalu mock data dulu, real API nanti
-- Setiap mock request pakai `setTimeout(resolve, 500)` untuk simulasi loading
+- **JANGAN ubah file di luar folder yang di-assign**
+- Mock data dulu, real API nanti
+- Setiap mock request pakai `setTimeout(resolve, 500)`
 - Selalu ada loading skeleton (`animate-pulse`) dan error state
-- Gunakan `lucide-react` untuk icons
-- Gunakan Tailwind CSS, JANGAN inline styles
-- Responsive: mobile-first (1 col mobile, 2 tablet, 3-4 desktop)
-- JANGAN commit file `.next/` atau `dist/`
+- Gunakan `lucide-react` untuk icons, Tailwind CSS untuk styling
+- Responsive: mobile-first
+- JANGAN commit `.next/` atau `dist/`
 
 ## Naming Convention
-- Folder: kebab-case (`lowongan`, `rekrutmen`)
-- Component files: kebab-case (`lowongan-table.tsx`)
-- Types: PascalCase prefix T (`TLowongan`, `TRekrutmen`)
-- Hooks: camelCase prefix use (`useLowongan`, `useRekrutmen`)
-- Constants: UPPER_SNAKE_CASE (`MOCK_LOWONGAN`)
-- Commit: `feat(lowongan): add type definitions`
+- Folder: kebab-case (`matching`, `komunitas`, `bantuan-darurat`)
+- Component: kebab-case (`matching-table.tsx`)
+- Types: PascalCase prefix T (`TMatching`, `TKomunitas`)
+- Hooks: camelCase prefix use (`useMatching`)
+- Constants: UPPER_SNAKE_CASE (`MOCK_MATCHING`)
 
 ---
 
-## Modul 1: Kelola Lowongan
+## Modul 1: Kelola Matching & CV
 
-### Spec (dari design doc section 6.4)
-- **CRUD:** Create/edit/delete lowongan kerja Jepang & Korea
-- **List:** Tabel + filter (negara, tipe, status open/closed) + pagination
-- **Detail:** Info lengkap + daftar pelamar per lowongan
-- **Form:** Judul, Perusahaan, Negara, Tipe, Deskripsi, Requirements (dynamic list), Gaji, Deadline, Status
+### Spec (design doc section 6.5)
+- **Hasil Matching:** Tabel hasil matching otomatis peserta-lowongan
+- **Review CV:** Review CV peserta, beri catatan/skor
+- **Override:** Manual assign/reassign peserta ke lowongan
+- **Approve Match:** Approve/reject hasil matching sebelum lanjut ke interview
+
+### Matching Criteria (Semi-otomatis)
+Sistem mencocokkan peserta ke lowongan berdasarkan:
+1. Negara tujuan (Jepang/Korea) — wajib cocok
+2. Bahasa (sertifikat bahasa level) — bobot 30%
+3. Skill/keahlian dari CV vs requirements — bobot 30%
+4. Pengalaman kerja relevan — bobot 20%
+5. Preferensi tipe kontrak — bobot 10%
+6. Range gaji — bobot 10%
+
+Hasil: skor 0-100%. Threshold minimum 60% untuk di-suggest ke admin.
 
 ### File Yang Harus Dibuat
 
-#### Data Layer: `hooks/admin/lowongan/`
+#### Data Layer: `hooks/admin/matching/`
 
 **1. `type.d.ts`**
 ```typescript
-export type TLowongan = {
-  id: string;
-  title: string;
-  company: string;
-  country: 'jp' | 'kr';
-  type: 'full-time' | 'contract';
-  status: 'open' | 'closed';
-  salary: string;
-  description: string;
-  requirements: string[];
-  deadline: string;
-  postedAt: string;
-  applicantCount: number;
-};
-
-export type TLowonganApplicant = {
+export type TMatching = {
   id: string;
   participantId: string;
   participantName: string;
   participantEmail: string;
-  appliedAt: string;
-  status: 'pending' | 'reviewed' | 'accepted' | 'rejected';
-  matchScore?: number;
+  lowonganId: string;
+  lowonganTitle: string;
+  company: string;
+  score: number; // 0-100
+  criteria: {
+    bahasa: number;
+    skill: number;
+    experience: number;
+    contractType: number;
+    salary: number;
+  };
+  status: 'suggested' | 'approved' | 'rejected';
+  reviewedBy?: string;
+  reviewedAt?: string;
 };
 
-export type TLowonganDetail = TLowongan & {
-  applicants: TLowonganApplicant[];
+export type TCVReview = {
+  id: string;
+  participantId: string;
+  participantName: string;
+  cvUrl: string;
+  cvFileName: string;
+  uploadedAt: string;
+  score?: number;
+  notes?: string;
+  status: 'pending' | 'reviewed';
+  reviewedBy?: string;
 };
 
-export type TLowonganFilters = {
+export type TMatchingFilters = {
   search?: string;
-  country?: 'jp' | 'kr';
-  type?: 'full-time' | 'contract';
-  status?: 'open' | 'closed';
+  status?: 'suggested' | 'approved' | 'rejected';
+  minScore?: number;
   page?: number;
   limit?: number;
 };
-
-export type TLowonganForm = {
-  title: string;
-  company: string;
-  country: 'jp' | 'kr';
-  type: 'full-time' | 'contract';
-  description: string;
-  requirements: string[];
-  salary: string;
-  deadline: string;
-  status: 'open' | 'closed';
-};
 ```
 
-**2. `constant.ts`** — Mock data 10 lowongan dengan:
-- Mix negara Jepang & Korea
-- Mix tipe full-time & contract
-- Mix status open & closed
-- Nama perusahaan Jepang/Korea yang realistis
-- Requirements yang relevan (bahasa, skill teknis)
-- Gaji dalam format "¥250,000/bulan" atau "₩2,500,000/bulan"
-- 3-5 applicants per lowongan
+**2. `constant.ts`** — Mock data:
+- 15 matching results (mix status, scores 45-95%)
+- 10 CV reviews (mix pending/reviewed)
 
 **3. `request.ts`** — Functions:
 ```typescript
-export async function getLowongan(filters?: TLowonganFilters): Promise<PaginatedResponse<TLowongan>>
-export async function getLowonganById(id: string): Promise<TLowonganDetail>
-export async function createLowongan(data: TLowonganForm): Promise<TLowongan>
-export async function updateLowongan(id: string, data: TLowonganForm): Promise<TLowongan>
-export async function deleteLowongan(id: string): Promise<void>
-```
-Semua return mock data dengan `setTimeout 500ms`. Import `PaginatedResponse` dari `../../types/common`.
-
-**4. `hook.ts`** — Hooks:
-```typescript
-export function useLowongan(filters?: TLowonganFilters) // useQuery
-export function useLowonganDetail(id: string) // useQuery
-export function useCreateLowongan() // useMutation + invalidate
-export function useUpdateLowongan() // useMutation + invalidate
-export function useDeleteLowongan() // useMutation + invalidate
+export async function getMatchingResults(filters?: TMatchingFilters): Promise<PaginatedResponse<TMatching>>
+export async function getCVReviews(): Promise<TCVReview[]>
+export async function approveMatch(id: string): Promise<void>
+export async function rejectMatch(id: string, reason: string): Promise<void>
+export async function reviewCV(id: string, score: number, notes: string): Promise<void>
+export async function overrideMatch(participantId: string, lowonganId: string): Promise<void>
 ```
 
-**5. `index.ts`** — Barrel export semua
+**4. `hook.ts`** — `useMatchingResults`, `useCVReviews`, `useApproveMatch`, `useRejectMatch`, `useReviewCV`, `useOverrideMatch`
 
-#### UI Layer: `modules/admin/lowongan/`
+**5. `index.ts`** — Barrel export
 
-**6. `components/lowongan-filters.tsx`**
-- Search input (placeholder: "Cari judul atau perusahaan...")
-- Filter: Negara (Jepang/Korea), Tipe (Full-time/Contract), Status (Open/Closed)
-- Tombol reset filters
+#### UI Layer: `modules/admin/matching/`
 
-**7. `components/lowongan-table.tsx`**
-- Kolom: Judul, Perusahaan, Negara (flag+nama), Tipe (badge), Gaji, Deadline, Status (badge hijau open/merah closed), Pelamar (count), Aksi (Lihat/Edit/Hapus)
-- Pagination: showing X-Y of Z, prev/next
-- Klik Lihat → router.push ke `/lowongan/[id]`
+**6. `components/matching-filters.tsx`** — Search, filter status, minimum score slider
 
-**8. `components/lowongan-form.tsx`**
-- Form create/edit dengan React Hook Form + Zod validation
-- Fields: Judul (text), Perusahaan (text), Negara (select), Tipe (select), Deskripsi (textarea), Requirements (dynamic list — bisa tambah/hapus item), Gaji (text), Deadline (date), Status (select)
-- Tombol Simpan + Batal
-- Mode: create (kosong) dan edit (prefilled)
+**7. `components/matching-table.tsx`**
+- Kolom: Peserta, Lowongan, Perusahaan, Skor (progress bar berwarna: hijau >80, kuning 60-80, merah <60), Status (badge), Aksi (Approve/Reject)
+- Klik row → detail dengan breakdown criteria
 
-**9. `module.tsx`** — List page assembly:
-- Heading "Kelola Lowongan" + tombol "Tambah Lowongan" (buka form)
-- LowonganFilters
-- LowonganTable
-- Loading skeleton + error state
-- Modal form untuk create/edit
+**8. `components/cv-review-table.tsx`**
+- Kolom: Peserta, File CV (link download), Tanggal Upload, Skor, Status, Aksi (Review)
+- Modal review: preview CV link, input skor (1-100), textarea catatan
 
-#### Detail Page: `modules/admin/lowongan/detail/`
+**9. `components/matching-override.tsx`**
+- Modal untuk manual assign: searchable dropdown peserta + searchable dropdown lowongan
+- Tombol Assign
 
-**10. `components/lowongan-info.tsx`**
-- Card info lengkap: judul, perusahaan, negara, tipe, gaji, deadline, status
-- Deskripsi lengkap
-- Requirements list (bullet points)
+**10. `module.tsx`** — 2 tab: "Hasil Matching" + "Review CV"
 
-**11. `components/lowongan-applicants.tsx`**
-- Tabel pelamar: Nama, Email, Tanggal Lamar, Status (badge), Match Score (jika ada), Aksi
-- Filter status applicant
-
-**12. `module.tsx`** — Detail page assembly:
-- Breadcrumb: Lowongan > [judul]
-- LowonganInfo
-- LowonganApplicants
-- Tombol Edit + Hapus
-
-#### Page Layer: `app/admin/lowongan/`
-
-**13. `page.tsx`**
-```typescript
-import LowonganModule from '@/modules/admin/lowongan/module';
-import BaseLayout from '@/modules/admin/base/BaseLayout';
-
-export default function LowonganPage() {
-  return (
-    <BaseLayout>
-      <LowonganModule />
-    </BaseLayout>
-  );
-}
-```
-
-**14. `[id]/page.tsx`**
-```typescript
-import LowonganDetailModule from '@/modules/admin/lowongan/detail/module';
-import BaseLayout from '@/modules/admin/base/BaseLayout';
-
-export default function LowonganDetailPage({ params }: { params: { id: string } }) {
-  return (
-    <BaseLayout>
-      <LowonganDetailModule id={params.id} />
-    </BaseLayout>
-  );
-}
-```
+#### Pages: `app/admin/matching/`
+**11. `page.tsx`**
 
 ### Commit Sequence
 ```
-feat(lowongan): add type definitions and mock data
-feat(lowongan): add hooks and request layer
-feat(lowongan): add list page with filters and pagination
-feat(lowongan): add detail page with applicant list
-feat(lowongan): add create/edit form
+feat(matching): add type definitions and mock data
+feat(matching): add hooks and request layer
+feat(matching): add matching table with filters and scoring
+feat(matching): add CV review table and override modal
 ```
 
 ---
 
-## Modul 2: Kelola Rekrutmen Mitra
+## Modul 2: Kelola Komunitas
 
-### Spec (dari design doc section 6.6)
-- **CRUD:** Create/edit/delete data perusahaan mitra
-- **List:** Tabel + filter (negara, industri, status active/closed) + pagination
-- **Detail:** Info perusahaan + posisi tersedia + peserta yang di-assign
-- **Form:** Nama, Negara, Industri, Posisi, Gaji, Durasi Kontrak, Requirements (dynamic), Benefits (dynamic), Status
+### Spec (design doc section 6.18)
+- **CRUD Komunitas:** Create/edit/delete grup (Komunitas Jepang, Korea, Alumni)
+- **Moderasi Post:** Hide/flag/delete post + filter status
+- **Detail:** Info komunitas + feed posts + aksi moderasi
 
 ### File Yang Harus Dibuat
 
-#### Data Layer: `hooks/admin/rekrutmen/`
+#### Data Layer: `hooks/admin/komunitas/`
 
 **1. `type.d.ts`**
 ```typescript
-export type TRekrutmen = {
+export type TKomunitas = {
   id: string;
   name: string;
-  country: 'jp' | 'kr';
-  industry: string;
-  positions: TRekrutmenPosition[];
-  status: 'active' | 'closed';
-  contactPerson: string;
-  contactEmail: string;
+  country: 'jp' | 'kr' | 'all';
+  description: string;
+  memberCount: number;
+  postCount: number;
+  status: 'active' | 'inactive';
   createdAt: string;
 };
 
-export type TRekrutmenPosition = {
+export type TPost = {
   id: string;
-  title: string;
-  salary: string;
-  contractDuration: string;
-  requirements: string[];
-  benefits: string[];
-  availableSlots: number;
-  filledSlots: number;
+  komunitasId: string;
+  authorId: string;
+  authorName: string;
+  authorAvatar?: string;
+  content: string;
+  likesCount: number;
+  commentsCount: number;
+  status: 'published' | 'hidden' | 'flagged';
+  createdAt: string;
 };
 
-export type TRekrutmenDetail = TRekrutmen & {
-  assignedParticipants: {
-    id: string;
-    name: string;
-    email: string;
-    position: string;
-    status: 'assigned' | 'interviewing' | 'accepted' | 'rejected';
-  }[];
+export type TKomunitasDetail = TKomunitas & {
+  posts: TPost[];
 };
 
-export type TRekrutmenFilters = {
+export type TKomunitasFilters = {
   search?: string;
-  country?: 'jp' | 'kr';
-  industry?: string;
-  status?: 'active' | 'closed';
+  status?: 'active' | 'inactive';
   page?: number;
   limit?: number;
 };
 
-export type TRekrutmenForm = {
+export type TKomunitasForm = {
   name: string;
-  country: 'jp' | 'kr';
-  industry: string;
-  contactPerson: string;
-  contactEmail: string;
-  positions: Omit<TRekrutmenPosition, 'id' | 'filledSlots'>[];
-  status: 'active' | 'closed';
+  country: 'jp' | 'kr' | 'all';
+  description: string;
+  status: 'active' | 'inactive';
 };
 ```
 
-**2. `constant.ts`** — Mock data 8 perusahaan mitra dengan:
-- Mix Jepang & Korea
-- Industri: Manufacturing, IT, Healthcare, Hospitality, Construction, Agriculture
-- 2-4 posisi per perusahaan
-- Requirements dan benefits yang realistis
+**2. `constant.ts`** — 5 komunitas + 20 posts (mix status)
 
-**3. `request.ts`** — Functions:
-```typescript
-export async function getRekrutmen(filters?: TRekrutmenFilters): Promise<PaginatedResponse<TRekrutmen>>
-export async function getRekrutmenById(id: string): Promise<TRekrutmenDetail>
-export async function createRekrutmen(data: TRekrutmenForm): Promise<TRekrutmen>
-export async function updateRekrutmen(id: string, data: TRekrutmenForm): Promise<TRekrutmen>
-export async function deleteRekrutmen(id: string): Promise<void>
-```
+**3-5. `request.ts`, `hook.ts`, `index.ts`** — CRUD komunitas + moderasi post (hidePost, flagPost, deletePost)
 
-**4. `hook.ts`** — Hooks: `useRekrutmen`, `useRekrutmenDetail`, `useCreateRekrutmen`, `useUpdateRekrutmen`, `useDeleteRekrutmen`
+#### UI Layer: `modules/admin/komunitas/`
 
-**5. `index.ts`** — Barrel export
+**6. `components/komunitas-table.tsx`** — Nama, Negara, Members, Posts, Status, Aksi
+**7. `components/komunitas-form.tsx`** — Form create/edit
+**8. `module.tsx`** — List page
 
-#### UI Layer: `modules/admin/rekrutmen/`
+#### Detail: `modules/admin/komunitas/detail/`
+**9. `components/komunitas-info.tsx`** — Info komunitas
+**10. `components/post-feed.tsx`** — Feed posts + tombol moderasi (Hide/Flag/Delete) per post
+**11. `module.tsx`** — Detail assembly
 
-**6. `components/rekrutmen-filters.tsx`**
-- Search, filter: Negara, Industri, Status
-- Reset
-
-**7. `components/rekrutmen-table.tsx`**
-- Kolom: Nama Perusahaan, Negara, Industri, Jumlah Posisi, Status, Aksi
-- Pagination
-
-**8. `components/rekrutmen-form.tsx`**
-- Form dengan dynamic positions list (tambah/hapus posisi)
-- Per posisi: Judul, Gaji, Durasi, Requirements (dynamic), Benefits (dynamic), Available Slots
-
-**9. `module.tsx`** — List page assembly
-
-#### Detail: `modules/admin/rekrutmen/detail/`
-
-**10. `components/rekrutmen-info.tsx`** — Info perusahaan
-**11. `components/rekrutmen-positions.tsx`** — Card grid posisi tersedia
-**12. `components/rekrutmen-participants.tsx`** — Tabel peserta yang di-assign
-**13. `module.tsx`** — Detail assembly
-
-#### Pages: `app/admin/rekrutmen/`
-**14. `page.tsx`** + **15. `[id]/page.tsx`**
+#### Pages: `app/admin/komunitas/`
+**12. `page.tsx`** + **13. `[id]/page.tsx`**
 
 ### Commit Sequence
 ```
-feat(rekrutmen): add type definitions and mock data
-feat(rekrutmen): add hooks and request layer
-feat(rekrutmen): add list page with filters and pagination
-feat(rekrutmen): add detail page with positions and participants
-feat(rekrutmen): add create/edit form
+feat(komunitas): add type definitions and mock data
+feat(komunitas): add hooks and request layer
+feat(komunitas): add list page with filters
+feat(komunitas): add detail page with post moderation
+feat(komunitas): add create/edit form
+```
+
+---
+
+## Modul 3: Kelola Bantuan Darurat
+
+### Spec (design doc section 6.19)
+- **Tab Kontak Darurat:** CRUD kontak per jenis (Medis, Hukum, Kecelakaan, Kehilangan Dokumen, Kekerasan) + badge 24/7
+- **Tab Laporan Darurat:** Tabel laporan + filter status (reported/in-progress/resolved)
+- **Detail Laporan:** Info lengkap + update status + catatan penanganan
+
+### File Yang Harus Dibuat
+
+#### Data Layer: `hooks/admin/bantuan-darurat/`
+
+**1. `type.d.ts`**
+```typescript
+export type TEmergencyContactType = 'medis' | 'hukum' | 'kecelakaan' | 'kehilangan-dokumen' | 'kekerasan';
+
+export type TEmergencyContact = {
+  id: string;
+  type: TEmergencyContactType;
+  name: string;
+  phone: string;
+  whatsapp: string;
+  is24h: boolean;
+  country: 'jp' | 'kr' | 'all';
+  description: string;
+  status: 'active' | 'inactive';
+};
+
+export type TEmergencyReport = {
+  id: string;
+  participantId: string;
+  participantName: string;
+  type: TEmergencyContactType;
+  description: string;
+  status: 'reported' | 'in-progress' | 'resolved';
+  reportedAt: string;
+  handledBy?: string;
+  handlingNotes?: string;
+  resolvedAt?: string;
+};
+
+export type TEmergencyContactForm = {
+  type: TEmergencyContactType;
+  name: string;
+  phone: string;
+  whatsapp: string;
+  is24h: boolean;
+  country: 'jp' | 'kr' | 'all';
+  description: string;
+  status: 'active' | 'inactive';
+};
+```
+
+**2. `constant.ts`** — 10 kontak darurat + 8 laporan (mix status)
+
+**3-5. `request.ts`, `hook.ts`, `index.ts`** — CRUD kontak + update laporan status
+
+#### UI Layer: `modules/admin/bantuan-darurat/`
+
+**6. `components/contact-table.tsx`** — Jenis (badge warna), Nama, Telepon, WhatsApp, 24/7 (badge), Negara, Aksi
+**7. `components/contact-form.tsx`** — Form create/edit kontak
+**8. `components/report-table.tsx`** — Peserta, Jenis, Deskripsi, Status (badge), Tanggal, Aksi
+**9. `module.tsx`** — 2 tab: "Kontak Darurat" + "Laporan Darurat"
+
+#### Detail Laporan: `modules/admin/bantuan-darurat/detail/`
+**10. `components/report-detail.tsx`** — Info lengkap + form update status + textarea catatan
+**11. `module.tsx`** — Detail assembly
+
+#### Pages: `app/admin/bantuan-darurat/`
+**12. `page.tsx`** + **13. `[id]/page.tsx`** (untuk detail laporan)
+
+### Commit Sequence
+```
+feat(bantuan-darurat): add type definitions and mock data
+feat(bantuan-darurat): add hooks and request layer
+feat(bantuan-darurat): add contact management with form
+feat(bantuan-darurat): add report table and detail page
 ```
 
 ---
 
 ## Checklist Progress
 
-### Lowongan
+### Matching & CV
 - [ ] type.d.ts
-- [ ] constant.ts (mock data)
-- [ ] request.ts
-- [ ] hook.ts + index.ts
-- [ ] lowongan-filters.tsx
-- [ ] lowongan-table.tsx
-- [ ] lowongan-form.tsx
-- [ ] module.tsx (list)
-- [ ] detail/components/lowongan-info.tsx
-- [ ] detail/components/lowongan-applicants.tsx
-- [ ] detail/module.tsx
-- [ ] app/lowongan/page.tsx + [id]/page.tsx
+- [ ] constant.ts
+- [ ] request.ts + hook.ts + index.ts
+- [ ] matching-filters.tsx
+- [ ] matching-table.tsx
+- [ ] cv-review-table.tsx
+- [ ] matching-override.tsx
+- [ ] module.tsx (2 tab)
+- [ ] app/matching/page.tsx
 - [ ] `yarn build` PASS
 
-### Rekrutmen
-- [ ] type.d.ts
-- [ ] constant.ts (mock data)
-- [ ] request.ts
-- [ ] hook.ts + index.ts
-- [ ] rekrutmen-filters.tsx
-- [ ] rekrutmen-table.tsx
-- [ ] rekrutmen-form.tsx
-- [ ] module.tsx (list)
-- [ ] detail/components (info, positions, participants)
-- [ ] detail/module.tsx
-- [ ] app/rekrutmen/page.tsx + [id]/page.tsx
+### Komunitas
+- [ ] type.d.ts + constant.ts
+- [ ] request.ts + hook.ts + index.ts
+- [ ] komunitas-table.tsx + komunitas-form.tsx
+- [ ] module.tsx
+- [ ] detail/ (info, post-feed, module)
+- [ ] app/komunitas/page.tsx + [id]/page.tsx
+- [ ] `yarn build` PASS
+
+### Bantuan Darurat
+- [ ] type.d.ts + constant.ts
+- [ ] request.ts + hook.ts + index.ts
+- [ ] contact-table.tsx + contact-form.tsx + report-table.tsx
+- [ ] module.tsx (2 tab)
+- [ ] detail/ (report-detail, module)
+- [ ] app/bantuan-darurat/page.tsx + [id]/page.tsx
 - [ ] `yarn build` PASS

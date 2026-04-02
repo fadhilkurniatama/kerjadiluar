@@ -1,29 +1,44 @@
 'use client';
 
-import React from 'react';
-import { PageHeader } from '@/components/admin/shared/PageHeader';
-import { EmptyState } from '@/components/admin/shared/EmptyState';
-import { LayoutPanelLeft } from 'lucide-react';
+import { useState } from 'react';
+import AkomodasiTable from './components/akomodasi-table';
+import AkomodasiForm from './components/akomodasi-form';
+import { TAkomodasi } from '@/hooks/admin/akomodasi';
 
-const AkomodasiModule = () => {
+export default function AkomodasiModule() {
+  const [showForm, setShowForm] = useState(false);
+  const [editingItem, setEditingItem] = useState<TAkomodasi | undefined>();
+
+  const handleEdit = (item: TAkomodasi) => {
+    setEditingItem(item);
+    setShowForm(true);
+  };
+
+  const handleCreate = () => {
+    setEditingItem(undefined);
+    setShowForm(true);
+  };
+
+  const handleCloseForm = () => {
+    setShowForm(false);
+    setEditingItem(undefined);
+  };
+
   return (
-    <section className="w-full">
-      <PageHeader 
-        title="Akomodasi" 
-        breadcrumbs={[
-          { label: 'Admin', href: '/admin/dashboard' },
-          { label: 'Akomodasi' }
-        ]} 
-      />
-      
-      <EmptyState 
-        title="Halaman Akomodasi Segera Hadir" 
-        description="Halaman ini sedang dalam proses pengembangan oleh tim magang."
-        icon={LayoutPanelLeft}
-        suggestedComponents={['Card', 'Table', 'Button', 'Input', 'Badge']}
-      />
-    </section>
-  );
-};
+    <div className="space-y-6">
+      <div className="flex justify-between items-center">
+        <h1 className="text-2xl font-bold text-gray-900">Kelola Akomodasi</h1>
+      </div>
 
-export default AkomodasiModule;
+      <AkomodasiTable onEdit={handleEdit} onCreate={handleCreate} />
+
+      {showForm && (
+        <AkomodasiForm
+          akomodasi={editingItem}
+          onClose={handleCloseForm}
+          onSuccess={() => {}}
+        />
+      )}
+    </div>
+  );
+}

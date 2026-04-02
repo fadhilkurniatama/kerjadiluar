@@ -1,7 +1,5 @@
-'use client';
-
 import RekrutmenModule from '@/modules/admin/rekrutmen/module';
 
-export default function rekrutmenPage() {
+export default function RekrutmenPage() {
   return <RekrutmenModule />;
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { Calendar, CheckCircle, Clock, Award } from 'lucide-react';
+import { Calendar, CheckCircle, Clock, Award, Mic } from 'lucide-react';
 import { TInterview } from '@/hooks/interview-awal/type.d';
 
 type Props = { interviews: TInterview[] };
@@ -17,46 +17,74 @@ export default function InterviewHero({ interviews }: Props) {
     {
       label: 'Total Interview',
       value: total,
-      icon: Calendar,
-      color: 'bg-white/20',
+      icon: <Calendar className="w-8 h-8 text-blue-400" />,
     },
-    { label: 'Upcoming', value: upcoming, icon: Clock, color: 'bg-white/20' },
+    {
+      label: 'Upcoming',
+      value: upcoming,
+      icon: <Clock className="w-8 h-8 text-yellow-400" />,
+    },
     {
       label: 'Selesai',
       value: completed,
-      icon: CheckCircle,
-      color: 'bg-white/20',
+      icon: <CheckCircle className="w-8 h-8 text-green-400" />,
     },
-    { label: 'Lulus', value: passed, icon: Award, color: 'bg-white/20' },
+    {
+      label: 'Lulus',
+      value: passed,
+      icon: <Award className="w-8 h-8 text-orange-400" />,
+    },
   ];
 
   return (
-    <section className="bg-gradient-to-r from-blue-600 to-indigo-700 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-8">
-          <h1 className="text-3xl md:text-4xl font-bold text-white mb-3">
+    <div
+      className="relative overflow-hidden bg-cover bg-center"
+      style={{
+        backgroundImage:
+          'url(/images/kerjadiluar/landingPage/invitation/poster-1.png)',
+      }}
+    >
+      <div className="absolute inset-0 bg-black/40" />
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            'linear-gradient(135deg, rgba(192,57,43,0.4) 0%, rgba(231,76,60,0.2) 40%, rgba(216,27,96,0.3) 100%)',
+        }}
+      />
+      <div className="relative container mx-auto px-4 py-16 md:py-24 max-w-7xl">
+        <div className="max-w-3xl">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full text-sm font-semibold border border-white/40 bg-white/10 backdrop-blur-sm text-white">
+            <Mic className="w-4 h-4" /> Interview Kerja Luar Negeri
+          </div>
+          <h1 className="text-3xl md:text-[44px] md:leading-[54px] font-bold uppercase text-white mb-6 drop-shadow-md">
+            Jadwal & Hasil <br />
             Interview Awal
           </h1>
-          <p className="text-blue-100 text-base md:text-lg max-w-2xl mx-auto">
+          <p className="text-base md:text-[22px] md:leading-[32px] text-white/80 max-w-2xl font-bold mb-12 drop-shadow-md">
             Pantau jadwal interview, konfirmasi kehadiran, dan lihat hasil
             interview kamu di sini.
           </p>
-        </div>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {stats.map(({ label, value, icon: Icon, color }) => (
-            <div
-              key={label}
-              className={`${color} backdrop-blur-sm rounded-xl p-4 text-center border border-white/20`}
-            >
-              <div className="flex justify-center mb-2">
-                <Icon className="h-6 w-6 text-white" />
+          <div className="flex flex-wrap lg:flex-nowrap gap-4">
+            {stats.map((stat, idx) => (
+              <div
+                key={idx}
+                className="flex-1 min-w-[160px] flex items-center gap-4 bg-black/20 backdrop-blur-md border border-white/20 hover:bg-black/30 transition-colors rounded-[24px] px-6 py-4 shadow-xl"
+              >
+                <div className="flex-shrink-0">{stat.icon}</div>
+                <div className="flex flex-col">
+                  <span className="text-white font-black text-xl leading-none mb-1">
+                    {stat.value}
+                  </span>
+                  <span className="text-white/80 text-[10px] sm:text-[11px] font-semibold leading-none tracking-widest uppercase">
+                    {stat.label}
+                  </span>
+                </div>
               </div>
-              <p className="text-2xl font-bold text-white">{value}</p>
-              <p className="text-blue-100 text-sm">{label}</p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

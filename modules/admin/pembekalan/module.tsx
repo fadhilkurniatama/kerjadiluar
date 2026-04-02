@@ -154,7 +154,7 @@ const PembekalanModule = () => {
           pembekalan={editingPembekalan}
           onSubmit={handleSubmit}
           onCancel={handleCancel}
-          isLoading={createMutation.isPending || updateMutation.isPending}
+          isLoading={createMutation.isLoading || updateMutation.isLoading}
         />
       )}
 
@@ -164,7 +164,7 @@ const PembekalanModule = () => {
         message="Apakah Anda yakin ingin menghapus pembekalan ini? Semua data terkait akan hilang dan tidak dapat dikembalikan."
         onConfirm={confirmDelete}
         onCancel={cancelDelete}
-        isLoading={deleteMutation.isPending}
+        isLoading={deleteMutation.isLoading}
       />
     </div>
   );

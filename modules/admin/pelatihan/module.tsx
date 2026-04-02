@@ -150,7 +150,7 @@ const PelatihanModule = () => {
           pelatihan={editingPelatihan}
           onSubmit={handleSubmit}
           onCancel={handleCancel}
-          isLoading={createMutation.isPending || updateMutation.isPending}
+          isLoading={createMutation.isLoading || updateMutation.isLoading}
         />
       )}
     </div>

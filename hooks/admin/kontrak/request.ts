@@ -60,6 +60,7 @@ export async function createKontrak(data: TKontrakForm): Promise<TKontrak> {
       const newKontrak: TKontrak = {
         ...data,
         id: `k-${Date.now()}`,
+        participantName: `Peserta ${data.participantId}`,
         typeLabel:
           data.type === 'program' ? 'Kontrak Program' : 'Kontrak Kerja LN',
         createdAt: new Date().toISOString(),

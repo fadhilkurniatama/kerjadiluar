@@ -1,10 +1,10 @@
 'use client';
 
-import { useMatches } from '@/hooks/matching';
 import { Target, TrendingUp, CheckCircle } from 'lucide-react';
+import { useMatches } from '@/hooks/matching';
 
 export default function MatchingHero() {
-  const { data: matches, isLoading } = useMatches();
+  const { data: matches } = useMatches();
 
   const totalMatches = matches?.length || 0;
   const matchedCount = matches?.filter((m) => m.status === 'matched').length || 0;
@@ -13,25 +13,11 @@ export default function MatchingHero() {
       ? Math.round(matches.reduce((sum, m) => sum + m.matchScore, 0) / matches.length)
       : 0;
 
-  if (isLoading) {
-    return (
-      <div className="bg-gradient-to-r from-blue-600 to-blue-800 rounded-lg p-8 text-white mb-8">
-        <div className="animate-pulse space-y-4">
-          <div className="h-8 bg-blue-500 rounded w-1/3"></div>
-          <div className="h-4 bg-blue-500 rounded w-1/2"></div>
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div className="bg-gradient-to-r from-blue-600 to-blue-800 rounded-lg p-8 text-white mb-8">
-      <div className="flex items-center gap-3 mb-4">
-        <Target className="w-8 h-8" />
-        <h1 className="text-3xl font-bold">Matching Dashboard</h1>
-      </div>
+    <div className="bg-gradient-to-r from-blue-600 to-blue-800 rounded-lg p-8 mb-8 text-white">
+      <h1 className="text-3xl font-bold mb-2">Matching Dashboard</h1>
       <p className="text-blue-100 mb-6">
-        Temukan lowongan yang paling cocok dengan profil dan keahlian Anda
+        Temukan lowongan yang paling cocok dengan profil Anda
       </p>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

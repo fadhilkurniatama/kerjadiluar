@@ -9,17 +9,13 @@ export default function EmptyState() {
         </div>
       </div>
       <h3 className="text-xl font-semibold text-gray-900 mb-2">Belum Ada Match</h3>
-      <p className="text-gray-600 mb-6">
-        Sistem belum menemukan lowongan yang cocok dengan profil Anda.
-        <br />
-        Lengkapi profil Anda atau coba apply ke lowongan yang tersedia.
+      <p className="text-gray-600 mb-6 max-w-md mx-auto">
+        Saat ini belum ada lowongan yang cocok dengan profil Anda. Lengkapi profil Anda atau coba
+        ubah filter pencarian.
       </p>
-      <a
-        href="/lowongan-diluar"
-        className="inline-flex items-center px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-      >
-        Lihat Lowongan
-      </a>
+      <button className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+        Lengkapi Profil
+      </button>
     </div>
   );
 }

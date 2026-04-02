@@ -3,9 +3,15 @@ import MatchingDetailModule from '@/modules/matching/detail/module';
 
 export const metadata: Metadata = {
   title: 'Detail Match | Kerjadiluar',
-  description: 'Detail lowongan yang cocok dengan profil Anda',
+  description: 'Detail informasi matching lowongan',
 };
 
-export default function MatchingDetailPage({ params }: { params: { id: string } }) {
+interface MatchingDetailPageProps {
+  params: {
+    id: string;
+  };
+}
+
+export default function MatchingDetailPage({ params }: MatchingDetailPageProps) {
   return <MatchingDetailModule id={params.id} />;
 }

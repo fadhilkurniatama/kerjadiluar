@@ -1,18 +1,18 @@
 import { useQuery } from '@tanstack/react-query';
-import { getMatches, getMatchById } from './request';
 import { TMatchFilters } from './type';
+import { getMatches, getMatchById } from './request';
 
-export const useMatches = (filters?: TMatchFilters) => {
+export function useMatches(filters?: TMatchFilters) {
   return useQuery({
     queryKey: ['matches', filters],
     queryFn: () => getMatches(filters),
   });
-};
+}
 
-export const useMatchDetail = (id: string) => {
+export function useMatchDetail(id: string) {
   return useQuery({
     queryKey: ['match', id],
     queryFn: () => getMatchById(id),
     enabled: !!id,
   });
-};
+}

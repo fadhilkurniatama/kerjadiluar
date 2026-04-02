@@ -6,38 +6,28 @@ export async function getMatches(filters?: TMatchFilters): Promise<TMatch[]> {
     setTimeout(() => {
       let filtered = [...MOCK_MATCHES];
 
-      // Apply search filter
+      // Filter by search
       if (filters?.search) {
-        const search = filters.search.toLowerCase();
+        const searchLower = filters.search.toLowerCase();
         filtered = filtered.filter(
           (match) =>
-            match.lowonganTitle.toLowerCase().includes(search) ||
-            match.company.toLowerCase().includes(search) ||
-            match.position.toLowerCase().includes(search)
+            match.lowonganTitle.toLowerCase().includes(searchLower) ||
+            match.company.toLowerCase().includes(searchLower) ||
+            match.position.toLowerCase().includes(searchLower)
         );
       }
 
-      // Apply status filter
+      // Filter by status
       if (filters?.status) {
         filtered = filtered.filter((match) => match.status === filters.status);
       }
 
-      // Apply country filter
+      // Filter by country
       if (filters?.country) {
         filtered = filtered.filter((match) => match.country === filters.country);
       }
 
-      // Sort by match score descending
-      filtered.sort((a, b) => b.matchScore - a.matchScore);
-
-      // Apply pagination
-      const page = filters?.page || 1;
-      const limit = filters?.limit || 10;
-      const start = (page - 1) * limit;
-      const end = start + limit;
-      const paginated = filtered.slice(start, end);
-
-      resolve(paginated);
+      resolve(filtered);
     }, 500);
   });
 }

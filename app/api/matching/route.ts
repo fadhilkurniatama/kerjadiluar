@@ -27,8 +27,5 @@ export async function GET(request: NextRequest) {
     filtered = filtered.filter((match) => match.country === country);
   }
 
-  // Sort by match score descending
-  filtered.sort((a, b) => b.matchScore - a.matchScore);
-
   return NextResponse.json(filtered);
 }

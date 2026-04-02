@@ -1,7 +1,12 @@
 'use client';
 
-import Tes_sertifikasiModule from '@/modules/admin/tes-sertifikasi/module';
+import TesSertifikasiModule from '@/modules/admin/tes-sertifikasi/module';
+import BaseLayout from '@/modules/admin/base/BaseLayout';
 
-export default function tes_sertifikasiPage() {
-  return <Tes_sertifikasiModule />;
+export default function TesSertifikasiPage() {
+  return (
+    <BaseLayout>
+      <TesSertifikasiModule />
+    </BaseLayout>
+  );
 }

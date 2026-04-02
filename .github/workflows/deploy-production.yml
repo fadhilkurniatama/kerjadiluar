@@ -58,20 +58,20 @@ jobs:
           node-version: '20'
           cache: 'yarn'
 
-      - name: Cache Nx
+      - name: Cache Next.js
         uses: actions/cache@v4
         with:
-          path: .nx/cache
-          key: nx-${{ runner.os }}-${{ hashFiles('yarn.lock') }}-${{ github.sha }}
+          path: .next/cache
+          key: nextjs-${{ runner.os }}-${{ hashFiles('yarn.lock') }}-${{ github.sha }}
           restore-keys: |
-            nx-${{ runner.os }}-${{ hashFiles('yarn.lock') }}-
-            nx-${{ runner.os }}-
+            nextjs-${{ runner.os }}-${{ hashFiles('yarn.lock') }}-
+            nextjs-${{ runner.os }}-
 
       - name: Install dependencies
         run: yarn install --frozen-lockfile
 
-      - name: Build app with Nx
-        run: yarn nx build kg --configuration=production
+      - name: Build application
+        run: yarn build
         env:
           NEXT_PUBLIC_API_URL: ${{ secrets.NEXT_PUBLIC_API_URL }}
           NEXT_PUBLIC_API_URL_PRODUCTION: ${{ secrets.NEXT_PUBLIC_API_URL_PRODUCTION }}
@@ -80,23 +80,16 @@ jobs:
 
       - name: Verify build output
         run: |
-          echo "Checking dist folder..."
-          ls -la dist/
-          ls -la dist/apps/
-          ls -la dist/apps/kg/
+          echo "Checking .next folder..."
+          ls -la .next/
           echo "Build output verified!"
 
       - name: Cleanup before Docker build
         run: |
           echo "=== Disk before cleanup ==="
           df -h
-          # Remove dev dependencies and caches (keep only what Docker needs)
           rm -rf node_modules/.cache
-          rm -rf .nx/cache
           rm -rf .next/cache
-          # Remove source files not needed for Docker (dist is already built)
-          rm -rf apps/*/src
-          rm -rf libs/*/src
           echo "=== Disk after cleanup ==="
           df -h
 

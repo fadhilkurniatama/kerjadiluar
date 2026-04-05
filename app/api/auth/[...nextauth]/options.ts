@@ -1,27 +1,7 @@
 import { NextAuthOptions } from 'next-auth';
 import CredentialsProvider from 'next-auth/providers/credentials';
-
-// Mock accounts for development (no backend needed)
-const MOCK_USERS = [
-  {
-    email: 'admin@kerjadiluar.id',
-    password: 'admin123',
-    name: 'Admin Kerjadiluar',
-    role: 'superadmin',
-  },
-  {
-    email: 'staff@kerjadiluar.id',
-    password: 'staff123',
-    name: 'Staff Admin',
-    role: 'admin',
-  },
-  {
-    email: 'user@kerjadiluar.id',
-    password: 'user123',
-    name: 'Peserta Demo',
-    role: 'user',
-  },
-];
+import bcrypt from 'bcryptjs';
+import { prisma } from '@/lib/prisma';
 
 export const authOptions: NextAuthOptions = {
   pages: {
@@ -46,17 +26,23 @@ export const authOptions: NextAuthOptions = {
           throw new Error('Email dan password harus diisi');
         }
 
-        const user = MOCK_USERS.find(
-          (u) => u.email === email && u.password === password
-        );
+        const user = await prisma.user.findUnique({
+          where: { email },
+        });
 
         if (!user) {
           throw new Error('Email atau password salah');
         }
 
+        const isPasswordValid = await bcrypt.compare(password, user.password);
+
+        if (!isPasswordValid) {
+          throw new Error('Email atau password salah');
+        }
+
         return {
-          id: user.email,
-          name: user.name,
+          id: user.id,
+          name: user.fullName,
           email: user.email,
           role: user.role,
         };
@@ -79,7 +65,7 @@ export const authOptions: NextAuthOptions = {
       session = {
         expires: session.expires,
         user: {
-          id: token?.sub || 'mock-id',
+          id: token?.sub || '',
           name: token.name,
           email: token.email,
           role: token.role as string,

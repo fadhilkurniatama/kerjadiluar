@@ -23,12 +23,6 @@ COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_OPTIONS="--no-deprecation"
 
-# Build args for Next.js public env vars (available at build time)
-ARG NEXT_PUBLIC_API_URL
-ARG NEXT_PUBLIC_API_URL_PRODUCTION
-ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
-ENV NEXT_PUBLIC_API_URL_PRODUCTION=$NEXT_PUBLIC_API_URL_PRODUCTION
-
 # Build the app using Nx
 RUN yarn nx build kg --configuration=production
 
@@ -38,12 +32,6 @@ WORKDIR /app
 
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
-
-# Pass build args to runtime environment
-ARG NEXT_PUBLIC_API_URL
-ARG NEXT_PUBLIC_API_URL_PRODUCTION
-ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
-ENV NEXT_PUBLIC_API_URL_PRODUCTION=$NEXT_PUBLIC_API_URL_PRODUCTION
 
 # Create non-root user
 RUN addgroup --system --gid 1001 nodejs

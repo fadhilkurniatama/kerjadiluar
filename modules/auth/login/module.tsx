@@ -21,11 +21,8 @@ import { z } from 'zod';
 import { validationSchemaLogin } from '../../../config';
 import {
   usePopupForgotPass,
-  usePopupForgotPassword,
-  usePopupOtp,
 } from '../../../hooks/authentications/hook';
 import { ForgotModule } from '../forgot';
-import { OtpModule } from '../otp';
 
 const { AuthLayout } = lazily(() => import('../../../components/layouts/auth'));
 
@@ -37,9 +34,7 @@ export const LoginModule: FC = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [loading, setLoading] = useState(false);
-  const { getPopupForgotPassword } = usePopupForgotPassword();
   const { setPopupStatus } = usePopupForgotPass();
-  const { setPopupOtp } = usePopupOtp();
   const [getError, setError] = useState<string | undefined | null>(undefined);
 
   const {
@@ -86,7 +81,6 @@ export const LoginModule: FC = () => {
             break;
           case "This email hasn't verified. Please verify your email address":
             setError('Email belum terverifikasi! Silahkan cek email anda.');
-            setPopupOtp(true);
             break;
           default:
             setError('Terjadi kesalahan, silahkan coba lagi!');
@@ -203,7 +197,6 @@ export const LoginModule: FC = () => {
           </form>
         </AuthLayout>
         <ForgotModule />
-        <OtpModule type="REGISTER" email={watch('email')} />
       </Suspense>
     </ErrorBoundary>
   );

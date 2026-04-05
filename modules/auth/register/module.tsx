@@ -11,26 +11,19 @@ import { LoadingButton } from '@/components/molecules';
 import { signIn } from 'next-auth/react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { FC, Suspense, useEffect, useState } from 'react';
+import { FC, Suspense, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { lazily } from 'react-lazily';
 import { z } from 'zod';
 import { validationSchemaRegister } from '../../../config';
-import {
-  useOtpRequest,
-  usePopupOtp,
-  useRegister,
-} from '../../../hooks/authentications/hook';
-import { OtpModule } from '../otp';
+import { useRegister } from '../../../hooks/authentications/hook';
 
 const { AuthLayout } = lazily(() => import('../../../components/layouts/auth'));
 
 type ValidationSchema = z.infer<typeof validationSchemaRegister>;
 
 export const RegisterModule: FC = () => {
-  // const router = useRouter();
   const [error, setError] = useState<string | null>('');
-  const { setPopupOtp } = usePopupOtp();
 
   const {
     control,
@@ -49,7 +42,6 @@ export const RegisterModule: FC = () => {
     },
   });
 
-  const { mutate: request } = useOtpRequest();
   const { mutate, isLoading } = useRegister();
 
   const onSubmit = handleSubmit((data) => {
@@ -63,17 +55,20 @@ export const RegisterModule: FC = () => {
         password_confirmation,
       },
       {
-        onSuccess: () => {
-          request(
-            {
-              email: data.email,
-            },
-            {
-              onSuccess: () => {
-                setPopupOtp(true);
-              },
-            }
-          );
+        onSuccess: async () => {
+          // Auto-login after successful registration
+          const result = await signIn('login', {
+            email,
+            password,
+            redirect: false,
+          });
+
+          if (result?.ok) {
+            window.location.href = '/beranda';
+          } else {
+            // Registration succeeded but auto-login failed, redirect to login
+            window.location.href = '/auth/login';
+          }
         },
         onError: (e) => {
           setError(e.response?.data.message as string);
@@ -87,10 +82,6 @@ export const RegisterModule: FC = () => {
       redirect: false,
     });
   };
-
-  useEffect(() => {
-    console.log(watch('term_and_condition'));
-  }, [watch]);
 
   return (
     <Suspense fallback={<LoadingSpinner />}>
@@ -183,7 +174,7 @@ export const RegisterModule: FC = () => {
           <div className="flex flex-col my-4">
             <button
               type="submit"
-              disabled={!isValid || !watch('term_and_condition')}
+              disabled={!isValid || !watch('term_and_condition') || isLoading}
               className={`w-auto disabled:bg-neutral-300  h-auto text-[18px] text-white p-4 rounded-lg border-2 border-neutral-200 appearance-none bg-primary-600 font-[700] ${
                 isLoading ? 'cursor-not-allowed' : ''
               }`}
@@ -216,7 +207,6 @@ export const RegisterModule: FC = () => {
           </div>
         </form>
       </AuthLayout>
-      <OtpModule type="REGISTER" email={watch('email')} />
     </Suspense>
   );
 };

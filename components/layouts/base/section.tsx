@@ -1,6 +1,6 @@
 'use client';
 
-import { useSession } from 'next-auth/react';
+import { signOut, useSession } from 'next-auth/react';
 import { usePathname, useRouter } from 'next/navigation';
 import {
   FC,
@@ -20,7 +20,7 @@ import {
   MdOutlineDashboardCustomize,
   MdSchool,
 } from 'react-icons/md';
-import { logoutRequest } from '../../../hooks/authentications/request';
+
 
 import { socketService } from '@/config/socket.service';
 import { TBaseLayoutProps } from './types';
@@ -190,9 +190,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         name: 'Logout',
         icon: <MdLogout size={20} className="text-error-base" />,
         onClick: async () => {
-          await logoutRequest({
-            refresh_token: session?.user?.token?.refresh_token as string,
-          });
+          await signOut({ callbackUrl: '/auth/login' });
         },
       },
     ],

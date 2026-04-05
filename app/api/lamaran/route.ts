@@ -108,17 +108,28 @@ export async function GET() {
           },
         },
         wawancara: {
-          select: { id: true, statusUser: true },
+          select: { id: true, statusUser: true, tanggal: true, waktu: true, linkZoom: true, catatanAdmin: true },
         },
       },
       orderBy: { createdAt: 'desc' },
     });
 
+    // Hide linkZoom unless user has approved wawancara
+    const sanitized = lamaran.map((l: any) => ({
+      ...l,
+      wawancara: l.wawancara
+        ? {
+            ...l.wawancara,
+            linkZoom: l.wawancara.statusUser === 'approved' ? l.wawancara.linkZoom : null,
+          }
+        : null,
+    }));
+
     return NextResponse.json({
       code: 200,
       status: 'success',
       message: 'Data retrieved successfully',
-      data: lamaran,
+      data: sanitized,
     });
   } catch (error) {
     console.error('GET /api/lamaran error:', error);

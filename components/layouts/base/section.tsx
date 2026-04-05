@@ -208,20 +208,16 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         link: '/studi-ku',
       },
       {
-        name: 'PR & Tugas',
-        link: '/penugasan',
+        name: 'Lamaran',
+        link: '/lowongan-diluar/riwayat',
       },
       {
-        name: 'Rencana Studi (KRS)',
-        link: '/rencana-studi',
+        name: 'Lowongan',
+        link: '/lowongan-diluar',
       },
       {
-        name: 'Nilai & Rapot',
-        link: '/nilai-dan-sertifikat',
-      },
-      {
-        name: 'Bootcamp',
-        link: '/bootcamp',
+        name: 'Program',
+        link: '/program-persiapan',
       },
     ],
     []
@@ -339,10 +335,9 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
     () => [
       '/beranda',
       '/studi-ku',
-      '/penugasan',
-      '/rencana-studi',
-      '/nilai-dan-sertifikat',
-      '/bootcamp',
+      '/lowongan-diluar/riwayat',
+      '/lowongan-diluar',
+      '/program-persiapan',
     ],
     []
   );
@@ -355,13 +350,13 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         icon: <IoHomeOutline size={20} />,
       },
       {
-        name: 'Administrasi',
-        link: '/administrasi',
+        name: 'Lamaran',
+        link: '/lowongan-diluar/riwayat',
         icon: <IoDocumentTextOutline size={20} />,
       },
       {
-        name: 'Rencana Studi',
-        link: '/rencana-studi',
+        name: 'Lowongan',
+        link: '/lowongan-diluar',
         icon: <FaClipboardList size={20} />,
       },
       {

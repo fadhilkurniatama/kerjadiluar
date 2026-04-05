@@ -14,9 +14,9 @@ export default function MatchingHero() {
       : 0;
 
   return (
-    <div className="bg-gradient-to-r from-blue-600 to-blue-800 rounded-lg p-8 mb-8 text-white">
+    <div className="bg-gradient-to-r from-red-base to-crimson-base rounded-lg p-8 mb-8 text-white">
       <h1 className="text-3xl font-bold mb-2">Matching Dashboard</h1>
-      <p className="text-blue-100 mb-6">
+      <p className="text-red-50 mb-6">
         Temukan lowongan yang paling cocok dengan profil Anda
       </p>
 

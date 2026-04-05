@@ -13,6 +13,7 @@ export const MOCK_MATCHES: TMatch[] = [
     matchScore: 92,
     status: 'matched',
     matchedAt: '2026-03-28T10:00:00Z',
+    category: 'technology',
     reasons: [
       'Pengalaman 3 tahun di bidang software development sesuai requirement',
       'Kemampuan bahasa Jepang N2 memenuhi standar perusahaan',
@@ -32,6 +33,7 @@ export const MOCK_MATCHES: TMatch[] = [
     matchScore: 78,
     status: 'matched',
     matchedAt: '2026-03-27T14:30:00Z',
+    category: 'manufacturing',
     reasons: [
       'Pengalaman kerja di pabrik 2 tahun sesuai kebutuhan',
       'Sertifikat K3 yang Anda miliki menjadi nilai tambah',
@@ -51,6 +53,7 @@ export const MOCK_MATCHES: TMatch[] = [
     matchScore: 85,
     status: 'matched',
     matchedAt: '2026-03-26T09:15:00Z',
+    category: 'hospitality',
     reasons: [
       'Pengalaman di bidang F&B 1.5 tahun cocok dengan posisi',
       'Kemampuan bahasa Korea TOPIK level 2 memenuhi syarat',
@@ -70,6 +73,7 @@ export const MOCK_MATCHES: TMatch[] = [
     matchScore: 88,
     status: 'matched',
     matchedAt: '2026-03-25T16:45:00Z',
+    category: 'healthcare',
     reasons: [
       'Sertifikat perawat/caregiver yang Anda miliki sangat sesuai',
       'Pengalaman merawat lansia 2 tahun menjadi nilai plus',
@@ -89,6 +93,7 @@ export const MOCK_MATCHES: TMatch[] = [
     matchScore: 45,
     status: 'not-matched',
     matchedAt: '2026-03-24T11:20:00Z',
+    category: 'engineering',
     reasons: [
       'Pengalaman di bidang otomotif kurang dari yang dibutuhkan (butuh 5 tahun, Anda 2 tahun)',
       'Sertifikat teknik mesin belum memenuhi standar perusahaan',
@@ -107,6 +112,7 @@ export const MOCK_MATCHES: TMatch[] = [
     matchScore: 72,
     status: 'matched',
     matchedAt: '2026-03-23T08:30:00Z',
+    category: 'construction',
     reasons: [
       'Pengalaman konstruksi 3 tahun sesuai requirement',
       'Sertifikat K3 konstruksi yang valid',
@@ -126,6 +132,7 @@ export const MOCK_MATCHES: TMatch[] = [
     matchScore: 38,
     status: 'not-matched',
     matchedAt: '2026-03-22T13:00:00Z',
+    category: 'hospitality',
     reasons: [
       'Pengalaman di hotel internasional belum memenuhi (butuh 3 tahun, Anda 6 bulan)',
       'Kemampuan bahasa Inggris perlu ditingkatkan (butuh TOEFL 550, Anda 450)',
@@ -144,6 +151,7 @@ export const MOCK_MATCHES: TMatch[] = [
     matchScore: 80,
     status: 'matched',
     matchedAt: '2026-03-21T10:45:00Z',
+    category: 'logistics',
     reasons: [
       'Pengalaman di warehouse/gudang 2 tahun sesuai kebutuhan',
       'Kemampuan mengoperasikan forklift menjadi nilai tambah',
@@ -163,6 +171,7 @@ export const MOCK_MATCHES: TMatch[] = [
     matchScore: 65,
     status: 'pending',
     matchedAt: '2026-03-20T15:20:00Z',
+    category: 'technology',
     reasons: [
       'Pengalaman IT support 1.5 tahun cukup untuk entry level',
       'Kemampuan troubleshooting hardware dan software yang baik',
@@ -182,6 +191,7 @@ export const MOCK_MATCHES: TMatch[] = [
     matchScore: 90,
     status: 'matched',
     matchedAt: '2026-03-19T09:00:00Z',
+    category: 'manufacturing',
     reasons: [
       'Pengalaman welding 4 tahun sangat sesuai dengan requirement',
       'Sertifikat welding internasional yang Anda miliki sangat dihargai',
@@ -201,6 +211,7 @@ export const MOCK_MATCHES: TMatch[] = [
     matchScore: 55,
     status: 'pending',
     matchedAt: '2026-03-18T14:10:00Z',
+    category: 'creative',
     reasons: [
       'Portfolio design Anda cukup menarik namun perlu lebih banyak variasi',
       'Kemampuan Adobe Creative Suite sudah baik',
@@ -220,6 +231,7 @@ export const MOCK_MATCHES: TMatch[] = [
     matchScore: 95,
     status: 'matched',
     matchedAt: '2026-03-17T11:30:00Z',
+    category: 'healthcare',
     reasons: [
       'Lisensi perawat yang valid dan diakui internasional',
       'Pengalaman 5 tahun di rumah sakit sangat sesuai',

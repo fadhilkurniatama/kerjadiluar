@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { BaseLayout } from '@/components';
 import MatchingDetailModule from '@/modules/matching/detail/module';
 
 export const metadata: Metadata = {
@@ -13,5 +14,9 @@ interface MatchingDetailPageProps {
 }
 
 export default function MatchingDetailPage({ params }: MatchingDetailPageProps) {
-  return <MatchingDetailModule id={params.id} />;
+  return (
+    <BaseLayout>
+      <MatchingDetailModule id={params.id} />
+    </BaseLayout>
+  );
 }

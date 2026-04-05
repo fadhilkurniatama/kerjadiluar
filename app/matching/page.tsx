@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { BaseLayout } from '@/components';
 import MatchingModule from '@/modules/matching/module';
 
 export const metadata: Metadata = {
@@ -7,5 +8,9 @@ export const metadata: Metadata = {
 };
 
 export default function MatchingPage() {
-  return <MatchingModule />;
+  return (
+    <BaseLayout>
+      <MatchingModule />
+    </BaseLayout>
+  );
 }

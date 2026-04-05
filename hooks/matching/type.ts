@@ -1,5 +1,15 @@
 export type TMatchStatus = 'pending' | 'matched' | 'not-matched';
 
+export type TJobCategory = 
+  | 'technology'
+  | 'manufacturing'
+  | 'hospitality'
+  | 'healthcare'
+  | 'construction'
+  | 'engineering'
+  | 'creative'
+  | 'logistics';
+
 export type TMatch = {
   id: string;
   userId: string;
@@ -13,6 +23,8 @@ export type TMatch = {
   status: TMatchStatus;
   matchedAt: string;
   reasons: string[]; // alasan match/tidak match
+  category: TJobCategory;
+  image?: string;
 };
 
 export type TMatchFilters = {

@@ -92,7 +92,7 @@ export default function MatchInfo({ match }: MatchInfoProps) {
             <h2 className="text-xl font-bold text-gray-900 mb-4">Detail Lowongan</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="flex items-start gap-3 p-4 bg-gray-50 rounded-lg">
-                <MapPin className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                <MapPin className="w-5 h-5 text-red-base flex-shrink-0 mt-0.5" />
                 <div>
                   <p className="text-sm text-gray-600 mb-1">Negara</p>
                   <p className="font-semibold text-gray-900">
@@ -102,7 +102,7 @@ export default function MatchInfo({ match }: MatchInfoProps) {
               </div>
 
               <div className="flex items-start gap-3 p-4 bg-gray-50 rounded-lg">
-                <Briefcase className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                <Briefcase className="w-5 h-5 text-red-base flex-shrink-0 mt-0.5" />
                 <div>
                   <p className="text-sm text-gray-600 mb-1">Posisi</p>
                   <p className="font-semibold text-gray-900">{match.position}</p>
@@ -110,7 +110,7 @@ export default function MatchInfo({ match }: MatchInfoProps) {
               </div>
 
               <div className="flex items-start gap-3 p-4 bg-gray-50 rounded-lg">
-                <DollarSign className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                <DollarSign className="w-5 h-5 text-red-base flex-shrink-0 mt-0.5" />
                 <div>
                   <p className="text-sm text-gray-600 mb-1">Gaji</p>
                   <p className="font-semibold text-gray-900">{match.salary}</p>
@@ -118,7 +118,7 @@ export default function MatchInfo({ match }: MatchInfoProps) {
               </div>
 
               <div className="flex items-start gap-3 p-4 bg-gray-50 rounded-lg">
-                <Calendar className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                <Calendar className="w-5 h-5 text-red-base flex-shrink-0 mt-0.5" />
                 <div>
                   <p className="text-sm text-gray-600 mb-1">Tanggal Match</p>
                   <p className="font-semibold text-gray-900">{formattedDate}</p>
@@ -153,14 +153,14 @@ export default function MatchInfo({ match }: MatchInfoProps) {
             <div className="flex gap-4">
               <Link
                 href="/interview-awal"
-                className="flex-1 flex items-center justify-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-semibold"
+                className="flex-1 flex items-center justify-center gap-2 px-6 py-3 bg-red-base text-white rounded-lg hover:bg-crimson-base transition-colors font-semibold"
               >
                 Lanjut ke Interview
                 <ArrowRight className="w-5 h-5" />
               </Link>
               <Link
                 href="/matching"
-                className="px-6 py-3 border-2 border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors font-semibold"
+                className="px-6 py-3 border-2 border-red-base text-red-base rounded-lg hover:bg-red-50 transition-colors font-semibold"
               >
                 Kembali
               </Link>
@@ -171,7 +171,7 @@ export default function MatchInfo({ match }: MatchInfoProps) {
             <div className="flex gap-4">
               <Link
                 href="/matching"
-                className="flex-1 px-6 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors font-semibold text-center"
+                className="flex-1 px-6 py-3 bg-red-base text-white rounded-lg hover:bg-crimson-base transition-colors font-semibold text-center"
               >
                 Kembali ke Dashboard
               </Link>

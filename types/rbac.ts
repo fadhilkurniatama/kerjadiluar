@@ -8,6 +8,7 @@ export const RBAC_MAP: Record<string, ModulePermissions> = {
   dashboard:            { superadmin: 'read',     admin: 'read',     viewer: 'read' },
   peserta:              { superadmin: 'crud',     admin: 'crud',     viewer: 'read' },
   lowongan:             { superadmin: 'crud',     admin: 'crud',     viewer: 'read' },
+  lamaran:              { superadmin: 'crud',     admin: 'crud',     viewer: 'read' },
   matching:             { superadmin: 'review',   admin: 'review',   viewer: 'read' },
   rekrutmen:            { superadmin: 'crud',     admin: 'crud',     viewer: 'read' },
   pelatihan:            { superadmin: 'crud',     admin: 'crud',     viewer: 'read' },

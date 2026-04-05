@@ -3,24 +3,15 @@
 import {
   TForgotPasswordPayload,
   TForgotPasswordPopup,
-  TLoginPayload,
-  TLoginResponse,
-  TOTPPayload,
-  TOTPRequestPayload,
   TOtpPopup,
   TRegisterPayload,
   TResetPasswordPayload,
-  TResetPasswordVerifyResponse,
   TusePopupForgotPass,
 } from '../../types/authentications';
 import { TMetaErrorResponse, TMetaItem } from '@/utils';
 import { UseMutationResult, useMutation } from '@tanstack/react-query';
 import {
   forgotPasswordRequest,
-  forgotPasswordVerifyRequest,
-  loginRequest,
-  otpEmailRequest,
-  otpVerifyRequest,
   registerRequest,
   resetPasswordRequest,
 } from './request';
@@ -42,44 +33,12 @@ export const useRegister = (): UseMutationResult<
     mutationFn: async (payload) => await registerRequest(payload),
   });
 
-export const useOtpVerify = (): UseMutationResult<
-  TMetaItem,
-  TMetaErrorResponse,
-  TOTPPayload
-> =>
-  useMutation({
-    mutationKey: ['otp-verify'],
-    mutationFn: async (payload) => otpVerifyRequest(payload),
-  });
-
-export const useOtpRequest = (): UseMutationResult<
-  TMetaItem,
-  TMetaErrorResponse,
-  TOTPRequestPayload
-> =>
-  useMutation({
-    mutationKey: ['otp-request'],
-    mutationFn: async (payload) => otpEmailRequest(payload),
-  });
-
 export const usePopupOtp = (): TOtpPopup => {
   const [get, set] = useRecoilState(PopupOtp);
   return {
     getPopupOtp: get,
     setPopupOtp: (val: boolean) => set(val),
   };
-};
-
-export const useLogin = (): UseMutationResult<
-  TLoginResponse,
-  TMetaErrorResponse,
-  TLoginPayload,
-  null
-> => {
-  return useMutation({
-    mutationKey: ['login-kg'],
-    mutationFn: (params) => loginRequest(params),
-  });
 };
 
 export const useForgot = (): UseMutationResult<
@@ -108,16 +67,6 @@ export const usePopupForgotPass = (): TusePopupForgotPass => {
     getPopupStatus: get,
   };
 };
-
-export const useForgotPasswordVerify = (): UseMutationResult<
-  TResetPasswordVerifyResponse,
-  TMetaErrorResponse,
-  TOTPPayload
-> =>
-  useMutation({
-    mutationKey: ['forgot-password-verify'],
-    mutationFn: async (payload) => forgotPasswordVerifyRequest(payload),
-  });
 
 export const useResetPassword = (): UseMutationResult<
   TMetaItem,

@@ -73,8 +73,6 @@ jobs:
       - name: Build application
         run: yarn build
         env:
-          NEXT_PUBLIC_API_URL: ${{ secrets.NEXT_PUBLIC_API_URL }}
-          NEXT_PUBLIC_API_URL_PRODUCTION: ${{ secrets.NEXT_PUBLIC_API_URL_PRODUCTION }}
           NEXT_TELEMETRY_DISABLED: 1
           NODE_OPTIONS: '--no-deprecation'
 

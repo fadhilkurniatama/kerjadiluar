@@ -1,7 +1,6 @@
 import { TEventResponse } from '@/types/admin/leaderboard.d';
-import { api } from '@/config/api/apiConfig';
 
+// Stub — acara-kampus is a KampusGratis remnant, not used in Kerjadiluar
 export const eventGetRequest = async (): Promise<TEventResponse> => {
-    const { data } = await api.get('v1/event');
-    return data;
-  };
+  return { data: [] } as unknown as TEventResponse;
+};

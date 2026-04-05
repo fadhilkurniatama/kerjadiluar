@@ -9,14 +9,22 @@ class SocketService {
     notification: {}
   };
 
+  get isConfigured(): boolean {
+    return !!process.env.NEXT_PUBLIC_SOCKET_URL;
+  }
+
   private getURL(endpoint: SocketEndpoint): string {
-    const BASE_URL = "https://api.kerjadiluar.id/io";
+    const BASE_URL = process.env.NEXT_PUBLIC_SOCKET_URL || "";
     return `${BASE_URL}/${endpoint}`;
-    // const BASE_URL_LOCAL = "http://localhost:7000/io";
-    // return `${BASE_URL_LOCAL}/${endpoint}`;
   }
 
   connect(token: string, endpoint: SocketEndpoint) {
+    const BASE_URL = process.env.NEXT_PUBLIC_SOCKET_URL;
+    if (!BASE_URL) {
+      // Socket server not configured — skip silently in dev
+      return undefined;
+    }
+
     if (this.sockets[endpoint]) {
       this.sockets[endpoint]?.disconnect();
     }
@@ -72,10 +80,8 @@ class SocketService {
   }
 
   emit(event: string, data: any, endpoint: SocketEndpoint) {
-    if (this.sockets[endpoint]) {
+    if (this.sockets[endpoint]?.connected) {
       this.sockets[endpoint]?.emit(event, data);
-    } else {
-      console.error(`Socket for ${endpoint} is not connected. Cannot emit event:`, event);
     }
   }
 

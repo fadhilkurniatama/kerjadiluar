@@ -1,10 +1,10 @@
 import Link from 'next/link';
 import React from 'react';
 import { Clock, BookOpen, Languages, Settings, Lightbulb } from 'lucide-react';
-import { ProgramPersiapan } from '../../../hooks/program-persiapan/constant';
+import { TProgramPersiapanItem } from '../../../hooks/program-persiapan/type';
 
 export interface ProgramCardProps {
-    program: ProgramPersiapan;
+    program: TProgramPersiapanItem;
     index?: number;
 }
 

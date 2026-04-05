@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import React from 'react';
 import { Clock, BookOpen, Globe, Languages, Settings, Lightbulb, Calendar } from 'lucide-react';
-import { DUMMY_PROGRAM_PERSIAPAN } from '../../../hooks/program-persiapan/constant';
+import { useProgramPersiapanDetail } from '../../../hooks/program-persiapan/hook';
 
 const categoryConfig: Record<string, { bg: string; tag: string; pill: string }> = {
     bahasa: {
@@ -43,7 +43,19 @@ interface DetailModuleProps {
 }
 
 export const ProgramPersiapanDetailModule: React.FC<DetailModuleProps> = ({ id }) => {
-    const program = DUMMY_PROGRAM_PERSIAPAN.find((p) => p.id === id);
+    const { data: response, isLoading } = useProgramPersiapanDetail(id);
+    const program = response?.data;
+
+    if (isLoading) {
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-gray-50">
+                <div className="animate-pulse space-y-4 w-full max-w-md px-4">
+                    <div className="h-8 bg-gray-200 rounded w-2/3" />
+                    <div className="h-64 bg-gray-200 rounded-2xl" />
+                </div>
+            </div>
+        );
+    }
 
     if (!program) {
         return (

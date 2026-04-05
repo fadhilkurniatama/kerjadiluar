@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { FC, ReactElement } from 'react';
 
-import { logoutRequest } from '@/hooks/authentications/request';
+import { signOut } from 'next-auth/react';
 import { FaEdit, FaKey, FaSignOutAlt, FaTrash, FaUser } from 'react-icons/fa';
 
 export const ProfileSidebar: FC = (): ReactElement => {
@@ -56,9 +56,7 @@ export const ProfileSidebar: FC = (): ReactElement => {
 
   // Handler for logout action
   const handleLogout = async () => {
-    await logoutRequest({
-      refresh_token: session?.user?.token?.access_token as string,
-    });
+    await signOut({ callbackUrl: '/auth/login' });
   };
 
   return (

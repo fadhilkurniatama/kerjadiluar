@@ -1,12 +1,12 @@
 'use client';
 
-import { FC, Fragment, ReactElement, useState, useMemo } from 'react';
+import { FC, Fragment, ReactElement, useState } from 'react';
 import {
-  DUMMY_LOWONGAN_DILUAR,
   TNegara,
   TKontrak,
   TStatus,
 } from '../../hooks/lowongan-diluar/constant';
+import { useLowonganDiluarList } from '../../hooks/lowongan-diluar/hook';
 import {
   CardLowonganDiluar,
   HeroSection,
@@ -22,53 +22,24 @@ const ITEMS_PER_PAGE = 6;
 export const LowonganDiluarModule: FC = (): ReactElement => {
   const [search, setSearch] = useState('');
   const [filterNegara, setFilterNegara] = useState<TNegara | 'Semua'>('Semua');
-  const [filterKontrak, setFilterKontrak] = useState<TKontrak | 'Semua'>(
-    'Semua'
-  );
+  const [filterKontrak, setFilterKontrak] = useState<TKontrak | 'Semua'>('Semua');
   const [filterStatus, setFilterStatus] = useState<TStatus | 'Semua'>('Semua');
   const [sortBy, setSortBy] = useState<'terbaru' | 'gaji'>('terbaru');
   const [currentPage, setCurrentPage] = useState(1);
-  const [isLoading, setIsLoading] = useState(false);
 
-  const filteredData = useMemo(() => {
-    let result = DUMMY_LOWONGAN_DILUAR.filter((item) => {
-      const matchSearch =
-        item.judul.toLowerCase().includes(search.toLowerCase()) ||
-        item.perusahaan.toLowerCase().includes(search.toLowerCase()) ||
-        item.kota.toLowerCase().includes(search.toLowerCase());
-      const matchNegara =
-        filterNegara === 'Semua' || item.negara === filterNegara;
-      const matchKontrak =
-        filterKontrak === 'Semua' || item.tipe_kontrak === filterKontrak;
-      const matchStatus =
-        filterStatus === 'Semua' || item.status === filterStatus;
-      return matchSearch && matchNegara && matchKontrak && matchStatus;
-    });
+  const { data: response, isLoading } = useLowonganDiluarList({
+    search: search || undefined,
+    negara: filterNegara === 'Semua' ? undefined : filterNegara,
+    tipe_kontrak: filterKontrak === 'Semua' ? undefined : filterKontrak,
+    status: filterStatus === 'Semua' ? undefined : filterStatus,
+    page: currentPage,
+    limit: ITEMS_PER_PAGE,
+  });
 
-    // Sorting
-    if (sortBy === 'gaji') {
-      result = result.sort((a, b) => b.gaji_max - a.gaji_max);
-    } else {
-      // Sort by deadline (terbaru = closest deadline first)
-      result = result.sort(
-        (a, b) =>
-          new Date(a.deadline).getTime() - new Date(b.deadline).getTime()
-      );
-    }
-
-    return result;
-  }, [search, filterNegara, filterKontrak, filterStatus, sortBy]);
-
-  // Pagination calculations
-  const totalPages = Math.ceil(filteredData.length / ITEMS_PER_PAGE);
-  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-  const endIndex = startIndex + ITEMS_PER_PAGE;
-  const paginatedData = filteredData.slice(startIndex, endIndex);
-
-  const totalLowongan = DUMMY_LOWONGAN_DILUAR.length;
-  const openLowongan = DUMMY_LOWONGAN_DILUAR.filter(
-    (item) => item.status === 'open'
-  ).length;
+  const lowonganList = response?.data || [];
+  const totalPages = response?.meta?.totalPages || 1;
+  const totalLowongan = response?.meta?.total || 0;
+  const openLowongan = lowonganList.filter((item) => item.status === 'open').length;
 
   const hasActiveFilters =
     filterNegara !== 'Semua' ||
@@ -86,18 +57,10 @@ export const LowonganDiluarModule: FC = (): ReactElement => {
   };
 
   const handlePageChange = (page: number) => {
-    setIsLoading(true);
     setCurrentPage(page);
-
-    // Simulate loading delay
-    setTimeout(() => {
-      setIsLoading(false);
-      // Scroll to top of results
-      window.scrollTo({ top: 400, behavior: 'smooth' });
-    }, 500);
+    window.scrollTo({ top: 400, behavior: 'smooth' });
   };
 
-  // Reset to page 1 when filters change
   const handleFilterChange = (callback: () => void) => {
     callback();
     setCurrentPage(1);
@@ -131,29 +94,26 @@ export const LowonganDiluarModule: FC = (): ReactElement => {
           }
           onSortChange={(value) => handleFilterChange(() => setSortBy(value))}
           onReset={handleReset}
-          resultCount={filteredData.length}
+          resultCount={response?.meta?.total || 0}
           hasActiveFilters={hasActiveFilters}
         />
 
         {/* Grid cards */}
         <section>
           {isLoading ? (
-            // Loading State
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-6 gap-y-8 max-w-7xl mx-auto">
               {Array.from({ length: ITEMS_PER_PAGE }).map((_, index) => (
                 <SkeletonCard key={index} />
               ))}
             </div>
-          ) : paginatedData.length > 0 ? (
-            // Data State
+          ) : lowonganList.length > 0 ? (
             <>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-6 gap-y-8 max-w-7xl mx-auto">
-                {paginatedData.map((lowongan) => (
+                {lowonganList.map((lowongan) => (
                   <CardLowonganDiluar key={lowongan.id} data={lowongan} />
                 ))}
               </div>
 
-              {/* Pagination */}
               {totalPages > 1 && (
                 <Pagination
                   currentPage={currentPage}
@@ -162,17 +122,13 @@ export const LowonganDiluarModule: FC = (): ReactElement => {
                 />
               )}
 
-              {/* Results Info */}
               <div className="text-center mt-8">
                 <p className="text-neutral-600 font-medium">
-                  Menampilkan {startIndex + 1}-
-                  {Math.min(endIndex, filteredData.length)} dari{' '}
-                  {filteredData.length} lowongan
+                  Menampilkan {lowonganList.length} dari {response?.meta?.total || 0} lowongan
                 </p>
               </div>
             </>
           ) : (
-            // Empty State
             <EmptyState
               hasActiveFilters={hasActiveFilters}
               onReset={handleReset}

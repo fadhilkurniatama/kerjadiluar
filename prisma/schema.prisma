@@ -1,0 +1,137 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  fullName      String    @map("full_name")
+  password      String
+  userName      String?   @map("user_name")
+  gender        String?
+  phoneNumber   String?   @map("phone_number")
+  avatar        String?
+  role          String    @default("user")
+  status        String    @default("active")
+  emailVerified    DateTime? @map("email_verified")
+  resetToken       String?   @map("reset_token")
+  resetTokenExpiry DateTime? @map("reset_token_expiry")
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+
+  lamaran Lamaran[]
+  pendaftaranProgram PendaftaranProgram[]
+
+  @@map("users")
+}
+
+model Lowongan {
+  id               String   @id @default(cuid())
+  judul            String
+  perusahaan       String
+  negara           String
+  kota             String
+  gajiMin          Int      @map("gaji_min")
+  gajiMax          Int      @map("gaji_max")
+  mataUang         String   @default("JPY") @map("mata_uang")
+  tipeKontrak      String   @map("tipe_kontrak")
+  status           String   @default("open")
+  logoPerusahaan   String?  @map("logo_perusahaan")
+  deskripsi        String
+  deskripsiLengkap String?  @map("deskripsi_lengkap") @db.Text
+  tanggungjawab    String[] @map("tanggung_jawab")
+  kualifikasi      String[]
+  benefit          String[]
+  deadline         DateTime
+  kategori         String
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  lamaran Lamaran[]
+
+  @@map("lowongan")
+}
+
+model Lamaran {
+  id                    String   @id @default(cuid())
+  userId                String   @map("user_id")
+  lowonganId            String   @map("lowongan_id")
+  namaLengkap           String   @map("nama_lengkap")
+  email                 String
+  nomorTelepon          String   @map("nomor_telepon")
+  cvFileName            String   @map("cv_file_name")
+  portfolioLink         String?  @map("portfolio_link")
+  suratLamaranFileName  String?  @map("surat_lamaran_file_name")
+  suratLamaranLink      String?  @map("surat_lamaran_link")
+  status                String   @default("pending")
+  catatanAdmin          String?  @map("catatan_admin") @db.Text
+  createdAt             DateTime @default(now()) @map("created_at")
+  updatedAt             DateTime @updatedAt @map("updated_at")
+
+  user      User      @relation(fields: [userId], references: [id])
+  lowongan  Lowongan  @relation(fields: [lowonganId], references: [id])
+  wawancara Wawancara?
+
+  @@map("lamaran")
+}
+
+model Wawancara {
+  id           String   @id @default(cuid())
+  lamaranId    String   @unique @map("lamaran_id")
+  tanggal      DateTime
+  waktu        String
+  linkZoom     String   @map("link_zoom")
+  statusUser   String   @default("waiting") @map("status_user")
+  catatanAdmin String?  @map("catatan_admin") @db.Text
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  lamaran Lamaran @relation(fields: [lamaranId], references: [id])
+
+  @@map("wawancara")
+}
+
+model ProgramPersiapan {
+  id          String   @id @default(cuid())
+  name        String
+  description String   @db.Text
+  duration    String
+  category    String
+  level       String
+  moduleCount Int      @map("module_count")
+  isFree      Boolean  @default(false) @map("is_free")
+  thumbnail   String?
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  pendaftaran PendaftaranProgram[]
+
+  @@map("program_persiapan")
+}
+
+model PendaftaranProgram {
+  id                 String   @id @default(cuid())
+  userId             String   @map("user_id")
+  programId          String   @map("program_id")
+  namaLengkap        String   @map("nama_lengkap")
+  email              String
+  nomorTelepon       String   @map("nomor_telepon")
+  pendidikanTerakhir String   @map("pendidikan_terakhir")
+  pengalamanKerja    String   @map("pengalaman_kerja")
+  motivasi           String   @db.Text
+  jadwalPreferensi   String   @map("jadwal_preferensi")
+  status             String   @default("active")
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  user    User             @relation(fields: [userId], references: [id])
+  program ProgramPersiapan @relation(fields: [programId], references: [id])
+
+  @@unique([userId, programId])
+  @@map("pendaftaran_program")
+}

@@ -1,6 +1,6 @@
 'use client';
 
-import { useSession } from 'next-auth/react';
+import { signOut, useSession } from 'next-auth/react';
 import { usePathname, useRouter } from 'next/navigation';
 import {
   FC,
@@ -20,7 +20,7 @@ import {
   MdOutlineDashboardCustomize,
   MdSchool,
 } from 'react-icons/md';
-import { logoutRequest } from '../../../hooks/authentications/request';
+
 
 import { socketService } from '@/config/socket.service';
 import { TBaseLayoutProps } from './types';
@@ -100,6 +100,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
   );
 
   const connectSocket = useCallback(() => {
+    if (!socketService.isConfigured) return;
     if (accessToken && !isSocketConnected && !isConnectingRef.current) {
       isConnectingRef.current = true;
       socketService.connect(accessToken, 'inbox');
@@ -190,9 +191,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         name: 'Logout',
         icon: <MdLogout size={20} className="text-error-base" />,
         onClick: async () => {
-          await logoutRequest({
-            refresh_token: session?.user?.token?.refresh_token as string,
-          });
+          await signOut({ callbackUrl: '/auth/login' });
         },
       },
     ],
@@ -210,20 +209,12 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         link: '/studi-ku',
       },
       {
-        name: 'PR & Tugas',
-        link: '/penugasan',
+        name: 'Lamaran',
+        link: '/lowongan-diluar/riwayat',
       },
       {
-        name: 'Rencana Studi (KRS)',
-        link: '/rencana-studi',
-      },
-      {
-        name: 'Nilai & Rapot',
-        link: '/nilai-dan-sertifikat',
-      },
-      {
-        name: 'Bootcamp',
-        link: '/bootcamp',
+        name: 'Program',
+        link: '/program-persiapan',
       },
     ],
     []
@@ -341,10 +332,8 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
     () => [
       '/beranda',
       '/studi-ku',
-      '/penugasan',
-      '/rencana-studi',
-      '/nilai-dan-sertifikat',
-      '/bootcamp',
+      '/lowongan-diluar/riwayat',
+      '/program-persiapan',
     ],
     []
   );
@@ -357,14 +346,9 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         icon: <IoHomeOutline size={20} />,
       },
       {
-        name: 'Administrasi',
-        link: '/administrasi',
+        name: 'Lamaran',
+        link: '/lowongan-diluar/riwayat',
         icon: <IoDocumentTextOutline size={20} />,
-      },
-      {
-        name: 'Rencana Studi',
-        link: '/rencana-studi',
-        icon: <FaClipboardList size={20} />,
       },
       {
         name: 'Studi-Ku',

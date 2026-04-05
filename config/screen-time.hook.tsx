@@ -35,7 +35,6 @@ const useScreenTimeTracker = (userId: string | undefined, accessToken: string | 
     const isActive = isActiveRef.current && isTabActiveRef.current;
     
     if (!userId || !accessToken) {
-      console.log('Skipping heartbeat: User ID or access token missing');
       return;
     }
   
@@ -56,12 +55,10 @@ const useScreenTimeTracker = (userId: string | undefined, accessToken: string | 
   }, []);
 
   useEffect(() => {
-    if (!userId || !accessToken) {
-      console.log('Screen time tracker not initialized: User ID or access token missing');
+    if (!userId || !accessToken || !socketService.isConfigured) {
       return;
     }
 
-    console.log('Initializing screen time tracker');
     sessionStartTimeRef.current = Date.now();
     lastHeartbeatRef.current = Date.now();
 

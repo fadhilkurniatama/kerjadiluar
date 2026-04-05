@@ -100,6 +100,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
   );
 
   const connectSocket = useCallback(() => {
+    if (!socketService.isConfigured) return;
     if (accessToken && !isSocketConnected && !isConnectingRef.current) {
       isConnectingRef.current = true;
       socketService.connect(accessToken, 'inbox');

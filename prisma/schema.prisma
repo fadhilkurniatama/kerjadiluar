@@ -25,6 +25,7 @@ model User {
   updatedAt        DateTime  @updatedAt @map("updated_at")
 
   lamaran Lamaran[]
+  pendaftaranProgram PendaftaranProgram[]
 
   @@map("users")
 }
@@ -93,4 +94,44 @@ model Wawancara {
   lamaran Lamaran @relation(fields: [lamaranId], references: [id])
 
   @@map("wawancara")
+}
+
+model ProgramPersiapan {
+  id          String   @id @default(cuid())
+  name        String
+  description String   @db.Text
+  duration    String
+  category    String
+  level       String
+  moduleCount Int      @map("module_count")
+  isFree      Boolean  @default(false) @map("is_free")
+  thumbnail   String?
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  pendaftaran PendaftaranProgram[]
+
+  @@map("program_persiapan")
+}
+
+model PendaftaranProgram {
+  id                 String   @id @default(cuid())
+  userId             String   @map("user_id")
+  programId          String   @map("program_id")
+  namaLengkap        String   @map("nama_lengkap")
+  email              String
+  nomorTelepon       String   @map("nomor_telepon")
+  pendidikanTerakhir String   @map("pendidikan_terakhir")
+  pengalamanKerja    String   @map("pengalaman_kerja")
+  motivasi           String   @db.Text
+  jadwalPreferensi   String   @map("jadwal_preferensi")
+  status             String   @default("active")
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  user    User             @relation(fields: [userId], references: [id])
+  program ProgramPersiapan @relation(fields: [programId], references: [id])
+
+  @@unique([userId, programId])
+  @@map("pendaftaran_program")
 }

@@ -1,10 +1,10 @@
 'use client';
 import React, { useState } from 'react';
-import { DUMMY_PROGRAM_PERSIAPAN } from '../../hooks/program-persiapan/constant';
+import { useProgramPersiapanList } from '../../hooks/program-persiapan/hook';
 import { ProgramCard } from './components/ProgramCard';
 import { ProgramCardSkeleton } from './components/ProgramCardSkeleton';
 import { EmptyState } from './components/EmptyState';
-import { BookOpen, Target, Trophy, Star, Globe, Languages, Settings, Lightbulb, RefreshCw, Plane, Search } from 'lucide-react';
+import { BookOpen, Target, Trophy, Star, Globe, Languages, Settings, Lightbulb, Plane, Search } from 'lucide-react';
 
 const STATS = [
     { value: '6', label: 'Program Aktif', icon: <BookOpen className="w-8 h-8 text-green-400" /> },
@@ -30,24 +30,18 @@ export const ProgramPersiapanModule = () => {
     const [activeCategory, setActiveCategory] = useState<string>('semua');
     const [activeLevel, setActiveLevel] = useState<string>('semua');
     const [showFreeOnly, setShowFreeOnly] = useState<boolean>(false);
-    const [isLoading, setIsLoading] = useState<boolean>(false);
     const [searchQuery, setSearchQuery] = useState<string>('');
 
-    const filteredPrograms = DUMMY_PROGRAM_PERSIAPAN.filter((program) => {
-        // Filter by category
+    const { data: response, isLoading } = useProgramPersiapanList();
+    const programs = response?.data || [];
+
+    const filteredPrograms = programs.filter((program) => {
         const matchCategory = activeCategory === 'semua' || program.category === activeCategory;
-        
-        // Filter by level
         const matchLevel = activeLevel === 'semua' || program.level === activeLevel;
-        
-        // Filter by free
         const matchFree = !showFreeOnly || program.isFree;
-        
-        // Filter by search query
-        const matchSearch = searchQuery === '' || 
+        const matchSearch = searchQuery === '' ||
             program.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
             program.description.toLowerCase().includes(searchQuery.toLowerCase());
-        
         return matchCategory && matchLevel && matchFree && matchSearch;
     });
 

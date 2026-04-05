@@ -165,7 +165,7 @@ export const LoginModule: FC = () => {
                 type="submit"
                 disabled={!isValid}
                 loading={loading && <LoadingButton />}
-                className={`w-auto disabled:bg-neutral-300 h-auto text-[18px] text-white p-4 rounded-lg border-2 border-neutral-200 appearance-none bg-[#43a7ff] font-[700] ${
+                className={`w-auto disabled:bg-neutral-300 h-auto text-[18px] text-white p-4 rounded-lg border-2 border-neutral-200 appearance-none bg-red-600 hover:bg-red-700 font-[700] ${
                   loading ? 'cursor-not-allowed' : ''
                 }`}
               >

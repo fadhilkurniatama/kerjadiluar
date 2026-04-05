@@ -1,4 +1,4 @@
-export const USER_PROFILE = '/v1/user/profile';
-export const USER_PROFILE_ME = '/v1/user/profile/me';
-export const USER_PROFILE_ME_AVATAR = '/v1/user/profile/avatar';
-export const USER_PROFILE_COMPLETE = '/v1/user/profile/complete';
+export const USER_PROFILE = '/auth/profile';
+export const USER_PROFILE_ME = '/auth/profile';
+export const USER_PROFILE_ME_AVATAR = '/auth/profile/avatar';
+export const USER_PROFILE_COMPLETE = '/auth/profile/complete';

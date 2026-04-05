@@ -239,6 +239,75 @@ async function main() {
     console.log(`  ✅ Lowongan: ${lowongan.judul} @ ${lowongan.perusahaan}`);
   }
 
+  // === PROGRAM PERSIAPAN ===
+  const programData = [
+    {
+      name: 'Persiapan Bahasa Jepang Level N4',
+      description: 'Pelajari bahasa Jepang tingkat lanjut untuk persiapan kerja di berbagai sektor industri di Jepang.',
+      duration: '3 Bulan',
+      category: 'bahasa',
+      level: 'Menengah',
+      moduleCount: 12,
+      isFree: false,
+      thumbnail: '/images/kerjadiluar/landingPage/HeroSection/section_gambar1.png',
+    },
+    {
+      name: 'Percakapan Bahasa Korea Sehari-hari',
+      description: 'Kuasai percakapan dasar hingga menengah bahasa Korea untuk bekal kerja di Korea Selatan.',
+      duration: '2 Bulan',
+      category: 'bahasa',
+      level: 'Pemula',
+      moduleCount: 8,
+      isFree: true,
+      thumbnail: '/images/kerjadiluar/landingPage/invitation/poster-1.png',
+    },
+    {
+      name: 'Teknisi Manufaktur Dasar',
+      description: 'Pelatihan skill teknis manufaktur untuk memenuhi standar kerja luar negeri, mulai dari pengoperasian mesin hingga Quality Control.',
+      duration: '2 Bulan',
+      category: 'teknis',
+      level: 'Pemula',
+      moduleCount: 8,
+      isFree: true,
+      thumbnail: '/images/kerjadiluar/landingPage/competency/competency-image-1.png',
+    },
+    {
+      name: 'Sistem Mekatronika & Otomasi',
+      description: 'Pelajari dasar-dasar sistem otomasi industri yang banyak dibutuhkan di pabrik-pabrik Jepang.',
+      duration: '3 Bulan',
+      category: 'teknis',
+      level: 'Menengah',
+      moduleCount: 10,
+      isFree: false,
+      thumbnail: '/images/kerjadiluar/landingPage/competency/competency-image-2.png',
+    },
+    {
+      name: 'Komunikasi Lintas Budaya',
+      description: 'Pahami etika komunikasi dan budaya kerja di negara tujuan agar Anda siap beradaptasi dengan lingkungan baru.',
+      duration: '1 Bulan',
+      category: 'softskill',
+      level: 'Menengah',
+      moduleCount: 4,
+      isFree: true,
+      thumbnail: '/images/kerjadiluar/landingPage/invitation/keterampilan-1.png',
+    },
+    {
+      name: 'Etos Kerja & Adaptasi Budaya',
+      description: 'Pelajari etos kerja dan cara beradaptasi dengan budaya kerja di Jepang dan Korea Selatan.',
+      duration: '1 Bulan',
+      category: 'softskill',
+      level: 'Pemula',
+      moduleCount: 5,
+      isFree: true,
+      thumbnail: '/images/kerjadiluar/landingPage/invitation/keterampilan-2.png',
+    },
+  ];
+
+  for (const program of programData) {
+    await prisma.programPersiapan.create({ data: program });
+    console.log(`  ✅ Program: ${program.name}`);
+  }
+
   console.log('🎉 Seeding selesai!');
 }
 

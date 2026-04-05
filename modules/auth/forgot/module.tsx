@@ -84,7 +84,7 @@ export const ForgotModule: FC = () => {
                 setPopupStatus(false);
                 setSent(false);
               }}
-              className="w-fit px-8 py-3 h-auto text-[16px] text-white rounded-lg border-2 border-neutral-200 appearance-none bg-[#3D8D7A] font-[600] tracking-wide"
+              className="w-fit px-8 py-3 h-auto text-[16px] text-white rounded-lg border-2 border-neutral-200 appearance-none bg-red-600 hover:bg-red-700 font-[600] tracking-wide"
             >
               Tutup
             </Button>
@@ -116,7 +116,7 @@ export const ForgotModule: FC = () => {
               <Button
                 type="submit"
                 disabled={!isValid}
-                className=" w-fit px-8 py-3 disabled:bg-neutral-400 h-auto text-[16px] text-white rounded-lg border-2 border-neutral-200 appearance-none bg-[#3D8D7A] font-[600] tracking-wide"
+                className=" w-fit px-8 py-3 disabled:bg-neutral-400 h-auto text-[16px] text-white rounded-lg border-2 border-neutral-200 appearance-none bg-red-600 hover:bg-red-700 font-[600] tracking-wide"
                 loading={isLoading ? 'Sedang Memuat...' : ''}
               >
                 Kirim

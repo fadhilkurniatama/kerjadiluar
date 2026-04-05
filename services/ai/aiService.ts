@@ -1,7 +1,4 @@
 import { AI_CONFIG, SYSTEM_PROMPT } from './config';
-import { DUMMY_PROGRAM_PERSIAPAN } from '../../hooks/program-persiapan/constant';
-import { DUMMY_PELATIHAN } from '../../hooks/pelatihan/constant';
-import { DUMMY_PEMBIAYAAN } from '../../hooks/pembiayaan/constant';
 
 export interface ChatMessage {
     role: 'user' | 'assistant' | 'system';
@@ -196,64 +193,32 @@ export class AIService {
 
         // Program Persiapan - General
         if (msg.match(/program persiapan|belajar|kursus|pembelajaran/) && !msg.match(/bahasa|teknis|soft\s*skill/)) {
-            const freePrograms = DUMMY_PROGRAM_PERSIAPAN.filter(p => p.isFree).length;
-            const paidPrograms = DUMMY_PROGRAM_PERSIAPAN.length - freePrograms;
-            
-            return `Program Persiapan kami dirancang untuk membekali Anda dengan keterampilan dasar sebelum bekerja di luar negeri.\n\n📚 Total: ${DUMMY_PROGRAM_PERSIAPAN.length} program\n✓ ${freePrograms} program GRATIS\n✓ ${paidPrograms} program berbayar\n\nKategori:\n• Bahasa (Jepang, Korea, Inggris)\n• Teknis (Manufaktur, Mekatronika)\n• Soft Skill (Komunikasi, Etos Kerja)\n\nLevel: Pemula, Menengah, Lanjutan\n\nApakah Anda ingin tahu lebih detail tentang kategori tertentu?`;
+            return `Program Persiapan kami dirancang untuk membekali Anda dengan keterampilan dasar sebelum bekerja di luar negeri.\n\n📚 Total: 6 program\n✓ 4 program GRATIS\n✓ 2 program berbayar\n\nKategori:\n• Bahasa (Jepang, Korea)\n• Teknis (Manufaktur, Mekatronika)\n• Soft Skill (Komunikasi, Etos Kerja)\n\nLevel: Pemula, Menengah, Lanjutan\n\nLihat selengkapnya di halaman Program Persiapan!`;
         }
 
         // Program Persiapan - Bahasa
         if (msg.match(/program.*bahasa|bahasa.*program|belajar bahasa/)) {
-            const bahasaPrograms = DUMMY_PROGRAM_PERSIAPAN.filter(p => p.category === 'bahasa');
-            let response = `Program Bahasa kami (${bahasaPrograms.length} program):\n\n`;
-            
-            bahasaPrograms.forEach((p, i) => {
-                response += `${i + 1}. ${p.name}\n   • Durasi: ${p.duration}\n   • Level: ${p.level}\n   • Biaya: ${p.isFree ? 'GRATIS' : 'Berbayar'}\n\n`;
-            });
-            
-            response += 'Ingin mendaftar program bahasa? Klik tombol "Daftar" di halaman Program Persiapan!';
-            return response;
+            return `Program Bahasa kami:\n\n1. Persiapan Bahasa Jepang Level N4\n   • Durasi: 3 Bulan\n   • Level: Menengah\n   • Biaya: Berbayar\n\n2. Percakapan Bahasa Korea Sehari-hari\n   • Durasi: 2 Bulan\n   • Level: Pemula\n   • Biaya: GRATIS\n\nIngin mendaftar program bahasa? Klik tombol "Daftar" di halaman Program Persiapan!`;
         }
 
         // Program Persiapan - Teknis
         if (msg.match(/program.*teknis|teknis.*program|keterampilan teknis/)) {
-            const teknisPrograms = DUMMY_PROGRAM_PERSIAPAN.filter(p => p.category === 'teknis');
-            let response = `Program Teknis kami (${teknisPrograms.length} program):\n\n`;
-            
-            teknisPrograms.forEach((p, i) => {
-                response += `${i + 1}. ${p.name}\n   • Durasi: ${p.duration}\n   • Level: ${p.level}\n   • Biaya: ${p.isFree ? 'GRATIS' : 'Berbayar'}\n\n`;
-            });
-            
-            response += 'Program teknis sangat dibutuhkan untuk bekerja di industri manufaktur Jepang dan Korea!';
-            return response;
+            return `Program Teknis kami:\n\n1. Teknisi Manufaktur Dasar\n   • Durasi: 2 Bulan\n   • Level: Pemula\n   • Biaya: GRATIS\n\n2. Sistem Mekatronika & Otomasi\n   • Durasi: 3 Bulan\n   • Level: Menengah\n   • Biaya: Berbayar\n\nProgram teknis sangat dibutuhkan untuk bekerja di industri manufaktur Jepang dan Korea!`;
         }
 
         // Pelatihan - General
         if (msg.match(/pelatihan|training|kelas/) && !msg.match(/jadwal|kapan|schedule/)) {
-            const freeTraining = DUMMY_PELATIHAN.filter(p => p.isFree).length;
-            const paidTraining = DUMMY_PELATIHAN.length - freeTraining;
-            
-            return `Pelatihan kami dipandu oleh instruktur berpengalaman dengan jadwal terstruktur.\n\n📅 Total: ${DUMMY_PELATIHAN.length} pelatihan aktif\n✓ ${freeTraining} pelatihan GRATIS\n✓ ${paidTraining} pelatihan berbayar\n\nKategori:\n• Bahasa (Jepang, Korea, Inggris)\n• Teknis (Welding, CNC, Electrical)\n• Budaya (Jepang, Korea)\n\nSemua pelatihan dimulai April 2026. Apakah Anda ingin melihat jadwal lengkapnya?`;
+            return `Pelatihan kami dipandu oleh instruktur berpengalaman dengan jadwal terstruktur.\n\n📅 Tersedia berbagai pelatihan aktif\n\nKategori:\n• Bahasa (Jepang, Korea, Inggris)\n• Teknis (Welding, CNC, Electrical)\n• Budaya (Jepang, Korea)\n\nKunjungi halaman Pelatihan untuk melihat jadwal lengkap dan mendaftar!`;
         }
 
         // Pelatihan - Jadwal
         if (msg.match(/jadwal.*pelatihan|pelatihan.*jadwal|kapan.*pelatihan|schedule/)) {
-            let response = `Jadwal Pelatihan April - Juni 2026:\n\n`;
-            
-            DUMMY_PELATIHAN.slice(0, 5).forEach((p, i) => {
-                const percentage = (p.enrolled / p.capacity) * 100;
-                const status = percentage >= 100 ? '🔴 PENUH' : percentage >= 90 ? '🟡 HAMPIR PENUH' : '🟢 TERSEDIA';
-                
-                response += `${i + 1}. ${p.name}\n   📅 ${p.schedule}\n   👥 ${p.enrolled}/${p.capacity} peserta ${status}\n   ⭐ ${p.rating}/5.0\n\n`;
-            });
-            
-            response += 'Daftar sekarang sebelum kuota penuh!';
-            return response;
+            return `Untuk jadwal pelatihan terbaru, silakan kunjungi halaman Pelatihan di website kami.\n\nDaftar sekarang sebelum kuota penuh!\n\nAtau hubungi CS kami:\n📞 +62 817-4481-7180\n💬 WhatsApp: +62 817-4481-7180`;
         }
 
         // Pembiayaan - General
         if (msg.match(/biaya|pembiayaan|cicilan|beasiswa|sponsor|bayar|harga/)) {
-            return `Kami menawarkan ${DUMMY_PEMBIAYAAN.length} skema pembiayaan untuk memudahkan Anda:\n\n1. 💳 Cicilan (Bunga Rendah)\n   • Range: Rp 1jt - 50jt\n   • Untuk yang punya penghasilan tetap\n   • Proses cepat & mudah\n\n2. 🎓 Beasiswa (Tanpa Bunga)\n   • Range: Rp 5jt - 100jt\n   • Untuk berprestasi & kurang mampu\n   • Butuh essay & rekomendasi\n\n3. 🏢 Sponsor Perusahaan (Full Sponsor)\n   • Range: Rp 10jt - Unlimited\n   • Full ditanggung perusahaan\n   • Butuh kontrak kerja\n\nSkema mana yang sesuai dengan kondisi Anda?`;
+            return `Kami menawarkan 3 skema pembiayaan untuk memudahkan Anda:\n\n1. 💳 Cicilan (Bunga Rendah)\n   • Range: Rp 1jt - 50jt\n   • Untuk yang punya penghasilan tetap\n\n2. 🎓 Beasiswa (Tanpa Bunga)\n   • Range: Rp 5jt - 100jt\n   • Untuk berprestasi & kurang mampu\n\n3. 🏢 Sponsor Perusahaan (Full Sponsor)\n   • Range: Rp 10jt - Unlimited\n   • Full ditanggung perusahaan\n\nSkema mana yang sesuai dengan kondisi Anda?`;
         }
 
         // Darurat
@@ -288,10 +253,7 @@ export class AIService {
 
         // Gratis
         if (msg.match(/gratis|free|tanpa biaya|tidak bayar/)) {
-            const freePrograms = DUMMY_PROGRAM_PERSIAPAN.filter(p => p.isFree);
-            const freeTraining = DUMMY_PELATIHAN.filter(p => p.isFree);
-            
-            return `Program & Pelatihan GRATIS:\n\n📚 Program Persiapan (${freePrograms.length} program):\n${freePrograms.map((p, i) => `${i + 1}. ${p.name} (${p.duration})`).join('\n')}\n\n📅 Pelatihan (${freeTraining.length} pelatihan):\n${freeTraining.map((p, i) => `${i + 1}. ${p.name} (${p.duration})`).join('\n')}\n\nSemua program gratis ini berkualitas tinggi dan dipandu instruktur berpengalaman!\n\nMau langsung daftar?`;
+            return `Program & Pelatihan GRATIS:\n\n📚 Program Persiapan:\n1. Percakapan Bahasa Korea Sehari-hari (2 Bulan)\n2. Teknisi Manufaktur Dasar (2 Bulan)\n3. Komunikasi Lintas Budaya (1 Bulan)\n4. Etos Kerja & Adaptasi Budaya (1 Bulan)\n\nSemua program gratis ini berkualitas tinggi dan dipandu instruktur berpengalaman!\n\nMau langsung daftar? Kunjungi halaman Program Persiapan!`;
         }
 
         // Thank you / Terima kasih

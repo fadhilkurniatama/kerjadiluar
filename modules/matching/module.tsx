@@ -13,7 +13,7 @@ export default function MatchingModule() {
   const { data: matches, isLoading } = useMatches(filters);
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
+    <div className="min-h-screen bg-[#FCF9F2] py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <MatchingHero />
         <MatchingFilters filters={filters} onFilterChange={setFilters} />

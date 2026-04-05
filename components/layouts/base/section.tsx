@@ -212,10 +212,6 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         link: '/lowongan-diluar/riwayat',
       },
       {
-        name: 'Lowongan',
-        link: '/lowongan-diluar',
-      },
-      {
         name: 'Program',
         link: '/program-persiapan',
       },
@@ -336,7 +332,6 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
       '/beranda',
       '/studi-ku',
       '/lowongan-diluar/riwayat',
-      '/lowongan-diluar',
       '/program-persiapan',
     ],
     []
@@ -353,11 +348,6 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         name: 'Lamaran',
         link: '/lowongan-diluar/riwayat',
         icon: <IoDocumentTextOutline size={20} />,
-      },
-      {
-        name: 'Lowongan',
-        link: '/lowongan-diluar',
-        icon: <FaClipboardList size={20} />,
       },
       {
         name: 'Studi-Ku',

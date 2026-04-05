@@ -2,10 +2,8 @@
 
 import { FC, ReactElement } from 'react';
 import Link from 'next/link';
-import {
-  ILowonganDiluar,
-  formatGaji,
-} from '../../../hooks/lowongan-diluar/constant';
+import { TLowonganDiluar } from '../../../hooks/lowongan-diluar/type';
+import { formatGaji } from '../../../hooks/lowongan-diluar/constant';
 
 export { HeroSection } from './HeroSection';
 export { FilterSection } from './FilterSection';
@@ -16,7 +14,7 @@ export { LoadMoreButton } from './LoadMoreButton';
 export { Footer } from './Footer';
 
 interface CardLowonganDiluarProps {
-  data: ILowonganDiluar;
+  data: TLowonganDiluar;
 }
 
 export const CardLowonganDiluar: FC<CardLowonganDiluarProps> = ({
@@ -27,9 +25,9 @@ export const CardLowonganDiluar: FC<CardLowonganDiluarProps> = ({
     perusahaan,
     negara,
     kota,
-    gaji_min,
-    mata_uang,
-    tipe_kontrak,
+    gajiMin,
+    mataUang,
+    tipeKontrak,
     status,
     deadline,
     kategori,
@@ -86,7 +84,7 @@ export const CardLowonganDiluar: FC<CardLowonganDiluarProps> = ({
         <div className="absolute left-0 top-8 bottom-8 w-px bg-gradient-to-b from-transparent via-[#C33149]/20 to-transparent hidden sm:block"></div>
 
         <div>
-          {/* Top block mapping loosely to "Willingness to spend" from reference */}
+          {/* Top block */}
           <div className="flex justify-between items-start mb-8">
             <div className="flex flex-col">
               <p
@@ -109,7 +107,7 @@ export const CardLowonganDiluar: FC<CardLowonganDiluarProps> = ({
                 Est. Pendapatan
               </p>
               <p className="text-xl font-black text-[#C33149] leading-none shrink-0 tracking-tight">
-                {formatGaji(gaji_min, 0, mata_uang).replace(' - ', '')}{' '}
+                {formatGaji(gajiMin, 0, mataUang).replace(' - ', '')}{' '}
                 <span className="text-[10px] font-bold text-[#C33149]/60 uppercase tracking-widest ml-1">
                   Limit
                 </span>
@@ -147,7 +145,7 @@ export const CardLowonganDiluar: FC<CardLowonganDiluarProps> = ({
                 Dev (Kontrak)
               </span>
               <span className="text-sm font-bold text-neutral-800 leading-snug">
-                {tipe_kontrak}
+                {tipeKontrak}
               </span>
             </div>
             <div className="flex flex-col border-l-[3px] border-[#C33149]/30 pl-3">

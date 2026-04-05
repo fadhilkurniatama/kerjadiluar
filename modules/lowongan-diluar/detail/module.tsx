@@ -3,13 +3,11 @@
 import { FC, ReactElement } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import {
-  ILowonganDiluar,
-  formatGaji,
-} from '../../../hooks/lowongan-diluar/constant';
+import { formatGaji } from '../../../hooks/lowongan-diluar/constant';
+import { TLowonganDiluar } from '../../../hooks/lowongan-diluar/type';
 
 interface DetailLowonganModuleProps {
-  data: ILowonganDiluar;
+  data: TLowonganDiluar;
 }
 
 export const DetailLowonganModule: FC<DetailLowonganModuleProps> = ({
@@ -25,14 +23,14 @@ export const DetailLowonganModule: FC<DetailLowonganModuleProps> = ({
     perusahaan,
     negara,
     kota,
-    gaji_min,
-    gaji_max,
-    mata_uang,
-    tipe_kontrak,
+    gajiMin,
+    gajiMax,
+    mataUang,
+    tipeKontrak,
     status,
     deskripsi,
-    deskripsi_lengkap,
-    tanggung_jawab,
+    deskripsiLengkap,
+    tanggungjawab,
     kualifikasi,
     benefit,
     deadline,
@@ -183,17 +181,17 @@ export const DetailLowonganModule: FC<DetailLowonganModuleProps> = ({
                 Deskripsi Pekerjaan
               </h2>
               <p className="text-neutral-600 leading-relaxed text-base mb-4">
-                {deskripsi_lengkap || deskripsi}
+                {deskripsiLengkap || deskripsi}
               </p>
             </section>
 
-            {tanggung_jawab && tanggung_jawab.length > 0 && (
+            {tanggungjawab && tanggungjawab.length > 0 && (
               <section>
                 <h2 className="text-xl font-bold text-neutral-900 mb-4 border-b pb-2">
                   Tanggung Jawab
                 </h2>
                 <ul className="list-disc pl-5 text-neutral-600 space-y-2 text-base">
-                  {tanggung_jawab.map((item, index) => (
+                  {tanggungjawab.map((item, index) => (
                     <li key={index}>{item}</li>
                   ))}
                 </ul>
@@ -290,7 +288,7 @@ export const DetailLowonganModule: FC<DetailLowonganModuleProps> = ({
                     Estimasi Pendapatan
                   </p>
                   <p className="text-sm font-semibold text-neutral-800">
-                    {formatGaji(gaji_min, gaji_max, mata_uang)}
+                    {formatGaji(gajiMin, gajiMax, mataUang)}
                   </p>
                 </div>
               </div>
@@ -316,7 +314,7 @@ export const DetailLowonganModule: FC<DetailLowonganModuleProps> = ({
                     Tipe Kontrak
                   </p>
                   <p className="text-sm font-semibold text-neutral-800">
-                    {tipe_kontrak}
+                    {tipeKontrak}
                   </p>
                 </div>
               </div>

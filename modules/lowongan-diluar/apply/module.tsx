@@ -1,18 +1,19 @@
 'use client';
 
 import { FC, ReactElement, useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { ILowonganDiluar } from '../../../hooks/lowongan-diluar/constant';
-import { saveLamaran } from '../../../hooks/lowongan-diluar/storage';
+import { useParams, useRouter } from 'next/navigation';
+import { useLowonganDiluarDetail } from '../../../hooks/lowongan-diluar/hook';
+import { useSubmitLamaran } from '../../../hooks/lowongan-diluar/hook';
 
-interface ApplyLowonganModuleProps {
-  data: ILowonganDiluar;
-}
-
-export const ApplyLowonganModule: FC<ApplyLowonganModuleProps> = ({
-  data,
-}): ReactElement => {
+export const ApplyLowonganModule: FC = (): ReactElement => {
+  const params = useParams();
   const router = useRouter();
+  const id = params?.id as string;
+
+  const { data: response, isLoading } = useLowonganDiluarDetail(id);
+  const data = response?.data;
+  const submitMutation = useSubmitLamaran();
+
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -42,49 +43,68 @@ export const ApplyLowonganModule: FC<ApplyLowonganModuleProps> = ({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Validate cover letter
     if (!formData.coverLetterFile && !formData.coverLetterLink) {
       alert('Harap upload file surat lamaran atau masukkan link surat lamaran');
       return;
     }
 
+    if (!data) return;
+
     setIsSubmitting(true);
 
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 2000));
+    try {
+      await submitMutation.mutateAsync({
+        lowonganId: data.id,
+        namaLengkap: formData.fullName,
+        email: formData.email,
+        nomorTelepon: formData.phone,
+        cvFileName: formData.resume?.name || 'CV.pdf',
+        portfolioLink: formData.portfolio || undefined,
+        suratLamaranFileName: formData.coverLetterFile?.name || undefined,
+        suratLamaranLink: formData.coverLetterLink || undefined,
+      });
 
-    // Generate unique ID
-    const lamaranId = `lamaran_${Date.now()}`;
-
-    // Save to localStorage
-    saveLamaran({
-      id: lamaranId,
-      lowonganId: data.id,
-      judul: data.judul,
-      perusahaan: data.perusahaan,
-      negara: data.negara,
-      kota: data.kota,
-      tipeKontrak: data.tipe_kontrak,
-      tanggalLamar: new Date().toISOString().split('T')[0],
-      status: 'pending',
-      catatan:
-        'Lamaran Anda sedang diproses. Tim HR akan menghubungi Anda segera.',
-      namaLengkap: formData.fullName,
-      email: formData.email,
-      nomorTelepon: formData.phone,
-      cvFileName: formData.resume?.name || 'CV.pdf',
-      portfolioLink: formData.portfolio || undefined,
-      suratLamaranFileName: formData.coverLetterFile?.name || undefined,
-      suratLamaranLink: formData.coverLetterLink || undefined,
-    });
-
-    // Redirect to success page with job info
-    const params = new URLSearchParams({
-      job: data.judul,
-      company: data.perusahaan,
-    });
-    router.push(`/lowongan-diluar/apply/success?${params.toString()}`);
+      const queryParams = new URLSearchParams({
+        job: data.judul,
+        company: data.perusahaan,
+      });
+      router.push(`/lowongan-diluar/apply/success?${queryParams.toString()}`);
+    } catch (error: any) {
+      alert(error.response?.data?.message || 'Gagal mengirim lamaran');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
+
+  if (isLoading) {
+    return (
+      <main className="bg-neutral-50 min-h-screen pt-4 pb-20">
+        <div className="max-w-4xl mx-auto px-5 animate-pulse space-y-6">
+          <div className="h-8 bg-neutral-200 rounded w-1/4" />
+          <div className="h-40 bg-neutral-200 rounded-3xl" />
+          <div className="h-64 bg-neutral-200 rounded-3xl" />
+        </div>
+      </main>
+    );
+  }
+
+  if (!data) {
+    return (
+      <main className="bg-neutral-50 min-h-screen pt-4 pb-20">
+        <div className="max-w-4xl mx-auto px-5 text-center py-20">
+          <h1 className="text-2xl font-bold text-neutral-800 mb-4">
+            Lowongan tidak ditemukan
+          </h1>
+          <button
+            onClick={() => router.push('/lowongan-diluar')}
+            className="px-6 py-3 bg-red-base text-white rounded-xl font-semibold hover:bg-red-700 transition"
+          >
+            Kembali ke Daftar Lowongan
+          </button>
+        </div>
+      </main>
+    );
+  }
 
   const isJepang = data.negara === 'Jepang';
 
@@ -151,34 +171,32 @@ export const ApplyLowonganModule: FC<ApplyLowonganModuleProps> = ({
             Tentang Posisi Ini
           </h2>
           <p className="text-neutral-600 leading-relaxed mb-6">
-            {data.deskripsi_lengkap || data.deskripsi}
+            {data.deskripsiLengkap || data.deskripsi}
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Tanggung Jawab */}
-            {data.tanggung_jawab && data.tanggung_jawab.length > 0 && (
+            {data.tanggungjawab && data.tanggungjawab.length > 0 && (
               <div className="bg-white rounded-2xl p-5 border border-neutral-200">
                 <h3 className="font-bold text-neutral-900 mb-3 flex items-center gap-2">
                   <span className="w-2 h-2 bg-[#8C1712] rounded-full"></span>
                   Tanggung Jawab Utama
                 </h3>
                 <ul className="space-y-2 text-sm text-neutral-600">
-                  {data.tanggung_jawab.slice(0, 4).map((item, index) => (
+                  {data.tanggungjawab.slice(0, 4).map((item, index) => (
                     <li key={index} className="flex items-start gap-2">
                       <span className="text-[#8C1712] mt-1">•</span>
                       <span>{item}</span>
                     </li>
                   ))}
-                  {data.tanggung_jawab.length > 4 && (
+                  {data.tanggungjawab.length > 4 && (
                     <li className="text-[#8C1712] font-semibold text-xs">
-                      +{data.tanggung_jawab.length - 4} lainnya
+                      +{data.tanggungjawab.length - 4} lainnya
                     </li>
                   )}
                 </ul>
               </div>
             )}
 
-            {/* Kualifikasi */}
             {data.kualifikasi && data.kualifikasi.length > 0 && (
               <div className="bg-white rounded-2xl p-5 border border-neutral-200">
                 <h3 className="font-bold text-neutral-900 mb-3 flex items-center gap-2">
@@ -202,7 +220,6 @@ export const ApplyLowonganModule: FC<ApplyLowonganModuleProps> = ({
             )}
           </div>
 
-          {/* Benefits Preview */}
           {data.benefit && data.benefit.length > 0 && (
             <div className="mt-6 bg-gradient-to-r from-[#8C1712]/5 to-[#AC1F18]/5 rounded-2xl p-5 border border-[#8C1712]/10">
               <h3 className="font-bold text-neutral-900 mb-3 flex items-center gap-2">
@@ -248,7 +265,6 @@ export const ApplyLowonganModule: FC<ApplyLowonganModuleProps> = ({
             </h2>
 
             <div className="space-y-5">
-              {/* Full Name */}
               <div>
                 <label
                   htmlFor="fullName"
@@ -268,7 +284,6 @@ export const ApplyLowonganModule: FC<ApplyLowonganModuleProps> = ({
                 />
               </div>
 
-              {/* Email */}
               <div>
                 <label
                   htmlFor="email"
@@ -288,7 +303,6 @@ export const ApplyLowonganModule: FC<ApplyLowonganModuleProps> = ({
                 />
               </div>
 
-              {/* Phone */}
               <div>
                 <label
                   htmlFor="phone"
@@ -317,7 +331,6 @@ export const ApplyLowonganModule: FC<ApplyLowonganModuleProps> = ({
             </h2>
 
             <div className="space-y-5">
-              {/* Resume */}
               <div>
                 <label
                   htmlFor="resume"
@@ -325,23 +338,20 @@ export const ApplyLowonganModule: FC<ApplyLowonganModuleProps> = ({
                 >
                   Upload CV/Resume <span className="text-red-500">*</span>
                 </label>
-                <div className="relative">
-                  <input
-                    type="file"
-                    id="resume"
-                    name="resume"
-                    required
-                    accept=".pdf,.doc,.docx"
-                    onChange={handleFileChange}
-                    className="w-full px-4 py-3 rounded-xl border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-[#8C1712] focus:border-transparent transition-all file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-[#8C1712] file:text-white hover:file:bg-[#6B100C] file:cursor-pointer"
-                  />
-                </div>
+                <input
+                  type="file"
+                  id="resume"
+                  name="resume"
+                  required
+                  accept=".pdf,.doc,.docx"
+                  onChange={handleFileChange}
+                  className="w-full px-4 py-3 rounded-xl border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-[#8C1712] focus:border-transparent transition-all file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-[#8C1712] file:text-white hover:file:bg-[#6B100C] file:cursor-pointer"
+                />
                 <p className="text-xs text-neutral-500 mt-2">
                   Format: PDF, DOC, DOCX (Max 5MB)
                 </p>
               </div>
 
-              {/* Portfolio */}
               <div>
                 <label
                   htmlFor="portfolio"
@@ -369,7 +379,6 @@ export const ApplyLowonganModule: FC<ApplyLowonganModuleProps> = ({
             </h2>
 
             <div className="space-y-5">
-              {/* Cover Letter File Upload */}
               <div>
                 <label
                   htmlFor="coverLetterFile"
@@ -377,22 +386,19 @@ export const ApplyLowonganModule: FC<ApplyLowonganModuleProps> = ({
                 >
                   Upload Surat Lamaran (PDF)
                 </label>
-                <div className="relative">
-                  <input
-                    type="file"
-                    id="coverLetterFile"
-                    name="coverLetterFile"
-                    accept=".pdf"
-                    onChange={handleFileChange}
-                    className="w-full px-4 py-3 rounded-xl border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-[#8C1712] focus:border-transparent transition-all file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-[#8C1712] file:text-white hover:file:bg-[#6B100C] file:cursor-pointer"
-                  />
-                </div>
+                <input
+                  type="file"
+                  id="coverLetterFile"
+                  name="coverLetterFile"
+                  accept=".pdf"
+                  onChange={handleFileChange}
+                  className="w-full px-4 py-3 rounded-xl border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-[#8C1712] focus:border-transparent transition-all file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-[#8C1712] file:text-white hover:file:bg-[#6B100C] file:cursor-pointer"
+                />
                 <p className="text-xs text-neutral-500 mt-2">
                   Format: PDF (Max 5MB)
                 </p>
               </div>
 
-              {/* Divider */}
               <div className="flex items-center gap-4">
                 <div className="flex-1 h-px bg-neutral-300"></div>
                 <span className="text-sm font-semibold text-neutral-500">
@@ -401,7 +407,6 @@ export const ApplyLowonganModule: FC<ApplyLowonganModuleProps> = ({
                 <div className="flex-1 h-px bg-neutral-300"></div>
               </div>
 
-              {/* Cover Letter Link */}
               <div>
                 <label
                   htmlFor="coverLetterLink"
@@ -423,12 +428,10 @@ export const ApplyLowonganModule: FC<ApplyLowonganModuleProps> = ({
                 </p>
               </div>
 
-              {/* Validation Message */}
               {!formData.coverLetterFile && !formData.coverLetterLink && (
                 <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-4">
                   <p className="text-sm text-yellow-800 font-medium">
-                    ⚠️ Harap upload file surat lamaran atau masukkan link surat
-                    lamaran
+                    Harap upload file surat lamaran atau masukkan link surat lamaran
                   </p>
                 </div>
               )}

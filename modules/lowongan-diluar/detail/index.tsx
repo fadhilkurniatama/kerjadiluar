@@ -11,17 +11,28 @@ import {
   ArrowLeft,
   Building2,
 } from 'lucide-react';
-import {
-  getLowonganById,
-  formatGaji,
-} from '../../../hooks/lowongan-diluar/constant';
+import { formatGaji } from '../../../hooks/lowongan-diluar/constant';
+import { useLowonganDiluarDetail } from '../../../hooks/lowongan-diluar/hook';
 
 export const LowonganDiluarDetailModule: FC = (): ReactElement => {
   const params = useParams();
   const router = useRouter();
   const id = params?.id as string;
 
-  const lowongan = getLowonganById(id);
+  const { data: response, isLoading } = useLowonganDiluarDetail(id);
+  const lowongan = response?.data;
+
+  if (isLoading) {
+    return (
+      <main className="bg-[#FCF9F2] min-h-screen px-4 lg:px-[66px] py-12">
+        <div className="max-w-5xl mx-auto animate-pulse space-y-6">
+          <div className="h-8 bg-neutral-200 rounded w-1/3" />
+          <div className="h-48 bg-neutral-200 rounded-3xl" />
+          <div className="h-32 bg-neutral-200 rounded-3xl" />
+        </div>
+      </main>
+    );
+  }
 
   if (!lowongan) {
     return (
@@ -42,11 +53,7 @@ export const LowonganDiluarDetailModule: FC = (): ReactElement => {
   }
 
   const isOpen = lowongan.status === 'open';
-  const formattedGaji = formatGaji(
-    lowongan.gaji_min,
-    lowongan.gaji_max,
-    lowongan.mata_uang
-  );
+  const formattedGaji = formatGaji(lowongan.gajiMin, lowongan.gajiMax, lowongan.mataUang);
 
   const handleLamar = () => {
     router.push(`/lowongan-diluar/apply/${lowongan.id}`);
@@ -114,7 +121,6 @@ export const LowonganDiluarDetailModule: FC = (): ReactElement => {
 
         {/* Info Summary Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-          {/* Lokasi Card */}
           <div className="bg-white rounded-2xl p-6 shadow-md border border-neutral-100">
             <div className="flex items-center gap-3 mb-2">
               <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
@@ -129,7 +135,6 @@ export const LowonganDiluarDetailModule: FC = (): ReactElement => {
             </div>
           </div>
 
-          {/* Gaji Card */}
           <div className="bg-white rounded-2xl p-6 shadow-md border border-neutral-100">
             <div className="flex items-center gap-3 mb-2">
               <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
@@ -144,7 +149,6 @@ export const LowonganDiluarDetailModule: FC = (): ReactElement => {
             </div>
           </div>
 
-          {/* Tipe Kontrak Card */}
           <div className="bg-white rounded-2xl p-6 shadow-md border border-neutral-100">
             <div className="flex items-center gap-3 mb-2">
               <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
@@ -155,7 +159,7 @@ export const LowonganDiluarDetailModule: FC = (): ReactElement => {
                   Tipe Kontrak
                 </p>
                 <p className="text-lg font-bold text-neutral-900">
-                  {lowongan.tipe_kontrak}
+                  {lowongan.tipeKontrak}
                 </p>
               </div>
             </div>
@@ -168,17 +172,16 @@ export const LowonganDiluarDetailModule: FC = (): ReactElement => {
             Deskripsi Pekerjaan
           </h2>
           <p className="text-neutral-700 leading-relaxed mb-6">
-            {lowongan.deskripsi_lengkap || lowongan.deskripsi}
+            {lowongan.deskripsiLengkap || lowongan.deskripsi}
           </p>
 
-          {/* Tanggung Jawab */}
-          {lowongan.tanggung_jawab && lowongan.tanggung_jawab.length > 0 && (
+          {lowongan.tanggungjawab && lowongan.tanggungjawab.length > 0 && (
             <div className="mb-6">
               <h3 className="text-xl font-bold text-neutral-900 mb-3">
                 Tanggung Jawab
               </h3>
               <ul className="space-y-2">
-                {lowongan.tanggung_jawab.map((item, index) => (
+                {lowongan.tanggungjawab.map((item, index) => (
                   <li key={index} className="flex items-start gap-3">
                     <CheckCircle2 className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
                     <span className="text-neutral-700">{item}</span>
@@ -189,7 +192,6 @@ export const LowonganDiluarDetailModule: FC = (): ReactElement => {
           )}
         </div>
 
-        {/* Persyaratan */}
         {lowongan.kualifikasi && lowongan.kualifikasi.length > 0 && (
           <div className="bg-white rounded-3xl p-8 lg:p-10 shadow-lg mb-6">
             <h2 className="text-2xl font-bold text-neutral-900 mb-4">
@@ -206,7 +208,6 @@ export const LowonganDiluarDetailModule: FC = (): ReactElement => {
           </div>
         )}
 
-        {/* Benefit */}
         {lowongan.benefit && lowongan.benefit.length > 0 && (
           <div className="bg-white rounded-3xl p-8 lg:p-10 shadow-lg mb-8">
             <h2 className="text-2xl font-bold text-neutral-900 mb-4">

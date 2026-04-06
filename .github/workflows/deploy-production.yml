@@ -151,10 +151,10 @@ jobs:
             cd ~/fe-kerjadiluar
 
             # Pull latest image
-            docker compose pull
+            docker compose -f docker-compose.prod.yml pull
 
             # Restart with new image
-            docker compose up -d --remove-orphans
+            docker compose -f docker-compose.prod.yml up -d --remove-orphans
 
             # Cleanup old images
             docker image prune -f

@@ -15,10 +15,15 @@ RUN adduser --system --uid 1001 nextjs
 COPY package.json yarn.lock ./
 COPY prisma ./prisma
 
+# Install all deps (need prisma CLI from devDependencies for generate)
 RUN --mount=type=cache,target=/usr/local/share/.cache/yarn \
-    yarn install --frozen-lockfile --production --network-timeout 100000
+    yarn install --frozen-lockfile --network-timeout 100000
 
+# Generate Prisma client with correct binary target
 RUN yarn prisma generate
+
+# Remove devDependencies for smaller image
+RUN yarn install --frozen-lockfile --production --network-timeout 100000
 
 COPY --chown=nextjs:nodejs .next ./.next
 COPY --chown=nextjs:nodejs public ./public

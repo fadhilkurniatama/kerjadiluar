@@ -166,3 +166,12 @@ app.*.symbols
 node_modules
 dist/
 .next/
+
+# Environment
+.env
+.env.local
+.env.production
+.env.development
+
+# Package manager
+package-lock.json

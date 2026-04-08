@@ -1,7 +1,7 @@
 'use client';
 
-import Program_persiapanModule from '@/modules/admin/program-persiapan/module';
+import ProgramPersiapanModule from '@/modules/admin/program-persiapan/module';
 
-export default function program_persiapanPage() {
-  return <Program_persiapanModule />;
+export default function ProgramPersiapanPage() {
+  return <ProgramPersiapanModule />;
 }

@@ -1,371 +1,313 @@
-# Assignment: Intern 1 — Kelola Lowongan + Kelola Rekrutmen Mitra
+# Assignment: Intern 6 — Kontrak + Pembiayaan + Paket & Pembayaran
 
 ## Overview
-Kamu bertanggung jawab membangun 2 modul admin di the admin section (`app/admin/`):
-1. **Kelola Lowongan** — CRUD lowongan kerja Jepang & Korea
-2. **Kelola Rekrutmen Mitra** — CRUD perusahaan mitra rekrutmen
+Kamu bertanggung jawab membangun 3 modul admin di the admin section (`app/admin/`):
+1. **Kelola Kontrak** — Kontrak program + kontrak kerja LN, upload PDF, timeline status
+2. **Kelola Pembiayaan** — CRUD skema + review pengajuan
+3. **Kelola Paket & Pembayaran** — CRUD paket harga + riwayat pembayaran
+
+Semua modul ini berhubungan dengan **keuangan & kontrak**.
 
 ## Referensi (Golden Example)
-Sebelum mulai, pelajari modul **Peserta** sebagai contoh pattern yang harus diikuti:
+Pelajari modul **Peserta**:
 - Data layer: `hooks/admin/peserta/`
 - UI layer: `modules/admin/peserta/`
 - Page layer: `app/admin/peserta/`
 
-## Cara Kerja
-1. `yarn dev` — jalankan dev server
-2. Buat file sesuai daftar di bawah
-3. `yarn build` — WAJIB jalankan setiap selesai 1 modul untuk verify tidak ada error
-4. Commit dengan format: `feat(lowongan): deskripsi singkat`
-5. Push ke branch ini: `git push origin intern/1-lowongan-rekrutmen`
-
-## Rules
-- **JANGAN ubah file di luar folder yang di-assign** (jangan ubah sidebar, layout, atau file modul lain)
-- Selalu mock data dulu, real API nanti
-- Setiap mock request pakai `setTimeout(resolve, 500)` untuk simulasi loading
-- Selalu ada loading skeleton (`animate-pulse`) dan error state
-- Gunakan `lucide-react` untuk icons
-- Gunakan Tailwind CSS, JANGAN inline styles
-- Responsive: mobile-first (1 col mobile, 2 tablet, 3-4 desktop)
-- JANGAN commit file `.next/` atau `dist/`
-
-## Naming Convention
-- Folder: kebab-case (`lowongan`, `rekrutmen`)
-- Component files: kebab-case (`lowongan-table.tsx`)
-- Types: PascalCase prefix T (`TLowongan`, `TRekrutmen`)
-- Hooks: camelCase prefix use (`useLowongan`, `useRekrutmen`)
-- Constants: UPPER_SNAKE_CASE (`MOCK_LOWONGAN`)
-- Commit: `feat(lowongan): add type definitions`
+## Cara Kerja & Rules
+- `yarn dev` → dev, `yarn build` → verify
+- **JANGAN ubah file di luar folder yang di-assign**
+- Mock data + `setTimeout(resolve, 500)`, loading skeleton, error state
+- `lucide-react` icons, Tailwind CSS, responsive mobile-first
+- Commit: `feat(kontrak): deskripsi`
+- Push: `git push origin intern/6-kontrak-pembiayaan-paket`
 
 ---
 
-## Modul 1: Kelola Lowongan
+## Modul 1: Kelola Kontrak
 
-### Spec (dari design doc section 6.4)
-- **CRUD:** Create/edit/delete lowongan kerja Jepang & Korea
-- **List:** Tabel + filter (negara, tipe, status open/closed) + pagination
-- **Detail:** Info lengkap + daftar pelamar per lowongan
-- **Form:** Judul, Perusahaan, Negara, Tipe, Deskripsi, Requirements (dynamic list), Gaji, Deadline, Status
+### Spec (design doc section 6.11)
+- **Kontrak Program:** CRUD kontrak peserta dengan platform
+- **Kontrak Kerja LN:** CRUD kontrak peserta dengan perusahaan LN
+- **List:** Filter status (draft/in-review/pending-signature/active/completed/terminated) + pagination
+- **Upload Dokumen:** Upload PDF kontrak
+- **Timeline Status:** Visual track draft → review → signature → active → completed
+- **Form:** Peserta, Perusahaan, Posisi, Durasi, Tanggal Mulai/Selesai, Gaji, Benefits (dynamic), Dokumen PDF, Status
 
 ### File Yang Harus Dibuat
 
-#### Data Layer: `hooks/admin/lowongan/`
+#### Data Layer: `hooks/admin/kontrak/`
 
 **1. `type.d.ts`**
 ```typescript
-export type TLowongan = {
+export type TKontrakType = 'program' | 'kerja-ln';
+export type TKontrakStatus = 'draft' | 'in-review' | 'pending-signature' | 'active' | 'completed' | 'terminated';
+
+export type TKontrak = {
   id: string;
-  title: string;
+  type: TKontrakType;
+  typeLabel: string;
+  participantId: string;
+  participantName: string;
   company: string;
-  country: 'jp' | 'kr';
-  type: 'full-time' | 'contract';
-  status: 'open' | 'closed';
+  position: string;
+  duration: string;
+  startDate: string;
+  endDate: string;
   salary: string;
-  description: string;
-  requirements: string[];
-  deadline: string;
-  postedAt: string;
-  applicantCount: number;
+  benefits: string[];
+  documentUrl?: string;
+  status: TKontrakStatus;
+  reviewedBy?: string;
+  createdAt: string;
 };
 
-export type TLowonganApplicant = {
+export type TKontrakFilters = {
+  search?: string;
+  type?: TKontrakType;
+  status?: TKontrakStatus;
+  page?: number;
+  limit?: number;
+};
+
+export type TKontrakForm = {
+  type: TKontrakType;
+  participantId: string;
+  company: string;
+  position: string;
+  duration: string;
+  startDate: string;
+  endDate: string;
+  salary: string;
+  benefits: string[];
+  documentUrl?: string;
+  status: TKontrakStatus;
+};
+```
+
+**2. `constant.ts`** — 10 kontrak (mix program/kerja-ln, berbagai status)
+**3. `request.ts`** — CRUD + uploadDocument
+```typescript
+export async function getKontrak(filters?: TKontrakFilters): Promise<PaginatedResponse<TKontrak>>
+export async function getKontrakById(id: string): Promise<TKontrak>
+export async function createKontrak(data: TKontrakForm): Promise<TKontrak>
+export async function updateKontrak(id: string, data: TKontrakForm): Promise<TKontrak>
+export async function deleteKontrak(id: string): Promise<void>
+export async function updateKontrakStatus(id: string, status: TKontrakStatus): Promise<void>
+```
+**4. `hook.ts`** — useKontrak, useKontrakDetail, useCreateKontrak, useUpdateKontrak, useDeleteKontrak, useUpdateKontrakStatus
+**5. `index.ts`**
+
+#### UI Layer: `modules/admin/kontrak/`
+
+**6. `components/kontrak-filters.tsx`** — Search, Tipe (Program/Kerja LN), Status (6 pilihan)
+**7. `components/kontrak-table.tsx`** — Peserta, Tipe (badge), Perusahaan, Posisi, Durasi, Status (badge berwarna per status), Aksi
+**8. `components/kontrak-form.tsx`** — Form create/edit + dynamic benefits list + file upload (mock)
+**9. `module.tsx`** — List page
+
+#### Detail: `modules/admin/kontrak/detail/`
+**10. `components/kontrak-info.tsx`** — Info lengkap + link download PDF
+**11. `components/kontrak-timeline.tsx`** — Timeline visual: draft → in-review → pending-signature → active → completed. Step yang sudah dilalui: hijau. Aktif: biru pulse. Belum: gray dashed
+**12. `module.tsx`** — Detail assembly + tombol update status
+
+#### Pages: `app/admin/kontrak/`
+**13. `page.tsx`** + **14. `[id]/page.tsx`**
+
+### Commit Sequence
+```
+feat(kontrak): add type definitions and mock data
+feat(kontrak): add hooks and request layer
+feat(kontrak): add list page with filters
+feat(kontrak): add detail page with status timeline
+feat(kontrak): add create/edit form
+```
+
+---
+
+## Modul 2: Kelola Pembiayaan
+
+### Spec (design doc section 6.16)
+- **Tab Skema:** Card grid skema (Cicilan/Beasiswa/Sponsor) + CRUD
+- **Tab Pengajuan:** Tabel pengajuan peserta + filter status (pending/approved/rejected/disbursed) + pagination
+- **Review Pengajuan:** Detail + approve/reject + catatan
+- **Form Skema:** Nama, Tipe, Deskripsi, Syarat (dynamic), Min/Max Amount, Bunga, Status
+
+### File Yang Harus Dibuat
+
+#### Data Layer: `hooks/admin/pembiayaan/`
+
+**1. `type.d.ts`**
+```typescript
+export type TPembiayaanType = 'cicilan' | 'beasiswa' | 'sponsor';
+
+export type TPembiayaanSkema = {
+  id: string;
+  name: string;
+  type: TPembiayaanType;
+  typeLabel: string;
+  description: string;
+  terms: string[];
+  minAmount: number;
+  maxAmount: number;
+  interestRate: number; // percentage, 0 for beasiswa
+  status: 'active' | 'inactive';
+  createdAt: string;
+};
+
+export type TPembiayaanPengajuan = {
   id: string;
   participantId: string;
   participantName: string;
   participantEmail: string;
-  appliedAt: string;
-  status: 'pending' | 'reviewed' | 'accepted' | 'rejected';
-  matchScore?: number;
+  skemaId: string;
+  skemaName: string;
+  skemaType: TPembiayaanType;
+  amount: number;
+  status: 'pending' | 'approved' | 'rejected' | 'disbursed';
+  reviewedBy?: string;
+  notes?: string;
+  createdAt: string;
 };
 
-export type TLowonganDetail = TLowongan & {
-  applicants: TLowonganApplicant[];
-};
-
-export type TLowonganFilters = {
-  search?: string;
-  country?: 'jp' | 'kr';
-  type?: 'full-time' | 'contract';
-  status?: 'open' | 'closed';
-  page?: number;
-  limit?: number;
-};
-
-export type TLowonganForm = {
-  title: string;
-  company: string;
-  country: 'jp' | 'kr';
-  type: 'full-time' | 'contract';
+export type TPembiayaanSkemaForm = {
+  name: string;
+  type: TPembiayaanType;
   description: string;
-  requirements: string[];
-  salary: string;
-  deadline: string;
-  status: 'open' | 'closed';
+  terms: string[];
+  minAmount: number;
+  maxAmount: number;
+  interestRate: number;
+  status: 'active' | 'inactive';
 };
 ```
 
-**2. `constant.ts`** — Mock data 10 lowongan dengan:
-- Mix negara Jepang & Korea
-- Mix tipe full-time & contract
-- Mix status open & closed
-- Nama perusahaan Jepang/Korea yang realistis
-- Requirements yang relevan (bahasa, skill teknis)
-- Gaji dalam format "¥250,000/bulan" atau "₩2,500,000/bulan"
-- 3-5 applicants per lowongan
+**2. `constant.ts`** — 5 skema (mix cicilan/beasiswa/sponsor) + 12 pengajuan
+**3. `request.ts`** — CRUD skema + list pengajuan + approvePengajuan + rejectPengajuan
+**4. `hook.ts`** — usePembiayaanSkema, usePembiayaanPengajuan, useCreateSkema, useUpdateSkema, useDeleteSkema, useApprovePengajuan, useRejectPengajuan
+**5. `index.ts`**
 
-**3. `request.ts`** — Functions:
-```typescript
-export async function getLowongan(filters?: TLowonganFilters): Promise<PaginatedResponse<TLowongan>>
-export async function getLowonganById(id: string): Promise<TLowonganDetail>
-export async function createLowongan(data: TLowonganForm): Promise<TLowongan>
-export async function updateLowongan(id: string, data: TLowonganForm): Promise<TLowongan>
-export async function deleteLowongan(id: string): Promise<void>
-```
-Semua return mock data dengan `setTimeout 500ms`. Import `PaginatedResponse` dari `../../types/common`.
+#### UI Layer: `modules/admin/pembiayaan/`
 
-**4. `hook.ts`** — Hooks:
-```typescript
-export function useLowongan(filters?: TLowonganFilters) // useQuery
-export function useLowonganDetail(id: string) // useQuery
-export function useCreateLowongan() // useMutation + invalidate
-export function useUpdateLowongan() // useMutation + invalidate
-export function useDeleteLowongan() // useMutation + invalidate
-```
+**6. `components/skema-cards.tsx`** — Card grid skema: nama, tipe (badge), range amount, bunga, status. Tombol Edit/Hapus per card
+**7. `components/skema-form.tsx`** — Form create/edit skema + dynamic terms list
+**8. `components/pengajuan-table.tsx`** — Peserta, Skema, Tipe, Jumlah (format Rp), Status (badge), Tanggal, Aksi (Review)
+**9. `components/pengajuan-review-modal.tsx`** — Modal: info pengajuan + tombol Approve/Reject + textarea catatan
+**10. `module.tsx`** — 2 tab: "Skema Pembiayaan" + "Pengajuan"
 
-**5. `index.ts`** — Barrel export semua
-
-#### UI Layer: `modules/admin/lowongan/`
-
-**6. `components/lowongan-filters.tsx`**
-- Search input (placeholder: "Cari judul atau perusahaan...")
-- Filter: Negara (Jepang/Korea), Tipe (Full-time/Contract), Status (Open/Closed)
-- Tombol reset filters
-
-**7. `components/lowongan-table.tsx`**
-- Kolom: Judul, Perusahaan, Negara (flag+nama), Tipe (badge), Gaji, Deadline, Status (badge hijau open/merah closed), Pelamar (count), Aksi (Lihat/Edit/Hapus)
-- Pagination: showing X-Y of Z, prev/next
-- Klik Lihat → router.push ke `/lowongan/[id]`
-
-**8. `components/lowongan-form.tsx`**
-- Form create/edit dengan React Hook Form + Zod validation
-- Fields: Judul (text), Perusahaan (text), Negara (select), Tipe (select), Deskripsi (textarea), Requirements (dynamic list — bisa tambah/hapus item), Gaji (text), Deadline (date), Status (select)
-- Tombol Simpan + Batal
-- Mode: create (kosong) dan edit (prefilled)
-
-**9. `module.tsx`** — List page assembly:
-- Heading "Kelola Lowongan" + tombol "Tambah Lowongan" (buka form)
-- LowonganFilters
-- LowonganTable
-- Loading skeleton + error state
-- Modal form untuk create/edit
-
-#### Detail Page: `modules/admin/lowongan/detail/`
-
-**10. `components/lowongan-info.tsx`**
-- Card info lengkap: judul, perusahaan, negara, tipe, gaji, deadline, status
-- Deskripsi lengkap
-- Requirements list (bullet points)
-
-**11. `components/lowongan-applicants.tsx`**
-- Tabel pelamar: Nama, Email, Tanggal Lamar, Status (badge), Match Score (jika ada), Aksi
-- Filter status applicant
-
-**12. `module.tsx`** — Detail page assembly:
-- Breadcrumb: Lowongan > [judul]
-- LowonganInfo
-- LowonganApplicants
-- Tombol Edit + Hapus
-
-#### Page Layer: `app/admin/lowongan/`
-
-**13. `page.tsx`**
-```typescript
-import LowonganModule from '@/modules/admin/lowongan/module';
-import BaseLayout from '@/modules/admin/base/BaseLayout';
-
-export default function LowonganPage() {
-  return (
-    <BaseLayout>
-      <LowonganModule />
-    </BaseLayout>
-  );
-}
-```
-
-**14. `[id]/page.tsx`**
-```typescript
-import LowonganDetailModule from '@/modules/admin/lowongan/detail/module';
-import BaseLayout from '@/modules/admin/base/BaseLayout';
-
-export default function LowonganDetailPage({ params }: { params: { id: string } }) {
-  return (
-    <BaseLayout>
-      <LowonganDetailModule id={params.id} />
-    </BaseLayout>
-  );
-}
-```
+#### Pages: `app/admin/pembiayaan/`
+**11. `page.tsx`**
 
 ### Commit Sequence
 ```
-feat(lowongan): add type definitions and mock data
-feat(lowongan): add hooks and request layer
-feat(lowongan): add list page with filters and pagination
-feat(lowongan): add detail page with applicant list
-feat(lowongan): add create/edit form
+feat(pembiayaan): add type definitions and mock data
+feat(pembiayaan): add hooks and request layer
+feat(pembiayaan): add skema cards and form
+feat(pembiayaan): add pengajuan table with review modal
 ```
 
 ---
 
-## Modul 2: Kelola Rekrutmen Mitra
+## Modul 3: Kelola Paket & Pembayaran
 
-### Spec (dari design doc section 6.6)
-- **CRUD:** Create/edit/delete data perusahaan mitra
-- **List:** Tabel + filter (negara, industri, status active/closed) + pagination
-- **Detail:** Info perusahaan + posisi tersedia + peserta yang di-assign
-- **Form:** Nama, Negara, Industri, Posisi, Gaji, Durasi Kontrak, Requirements (dynamic), Benefits (dynamic), Status
+### Spec (design doc section 6.17)
+- **CRUD Paket:** Create/edit/delete paket harga (Starter/Basic/Premium/Enterprise)
+- **Card Grid:** Highlight paket popular
+- **Riwayat Pembayaran:** Tabel transaksi peserta + filter + export
+- **Form:** Nama, Harga, Durasi, Deskripsi, Features (dynamic, reorder), Popular toggle, Enterprise toggle, Status
 
 ### File Yang Harus Dibuat
 
-#### Data Layer: `hooks/admin/rekrutmen/`
+#### Data Layer: `hooks/admin/paket/`
 
 **1. `type.d.ts`**
 ```typescript
-export type TRekrutmen = {
+export type TPaket = {
   id: string;
   name: string;
-  country: 'jp' | 'kr';
-  industry: string;
-  positions: TRekrutmenPosition[];
-  status: 'active' | 'closed';
-  contactPerson: string;
-  contactEmail: string;
+  price: number;
+  duration: string;
+  description: string;
+  features: string[];
+  isPopular: boolean;
+  isEnterprise: boolean;
+  status: 'active' | 'inactive';
+  subscriberCount: number;
   createdAt: string;
 };
 
-export type TRekrutmenPosition = {
+export type TPaymentHistory = {
   id: string;
-  title: string;
-  salary: string;
-  contractDuration: string;
-  requirements: string[];
-  benefits: string[];
-  availableSlots: number;
-  filledSlots: number;
+  participantId: string;
+  participantName: string;
+  participantEmail: string;
+  paketName: string;
+  amount: number;
+  paymentMethod: string;
+  status: 'paid' | 'pending' | 'failed' | 'refunded';
+  paidAt: string;
 };
 
-export type TRekrutmenDetail = TRekrutmen & {
-  assignedParticipants: {
-    id: string;
-    name: string;
-    email: string;
-    position: string;
-    status: 'assigned' | 'interviewing' | 'accepted' | 'rejected';
-  }[];
+export type TPaketForm = {
+  name: string;
+  price: number;
+  duration: string;
+  description: string;
+  features: string[];
+  isPopular: boolean;
+  isEnterprise: boolean;
+  status: 'active' | 'inactive';
 };
 
-export type TRekrutmenFilters = {
+export type TPaymentFilters = {
   search?: string;
-  country?: 'jp' | 'kr';
-  industry?: string;
-  status?: 'active' | 'closed';
+  status?: 'paid' | 'pending' | 'failed' | 'refunded';
   page?: number;
   limit?: number;
 };
-
-export type TRekrutmenForm = {
-  name: string;
-  country: 'jp' | 'kr';
-  industry: string;
-  contactPerson: string;
-  contactEmail: string;
-  positions: Omit<TRekrutmenPosition, 'id' | 'filledSlots'>[];
-  status: 'active' | 'closed';
-};
 ```
 
-**2. `constant.ts`** — Mock data 8 perusahaan mitra dengan:
-- Mix Jepang & Korea
-- Industri: Manufacturing, IT, Healthcare, Hospitality, Construction, Agriculture
-- 2-4 posisi per perusahaan
-- Requirements dan benefits yang realistis
+**2. `constant.ts`** — 4 paket (Starter Rp0, Basic Rp299k, Premium Rp599k, Enterprise custom) + 15 payment history
+**3. `request.ts`** — CRUD paket + getPaymentHistory + exportPayments
+**4. `hook.ts`** — usePaket, usePaymentHistory, useCreatePaket, useUpdatePaket, useDeletePaket, useExportPayments
+**5. `index.ts`**
 
-**3. `request.ts`** — Functions:
-```typescript
-export async function getRekrutmen(filters?: TRekrutmenFilters): Promise<PaginatedResponse<TRekrutmen>>
-export async function getRekrutmenById(id: string): Promise<TRekrutmenDetail>
-export async function createRekrutmen(data: TRekrutmenForm): Promise<TRekrutmen>
-export async function updateRekrutmen(id: string, data: TRekrutmenForm): Promise<TRekrutmen>
-export async function deleteRekrutmen(id: string): Promise<void>
-```
+#### UI Layer: `modules/admin/paket/`
 
-**4. `hook.ts`** — Hooks: `useRekrutmen`, `useRekrutmenDetail`, `useCreateRekrutmen`, `useUpdateRekrutmen`, `useDeleteRekrutmen`
+**6. `components/paket-cards.tsx`** — Card grid paket: nama, harga (format Rp), durasi, features list, popular ribbon, enterprise badge, subscriber count, tombol Edit/Hapus
+**7. `components/paket-form.tsx`** — Form + dynamic features list (tambah/hapus/reorder) + Popular toggle + Enterprise toggle
+**8. `components/payment-table.tsx`** — Peserta, Paket, Jumlah (Rp), Metode, Status (badge), Tanggal, Aksi. Tombol Export di atas tabel
+**9. `module.tsx`** — 2 tab: "Kelola Paket" + "Riwayat Pembayaran"
 
-**5. `index.ts`** — Barrel export
-
-#### UI Layer: `modules/admin/rekrutmen/`
-
-**6. `components/rekrutmen-filters.tsx`**
-- Search, filter: Negara, Industri, Status
-- Reset
-
-**7. `components/rekrutmen-table.tsx`**
-- Kolom: Nama Perusahaan, Negara, Industri, Jumlah Posisi, Status, Aksi
-- Pagination
-
-**8. `components/rekrutmen-form.tsx`**
-- Form dengan dynamic positions list (tambah/hapus posisi)
-- Per posisi: Judul, Gaji, Durasi, Requirements (dynamic), Benefits (dynamic), Available Slots
-
-**9. `module.tsx`** — List page assembly
-
-#### Detail: `modules/admin/rekrutmen/detail/`
-
-**10. `components/rekrutmen-info.tsx`** — Info perusahaan
-**11. `components/rekrutmen-positions.tsx`** — Card grid posisi tersedia
-**12. `components/rekrutmen-participants.tsx`** — Tabel peserta yang di-assign
-**13. `module.tsx`** — Detail assembly
-
-#### Pages: `app/admin/rekrutmen/`
-**14. `page.tsx`** + **15. `[id]/page.tsx`**
+#### Pages: `app/admin/paket/`
+**10. `page.tsx`**
 
 ### Commit Sequence
 ```
-feat(rekrutmen): add type definitions and mock data
-feat(rekrutmen): add hooks and request layer
-feat(rekrutmen): add list page with filters and pagination
-feat(rekrutmen): add detail page with positions and participants
-feat(rekrutmen): add create/edit form
+feat(paket): add type definitions and mock data
+feat(paket): add hooks and request layer
+feat(paket): add paket cards with form
+feat(paket): add payment history table with export
 ```
 
 ---
 
 ## Checklist Progress
 
-### Lowongan
-- [ ] type.d.ts
-- [ ] constant.ts (mock data)
-- [ ] request.ts
-- [ ] hook.ts + index.ts
-- [ ] lowongan-filters.tsx
-- [ ] lowongan-table.tsx
-- [ ] lowongan-form.tsx
-- [ ] module.tsx (list)
-- [ ] detail/components/lowongan-info.tsx
-- [ ] detail/components/lowongan-applicants.tsx
-- [ ] detail/module.tsx
-- [ ] app/lowongan/page.tsx + [id]/page.tsx
+### Kontrak
+- [ ] hooks/kontrak/ (type, constant, request, hook, index)
+- [ ] modules/kontrak/ (filters, table, form, module)
+- [ ] modules/kontrak/detail/ (info, timeline, module)
+- [ ] app/kontrak/page.tsx + [id]/page.tsx
 - [ ] `yarn build` PASS
 
-### Rekrutmen
-- [ ] type.d.ts
-- [ ] constant.ts (mock data)
-- [ ] request.ts
-- [ ] hook.ts + index.ts
-- [ ] rekrutmen-filters.tsx
-- [ ] rekrutmen-table.tsx
-- [ ] rekrutmen-form.tsx
-- [ ] module.tsx (list)
-- [ ] detail/components (info, positions, participants)
-- [ ] detail/module.tsx
-- [ ] app/rekrutmen/page.tsx + [id]/page.tsx
+### Pembiayaan
+- [ ] hooks/pembiayaan/ (type, constant, request, hook, index)
+- [ ] modules/pembiayaan/ (skema-cards, skema-form, pengajuan-table, review-modal, module)
+- [ ] app/pembiayaan/page.tsx
+- [ ] `yarn build` PASS
+
+### Paket & Pembayaran
+- [ ] hooks/paket/ (type, constant, request, hook, index)
+- [ ] modules/paket/ (paket-cards, paket-form, payment-table, module)
+- [ ] app/paket/page.tsx
 - [ ] `yarn build` PASS

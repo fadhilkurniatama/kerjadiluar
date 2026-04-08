@@ -3,40 +3,16 @@ import { Metadata, NextPage } from 'next';
 import { ReactElement } from 'react';
 import FooterCredit from '../../../../components/footer/footer-credit/footer-credit';
 import { ApplyLowonganModule } from '../../../../modules/lowongan-diluar/apply/module';
-import { getLowonganById } from '../../../../hooks/lowongan-diluar/constant';
-import { notFound } from 'next/navigation';
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { id: string };
-}): Promise<Metadata> {
-  const lowongan = getLowonganById(params.id);
+export const metadata: Metadata = {
+  title: 'Lamar Pekerjaan - Kerjadiluar',
+  description: 'Lamar pekerjaan di Jepang dan Korea Selatan',
+};
 
-  if (!lowongan) {
-    return {
-      title: 'Lamar Pekerjaan - Kerjadiluar',
-    };
-  }
-
-  return {
-    title: `Lamar ${lowongan.judul} - Kerjadiluar`,
-    description: `Lamar pekerjaan ${lowongan.judul} di ${lowongan.perusahaan}, ${lowongan.negara}`,
-  };
-}
-
-const ApplyLowonganPage: NextPage<{ params: { id: string } }> = ({
-  params,
-}): ReactElement => {
-  const lowonganData = getLowonganById(params.id);
-
-  if (!lowonganData) {
-    notFound();
-  }
-
+const ApplyLowonganPage: NextPage = (): ReactElement => {
   return (
     <BaseLayout>
-      <ApplyLowonganModule data={lowonganData} />
+      <ApplyLowonganModule />
       <FooterCredit />
     </BaseLayout>
   );

@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { CheckCircle, Mail, Phone, BookOpen, Rocket, Lightbulb, MessageCircle, Copy, Star, Sparkles, PartyPopper, Zap } from 'lucide-react';
-import { DUMMY_PROGRAM_PERSIAPAN } from '../../../../hooks/program-persiapan/constant';
+import { useProgramPersiapanDetail } from '../../../../hooks/program-persiapan/hook';
 
 interface Props {
     id: string;
@@ -11,7 +11,8 @@ interface Props {
 
 export const ProgramPersiapanSuksesModule: React.FC<Props> = ({ id }) => {
     const router = useRouter();
-    const program = DUMMY_PROGRAM_PERSIAPAN.find((p) => p.id === id);
+    const { data: response } = useProgramPersiapanDetail(id);
+    const program = response?.data;
     const [countdown, setCountdown] = useState(20);
 
     useEffect(() => {

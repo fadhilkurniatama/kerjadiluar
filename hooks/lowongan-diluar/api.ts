@@ -1,18 +1,44 @@
-import { api } from '../../config/api/apiConfig';
-import { TLowonganDiluarResponse } from './type';
-import { DUMMY_LOWONGAN_DILUAR as DUMMY_LOWONGAN_DILUAR_DATA } from './constant';
+import { api } from '@/config/api/apiConfig';
+import { TLowonganDiluarResponse, TLowonganDiluarDetailResponse } from './type';
 
-// TODO: Replace with actual API endpoint
-export const getLowonganDiluarList = async (): Promise<TLowonganDiluarResponse> => {
-  // Uncomment below when API is ready:
-  // const { data } = await api.get('/api/v1/lowongan-diluar');
-  // return data;
+export const getLowonganDiluarList = async (params?: {
+  search?: string;
+  negara?: string;
+  tipe_kontrak?: string;
+  status?: string;
+  page?: number;
+  limit?: number;
+}): Promise<TLowonganDiluarResponse> => {
+  const { data } = await api.get('/lowongan', { params });
+  return data;
+};
 
-  // Using dummy data for now:
-  return {
-    code: 200,
-    status: 'success',
-    message: 'Data retrieved successfully',
-    data: DUMMY_LOWONGAN_DILUAR_DATA as any,
-  };
+export const getLowonganDiluarDetail = async (id: string): Promise<TLowonganDiluarDetailResponse> => {
+  const { data } = await api.get(`/lowongan/${id}`);
+  return data;
+};
+
+// Lamaran API
+export const submitLamaran = async (data: {
+  lowonganId: string;
+  namaLengkap: string;
+  email: string;
+  nomorTelepon: string;
+  cvFileName: string;
+  portfolioLink?: string;
+  suratLamaranFileName?: string;
+  suratLamaranLink?: string;
+}): Promise<any> => {
+  const { data: response } = await api.post('/lamaran', data);
+  return response;
+};
+
+export const getLamaranList = async (): Promise<any> => {
+  const { data } = await api.get('/lamaran');
+  return data;
+};
+
+export const getLamaranDetail = async (id: string): Promise<any> => {
+  const { data } = await api.get(`/lamaran/${id}`);
+  return data;
 };

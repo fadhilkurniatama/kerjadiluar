@@ -52,7 +52,7 @@ export const ApplySuccessModule: FC = (): ReactElement => {
       const timer = setTimeout(() => setCountdown(countdown - 1), 1000);
       return () => clearTimeout(timer);
     } else {
-      router.push('/lowongan-diluar');
+      router.push('/lowongan-diluar/riwayat');
     }
   }, [countdown, router]);
 
@@ -148,7 +148,7 @@ export const ApplySuccessModule: FC = (): ReactElement => {
             <div className="flex items-center justify-center gap-2 text-sm text-neutral-500">
               <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
               <p>
-                Otomatis kembali ke halaman lowongan dalam{' '}
+                Otomatis kembali ke halaman riwayat lamaran dalam{' '}
                 <span className="font-bold text-[#C33149]">{countdown}</span>{' '}
                 detik
               </p>

@@ -1,8 +1,6 @@
 import { TLeaderboardResponse } from '@/types/admin/leaderboard.d';
-import { api } from '@/config/api/apiConfig';
 
-export const leaderboardGetRequest =
-  async (): Promise<TLeaderboardResponse> => {
-    const { data } = await api.get('v1/leaderboard');
-    return data;
-  };
+// Stub — leaderboard is a KampusGratis remnant, not used in Kerjadiluar
+export const leaderboardGetRequest = async (): Promise<TLeaderboardResponse> => {
+  return { data: [] } as unknown as TLeaderboardResponse;
+};

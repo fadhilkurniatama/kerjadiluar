@@ -56,8 +56,6 @@ export const authOptions: NextAuthOptions = {
     async jwt({ token, user }) {
       if (user) {
         token.role = (user as any).role;
-        token.access_token = 'mock-access-token';
-        token.refresh_token = 'mock-refresh-token';
       }
       return token;
     },
@@ -69,10 +67,6 @@ export const authOptions: NextAuthOptions = {
           name: token.name,
           email: token.email,
           role: token.role as string,
-          token: {
-            access_token: token?.access_token,
-            refresh_token: token?.refresh_token,
-          },
         },
       };
       return session;

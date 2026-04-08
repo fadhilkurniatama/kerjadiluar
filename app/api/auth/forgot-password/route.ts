@@ -34,8 +34,6 @@ export async function POST(request: Request) {
     });
 
     // TODO: Kirim email dengan link reset password
-    // Untuk sekarang, log token ke console
-    console.log(`[RESET PASSWORD] Email: ${email}, Token: ${resetToken}`);
 
     return NextResponse.json({
       message: 'Jika email terdaftar, instruksi reset password akan dikirim',

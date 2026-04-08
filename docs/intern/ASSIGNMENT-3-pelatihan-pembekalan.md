@@ -195,6 +195,87 @@ git push origin intern/3-pelatihan-pembekalan
 
 ---
 
+## API Endpoints yang Sudah Tersedia
+
+| Endpoint | Method | Deskripsi |
+|---|---|---|
+| `/api/pelatihan` | GET | List pelatihan (filter: kategori, negara, search) |
+| `/api/pembekalan` | GET | List modul pembekalan + progress user |
+| `/api/pembekalan/progress` | POST | Tandai modul selesai (body: `{ modulId }`) |
+| `/api/program-persiapan` | GET | List program persiapan (sudah aktif) |
+| `/api/studi-ku` | GET | Riwayat pendaftaran program user |
+| `/api/admin/pelatihan` | GET, POST | CRUD pelatihan (admin) |
+| `/api/admin/pelatihan/[id]` | GET, PATCH, DELETE | Detail/update/hapus pelatihan |
+
+**Response format:**
+```json
+{
+  "code": 200,
+  "status": "success",
+  "message": "Data retrieved successfully",
+  "data": { "modul": [...], "progress": [...] }
+}
+```
+
+**Contoh integrasi pembekalan (nanti):**
+```ts
+// hooks/pembekalan/api.ts
+import api from '@/config/api/apiConfig';
+
+export const getPembekalan = async () => {
+  const { data } = await api.get('/pembekalan');
+  return data;
+};
+
+export const markModulSelesai = async (modulId: string) => {
+  const { data } = await api.post('/pembekalan/progress', { modulId });
+  return data;
+};
+```
+
+> ⚠️ **PENTING:** Untuk sekarang, tetap pakai dummy data + state lokal dulu. Integrasi API setelah UI selesai.
+
+---
+
+## Expected Output (Hasil Akhir yang Diharapkan)
+
+### User Side
+1. **`/pelatihan`** — List pelatihan lengkap:
+   - Filter kategori: Bahasa Jepang | Korea | Budaya | CV | Interview
+   - Search nama pelatihan
+   - Card: thumbnail, nama, instruktur, durasi, harga/gratis, kapasitas
+   - Loading skeleton (bukan teks "Memuat...")
+   - Empty state jika filter kosong
+   - Responsive grid
+
+2. **`/studi-ku`** — Berubah jadi halaman **Pembekalan Keberangkatan**:
+   - Progress bar: "1/4 modul selesai (25%)" dengan visual bar
+   - 4 modul berurutan:
+     - ✓ Selesai → badge hijau
+     - → Sedang dikerjakan → tombol "Mulai"
+     - ○ Terkunci → disabled (modul sebelumnya belum selesai)
+   - Checklist Keberangkatan:
+     - Dokumen: Paspor, Visa, Kontrak
+     - Kesehatan: Surat sehat, Asuransi
+     - Keuangan: Tiket pesawat
+   - Semua state lokal (useState)
+
+3. **`/pelatihan/[id]`** — Detail pelatihan tampil lengkap
+4. **`/program-persiapan`** — List program tampil
+
+### Admin Side
+5. **`/admin/pelatihan`** — CRUD berfungsi
+6. **`/admin/program-persiapan`** — CRUD berfungsi
+7. **`/admin/pembekalan`** — CRUD berfungsi
+
+### Screenshot Checklist
+- [ ] `/pelatihan` desktop — grid card + filter
+- [ ] `/pelatihan` mobile — 1 kolom
+- [ ] `/studi-ku` — progress bar + 4 modul + checklist
+- [ ] Loading skeleton pelatihan
+
+---
+
 ## Referensi Kode
 
 | Kebutuhan | Lihat di |

@@ -200,6 +200,94 @@ git push origin intern/4-tes-wawancara
 
 ---
 
+## API Endpoints yang Sudah Tersedia
+
+| Endpoint | Method | Deskripsi |
+|---|---|---|
+| `/api/tes-sertifikasi` | GET | List tes & sertifikasi (filter: tipe, negara, is_required) |
+| `/api/tes-sertifikasi/hasil` | GET | Riwayat hasil tes user (auth required) |
+| `/api/wawancara` | GET | List wawancara user (sudah aktif) |
+| `/api/wawancara/[id]` | GET, PATCH | Detail & konfirmasi wawancara |
+| `/api/admin/tes-sertifikasi` | GET, POST | CRUD tes (admin) |
+| `/api/admin/tes-sertifikasi/[id]` | PATCH, DELETE | Update/hapus tes (admin) |
+| `/api/admin/wawancara` | GET | List semua wawancara (admin, sudah aktif) |
+
+**Response format:**
+```json
+{
+  "code": 200,
+  "status": "success",
+  "message": "Data retrieved successfully",
+  "data": [
+    {
+      "id": "...",
+      "nama": "JLPT N4",
+      "tipe": "Bahasa",
+      "negara": "JP",
+      "deskripsi": "...",
+      "durasi": "120 menit",
+      "nilaiLulus": 80,
+      "biaya": 500000,
+      "isRequired": true,
+      "nextSchedule": "2026-06-01T00:00:00Z"
+    }
+  ]
+}
+```
+
+**Contoh integrasi (nanti):**
+```ts
+// hooks/tes-sertifikasi/api.ts
+import api from '@/config/api/apiConfig';
+
+export const getTesSertifikasiList = async (params?: any) => {
+  const { data } = await api.get('/tes-sertifikasi', { params });
+  return data;
+};
+
+export const getHasilTes = async () => {
+  const { data } = await api.get('/tes-sertifikasi/hasil');
+  return data;
+};
+```
+
+> ⚠️ **PENTING:** Untuk sekarang, tetap pakai dummy data. Integrasi API setelah UI selesai.
+
+---
+
+## Expected Output (Hasil Akhir yang Diharapkan)
+
+### User Side
+1. **`/tes-sertifikasi`** — Card grid tes (bukan TODO kosong lagi):
+   - Filter tabs: Semua | Bahasa | Teknis | Wajib Saja
+   - Tiap card: nama tes, tipe badge, badge "WAJIB" jika required, durasi, nilai lulus, jadwal, biaya, tombol "Daftar Tes"
+   - Loading skeleton + empty state
+   - Responsive: 1 col mobile, 2 tablet, 3 desktop
+   - Link "Lihat Riwayat Hasil Tes Saya →" di atas/bawah grid
+
+2. **`/tes-sertifikasi/hasil`** — Halaman baru:
+   - Tabel riwayat: Nama Tes | Tanggal | Nilai | Status (Lulus ✓ / Tidak ✗) | Sertifikat
+   - Tombol Download sertifikat jika lulus
+   - Empty state jika belum pernah tes
+
+3. **`/wawancara-persetujuan`** — Sudah jalan, pastikan:
+   - List wawancara tampil
+   - Detail terbuka saat diklik
+   - Konfirmasi hadir berfungsi
+   - **Link Zoom HANYA muncul jika `statusUser === 'approved'`**
+
+### Admin Side
+4. **`/admin/tes-sertifikasi`** — CRUD berfungsi
+5. **`/admin/wawancara`** — CRUD berfungsi
+
+### Screenshot Checklist
+- [ ] `/tes-sertifikasi` desktop — card grid dengan badge warna
+- [ ] `/tes-sertifikasi` mobile — 1 kolom
+- [ ] `/tes-sertifikasi/hasil` — tabel riwayat
+- [ ] `/wawancara-persetujuan/[id]` — link zoom hidden saat status bukan approved
+
+---
+
 ## Referensi Kode
 
 | Kebutuhan | Lihat di |

@@ -256,6 +256,72 @@ git push origin intern/2-matching-komunitas
 
 ---
 
+## API Endpoints yang Sudah Tersedia
+
+| Endpoint | Method | Deskripsi |
+|---|---|---|
+| `/api/komunitas` | GET | List komunitas (filter: negara, tipe) |
+| `/api/komunitas/bergabung` | POST | Join komunitas (body: `{ komunitasId }`) |
+| `/api/bantuan-darurat` | GET | List laporan darurat user |
+| `/api/bantuan-darurat` | POST | Kirim laporan darurat (body: `{ jenis, deskripsi, negara }`) |
+| `/api/admin/komunitas` | GET, POST | CRUD komunitas (admin) |
+| `/api/admin/komunitas/[id]` | PATCH, DELETE | Update/hapus komunitas (admin) |
+| `/api/admin/bantuan-darurat` | GET | List semua laporan darurat (admin) |
+| `/api/admin/bantuan-darurat/[id]` | PATCH | Update status laporan (admin) |
+
+**Response format:**
+```json
+{
+  "code": 200,
+  "status": "success",
+  "message": "Data retrieved successfully",
+  "data": [...]
+}
+```
+
+> ⚠️ **PENTING:** Untuk sekarang, tetap pakai dummy data dulu. Integrasi API dilakukan setelah UI selesai dan di-review lead.
+
+---
+
+## Expected Output (Hasil Akhir yang Diharapkan)
+
+### User Side
+1. **`/bantuan-darurat`** — Halaman darurat lengkap:
+   - SOS button merah besar dengan `animate-pulse`
+   - Kontak darurat per kategori (Medis, Hukum, Kecelakaan, Kehilangan Dokumen)
+   - Data dari hook, bukan hardcoded
+   - FAQ accordion
+
+2. **`/komunitas`** — Halaman list komunitas:
+   - Filter tab: Semua | Jepang | Korea | Alumni
+   - Grid 3 kolom card (1 mobile, 2 tablet, 3 desktop)
+   - Tiap card: nama, negara badge, jumlah anggota, deskripsi, tombol "Lihat Grup"
+   - Loading skeleton + empty state
+
+3. **`/komunitas/[id]`** — Detail komunitas:
+   - Header grup (nama, negara, jumlah anggota)
+   - Tab: Diskusi | Anggota
+   - List postingan dummy + grid anggota dummy
+
+### Admin Side
+4. **`/admin/matching`** — Tabel matching:
+   - Kolom: Peserta | Lowongan | Skor | Status | Aksi
+   - Badge skor: merah < 60, kuning 60-79, hijau ≥ 80
+   - Tombol Approve/Reject
+   - Filter status + negara
+
+5. **`/admin/komunitas`** — Tab Grup + Postingan, CRUD
+
+6. **`/admin/bantuan-darurat`** — Tabel kontak darurat, CRUD
+
+### Screenshot Checklist
+- [ ] `/bantuan-darurat` — SOS button + kontak darurat
+- [ ] `/komunitas` desktop (3 kolom) + mobile (1 kolom)
+- [ ] `/komunitas/[id]` — tab Diskusi + Anggota
+- [ ] `/admin/matching` — tabel dengan badge skor warna
+
+---
+
 ## Referensi Kode
 
 | Kebutuhan | Lihat di |

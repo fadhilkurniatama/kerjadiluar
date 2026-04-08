@@ -206,6 +206,77 @@ Buat Pull Request di GitHub:
 
 ---
 
+## API Endpoints yang Sudah Tersedia
+
+Lead sudah membuat semua API route. Ketika kamu siap integrasi (setelah UI selesai), ganti dummy data di `api.ts` dengan endpoint berikut:
+
+| Endpoint | Method | Deskripsi |
+|---|---|---|
+| `/api/lowongan` | GET | List lowongan (sudah aktif) |
+| `/api/lowongan/[id]` | GET | Detail lowongan |
+| `/api/lamaran` | GET, POST | List & submit lamaran user |
+| `/api/lamaran/[id]` | GET | Detail lamaran |
+| `/api/rekrutmen-kerjasama` | GET | List rekrutmen mitra |
+| `/api/admin/lamaran` | GET | List semua lamaran (admin) |
+| `/api/admin/lamaran/[id]` | GET, PATCH | Detail & update lamaran (admin) |
+| `/api/admin/rekrutmen` | GET, POST | CRUD rekrutmen (admin) |
+| `/api/admin/rekrutmen/[id]` | PATCH, DELETE | Update/hapus rekrutmen (admin) |
+
+**Response format semua endpoint:**
+```json
+{
+  "code": 200,
+  "status": "success",
+  "message": "Data retrieved successfully",
+  "data": [...],
+  "meta": { "total": 10, "page": 1, "limit": 20, "totalPages": 1 }
+}
+```
+
+**Cara pakai di hook (nanti, setelah UI selesai):**
+```ts
+// hooks/rekrutmen-kerjasama/api.ts
+import api from '@/config/api/apiConfig';
+
+export const getRekrutmenList = async (params?: any) => {
+  const { data } = await api.get('/rekrutmen-kerjasama', { params });
+  return data;
+};
+```
+
+> ⚠️ **PENTING:** Untuk sekarang, tetap pakai dummy data dulu. Integrasi API dilakukan setelah UI selesai dan di-review lead.
+
+---
+
+## Expected Output (Hasil Akhir yang Diharapkan)
+
+Setelah selesai semua tahap, ini yang harus bisa dilihat:
+
+### User Side
+1. **`/lowongan-diluar`** — List lowongan tampil, search & filter jalan, klik → detail → apply
+2. **`/rekrutmen-kerjasama`** — Card grid rekrutmen mitra tampil (bukan TODO kosong lagi):
+   - Tiap card: nama perusahaan, negara badge, industri, posisi, gaji, tombol detail
+   - Loading skeleton saat loading
+   - Empty state jika data kosong
+   - Filter negara (Jepang/Korea) berfungsi
+   - Responsive: 1 col mobile, 2 tablet, 3 desktop
+
+### Admin Side
+3. **`/admin/lamaran`** — Module lengkap (bukan EmptyState lagi):
+   - Tabel: Nama, Email, Lowongan, Perusahaan, Tanggal, Status, Aksi
+   - Filter search + status
+   - Pagination
+   - Klik detail → modal atau halaman detail
+
+### Screenshot Checklist
+Sebelum PR, ambil screenshot:
+- [ ] `/rekrutmen-kerjasama` di desktop (3 kolom card)
+- [ ] `/rekrutmen-kerjasama` di mobile (1 kolom)
+- [ ] `/admin/lamaran` tabel dengan data
+- [ ] Loading skeleton saat data loading
+
+---
+
 ## Referensi Kode
 
 | Kebutuhan | Lihat di |

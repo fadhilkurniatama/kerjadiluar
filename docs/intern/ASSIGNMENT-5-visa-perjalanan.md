@@ -235,6 +235,86 @@ git push origin intern/5-visa-perjalanan
 
 ---
 
+## API Endpoints yang Sudah Tersedia
+
+| Endpoint | Method | Deskripsi |
+|---|---|---|
+| `/api/visa` | GET | List tipe visa + pengajuan user (filter: negara) |
+| `/api/visa` | POST | Ajukan visa (body: `{ tipeVisaId }`) |
+| `/api/akomodasi` | GET | List akomodasi (filter: negara, tipe, is_free) |
+| `/api/akomodasi/booking` | POST | Booking akomodasi (body: `{ akomodasiId, tanggalMasuk, durasi }`) |
+| `/api/perjalanan` | GET | Tiket user + paket asuransi + asuransi aktif |
+| `/api/admin/visa` | GET, POST | List tipe visa + pengajuan, buat tipe visa (admin) |
+| `/api/admin/visa/[id]` | PATCH, DELETE | Update/hapus (admin) |
+| `/api/admin/akomodasi` | GET, POST | CRUD akomodasi (admin) |
+| `/api/admin/akomodasi/[id]` | PATCH, DELETE | Update/hapus akomodasi (admin) |
+| `/api/admin/perjalanan` | GET, POST | List tiket + asuransi, buat baru (admin) |
+| `/api/admin/perjalanan/[id]` | PATCH, DELETE | Update/hapus (admin) |
+
+**Response format `/api/visa`:**
+```json
+{
+  "code": 200,
+  "status": "success",
+  "data": {
+    "tipeVisa": [{ "id": "...", "nama": "SSW", "negara": "JP", ... }],
+    "pengajuan": { "id": "...", "status": "in-process", "stepSaatIni": 3, ... }
+  }
+}
+```
+
+**Response format `/api/perjalanan`:**
+```json
+{
+  "code": 200,
+  "status": "success",
+  "data": {
+    "tiket": { "rute": "Jakarta → Tokyo", "maskapai": "...", ... },
+    "paketAsuransi": [...],
+    "asuransiAktif": { "paketAsuransi": { "nama": "...", ... }, ... }
+  }
+}
+```
+
+> ⚠️ **PENTING:** Untuk sekarang, tetap pakai dummy data. Integrasi API setelah UI selesai.
+
+---
+
+## Expected Output (Hasil Akhir yang Diharapkan)
+
+### User Side
+1. **`/visa-izin-tinggal`** — Dua section:
+   - **Section 1 — Info Tipe Visa:** Tab Jepang | Korea, card tiap tipe visa (nama, deskripsi, estimasi proses, persyaratan, tombol detail)
+   - **Section 2 — Status Pengajuan:** Progress stepper 5 langkah (Pengajuan → Verifikasi → Proses Kedutaan → Keputusan → Visa Diterima), tiap step ada label + tanggal + status
+   - Loading skeleton + responsive
+
+2. **`/pendampingan-tempat-tinggal`** — Card grid akomodasi:
+   - Filter: Negara (JP/KR), Tipe (Asrama/Share House/Apartemen), Toggle Gratis
+   - Card: thumbnail, nama, tipe badge, kota, biaya/GRATIS, fasilitas icons, unit tersedia, tombol detail
+   - Responsive grid
+
+3. **`/pendampingan-tempat-tinggal/[id]`** — Detail:
+   - Info lengkap + fasilitas list
+   - Tombol "Ajukan Booking" → form sederhana
+
+4. **`/perjalanan-asuransi`** — Dua section:
+   - **Section 1 — Tiket:** Info tiket (rute, maskapai, tanggal, nomor tiket) atau "Belum tersedia"
+   - **Section 2 — Asuransi:** Asuransi aktif atau grid card paket asuransi + tombol "Pilih Paket"
+
+### Admin Side
+5. **`/admin/visa`** — CRUD tipe visa + list pengajuan
+6. **`/admin/akomodasi`** — CRUD akomodasi
+7. **`/admin/perjalanan`** — CRUD tiket + paket asuransi
+
+### Screenshot Checklist
+- [ ] `/visa-izin-tinggal` — card tipe visa + progress stepper
+- [ ] `/pendampingan-tempat-tinggal` desktop — grid card + filter
+- [ ] `/pendampingan-tempat-tinggal` mobile — 1 kolom
+- [ ] `/perjalanan-asuransi` — section tiket + asuransi
+- [ ] `/admin/visa` — tabel pengajuan
+
+---
+
 ## Referensi Kode
 
 | Kebutuhan | Lihat di |

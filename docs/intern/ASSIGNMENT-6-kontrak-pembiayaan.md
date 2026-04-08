@@ -273,6 +273,103 @@ git push origin intern/6-kontrak-pembiayaan
 
 ---
 
+## API Endpoints yang Sudah Tersedia
+
+| Endpoint | Method | Deskripsi |
+|---|---|---|
+| `/api/kontrak` | GET | List kontrak user (auth required) |
+| `/api/kontrak/[id]` | GET | Detail kontrak user |
+| `/api/pembiayaan` | GET | List skema pembiayaan + pengajuan user |
+| `/api/pembiayaan/ajukan` | POST | Ajukan pembiayaan (body: `{ skemaId, jumlah, tujuanPenggunaan }`) |
+| `/api/paket` | GET | List paket layanan + paket aktif user |
+| `/api/admin/kontrak` | GET, POST | List & buat kontrak (admin) |
+| `/api/admin/kontrak/[id]` | GET, PATCH, DELETE | Detail/update/hapus kontrak (admin) |
+| `/api/admin/pembiayaan` | GET, POST | List skema + pengajuan, buat skema (admin) |
+| `/api/admin/pembiayaan/[id]` | PATCH, DELETE | Update/hapus (admin) |
+| `/api/admin/paket` | GET, POST | CRUD paket (admin) |
+| `/api/admin/paket/[id]` | PATCH, DELETE | Update/hapus paket (admin) |
+
+**Response format `/api/kontrak`:**
+```json
+{
+  "code": 200,
+  "status": "success",
+  "data": [
+    {
+      "id": "...",
+      "tipe": "kerja-ln",
+      "judul": "Kontrak Kerja PT Toyota",
+      "perusahaan": "Toyota Motor Corporation",
+      "posisi": "Teknisi Produksi",
+      "durasi": "3 tahun",
+      "status": "pending-signature",
+      "benefit": ["Akomodasi", "Asuransi"],
+      "terms": ["..."]
+    }
+  ]
+}
+```
+
+**Response format `/api/pembiayaan`:**
+```json
+{
+  "code": 200,
+  "status": "success",
+  "data": {
+    "skema": [{ "id": "...", "nama": "Cicilan Ringan", "tipe": "cicilan", ... }],
+    "pengajuan": [{ "id": "...", "jumlah": 5000000, "status": "pending", ... }]
+  }
+}
+```
+
+> ⚠️ **PENTING:** Untuk sekarang, tetap pakai dummy data. Integrasi API setelah UI selesai.
+
+---
+
+## Expected Output (Hasil Akhir yang Diharapkan)
+
+### User Side
+1. **`/kontrak`** — Halaman baru (dari scratch):
+   - Section "Kontrak Program": card dengan judul, status badge, tanggal
+   - Section "Kontrak Kerja LN": card dengan perusahaan, posisi, durasi, gaji, status
+   - Status badge warna: draft=abu, in-review=kuning, pending-signature=biru, active=hijau
+   - Klik card → `/kontrak/[id]`
+   - Empty state: "Kontrak belum tersedia."
+
+2. **`/kontrak/[id]`** — Detail kontrak:
+   - Header: judul + status badge
+   - Info: perusahaan, posisi, durasi, tanggal mulai-selesai
+   - Gaji & Benefit (jika kontrak kerja LN)
+   - Isi Kontrak: list terms
+   - Tombol "Download PDF" (link dummy)
+   - Jika pending-signature: tombol "Tanda Tangan" → alert "Fitur dalam pengembangan"
+
+3. **`/pembiayaan`** — Lengkap:
+   - Card skema: nama, tipe badge, deskripsi, syarat, bunga/tenor
+   - Tombol "Ajukan" → form pengajuan
+   - Section "Pengajuan Saya" — list pengajuan user
+   - Form validasi: jumlah + tujuan wajib diisi
+
+4. **`/pilihan-paket`** — Tabel perbandingan:
+   - 4 kolom: Starter (Gratis) | Basic | Premium | Enterprise
+   - Fitur per paket jelas
+   - Responsive: scroll horizontal atau collapse di mobile
+   - Tombol "Pilih" → modal info
+
+### Admin Side
+5. **`/admin/kontrak`** — CRUD kontrak + detail user
+6. **`/admin/pembiayaan`** — List skema + pengajuan
+7. **`/admin/paket`** — CRUD paket + tab pelanggan
+
+### Screenshot Checklist
+- [ ] `/kontrak` — card kontrak program + kerja LN dengan badge warna
+- [ ] `/kontrak/[id]` — detail lengkap + terms
+- [ ] `/pembiayaan` — card skema + section pengajuan
+- [ ] `/pilihan-paket` desktop — tabel 4 kolom
+- [ ] `/pilihan-paket` mobile — responsive
+
+---
+
 ## Referensi Kode
 
 | Kebutuhan | Lihat di |

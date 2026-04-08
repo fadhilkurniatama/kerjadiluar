@@ -1,33 +1,17 @@
 # ASSIGNMENT Intern 6 — Kontrak, Pembiayaan & Paket
 
 **Branch:** `intern/6-kontrak-pembiayaan`
-**Base dari:** `production`
-**PR target:** `development`
-
----
-
-## Modul yang Dikerjakan
-
-1. **Kontrak** — user lihat & kelola kontrak program + kontrak kerja LN
-2. **Pembiayaan** — user ajukan cicilan/beasiswa/sponsor
-3. **Paket & Pembayaran** — user pilih & upgrade paket layanan
+**PR ke:** `development`
 
 ---
 
 ## Setup
 
 ```bash
-git clone [repo-url]
-cd fe-kerjadiluar
 git checkout intern/6-kontrak-pembiayaan
 yarn install
+# Buat .env.local (dari lead)
 yarn dev
-```
-
-Buat file `.env.local`:
-```env
-NEXTAUTH_SECRET=dev-secret-kerjadiluar
-NEXTAUTH_URL=http://localhost:4200
 ```
 
 ---
@@ -36,55 +20,74 @@ NEXTAUTH_URL=http://localhost:4200
 
 ```
 ❌ JANGAN SENTUH:
-- prisma/schema.prisma
-- app/api/
-- middleware.ts, next.config.js, tailwind.config.js
-- components/layouts/, store/, context/
-- Modul milik intern lain
-
-✅ BOLEH DIEDIT:
-- app/pembiayaan/
-- app/pilihan-paket/
-- modules/pembiayaan/
-- modules/pilihan-paket/
-- hooks/pembiayaan/
-- hooks/paket/
-- modules/admin/kontrak/
-- modules/admin/pembiayaan/
-- modules/admin/paket/
-- hooks/admin/kontrak/
-- hooks/admin/pembiayaan/
-- hooks/admin/paket/
+  prisma/schema.prisma, app/api/, middleware.ts
+  components/layouts/, store/, context/
+  Modul milik intern lain
 ```
 
-> Catatan: halaman user `/kontrak` belum ada routenya. Kamu perlu buat.
+---
+
+## Status Halaman Saat Ini
+
+| Halaman | Kondisi |
+|---|---|
+| `/pembiayaan` | ⚠️ Ada, perlu dicek |
+| `/pembiayaan/[schemeId]/ajukan` | ⚠️ Ada, perlu dicek |
+| `/pilihan-paket` | ✅ Sudah ada tabel perbandingan |
+| `/kontrak` | ❌ Belum ada halaman user |
+| `/kontrak/[id]` | ❌ Belum ada |
+| `/admin/kontrak` | ✅ Ada CRUD |
+| `/admin/pembiayaan` | ✅ Ada |
+| `/admin/paket` | ⚠️ Partial |
 
 ---
 
-## Halaman yang Sudah Ada (Perlu Dilengkapi)
+## Tahapan Kerjaan
 
-| Route | File | Status | Yang Perlu Dilakukan |
-|---|---|---|---|
-| `/pembiayaan` | `app/pembiayaan/page.tsx` | ✅ Ada | Lengkapi: list skema + status pengajuan user |
-| `/pembiayaan/[schemeId]/ajukan` | `app/pembiayaan/[schemeId]/ajukan/page.tsx` | ✅ Ada | Lengkapi: form pengajuan + validasi |
-| `/pembiayaan/[schemeId]/ajukan/sukses` | `app/pembiayaan/[schemeId]/ajukan/sukses/page.tsx` | ✅ Ada | Cek tampilan sukses |
-| `/pilihan-paket` | `app/pilihan-paket/page.tsx` | ✅ Ada | Lengkapi: tabel perbandingan fitur per paket, CTA pilih |
+### Tahap 1 — Audit Halaman yang Sudah Ada
 
----
+Login: `user@kerjadiluar.id` / `user123`
 
-## Halaman yang Perlu Dibuat dari Scratch
+**Pembiayaan:**
+- [ ] `/pembiayaan` — apakah list skema tampil (Cicilan / Beasiswa / Sponsor)?
+- [ ] Klik salah satu → form pengajuan tampil?
+- [ ] Submit form → halaman sukses muncul?
 
-| Route | File yang Dibuat | Deskripsi |
-|---|---|---|
-| `/kontrak` | `app/kontrak/page.tsx` | List semua kontrak user (program + kerja LN) |
-| `/kontrak/[id]` | `app/kontrak/[id]/page.tsx` | Detail kontrak: isi, status, tombol download PDF |
+**Pilihan Paket:**
+- [ ] `/pilihan-paket` — tabel perbandingan tampil?
+- [ ] Harga dan fitur per paket terlihat jelas?
+- [ ] Responsive di mobile?
 
 ---
 
-## Pattern User Page
+### Tahap 2 — Buat Halaman Kontrak User
 
+Ini halaman yang belum ada sama sekali. Buat dari scratch.
+
+**Buat file-file ini:**
+```
+app/kontrak/
+├── page.tsx
+└── [id]/
+    └── page.tsx
+
+modules/kontrak/
+├── module.tsx
+├── detail/
+│   └── module.tsx
+└── components/
+    └── kontrak-card.tsx
+
+hooks/kontrak/
+├── type.d.ts
+├── constant.ts
+├── api.ts
+├── hook.ts
+└── index.ts
+```
+
+**`app/kontrak/page.tsx`:**
 ```tsx
-// app/kontrak/page.tsx
 import { Metadata, NextPage } from 'next';
 import { LayoutFooter } from '@/components/footer';
 import { BaseLayout } from '@/components/layouts/base/section';
@@ -92,195 +95,189 @@ import { KontrakModule } from '@/modules/kontrak';
 
 export const metadata: Metadata = {
   title: 'Kontrak Saya | KerjaDiluar',
-  description: 'Lihat dan kelola kontrak program dan kontrak kerja Anda.',
 };
 
-const KontrakPage: NextPage = () => {
-  return (
-    <BaseLayout title="Kontrak Saya">
-      <KontrakModule />
-      <LayoutFooter />
-    </BaseLayout>
-  );
-};
+const KontrakPage: NextPage = () => (
+  <BaseLayout title="Kontrak Saya">
+    <KontrakModule />
+    <LayoutFooter />
+  </BaseLayout>
+);
 
 export default KontrakPage;
 ```
 
----
+**`app/kontrak/[id]/page.tsx`:**
+```tsx
+import { Metadata, NextPage } from 'next';
+import { LayoutFooter } from '@/components/footer';
+import { BaseLayout } from '@/components/layouts/base/section';
+import { KontrakDetailModule } from '@/modules/kontrak/detail';
 
-## Mock Data Structure
+const KontrakDetailPage: NextPage = () => (
+  <BaseLayout title="Detail Kontrak">
+    <KontrakDetailModule />
+    <LayoutFooter />
+  </BaseLayout>
+);
 
-### `hooks/kontrak/type.d.ts`
+export default KontrakDetailPage;
+```
+
+**Type:**
 ```ts
+// hooks/kontrak/type.d.ts
 export type TKontrak = {
   id: string;
   tipe: 'program' | 'kerja-ln';
-  judul: string;              // 'Kontrak Program KerjaDiluar' atau 'Kontrak Kerja PT Toyota Motor'
-  perusahaan?: string;        // untuk kontrak kerja LN
-  posisi?: string;            // untuk kontrak kerja LN
-  durasi: string;             // '12 bulan'
+  judul: string;
+  perusahaan?: string;
+  posisi?: string;
+  durasi: string;
   tanggalMulai: string;
   tanggalSelesai: string;
-  gajiPerBulan?: number;      // untuk kontrak kerja LN
+  gajiPerBulan?: number;
   mataUang?: 'JPY' | 'KRW';
   benefit?: string[];
-  terms: string[];            // poin-poin isi kontrak
+  terms: string[];
   status: 'draft' | 'in-review' | 'pending-signature' | 'active' | 'completed' | 'terminated';
-  dokumenUrl?: string;        // link PDF kontrak
-  createdAt: string;
-  updatedAt: string;
-};
-
-export type TKontrakFilters = {
-  tipe?: 'program' | 'kerja-ln';
-  status?: string;
+  dokumenUrl?: string;
 };
 ```
 
-### `hooks/pembiayaan/type.d.ts`
+**Dummy data:**
 ```ts
-export type TSkemaPembiayaan = {
-  id: string;
-  nama: string;
-  tipe: 'cicilan' | 'beasiswa' | 'sponsor';
-  deskripsi: string;
-  syarat: string[];
-  minJumlah: number;          // IDR
-  maxJumlah: number;          // IDR
-  bungaPerTahun?: number;     // % untuk cicilan, 0 untuk beasiswa
-  tenorMaksimal?: number;     // bulan, untuk cicilan
-  status: 'active' | 'inactive';
-};
-
-export type TPengajuanPembiayaan = {
-  id: string;
-  skemaId: string;
-  skemaNama: string;
-  skemaTipe: TSkemaPembiayaan['tipe'];
-  jumlahDiajukan: number;
-  tujuanPenggunaan: string;
-  status: 'pending' | 'in-review' | 'approved' | 'rejected' | 'disbursed';
-  catatanAdmin?: string;
-  createdAt: string;
-  updatedAt: string;
-};
+// hooks/kontrak/constant.ts
+export const DUMMY_KONTRAK: TKontrak[] = [
+  {
+    id: 'k-1',
+    tipe: 'program',
+    judul: 'Kontrak Program KerjaDiluar',
+    durasi: '6 bulan',
+    tanggalMulai: '2026-03-01',
+    tanggalSelesai: '2026-09-01',
+    terms: [
+      'Peserta wajib mengikuti seluruh tahapan program',
+      'Peserta wajib menyelesaikan pelatihan bahasa minimal N4',
+      'Platform bertanggung jawab memfasilitasi matching dengan perusahaan',
+    ],
+    status: 'active',
+  },
+  {
+    id: 'k-2',
+    tipe: 'kerja-ln',
+    judul: 'Kontrak Kerja PT Toyota Motor Japan',
+    perusahaan: 'Toyota Motor Corporation',
+    posisi: 'Teknisi Produksi',
+    durasi: '3 tahun',
+    tanggalMulai: '2026-09-15',
+    tanggalSelesai: '2029-09-14',
+    gajiPerBulan: 280000,
+    mataUang: 'JPY',
+    benefit: ['Akomodasi disediakan', 'Asuransi kesehatan', 'Tiket PP per tahun'],
+    terms: [
+      'Pekerja wajib mematuhi peraturan perusahaan',
+      'Jam kerja 40 jam/minggu',
+      'Cuti tahunan 10 hari',
+    ],
+    status: 'pending-signature',
+    dokumenUrl: '#',
+  },
+];
 ```
 
-### `hooks/paket/type.d.ts`
-```ts
-export type TPaket = {
-  id: string;
-  nama: 'Starter' | 'Basic' | 'Premium' | 'Enterprise';
-  hargaPerBulan: number;      // IDR, 0 = gratis
-  hargaPerTahun: number;      // IDR
-  warna: string;              // hex color untuk UI
-  badge?: string;             // 'Paling Populer' | 'Terbaik'
-  fitur: TPaketFitur[];
-};
+**`modules/kontrak/module.tsx`** — tampilkan:
+```
+Header: "Kontrak Saya"
 
-export type TPaketFitur = {
-  nama: string;
-  tersedia: boolean;
-  deskripsi?: string;         // tooltip detail
-};
+Section "Kontrak Program":
+  Card: judul, status badge, tanggal mulai-selesai
+  Status badge: draft=abu, in-review=kuning, pending-signature=biru, active=hijau
 
-// Paket aktif user
-export type TPaketAktif = {
-  paketId: string;
-  paketNama: TPaket['nama'];
-  berlakuSampai: string;
-  autoRenew: boolean;
-};
+Section "Kontrak Kerja LN":
+  Card: judul, perusahaan, posisi, durasi, gaji, status
+
+Klik card → /kontrak/[id]
+
+Empty state: "Kontrak belum tersedia."
 ```
 
----
-
-## Detail Tiap Halaman
-
-### `/kontrak` — List Kontrak User
-- Section "Kontrak Program" (dengan KerjaDiluar):
-  - Card: judul, status, tanggal mulai-selesai, tombol "Lihat Detail"
-  - Status badge: draft=abu, in-review=kuning, pending-signature=biru, active=hijau, completed=hijau-tua, terminated=merah
-
-- Section "Kontrak Kerja LN" (dengan perusahaan):
-  - Card serupa + info perusahaan, posisi, gaji
-
-- Jika belum ada kontrak: empty state "Kontrak belum tersedia. Selesaikan proses seleksi terlebih dahulu."
-
-### `/kontrak/[id]` — Detail Kontrak
+**`modules/kontrak/detail/module.tsx`** — tampilkan:
+```
 - Header: judul + status badge
-- Info: perusahaan (jika kerja LN), posisi, durasi, tanggal mulai-selesai
-- Section "Gaji & Benefit" (jika kontrak kerja LN)
-- Section "Isi Kontrak": list poin-poin terms
-- Tombol "Download PDF Kontrak" (link dummy)
-- Jika status = 'pending-signature': tampilkan CTA "Tanda Tangan Kontrak" (tombol, tidak perlu berfungsi penuh — cukup update status ke active di mock)
-
-### `/pembiayaan` — Halaman Pembiayaan
-**Dua section:**
-
-**1. Skema Pembiayaan (info untuk semua)**
-- Card per skema: nama, tipe badge (Cicilan/Beasiswa/Sponsor), deskripsi, syarat, bunga/tenor
-- Tombol "Ajukan" → `/pembiayaan/[schemeId]/ajukan`
-- Tipe card warna: Cicilan=biru, Beasiswa=hijau, Sponsor=ungu
-
-**2. Pengajuan Saya (jika sudah pernah ajukan)**
-- List pengajuan: skema, jumlah, tanggal, status
-- Status badge: pending=kuning, approved=hijau, rejected=merah, disbursed=biru
-
-### `/pembiayaan/[schemeId]/ajukan` — Form Pengajuan
-- Info skema (readonly) di atas
-- Form:
-  - Jumlah yang diajukan (number, dalam range min-max)
-  - Tujuan penggunaan (textarea)
-  - Dokumen pendukung (input file — cukup simulasi, tidak perlu upload nyata)
-- Validasi: jumlah wajib dalam range, tujuan wajib
-- Submit → halaman sukses
-
-### `/pilihan-paket` — Halaman Paket
-- Tabel perbandingan 4 paket: Starter (Gratis) | Basic | Premium | Enterprise
-- Kolom: fitur | ✓/✗ per paket
-- Baris fitur: Jumlah Lowongan, Pelatihan Gratis, Matching Prioritas, Bantuan Visa, Customer Care, Komunitas Premium, dll
-- Harga per paket (per bulan / per tahun dengan diskon)
-- Badge "Paket Aktif" pada paket user saat ini
-- Tombol "Pilih Paket" (simulasi, tidak perlu payment gateway — cukup tampilkan "Hubungi kami untuk upgrade")
-- Atau: tombol → modal "Fitur ini dalam pengembangan"
-
-### Admin `/admin/kontrak` — CRUD Kontrak
-- Tab "Kontrak Program": list + tambah/edit kontrak program per peserta
-- Tab "Kontrak Kerja LN": list kontrak kerja LN per peserta
-- Tabel: peserta, perusahaan, status, tanggal mulai, aksi
-- Form: pilih peserta, tipe, perusahaan, posisi, durasi, gaji, terms
-- Update status kontrak
-
-### Admin `/admin/pembiayaan` — Kelola Pengajuan
-- Tab "Skema": CRUD skema pembiayaan (nama, tipe, syarat, min/max, bunga)
-- Tab "Pengajuan": tabel pengajuan masuk, approve/reject + catatan
-
-### Admin `/admin/paket` — Kelola Paket
-- CRUD paket (nama, harga, fitur)
-- Tab "Pelanggan": list user beserta paket aktif mereka
+- Info: perusahaan, posisi, durasi, tanggal
+- Gaji & Benefit (jika kontrak kerja LN)
+- Isi Kontrak: list terms
+- Tombol "Download PDF" (link dummy '#')
+- Jika status = 'pending-signature':
+    Tombol "Tanda Tangan" → alert "Fitur dalam pengembangan"
+```
 
 ---
 
-## Checklist Sebelum PR
+### Tahap 3 — Perbaiki Pembiayaan (Jika Ada Masalah)
 
-- [ ] `yarn build` tidak error
-- [ ] Halaman `/kontrak` dan `/kontrak/[id]` berhasil dibuat
-- [ ] Tabel perbandingan paket jelas dan responsive
-- [ ] Form pengajuan pembiayaan ada validasi
-- [ ] Loading skeleton semua halaman
-- [ ] Empty state semua halaman
-- [ ] Tidak ada `any` type
-- [ ] Responsive
+Buka `modules/pembiayaan/module.tsx`.
+
+Pastikan:
+1. List skema pembiayaan tampil dengan card (Cicilan / Beasiswa / Sponsor)
+2. Tiap card: nama, tipe badge, deskripsi, syarat, bunga/tenor jika cicilan
+3. Tombol "Ajukan" → `/pembiayaan/[schemeId]/ajukan`
+4. Ada section "Pengajuan Saya" — list pengajuan yang sudah dibuat user
+
+Jika form di `/pembiayaan/[schemeId]/ajukan` belum ada validasi → tambahkan:
+- Jumlah wajib diisi
+- Tujuan penggunaan wajib diisi
 
 ---
 
-## Cara Submit PR
+### Tahap 4 — Cek Pilihan Paket
+
+Buka `/pilihan-paket`.
+
+Pastikan:
+- [ ] 4 kolom paket: Starter (Gratis) | Basic | Premium | Enterprise
+- [ ] Tabel perbandingan fitur jelas
+- [ ] Harga per paket tampil
+- [ ] Responsive di mobile: scroll horizontal atau collapse jadi 1 kolom
+- [ ] Tombol "Pilih" ada — jika diklik tampilkan modal "Hubungi kami untuk upgrade" atau teks info
+
+---
+
+### Tahap 5 — Cek Admin Modules
+
+Login admin: `admin@kerjadiluar.id` / `admin123`
+
+- [ ] `/admin/kontrak` — list kontrak tampil, bisa tambah/edit?
+- [ ] `/admin/pembiayaan` — list skema dan pengajuan tampil?
+- [ ] `/admin/paket` — ada? (partial — lengkapi jika perlu)
+
+Untuk `/admin/paket` jika masih partial:
+- Tabel 4 paket (nama, harga, status)
+- Tab "Pelanggan" — list user + paket aktif mereka
+
+---
+
+### Tahap 6 — Build & PR
 
 ```bash
-git add .
-git commit -m "feat(kontrak-pembiayaan): add kontrak pages, complete pembiayaan and paket"
+yarn build
+
+git add app/kontrak/ modules/kontrak/ hooks/kontrak/ \
+        modules/pembiayaan/ modules/pilihan-paket/ \
+        modules/admin/paket/
+
+git commit -m "feat(kontrak): buat halaman kontrak user, lengkapi pembiayaan dan paket"
 git push origin intern/6-kontrak-pembiayaan
-# Buat PR: intern/6-kontrak-pembiayaan → development
 ```
+
+---
+
+## Referensi Kode
+
+| Kebutuhan | Lihat di |
+|---|---|
+| Pattern halaman baru | `app/program-persiapan/[id]/page.tsx` |
+| Pattern card | `modules/lowongan-diluar/components/CardLowonganDiluar.tsx` |
+| Contoh admin table | `modules/admin/lowongan/components/lowongan-table.tsx` |
+| Pattern status badge | `modules/beranda/module.tsx` (STATUS_CONFIG) |

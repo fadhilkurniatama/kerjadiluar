@@ -1,33 +1,17 @@
 # ASSIGNMENT Intern 3 — Pelatihan, Program Persiapan & Pembekalan
 
 **Branch:** `intern/3-pelatihan-pembekalan`
-**Base dari:** `production`
-**PR target:** `development`
-
----
-
-## Modul yang Dikerjakan
-
-1. **Pelatihan** — user browse & ikut pelatihan (Bahasa, Budaya, CV, Interview)
-2. **Program Persiapan** — program upgrade diri sebelum & sesudah pelatihan
-3. **Pembekalan** — modul wajib sebelum berangkat ke LN (pipeline step 8)
+**PR ke:** `development`
 
 ---
 
 ## Setup
 
 ```bash
-git clone [repo-url]
-cd fe-kerjadiluar
 git checkout intern/3-pelatihan-pembekalan
 yarn install
+# Buat .env.local (dari lead)
 yarn dev
-```
-
-Buat file `.env.local`:
-```env
-NEXTAUTH_SECRET=dev-secret-kerjadiluar
-NEXTAUTH_URL=http://localhost:4200
 ```
 
 ---
@@ -36,256 +20,185 @@ NEXTAUTH_URL=http://localhost:4200
 
 ```
 ❌ JANGAN SENTUH:
-- prisma/schema.prisma
-- app/api/
-- middleware.ts, next.config.js, tailwind.config.js
-- components/layouts/, store/, context/
-- app/lowongan-diluar/ (Intern 1)
-- app/komunitas/       (Intern 2)
+  prisma/schema.prisma, app/api/, middleware.ts
+  components/layouts/, store/, context/
+  Modul milik intern lain
 
-✅ BOLEH DIEDIT:
-- app/pelatihan/
-- app/program-persiapan/
-- app/studi-ku/              (ini halaman Pembekalan user)
-- modules/pelatihan/
-- modules/program-persiapan/
-- modules/studi-ku/          (pembekalan)
-- hooks/pelatihan/
-- hooks/program-persiapan/
-- hooks/pembekalan/
-- modules/admin/pelatihan/
-- modules/admin/program-persiapan/
-- modules/admin/pembekalan/
-- hooks/admin/pelatihan/
-- hooks/admin/program-persiapan/
-- hooks/admin/pembekalan/
+❌ JANGAN UBAH baris // Uncomment when API ready di api.ts
 ```
 
 ---
 
-## Halaman yang Sudah Ada (Perlu Dilengkapi)
+## Status Halaman Saat Ini
 
-| Route | File | Status | Yang Perlu Dilakukan |
-|---|---|---|---|
-| `/pelatihan` | `app/pelatihan/page.tsx` | ✅ Ada | Sudah bagus, pastikan filter & search berfungsi dengan mock terstruktur |
-| `/pelatihan/[id]` | `app/pelatihan/[id]/page.tsx` | ✅ Ada | Lengkapi: detail lengkap, instruktur, jadwal, daftar modul |
-| `/pelatihan/[id]/daftar` | `app/pelatihan/[id]/daftar/page.tsx` | ✅ Ada | Lengkapi: form pendaftaran + validasi |
-| `/pelatihan/[id]/daftar/sukses` | `app/pelatihan/[id]/daftar/sukses/page.tsx` | ✅ Ada | Cek tampilan sukses |
-| `/program-persiapan` | `app/program-persiapan/page.tsx` | ✅ Ada | Lengkapi: filter kategori, level, gratis/berbayar |
-| `/program-persiapan/[id]` | `app/program-persiapan/[id]/page.tsx` | ✅ Ada | Lengkapi: deskripsi, modul, daftar |
-| `/program-persiapan/[id]/daftar` | `app/program-persiapan/[id]/daftar/page.tsx` | ✅ Ada | Lengkapi: form + validasi |
-| `/program-persiapan/[id]/daftar/sukses` | `app/program-persiapan/[id]/daftar/sukses/page.tsx` | ✅ Ada | Cek tampilan sukses |
-| `/studi-ku` | `app/studi-ku/page.tsx` | ✅ Ada | **Ini halaman Pembekalan** — lengkapi modul, progress tracker |
-
----
-
-## Halaman yang Perlu Dibuat dari Scratch
-
-Semua route sudah ada. Fokus melengkapi konten & mengganti mock data dengan mock terstruktur.
+| Halaman | Kondisi |
+|---|---|
+| `/pelatihan` | ✅ Sudah ada dan jalan |
+| `/pelatihan/[id]` | ✅ Sudah ada |
+| `/pelatihan/[id]/daftar` | ✅ Sudah ada |
+| `/program-persiapan` | ✅ Sudah ada dan jalan |
+| `/program-persiapan/[id]` | ✅ Sudah ada |
+| `/studi-ku` | ⚠️ Ada, tapi menampilkan pendaftaran program — bukan pembekalan |
+| `/admin/pelatihan` | ✅ Ada CRUD |
+| `/admin/program-persiapan` | ✅ Ada CRUD |
+| `/admin/pembekalan` | ✅ Ada CRUD |
 
 ---
 
-## Pattern User Page
+## Tahapan Kerjaan
 
+### Tahap 1 — Cek & Verifikasi yang Sudah Ada
+
+Login: `user@kerjadiluar.id` / `user123`
+
+Cek satu per satu:
+- [ ] `/pelatihan` — list pelatihan tampil, filter jalan
+- [ ] `/pelatihan/[id]` — klik satu pelatihan, detail tampil lengkap
+- [ ] `/program-persiapan` — list tampil
+- [ ] `/program-persiapan/[id]` — detail tampil
+
+Catat kalau ada yang error atau tampilan aneh.
+
+---
+
+### Tahap 2 — Perbaiki Halaman Pelatihan (Jika Ada Masalah)
+
+Buka `modules/pelatihan/module.tsx`. Pastikan:
+
+1. **Filter** — filter kategori (Bahasa Jepang / Korea / Budaya / CV / Interview) berfungsi
+2. **Search** — search nama pelatihan berfungsi
+3. **Card** — tiap card tampilkan: thumbnail/icon, nama, instruktur, durasi, harga/gratis, kapasitas
+4. **Loading skeleton** — saat data loading, ada skeleton (bukan teks "Memuat...")
+5. **Empty state** — jika filter tidak ada hasilnya, tampilkan pesan yang jelas
+
+Jika loading masih pakai `<p>Memuat data...</p>` → ganti dengan skeleton:
 ```tsx
-// app/pelatihan/page.tsx
-import { Metadata, NextPage } from 'next';
-import { LayoutFooter } from '@/components/footer';
-import { BaseLayout } from '@/components/layouts/base/section';
-import { PelatihanModule } from '@/modules/pelatihan';
-
-export const metadata: Metadata = {
-  title: 'Pelatihan Kerja Luar Negeri | KerjaDiluar',
-  description: 'Ikuti pelatihan bahasa, budaya kerja, dan keterampilan untuk bekerja di Jepang & Korea.',
-};
-
-const PelatihanPage: NextPage = () => {
-  return (
-    <BaseLayout title="Pelatihan">
-      <PelatihanModule />
-      <LayoutFooter />
-    </BaseLayout>
-  );
-};
-
-export default PelatihanPage;
+// Contoh skeleton
+const PelatihanSkeleton = () => (
+  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-pulse">
+    {[1,2,3,4,5,6].map(i => (
+      <div key={i} className="bg-white rounded-2xl p-5 border border-neutral-200">
+        <div className="h-40 bg-gray-200 rounded-xl mb-4" />
+        <div className="h-5 w-3/4 bg-gray-200 rounded mb-2" />
+        <div className="h-4 w-1/2 bg-gray-200 rounded" />
+      </div>
+    ))}
+  </div>
+);
 ```
 
 ---
 
-## Mock Data Structure
+### Tahap 3 — Perbaiki Studi-Ku Jadi Halaman Pembekalan
 
-### `hooks/pelatihan/type.d.ts`
-```ts
-export type TPelatihan = {
-  id: string;
-  nama: string;
-  kategori: 'bahasa-jepang' | 'bahasa-korea' | 'budaya-kerja' | 'cv-resume' | 'interview' | 'portofolio';
-  level: 'beginner' | 'intermediate' | 'advanced';
-  instruktur: string;
-  durasi: string;       // contoh: '8 minggu'
-  jadwal: string;       // contoh: 'Senin & Rabu 19:00 WIB'
-  kapasitas: number;
-  pesertaTerdaftar: number;
-  harga: number;        // 0 = gratis
-  isFree: boolean;
-  thumbnail?: string;
-  deskripsi: string;
-  modul: TPelatihanModul[];
-  status: 'draft' | 'published' | 'archived';
-  createdAt: string;
-};
+**File:** `modules/studi-ku/module.tsx`
 
-export type TPelatihanModul = {
-  id: string;
-  judul: string;
-  deskripsi: string;
-  durasi: string;       // contoh: '2 jam'
-  urutan: number;
-};
+Saat ini `/studi-ku` menampilkan **riwayat pendaftaran program persiapan** — ini bukan pembekalan.
 
-export type TPelatihanPeserta = {
-  id: string;
-  pelatihanId: string;
-  pelatihanNama: string;
-  progress: number;     // 0-100 (persen)
-  statusModul: { modulId: string; selesai: boolean }[];
-  nilaiAkhir?: number;
-  sertifikatUrl?: string;
-  enrolledAt: string;
-};
+Kamu perlu mengubahnya menjadi halaman **Pembekalan Keberangkatan** (pipeline step 8 — wajib sebelum berangkat ke LN).
 
-export type TPelatihanFilters = {
-  search?: string;
-  kategori?: string;
-  level?: string;
-  isFree?: boolean;
-  page?: number;
-};
+**Buat hook baru untuk pembekalan:**
+```
+hooks/pembekalan/
+├── type.d.ts
+├── constant.ts    ← data dummy modul pembekalan
+├── api.ts
+├── hook.ts
+└── index.ts
 ```
 
-### `hooks/pembekalan/type.d.ts`
+**Type:**
 ```ts
-export type TPembekalan = {
-  id: string;
-  nama: string;
-  deskripsi: string;
-  modul: TPembekalanModul[];
-  isWajib: boolean;
-  createdAt: string;
-};
-
+// hooks/pembekalan/type.d.ts
 export type TPembekalanModul = {
   id: string;
+  urutan: number;
   judul: string;
   deskripsi: string;
-  konten: string;       // teks panduan atau URL video
-  urutan: number;
+  durasi: string;       // '2 jam'
   isRequired: boolean;
 };
 
-export type TPembekalanProgress = {
+export type TProgressPembekalan = {
   modulId: string;
   selesai: boolean;
-  selesaiAt?: string;
-};
-
-// Status keseluruhan pembekalan user
-export type TStatusPembekalan = {
-  totalModul: number;
-  modulSelesai: number;
-  persenSelesai: number;   // 0-100
-  sudahLulus: boolean;
-  sertifikatUrl?: string;
-  checklistKeberangkatan: TChecklistItem[];
-};
-
-export type TChecklistItem = {
-  id: string;
-  label: string;
-  checked: boolean;
-  kategori: 'dokumen' | 'kesehatan' | 'keuangan' | 'lainnya';
 };
 ```
 
----
+**Constant (4 modul wajib):**
+```ts
+// hooks/pembekalan/constant.ts
+export const MODUL_PEMBEKALAN: TPembekalanModul[] = [
+  { id: 'pb-1', urutan: 1, judul: 'Orientasi Perusahaan', deskripsi: 'Pengenalan budaya kerja dan struktur perusahaan di Jepang/Korea.', durasi: '2 jam', isRequired: true },
+  { id: 'pb-2', urutan: 2, judul: 'Etika Kerja di Luar Negeri', deskripsi: 'Sopan santun, aturan berpakaian, dan komunikasi di tempat kerja.', durasi: '1.5 jam', isRequired: true },
+  { id: 'pb-3', urutan: 3, judul: 'K3 & Keselamatan Kerja', deskripsi: 'Prosedur keselamatan dan kesehatan kerja yang wajib diketahui.', durasi: '2 jam', isRequired: true },
+  { id: 'pb-4', urutan: 4, judul: 'Hak & Kewajiban Pekerja Migran', deskripsi: 'UU ketenagakerjaan, hak upah, cuti, dan perlindungan hukum.', durasi: '1.5 jam', isRequired: true },
+];
+```
 
-## Detail Tiap Halaman
+**Tampilan `/studi-ku` yang baru:**
+```
+┌─────────────────────────────────────────────┐
+│  Pembekalan Keberangkatan                   │
+│  Progress: 1/4 modul selesai (25%)          │
+│  [████░░░░░░] 25%                           │
+├─────────────────────────────────────────────┤
+│  1. ✓ Orientasi Perusahaan      [Selesai]   │
+│  2. → Etika Kerja di LN         [Mulai]     │
+│  3. ○ K3 & Keselamatan Kerja    [Terkunci]  │
+│  4. ○ Hak & Kewajiban Pekerja   [Terkunci]  │
+├─────────────────────────────────────────────┤
+│  Checklist Keberangkatan                    │
+│  Dokumen:                                   │
+│  ☐ Paspor valid minimal 2 tahun             │
+│  ☐ Visa kerja approved                      │
+│  ☐ Kontrak kerja sudah tanda tangan         │
+│  Kesehatan:                                 │
+│  ☐ Surat keterangan sehat                   │
+│  ☐ Asuransi aktif                           │
+│  Keuangan:                                  │
+│  ☐ Tiket pesawat sudah booking              │
+└─────────────────────────────────────────────┘
+```
 
-### `/pelatihan` — Browse Pelatihan
-- Stats bar atas: jumlah pelatihan aktif, total peserta, tingkat kelulusan, rating
-- Search bar
-- Filter tabs: Semua | Bahasa Jepang | Bahasa Korea | Budaya Kerja | CV & Resume | Interview
-- Toggle "Gratis Saja"
-- Grid card pelatihan (3 kolom desktop / 2 tablet / 1 mobile)
-- Card berisi: thumbnail, kategori badge, nama, instruktur, durasi, harga/gratis, kapasitas tersisa
-
-### `/pelatihan/[id]` — Detail Pelatihan
-- Hero: thumbnail besar + judul + badge kategori
-- Info sidebar: instruktur, durasi, jadwal, kapasitas, harga
-- Daftar modul (accordion)
-- Tombol "Daftar Sekarang" (jika belum daftar) atau "Lanjutkan" (jika sudah)
-- Progress bar jika sudah terdaftar
-
-### `/studi-ku` — Pembekalan (Wajib Sebelum Berangkat)
-- Header: "Pembekalan Keberangkatan" + progress ring (% selesai)
-- List modul pembekalan (4 modul wajib):
-  1. Orientasi Perusahaan
-  2. Etika Kerja di LN
-  3. K3 Safety & Keselamatan Kerja
-  4. Hak & Kewajiban Pekerja Migran
-- Tiap modul: judul, deskripsi, tombol "Mulai" / badge "Selesai ✓"
-- Checklist Keberangkatan (di bawah modul):
-  ```
-  Dokumen:
-  ☐ Paspor (valid min. 2 tahun)
-  ☐ Visa kerja approved
-  ☐ Kontrak kerja LN (sudah tanda tangan)
-  ☐ Sertifikat bahasa
-  Kesehatan:
-  ☐ Surat keterangan sehat
-  ☐ Asuransi aktif
-  Keuangan:
-  ☐ Tiket pesawat sudah booking
-  ☐ Dana darurat (min. 1 juta)
-  ```
-- Tombol centang tiap item (state local)
-- Sertifikat Pembekalan muncul setelah semua modul selesai
-
-### Admin `/admin/pelatihan` — CRUD Pelatihan
-- Tabel: nama, kategori, instruktur, peserta terdaftar, status, aksi
-- Form tambah/edit: nama, kategori, level, instruktur, durasi, jadwal, kapasitas, harga, deskripsi, modul (dynamic list)
-- Konfirmasi hapus
-
-### Admin `/admin/program-persiapan` — CRUD Program
-- Tabel: nama, kategori, level, pendaftar, status, aksi
-- Form: nama, deskripsi, durasi, kategori, level, harga, thumbnail
-
-### Admin `/admin/pembekalan` — Kelola Modul Pembekalan
-- List modul pembekalan + urutan drag (cukup tombol Up/Down)
-- Form: judul, deskripsi, konten
-- Toggle isRequired per modul
+Logika UI:
+- Simpan progress di `useState` lokal (tidak perlu API)
+- Modul terkunci jika modul sebelumnya belum selesai
+- Tombol "Tandai Selesai" per modul
+- Checklist bisa dicentang (state lokal)
 
 ---
 
-## Checklist Sebelum PR
+### Tahap 4 — Cek Admin Modules
 
-- [ ] `yarn build` tidak error
-- [ ] Progress tracker di `/studi-ku` berfungsi (klik modul → update progress)
-- [ ] Checklist keberangkatan bisa dicentang (state lokal)
-- [ ] Filter pelatihan berfungsi
-- [ ] Loading skeleton semua halaman
-- [ ] Empty state semua halaman
-- [ ] Responsive
-- [ ] Tidak ada `any` type
+Buka admin panel: login `admin@kerjadiluar.id` / `admin123`
+
+- [ ] `/admin/pelatihan` — CRUD berfungsi?
+- [ ] `/admin/program-persiapan` — CRUD berfungsi?
+- [ ] `/admin/pembekalan` — ada dan berfungsi?
+
+Jika ada yang rusak atau tidak konsisten → perbaiki.
 
 ---
 
-## Cara Submit PR
+### Tahap 5 — Build & PR
 
 ```bash
-git add .
-git commit -m "feat(pelatihan): complete pelatihan, program-persiapan, pembekalan pages"
+yarn build
+
+git add modules/pelatihan/ modules/studi-ku/ hooks/pembekalan/ \
+        modules/admin/pelatihan/ modules/admin/pembekalan/
+
+git commit -m "feat(pembekalan): refactor studi-ku jadi halaman pembekalan dengan progress tracker"
 git push origin intern/3-pelatihan-pembekalan
-# Buat PR: intern/3-pelatihan-pembekalan → development
 ```
+
+---
+
+## Referensi Kode
+
+| Kebutuhan | Lihat di |
+|---|---|
+| Pattern halaman user | `app/pelatihan/page.tsx` |
+| Contoh progress bar | `modules/program-persiapan/` |
+| Contoh admin CRUD | `modules/admin/pelatihan/module.tsx` |

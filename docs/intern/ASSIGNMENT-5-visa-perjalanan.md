@@ -1,33 +1,17 @@
 # ASSIGNMENT Intern 5 — Visa, Akomodasi & Perjalanan Asuransi
 
 **Branch:** `intern/5-visa-perjalanan`
-**Base dari:** `production`
-**PR target:** `development`
-
----
-
-## Modul yang Dikerjakan
-
-1. **Visa & Izin Tinggal** — user lihat info visa + status pengajuan
-2. **Akomodasi** — user lihat & booking tempat tinggal di LN
-3. **Perjalanan & Asuransi** — user lihat info tiket + asuransi aktif
+**PR ke:** `development`
 
 ---
 
 ## Setup
 
 ```bash
-git clone [repo-url]
-cd fe-kerjadiluar
 git checkout intern/5-visa-perjalanan
 yarn install
+# Buat .env.local (dari lead)
 yarn dev
-```
-
-Buat file `.env.local`:
-```env
-NEXTAUTH_SECRET=dev-secret-kerjadiluar
-NEXTAUTH_URL=http://localhost:4200
 ```
 
 ---
@@ -36,278 +20,226 @@ NEXTAUTH_URL=http://localhost:4200
 
 ```
 ❌ JANGAN SENTUH:
-- prisma/schema.prisma
-- app/api/
-- middleware.ts, next.config.js, tailwind.config.js
-- components/layouts/, store/, context/
-- Modul milik intern lain
+  prisma/schema.prisma, app/api/, middleware.ts
+  components/layouts/, store/, context/
+  Modul milik intern lain
 
-✅ BOLEH DIEDIT:
-- app/visa-izin-tinggal/
-- app/pendampingan-tempat-tinggal/
-- app/perjalanan-asuransi/
-- modules/visa-izin-tinggal/
-- modules/pendampingan-tempat-tinggal/
-- modules/perjalanan-asuransi/
-- hooks/visa/
-- hooks/akomodasi/
-- hooks/perjalanan/
-- modules/admin/visa/
-- modules/admin/akomodasi/
-- modules/admin/perjalanan/
-- hooks/admin/visa/
-- hooks/admin/akomodasi/
-- hooks/admin/perjalanan/
+❌ JANGAN UBAH baris // Uncomment when API ready
 ```
 
 ---
 
-## Halaman yang Sudah Ada (Perlu Dilengkapi)
+## Status Halaman Saat Ini
 
-| Route | File | Status | Yang Perlu Dilakukan |
-|---|---|---|---|
-| `/visa-izin-tinggal` | `app/visa-izin-tinggal/page.tsx` | ✅ Ada | Lengkapi: info tipe visa, status pengajuan user, checklist |
-| `/visa-izin-tinggal/[id]` | `app/visa-izin-tinggal/[id]/page.tsx` | ✅ Ada | Detail tipe visa: persyaratan, biaya, proses |
-| `/visa-izin-tinggal/proses` | `app/visa-izin-tinggal/proses/page.tsx` | ✅ Ada | Status pengajuan visa user step-by-step |
-| `/visa-izin-tinggal/sukses` | `app/visa-izin-tinggal/sukses/page.tsx` | ✅ Ada | Halaman visa approved |
-| `/pendampingan-tempat-tinggal` | `app/pendampingan-tempat-tinggal/page.tsx` | ✅ Ada | Lengkapi: list opsi akomodasi + filter |
-| `/pendampingan-tempat-tinggal/[id]` | `app/pendampingan-tempat-tinggal/[id]/page.tsx` | ✅ Ada | Detail akomodasi: fasilitas, biaya, ketersediaan, tombol booking |
-| `/perjalanan-asuransi` | `app/perjalanan-asuransi/page.tsx` | ✅ Ada | Lengkapi: info tiket + info asuransi user |
-| `/perjalanan-asuransi/detail/[id]` | `app/perjalanan-asuransi/detail/[id]/page.tsx` | ✅ Ada | Detail paket asuransi |
-| `/perjalanan-asuransi/booking/[id]` | `app/perjalanan-asuransi/booking/[id]/page.tsx` | ✅ Ada | Form booking asuransi |
-| `/perjalanan-asuransi/booking/success` | `app/perjalanan-asuransi/booking/success/page.tsx` | ✅ Ada | Sukses booking |
-| `/perjalanan-asuransi/paket-booking/[id]` | `app/perjalanan-asuransi/paket-booking/[id]/page.tsx` | ✅ Ada | Booking paket perjalanan |
-| `/perjalanan-asuransi/paket-booking/success` | `app/perjalanan-asuransi/paket-booking/success/page.tsx` | ✅ Ada | Sukses booking paket |
+| Halaman | Kondisi |
+|---|---|
+| `/visa-izin-tinggal` | ⚠️ Perlu dicek dan dilengkapi |
+| `/visa-izin-tinggal/[id]` | ⚠️ Perlu dicek |
+| `/visa-izin-tinggal/proses` | ⚠️ Perlu dicek |
+| `/pendampingan-tempat-tinggal` | ⚠️ Perlu dicek |
+| `/pendampingan-tempat-tinggal/[id]` | ⚠️ Perlu dicek |
+| `/perjalanan-asuransi` | ⚠️ Ada banyak file, perlu dicek |
+| `/admin/visa` | ✅ Ada CRUD |
+| `/admin/akomodasi` | ⚠️ Partial |
+| `/admin/perjalanan` | ⚠️ Partial |
 
 ---
 
-## Halaman yang Perlu Dibuat
+## Tahapan Kerjaan
 
-Semua route sudah ada. Fokus melengkapi konten dengan mock data terstruktur.
+### Tahap 1 — Audit Semua Halaman
+
+Login: `user@kerjadiluar.id` / `user123`
+
+Buka satu per satu dan catat temuannya:
+
+**Visa:**
+- [ ] `/visa-izin-tinggal` — apakah list tipe visa tampil?
+- [ ] `/visa-izin-tinggal/[id]` — apakah detail visa tampil (persyaratan, biaya)?
+- [ ] `/visa-izin-tinggal/proses` — apakah progress pengajuan tampil?
+
+**Akomodasi:**
+- [ ] `/pendampingan-tempat-tinggal` — apakah list akomodasi tampil?
+- [ ] `/pendampingan-tempat-tinggal/[id]` — apakah detail tampil?
+
+**Perjalanan:**
+- [ ] `/perjalanan-asuransi` — apakah info tampil?
+- [ ] `/perjalanan-asuransi/detail/[id]` — tampil?
+- [ ] `/perjalanan-asuransi/booking/[id]` — form booking tampil?
 
 ---
 
-## Pattern User Page
+### Tahap 2 — Perbaiki Visa
 
-```tsx
-// app/visa-izin-tinggal/page.tsx
-import { Metadata, NextPage } from 'next';
-import { LayoutFooter } from '@/components/footer';
-import { BaseLayout } from '@/components/layouts/base/section';
-import { VisaModule } from '@/modules/visa-izin-tinggal';
+Buka `modules/visa-izin-tinggal/`. Lihat semua file yang ada.
 
-export const metadata: Metadata = {
-  title: 'Visa & Izin Tinggal | KerjaDiluar',
-  description: 'Informasi dan bantuan pengurusan visa kerja ke Jepang & Korea.',
-};
+Pastikan `/visa-izin-tinggal` menampilkan **dua section**:
 
-const VisaPage: NextPage = () => {
-  return (
-    <BaseLayout title="Visa & Izin Tinggal">
-      <VisaModule />
-      <LayoutFooter />
-    </BaseLayout>
-  );
-};
+**Section 1 — Info Tipe Visa (untuk semua user)**
+```
+Tab: Jepang | Korea
 
-export default VisaPage;
+Card tiap tipe visa:
+- Nama visa
+- Deskripsi singkat
+- Estimasi proses (3-4 minggu)
+- Persyaratan utama (3-4 poin)
+- Tombol "Lihat Detail"
 ```
 
----
+**Section 2 — Status Pengajuan (jika user sudah apply)**
+```
+Progress 5 langkah:
+[1] Pengajuan → [2] Verifikasi Dokumen → [3] Proses Kedutaan → [4] Keputusan → [5] Visa Diterima
 
-## Mock Data Structure
+Tiap step: label + tanggal + status (done/current/pending)
+```
 
-### `hooks/visa/type.d.ts`
+Jika belum ada mock data → buat di `hooks/visa-izin-tinggal/constant.ts`:
 ```ts
-export type TInfoVisa = {
-  id: string;
-  tipeVisa: string;         // 'Engineer/Specialist', 'Specified Skilled Worker', dll
-  negara: 'JP' | 'KR';
-  deskripsi: string;
-  persyaratan: string[];
-  dokumenWajib: string[];
-  biaya: number;            // dalam IDR
-  estimasiProses: string;   // '3-4 minggu'
-  validitasMaks: string;    // '3 tahun'
-  catatan?: string;
-};
+export const DUMMY_TIPE_VISA = [
+  {
+    id: 'v-1',
+    nama: 'Specified Skilled Worker (SSW)',
+    negara: 'JP',
+    deskripsi: 'Visa untuk pekerja dengan keahlian khusus di 14 sektor industri Jepang.',
+    estimasiProses: '4-6 minggu',
+    biaya: 2500000,
+    persyaratan: ['Lulus tes SSW', 'Sertifikat bahasa Jepang', 'Kontrak kerja dari perusahaan'],
+  },
+  // tambah 2-3 lagi
+];
 
-export type TPengajuanVisa = {
-  id: string;
-  userId: string;
-  tipeVisaId: string;
-  tipeVisaNama: string;
-  negara: 'JP' | 'KR';
-  status: 'pending' | 'in-process' | 'approved' | 'rejected';
-  stepSaatIni: number;      // 1-5
-  steps: TVisaStep[];
-  dokumen: TVisaDokumen[];
-  catatanAdmin?: string;
-  submittedAt: string;
-  updatedAt: string;
-};
-
-export type TVisaStep = {
-  step: number;
-  label: string;
-  status: 'done' | 'current' | 'pending';
-  tanggal?: string;
-};
-
-export type TVisaDokumen = {
-  id: string;
-  nama: string;
-  fileName: string;
-  status: 'pending' | 'approved' | 'rejected';
-  catatan?: string;
+export const DUMMY_PENGAJUAN_VISA = {
+  tipeVisa: 'Specified Skilled Worker',
+  negara: 'JP',
+  status: 'in-process',
+  stepSaatIni: 3,
+  steps: [
+    { step: 1, label: 'Pengajuan Diterima', status: 'done', tanggal: '2026-03-10' },
+    { step: 2, label: 'Verifikasi Dokumen', status: 'done', tanggal: '2026-03-15' },
+    { step: 3, label: 'Proses di Kedutaan', status: 'current' },
+    { step: 4, label: 'Keputusan', status: 'pending' },
+    { step: 5, label: 'Visa Diterima', status: 'pending' },
+  ],
 };
 ```
 
-### `hooks/akomodasi/type.d.ts`
+---
+
+### Tahap 3 — Perbaiki Akomodasi
+
+Buka `modules/pendampingan-tempat-tinggal/`.
+
+Pastikan list akomodasi tampil dengan card grid:
+```
+Card tiap akomodasi:
+- Thumbnail / placeholder image
+- Nama
+- Tipe badge: Asrama / Share House / Apartemen
+- Kota, Negara
+- Biaya per bulan (atau "GRATIS")
+- Fasilitas icons (WiFi, Dapur, AC, dll)
+- Unit tersedia
+- Tombol "Lihat Detail"
+```
+
+Filter:
+- Negara: Jepang | Korea
+- Tipe: Asrama | Share House | Apartemen
+- Toggle: Gratis Saja
+
+Di `/pendampingan-tempat-tinggal/[id]` pastikan ada:
+- Info lengkap
+- Fasilitas list
+- Tombol "Ajukan Booking" → submit form sederhana
+
+Buat mock data jika belum ada:
 ```ts
-export type TAkomodasi = {
-  id: string;
-  nama: string;
-  tipe: 'asrama' | 'share-house' | 'apartemen';
-  negara: 'JP' | 'KR';
-  kota: string;
-  alamat: string;
-  biayaPerBulan: number;
-  mataUang: 'JPY' | 'KRW';
-  isFree: boolean;
-  fasilitas: string[];      // ['AC', 'Dapur', 'WiFi', 'Laundry', dll]
-  kapasitas: number;
-  unitTersedia: number;
-  thumbnail?: string;
-  foto: string[];
-  jarak: string;            // jarak ke kantor/pusat kota
-  status: 'active' | 'inactive' | 'full';
-};
-
-export type TBookingAkomodasi = {
-  id: string;
-  akomodasiId: string;
-  akomodasiNama: string;
-  tanggalMasuk: string;
-  durasi: number;           // bulan
-  totalBiaya: number;
-  status: 'pending' | 'approved' | 'rejected' | 'active';
-  createdAt: string;
-};
-```
-
-### `hooks/perjalanan/type.d.ts`
-```ts
-export type TPerjalanan = {
-  id: string;
-  userId: string;
-  rute: string;             // 'Jakarta → Tokyo'
-  maskapai: string;
-  tanggalBerangkat: string;
-  nomorTiket?: string;
-  status: 'planned' | 'booked' | 'departed' | 'arrived';
-  estimasiBiaya: number;
-  catatan?: string;
-};
-
-export type TAsuransi = {
-  id: string;
-  namaPackage: string;
-  provider: string;
-  coverage: string[];       // ['Kecelakaan', 'Kesehatan', 'PHK', dll]
-  premiPerBulan: number;
-  mataUang: 'JPY' | 'KRW' | 'IDR';
-  berlakuSampai: string;
-  status: 'active' | 'expired' | 'pending';
-  dokumenUrl?: string;
-};
-
-export type TPaketPerjalanan = {
-  id: string;
-  nama: string;
-  deskripsi: string;
-  termasuk: string[];       // ['Tiket PP', 'Asuransi 1 tahun', 'Orientasi kedatangan']
-  harga: number;
-  mataUang: 'IDR';
-  negara: 'JP' | 'KR';
-};
+export const DUMMY_AKOMODASI = [
+  {
+    id: 'ak-1',
+    nama: 'Asrama Sakura House',
+    tipe: 'asrama',
+    negara: 'JP',
+    kota: 'Tokyo',
+    biayaPerBulan: 45000,
+    mataUang: 'JPY',
+    isFree: false,
+    fasilitas: ['WiFi', 'Dapur Bersama', 'AC', 'Laundry'],
+    kapasitas: 30,
+    unitTersedia: 5,
+  },
+  // tambah 4-5 lagi
+];
 ```
 
 ---
 
-## Detail Tiap Halaman
+### Tahap 4 — Perbaiki Perjalanan & Asuransi
 
-### `/visa-izin-tinggal` — Halaman Visa
-**Dua section utama:**
+Buka `modules/perjalanan-asuransi/`. Ada 11 file — cek mana yang sudah berfungsi.
 
-**1. Info Tipe Visa (untuk semua user)**
-- Tab: Jepang | Korea
-- Card tiap tipe visa: nama, deskripsi singkat, estimasi proses, tombol "Lihat Detail"
+Pastikan `/perjalanan-asuransi` menampilkan **dua section**:
 
-**2. Status Pengajuan (hanya jika user sudah apply)**
-- Progress bar 5 langkah:
-  ```
-  [1] Pengajuan Diterima → [2] Verifikasi Dokumen → [3] Proses di Kedutaan → [4] Keputusan → [5] Visa Diterima
-  ```
-- Step aktif highlight merah, selesai = hijau, belum = abu
-- Daftar dokumen + status tiap dokumen (pending/approved/rejected)
-- Catatan admin (jika ada)
+**Section 1 — Tiket Perjalanan**
+```
+Jika sudah ada tiket:
+- Rute: Jakarta → Tokyo
+- Maskapai, Tanggal Berangkat
+- Nomor Tiket
+- Status badge
 
-### `/pendampingan-tempat-tinggal` — Akomodasi
-- Filter: Jepang | Korea | Tipe (Asrama/Share House/Apartemen) | Gratis Saja
-- Grid card akomodasi (3 kolom desktop / 1 mobile)
-- Card: thumbnail, nama, tipe badge, kota, biaya per bulan, fasilitas icons, unit tersedia
-- Badge "PENUH" jika unitTersedia = 0
+Jika belum ada tiket:
+- "Tiket belum tersedia. Admin akan menghubungi Anda."
+```
 
-### `/pendampingan-tempat-tinggal/[id]` — Detail Akomodasi
-- Galeri foto (slideshow sederhana)
-- Info: nama, tipe, alamat, kota, biaya, fasilitas
-- Ketersediaan: unit tersisa
-- Tombol "Ajukan Booking" → form: tanggal masuk, durasi (bulan) → submit → halaman sukses
+**Section 2 — Asuransi**
+```
+Jika sudah ada asuransi aktif:
+- Nama paket, Provider
+- Coverage list
+- Berlaku sampai
 
-### `/perjalanan-asuransi` — Halaman Utama
-**Dua section:**
-
-**1. Tiket Perjalanan**
-- Info tiket user (jika sudah ada): rute, maskapai, tanggal, nomor tiket, status
-- Jika belum ada: tampilkan "Tiket belum tersedia, tunggu konfirmasi admin"
-
-**2. Asuransi**
-- Asuransi aktif user: nama paket, provider, coverage, berlaku sampai
-- Jika belum ada asuransi: tampilkan paket-paket tersedia (card grid)
-- Tombol "Pilih Paket" → `/perjalanan-asuransi/paket-booking/[id]`
-
-### Admin `/admin/visa` — Kelola Visa
-- Tab 1 "Info Visa": CRUD tipe-tipe visa (nama, negara, persyaratan, biaya, estimasi)
-- Tab 2 "Pengajuan": tabel pengajuan peserta, status, aksi update step & catatan
-
-### Admin `/admin/akomodasi` — Kelola Akomodasi
-- CRUD tempat tinggal (nama, tipe, negara, kota, biaya, fasilitas, kapasitas)
-- Tab "Booking": list booking masuk dari peserta, approve/reject
-
-### Admin `/admin/perjalanan` — Kelola Perjalanan
-- Tab "Tiket": input/update info tiket per peserta
-- Tab "Asuransi": CRUD paket asuransi + list peserta yang aktif paket tertentu
+Jika belum ada:
+- Grid card paket asuransi yang tersedia
+- Tombol "Pilih Paket" → /perjalanan-asuransi/paket-booking/[id]
+```
 
 ---
 
-## Checklist Sebelum PR
+### Tahap 5 — Cek Admin Modules
 
-- [ ] `yarn build` tidak error
-- [ ] Progress bar visa ada 5 langkah dan styling benar
-- [ ] Booking akomodasi berfungsi (form → sukses page)
-- [ ] Loading skeleton semua halaman
-- [ ] Empty state semua halaman
-- [ ] Responsive
-- [ ] Tidak ada `any` type
+Login admin: `admin@kerjadiluar.id` / `admin123`
+
+- [ ] `/admin/visa` — CRUD berfungsi?
+- [ ] `/admin/akomodasi` — berfungsi? (partial — lengkapi jika kurang)
+- [ ] `/admin/perjalanan` — berfungsi? (partial — lengkapi jika kurang)
+
+Untuk yang masih partial, ikuti pattern dari `/admin/lowongan/` atau `/admin/visa/`.
 
 ---
 
-## Cara Submit PR
+### Tahap 6 — Build & PR
 
 ```bash
-git add .
-git commit -m "feat(visa-perjalanan): complete visa, akomodasi, perjalanan pages"
+yarn build
+
+git add modules/visa-izin-tinggal/ modules/pendampingan-tempat-tinggal/ \
+        modules/perjalanan-asuransi/ hooks/visa-izin-tinggal/ \
+        modules/admin/visa/ modules/admin/akomodasi/ modules/admin/perjalanan/
+
+git commit -m "feat(visa-perjalanan): lengkapi halaman visa, akomodasi, perjalanan"
 git push origin intern/5-visa-perjalanan
-# Buat PR: intern/5-visa-perjalanan → development
 ```
+
+---
+
+## Referensi Kode
+
+| Kebutuhan | Lihat di |
+|---|---|
+| Contoh progress bar step | `app/visa-izin-tinggal/proses/` |
+| Contoh card | `modules/lowongan-diluar/components/` |
+| Contoh admin CRUD | `modules/admin/visa/` |
+| Pattern filter | `modules/pelatihan/module.tsx` |

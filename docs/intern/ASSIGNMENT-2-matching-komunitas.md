@@ -1,33 +1,17 @@
 # ASSIGNMENT Intern 2 — Matching, Komunitas & Bantuan Darurat
 
 **Branch:** `intern/2-matching-komunitas`
-**Base dari:** `production`
-**PR target:** `development`
-
----
-
-## Modul yang Dikerjakan
-
-1. **Matching & CV** — user lihat hasil matching dan status lamaran
-2. **Komunitas** — user gabung grup & diskusi sesama peserta
-3. **Bantuan Darurat** — user akses kontak & SOS di luar negeri
+**PR ke:** `development`
 
 ---
 
 ## Setup
 
 ```bash
-git clone [repo-url]
-cd fe-kerjadiluar
 git checkout intern/2-matching-komunitas
 yarn install
+# Buat .env.local (dari lead)
 yarn dev
-```
-
-Buat file `.env.local`:
-```env
-NEXTAUTH_SECRET=dev-secret-kerjadiluar
-NEXTAUTH_URL=http://localhost:4200
 ```
 
 ---
@@ -36,63 +20,89 @@ NEXTAUTH_URL=http://localhost:4200
 
 ```
 ❌ JANGAN SENTUH:
-- prisma/schema.prisma
-- app/api/
-- middleware.ts
-- next.config.js, tailwind.config.js
-- components/layouts/, components/molecules/navbar/
-- store/, context/
-- app/lowongan-diluar/  (milik Intern 1)
-- hooks/lowongan/       (milik Intern 1)
+  prisma/schema.prisma, app/api/, middleware.ts
+  components/layouts/, store/, context/
+  Modul milik intern lain
 
-✅ BOLEH DIEDIT:
-- app/komunitas/            (buat baru)
-- app/bantuan-darurat/
-- modules/komunitas/        (buat baru)
-- modules/bantuan-darurat/
-- hooks/komunitas/          (buat baru)
-- hooks/bantuan-darurat/
-- modules/admin/matching/   (ganti stub → full)
-- modules/admin/komunitas/  (ganti stub → full)
-- modules/admin/bantuan-darurat/ (ganti stub → full)
-- hooks/admin/matching/
-- hooks/admin/komunitas/
-- hooks/admin/bantuan-darurat/
+❌ JANGAN UBAH baris yang ada komentar // Uncomment when API ready
+  → Biarkan pakai dummy data, nanti lead yang ganti
 ```
 
 ---
 
-## Halaman yang Sudah Ada
+## Status Halaman Saat Ini
 
-| Route | File | Status | Yang Perlu Dilakukan |
-|---|---|---|---|
-| `/bantuan-darurat` | `app/bantuan-darurat/page.tsx` | ✅ Ada | Lengkapi: kontak darurat, SOS button, FAQ |
-
----
-
-## Halaman yang Perlu Dibuat dari Scratch
-
-### User Pages
-
-| Route | File yang Dibuat | Deskripsi |
-|---|---|---|
-| `/komunitas` | `app/komunitas/page.tsx` | List semua grup komunitas (Jepang, Korea, Alumni) |
-| `/komunitas/[id]` | `app/komunitas/[id]/page.tsx` | Detail grup: post, anggota, tombol gabung |
-
-### Admin Pages (Ganti Stub → Full Module)
-
-| Route | Yang Dilakukan |
+| Halaman | Kondisi |
 |---|---|
-| `/admin/matching` | Buat full CRUD: tabel peserta+lowongan, skor match, approve/reject |
-| `/admin/komunitas` | Buat full: list grup, moderasi post (approve/hide/flag) |
-| `/admin/bantuan-darurat` | Buat full: kelola kontak darurat, riwayat SOS |
+| `/bantuan-darurat` | ⚠️ Ada AI chat tapi data hardcoded |
+| `/komunitas` | ❌ Belum ada halaman |
+| `/admin/matching` | ❌ Stub kosong |
+| `/admin/komunitas` | ❌ Stub kosong |
+| `/admin/bantuan-darurat` | ❌ Stub kosong |
 
 ---
 
-## Pattern User Page
+## Tahapan Kerjaan
 
+### Tahap 1 — Perbaiki Bantuan Darurat
+
+**File:** `modules/bantuan-darurat/module.tsx`
+
+Buka file, cek yang ada. Halaman ini sudah punya AI chat. Yang perlu diperbaiki:
+
+1. Cek `hooks/bantuan-darurat/constant.ts` — lihat struktur `DUMMY_EMERGENCY_CONTACTS`
+2. Pastikan kontak darurat tampil dari hook, **bukan hardcoded** di module
+3. Pastikan ada section:
+   - **SOS Button** — tombol besar merah di atas, dengan `animate-pulse`
+   - **Kontak Darurat** — per kategori: Medis, Hukum, Kecelakaan, Kehilangan Dokumen
+   - **FAQ Darurat** — accordion pertanyaan umum
+
+Cek hook-nya sudah ada belum:
+```bash
+ls hooks/bantuan-darurat/
+```
+Jika belum ada `hook.ts` → buat:
+```ts
+// hooks/bantuan-darurat/hook.ts
+import { useQuery } from '@tanstack/react-query';
+import { getEmergencyContacts } from './api';
+
+export const useEmergencyContacts = () =>
+  useQuery({ queryKey: ['emergency-contacts'], queryFn: getEmergencyContacts });
+```
+
+---
+
+### Tahap 2 — Buat Halaman Komunitas
+
+Halaman ini belum ada sama sekali. Buat dari scratch.
+
+**Buat file-file ini:**
+
+```
+app/komunitas/
+├── page.tsx          ← list semua grup komunitas
+└── [id]/
+    └── page.tsx      ← detail satu grup + postingan
+
+modules/komunitas/
+├── module.tsx                    ← list grup
+├── detail/
+│   └── module.tsx                ← detail grup
+└── components/
+    ├── komunitas-card.tsx        ← card satu grup
+    └── komunitas-post-card.tsx   ← card satu postingan
+
+hooks/komunitas/
+├── type.d.ts
+├── constant.ts       ← MOCK_KOMUNITAS data
+├── api.ts
+├── hook.ts
+└── index.ts
+```
+
+**`app/komunitas/page.tsx`:**
 ```tsx
-// app/komunitas/page.tsx
 import { Metadata, NextPage } from 'next';
 import { LayoutFooter } from '@/components/footer';
 import { BaseLayout } from '@/components/layouts/base/section';
@@ -103,187 +113,154 @@ export const metadata: Metadata = {
   description: 'Bergabung dengan komunitas peserta KerjaDiluar.',
 };
 
-const KomunitasPage: NextPage = () => {
-  return (
-    <BaseLayout title="Komunitas">
-      <KomunitasModule />
-      <LayoutFooter />
-    </BaseLayout>
-  );
-};
+const KomunitasPage: NextPage = () => (
+  <BaseLayout title="Komunitas">
+    <KomunitasModule />
+    <LayoutFooter />
+  </BaseLayout>
+);
 
 export default KomunitasPage;
 ```
 
-> `BaseLayout` sudah include Navbar. `LayoutFooter` selalu di akhir. Jangan tambah navbar manual.
+**`app/komunitas/[id]/page.tsx`:**
+```tsx
+import { Metadata, NextPage } from 'next';
+import { LayoutFooter } from '@/components/footer';
+import { BaseLayout } from '@/components/layouts/base/section';
+import { KomunitasDetailModule } from '@/modules/komunitas/detail';
 
----
+const KomunitasDetailPage: NextPage = () => (
+  <BaseLayout title="Komunitas">
+    <KomunitasDetailModule />
+    <LayoutFooter />
+  </BaseLayout>
+);
 
-## Mock Data Structure (WAJIB IKUTI)
+export default KomunitasDetailPage;
+```
 
-### `hooks/komunitas/type.d.ts`
+**Type:**
 ```ts
+// hooks/komunitas/type.d.ts
 export type TKomunitas = {
   id: string;
   nama: string;
-  negara: 'JP' | 'KR' | 'ID'; // ID = Alumni Indonesia
+  negara: 'JP' | 'KR' | 'ID';
   deskripsi: string;
   jumlahAnggota: number;
   thumbnail?: string;
-  status: 'active' | 'inactive';
-  createdAt: string;
 };
 
 export type TKomunitasPost = {
   id: string;
   komunitasId: string;
-  penulisId: string;
-  penulisNama: string;
-  penulisAvatar?: string;
+  penulis: string;
   konten: string;
   jumlahLike: number;
-  jumlahKomentar: number;
-  status: 'published' | 'hidden' | 'flagged';
-  createdAt: string;
-};
-
-export type TKomunitasFilters = {
-  search?: string;
-  negara?: string;
-};
-```
-
-### `hooks/bantuan-darurat/type.d.ts`
-```ts
-export type TKontakDarurat = {
-  id: string;
-  jenis: 'medis' | 'hukum' | 'kecelakaan' | 'kehilangan-dokumen' | 'kekerasan' | 'umum';
-  nama: string;
-  negara: 'JP' | 'KR';
-  nomorTelepon: string;
-  nomorWhatsapp?: string;
-  alamat?: string;
-  jamOperasional?: string; // contoh: '24 jam' atau '08:00-17:00'
-  catatan?: string;
-};
-
-export type TLaporanSOS = {
-  id: string;
-  userId: string;
-  namaUser: string;
-  jenis: TKontakDarurat['jenis'];
-  deskripsi: string;
-  status: 'open' | 'handled' | 'resolved';
   createdAt: string;
 };
 ```
 
-### `hooks/admin/matching/type.d.ts`
+**Halaman `/komunitas` tampilkan:**
+- Filter tab: Semua | Jepang | Korea | Alumni
+- Grid 3 kolom card komunitas
+- Tiap card: nama, negara badge, jumlah anggota, deskripsi, tombol "Lihat Grup"
+
+**Halaman `/komunitas/[id]` tampilkan:**
+- Header grup (nama, negara, jumlah anggota)
+- Tab: Diskusi | Anggota
+- Diskusi: list postingan dummy
+- Anggota: grid nama dummy
+
+---
+
+### Tahap 3 — Buat Admin Matching Module
+
+**File:** `modules/admin/matching/module.tsx`
+
+Ganti `<EmptyState />` dengan table. Lihat `modules/admin/wawancara/module.tsx` sebagai referensi.
+
+**Buat:**
+```
+hooks/admin/matching/
+├── type.d.ts
+├── constant.ts    ← 8-10 data matching dummy
+├── request.ts
+├── hook.ts
+└── index.ts
+
+modules/admin/matching/
+├── module.tsx
+└── components/
+    ├── matching-table.tsx
+    └── matching-filters.tsx
+```
+
+**Type:**
 ```ts
 export type TMatching = {
   id: string;
-  pesertaId: string;
   pesertaNama: string;
   pesertaEmail: string;
-  lowonganId: string;
   lowonganJudul: string;
   perusahaan: string;
-  negara: 'JP' | 'KR';
-  skorTotal: number; // 0-100
-  skorDetail: {
-    bahasa: number;
-    skill: number;
-    pengalaman: number;
-    tipeKontrak: number;
-    gaji: number;
-  };
+  negara: 'jp' | 'kr';
+  skor: number;        // 0-100
   status: 'suggested' | 'approved' | 'rejected';
   catatanAdmin?: string;
   createdAt: string;
 };
-
-export type TMatchingFilters = {
-  search?: string;
-  status?: string;
-  negara?: string;
-  skorMin?: number;
-  page?: number;
-  limit?: number;
-};
 ```
 
----
-
-## Detail Tiap Halaman
-
-### `/komunitas` — List Grup
-- Header: judul "Komunitas KerjaDiluar" + deskripsi singkat
-- Grid card 3 kolom (desktop) / 2 (tablet) / 1 (mobile)
-- Tiap card: thumbnail, nama grup, negara badge, jumlah anggota, tombol "Lihat Grup"
-- Filter tab: Semua | Jepang | Korea | Alumni
-
-### `/komunitas/[id]` — Detail Grup
-- Banner grup + info (nama, negara, jumlah anggota)
-- Tombol "Bergabung" (jika belum join)
-- Tab: Diskusi | Anggota
-- Tab Diskusi: list post, tombol Like, tombol Komentar (tidak perlu berfungsi — cukup tampil)
-- Tab Anggota: grid avatar + nama anggota
-
-### `/bantuan-darurat` — Emergency Page
-- **SOS Button** — tombol besar merah di atas halaman dengan pulse animation
-  ```tsx
-  <button className="w-32 h-32 bg-red-600 rounded-full animate-pulse flex items-center justify-center text-white font-bold text-xl shadow-2xl">
-    SOS
-  </button>
-  ```
-- Klik SOS: buka modal pilih jenis bantuan (Medis, Hukum, Kecelakaan, dll)
-- Setelah pilih: tampilkan nomor telepon + tombol WhatsApp deeplink
-- List kontak darurat per kategori dengan ikon
-- FAQ darurat (accordion)
-
-### Admin `/admin/matching` — Full Module
-- Tabel: Nama Peserta | Lowongan | Perusahaan | Skor | Status | Aksi
-- Badge skor: merah (<60), kuning (60-79), hijau (≥80)
-- Aksi: Approve | Reject (dengan input catatan)
-- Filter: status, negara, skor minimum
-- Tidak perlu form create (matching dilakukan otomatis sistem)
-
-### Admin `/admin/komunitas` — Full Module
-- List grup komunitas (tabel: nama, negara, anggota, status, aksi)
-- CRUD grup (tambah, edit, nonaktifkan)
-- Tab "Laporan Post": list post yang diflagged → aksi: sembunyikan / biarkan
-
-### Admin `/admin/bantuan-darurat` — Full Module
-- CRUD kontak darurat (jenis, nama, nomor, negara)
-- Tab "Riwayat SOS": tabel laporan SOS masuk + status penanganan
+**Yang harus ada di UI:**
+- Tabel: Peserta | Lowongan | Skor | Status | Aksi
+- Badge skor: merah < 60, kuning 60-79, hijau ≥ 80
+- Tombol Approve / Reject (update status di mock)
+- Filter: status, negara
 
 ---
 
-## Checklist Sebelum PR
+### Tahap 4 — Buat Admin Komunitas Module
 
-- [ ] `yarn build` tidak error
-- [ ] SOS button punya pulse animation dan buka modal
-- [ ] Semua halaman ada loading skeleton
-- [ ] Semua halaman ada empty state
-- [ ] Admin matching: approve/reject berfungsi di mock
-- [ ] Responsive: 1/2/3 kolom
-- [ ] Tidak ada `any` type
-- [ ] Tidak ada file di luar scope yang diedit
+**File:** `modules/admin/komunitas/module.tsx`
+
+Ganti stub dengan module sederhana:
+- Tab 1 "Grup": tabel list grup (nama, negara, anggota, status), CRUD
+- Tab 2 "Postingan": tabel postingan, aksi Sembunyikan/Tampilkan
 
 ---
 
-## Cara Submit PR
+### Tahap 5 — Buat Admin Bantuan Darurat Module
+
+**File:** `modules/admin/bantuan-darurat/module.tsx`
+
+- Tabel kontak darurat (jenis, nama, nomor, negara)
+- Tombol Tambah / Edit / Hapus kontak
+
+---
+
+### Tahap 6 — Build & PR
 
 ```bash
-git add .
-git commit -m "feat(komunitas): add komunitas, bantuan-darurat pages and admin matching module"
+yarn build
+
+git add modules/bantuan-darurat/ modules/komunitas/ app/komunitas/ \
+        hooks/komunitas/ hooks/admin/matching/ hooks/admin/komunitas/ \
+        hooks/admin/bantuan-darurat/ modules/admin/matching/ \
+        modules/admin/komunitas/ modules/admin/bantuan-darurat/
+
+git commit -m "feat(komunitas): add komunitas pages and admin matching, komunitas, bantuan-darurat modules"
 git push origin intern/2-matching-komunitas
-# Buat PR: intern/2-matching-komunitas → development
 ```
 
 ---
 
-## Koordinasi dengan Intern Lain
+## Referensi Kode
 
-- **Intern 1** membuat data Lowongan → kamu perlu data lowongan di matching. Gunakan `MOCK_LOWONGAN` yang sama strukturnya (copy type, jangan import langsung dari modul intern 1)
-- **Intern 4** membuat Wawancara → setelah matching approved, intern 4 yang handle wawancara
+| Kebutuhan | Lihat di |
+|---|---|
+| Pattern halaman user | `app/pelatihan/page.tsx` |
+| Pattern module | `modules/pelatihan/module.tsx` |
+| Pattern admin table | `modules/admin/wawancara/module.tsx` |
+| Pattern mock hook | `hooks/admin/wawancara/` |

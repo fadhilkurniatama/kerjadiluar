@@ -52,6 +52,7 @@ export const ALL_SIDEBAR_ITEMS: SidebarItemConfig[] = [
   
   // KELOLA DATA
   { title: 'Lowongan', path: '/admin/lowongan', module: 'lowongan', icon: <Briefcase size={iconSize} />, category: 'KELOLA DATA' },
+  { title: 'Lamaran', path: '/admin/lamaran', module: 'lamaran', icon: <FileText size={iconSize} />, category: 'KELOLA DATA' },
   { title: 'Matching & CV', path: '/admin/matching', module: 'matching', icon: <GitCompare size={iconSize} />, category: 'KELOLA DATA' },
   { title: 'Rekrutmen Mitra', path: '/admin/rekrutmen', module: 'rekrutmen', icon: <Handshake size={iconSize} />, category: 'KELOLA DATA' },
   

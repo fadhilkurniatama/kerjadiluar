@@ -3,8 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import React, { useState, useEffect } from 'react';
-import { logoutRequest } from '@/hooks/admin/auth/request';
-import { useSession } from 'next-auth/react';
+import { signOut, useSession } from 'next-auth/react';
 import {
   ChevronDown,
   LogOut,
@@ -125,9 +124,7 @@ const Sidebar: React.FC<{
 
   const handleLogout = async () => {
     if (confirm('Apakah Anda yakin ingin keluar?')) {
-      await logoutRequest({
-        refresh_token: data?.user?.token?.refresh_token as string,
-      });
+      await signOut({ callbackUrl: '/auth/login' });
     }
   };
 

@@ -1,18 +1,22 @@
 import { api } from '../../config/api/apiConfig';
-import { TProgramPersiapanResponse } from './type';
-import { DUMMY_PROGRAM_PERSIAPAN as DUMMY_PROGRAM_PERSIAPAN_DATA } from './constant';
+import { TProgramPersiapanResponse, TProgramPersiapanDetailResponse, TDaftarProgramPayload, TPendaftaranProgramResponse } from './type';
 
-// TODO: Replace with actual API endpoint
 export const getProgramPersiapanList = async (): Promise<TProgramPersiapanResponse> => {
-  // Uncomment below when API is ready:
-  // const { data } = await api.get('/api/v1/program-persiapan');
-  // return data;
+  const { data } = await api.get('/program-persiapan');
+  return data;
+};
 
-  // Using dummy data for now:
-  return {
-    code: 200,
-    status: 'success',
-    message: 'Data retrieved successfully',
-    data: DUMMY_PROGRAM_PERSIAPAN_DATA as any,
-  };
+export const getProgramPersiapanDetail = async (id: string): Promise<TProgramPersiapanDetailResponse> => {
+  const { data } = await api.get(`/program-persiapan/${id}`);
+  return data;
+};
+
+export const daftarProgram = async (payload: TDaftarProgramPayload): Promise<any> => {
+  const { data } = await api.post('/program-persiapan/daftar', payload);
+  return data;
+};
+
+export const getStudiKu = async (): Promise<TPendaftaranProgramResponse> => {
+  const { data } = await api.get('/studi-ku');
+  return data;
 };

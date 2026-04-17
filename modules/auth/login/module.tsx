@@ -21,11 +21,8 @@ import { z } from 'zod';
 import { validationSchemaLogin } from '../../../config';
 import {
   usePopupForgotPass,
-  usePopupForgotPassword,
-  usePopupOtp,
 } from '../../../hooks/authentications/hook';
 import { ForgotModule } from '../forgot';
-import { OtpModule } from '../otp';
 
 const { AuthLayout } = lazily(() => import('../../../components/layouts/auth'));
 
@@ -37,9 +34,7 @@ export const LoginModule: FC = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [loading, setLoading] = useState(false);
-  const { getPopupForgotPassword } = usePopupForgotPassword();
   const { setPopupStatus } = usePopupForgotPass();
-  const { setPopupOtp } = usePopupOtp();
   const [getError, setError] = useState<string | undefined | null>(undefined);
 
   const {
@@ -86,7 +81,6 @@ export const LoginModule: FC = () => {
             break;
           case "This email hasn't verified. Please verify your email address":
             setError('Email belum terverifikasi! Silahkan cek email anda.');
-            setPopupOtp(true);
             break;
           default:
             setError('Terjadi kesalahan, silahkan coba lagi!');
@@ -171,7 +165,7 @@ export const LoginModule: FC = () => {
                 type="submit"
                 disabled={!isValid}
                 loading={loading && <LoadingButton />}
-                className={`w-auto disabled:bg-neutral-300 h-auto text-[18px] text-white p-4 rounded-lg border-2 border-neutral-200 appearance-none bg-[#43a7ff] font-[700] ${
+                className={`w-auto disabled:bg-neutral-300 h-auto text-[18px] text-white p-4 rounded-lg border-2 border-neutral-200 appearance-none bg-red-600 hover:bg-red-700 font-[700] ${
                   loading ? 'cursor-not-allowed' : ''
                 }`}
               >
@@ -203,7 +197,6 @@ export const LoginModule: FC = () => {
           </form>
         </AuthLayout>
         <ForgotModule />
-        <OtpModule type="REGISTER" email={watch('email')} />
       </Suspense>
     </ErrorBoundary>
   );

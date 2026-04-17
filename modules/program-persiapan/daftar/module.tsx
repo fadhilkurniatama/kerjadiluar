@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { User, Mail, Phone, GraduationCap, Clock, MessageSquare, CheckCircle, Settings, Target, Star, Globe, Lightbulb, Briefcase } from 'lucide-react';
-import { DUMMY_PROGRAM_PERSIAPAN } from '../../../hooks/program-persiapan/constant';
+import { useProgramPersiapanDetail, useDaftarProgram } from '../../../hooks/program-persiapan/hook';
 
 interface Props {
     id: string;
@@ -10,8 +10,10 @@ interface Props {
 
 export const ProgramPersiapanDaftarModule: React.FC<Props> = ({ id }) => {
     const router = useRouter();
-    const program = DUMMY_PROGRAM_PERSIAPAN.find((p) => p.id === id);
-    
+    const { data: response, isLoading: loadingProgram } = useProgramPersiapanDetail(id);
+    const daftarMutation = useDaftarProgram();
+    const program = response?.data;
+
     const [formData, setFormData] = useState({
         namaLengkap: '',
         email: '',
@@ -24,6 +26,17 @@ export const ProgramPersiapanDaftarModule: React.FC<Props> = ({ id }) => {
     });
 
     const [isSubmitting, setIsSubmitting] = useState(false);
+
+    if (loadingProgram) {
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-gray-50">
+                <div className="animate-pulse space-y-4 w-full max-w-md px-4">
+                    <div className="h-8 bg-gray-200 rounded w-2/3" />
+                    <div className="h-64 bg-gray-200 rounded-2xl" />
+                </div>
+            </div>
+        );
+    }
 
     if (!program) {
         return (
@@ -54,11 +67,23 @@ export const ProgramPersiapanDaftarModule: React.FC<Props> = ({ id }) => {
         e.preventDefault();
         setIsSubmitting(true);
 
-        // Simulasi API call
-        await new Promise(resolve => setTimeout(resolve, 1500));
-
-        // Redirect ke halaman sukses
-        router.push(`/program-persiapan/${id}/daftar/sukses`);
+        try {
+            await daftarMutation.mutateAsync({
+                programId: id,
+                namaLengkap: formData.namaLengkap,
+                email: formData.email,
+                nomorTelepon: formData.nomorTelepon,
+                pendidikanTerakhir: formData.pendidikanTerakhir,
+                pengalamanKerja: formData.pengalamanKerja,
+                motivasi: formData.motivasi,
+                jadwalPreferensi: formData.jadwalPreferensi,
+            });
+            router.push(`/program-persiapan/${id}/daftar/sukses`);
+        } catch (error: any) {
+            alert(error.response?.data?.message || 'Gagal mendaftar program');
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     return (

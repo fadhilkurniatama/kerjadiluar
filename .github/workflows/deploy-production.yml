@@ -70,11 +70,12 @@ jobs:
       - name: Install dependencies
         run: yarn install --frozen-lockfile
 
+      - name: Generate Prisma Client
+        run: yarn prisma generate
+
       - name: Build application
         run: yarn build
         env:
-          NEXT_PUBLIC_API_URL: ${{ secrets.NEXT_PUBLIC_API_URL }}
-          NEXT_PUBLIC_API_URL_PRODUCTION: ${{ secrets.NEXT_PUBLIC_API_URL_PRODUCTION }}
           NEXT_TELEMETRY_DISABLED: 1
           NODE_OPTIONS: '--no-deprecation'
 
@@ -154,7 +155,7 @@ jobs:
             docker compose -f docker-compose.prod.yml pull
 
             # Restart with new image
-            docker compose -f docker-compose.prod.yml up -d --remove-orphans
+            docker compose -f docker-compose.prod.yml up -d --force-recreate --remove-orphans
 
             # Cleanup old images
             docker image prune -f

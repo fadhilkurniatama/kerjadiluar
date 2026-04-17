@@ -1,17 +1,17 @@
-import { TWawancaraPersetujuanResponse } from './type';
-import { WAWANCARA_DATA as DUMMY_WAWANCARA_PERSETUJUAN_DATA } from './constant';
+import { api } from '@/config/api/apiConfig';
+import { TWawancaraPersetujuanResponse, TWawancaraPersetujuanDetailResponse } from './type';
 
-// TODO: Replace with actual API endpoint
 export const getWawancaraPersetujuanList = async (): Promise<TWawancaraPersetujuanResponse> => {
-  // Uncomment below when API is ready:
-  // const { data } = await api.get('/api/v1/wawancara-persetujuan');
-  // return data;
+  const { data } = await api.get('/wawancara');
+  return data;
+};
 
-  // Using dummy data for now:
-  return {
-    code: 200,
-    status: 'success',
-    message: 'Data retrieved successfully',
-    data: DUMMY_WAWANCARA_PERSETUJUAN_DATA as any,
-  };
+export const getWawancaraPersetujuanDetail = async (id: string): Promise<TWawancaraPersetujuanDetailResponse> => {
+  const { data } = await api.get(`/wawancara/${id}`);
+  return data;
+};
+
+export const confirmWawancara = async (id: string, statusUser: 'approved' | 'declined'): Promise<TWawancaraPersetujuanDetailResponse> => {
+  const { data } = await api.patch(`/wawancara/${id}`, { statusUser });
+  return data;
 };

@@ -1,18 +1,18 @@
-# Assignment: Intern 5 — Matching Dashboard (User-Side)
+# Assignment: Intern 6 — Interview Awal (User-Side)
 
 ## Overview
-Kamu bertanggung jawab membangun fitur **Matching Dashboard** di sisi user (`/matching`). Fitur ini menampilkan daftar lowongan yang sudah di-match oleh sistem dengan profil user, lengkap dengan skor kecocokan.
+Kamu bertanggung jawab membangun fitur **Interview Awal** di sisi user (`/interview-awal`). Fitur ini menampilkan jadwal interview, konfirmasi kehadiran, dan hasil interview setelah user di-match dengan lowongan.
 
 ## Flow
 ```
-User apply lowongan → Sistem matching → User lihat hasil match di /matching → Lanjut ke Interview
+User matched dengan lowongan → Dapat jadwal interview → Konfirmasi kehadiran → Interview → Lihat hasil
 ```
 
 ## Referensi (Golden Example)
-Pelajari modul **Lowongan Diluar** (user-side):
-- Data layer: `hooks/lowongan-diluar/`
-- UI layer: `modules/lowongan-diluar/`
-- Page layer: `app/lowongan-diluar/`
+Pelajari modul **Wawancara Persetujuan** (user-side):
+- Data layer: `hooks/wawancara-persetujuan/`
+- UI layer: `modules/wawancara-persetujuan/`
+- Page layer: `app/wawancara-persetujuan/`
 
 ## Cara Kerja & Rules
 - `yarn dev` → dev, `yarn build` → verify sebelum push
@@ -20,129 +20,149 @@ Pelajari modul **Lowongan Diluar** (user-side):
 - Mock data + `setTimeout(resolve, 500)`, loading skeleton, error state
 - `lucide-react` icons, Tailwind CSS, responsive mobile-first
 - TanStack Query v4: gunakan `isLoading` (BUKAN `isPending`)
-- Commit: `feat(matching): deskripsi`
-- Push: `git push origin intern/5-matching-dashboard`
+- Commit: `feat(interview-awal): deskripsi`
+- Push: `git push origin intern/6-interview-awal`
 
 ---
 
 ## File Yang Harus Dibuat
 
-### Data Layer: `hooks/matching/`
+### Data Layer: `hooks/interview-awal/`
 
 **1. `type.d.ts`**
 ```typescript
-export type TMatchStatus = 'pending' | 'matched' | 'not-matched';
+export type TInterviewStatus = 'scheduled' | 'confirmed' | 'completed' | 'cancelled';
+export type TInterviewResult = 'passed' | 'failed' | 'pending';
+export type TInterviewType = 'online' | 'offline';
 
-export type TMatch = {
+export type TInterview = {
   id: string;
   userId: string;
-  lowonganId: string;
+  matchId: string;
   lowonganTitle: string;
   company: string;
-  country: 'Jepang' | 'Korea Selatan';
-  position: string;
-  salary: string;
-  matchScore: number; // 0-100
-  status: TMatchStatus;
-  matchedAt: string;
-  reasons: string[]; // alasan match/tidak match
+  country: string;
+  interviewDate: string;
+  interviewTime: string;
+  type: TInterviewType;
+  location?: string; // untuk offline
+  meetingLink?: string; // untuk online
+  interviewer: string;
+  status: TInterviewStatus;
+  result: TInterviewResult;
+  notes?: string; // catatan dari interviewer
+  confirmedAt?: string;
 };
 
-export type TMatchFilters = {
+export type TInterviewFilters = {
   search?: string;
-  status?: TMatchStatus;
-  country?: string;
+  status?: TInterviewStatus;
+  result?: TInterviewResult;
+  type?: TInterviewType;
   page?: number;
   limit?: number;
 };
 ```
 
-**2. `constant.ts`** — Minimal 10 mock data match dengan variasi:
-- Mix status: pending, matched, not-matched
-- Mix country: Jepang, Korea Selatan
-- Skor kecocokan bervariasi (30-95%)
-- Alasan match yang realistis (skill cocok, bahasa sesuai, pengalaman relevan, dll)
+**2. `constant.ts`** — Minimal 10 mock data interview dengan variasi:
+- Mix status: scheduled, confirmed, completed, cancelled
+- Mix result: passed, failed, pending
+- Mix type: online (dengan meetingLink), offline (dengan location)
+- Tanggal bervariasi (ada yang upcoming, ada yang sudah lewat)
+- Interviewer names yang realistis
 
 **3. `request.ts`**
 ```typescript
-export async function getMatches(filters?: TMatchFilters): Promise<TMatch[]>
-export async function getMatchById(id: string): Promise<TMatch | null>
+export async function getInterviews(filters?: TInterviewFilters): Promise<TInterview[]>
+export async function getInterviewById(id: string): Promise<TInterview | null>
+export async function confirmInterview(id: string): Promise<TInterview>
 ```
 
-**4. `hook.ts`** — useMatches, useMatchDetail (pakai useQuery)
+**4. `hook.ts`** — useInterviews, useInterviewDetail, useConfirmInterview (useQuery + useMutation)
 
 **5. `index.ts`** — Barrel export
 
-### API Routes: `app/api/matching/`
+### API Routes: `app/api/interview/`
 
 **6. `route.ts`** — GET handler, return mock data dengan filter support
-**7. `[id]/route.ts`** — GET handler, return single match by id
+**7. `[id]/route.ts`** — GET handler, return single interview by id
+**8. `[id]/confirm/route.ts`** — POST handler, update status ke 'confirmed'
 
-### UI Layer: `modules/matching/`
+### UI Layer: `modules/interview-awal/`
 
-**8. `components/matching-hero.tsx`**
-- Stats: Total Match, Rata-rata Skor, Matched Count
-- Background gradient, icon dari lucide-react
+**9. `components/interview-hero.tsx`**
+- Stats: Total Interview, Upcoming (scheduled/confirmed), Completed, Lulus
+- Background gradient, icon dari lucide-react (Calendar, CheckCircle, Clock, Award)
 
-**9. `components/matching-filters.tsx`**
+**10. `components/interview-filters.tsx`**
 - Search input (by lowongan/perusahaan)
-- Filter status: Semua / Pending / Matched / Not Matched
-- Filter negara: Semua / Jepang / Korea Selatan
+- Filter status: Semua / Scheduled / Confirmed / Completed / Cancelled
+- Filter tipe: Semua / Online / Offline
+- Filter hasil: Semua / Lulus / Tidak Lulus / Menunggu
 
-**10. `components/matching-card.tsx`**
-- Nama lowongan + perusahaan
-- Negara (badge dengan flag emoji)
-- Posisi + gaji
-- Skor kecocokan (progress bar berwarna: hijau >70, kuning 40-70, merah <40)
-- Status badge (berwarna per status)
-- Alasan match (list singkat)
-- CTA: "Lihat Detail" → `/matching/[id]`
+**11. `components/interview-card.tsx`**
+- Nama lowongan + perusahaan + negara
+- Tanggal & waktu interview
+- Tipe badge (Online: biru, Offline: hijau)
+- Status badge (Scheduled: kuning, Confirmed: biru, Completed: hijau, Cancelled: merah)
+- Hasil badge (hanya muncul jika completed): Lulus (hijau), Tidak Lulus (merah), Menunggu (kuning)
+- Interviewer name
+- CTA: "Lihat Detail" → `/interview-awal/[id]`
+- CTA: "Konfirmasi Kehadiran" (hanya jika status = scheduled)
 
-**11. `components/matching-card-skeleton.tsx`** — Loading skeleton (animate-pulse)
+**12. `components/interview-card-skeleton.tsx`** — Loading skeleton (animate-pulse)
 
-**12. `components/empty-state.tsx`** — Tampilan ketika belum ada match
+**13. `components/empty-state.tsx`** — Tampilan ketika belum ada interview
 
-**13. `module.tsx`** — Assembly: hero + filters + card list + empty state + loading
+**14. `components/confirm-modal.tsx`**
+- Modal konfirmasi: "Apakah kamu yakin akan hadir di interview ini?"
+- Info ringkas: tanggal, waktu, tipe, lokasi/link
+- Tombol: "Ya, Saya Hadir" + "Batal"
 
-### Detail: `modules/matching/detail/`
+**15. `module.tsx`** — Assembly: hero + filters + card list + empty state + loading
 
-**14. `components/match-info.tsx`**
-- Info lengkap lowongan (judul, perusahaan, negara, posisi, gaji)
-- Skor kecocokan besar dengan progress ring/bar
-- Daftar alasan match/tidak match
-- Tanggal match
+### Detail: `modules/interview-awal/detail/`
 
-**15. `module.tsx`** — Detail assembly + tombol "Lanjut ke Interview" (link ke `/interview-awal`)
+**16. `components/interview-info.tsx`**
+- Info lengkap: lowongan, perusahaan, negara
+- Jadwal: tanggal, waktu, tipe
+- Lokasi (offline) atau Meeting Link (online, bisa diklik)
+- Interviewer
+- Status + Hasil (jika sudah completed)
+- Catatan interviewer (jika ada)
+- Tombol "Konfirmasi Kehadiran" (jika status = scheduled)
 
-### Pages: `app/matching/`
+**17. `module.tsx`** — Detail assembly + confirm modal
 
-**16. `page.tsx`** — Import MatchingModule
-**17. `[id]/page.tsx`** — Import MatchingDetailModule
+### Pages: `app/interview-awal/`
+
+**18. `page.tsx`** — Import InterviewAwalModule
+**19. `[id]/page.tsx`** — Import InterviewAwalDetailModule
 
 ---
 
 ## Checklist Progress
 
-- [ ] hooks/matching/ (type, constant, request, hook, index)
-- [ ] app/api/matching/ (route.ts, [id]/route.ts)
-- [ ] modules/matching/ (hero, filters, card, skeleton, empty-state, module)
-- [ ] modules/matching/detail/ (match-info, module)
-- [ ] app/matching/page.tsx + [id]/page.tsx
+- [ ] hooks/interview-awal/ (type, constant, request, hook, index)
+- [ ] app/api/interview/ (route.ts, [id]/route.ts, [id]/confirm/route.ts)
+- [ ] modules/interview-awal/ (hero, filters, card, skeleton, empty-state, confirm-modal, module)
+- [ ] modules/interview-awal/detail/ (interview-info, module)
+- [ ] app/interview-awal/page.tsx + [id]/page.tsx
 - [ ] `yarn build` PASS
-- [ ] Push ke `intern/5-matching-dashboard`
+- [ ] Push ke `intern/6-interview-awal`
 
 ---
 
 ## Commit Sequence
 ```
-feat(matching): add type definitions and mock data
-feat(matching): add API routes for matching
-feat(matching): add hooks and request layer
-feat(matching): add matching dashboard with filters and cards
-feat(matching): add match detail page
+feat(interview-awal): add type definitions and mock data
+feat(interview-awal): add API routes for interview
+feat(interview-awal): add hooks and request layer
+feat(interview-awal): add interview dashboard with filters and cards
+feat(interview-awal): add interview detail page with confirmation
 ```
 
 ## PENTING
-- Kamu HANYA mengerjakan folder: `hooks/matching/`, `modules/matching/`, `app/matching/`, `app/api/matching/`
-- JANGAN sentuh folder `hooks/interview-awal/`, `modules/interview-awal/`, `app/interview-awal/`, `app/api/interview/` — itu dikerjakan intern lain
+- Kamu HANYA mengerjakan folder: `hooks/interview-awal/`, `modules/interview-awal/`, `app/interview-awal/`, `app/api/interview/`
+- JANGAN sentuh folder `hooks/matching/`, `modules/matching/`, `app/matching/`, `app/api/matching/` — itu dikerjakan intern lain
 - Pastikan `yarn build` PASS sebelum push

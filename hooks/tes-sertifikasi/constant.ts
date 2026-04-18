@@ -1,4 +1,13 @@
-import { TTesSertifikasiItem } from './type';
+import { TTesSertifikasiItem, TTesHasil, TSertifikatTes } from './type.d';
+
+export const MOCK_TES_HASIL: TTesHasil[] = [
+  { id: 'hasil-1', tesId: 1, tesName: 'JLPT N3', skor: 95, passing_score: 90, status: 'lulus', tanggal: '2026-02-10', sertifikatUrl: '/sertifikat/jlpt-n3.pdf' },
+  { id: 'hasil-2', tesId: 3, tesName: 'Sertifikasi Tokutei Ginou', skor: 58, passing_score: 65, status: 'tidak_lulus', tanggal: '2026-03-05' },
+];
+
+export const MOCK_SERTIFIKAT_TES: TSertifikatTes[] = [
+  { id: 'sert-1', tesName: 'JLPT N3', issuer: 'Japan Foundation', tanggal: '2026-02-10', downloadUrl: '/sertifikat/jlpt-n3.pdf' },
+];
 
 export const DUMMY_TES_SERTIFIKASI_DATA: TTesSertifikasiItem[] = [
   {

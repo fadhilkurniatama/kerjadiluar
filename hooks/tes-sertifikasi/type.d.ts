@@ -17,3 +17,22 @@ export type TTesSertifikasiResponse = {
   message: string;
   data: TTesSertifikasiItem[];
 };
+
+export type TTesHasil = {
+  id: string;
+  tesId: number;
+  tesName: string;
+  skor: number;
+  passing_score: number;
+  status: 'lulus' | 'tidak_lulus';
+  tanggal: string;
+  sertifikatUrl?: string;
+};
+
+export type TSertifikatTes = {
+  id: string;
+  tesName: string;
+  issuer: string;
+  tanggal: string;
+  downloadUrl: string;
+};

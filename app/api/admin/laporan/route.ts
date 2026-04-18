@@ -2,9 +2,35 @@ import { NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { prisma } from '@/lib/prisma';
 import { authOptions } from '../../auth/[...nextauth]/options';
+import jsPDF from 'jspdf';
+import autoTable from 'jspdf-autotable';
 
 async function requireSuperadmin(session: any) {
   return (session?.user as any)?.role === 'superadmin';
+}
+
+function buildCSV(headers: string[], rows: Record<string, string | number>[]): string {
+  const lines = [headers.join(',')];
+  for (const row of rows) {
+    lines.push(headers.map((h) => `"${String(row[h] ?? '').replace(/"/g, '""')}"`).join(','));
+  }
+  return lines.join('\n');
+}
+
+function buildPDF(type: string, headers: string[], rows: Record<string, string | number>[]): Buffer {
+  const doc = new jsPDF({ orientation: 'landscape' });
+  doc.setFontSize(14);
+  doc.text(`Laporan ${type.charAt(0).toUpperCase() + type.slice(1)}`, 14, 16);
+  doc.setFontSize(9);
+  doc.text(`Digenerate: ${new Date().toLocaleString('id-ID')}`, 14, 22);
+  autoTable(doc, {
+    startY: 28,
+    head: [headers],
+    body: rows.map((r) => headers.map((h) => String(r[h] ?? ''))),
+    styles: { fontSize: 8 },
+    headStyles: { fillColor: [37, 99, 235] },
+  });
+  return Buffer.from(doc.output('arraybuffer'));
 }
 
 export async function POST(request: Request) {
@@ -14,7 +40,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ code: 403, status: 'error', message: 'Forbidden' }, { status: 403 });
     }
 
-    const { type, dateFrom, dateTo } = await request.json();
+    const { type, dateFrom, dateTo, format = 'json' } = await request.json();
     const from = new Date(dateFrom);
     const to = new Date(dateTo);
     const generatedAt = new Date().toISOString();
@@ -89,6 +115,26 @@ export async function POST(request: Request) {
         Status: p.status,
         'Tanggal Pengajuan': p.createdAt.toISOString().split('T')[0],
       }));
+    }
+
+    if (format === 'csv') {
+      const csv = buildCSV(headers, rows);
+      return new Response(csv, {
+        headers: {
+          'Content-Type': 'text/csv',
+          'Content-Disposition': `attachment; filename="laporan-${type}-${dateFrom}-${dateTo}.csv"`,
+        },
+      });
+    }
+
+    if (format === 'pdf') {
+      const pdf = buildPDF(type, headers, rows);
+      return new Response(pdf, {
+        headers: {
+          'Content-Type': 'application/pdf',
+          'Content-Disposition': `attachment; filename="laporan-${type}-${dateFrom}-${dateTo}.pdf"`,
+        },
+      });
     }
 
     return NextResponse.json({ code: 200, status: 'success', message: 'OK', data: { type, headers, rows, generatedAt } });

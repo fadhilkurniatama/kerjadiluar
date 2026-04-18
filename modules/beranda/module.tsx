@@ -21,8 +21,10 @@ import {
   BookOpen,
   FileText,
   ExternalLink,
+  Check,
 } from 'lucide-react';
 import Link from 'next/link';
+import { PIPELINE_STEPS } from '@/lib/pipeline-gate';
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; icon: any; iconColor: string }> = {
   pending: { label: 'Menunggu', color: 'bg-yellow-100 text-yellow-700 border-yellow-200', icon: Clock, iconColor: 'text-yellow-600' },
@@ -41,6 +43,7 @@ export const BerandaModule: FC = (): ReactElement => {
 
   const lamaranList: any[] = response?.data || [];
   const userName = (session?.user as any)?.fullName || (session?.user as any)?.name || 'Peserta';
+  const currentStep = (session?.user as any)?.stepSaatIni ?? 1;
 
   // Stats
   const totalLamaran = lamaranList.length;
@@ -91,6 +94,47 @@ export const BerandaModule: FC = (): ReactElement => {
             <p className="text-red-100 text-sm md:text-base">
               Pantau perkembangan lamaran dan persiapan karir internasional Anda di sini.
             </p>
+          </div>
+
+          {/* Pipeline Stepper */}
+          <div className="bg-white rounded-2xl p-5 mb-8 overflow-x-auto">
+            <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-4">Tahap Perjalanan Anda</p>
+            <div className="flex items-center gap-0 min-w-max">
+              {PIPELINE_STEPS.map((s, idx) => {
+                const done = currentStep > s.step;
+                const active = currentStep === s.step;
+                return (
+                  <div key={s.step} className="flex items-center">
+                    {done ? (
+                      <Link href={s.path} title={s.label}
+                        className="flex flex-col items-center gap-1 group">
+                        <div className="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center">
+                          <Check size={14} className="text-white" />
+                        </div>
+                        <span className="text-[10px] text-green-600 font-medium max-w-[56px] text-center leading-tight">{s.step}</span>
+                      </Link>
+                    ) : active ? (
+                      <div className="flex flex-col items-center gap-1">
+                        <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center ring-4 ring-blue-100 animate-pulse">
+                          <span className="text-[11px] font-bold text-white">{s.step}</span>
+                        </div>
+                        <span className="text-[10px] text-blue-600 font-semibold max-w-[56px] text-center leading-tight">{s.label}</span>
+                      </div>
+                    ) : (
+                      <div className="flex flex-col items-center gap-1">
+                        <div className="w-8 h-8 rounded-full border-2 border-dashed border-gray-300 flex items-center justify-center">
+                          <span className="text-[11px] text-gray-400">{s.step}</span>
+                        </div>
+                        <span className="text-[10px] text-gray-400 max-w-[56px] text-center leading-tight">{s.step}</span>
+                      </div>
+                    )}
+                    {idx < PIPELINE_STEPS.length - 1 && (
+                      <div className={`w-6 h-0.5 mx-1 ${done ? 'bg-green-400' : 'bg-gray-200'}`} />
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </div>
 
           {/* Stat Cards */}

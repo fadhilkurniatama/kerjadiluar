@@ -1,9 +1,7 @@
-import { MOCK_DASHBOARD_DATA } from './constant';
+import { api } from '@/config/api/apiConfig';
 import { TDashboardData } from './type.d';
 
 export async function getDashboardData(): Promise<TDashboardData> {
-  // TODO: Replace with real API call
-  return new Promise((resolve) => {
-    setTimeout(() => resolve(MOCK_DASHBOARD_DATA), 500);
-  });
+  const res = await api.get('/admin/dashboard');
+  return res.data.data;
 }

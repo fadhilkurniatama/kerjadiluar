@@ -1,79 +1,59 @@
-import { MOCK_CARA_KERJA, MOCK_SOLUSI, MOCK_FAQS } from './constant';
+import { api } from '@/config/api/apiConfig';
 import { TCaraKerjaStep, TCaraKerjaForm, TSolusiItem, TSolusiForm, TFaq, TFaqForm } from './type.d';
 
-let caraKerjaData = [...MOCK_CARA_KERJA];
-let solusiData = [...MOCK_SOLUSI];
-let faqData = [...MOCK_FAQS];
-
-function delay() {
-  return new Promise((res) => setTimeout(res, 500));
-}
-
 export async function getCaraKerja(): Promise<TCaraKerjaStep[]> {
-  await delay();
-  return [...caraKerjaData].sort((a, b) => a.order - b.order);
+  const res = await api.get('/admin/konten/cara-kerja');
+  return res.data.data;
 }
 
 export async function createCaraKerja(form: TCaraKerjaForm): Promise<TCaraKerjaStep> {
-  await delay();
-  const item: TCaraKerjaStep = { id: `ck-${Date.now()}`, ...form };
-  caraKerjaData.push(item);
-  return item;
+  const res = await api.post('/admin/konten/cara-kerja', form);
+  return res.data.data;
 }
 
 export async function updateCaraKerja(id: string, form: Partial<TCaraKerjaForm>): Promise<TCaraKerjaStep> {
-  await delay();
-  caraKerjaData = caraKerjaData.map((c) => (c.id === id ? { ...c, ...form } : c));
-  return caraKerjaData.find((c) => c.id === id)!;
+  const res = await api.put(`/admin/konten/cara-kerja/${id}`, form);
+  return res.data.data;
 }
 
 export async function deleteCaraKerja(id: string): Promise<void> {
-  await delay();
-  caraKerjaData = caraKerjaData.filter((c) => c.id !== id);
+  await api.delete(`/admin/konten/cara-kerja/${id}`);
 }
 
 export async function getSolusi(): Promise<TSolusiItem[]> {
-  await delay();
-  return [...solusiData];
+  const res = await api.get('/admin/konten/solusi');
+  return res.data.data;
 }
 
 export async function createSolusi(form: TSolusiForm): Promise<TSolusiItem> {
-  await delay();
-  const item: TSolusiItem = { id: `sol-${Date.now()}`, ...form };
-  solusiData.push(item);
-  return item;
+  const res = await api.post('/admin/konten/solusi', form);
+  return res.data.data;
 }
 
 export async function updateSolusi(id: string, form: Partial<TSolusiForm>): Promise<TSolusiItem> {
-  await delay();
-  solusiData = solusiData.map((s) => (s.id === id ? { ...s, ...form } : s));
-  return solusiData.find((s) => s.id === id)!;
+  const res = await api.put(`/admin/konten/solusi/${id}`, form);
+  return res.data.data;
 }
 
 export async function deleteSolusi(id: string): Promise<void> {
-  await delay();
-  solusiData = solusiData.filter((s) => s.id !== id);
+  await api.delete(`/admin/konten/solusi/${id}`);
 }
 
 export async function getFaqs(): Promise<TFaq[]> {
-  await delay();
-  return [...faqData].sort((a, b) => a.order - b.order);
+  const res = await api.get('/admin/konten/faq');
+  return res.data.data;
 }
 
 export async function createFaq(form: TFaqForm): Promise<TFaq> {
-  await delay();
-  const item: TFaq = { id: `faq-${Date.now()}`, ...form };
-  faqData.push(item);
-  return item;
+  const res = await api.post('/admin/konten/faq', form);
+  return res.data.data;
 }
 
 export async function updateFaq(id: string, form: Partial<TFaqForm>): Promise<TFaq> {
-  await delay();
-  faqData = faqData.map((f) => (f.id === id ? { ...f, ...form } : f));
-  return faqData.find((f) => f.id === id)!;
+  const res = await api.put(`/admin/konten/faq/${id}`, form);
+  return res.data.data;
 }
 
 export async function deleteFaq(id: string): Promise<void> {
-  await delay();
-  faqData = faqData.filter((f) => f.id !== id);
+  await api.delete(`/admin/konten/faq/${id}`);
 }

@@ -1,6 +1,7 @@
-import { MOCK_KONTRAK_KERJA } from './constant';
+import { api } from '@/config/api/apiConfig';
 import { TKontrakKerja } from './type.d';
 
 export async function getKontrakKerja(): Promise<TKontrakKerja> {
-  return new Promise((res) => setTimeout(() => res(MOCK_KONTRAK_KERJA), 500));
+  const res = await api.get('/kontrak', { params: { tipe: 'kerja' } });
+  return res.data.data?.[0] ?? null;
 }

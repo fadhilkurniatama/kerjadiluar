@@ -1,13 +1,9 @@
-import { MOCK_LAPORAN_DATA } from './constant';
+import { api } from '@/config/api/apiConfig';
 import { TLaporanFilter, TLaporanResult } from './type.d';
 
 export async function generateLaporan(filter: TLaporanFilter): Promise<TLaporanResult> {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      const result = { ...MOCK_LAPORAN_DATA[filter.type], generatedAt: new Date().toISOString() };
-      resolve(result);
-    }, 800);
-  });
+  const res = await api.post('/admin/laporan', filter);
+  return res.data.data;
 }
 
 export function convertToCsv(result: TLaporanResult): string {

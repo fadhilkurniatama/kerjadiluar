@@ -1,20 +1,15 @@
-import { MOCK_NOTIFIKASI } from './constant';
+import { api } from '@/config/api/apiConfig';
 import { TNotifikasi } from './type.d';
 
-let notifData = [...MOCK_NOTIFIKASI];
-const delay = () => new Promise((res) => setTimeout(res, 500));
-
 export async function getNotifikasi(): Promise<TNotifikasi[]> {
-  await delay();
-  return [...notifData].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  const res = await api.get('/notifikasi');
+  return res.data.data;
 }
 
 export async function markAsRead(id: string): Promise<void> {
-  await delay();
-  notifData = notifData.map((n) => n.id === id ? { ...n, isRead: true } : n);
+  await api.put(`/notifikasi/${id}`);
 }
 
 export async function markAllAsRead(): Promise<void> {
-  await delay();
-  notifData = notifData.map((n) => ({ ...n, isRead: true }));
+  await api.put('/notifikasi/mark-all');
 }

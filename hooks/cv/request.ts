@@ -1,30 +1,21 @@
-import { MOCK_CV, MOCK_PORTOFOLIO } from './constant';
+import { api } from '@/config/api/apiConfig';
 import { TCvFile, TPortofolio, TPortofolioForm } from './type.d';
 
-let portofolioData = [...MOCK_PORTOFOLIO];
-
-function delay() {
-  return new Promise((res) => setTimeout(res, 500));
-}
-
 export async function getCv(): Promise<TCvFile | null> {
-  await delay();
-  return MOCK_CV;
+  const res = await api.get('/cv');
+  return res.data.data ?? null;
 }
 
 export async function getPortofolio(): Promise<TPortofolio[]> {
-  await delay();
-  return [...portofolioData];
+  const res = await api.get('/cv/portofolio');
+  return res.data.data;
 }
 
 export async function addPortofolio(form: TPortofolioForm): Promise<TPortofolio> {
-  await delay();
-  const item = { id: `p-${Date.now()}`, ...form };
-  portofolioData.push(item);
-  return item;
+  const res = await api.post('/cv/portofolio', form);
+  return res.data.data;
 }
 
 export async function deletePortofolio(id: string): Promise<void> {
-  await delay();
-  portofolioData = portofolioData.filter((p) => p.id !== id);
+  await api.delete(`/cv/portofolio/${id}`);
 }

@@ -1,23 +1,21 @@
-import { MOCK_KONTRAK_INFO, MOCK_CHECKLIST_KEPULANGAN, EXIT_INTERVIEW_QUESTIONS } from './constant';
+import { api } from '@/config/api/apiConfig';
 import { TKontrakInfo, TChecklistKepulangan, TExitInterviewQuestion, TExitInterviewForm } from './type.d';
 
-const delay = () => new Promise((res) => setTimeout(res, 500));
-
 export async function getKontrakInfo(): Promise<TKontrakInfo> {
-  await delay();
-  return MOCK_KONTRAK_INFO;
+  const res = await api.get('/repatriasi');
+  return res.data.data;
 }
 
 export async function getChecklistKepulangan(): Promise<TChecklistKepulangan[]> {
-  await delay();
-  return [...MOCK_CHECKLIST_KEPULANGAN];
+  const res = await api.get('/repatriasi');
+  return res.data.data?.checklist ?? [];
 }
 
 export async function getExitInterviewQuestions(): Promise<TExitInterviewQuestion[]> {
-  await delay();
-  return EXIT_INTERVIEW_QUESTIONS;
+  const res = await api.get('/repatriasi');
+  return res.data.data?.exitInterviewQuestions ?? [];
 }
 
 export async function submitExitInterview(form: TExitInterviewForm): Promise<void> {
-  await delay();
+  await api.post('/repatriasi', form);
 }

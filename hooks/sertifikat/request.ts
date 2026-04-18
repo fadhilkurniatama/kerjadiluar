@@ -1,9 +1,8 @@
-import { MOCK_SERTIFIKAT } from './constant';
+import { api } from '@/config/api/apiConfig';
 import { TSertifikat, TSertifikatTipe } from './type.d';
 
-const delay = () => new Promise((res) => setTimeout(res, 500));
-
 export async function getSertifikat(tipe?: TSertifikatTipe): Promise<TSertifikat[]> {
-  await delay();
-  return tipe ? MOCK_SERTIFIKAT.filter((s) => s.tipe === tipe) : MOCK_SERTIFIKAT;
+  const params = tipe ? { tipe } : {};
+  const res = await api.get('/sertifikat', { params });
+  return res.data.data;
 }

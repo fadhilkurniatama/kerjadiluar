@@ -1,22 +1,17 @@
-import { MOCK_TIKETS, MOCK_FAQS } from './constant';
+import { api } from '@/config/api/apiConfig';
 import { TTiketUser, TTiketForm, TFaqItem } from './type.d';
 
-let tiketData = [...MOCK_TIKETS];
-const delay = () => new Promise((res) => setTimeout(res, 500));
-
 export async function getTikets(): Promise<TTiketUser[]> {
-  await delay();
-  return [...tiketData].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  const res = await api.get('/tiket');
+  return res.data.data;
 }
 
 export async function createTiket(form: TTiketForm): Promise<TTiketUser> {
-  await delay();
-  const tiket: TTiketUser = { id: `t-${Date.now()}`, ...form, status: 'open', createdAt: new Date().toISOString().split('T')[0] };
-  tiketData.unshift(tiket);
-  return tiket;
+  const res = await api.post('/tiket', form);
+  return res.data.data;
 }
 
 export async function getFaqs(): Promise<TFaqItem[]> {
-  await delay();
-  return MOCK_FAQS;
+  const res = await api.get('/admin/konten/faq');
+  return res.data.data;
 }

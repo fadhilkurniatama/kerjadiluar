@@ -18,11 +18,6 @@ export const useProfile = (): UseQueryResult<
   return useQuery({
     enabled: !!session,
     queryKey: ['get-user-me', sessionUser?.id],
-    queryFn: async () => await profileRequest({
-      id: sessionUser?.id,
-      name: sessionUser?.name,
-      email: sessionUser?.email,
-      role: sessionUser?.role,
-    }),
+    queryFn: async () => await profileRequest(),
   });
 };

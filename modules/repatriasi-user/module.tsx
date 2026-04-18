@@ -1,14 +1,22 @@
 'use client';
 
 import { Plane } from 'lucide-react';
+import { useSession } from 'next-auth/react';
 import { useKontrakInfo, useChecklistKepulangan, useExitInterviewQuestions } from '@/hooks/repatriasi-user/hook';
 import KontrakCountdown from './components/kontrak-countdown';
 import KepulanganChecklist from './components/kepulangan-checklist';
 import ExitInterviewForm from './components/exit-interview-form';
+import PipelineGateCard from '@/components/atoms/pipeline-gate-card';
 
 export default function RepatirasUserModule() {
   const { data: kontrak, isLoading: l1 } = useKontrakInfo();
   const { data: checklist, isLoading: l2 } = useChecklistKepulangan();
+  const { data: session } = useSession();
+  const currentStep = (session?.user as any)?.stepSaatIni ?? 1;
+
+  if (currentStep < 14) {
+    return <PipelineGateCard requiredStep={14} currentStep={currentStep} />;
+  }
   const { data: questions, isLoading: l3 } = useExitInterviewQuestions();
   const isLoading = l1 || l2 || l3;
 

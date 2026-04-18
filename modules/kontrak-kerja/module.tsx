@@ -1,11 +1,19 @@
 'use client';
 
 import { Briefcase, AlertTriangle } from 'lucide-react';
+import { useSession } from 'next-auth/react';
 import { useKontrakKerja } from '@/hooks/kontrak-kerja/hook';
 import KontrakKerjaInfo from './components/kontrak-kerja-info';
+import PipelineGateCard from '@/components/atoms/pipeline-gate-card';
 
 export default function KontrakKerjaModule() {
   const { data, isLoading, isError, refetch } = useKontrakKerja();
+  const { data: session } = useSession();
+  const currentStep = (session?.user as any)?.stepSaatIni ?? 1;
+
+  if (currentStep < 10) {
+    return <PipelineGateCard requiredStep={10} currentStep={currentStep} />;
+  }
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">

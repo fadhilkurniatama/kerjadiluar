@@ -28,6 +28,7 @@ export const authOptions: NextAuthOptions = {
 
         const user = await prisma.user.findUnique({
           where: { email },
+          select: { id: true, fullName: true, email: true, password: true, role: true },
         });
 
         if (!user) {
@@ -40,11 +41,18 @@ export const authOptions: NextAuthOptions = {
           throw new Error('Email atau password salah');
         }
 
+        const lastStep = await prisma.pipelineHistory.findFirst({
+          where: { userId: user.id, status: 'completed' },
+          orderBy: { step: 'desc' },
+          select: { step: true },
+        });
+
         return {
           id: user.id,
           name: user.fullName,
           email: user.email,
           role: user.role,
+          stepSaatIni: lastStep ? lastStep.step + 1 : 1,
         };
       },
     }),
@@ -56,6 +64,7 @@ export const authOptions: NextAuthOptions = {
     async jwt({ token, user }) {
       if (user) {
         token.role = (user as any).role;
+        token.stepSaatIni = (user as any).stepSaatIni;
       }
       return token;
     },
@@ -67,6 +76,7 @@ export const authOptions: NextAuthOptions = {
           name: token.name,
           email: token.email,
           role: token.role as string,
+          stepSaatIni: token.stepSaatIni as number,
         },
       };
       return session;

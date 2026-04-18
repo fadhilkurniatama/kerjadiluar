@@ -1,13 +1,21 @@
 'use client';
 
 import { GraduationCap } from 'lucide-react';
+import { useSession } from 'next-auth/react';
 import { useModulPembekalan, useChecklist } from '@/hooks/pembekalan/hook';
 import ModulProgressCard from './components/modul-progress-card';
 import ChecklistKeberangkatan from './components/checklist-keberangkatan';
+import PipelineGateCard from '@/components/atoms/pipeline-gate-card';
 
 export default function PembekalanModule() {
   const { data: modul, isLoading: loadingModul } = useModulPembekalan();
   const { data: checklist, isLoading: loadingChecklist } = useChecklist();
+  const { data: session } = useSession();
+  const currentStep = (session?.user as any)?.stepSaatIni ?? 1;
+
+  if (currentStep < 9) {
+    return <PipelineGateCard requiredStep={9} currentStep={currentStep} />;
+  }
 
   const overallProgress = modul
     ? Math.round(modul.reduce((sum, m) => sum + m.progress, 0) / modul.length)

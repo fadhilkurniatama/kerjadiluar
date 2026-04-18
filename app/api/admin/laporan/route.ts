@@ -3,15 +3,14 @@ import { getServerSession } from 'next-auth';
 import { prisma } from '@/lib/prisma';
 import { authOptions } from '../../auth/[...nextauth]/options';
 
-async function requireAdmin(session: any) {
-  const role = (session?.user as any)?.role;
-  return role === 'superadmin' || role === 'admin';
+async function requireSuperadmin(session: any) {
+  return (session?.user as any)?.role === 'superadmin';
 }
 
 export async function POST(request: Request) {
   try {
     const session = await getServerSession(authOptions);
-    if (!await requireAdmin(session)) {
+    if (!await requireSuperadmin(session)) {
       return NextResponse.json({ code: 403, status: 'error', message: 'Forbidden' }, { status: 403 });
     }
 

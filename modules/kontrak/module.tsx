@@ -1,13 +1,20 @@
 'use client';
 
 import { FileText } from 'lucide-react';
+import { useSession } from 'next-auth/react';
 import { useKontrakProgram } from '@/hooks/kontrak/hook';
 import KontrakStatusTimeline from './components/kontrak-status-timeline';
 import KontrakDetailCard from './components/kontrak-detail-card';
+import PipelineGateCard from '@/components/atoms/pipeline-gate-card';
 
 export default function KontrakModule() {
   const { data, isLoading, isError, refetch } = useKontrakProgram();
+  const { data: session } = useSession();
+  const currentStep = (session?.user as any)?.stepSaatIni ?? 1;
 
+  if (currentStep < 8) {
+    return <PipelineGateCard requiredStep={8} currentStep={currentStep} />;
+  }
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6">
       <div className="flex items-center gap-3">

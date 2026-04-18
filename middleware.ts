@@ -4,11 +4,13 @@ import { NextResponse } from 'next/server';
 export default withAuth(
   function (req) {
     const { pathname } = req.nextUrl;
+    const token = (req as any).nextauth?.token;
 
-    // If accessing admin routes without admin role, redirect to admin auth
-    if (pathname.startsWith('/admin') && !pathname.startsWith('/admin/auth') && !pathname.startsWith('/admin/api')) {
-      // Token exists (middleware already checked), allow through
-      return NextResponse.next();
+    if (pathname.startsWith('/admin') && !pathname.startsWith('/admin/auth')) {
+      const role = token?.role as string | undefined;
+      if (!role || (role !== 'admin' && role !== 'superadmin')) {
+        return NextResponse.redirect(new URL('/admin/auth/login', req.url));
+      }
     }
 
     return NextResponse.next();
@@ -17,13 +19,7 @@ export default withAuth(
     callbacks: {
       authorized: ({ token, req }) => {
         const { pathname } = req.nextUrl;
-
-        // Admin auth page — always accessible
-        if (pathname.startsWith('/admin/auth') || pathname.startsWith('/admin/api')) {
-          return true;
-        }
-
-        // All other protected routes need a token
+        if (pathname.startsWith('/admin/auth')) return true;
         return !!token;
       },
     },

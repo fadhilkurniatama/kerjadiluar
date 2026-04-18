@@ -1,12 +1,14 @@
 'use client';
 
 import { useState } from 'react';
+import { useSession } from 'next-auth/react';
 import { TesSertifikasiHeroSection } from './components';
 import { useTesSertifikasiList } from '../../hooks/tes-sertifikasi/hook';
 import { MOCK_TES_HASIL, MOCK_SERTIFIKAT_TES } from '@/hooks/tes-sertifikasi/constant';
 import TesList from './components/tes-list';
 import TesHasil from './components/tes-hasil';
 import SertifikatCard from './components/sertifikat-card';
+import PipelineGateCard from '@/components/atoms/pipeline-gate-card';
 
 type Tab = 'tersedia' | 'hasil' | 'sertifikat';
 
@@ -19,6 +21,12 @@ const TABS: { id: Tab; label: string }[] = [
 export default function TesSertifikasiModule() {
   const [tab, setTab] = useState<Tab>('tersedia');
   const { data, isLoading } = useTesSertifikasiList();
+  const { data: session } = useSession();
+  const currentStep = (session?.user as any)?.stepSaatIni ?? 1;
+
+  if (currentStep < 6) {
+    return <PipelineGateCard requiredStep={6} currentStep={currentStep} />;
+  }
 
   return (
     <div className="max-w-[1440px] mx-auto px-6 md:px-14 lg:px-16 py-8 space-y-6">

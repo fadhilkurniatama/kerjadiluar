@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "license": "MIT",
   "scripts": {
-    "dev": "next dev -p 4200",
+    "dev": "tsx server.ts",
     "build": "next build",
-    "start": "next start",
+    "start": "NODE_ENV=production tsx server.ts",
     "lint": "next lint"
   },
   "private": true,
@@ -60,6 +60,7 @@
     "recoil": "^0.7.7",
     "sharp": "^0.32.6",
     "sitemap": "^8.0.0",
+    "socket.io": "^4.8.3",
     "socket.io-client": "^4.7.5",
     "swiper": "^10.1.0",
     "tslib": "^2.3.0",
@@ -91,6 +92,7 @@
     "prisma": "^5.22.0",
     "tailwind-scrollbar": "^3.0.5",
     "tailwindcss": "^3.4.17",
+    "tsx": "^4.21.0",
     "typescript": "~5.1.3"
   }
 }

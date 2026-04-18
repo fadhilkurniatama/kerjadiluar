@@ -1,10 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { MessageSquare } from 'lucide-react';
 import { TTiketFilters } from '@/hooks/admin/customer-care/type.d';
 import TiketTable from './components/tiket-table';
 import WellbeingMonitor from './components/wellbeing-monitor';
+import AdminChat from './components/admin-chat';
 
 type Tab = 'chat' | 'tiket' | 'wellbeing';
 
@@ -42,15 +42,7 @@ export default function CustomerCareModule() {
         ))}
       </div>
 
-      {tab === 'chat' && (
-        <div className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-200 py-20">
-          <MessageSquare className="h-12 w-12 text-gray-300 mb-4" />
-          <p className="text-lg font-medium text-gray-500">Live Chat Segera Hadir</p>
-          <p className="mt-2 text-sm text-gray-400 max-w-sm text-center">
-            Fitur real-time chat dengan Socket.io akan diaktifkan pada Phase 6. Gunakan tiket support untuk komunikasi saat ini.
-          </p>
-        </div>
-      )}
+      {tab === 'chat' && <AdminChat />}
 
       {tab === 'tiket' && (
         <div className="space-y-4">

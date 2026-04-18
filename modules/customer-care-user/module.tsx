@@ -6,6 +6,7 @@ import { useTiketsUser, useFaqsUser } from '@/hooks/customer-care-user/hook';
 import TiketForm from './components/tiket-form';
 import TiketList from './components/tiket-list';
 import FaqAccordion from './components/faq-accordion';
+import ChatRoom from './components/chat-room';
 
 type Tab = 'chat' | 'tiket' | 'faq';
 
@@ -41,14 +42,7 @@ export default function CustomerCareUserModule() {
         ))}
       </div>
 
-      {tab === 'chat' && (
-        <div className="flex flex-col items-center gap-3 rounded-xl border border-gray-200 bg-gray-50 py-16 text-center">
-          <MessageSquare className="h-12 w-12 text-gray-300" />
-          <p className="font-semibold text-gray-700">Live Chat Segera Hadir</p>
-          <p className="max-w-xs text-sm text-gray-400">Fitur chat sedang dipersiapkan. Gunakan tiket untuk pertanyaan urgent saat ini.</p>
-          <button onClick={() => setTab('tiket')} className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white">Buka Tiket</button>
-        </div>
-      )}
+      {tab === 'chat' && <ChatRoom />}
 
       {tab === 'tiket' && (
         <div className="space-y-5">

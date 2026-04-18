@@ -6,6 +6,7 @@ import { SessionProvider } from 'next-auth/react';
 import React, { Suspense } from 'react';
 import { Toaster } from 'react-hot-toast';
 import { RecoilEnv, RecoilRoot } from 'recoil';
+import { SocketProvider } from './socket-context';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -21,10 +22,12 @@ function Provider({ children }: { children: React.ReactNode }) {
     <QueryClientProvider client={queryClient}>
       <SessionProvider>
         <RecoilRoot>
-          <Suspense fallback={<LoadingSpinner />}>
-            <Toaster position="top-center" reverseOrder={true} />
-            {children}
-          </Suspense>
+          <SocketProvider>
+            <Suspense fallback={<LoadingSpinner />}>
+              <Toaster position="top-center" reverseOrder={true} />
+              {children}
+            </Suspense>
+          </SocketProvider>
         </RecoilRoot>
       </SessionProvider>
     </QueryClientProvider>

@@ -5,6 +5,7 @@ import {
   useUpdateSingleNotification,
 } from '@/hooks/notification/hook';
 import { useQueryClient } from '@tanstack/react-query';
+import { useSocket } from '@/context/socket-context';
 import { DM_Sans } from 'next/font/google';
 import {
   Fragment,
@@ -518,8 +519,23 @@ export const NavbarNotification = memo(() => {
   const { mutate: updateSingleNotification } = useUpdateSingleNotification();
   const { mutate: updateAllNotification } = useUpdateAllNotification();
   const queryClient = useQueryClient();
+  const { socket } = useSocket();
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!socket) return;
+    socket.on('notification:new', (notif: Notification) => {
+      queryClient.setQueryData<{ data: { notifications: Notification[] } }>(
+        ['get-notification'],
+        (old) => ({
+          ...(old ?? { data: { notifications: [] } }),
+          data: { notifications: [notif, ...(old?.data?.notifications ?? [])] },
+        })
+      );
+    });
+    return () => { socket.off('notification:new'); };
+  }, [socket, queryClient]);
 
   const notifications = useMemo(
     () => data?.data?.notifications ?? [],

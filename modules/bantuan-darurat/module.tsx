@@ -167,7 +167,7 @@ export const BantuanDaruratModule: FC = () => {
                 <div className="absolute inset-0 bg-gradient-to-r from-red-900/90 via-red-800/85 to-red-900/90" />
 
                 {/* Content */}
-                <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-14 lg:px-16 py-20 md:py-28">
+                <div className="relative z-10 max-w-[1440px] mx-auto px-4 md:px-14 lg:px-16 py-12 md:py-28">
                     <div className="text-center max-w-4xl mx-auto">
                         {/* Eyebrow Label */}
                         <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full text-sm font-semibold border border-white/40 bg-white/10 backdrop-blur-sm text-white">
@@ -176,7 +176,7 @@ export const BantuanDaruratModule: FC = () => {
                         </div>
 
                         {/* Title */}
-                        <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 uppercase tracking-tight">
+                        <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-6 uppercase tracking-tight">
                             Bantuan Darurat
                         </h1>
 
@@ -213,7 +213,7 @@ export const BantuanDaruratModule: FC = () => {
             {/* ═══════════════════════════════════
                 AI CHATBOT INTERFACE
             ═══════════════════════════════════ */}
-            <div className="max-w-[1440px] mx-auto px-6 md:px-14 lg:px-16 py-16">
+            <div className="max-w-[1440px] mx-auto px-4 md:px-14 lg:px-16 py-8 md:py-16">
                 <div className="max-w-4xl mx-auto">
                     {/* Chat Container */}
                     <div className="bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-200">
@@ -236,7 +236,7 @@ export const BantuanDaruratModule: FC = () => {
                         {/* Chat Messages */}
                         <div 
                             ref={chatContainerRef}
-                            className="h-[500px] overflow-y-auto p-6 bg-gray-50"
+                            className="h-[400px] sm:h-[500px] overflow-y-auto p-4 sm:p-6 bg-gray-50"
                         >
                             <div className="space-y-4">
                                 {messages.map((msg) => (

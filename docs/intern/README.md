@@ -1,148 +1,139 @@
-# Panduan Intern KerjaDiluar
+# Panduan Intern — Kerjadiluar
 
-## Branch Kamu
-
-| Intern | Branch | Modul |
-|---|---|---|
-| **Intern 1** | `intern/1-lowongan-rekrutmen` | Rekrutmen card grid + Admin Lamaran |
-| **Intern 2** | `intern/2-matching-komunitas` | Halaman Komunitas + Admin Matching/Komunitas/Bantuan Darurat |
-| **Intern 3** | `intern/3-pelatihan-pembekalan` | Perbaiki Pelatihan + Refactor Studi-ku jadi Pembekalan |
-| **Intern 4** | `intern/4-tes-wawancara` | Tes card grid + Halaman Hasil Tes |
-| **Intern 5** | `intern/5-visa-perjalanan` | Lengkapi Visa, Akomodasi, Perjalanan |
-| **Intern 6** | `intern/6-kontrak-pembiayaan` | Buat Halaman Kontrak + Lengkapi Pembiayaan & Paket |
+Selamat datang! Dokumen ini adalah panduan umum untuk semua intern.
 
 ---
 
-## Setup (Lakukan Sekali)
+## Branch Kamu
+
+| Intern | Branch | Domain |
+|--------|--------|--------|
+| **Intern 1** | `intern/1-peserta-profile` | Peserta & Profile |
+| **Intern 2** | `intern/2-lowongan-lamaran` | Lowongan & Lamaran |
+| **Intern 3** | `intern/3-matching-rekrutmen` | Matching & Rekrutmen Mitra |
+| **Intern 4** | `intern/4-pelatihan-learning` | Pelatihan, Program Persiapan, Tes, Pembekalan |
+| **Intern 5** | `intern/5-proses-keberangkatan` | Wawancara, Kontrak, Visa, Akomodasi, Perjalanan |
+| **Intern 6** | `intern/6-support-keuangan` | Paket, Pembiayaan, Komunitas, Support, Repatriasi |
+
+Detail tugas masing-masing ada di file `INTERN-<nomor>-*.md` di folder ini.
+
+---
+
+## Setup Awal
 
 ```bash
 git clone https://github.com/ary-bod/fe-kerjadiluar.git
 cd fe-kerjadiluar
-git checkout intern/[nomor-nama-branch-kamu]
+git checkout intern/<nomormu-nama>
 yarn install
 ```
 
-Buat file `.env.local` di root (minta ke lead via WhatsApp):
-```env
-NEXTAUTH_SECRET=dev-secret-kerjadiluar
-NEXTAUTH_URL=http://localhost:4200
-```
+Buat `.env.local` di root project — minta file ini ke lead (Deska).
 
 ```bash
-yarn dev
-# Buka http://localhost:4200
-```
-
-**Login untuk test:**
-- User: `user@kerjadiluar.id` / `user123`
-- Admin: `admin@kerjadiluar.id` / `admin123`
-
----
-
-## Aturan Wajib (Semua Intern)
-
-### Jangan Sentuh File Ini:
-```
-prisma/schema.prisma     ← hanya lead
-app/api/                 ← hanya lead
-middleware.ts            ← hanya lead
-next.config.js           ← hanya lead
-tailwind.config.js       ← hanya lead
-components/layouts/      ← hanya lead
-components/molecules/navbar/  ← hanya lead
-store/                   ← hanya lead
-context/                 ← hanya lead
-lib/                     ← hanya lead
-```
-
-### Jangan Ubah Baris `// Uncomment when API ready`:
-```ts
-// Jika kamu lihat ini di api.ts:
-// const { data } = await api.get('/endpoint');
-// → BIARKAN, jangan uncomment dulu
-// → Pakai dummy data yang sudah ada
-```
-
-### Jangan Edit File Milik Intern Lain:
-```
-Intern 1: app/lowongan-diluar/, hooks/rekrutmen-kerjasama/
-Intern 2: app/komunitas/, modules/bantuan-darurat/
-Intern 3: app/pelatihan/, app/studi-ku/
-Intern 4: app/tes-sertifikasi/, modules/wawancara-persetujuan/
-Intern 5: app/visa-izin-tinggal/, app/pendampingan-tempat-tinggal/
-Intern 6: app/kontrak/, app/pembiayaan/
+yarn dev   # dev server di http://localhost:4200
 ```
 
 ---
 
-## Pattern Halaman User (Wajib Ikuti)
+## Akun Test
 
-Semua halaman user menggunakan `BaseLayout` + `LayoutFooter`:
+| Email | Password | Role |
+|-------|----------|------|
+| admin@kerjadiluar.id | admin123 | superadmin → `/admin/dashboard` |
+| staff@kerjadiluar.id | staff123 | admin → `/admin/dashboard` |
+| user@kerjadiluar.id | user123 | user → `/beranda` |
 
-```tsx
-// app/[feature]/page.tsx
-import { Metadata, NextPage } from 'next';
-import { LayoutFooter } from '@/components/footer';
-import { BaseLayout } from '@/components/layouts/base/section';
-import { FeatureModule } from '@/modules/[feature]';
+---
 
-export const metadata: Metadata = {
-  title: 'Judul | KerjaDiluar',
-  description: 'Deskripsi halaman.',
-};
+## Aturan Wajib
 
-const FeaturePage: NextPage = () => (
-  <BaseLayout title="Judul">
-    <FeatureModule />
-    <LayoutFooter />
-  </BaseLayout>
+### Jangan sentuh file ini (milik lead):
+```
+lib/supabase.ts
+middleware.ts
+app/api/auth/
+next.config.js
+tailwind.config.js
+components/layouts/
+```
+
+### Jangan edit file milik intern lain:
+```
+Intern 1: hooks/admin/peserta/, modules/admin/peserta/, app/admin/peserta/
+Intern 2: hooks/admin/lowongan/, hooks/admin/lamaran/, app/api/lowongan/, app/api/lamaran/
+Intern 3: hooks/admin/matching/, hooks/admin/rekrutmen/, app/api/matching/
+Intern 4: hooks/admin/pelatihan/, hooks/admin/tes-sertifikasi/, app/pelatihan/, app/studi-ku/
+Intern 5: app/api/wawancara/, app/api/kontrak/, app/api/visa/, app/kontrak/, app/visa-izin-tinggal/
+Intern 6: app/api/paket/, app/api/komunitas/, app/api/tiket/, app/komunitas/, app/pilihan-paket/
+```
+
+---
+
+## Pattern Supabase Client
+
+```typescript
+import { supabaseAdmin } from '@/lib/supabase';
+
+// Selalu gunakan supabaseAdmin — bypass RLS, aman untuk server-side
+```
+
+### Format Response API (WAJIB)
+
+```typescript
+// Success list
+return NextResponse.json({
+  code: 200, status: 'success',
+  data: [...],
+  meta: { total: 100, page: 1, limit: 20, totalPages: 5 }
+});
+
+// Success single
+return NextResponse.json({ code: 200, status: 'success', data: { ... } });
+
+// Error
+return NextResponse.json(
+  { code: 404, status: 'error', message: 'Not found' },
+  { status: 404 }
 );
-
-export default FeaturePage;
 ```
 
-> `BaseLayout` sudah include **Navbar** otomatis.
-> `LayoutFooter` adalah footer. Selalu taruh di akhir.
-> **Jangan tambah Navbar secara manual.**
+### Ambil Session User
 
----
+```typescript
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/app/api/auth/[...nextauth]/options';
 
-## Pattern Mock Data (Wajib Ikuti)
+const session = await getServerSession(authOptions);
+if (!session?.user) {
+  return NextResponse.json({ code: 401, status: 'error', message: 'Unauthorized' }, { status: 401 });
+}
+const userId = (session.user as any).id;
+```
 
-```ts
-// hooks/[feature]/api.ts
-export async function getData(): Promise<TData[]> {
-  return new Promise((resolve) => {
-    setTimeout(() => resolve(MOCK_DATA), 500); // ← wajib 500ms
+### GET List + Filter + Pagination
+
+```typescript
+export async function GET(request: NextRequest) {
+  const { searchParams } = request.nextUrl;
+  const search = searchParams.get('search') ?? '';
+  const page   = Number(searchParams.get('page')  ?? 1);
+  const limit  = Number(searchParams.get('limit') ?? 20);
+
+  let query = supabaseAdmin.from('nama_tabel').select('*', { count: 'exact' });
+  if (search) query = query.ilike('nama_kolom', `%${search}%`);
+
+  const { data, error, count } = await query
+    .order('created_at', { ascending: false })
+    .range((page - 1) * limit, page * limit - 1);
+
+  if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });
+
+  return NextResponse.json({
+    code: 200, status: 'success', data,
+    meta: { total: count ?? 0, page, limit, totalPages: Math.ceil((count ?? 0) / limit) },
   });
 }
-```
-
----
-
-## Wajib Ada di Setiap Halaman
-
-**Loading skeleton:**
-```tsx
-// Jangan pakai teks "Memuat data..." — pakai skeleton
-const Skeleton = () => (
-  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-pulse">
-    {[1,2,3].map(i => <div key={i} className="h-40 bg-gray-200 rounded-2xl" />)}
-  </div>
-);
-
-// Di module:
-if (isLoading) return <Skeleton />;
-```
-
-**Empty state:**
-```tsx
-// Jika data kosong atau hasil filter kosong
-{data.length === 0 && (
-  <div className="text-center py-20">
-    <p className="text-gray-500 text-lg">Tidak ada data ditemukan.</p>
-  </div>
-)}
 ```
 
 ---
@@ -151,42 +142,36 @@ if (isLoading) return <Skeleton />;
 
 ```bash
 # Setiap pagi sebelum mulai:
-git checkout development
-git pull origin development
-git checkout intern/[branch-kamu]
-git merge development    ← sync dengan update terbaru
-
-# Kerja di file milik kamu saja...
+git pull origin intern/<branch-kamu>
 
 # Selesai satu task:
-git add [file yang kamu ubah]
-git commit -m "feat(modul): deskripsi singkat apa yang dikerjakan"
-git push origin intern/[branch-kamu]
+git add [file yang kamu ubah saja]
+git commit -m "feat(modul): deskripsi singkat"
+git push origin intern/<branch-kamu>
 ```
 
 ---
 
 ## Cara Submit PR
 
-1. Pastikan `yarn build` **tidak ada error**
-2. Push branch ke remote
-3. Buka GitHub → **New Pull Request**
-4. From: `intern/[branch-kamu]` → To: `development`
-5. Judul: `feat(modul): apa yang dikerjakan`
-6. Tag lead untuk review
+1. `yarn build` — harus zero errors
+2. Buka GitHub → New Pull Request
+3. From: `intern/<branch-kamu>` → To: `development`
+4. Judul: `feat(modul): apa yang dikerjakan`
+5. Tag Deska untuk review
 
 ---
 
-## Sebelum PR — Checklist Wajib
+## Checklist Sebelum PR
 
 ```
-[ ] yarn build tidak error
-[ ] Semua halaman ada loading skeleton (bukan teks "Memuat...")
-[ ] Semua halaman ada empty state jika data kosong
-[ ] Responsive: 1 kolom mobile, 2 tablet, 3 desktop
-[ ] Tidak ada console.error di browser
-[ ] Tidak ada TypeScript error (type 'any' jangan dipakai)
-[ ] Hanya file milik sendiri yang diedit
+[ ] yarn build zero errors
+[ ] Semua halaman bisa dibuka tanpa console error
+[ ] API response format { code, status, data, meta? } sudah benar
+[ ] Loading skeleton ada di setiap halaman
+[ ] Empty state ada jika data kosong
+[ ] Tidak ada console.log tertinggal
+[ ] Tidak commit .env.local atau folder .next/
 [ ] Semua import pakai @/ bukan ../../
 ```
 
@@ -195,10 +180,9 @@ git push origin intern/[branch-kamu]
 ## Referensi
 
 | Butuh apa | Lihat di |
-|---|---|
-| Contoh halaman lengkap (user) | `modules/pelatihan/module.tsx` |
-| Contoh admin module lengkap | `modules/admin/lowongan/module.tsx` |
-| Contoh admin hook lengkap | `hooks/admin/lowongan/` |
-| Contoh card component | `modules/lowongan-diluar/components/` |
-| Type pipeline | `types/pipeline.ts` |
-| Design spec lengkap | `docs/superpowers/specs/2026-03-14-kerjadiluar-redefine-design.md` |
+|-----------|----------|
+| Contoh API real (Supabase) | `app/api/auth/profile/route.ts`, `app/api/users/route.ts` |
+| Contoh admin hook lengkap | `hooks/admin/peserta/` |
+| Tipe data per modul | `hooks/admin/<modul>/type.d.ts` |
+| Schema DB | `supabase/schema.sql` |
+| Contoh admin module | `modules/admin/peserta/module.tsx` |

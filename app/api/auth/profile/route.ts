@@ -1,9 +1,10 @@
 import { NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
-import { prisma } from '@/lib/prisma';
+import { supabaseAdmin } from '@/lib/supabase';
 import { authOptions } from '../[...nextauth]/options';
 
-// GET /api/auth/profile — get current user profile
+const USER_SELECT = 'id, email, full_name, user_name, gender, phone_number, avatar, role, status, created_at, updated_at';
+
 export async function GET() {
   try {
     const session = await getServerSession(authOptions);
@@ -13,41 +14,24 @@ export async function GET() {
     }
 
     const userId = (session.user as any).id;
-    const user = await prisma.user.findUnique({
-      where: { id: userId },
-      select: {
-        id: true,
-        email: true,
-        fullName: true,
-        userName: true,
-        gender: true,
-        phoneNumber: true,
-        avatar: true,
-        role: true,
-        status: true,
-        createdAt: true,
-        updatedAt: true,
-      },
-    });
 
-    if (!user) {
-      return NextResponse.json(
-        { error: 'User tidak ditemukan' },
-        { status: 404 }
-      );
+    const { data: user, error } = await supabaseAdmin
+      .from('users')
+      .select(USER_SELECT)
+      .eq('id', userId)
+      .single();
+
+    if (error || !user) {
+      return NextResponse.json({ error: 'User tidak ditemukan' }, { status: 404 });
     }
 
     return NextResponse.json({ data: user });
   } catch (error) {
     console.error('GET /api/auth/profile error:', error);
-    return NextResponse.json(
-      { error: 'Internal Server Error' },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
   }
 }
 
-// PUT /api/auth/profile — update current user profile
 export async function PUT(request: Request) {
   try {
     const session = await getServerSession(authOptions);
@@ -61,35 +45,24 @@ export async function PUT(request: Request) {
     const { fullName, userName, gender, phoneNumber, avatar } = body;
 
     const updateData: Record<string, string | null> = {};
-    if (fullName !== undefined) updateData.fullName = fullName;
-    if (userName !== undefined) updateData.userName = userName;
+    if (fullName !== undefined) updateData.full_name = fullName;
+    if (userName !== undefined) updateData.user_name = userName;
     if (gender !== undefined) updateData.gender = gender;
-    if (phoneNumber !== undefined) updateData.phoneNumber = phoneNumber;
+    if (phoneNumber !== undefined) updateData.phone_number = phoneNumber;
     if (avatar !== undefined) updateData.avatar = avatar;
 
-    const user = await prisma.user.update({
-      where: { id: userId },
-      data: updateData,
-      select: {
-        id: true,
-        email: true,
-        fullName: true,
-        userName: true,
-        gender: true,
-        phoneNumber: true,
-        avatar: true,
-        role: true,
-        status: true,
-        updatedAt: true,
-      },
-    });
+    const { data: user, error } = await supabaseAdmin
+      .from('users')
+      .update(updateData)
+      .eq('id', userId)
+      .select(USER_SELECT)
+      .single();
+
+    if (error) throw error;
 
     return NextResponse.json({ data: user });
   } catch (error) {
     console.error('PUT /api/auth/profile error:', error);
-    return NextResponse.json(
-      { error: 'Internal Server Error' },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
   }
 }

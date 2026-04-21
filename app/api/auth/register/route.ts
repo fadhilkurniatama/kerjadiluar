@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
-import { prisma } from '@/lib/prisma';
+import { supabaseAdmin } from '@/lib/supabase';
 
 export async function POST(request: Request) {
   try {
@@ -28,43 +28,31 @@ export async function POST(request: Request) {
       );
     }
 
-    const existingUser = await prisma.user.findUnique({
-      where: { email: email.trim().toLowerCase() },
-    });
+    const normalizedEmail = email.trim().toLowerCase();
 
-    if (existingUser) {
-      return NextResponse.json(
-        { error: 'Email sudah terdaftar' },
-        { status: 409 }
-      );
+    const { data: existing } = await supabaseAdmin
+      .from('users')
+      .select('id')
+      .eq('email', normalizedEmail)
+      .single();
+
+    if (existing) {
+      return NextResponse.json({ error: 'Email sudah terdaftar' }, { status: 409 });
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    const user = await prisma.user.create({
-      data: {
-        email: email.trim().toLowerCase(),
-        fullName: full_name,
-        password: hashedPassword,
-      },
-      select: {
-        id: true,
-        email: true,
-        fullName: true,
-        role: true,
-        createdAt: true,
-      },
-    });
+    const { data: user, error } = await supabaseAdmin
+      .from('users')
+      .insert({ email: normalizedEmail, full_name, password: hashedPassword, role: 'user' })
+      .select('id, email, full_name, role, created_at')
+      .single();
 
-    return NextResponse.json(
-      { message: 'Registrasi berhasil', data: user },
-      { status: 201 }
-    );
+    if (error) throw error;
+
+    return NextResponse.json({ message: 'Registrasi berhasil', data: user }, { status: 201 });
   } catch (error) {
     console.error('POST /api/auth/register error:', error);
-    return NextResponse.json(
-      { error: 'Internal Server Error' },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
   }
 }

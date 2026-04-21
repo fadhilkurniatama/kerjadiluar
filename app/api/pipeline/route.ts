@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
-import { prisma } from '@/lib/prisma';
+import { supabaseAdmin } from '@/lib/supabase';
 import { authOptions } from '../auth/[...nextauth]/options';
 
 export async function GET() {
@@ -12,10 +12,13 @@ export async function GET() {
 
     const userId = (session.user as any).id;
 
-    const history = await prisma.pipelineHistory.findMany({
-      where: { userId },
-      orderBy: { step: 'asc' },
-    });
+    const { data: history, error } = await supabaseAdmin
+      .from('pipeline_history')
+      .select('*')
+      .eq('user_id', userId)
+      .order('step', { ascending: true });
+
+    if (error) throw error;
 
     return NextResponse.json({ code: 200, status: 'success', message: 'Data retrieved successfully', data: history });
   } catch (error) {

@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
-import { prisma } from '@/lib/prisma';
+import { supabaseAdmin } from '@/lib/supabase';
 
 export async function POST(request: Request) {
   try {
@@ -8,25 +8,19 @@ export async function POST(request: Request) {
     const { token, password } = body;
 
     if (!token || !password) {
-      return NextResponse.json(
-        { error: 'Token dan password wajib diisi' },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: 'Token dan password wajib diisi' }, { status: 400 });
     }
 
     if (password.length < 8) {
-      return NextResponse.json(
-        { error: 'Password minimal 8 karakter' },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: 'Password minimal 8 karakter' }, { status: 400 });
     }
 
-    const user = await prisma.user.findFirst({
-      where: {
-        resetToken: token,
-        resetTokenExpiry: { gt: new Date() },
-      },
-    });
+    const { data: user } = await supabaseAdmin
+      .from('users')
+      .select('id')
+      .eq('reset_token', token)
+      .gt('reset_token_expiry', new Date().toISOString())
+      .single();
 
     if (!user) {
       return NextResponse.json(
@@ -37,23 +31,14 @@ export async function POST(request: Request) {
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    await prisma.user.update({
-      where: { id: user.id },
-      data: {
-        password: hashedPassword,
-        resetToken: null,
-        resetTokenExpiry: null,
-      },
-    });
+    await supabaseAdmin
+      .from('users')
+      .update({ password: hashedPassword, reset_token: null, reset_token_expiry: null })
+      .eq('id', user.id);
 
-    return NextResponse.json({
-      message: 'Password berhasil direset',
-    });
+    return NextResponse.json({ message: 'Password berhasil direset' });
   } catch (error) {
     console.error('POST /api/auth/reset-password error:', error);
-    return NextResponse.json(
-      { error: 'Internal Server Error' },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
   }
 }

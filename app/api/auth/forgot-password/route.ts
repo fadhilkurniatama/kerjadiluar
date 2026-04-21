@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import crypto from 'crypto';
-import { prisma } from '@/lib/prisma';
+import { supabaseAdmin } from '@/lib/supabase';
 
 export async function POST(request: Request) {
   try {
@@ -8,15 +8,14 @@ export async function POST(request: Request) {
     const { email } = body;
 
     if (!email) {
-      return NextResponse.json(
-        { error: 'Email wajib diisi' },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: 'Email wajib diisi' }, { status: 400 });
     }
 
-    const user = await prisma.user.findUnique({
-      where: { email: email.trim().toLowerCase() },
-    });
+    const { data: user } = await supabaseAdmin
+      .from('users')
+      .select('id')
+      .eq('email', email.trim().toLowerCase())
+      .single();
 
     // Always return success to prevent email enumeration
     if (!user) {
@@ -26,12 +25,12 @@ export async function POST(request: Request) {
     }
 
     const resetToken = crypto.randomBytes(32).toString('hex');
-    const resetTokenExpiry = new Date(Date.now() + 60 * 60 * 1000); // 1 hour
+    const resetTokenExpiry = new Date(Date.now() + 60 * 60 * 1000).toISOString();
 
-    await prisma.user.update({
-      where: { id: user.id },
-      data: { resetToken, resetTokenExpiry },
-    });
+    await supabaseAdmin
+      .from('users')
+      .update({ reset_token: resetToken, reset_token_expiry: resetTokenExpiry })
+      .eq('id', user.id);
 
     // TODO: Kirim email dengan link reset password
 
@@ -40,9 +39,6 @@ export async function POST(request: Request) {
     });
   } catch (error) {
     console.error('POST /api/auth/forgot-password error:', error);
-    return NextResponse.json(
-      { error: 'Internal Server Error' },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
   }
 }

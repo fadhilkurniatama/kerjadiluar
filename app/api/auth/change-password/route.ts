@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import bcrypt from 'bcryptjs';
-import { prisma } from '@/lib/prisma';
+import { supabaseAdmin } from '@/lib/supabase';
 import { authOptions } from '../[...nextauth]/options';
 
 export async function PUT(request: Request) {
@@ -23,48 +23,33 @@ export async function PUT(request: Request) {
     }
 
     if (new_password.length < 8) {
-      return NextResponse.json(
-        { error: 'Password baru minimal 8 karakter' },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: 'Password baru minimal 8 karakter' }, { status: 400 });
     }
 
     const userId = (session.user as any).id;
-    const user = await prisma.user.findUnique({
-      where: { id: userId },
-    });
+
+    const { data: user } = await supabaseAdmin
+      .from('users')
+      .select('password')
+      .eq('id', userId)
+      .single();
 
     if (!user) {
-      return NextResponse.json(
-        { error: 'User tidak ditemukan' },
-        { status: 404 }
-      );
+      return NextResponse.json({ error: 'User tidak ditemukan' }, { status: 404 });
     }
 
     const isPasswordValid = await bcrypt.compare(current_password, user.password);
-
     if (!isPasswordValid) {
-      return NextResponse.json(
-        { error: 'Password lama salah' },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: 'Password lama salah' }, { status: 400 });
     }
 
     const hashedPassword = await bcrypt.hash(new_password, 10);
 
-    await prisma.user.update({
-      where: { id: userId },
-      data: { password: hashedPassword },
-    });
+    await supabaseAdmin.from('users').update({ password: hashedPassword }).eq('id', userId);
 
-    return NextResponse.json({
-      message: 'Password berhasil diubah',
-    });
+    return NextResponse.json({ message: 'Password berhasil diubah' });
   } catch (error) {
     console.error('PUT /api/auth/change-password error:', error);
-    return NextResponse.json(
-      { error: 'Internal Server Error' },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
   }
 }

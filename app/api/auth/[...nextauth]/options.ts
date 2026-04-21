@@ -1,7 +1,7 @@
 import { NextAuthOptions } from 'next-auth';
 import CredentialsProvider from 'next-auth/providers/credentials';
 import bcrypt from 'bcryptjs';
-import { prisma } from '@/lib/prisma';
+import { supabaseAdmin } from '@/lib/supabase';
 
 export const authOptions: NextAuthOptions = {
   pages: {
@@ -26,30 +26,33 @@ export const authOptions: NextAuthOptions = {
           throw new Error('Email dan password harus diisi');
         }
 
-        const user = await prisma.user.findUnique({
-          where: { email },
-          select: { id: true, fullName: true, email: true, password: true, role: true },
-        });
+        const { data: user, error } = await supabaseAdmin
+          .from('users')
+          .select('id, full_name, email, password, role')
+          .eq('email', email.toLowerCase())
+          .single();
 
-        if (!user) {
+        if (error || !user) {
           throw new Error('Email atau password salah');
         }
 
         const isPasswordValid = await bcrypt.compare(password, user.password);
-
         if (!isPasswordValid) {
           throw new Error('Email atau password salah');
         }
 
-        const lastStep = await prisma.pipelineHistory.findFirst({
-          where: { userId: user.id, status: 'completed' },
-          orderBy: { step: 'desc' },
-          select: { step: true },
-        });
+        const { data: lastStep } = await supabaseAdmin
+          .from('pipeline_history')
+          .select('step')
+          .eq('user_id', user.id)
+          .eq('status', 'completed')
+          .order('step', { ascending: false })
+          .limit(1)
+          .single();
 
         return {
           id: user.id,
-          name: user.fullName,
+          name: user.full_name,
           email: user.email,
           role: user.role,
           stepSaatIni: lastStep ? lastStep.step + 1 : 1,

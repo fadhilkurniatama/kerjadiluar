@@ -1,11 +1,12 @@
 import { NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
-import { prisma } from '@/lib/prisma';
+import { supabaseAdmin } from '@/lib/supabase';
 import { authOptions } from '../../auth/[...nextauth]/options';
 
 type Params = { params: { id: string } };
 
-// GET /api/users/:id - Get user by ID
+const USER_SELECT = 'id, email, full_name, user_name, gender, phone_number, avatar, role, status, created_at, updated_at';
+
 export async function GET(request: Request, { params }: Params) {
   try {
     const session = await getServerSession(authOptions);
@@ -14,24 +15,13 @@ export async function GET(request: Request, { params }: Params) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const user = await prisma.user.findUnique({
-      where: { id: params.id },
-      select: {
-        id: true,
-        email: true,
-        fullName: true,
-        userName: true,
-        gender: true,
-        phoneNumber: true,
-        avatar: true,
-        role: true,
-        status: true,
-        createdAt: true,
-        updatedAt: true,
-      },
-    });
+    const { data: user, error } = await supabaseAdmin
+      .from('users')
+      .select(USER_SELECT)
+      .eq('id', params.id)
+      .single();
 
-    if (!user) {
+    if (error || !user) {
       return NextResponse.json({ error: 'User tidak ditemukan' }, { status: 404 });
     }
 
@@ -42,7 +32,6 @@ export async function GET(request: Request, { params }: Params) {
   }
 }
 
-// PUT /api/users/:id - Update user
 export async function PUT(request: Request, { params }: Params) {
   try {
     const session = await getServerSession(authOptions);
@@ -54,7 +43,6 @@ export async function PUT(request: Request, { params }: Params) {
     const currentUserId = (session.user as any).id;
     const currentRole = (session.user as any).role;
 
-    // Only allow self-update or admin update
     if (currentUserId !== params.id && !['superadmin', 'admin'].includes(currentRole)) {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
@@ -62,35 +50,26 @@ export async function PUT(request: Request, { params }: Params) {
     const body = await request.json();
     const { fullName, userName, gender, phoneNumber, avatar, role, status } = body;
 
-    const updateData: any = {};
-    if (fullName !== undefined) updateData.fullName = fullName;
-    if (userName !== undefined) updateData.userName = userName;
+    const updateData: Record<string, string | null> = {};
+    if (fullName !== undefined) updateData.full_name = fullName;
+    if (userName !== undefined) updateData.user_name = userName;
     if (gender !== undefined) updateData.gender = gender;
-    if (phoneNumber !== undefined) updateData.phoneNumber = phoneNumber;
+    if (phoneNumber !== undefined) updateData.phone_number = phoneNumber;
     if (avatar !== undefined) updateData.avatar = avatar;
 
-    // Only superadmin can change role and status
     if (currentRole === 'superadmin') {
       if (role !== undefined) updateData.role = role;
       if (status !== undefined) updateData.status = status;
     }
 
-    const user = await prisma.user.update({
-      where: { id: params.id },
-      data: updateData,
-      select: {
-        id: true,
-        email: true,
-        fullName: true,
-        userName: true,
-        gender: true,
-        phoneNumber: true,
-        avatar: true,
-        role: true,
-        status: true,
-        updatedAt: true,
-      },
-    });
+    const { data: user, error } = await supabaseAdmin
+      .from('users')
+      .update(updateData)
+      .eq('id', params.id)
+      .select(USER_SELECT)
+      .single();
+
+    if (error) throw error;
 
     return NextResponse.json({ data: user });
   } catch (error) {
@@ -99,7 +78,6 @@ export async function PUT(request: Request, { params }: Params) {
   }
 }
 
-// DELETE /api/users/:id - Delete user (superadmin only)
 export async function DELETE(request: Request, { params }: Params) {
   try {
     const session = await getServerSession(authOptions);
@@ -113,9 +91,8 @@ export async function DELETE(request: Request, { params }: Params) {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 
-    await prisma.user.delete({
-      where: { id: params.id },
-    });
+    const { error } = await supabaseAdmin.from('users').delete().eq('id', params.id);
+    if (error) throw error;
 
     return NextResponse.json({ message: 'User berhasil dihapus' });
   } catch (error) {

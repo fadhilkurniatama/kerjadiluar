@@ -166,6 +166,8 @@ app.*.symbols
 node_modules
 dist/
 .next/
+.playwright-mcp/
+*.png
 
 # Environment
 .env

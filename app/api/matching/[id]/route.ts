@@ -11,5 +11,5 @@ export async function GET(
     return NextResponse.json({ error: 'Match not found' }, { status: 404 });
   }
 
-  return NextResponse.json(match);
+  return NextResponse.json({ code: 200, status: 'success', data: match });
 }

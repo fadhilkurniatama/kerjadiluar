@@ -27,5 +27,5 @@ export async function GET(request: NextRequest) {
     filtered = filtered.filter((match) => match.country === country);
   }
 
-  return NextResponse.json(filtered);
+  return NextResponse.json({ code: 200, status: 'success', data: filtered });
 }

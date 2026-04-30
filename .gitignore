@@ -181,3 +181,4 @@ package-lock.json
 # Cursor/GitHub instructions (if any)
 .cursor/
 .github/instructions/
+tsconfig.tsbuildinfo

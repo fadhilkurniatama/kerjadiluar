@@ -1,10 +1,11 @@
-// API functions for pembiayaan will be implemented here
+import { api } from '../../config/api/apiConfig';
+
 export const fetchPembiayaanSchemes = async () => {
-    // TODO: Implement API call
-    return [];
+  const { data } = await api.get('/pembiayaan');
+  return data.data ?? [];
 };
 
-export const submitPembiayaanApplication = async (data: any) => {
-    // TODO: Implement API call
-    return { success: true };
+export const submitPembiayaanApplication = async (body: Record<string, unknown>) => {
+  const { data } = await api.post('/pembiayaan', body);
+  return data;
 };

@@ -1,19 +1,19 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
+import { supabaseAdmin } from '@/lib/supabase';
 
-// Stub: GET /api/v1/notifications
-export async function GET() {
-  return NextResponse.json({
-    code: 200,
-    status: 'success',
-    data: [],
-  });
-}
+export async function GET(req: NextRequest) {
+  try {
+    const { searchParams } = req.nextUrl;
+    const user_id = searchParams.get('user_id') ?? '';
 
-// Stub: PUT /api/v1/notifications/mark-all-as-read
-export async function PUT() {
-  return NextResponse.json({
-    code: 200,
-    status: 'success',
-    message: 'All notifications marked as read',
-  });
+    let query = supabaseAdmin.from('notifikasi').select('*');
+    if (user_id) query = query.eq('user_id', user_id);
+    query = query.order('created_at', { ascending: false }).limit(50);
+
+    const { data, error } = await query;
+    if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });
+    return NextResponse.json({ code: 200, status: 'success', data });
+  } catch {
+    return NextResponse.json({ code: 500, status: 'error', message: 'Internal Server Error' }, { status: 500 });
+  }
 }

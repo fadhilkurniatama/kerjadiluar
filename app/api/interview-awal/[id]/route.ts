@@ -1,19 +1,13 @@
-import { NextResponse } from 'next/server';
-import { MOCK_INTERVIEWS } from '@/hooks/interview-awal/constant';
+import { NextRequest, NextResponse } from 'next/server';
+import { supabaseAdmin } from '@/lib/supabase';
 
-export async function GET(_req: Request, { params }: { params: { id: string } }) {
-  const interview = MOCK_INTERVIEWS.find((i) => i.id === params.id) ?? null;
-  if (!interview) {
-    return NextResponse.json({ code: 404, status: 'not_found', data: null }, { status: 404 });
+export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  try {
+    const { id } = await params;
+    const { data, error } = await supabaseAdmin.from('interview').select('*').eq('id', id).single();
+    if (error) return NextResponse.json({ code: 404, status: 'error', message: 'Not found' }, { status: 404 });
+    return NextResponse.json({ code: 200, status: 'success', data });
+  } catch {
+    return NextResponse.json({ code: 500, status: 'error', message: 'Internal Server Error' }, { status: 500 });
   }
-  return NextResponse.json({ code: 200, status: 'success', data: interview });
-}
-
-export async function PUT(_req: Request, { params }: { params: { id: string } }) {
-  const interview = MOCK_INTERVIEWS.find((i) => i.id === params.id);
-  if (!interview) {
-    return NextResponse.json({ code: 404, status: 'not_found', data: null }, { status: 404 });
-  }
-  const updated = { ...interview, status: 'confirmed' as const, confirmedAt: new Date().toISOString() };
-  return NextResponse.json({ code: 200, status: 'success', data: updated });
 }

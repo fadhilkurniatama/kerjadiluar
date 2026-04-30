@@ -2,14 +2,15 @@ import { Metadata } from 'next';
 import { LayoutFooter } from '../../../../components/footer';
 import { BaseLayout } from '../../../../components/layouts/base/section';
 import { PelatihanDaftarModule } from '../../../../modules/pelatihan/daftar/module';
-import { DUMMY_PELATIHAN } from '../../../../hooks/pelatihan/constant';
+import { supabaseAdmin } from '@/lib/supabase';
 
 interface Props {
-    params: { id: string };
+    params: Promise<{ id: string }>;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-    const pelatihan = DUMMY_PELATIHAN.find((p) => p.id === params.id);
+    const { id } = await params;
+    const { data: pelatihan } = await supabaseAdmin.from('pelatihan').select('name, description').eq('id', id).single();
     return {
         title: pelatihan
             ? `Daftar ${pelatihan.name} | Pelatihan KerjaDiluar`
@@ -18,10 +19,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
 }
 
-export default function PelatihanDaftarPage({ params }: Props) {
+export default async function PelatihanDaftarPage({ params }: Props) {
+    const { id } = await params;
     return (
         <BaseLayout title="Pendaftaran Pelatihan">
-            <PelatihanDaftarModule id={params.id} />
+            <PelatihanDaftarModule id={id} />
             <LayoutFooter />
         </BaseLayout>
     );

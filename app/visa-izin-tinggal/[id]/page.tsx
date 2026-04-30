@@ -2,23 +2,22 @@ import { notFound } from 'next/navigation';
 import { BaseLayout } from '../../../components/layouts/base';
 import { LayoutFooter } from '../../../components/footer/footer-layout/footer';
 import { VisaDetailModule } from '../../../modules/visa-izin-tinggal/detail';
-import { VisaData } from '../../../hooks/visa-izin-tinggal/constant';
+import { supabaseAdmin } from '@/lib/supabase';
 
 type PageProps = {
-  params: {
-    id: string;
-  };
+  params: Promise<{ id: string }>;
 };
 
-export default function VisaDetailPage({ params }: PageProps) {
-  const visa = VisaData.find((v) => v.id === parseInt(params.id));
+export default async function VisaDetailPage({ params }: PageProps) {
+  const { id } = await params;
+  const { data: visa } = await supabaseAdmin.from('visa_type').select('*').eq('id', id).single();
 
   if (!visa) {
     notFound();
   }
 
   return (
-    <BaseLayout title={visa.type}>
+    <BaseLayout title={visa.name}>
       <VisaDetailModule visa={visa} />
       <LayoutFooter />
     </BaseLayout>

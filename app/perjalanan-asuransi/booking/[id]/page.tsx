@@ -1,21 +1,20 @@
-import { DUMMY_PERJALANAN_ASURANSI } from '../../../../hooks/perjalanan-asuransi/constant';
 import { BookingPerjalananModule } from '../../../../modules/perjalanan-asuransi/booking/module';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
+import { supabaseAdmin } from '@/lib/supabase';
 
 export const metadata: Metadata = {
   title: 'Booking Perjalanan - Kerjadiluar',
   description: 'Form booking paket perjalanan dan asuransi',
 };
 
-export default function BookingPerjalananPage({
+export default async function BookingPerjalananPage({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
-  const perjalanan = DUMMY_PERJALANAN_ASURANSI.find(
-    (item) => item.id === params.id
-  );
+  const { id } = await params;
+  const { data: perjalanan } = await supabaseAdmin.from('perjalanan').select('*').eq('id', id).single();
 
   if (!perjalanan) {
     notFound();

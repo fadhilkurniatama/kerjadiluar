@@ -1,4 +1,3 @@
-import { DUMMY_PERJALANAN_ASURANSI } from '../../../../hooks/perjalanan-asuransi/constant';
 import { PerjalananAsuransiDetailModule } from '../../../../modules/perjalanan-asuransi/detail';
 import { Metadata } from 'next';
 

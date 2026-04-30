@@ -341,3 +341,137 @@ INSERT INTO pembiayaan_pengajuan (id, user_id, skema_id, amount, status, reviewe
   (gen_random_uuid(), '00000000-0000-0000-0000-000000000002', '80000000-0000-0000-0000-000000000002', 15000000, 'pending',   NULL,      NULL,                              '2026-02-10T09:00:00Z'),
   (gen_random_uuid(), '00000000-0000-0000-0000-000000000001', '80000000-0000-0000-0000-000000000003', 20000000, 'disbursed', 'Admin B', NULL,                              '2025-12-01T10:00:00Z'),
   (gen_random_uuid(), '00000000-0000-0000-0000-000000000003', '80000000-0000-0000-0000-000000000001', 5000000,  'pending',   NULL,      NULL,                              '2026-03-13T08:00:00Z');
+
+-- ────────────────────────────────────────────────────────────
+-- PERJALANAN (from hooks/admin/perjalanan/constant.ts)
+-- ────────────────────────────────────────────────────────────
+INSERT INTO perjalanan (id, user_id, route, airline, departure_date, arrival_date, ticket_number, estimated_cost, status) VALUES
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000001', 'Surabaya (SUB) → Osaka (KIX)',  'ANA',              '2026-03-28T08:00:00Z', '2026-03-28T18:00:00Z', 'NH-789012', 9000000,  'departed'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000002', 'Jakarta (CGK) → Seoul (ICN)',   'Korean Air',       '2026-04-10T14:30:00Z', '2026-04-10T23:00:00Z', 'KE-123456', 7200000,  'booked'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000003', 'Jakarta (CGK) → Tokyo (NRT)',   'Garuda Indonesia', '2026-04-15T10:00:00Z', '2026-04-15T20:00:00Z', NULL,        8500000,  'planned');
+
+-- ────────────────────────────────────────────────────────────
+-- ASURANSI (from hooks/admin/perjalanan/constant.ts)
+-- ────────────────────────────────────────────────────────────
+INSERT INTO asuransi (id, user_id, package_name, provider, coverage, premium_monthly, valid_until, status) VALUES
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000001', 'Premium Protection',              'Prudential',     '["Medical","Accident","Emergency Evacuation","Dental","Vision"]', 750000, '2027-03-28', 'active'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000002', 'Basic Health Coverage',           'AXA Mandiri',    '["Medical","Accident"]',                                         300000, '2027-04-10', 'active'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000003', 'Comprehensive Health Insurance',  'Allianz Global', '["Medical","Accident","Emergency Evacuation","Repatriation"]',    500000, '2027-04-15', 'active');
+
+-- ────────────────────────────────────────────────────────────
+-- PAYMENT HISTORY (from hooks/admin/paket/constant.ts — payment history)
+-- ────────────────────────────────────────────────────────────
+INSERT INTO payment_history (id, user_id, paket_id, amount, payment_method, status, paid_at) VALUES
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000001', '30000000-0000-0000-0000-000000000003', 599000, 'OVO',           'paid', '2025-11-05T09:15:00Z'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000001', '30000000-0000-0000-0000-000000000002', 299000, 'Transfer Bank', 'paid', '2025-09-01T08:00:00Z'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000002', '30000000-0000-0000-0000-000000000002', 299000, 'GoPay',         'paid', '2026-02-15T14:20:00Z'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000003', '30000000-0000-0000-0000-000000000001', 0,      '-',             'paid', '2026-03-13T08:00:00Z');
+
+-- ────────────────────────────────────────────────────────────
+-- REPATRIASI (from hooks/admin/repatriasi/constant.ts)
+-- ────────────────────────────────────────────────────────────
+INSERT INTO repatriasi (id, user_id, country, company, contract_end_date, flight_date, status, checklist) VALUES
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000001', 'jp', 'Fujitsu Ltd',         '2026-05-15', NULL, 'preparing', '["Tiket pulang sudah dipesan","Clearance dari HRD perusahaan","Pengembalian peralatan kerja"]'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000002', 'kr', 'Samsung Electronics', '2026-06-15', NULL, 'preparing', '[]');
+
+-- ────────────────────────────────────────────────────────────
+-- EXIT INTERVIEW (from hooks/repatriasi-user/constant.ts)
+-- No exit interviews yet — test users are still abroad.
+-- Uncomment below to seed a sample:
+-- ────────────────────────────────────────────────────────────
+-- INSERT INTO exit_interview (id, user_id, repatriasi_id, rating, pengalaman, saran, answers, created_at) VALUES
+--   (gen_random_uuid(), '00000000-0000-0000-0000-000000000001', NULL, 4, 'Pengalaman kerja sangat berharga, banyak belajar budaya dan skill baru.', 'Tingkatkan pendampingan di bulan pertama.', '{"q1":"Sangat positif","q2":"Adaptasi budaya","q3":"Ya, cukup baik","q4":"Pendampingan awal","q5":"Ya, pasti"}', '2026-06-01T10:00:00Z');
+
+-- ════════════════════════════════════════════════════════════
+-- PHASE 3: SUPPORT TABLES
+-- ════════════════════════════════════════════════════════════
+
+-- ────────────────────────────────────────────────────────────
+-- NOTIFIKASI (from hooks/notifikasi-user/constant.ts)
+-- ────────────────────────────────────────────────────────────
+INSERT INTO notifikasi (id, user_id, type, title, message, is_read, link, created_at) VALUES
+  -- Budi notifications
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000001', 'success', 'Dokumen Visa Disetujui',        'Visa SSW Anda telah disetujui. Silakan lanjut ke tahap berikutnya.',                       false, '/visa-izin-tinggal',     '2026-04-17T09:00:00Z'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000001', 'success', 'Kontrak Program Aktif',         'Kontrak program Anda dengan Kerjadiluar kini telah aktif.',                                false, '/kontrak',               '2026-04-15T14:30:00Z'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000001', 'info',    'Jadwal Wawancara Dikonfirmasi', 'Wawancara Anda dengan Fujitsu dijadwalkan 22 April 2026 pukul 10.00 WIB.',                 false, '/wawancara-persetujuan', '2026-04-14T08:00:00Z'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000001', 'warning', 'Dokumen Belum Lengkap',         'Mohon lengkapi SKCK dan surat keterangan sehat sebelum 30 April.',                         true,  '/profile',               '2026-04-12T11:00:00Z'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000001', 'success', 'Tes JLPT Lulus!',               'Selamat! Anda lulus JLPT N3 dengan skor 95.',                                              true,  '/tes-sertifikasi',       '2026-04-10T16:00:00Z'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000001', 'info',    'Pelatihan Baru Tersedia',       'Modul "Etika Bisnis Jepang" sudah bisa diakses.',                                          true,  '/pelatihan',             '2026-04-08T09:00:00Z'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000001', 'info',    'Matching Lowongan Ditemukan',   '3 lowongan cocok dengan profil Anda telah ditemukan.',                                     true,  '/matching',              '2026-04-05T10:00:00Z'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000001', 'success', 'Pembayaran Diterima',           'Pembayaran paket Premium sebesar Rp 2.500.000 telah terkonfirmasi.',                       true,  '/pilihan-paket',         '2026-04-01T14:00:00Z'),
+  -- Siti notifications
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000002', 'info',    'Jadwal Interview Awal',         'Interview awal Anda dijadwalkan 20 April 2026.',                                           false, '/interview-awal',        '2026-04-14T10:00:00Z'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000002', 'warning', 'Dokumen Visa Belum Lengkap',    'Mohon lengkapi dokumen visa sebelum 15 Mei.',                                              false, '/visa-izin-tinggal',     '2026-04-10T09:00:00Z'),
+  -- Ahmad notifications
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000003', 'info',    'Selamat Datang!',               'Selamat bergabung di Kerjadiluar. Mulai lengkapi profil Anda.',                             false, '/profile',               '2026-03-13T08:00:00Z'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000003', 'info',    'Pelatihan Tersedia',            'Anda bisa mulai mengikuti pelatihan bahasa Jepang N5.',                                    true,  '/pelatihan',             '2026-03-15T10:00:00Z');
+
+-- ────────────────────────────────────────────────────────────
+-- TIKET SUPPORT (from hooks/admin/customer-care/constant.ts)
+-- ────────────────────────────────────────────────────────────
+INSERT INTO tiket_support (id, user_id, subject, category, message, status, assigned_to, rating, catatan, needs_follow_up, created_at) VALUES
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000001', 'Pertanyaan tentang proses matching',  'matching',   'Halo admin, sudah 2 minggu sejak upload CV tapi belum ada notifikasi matching. Apakah ada masalah dengan CV saya?', 'open',        NULL,      NULL, NULL, false, '2026-04-15T09:00:00Z'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000002', 'Dokumen paspor ditolak',              'dokumen',    'Dokumen paspor saya ditolak tapi tidak ada keterangan alasannya. Mohon bantuannya.',                                 'in_progress', 'Admin A', NULL, NULL, false, '2026-04-14T14:30:00Z'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000001', 'Jadwal wawancara bentrok',            'wawancara',  'Jadwal wawancara saya bertabrakan dengan jam kerja. Bisa dijadwalkan ulang ke sore hari?',                           'resolved',    'Admin B', NULL, NULL, false, '2026-04-12T10:00:00Z'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000003', 'Tidak bisa akses halaman pelatihan',  'pelatihan',  'Setelah login, halaman pelatihan selalu menampilkan error 403. Sudah coba clear cache tapi masih sama.',              'open',        NULL,      NULL, NULL, false, '2026-04-15T11:00:00Z');
+
+-- ────────────────────────────────────────────────────────────
+-- KOMUNITAS POST (from hooks/admin/komunitas/constant.ts — posts)
+-- ────────────────────────────────────────────────────────────
+INSERT INTO komunitas_post (id, komunitas_id, author_id, content, likes_count, comments_count, created_at) VALUES
+  (gen_random_uuid(), 'A0000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000001', 'Halo semua! Baru 2 minggu di Tokyo, ada yang punya rekomendasi restoran halal di daerah Shinjuku?', 24, 12, '2026-04-10T08:30:00Z'),
+  (gen_random_uuid(), 'A0000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000001', 'WASPADA!! Ada oknum yang mengatasnamakan Kerjadiluar minta bayar biaya visa tambahan via transfer pribadi. JANGAN DIBAYAR! Laporkan ke admin.', 89, 15, '2026-04-08T10:00:00Z'),
+  (gen_random_uuid(), 'A0000000-0000-0000-0000-000000000002', '00000000-0000-0000-0000-000000000002', 'Akhirnya dapat apartemen di Mapo-gu! Kalau ada yang butuh info soal cari tempat tinggal di Seoul bisa DM ya.', 31, 8, '2026-04-07T09:00:00Z'),
+  (gen_random_uuid(), 'A0000000-0000-0000-0000-000000000003', '00000000-0000-0000-0000-000000000002', 'Setelah 2 tahun di Korea, sekarang sudah balik ke Indonesia dan buka usaha sendiri pakai tabungan. Makasih Kerjadiluar!', 142, 38, '2026-04-05T11:00:00Z');
+
+-- ────────────────────────────────────────────────────────────
+-- KOMUNITAS MEMBER
+-- ────────────────────────────────────────────────────────────
+INSERT INTO komunitas_member (id, komunitas_id, user_id, joined_at) VALUES
+  (gen_random_uuid(), 'A0000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000001', '2026-01-15T10:00:00Z'),
+  (gen_random_uuid(), 'A0000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000003', '2026-03-15T10:00:00Z'),
+  (gen_random_uuid(), 'A0000000-0000-0000-0000-000000000002', '00000000-0000-0000-0000-000000000002', '2026-02-01T10:00:00Z'),
+  (gen_random_uuid(), 'A0000000-0000-0000-0000-000000000003', '00000000-0000-0000-0000-000000000001', '2026-03-01T10:00:00Z'),
+  (gen_random_uuid(), 'A0000000-0000-0000-0000-000000000003', '00000000-0000-0000-0000-000000000002', '2026-03-01T10:00:00Z')
+ON CONFLICT (komunitas_id, user_id) DO NOTHING;
+
+-- ────────────────────────────────────────────────────────────
+-- AUDIT LOG (from hooks/admin/audit-log/constant.ts)
+-- ────────────────────────────────────────────────────────────
+INSERT INTO audit_log (id, admin_id, admin_name, action, target, detail, created_at) VALUES
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000004', 'Admin Kerjadiluar', 'APPROVE', 'Peserta: Budi Santoso',             'Dokumen paspor disetujui',                     '2026-04-15T09:15:00Z'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000004', 'Admin Kerjadiluar', 'REJECT',  'Matching: m-003',                   'CV ditolak — skor bahasa kurang',              '2026-04-15T09:00:00Z'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000004', 'Admin Kerjadiluar', 'UPDATE',  'Peserta: Siti Rahayu',              'Pipeline step diperbarui ke tahap 6',          '2026-04-14T16:30:00Z'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000004', 'Admin Kerjadiluar', 'CREATE',  'Lowongan: Software Engineer Tokyo', 'Lowongan baru ditambahkan',                    '2026-04-14T14:00:00Z'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000004', 'Admin Kerjadiluar', 'ASSIGN',  'Tiket: t-002',                      'Tiket ditugaskan ke Admin A',                  '2026-04-14T13:45:00Z'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000004', 'Admin Kerjadiluar', 'LOGIN',   'System',                            'Login dari IP 192.168.1.1',                    '2026-04-14T08:00:00Z'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000004', 'Admin Kerjadiluar', 'DELETE',  'Post: post-005',                    'Post spam dihapus dari komunitas',             '2026-04-13T17:00:00Z'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000004', 'Admin Kerjadiluar', 'APPROVE', 'Matching: m-002',                   'Matching disetujui untuk lanjut ke interview', '2026-04-13T15:00:00Z'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000004', 'Admin Kerjadiluar', 'UPDATE',  'Wawancara: w-003',                  'Hasil wawancara diperbarui: Lulus',            '2026-04-13T14:30:00Z'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000004', 'Admin Kerjadiluar', 'CREATE',  'Admin User: Admin C',               'Akun admin baru dibuat dengan role Admin',     '2026-04-13T10:00:00Z'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000004', 'Admin Kerjadiluar', 'UPDATE',  'Pelatihan: Bahasa Jepang N3',       'Kapasitas diperbarui dari 20 ke 30 peserta',   '2026-04-12T11:00:00Z'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000004', 'Admin Kerjadiluar', 'APPROVE', 'Visa: Budi Santoso',                'Pengajuan visa disetujui untuk proses',        '2026-04-12T09:30:00Z'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000004', 'Admin Kerjadiluar', 'UPDATE',  'Pengaturan Sistem',                 'Nama situs diperbarui',                        '2026-04-11T16:00:00Z'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000004', 'Admin Kerjadiluar', 'CREATE',  'Wawancara: Siti Rahayu',            'Wawancara dijadwalkan 20 April 2026',          '2026-04-11T14:00:00Z'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000004', 'Admin Kerjadiluar', 'REJECT',  'Peserta: Ahmad Wijaya',             'Dokumen CV ditolak — format tidak sesuai',     '2026-04-11T11:00:00Z'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000004', 'Admin Kerjadiluar', 'LOGIN',   'System',                            'Login dari IP 10.0.0.5',                       '2026-04-11T08:00:00Z'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000004', 'Admin Kerjadiluar', 'DELETE',  'Lowongan: Cook Tokyo (Closed)',      'Lowongan expired dihapus',                     '2026-04-10T15:00:00Z'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000004', 'Admin Kerjadiluar', 'ASSIGN',  'Tiket: t-006',                      'Tiket ditugaskan ke Admin C',                  '2026-04-10T13:00:00Z'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000004', 'Admin Kerjadiluar', 'UPDATE',  'Repatriasi: Budi Santoso',          'Status diperbarui ke Tiket Diproses',          '2026-04-10T10:00:00Z'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000004', 'Admin Kerjadiluar', 'CREATE',  'Paket: Enterprise Plan',            'Paket harga Enterprise ditambahkan',           '2026-04-09T09:00:00Z');
+
+-- ────────────────────────────────────────────────────────────
+-- SERTIFIKAT (from hooks/sertifikat/constant.ts)
+-- ────────────────────────────────────────────────────────────
+INSERT INTO sertifikat (id, user_id, nama, tipe, issuer, tanggal, download_url) VALUES
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000001', 'Pelatihan Bahasa Jepang N3',       'pelatihan',  'Kerjadiluar Language Center',                        '2026-01-20', '/sertifikat/bahasa-jepang.pdf'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000001', 'Pelatihan Budaya Jepang',          'pelatihan',  'Kerjadiluar',                                        '2026-02-05', '/sertifikat/budaya-jepang.pdf'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000001', 'JLPT N3',                          'tes',        'Japan Foundation',                                    '2026-02-10', '/sertifikat/jlpt-n3.pdf'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000001', 'Tes Kompetensi Teknis Manufaktur', 'tes',        'BNSP',                                               '2026-02-25', '/sertifikat/tes-teknis.pdf'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000001', 'Pembekalan Keberangkatan',         'pembekalan', 'Kerjadiluar',                                        '2026-03-15', '/sertifikat/pembekalan.pdf'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000002', 'TOPIK II Level 4',                 'tes',        'National Institute for International Education',     '2026-03-15', '/sertifikat/topik4-siti.pdf'),
+  (gen_random_uuid(), '00000000-0000-0000-0000-000000000002', 'Pelatihan Bahasa Korea TOPIK 1',   'pelatihan',  'Kerjadiluar Language Center',                        '2026-02-20', '/sertifikat/bahasa-korea.pdf');
+
+-- ════════════════════════════════════════════════════════════
+-- DONE
+-- ════════════════════════════════════════════════════════════

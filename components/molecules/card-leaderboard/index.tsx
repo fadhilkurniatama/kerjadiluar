@@ -21,7 +21,7 @@ export const CardLeaderBoard: FC<Component> = ({
       <div className="justify-center items-center flex-row">
         <span>{no}</span>
         <div className="rounded-full w-8 h-8">
-          <img src={avatar} alt="" />
+          <Image src={avatar} alt="" width={32} height={32} className="rounded-full" />
         </div>
         {hasMySelf ? (
           <div className="flex-col flex justify-center items-center gap-2"></div>

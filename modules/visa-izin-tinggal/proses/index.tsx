@@ -27,8 +27,6 @@ export const ProsesVisaModule: FC = (): ReactElement => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission
-    console.log('Form submitted:', formData);
     setIsSubmitted(true);
 
     // Reset form after 3 seconds

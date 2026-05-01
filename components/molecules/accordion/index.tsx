@@ -22,7 +22,7 @@ export const Accordion: FC<TAccordionProps> = ({
 
   useEffect(() => {
     defaultOpen && setIsOpen(`${idAccordion}`);
-  }, [defaultOpen]);
+  }, [defaultOpen, idAccordion]);
 
   return (
     <div data-accordion="collapse" data-testid="accordion" className="mb-8">

@@ -195,7 +195,7 @@ export const BaseLayout: FC<TBaseLayoutProps> = ({
         },
       },
     ],
-    [router, session]
+    [router]
   );
 
   const _bottom_nav_items = useMemo(

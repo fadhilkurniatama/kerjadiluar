@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { X, Video, Building2 } from 'lucide-react';
 import { TWawancaraForm } from '@/hooks/admin/wawancara/type.d';
-import { MOCK_PARTICIPANTS } from '@/hooks/admin/peserta/constant';
+import { useParticipants } from '@/hooks/admin/peserta/hook';
 
 const DEFAULT_FORM: TWawancaraForm = {
   participantId: '',
@@ -32,17 +32,13 @@ export default function WawancaraForm({
 }: Props) {
   const [form, setForm] = useState<TWawancaraForm>(DEFAULT_FORM);
   const [search, setSearch] = useState('');
+  const { data: participantsData } = useParticipants({ search });
+  const allParticipants = participantsData?.data ?? [];
 
   if (!open) return null;
 
   const set = (key: keyof TWawancaraForm, value: unknown) =>
     setForm((f) => ({ ...f, [key]: value }));
-
-  const filteredParticipants = MOCK_PARTICIPANTS.filter(
-    (p) =>
-      p.name.toLowerCase().includes(search.toLowerCase()) ||
-      p.email.toLowerCase().includes(search.toLowerCase())
-  );
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -85,12 +81,12 @@ export default function WawancaraForm({
             />
             {search && (
               <div className="max-h-40 overflow-y-auto rounded-lg border border-gray-200 bg-white shadow-sm">
-                {filteredParticipants.length === 0 ? (
+                {allParticipants.length === 0 ? (
                   <p className="px-3 py-2 text-sm text-gray-400">
                     Tidak ditemukan
                   </p>
                 ) : (
-                  filteredParticipants.map((p) => (
+                  allParticipants.map((p) => (
                     <button
                       key={p.id}
                       type="button"

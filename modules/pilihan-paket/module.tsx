@@ -4,12 +4,13 @@ import { FC, ReactElement } from 'react';
 import { BaseLayout } from '../../components/layouts/base';
 import { LayoutFooter } from '../../components/footer/footer-layout/footer';
 import { PricingCard, FeatureComparisonTable } from './components';
-import {
-  PaketPricingData,
-  FeatureComparisonData,
-} from '../../hooks/pilihan-paket/constant';
+import { FeatureComparisonData } from '../../hooks/pilihan-paket/constant';
+import { usePilihanPaketList } from '../../hooks/pilihan-paket/hook';
 
 export const PilihPaketModule: FC = (): ReactElement => {
+  const { data: response } = usePilihanPaketList();
+  const paketList = response?.data ?? [];
+
   return (
     <BaseLayout title="Pilihan Paket">
       <section className="relative w-full bg-gradient-to-br from-neutral-900 via-neutral-800 to-red-base overflow-hidden">
@@ -49,7 +50,7 @@ export const PilihPaketModule: FC = (): ReactElement => {
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
-            {PaketPricingData.map((paket) => (
+            {paketList.map((paket) => (
               <PricingCard key={paket.id} {...paket} />
             ))}
           </div>

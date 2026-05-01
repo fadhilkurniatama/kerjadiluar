@@ -6,20 +6,32 @@ export async function GET(req: NextRequest) {
     const { searchParams } = req.nextUrl;
     const search = searchParams.get('search') ?? '';
     const status = searchParams.get('status') ?? '';
-    const country = searchParams.get('country') ?? '';
     const page = parseInt(searchParams.get('page') ?? '1');
     const limit = parseInt(searchParams.get('limit') ?? '20');
     const offset = (page - 1) * limit;
 
     let query = supabaseAdmin.from('tes_sertifikasi').select('*', { count: 'exact' });
-    if (search) query = query.or(`nama.ilike.%${search}%,deskripsi.ilike.%${search}%`);
+    if (search) query = query.or(`name.ilike.%${search}%`);
     if (status) query = query.eq('status', status);
-    if (country) query = query.eq('negara', country);
     query = query.range(offset, offset + limit - 1).order('created_at', { ascending: false });
 
     const { data, count, error } = await query;
     if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });
-    return NextResponse.json({ code: 200, status: 'success', data, meta: { total: count ?? 0, page, limit, totalPages: Math.ceil((count ?? 0) / limit) } });
+
+    const mapped = (data ?? []).map((row: any) => ({
+      id: row.id,
+      name: row.name,
+      description: '',
+      type: row.type,
+      level: row.level ?? '',
+      duration: row.duration ? `${row.duration} menit` : '',
+      passing_score: row.passing_score ?? 70,
+      fee: row.is_free ? 'Gratis' : `Rp ${(row.price ?? 0).toLocaleString('id-ID')}`,
+      next_schedule: row.schedule ?? '',
+      is_required: row.is_required ?? false,
+    }));
+
+    return NextResponse.json({ code: 200, status: 'success', data: mapped, meta: { total: count ?? 0, page, limit, totalPages: Math.ceil((count ?? 0) / limit) } });
   } catch {
     return NextResponse.json({ code: 500, status: 'error', message: 'Internal Server Error' }, { status: 500 });
   }

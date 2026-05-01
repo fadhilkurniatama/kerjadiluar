@@ -1,11 +1,14 @@
 'use client';
 
 import { FC, ReactElement } from 'react';
-import { SOLUSI_LENGKAP_DATA } from '../../hooks/solusi-lengkap/constant';
+import { useSolusiLengkapList } from '../../hooks/solusi-lengkap/hook';
 import { SolutionCard } from './components';
 import { BaseLayout } from '../../components';
 
 export const SolusiLengkapModule: FC = (): ReactElement => {
+  const { data: response } = useSolusiLengkapList();
+  const solusiList = response?.data ?? [];
+
   return (
     <BaseLayout>
       <div className="bg-pink-100 dark:bg-neutral-900">
@@ -194,7 +197,7 @@ export const SolusiLengkapModule: FC = (): ReactElement => {
 
             {/* Cards Section */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 xl:gap-10">
-              {SOLUSI_LENGKAP_DATA.map((item, index) => (
+              {solusiList.map((item, index) => (
                 <SolutionCard key={index} {...item} />
               ))}
             </div>

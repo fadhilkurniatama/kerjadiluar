@@ -1,22 +1,23 @@
 'use client';
 
-import { FC, ReactElement, useState } from 'react';
+import { FC, ReactElement, useState, useMemo } from 'react';
 import { BaseLayout } from '../../components/layouts/base';
 import { LayoutFooter } from '../../components/footer/footer-layout/footer';
 import { VisaCard } from './components';
-import { VisaData } from '../../hooks/visa-izin-tinggal/constant';
+import { useVisaIzinTinggalList } from '../../hooks/visa-izin-tinggal/hook';
 
 export const VisaIzinTinggalModule: FC = (): ReactElement => {
   const [filterCountry, setFilterCountry] = useState<string>('Semua');
   const [filterStatus, setFilterStatus] = useState<string>('Semua');
 
-  const countries = ['Semua', 'Jepang', 'Korea Selatan'];
+  const { data: response, isLoading } = useVisaIzinTinggalList();
+  const visaList = response?.data ?? [];
+
+  const countries = useMemo(() => ['Semua', ...Array.from(new Set(visaList.map((item) => item.country)))], [visaList]);
   const statuses = ['Semua', 'Tersedia', 'Tidak Tersedia'];
 
-  // Filter data
-  const filteredData = VisaData.filter((item) => {
-    const countryMatch =
-      filterCountry === 'Semua' || item.country === filterCountry;
+  const filteredData = visaList.filter((item) => {
+    const countryMatch = filterCountry === 'Semua' || item.country === filterCountry;
     const statusMatch =
       filterStatus === 'Semua' ||
       (filterStatus === 'Tersedia' && item.status === 'available') ||

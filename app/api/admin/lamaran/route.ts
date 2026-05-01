@@ -9,7 +9,7 @@ export async function GET(req: NextRequest) {
     const limit = parseInt(searchParams.get('limit') ?? '20');
     const offset = (page - 1) * limit;
 
-    let query = supabaseAdmin.from('lamaran').select('*, lowongan(judul, perusahaan), users(full_name, email)', { count: 'exact' });
+    let query = supabaseAdmin.from('lamaran').select('*, lowongan(title, company), users(full_name, email)', { count: 'exact' });
     if (status) query = query.eq('status', status);
     query = query.range(offset, offset + limit - 1).order('created_at', { ascending: false });
 

@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { User, Mail, Phone, GraduationCap, Briefcase, FileText, Upload, CheckCircle, DollarSign, Calendar, MapPin } from 'lucide-react';
-import { DUMMY_PEMBIAYAAN } from '../../../hooks/pembiayaan/constant';
+import { usePembiayaan } from '../../../hooks/pembiayaan/hook';
 
 interface Props {
     schemeId: string;
@@ -10,7 +10,8 @@ interface Props {
 
 export const PembiayaanAjukanModule: React.FC<Props> = ({ schemeId }) => {
     const router = useRouter();
-    const scheme = DUMMY_PEMBIAYAAN.find((s) => s.id === schemeId);
+    const { schemes } = usePembiayaan();
+    const scheme = schemes.find((s) => s.id === schemeId);
     
     const [formData, setFormData] = useState({
         namaLengkap: '',
@@ -107,10 +108,10 @@ export const PembiayaanAjukanModule: React.FC<Props> = ({ schemeId }) => {
                         </div>
                         
                         <h1 className="text-4xl md:text-5xl font-black text-white mb-4 drop-shadow-lg">
-                            Ajukan {scheme.name}
+                            Ajukan {scheme.nama}
                         </h1>
                         <p className="text-white/90 text-lg max-w-2xl mx-auto">
-                            {scheme.description}
+                            {scheme.deskripsi}
                         </p>
                     </div>
                 </div>
@@ -337,7 +338,7 @@ export const PembiayaanAjukanModule: React.FC<Props> = ({ schemeId }) => {
                                         className="w-full px-5 py-4 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-red-200 focus:border-red-500 transition-all text-gray-900 font-medium placeholder:text-gray-400"
                                         placeholder="Contoh: Rp 10.000.000"
                                     />
-                                    <p className="text-xs text-gray-500 mt-2">Range: {scheme.minAmount} - {scheme.maxAmount}</p>
+                                    <p className="text-xs text-gray-500 mt-2">Range: {`Rp 0`} - {`Rp ${scheme.max_pinjaman.toLocaleString("id-ID")}`}</p>
                                 </div>
 
                                 {/* Tujuan Pengajuan */}

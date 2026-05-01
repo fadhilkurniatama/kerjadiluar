@@ -1,8 +1,8 @@
 'use client';
-import React, { useState } from 'react';
+import React from 'react';
 import { useRouter } from 'next/navigation';
 import { Wallet, TrendingUp, Shield, Users } from 'lucide-react';
-import { DUMMY_PEMBIAYAAN } from '../../hooks/pembiayaan/constant';
+import { usePembiayaan } from '../../hooks/pembiayaan/hook';
 import { PembiayaanCard, FAQAccordion, CTAKonsultasi } from './components';
 
 const STATS = [
@@ -14,9 +14,9 @@ const STATS = [
 
 export const PembiayaanModule = () => {
     const router = useRouter();
+    const { schemes, loading } = usePembiayaan();
 
     const handleApply = (schemeId: string) => {
-        // Navigate to application form
         router.push(`/pembiayaan/${schemeId}/ajukan`);
     };
 
@@ -83,7 +83,11 @@ export const PembiayaanModule = () => {
 
                 {/* Cards Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {DUMMY_PEMBIAYAAN.map((scheme) => (
+                    {loading ? (
+                        Array.from({ length: 3 }).map((_, i) => (
+                            <div key={i} className="bg-white rounded-2xl h-64 animate-pulse border-2 border-gray-100" />
+                        ))
+                    ) : schemes.map((scheme) => (
                         <PembiayaanCard
                             key={scheme.id}
                             scheme={scheme}

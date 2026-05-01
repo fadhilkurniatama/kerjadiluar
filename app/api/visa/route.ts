@@ -10,9 +10,9 @@ export async function GET(req: NextRequest) {
     const limit = parseInt(searchParams.get('limit') ?? '20');
     const offset = (page - 1) * limit;
 
-    let query = supabaseAdmin.from('tipe_visa').select('*', { count: 'exact' });
-    if (search) query = query.ilike('nama', `%${search}%`);
-    if (negara) query = query.eq('negara', negara);
+    let query = supabaseAdmin.from('visa_type').select('*', { count: 'exact' });
+    if (search) query = query.ilike('name', `%${search}%`);
+    if (negara) query = query.eq('country', negara);
     query = query.range(offset, offset + limit - 1).order('created_at', { ascending: false });
 
     const { data, count, error } = await query;

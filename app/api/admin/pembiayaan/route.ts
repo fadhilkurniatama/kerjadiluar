@@ -10,8 +10,8 @@ export async function GET(req: NextRequest) {
     const limit = parseInt(searchParams.get('limit') ?? '20');
     const offset = (page - 1) * limit;
 
-    let query = supabaseAdmin.from('pengajuan_pembiayaan').select('*, skema_pembiayaan(nama, tipe)', { count: 'exact' });
-    if (search) query = query.or(`tujuan_penggunaan.ilike.%${search}%,catatan_admin.ilike.%${search}%`);
+    let query = supabaseAdmin.from('pembiayaan_pengajuan').select('*, pembiayaan_skema(name, type)', { count: 'exact' });
+    if (search) query = query.or(`notes.ilike.%${search}%`);
     if (status) query = query.eq('status', status);
     query = query.range(offset, offset + limit - 1).order('created_at', { ascending: false });
 
@@ -26,7 +26,7 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { data, error } = await supabaseAdmin.from('pengajuan_pembiayaan').insert(body).select().single();
+    const { data, error } = await supabaseAdmin.from('pembiayaan_pengajuan').insert(body).select().single();
     if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });
     return NextResponse.json({ code: 201, status: 'success', data }, { status: 201 });
   } catch {

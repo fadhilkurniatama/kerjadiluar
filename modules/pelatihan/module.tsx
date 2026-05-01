@@ -1,6 +1,6 @@
 'use client';
 import React, { useState } from 'react';
-import { DUMMY_PELATIHAN } from '../../hooks/pelatihan/constant';
+import { usePelatihanList } from '../../hooks/pelatihan/hook';
 import { PelatihanCard, EmptyState, PelatihanCardSkeleton } from './components';
 import { Search, Globe, Languages, Settings, Users, BookOpen, Award, Star, GraduationCap } from 'lucide-react';
 
@@ -23,19 +23,19 @@ export const PelatihanModule = () => {
     const [activeCategory, setActiveCategory] = useState<string>('semua');
     const [showFreeOnly, setShowFreeOnly] = useState<boolean>(false);
 
-    const filteredPelatihan = DUMMY_PELATIHAN.filter((pelatihan) => {
-        // Filter by search query
-        const matchSearch = searchQuery === '' || 
-            pelatihan.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            pelatihan.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            pelatihan.instructor.toLowerCase().includes(searchQuery.toLowerCase());
-        
-        // Filter by category
-        const matchCategory = activeCategory === 'semua' || pelatihan.category === activeCategory;
-        
-        // Filter by free
-        const matchFree = !showFreeOnly || pelatihan.isFree;
-        
+    const { data: pelatihanResponse, isLoading } = usePelatihanList();
+    const allPelatihan = pelatihanResponse?.data ?? [];
+
+    const filteredPelatihan = allPelatihan.filter((pelatihan) => {
+        const matchSearch = searchQuery === '' ||
+            pelatihan.judul.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            pelatihan.deskripsi.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            pelatihan.instruktur.toLowerCase().includes(searchQuery.toLowerCase());
+
+        const matchCategory = activeCategory === 'semua' || pelatihan.kategori?.toLowerCase() === activeCategory;
+
+        const matchFree = !showFreeOnly || pelatihan.is_free;
+
         return matchSearch && matchCategory && matchFree;
     });
 
@@ -176,11 +176,11 @@ export const PelatihanModule = () => {
           ════════════════════════════════════ */}
             <div className="container mx-auto px-4 py-6 max-w-7xl">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                    {filteredPelatihan.length === 0 ? (
-                        // Show empty state when no results
+                    {isLoading ? (
+                        Array.from({ length: 4 }).map((_, i) => <PelatihanCardSkeleton key={i} />)
+                    ) : filteredPelatihan.length === 0 ? (
                         <EmptyState onReset={handleResetFilters} />
                     ) : (
-                        // Show actual pelatihan cards
                         filteredPelatihan.map((pelatihan) => (
                             <PelatihanCard key={pelatihan.id} pelatihan={pelatihan} />
                         ))

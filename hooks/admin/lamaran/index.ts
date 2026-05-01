@@ -6,4 +6,3 @@ export type {
 } from './type';
 export * from './hook';
 export * from './request';
-export * from './constant';

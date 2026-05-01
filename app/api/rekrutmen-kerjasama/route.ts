@@ -11,10 +11,10 @@ export async function GET(req: NextRequest) {
     const limit = parseInt(searchParams.get('limit') ?? '20');
     const offset = (page - 1) * limit;
 
-    let query = supabaseAdmin.from('rekrutmen_kerjasama').select('*', { count: 'exact' });
-    if (search) query = query.or(`nama_program.ilike.%${search}%,perusahaan.ilike.%${search}%`);
+    let query = supabaseAdmin.from('rekrutmen').select('*', { count: 'exact' });
+    if (search) query = query.or(`name.ilike.%${search}%`);
     if (status) query = query.eq('status', status);
-    if (country) query = query.eq('negara', country);
+    if (country) query = query.eq('country', country);
     query = query.range(offset, offset + limit - 1).order('created_at', { ascending: false });
 
     const { data, count, error } = await query;

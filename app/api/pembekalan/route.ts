@@ -12,7 +12,7 @@ export async function GET(req: NextRequest) {
     const offset = (page - 1) * limit;
 
     let query = supabaseAdmin.from('pembekalan').select('*', { count: 'exact' });
-    if (search) query = query.or(`name.ilike.%${search}%,description.ilike.%${search}%`);
+    if (search) query = query.or(`title.ilike.%${search}%,description.ilike.%${search}%`);
     if (status) query = query.eq('status', status);
     if (country) query = query.eq('country', country);
     query = query.range(offset, offset + limit - 1).order('created_at', { ascending: false });

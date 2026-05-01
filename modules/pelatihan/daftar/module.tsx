@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { User, Mail, Phone, GraduationCap, Clock, MessageSquare, CheckCircle, Settings, Target, Star, Globe, Briefcase } from 'lucide-react';
-import { DUMMY_PELATIHAN } from '../../../hooks/pelatihan/constant';
+import { usePelatihanDetail } from '../../../hooks/pelatihan/hook';
 
 interface Props {
     id: string;
@@ -10,7 +10,8 @@ interface Props {
 
 export const PelatihanDaftarModule: React.FC<Props> = ({ id }) => {
     const router = useRouter();
-    const pelatihan = DUMMY_PELATIHAN.find((p) => p.id === id);
+    const { data: response, isLoading } = usePelatihanDetail(id);
+    const pelatihan = response?.data;
     
     const [formData, setFormData] = useState({
         namaLengkap: '',
@@ -43,7 +44,7 @@ export const PelatihanDaftarModule: React.FC<Props> = ({ id }) => {
     }
 
     // Check if pelatihan is full
-    const isFull = pelatihan.enrolled >= pelatihan.capacity;
+    const isFull = 0 >= pelatihan.kapasitas;
     
     if (isFull) {
         return (
@@ -56,7 +57,7 @@ export const PelatihanDaftarModule: React.FC<Props> = ({ id }) => {
                     </div>
                     <h2 className="text-2xl font-bold text-gray-900 mb-3">Pelatihan Sudah Penuh</h2>
                     <p className="text-gray-600 mb-8">
-                        Maaf, pelatihan <strong>{pelatihan.name}</strong> sudah mencapai kapasitas maksimal.
+                        Maaf, pelatihan <strong>{pelatihan.judul}</strong> sudah mencapai kapasitas maksimal.
                     </p>
                     <button
                         onClick={() => router.push('/pelatihan')}
@@ -127,17 +128,17 @@ export const PelatihanDaftarModule: React.FC<Props> = ({ id }) => {
                             Tingkatkan Skill Anda!
                         </h1>
                         <div className="max-w-2xl mx-auto">
-                            <p className="text-2xl font-bold text-white/95 mb-2">{pelatihan.name}</p>
-                            <p className="text-white/80 text-lg mb-4">{pelatihan.description}</p>
+                            <p className="text-2xl font-bold text-white/95 mb-2">{pelatihan.judul}</p>
+                            <p className="text-white/80 text-lg mb-4">{pelatihan.deskripsi}</p>
                             <div className="flex items-center justify-center gap-4 text-white/90 text-sm">
                                 <span className="flex items-center gap-1">
                                     <Clock className="w-4 h-4" />
-                                    {pelatihan.duration}
+                                    {pelatihan.durasi}
                                 </span>
                                 <span>•</span>
                                 <span className="flex items-center gap-1">
                                     <User className="w-4 h-4" />
-                                    {pelatihan.instructor}
+                                    {pelatihan.instruktur}
                                 </span>
                             </div>
                         </div>
@@ -447,7 +448,7 @@ export const PelatihanDaftarModule: React.FC<Props> = ({ id }) => {
                                 </li>
                                 <li className="flex items-start gap-2">
                                     <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
-                                    <span>Sisa kuota: <strong>{pelatihan.capacity - pelatihan.enrolled} dari {pelatihan.capacity} peserta</strong></span>
+                                    <span>Sisa kuota: <strong>{pelatihan.kapasitas - 0} dari {pelatihan.kapasitas} peserta</strong></span>
                                 </li>
                             </ul>
                         </div>

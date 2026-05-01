@@ -3,8 +3,7 @@
 import { useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { TesSertifikasiHeroSection } from './components';
-import { useTesSertifikasiList } from '../../hooks/tes-sertifikasi/hook';
-import { MOCK_TES_HASIL, MOCK_SERTIFIKAT_TES } from '@/hooks/tes-sertifikasi/constant';
+import { useTesSertifikasiList, useTesHasilList } from '../../hooks/tes-sertifikasi/hook';
 import TesList from './components/tes-list';
 import TesHasil from './components/tes-hasil';
 import SertifikatCard from './components/sertifikat-card';
@@ -22,7 +21,11 @@ export default function TesSertifikasiModule() {
   const [tab, setTab] = useState<Tab>('tersedia');
   const { data, isLoading } = useTesSertifikasiList();
   const { data: session } = useSession();
+  const userId = (session?.user as any)?.id ?? '';
   const currentStep = (session?.user as any)?.stepSaatIni ?? 1;
+  const { data: hasilResponse, isLoading: hasilLoading } = useTesHasilList(userId);
+  const hasilItems = hasilResponse?.data ?? [];
+  const sertifikatItems = hasilItems.filter((h: any) => h.status === 'lulus' && h.sertifikatUrl);
 
   if (currentStep < 6) {
     return <PipelineGateCard requiredStep={6} currentStep={currentStep} />;
@@ -53,13 +56,28 @@ export default function TesSertifikasiModule() {
       )}
 
       {!isLoading && tab === 'tersedia' && data?.data && <TesList items={data.data} />}
-      {tab === 'hasil' && <TesHasil items={MOCK_TES_HASIL} />}
+      {tab === 'hasil' && (
+        hasilLoading
+          ? <div className="h-32 rounded-xl bg-gray-200 animate-pulse" />
+          : <TesHasil items={hasilItems} />
+      )}
       {tab === 'sertifikat' && (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {MOCK_SERTIFIKAT_TES.length === 0 ? (
+          {sertifikatItems.length === 0 ? (
             <p className="col-span-full py-10 text-center text-sm text-gray-400">Belum ada sertifikat.</p>
           ) : (
-            MOCK_SERTIFIKAT_TES.map((s) => <SertifikatCard key={s.id} item={s} />)
+            sertifikatItems.map((h: any) => (
+              <SertifikatCard
+                key={h.id}
+                item={{
+                  id: h.id,
+                  tesName: h.tesName,
+                  issuer: 'Kerjadiluar',
+                  tanggal: h.tanggal,
+                  downloadUrl: h.sertifikatUrl,
+                }}
+              />
+            ))
           )}
         </div>
       )}

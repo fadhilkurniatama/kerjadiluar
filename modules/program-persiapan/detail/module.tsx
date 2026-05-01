@@ -74,7 +74,11 @@ export const ProgramPersiapanDetailModule: React.FC<DetailModuleProps> = ({ id }
         );
     }
 
-    const cfg = categoryConfig[program.category] ?? categoryConfig['bahasa'];
+const silabus: Array<{ week: number; title: string; desc: string }> =
+  Array.isArray((program as any).silabus) && (program as any).silabus.length > 0
+    ? (program as any).silabus
+    : SILABUS_DUMMY;
+  const cfg = categoryConfig[program.category] ?? categoryConfig['bahasa'];
 
     return (
         <div className="min-h-screen bg-gray-50">
@@ -226,13 +230,13 @@ export const ProgramPersiapanDetailModule: React.FC<DetailModuleProps> = ({ id }
                                 Silabus Program
                             </h2>
                             <div className="flex flex-col gap-4">
-                                {SILABUS_DUMMY.map((item, i) => (
+                                {silabus.map((item, i) => (
                                     <div key={i} className="flex gap-4">
                                         <div className="flex flex-col items-center">
                                             <div className={`w-9 h-9 rounded-full flex items-center justify-center text-white text-xs font-black flex-shrink-0 bg-gradient-to-br ${cfg.bg}`}>
                                                 {item.week}
                                             </div>
-                                            {i < SILABUS_DUMMY.length - 1 && <div className="w-px flex-grow bg-gray-200 my-1" />}
+                                            {i < silabus.length - 1 && <div className="w-px flex-grow bg-gray-200 my-1" />}
                                         </div>
                                         <div className="pb-4">
                                             <p className="font-semibold text-gray-800 text-sm">{item.title}</p>

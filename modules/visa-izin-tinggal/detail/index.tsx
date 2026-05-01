@@ -9,10 +9,10 @@ import {
   FileText,
   ArrowLeft,
 } from 'lucide-react';
-import { TVisaItem } from '../../../hooks/visa-izin-tinggal/constant';
+import { TVisaIzinTinggalItem } from '../../../hooks/visa-izin-tinggal/type.d';
 
 type VisaDetailProps = {
-  visa: TVisaItem;
+  visa: TVisaIzinTinggalItem;
 };
 
 export const VisaDetailModule: FC<VisaDetailProps> = ({
@@ -44,7 +44,7 @@ export const VisaDetailModule: FC<VisaDetailProps> = ({
               Visa & Izin Tinggal
             </Link>
             <ChevronRight className="w-4 h-4 text-neutral-400" />
-            <span className="text-neutral-900 font-semibold">{visa.type}</span>
+            <span className="text-neutral-900 font-semibold">{visa.visa_type}</span>
           </div>
         </div>
       </section>
@@ -55,11 +55,10 @@ export const VisaDetailModule: FC<VisaDetailProps> = ({
           <div className="flex items-start justify-between gap-4 flex-wrap">
             <div>
               <h1 className="text-white text-3xl md:text-4xl font-extrabold mb-3">
-                {visa.type}
+                {visa.visa_type}
               </h1>
               <div className="flex items-center gap-3 flex-wrap">
                 <span className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-white text-[13px] font-bold px-4 py-2 rounded-full border border-white/20">
-                  <span className="text-xl">{visa.countryFlag}</span>
                   {visa.country}
                 </span>
                 <span
@@ -77,7 +76,6 @@ export const VisaDetailModule: FC<VisaDetailProps> = ({
       <section className="w-full py-8 px-6 bg-white border-b border-neutral-200">
         <div className="max-w-[1200px] mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Processing Time Card */}
             <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 border-2 border-blue-200">
               <div className="flex items-center gap-3 mb-2">
                 <div className="bg-blue-500 text-white p-2 rounded-lg">
@@ -88,11 +86,10 @@ export const VisaDetailModule: FC<VisaDetailProps> = ({
                 </h3>
               </div>
               <p className="text-neutral-900 text-2xl font-extrabold">
-                {visa.processingTime}
+                {visa.processing_time}
               </p>
             </div>
 
-            {/* Cost Card */}
             <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-6 border-2 border-green-200">
               <div className="flex items-center gap-3 mb-2">
                 <div className="bg-green-500 text-white p-2 rounded-lg">
@@ -103,11 +100,10 @@ export const VisaDetailModule: FC<VisaDetailProps> = ({
                 </h3>
               </div>
               <p className="text-neutral-900 text-2xl font-extrabold">
-                {visa.cost}
+                {visa.fee}
               </p>
             </div>
 
-            {/* Status Card */}
             <div
               className={`rounded-xl p-6 border-2 ${
                 visa.status === 'available'
@@ -143,10 +139,7 @@ export const VisaDetailModule: FC<VisaDetailProps> = ({
               <FileText className="w-6 h-6 text-red-base" />
               Tentang Visa Ini
             </h2>
-            <p className="text-neutral-700 text-[15px] leading-relaxed mb-4">
-              {visa.detailedDescription}
-            </p>
-            <p className="text-neutral-600 text-[14px] leading-relaxed">
+            <p className="text-neutral-700 text-[15px] leading-relaxed">
               {visa.description}
             </p>
           </div>
@@ -168,9 +161,7 @@ export const VisaDetailModule: FC<VisaDetailProps> = ({
                     {idx + 1}
                   </div>
                   <div className="flex-1 pt-1">
-                    <p className="text-neutral-900 text-[15px] font-semibold">
-                      {doc}
-                    </p>
+                    <p className="text-neutral-900 text-[15px] font-semibold">{doc}</p>
                   </div>
                   <FileText className="w-5 h-5 text-neutral-400 shrink-0 mt-1" />
                 </li>

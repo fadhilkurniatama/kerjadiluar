@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { CheckCircle, Mail, Phone, FileText, Clock, Lightbulb, MessageCircle, Copy, Star, Sparkles, PartyPopper, Zap } from 'lucide-react';
-import { DUMMY_PEMBIAYAAN } from '../../../../hooks/pembiayaan/constant';
+import { usePembiayaan } from '../../../../hooks/pembiayaan/hook';
 
 interface Props {
     schemeId: string;
@@ -11,7 +11,8 @@ interface Props {
 
 export const PembiayaanAjukanSuksesModule: React.FC<Props> = ({ schemeId }) => {
     const router = useRouter();
-    const scheme = DUMMY_PEMBIAYAAN.find((s) => s.id === schemeId);
+    const { schemes } = usePembiayaan();
+    const scheme = schemes.find((s) => s.id === schemeId);
     const [countdown, setCountdown] = useState(20);
     const [copied, setCopied] = useState(false);
 
@@ -77,7 +78,7 @@ export const PembiayaanAjukanSuksesModule: React.FC<Props> = ({ schemeId }) => {
                         Pengajuan pembiayaan Anda telah berhasil dikirim
                     </p>
                     <p className="text-xl md:text-2xl font-bold text-red-600 mt-2 drop-shadow-sm">
-                        {scheme.name}
+                        {scheme.nama}
                     </p>
                 </div>
 
@@ -112,7 +113,7 @@ export const PembiayaanAjukanSuksesModule: React.FC<Props> = ({ schemeId }) => {
                                     <CheckCircle className="w-5 h-5 text-red-600 mt-0.5" />
                                     <div>
                                         <p className="text-gray-500 text-xs">Skema Pembiayaan</p>
-                                        <p className="font-bold text-gray-900">{scheme.name}</p>
+                                        <p className="font-bold text-gray-900">{scheme.nama}</p>
                                     </div>
                                 </div>
                                 <div className="flex items-start gap-3">

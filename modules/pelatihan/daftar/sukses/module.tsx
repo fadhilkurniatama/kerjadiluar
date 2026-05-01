@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { CheckCircle, Mail, Phone, BookOpen, Rocket, Lightbulb, MessageCircle, Copy, Star, Sparkles, PartyPopper, Zap, Calendar, User } from 'lucide-react';
-import { DUMMY_PELATIHAN } from '../../../../hooks/pelatihan/constant';
+import { usePelatihanDetail } from '../../../../hooks/pelatihan/hook';
 
 interface Props {
     id: string;
@@ -11,7 +11,8 @@ interface Props {
 
 export const PelatihanDaftarSuksesModule: React.FC<Props> = ({ id }) => {
     const router = useRouter();
-    const pelatihan = DUMMY_PELATIHAN.find((p) => p.id === id);
+    const { data: response } = usePelatihanDetail(id);
+    const pelatihan = response?.data;
     const [countdown, setCountdown] = useState(20);
     const [copied, setCopied] = useState(false);
 
@@ -87,7 +88,7 @@ export const PelatihanDaftarSuksesModule: React.FC<Props> = ({ id }) => {
                         Selamat! Anda telah berhasil mendaftar pelatihan
                     </p>
                     <p className="text-xl md:text-2xl font-bold text-red-600 mt-2 drop-shadow-sm">
-                        {pelatihan.name}
+                        {pelatihan.judul}
                     </p>
                 </div>
 
@@ -123,14 +124,14 @@ export const PelatihanDaftarSuksesModule: React.FC<Props> = ({ id }) => {
                                     <Calendar className="w-5 h-5 text-red-600 mt-0.5" />
                                     <div>
                                         <p className="text-gray-500 text-xs">Jadwal</p>
-                                        <p className="font-bold text-gray-900">{pelatihan.schedule}</p>
+                                        <p className="font-bold text-gray-900">{pelatihan.jadwal ? new Date(pelatihan.jadwal).toLocaleDateString('id-ID') : 'Segera'}</p>
                                     </div>
                                 </div>
                                 <div className="flex items-start gap-3">
                                     <User className="w-5 h-5 text-red-600 mt-0.5" />
                                     <div>
                                         <p className="text-gray-500 text-xs">Instruktur</p>
-                                        <p className="font-bold text-gray-900">{pelatihan.instructor}</p>
+                                        <p className="font-bold text-gray-900">{pelatihan.instruktur}</p>
                                     </div>
                                 </div>
                             </div>

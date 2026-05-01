@@ -10,8 +10,8 @@ export async function GET(req: NextRequest) {
     const limit = parseInt(searchParams.get('limit') ?? '20');
     const offset = (page - 1) * limit;
 
-    let query = supabaseAdmin.from('tiket_perjalanan').select('*', { count: 'exact' });
-    if (search) query = query.or(`rute.ilike.%${search}%,maskapai.ilike.%${search}%`);
+    let query = supabaseAdmin.from('perjalanan').select('*', { count: 'exact' });
+    if (search) query = query.or(`route.ilike.%${search}%,airline.ilike.%${search}%`);
     if (status) query = query.eq('status', status);
     query = query.range(offset, offset + limit - 1).order('created_at', { ascending: false });
 
@@ -26,7 +26,7 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { data, error } = await supabaseAdmin.from('tiket_perjalanan').insert(body).select().single();
+    const { data, error } = await supabaseAdmin.from('perjalanan').insert(body).select().single();
     if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });
     return NextResponse.json({ code: 201, status: 'success', data }, { status: 201 });
   } catch {

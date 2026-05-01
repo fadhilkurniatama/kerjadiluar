@@ -6,16 +6,16 @@ export async function GET(req: NextRequest) {
     const { searchParams } = req.nextUrl;
     const search = searchParams.get('search') ?? '';
     const country = searchParams.get('negara') ?? searchParams.get('country') ?? '';
-    const type = searchParams.get('tipe_kontrak') ?? searchParams.get('type') ?? '';
+    const type = searchParams.get('type') ?? '';
     const status = searchParams.get('status') ?? '';
     const page = parseInt(searchParams.get('page') ?? '1');
     const limit = parseInt(searchParams.get('limit') ?? '20');
     const offset = (page - 1) * limit;
 
     let query = supabaseAdmin.from('lowongan').select('*', { count: 'exact' });
-    if (search) query = query.or(`judul.ilike.%${search}%,perusahaan.ilike.%${search}%`);
-    if (country) query = query.eq('negara', country);
-    if (type) query = query.eq('tipe_kontrak', type);
+    if (search) query = query.or(`title.ilike.%${search}%,company.ilike.%${search}%`);
+    if (country) query = query.eq('country', country);
+    if (type) query = query.eq('type', type);
     if (status) query = query.eq('status', status);
     query = query.range(offset, offset + limit - 1).order('created_at', { ascending: false });
 

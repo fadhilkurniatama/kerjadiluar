@@ -1,10 +1,10 @@
 'use client';
 
-import { FC, ReactElement, useState } from 'react';
+import { FC, ReactElement, useState, useMemo } from 'react';
 import { BaseLayout } from '../../components/layouts/base';
 import { LayoutFooter } from '../../components/footer/footer-layout/footer';
 import { AkomodasiCard } from './components';
-import { AkomodasiData } from '../../hooks/pendampingan-tempat-tinggal/constant';
+import { usePendampinganTempatTinggalList } from '../../hooks/pendampingan-tempat-tinggal/hook';
 
 export const PendampinganTempatTinggalModule: FC = (): ReactElement => {
   const [filterType, setFilterType] = useState<string>('Semua');
@@ -12,27 +12,21 @@ export const PendampinganTempatTinggalModule: FC = (): ReactElement => {
   const [filterCity, setFilterCity] = useState<string>('Semua');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  // Get unique countries and cities
-  const countries = [
-    'Semua',
-    ...Array.from(new Set(AkomodasiData.map((item) => item.country))),
-  ];
-  const cities = [
-    'Semua',
-    ...Array.from(new Set(AkomodasiData.map((item) => item.city))),
-  ];
+  const { data: response, isLoading } = usePendampinganTempatTinggalList();
+  const akomodasiList = response?.data ?? [];
+
+  const countries = useMemo(() => ['Semua', ...Array.from(new Set(akomodasiList.map((item) => item.country)))], [akomodasiList]);
+  const cities = useMemo(() => ['Semua', ...Array.from(new Set(akomodasiList.map((item) => item.city)))], [akomodasiList]);
   const types = ['Semua', 'Asrama', 'Apartemen', 'Share House'];
 
-  // Filter data
-  const filteredData = AkomodasiData.filter((item) => {
+  const filteredData = akomodasiList.filter((item) => {
     const typeMatch = filterType === 'Semua' || item.type === filterType;
-    const countryMatch =
-      filterCountry === 'Semua' || item.country === filterCountry;
+    const countryMatch = filterCountry === 'Semua' || item.country === filterCountry;
     const cityMatch = filterCity === 'Semua' || item.city === filterCity;
     const searchMatch =
       searchQuery === '' ||
       item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      item.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      item.description?.toLowerCase().includes(searchQuery.toLowerCase()) ||
       item.city.toLowerCase().includes(searchQuery.toLowerCase());
     return typeMatch && countryMatch && cityMatch && searchMatch;
   });

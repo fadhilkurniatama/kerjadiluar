@@ -13,7 +13,8 @@ import {
   FileText,
   Briefcase,
 } from 'lucide-react';
-import { DUMMY_PERJALANAN_ASURANSI } from '../../../hooks/perjalanan-asuransi/constant';
+import { useQuery } from '@tanstack/react-query';
+import { api } from '../../../config/api/apiConfig';
 import { Header, Footer } from '../components';
 
 export const PerjalananAsuransiDetailModule: FC = (): ReactElement => {
@@ -21,7 +22,31 @@ export const PerjalananAsuransiDetailModule: FC = (): ReactElement => {
   const router = useRouter();
   const id = params?.id as string;
 
-  const perjalanan = DUMMY_PERJALANAN_ASURANSI.find((item) => item.id === id);
+  const { data: response, isLoading } = useQuery({
+    queryKey: ['perjalanan-detail', id],
+    queryFn: async () => {
+      const res = await api.get(`/perjalanan/${id}`);
+      return res.data;
+    },
+    enabled: !!id,
+  });
+
+  const perjalanan = response?.data;
+
+  if (isLoading) {
+    return (
+      <>
+        <Header />
+        <main className="bg-[#FCF9F2] min-h-screen px-4 lg:px-[66px] py-12">
+          <div className="max-w-4xl mx-auto animate-pulse space-y-4">
+            <div className="h-8 bg-gray-200 rounded w-1/3" />
+            <div className="h-64 bg-gray-200 rounded-3xl" />
+          </div>
+        </main>
+        <Footer />
+      </>
+    );
+  }
 
   if (!perjalanan) {
     return (
@@ -95,44 +120,25 @@ export const PerjalananAsuransiDetailModule: FC = (): ReactElement => {
                   </div>
                   <div>
                     <h1 className="text-3xl lg:text-4xl font-bold text-neutral-900">
-                      {perjalanan.rute.dari} → {perjalanan.rute.ke}
+                      {perjalanan.route}
                     </h1>
-                    <p className="text-neutral-600 mt-1">
-                      {perjalanan.maskapai}
-                    </p>
+                    <p className="text-neutral-600 mt-1">{perjalanan.airline}</p>
                   </div>
                 </div>
 
-                {/* Badge & Class */}
+                {/* Status Badge */}
                 <div className="flex flex-wrap items-center gap-3 mb-6">
-                  <span
-                    className={`px-4 py-2 rounded-full text-sm font-bold ${
-                      perjalanan.badgeType === 'Termasuk Paket'
-                        ? 'bg-gradient-to-r from-green-400 to-green-500 text-white'
-                        : 'bg-gradient-to-r from-amber-400 to-orange-500 text-white'
-                    }`}
-                  >
-                    {perjalanan.badgeType}
-                  </span>
-                  <span className="px-4 py-2 bg-neutral-100 text-neutral-700 rounded-full text-sm font-semibold">
-                    {perjalanan.kelas}
+                  <span className="px-4 py-2 rounded-full text-sm font-bold bg-gradient-to-r from-green-400 to-green-500 text-white">
+                    {perjalanan.status}
                   </span>
                 </div>
 
                 {/* Price */}
-                <div className="bg-gradient-to-br from-[#C33149]/10 to-gold-base/10 rounded-2xl p-6 mb-6">
-                  <p className="text-sm text-neutral-600 mb-2">
-                    Estimasi Biaya
-                  </p>
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-3xl font-black text-[#C33149]">
-                      {formatCurrency(perjalanan.estimasiBiaya.min)}
-                    </span>
-                    <span className="text-neutral-500">-</span>
-                    <span className="text-2xl font-bold text-neutral-700">
-                      {formatCurrency(perjalanan.estimasiBiaya.max)}
-                    </span>
-                  </div>
+                <div className="bg-gradient-to-br from-[#C33149]/10 to-amber-50 rounded-2xl p-6 mb-6">
+                  <p className="text-sm text-neutral-600 mb-2">Estimasi Biaya</p>
+                  <span className="text-3xl font-black text-[#C33149]">
+                    {formatCurrency(perjalanan.estimated_cost ?? 0)}
+                  </span>
                 </div>
               </div>
 
@@ -142,24 +148,28 @@ export const PerjalananAsuransiDetailModule: FC = (): ReactElement => {
                   Informasi Keberangkatan
                 </h3>
                 <div className="space-y-4 mb-6">
-                  <div className="flex items-center gap-3">
-                    <Calendar className="w-5 h-5 text-[#C33149]" />
-                    <div>
-                      <p className="text-xs text-neutral-500">Tanggal</p>
-                      <p className="text-sm font-semibold text-neutral-800">
-                        {formatDate(perjalanan.tanggalKeberangkatan)}
-                      </p>
+                  {perjalanan.departure_date && (
+                    <div className="flex items-center gap-3">
+                      <Calendar className="w-5 h-5 text-[#C33149]" />
+                      <div>
+                        <p className="text-xs text-neutral-500">Tanggal</p>
+                        <p className="text-sm font-semibold text-neutral-800">
+                          {formatDate(perjalanan.departure_date)}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Clock className="w-5 h-5 text-[#C33149]" />
-                    <div>
-                      <p className="text-xs text-neutral-500">Durasi</p>
-                      <p className="text-sm font-semibold text-neutral-800">
-                        {perjalanan.durasiPenerbangan}
-                      </p>
+                  )}
+                  {perjalanan.ticket_number && (
+                    <div className="flex items-center gap-3">
+                      <Clock className="w-5 h-5 text-[#C33149]" />
+                      <div>
+                        <p className="text-xs text-neutral-500">No. Tiket</p>
+                        <p className="text-sm font-semibold text-neutral-800">
+                          {perjalanan.ticket_number}
+                        </p>
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </div>
                 <button
                   onClick={handleBooking}
@@ -182,24 +192,20 @@ export const PerjalananAsuransiDetailModule: FC = (): ReactElement => {
               <div className="space-y-4">
                 <div className="flex items-center justify-between p-4 bg-neutral-50 rounded-xl">
                   <div>
-                    <p className="text-xs text-neutral-500 mb-1">
-                      Keberangkatan
-                    </p>
-                    <p className="text-lg font-bold text-neutral-800">
-                      {perjalanan.rute.dari}
-                    </p>
+                    <p className="text-xs text-neutral-500 mb-1">Rute</p>
+                    <p className="text-lg font-bold text-neutral-800">{perjalanan.route}</p>
                   </div>
                   <Plane className="w-6 h-6 text-neutral-400" />
                 </div>
-                <div className="flex items-center justify-between p-4 bg-neutral-50 rounded-xl">
-                  <div>
-                    <p className="text-xs text-neutral-500 mb-1">Tujuan</p>
-                    <p className="text-lg font-bold text-neutral-800">
-                      {perjalanan.rute.ke}
-                    </p>
+                {perjalanan.airline && (
+                  <div className="flex items-center justify-between p-4 bg-neutral-50 rounded-xl">
+                    <div>
+                      <p className="text-xs text-neutral-500 mb-1">Maskapai</p>
+                      <p className="text-lg font-bold text-neutral-800">{perjalanan.airline}</p>
+                    </div>
+                    <MapPin className="w-6 h-6 text-amber-500" />
                   </div>
-                  <MapPin className="w-6 h-6 text-gold-base" />
-                </div>
+                )}
               </div>
             </div>
 
@@ -210,189 +216,68 @@ export const PerjalananAsuransiDetailModule: FC = (): ReactElement => {
                 Perlindungan Asuransi
               </h3>
               <div className="space-y-3">
-                <div className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-semibold text-neutral-800">
-                      Asuransi Perjalanan
-                    </p>
-                    <p className="text-sm text-neutral-600">
-                      Perlindungan selama perjalanan
-                    </p>
+                {['Asuransi Perjalanan', 'Asuransi Kesehatan', 'Asuransi Bagasi'].map((item) => (
+                  <div key={item} className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
+                    <p className="font-semibold text-neutral-800">{item}</p>
                   </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-semibold text-neutral-800">
-                      Asuransi Kesehatan
-                    </p>
-                    <p className="text-sm text-neutral-600">
-                      Perlindungan kesehatan di luar negeri
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-semibold text-neutral-800">
-                      Asuransi Bagasi
-                    </p>
-                    <p className="text-sm text-neutral-600">
-                      Perlindungan kehilangan bagasi
-                    </p>
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
           </div>
 
           {/* Persiapan Section */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
-            {/* Dokumen yang Diperlukan */}
             <div className="bg-white rounded-2xl p-6 shadow-md">
               <h3 className="text-xl font-bold text-neutral-800 mb-4 flex items-center gap-2">
                 <FileText className="w-5 h-5 text-[#C33149]" />
                 Dokumen yang Diperlukan
               </h3>
               <div className="space-y-3">
-                <div className="flex items-start gap-3 p-3 bg-neutral-50 rounded-xl">
-                  <CheckCircle2 className="w-5 h-5 text-blue-500 flex-shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-semibold text-neutral-800">Paspor</p>
-                    <p className="text-sm text-neutral-600">
-                      Masa berlaku minimal 6 bulan
-                    </p>
+                {[
+                  { title: 'Paspor', desc: 'Masa berlaku minimal 6 bulan' },
+                  { title: 'Visa', desc: 'Sesuai negara tujuan' },
+                  { title: 'KTP & KK', desc: 'Fotocopy dan asli' },
+                  { title: 'Surat Keterangan Sehat', desc: 'Dari dokter atau klinik' },
+                  { title: 'Pas Foto', desc: '4x6 background putih (6 lembar)' },
+                ].map((doc) => (
+                  <div key={doc.title} className="flex items-start gap-3 p-3 bg-neutral-50 rounded-xl">
+                    <CheckCircle2 className="w-5 h-5 text-blue-500 flex-shrink-0 mt-0.5" />
+                    <div>
+                      <p className="font-semibold text-neutral-800">{doc.title}</p>
+                      <p className="text-sm text-neutral-600">{doc.desc}</p>
+                    </div>
                   </div>
-                </div>
-                <div className="flex items-start gap-3 p-3 bg-neutral-50 rounded-xl">
-                  <CheckCircle2 className="w-5 h-5 text-blue-500 flex-shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-semibold text-neutral-800">Visa</p>
-                    <p className="text-sm text-neutral-600">
-                      Sesuai negara tujuan
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3 p-3 bg-neutral-50 rounded-xl">
-                  <CheckCircle2 className="w-5 h-5 text-blue-500 flex-shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-semibold text-neutral-800">KTP & KK</p>
-                    <p className="text-sm text-neutral-600">
-                      Fotocopy dan asli
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3 p-3 bg-neutral-50 rounded-xl">
-                  <CheckCircle2 className="w-5 h-5 text-blue-500 flex-shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-semibold text-neutral-800">
-                      Surat Keterangan Sehat
-                    </p>
-                    <p className="text-sm text-neutral-600">
-                      Dari dokter atau klinik
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3 p-3 bg-neutral-50 rounded-xl">
-                  <CheckCircle2 className="w-5 h-5 text-blue-500 flex-shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-semibold text-neutral-800">Pas Foto</p>
-                    <p className="text-sm text-neutral-600">
-                      4x6 background putih (6 lembar)
-                    </p>
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
 
-            {/* Persiapan Keberangkatan */}
             <div className="bg-white rounded-2xl p-6 shadow-md">
               <h3 className="text-xl font-bold text-neutral-800 mb-4 flex items-center gap-2">
                 <Briefcase className="w-5 h-5 text-[#C33149]" />
                 Persiapan Keberangkatan
               </h3>
               <div className="space-y-3">
-                <div className="flex items-start gap-3 p-3 bg-neutral-50 rounded-xl">
-                  <CheckCircle2 className="w-5 h-5 text-purple-500 flex-shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-semibold text-neutral-800">
-                      Medical Check-up
-                    </p>
-                    <p className="text-sm text-neutral-600">
-                      Pemeriksaan kesehatan lengkap
-                    </p>
+                {[
+                  { title: 'Medical Check-up', desc: 'Pemeriksaan kesehatan lengkap' },
+                  { title: 'Vaksinasi', desc: 'Sesuai persyaratan negara tujuan' },
+                  { title: 'Pelatihan Bahasa', desc: 'Bahasa Jepang/Korea dasar' },
+                  { title: 'Orientasi Budaya', desc: 'Pemahaman budaya negara tujuan' },
+                  { title: 'Persiapan Mental', desc: 'Konseling pra-keberangkatan' },
+                ].map((item) => (
+                  <div key={item.title} className="flex items-start gap-3 p-3 bg-neutral-50 rounded-xl">
+                    <CheckCircle2 className="w-5 h-5 text-purple-500 flex-shrink-0 mt-0.5" />
+                    <div>
+                      <p className="font-semibold text-neutral-800">{item.title}</p>
+                      <p className="text-sm text-neutral-600">{item.desc}</p>
+                    </div>
                   </div>
-                </div>
-                <div className="flex items-start gap-3 p-3 bg-neutral-50 rounded-xl">
-                  <CheckCircle2 className="w-5 h-5 text-purple-500 flex-shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-semibold text-neutral-800">Vaksinasi</p>
-                    <p className="text-sm text-neutral-600">
-                      Sesuai persyaratan negara tujuan
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3 p-3 bg-neutral-50 rounded-xl">
-                  <CheckCircle2 className="w-5 h-5 text-purple-500 flex-shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-semibold text-neutral-800">
-                      Pelatihan Bahasa
-                    </p>
-                    <p className="text-sm text-neutral-600">
-                      Bahasa Jepang/Korea dasar
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3 p-3 bg-neutral-50 rounded-xl">
-                  <CheckCircle2 className="w-5 h-5 text-purple-500 flex-shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-semibold text-neutral-800">
-                      Orientasi Budaya
-                    </p>
-                    <p className="text-sm text-neutral-600">
-                      Pemahaman budaya negara tujuan
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3 p-3 bg-neutral-50 rounded-xl">
-                  <CheckCircle2 className="w-5 h-5 text-purple-500 flex-shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-semibold text-neutral-800">
-                      Persiapan Mental
-                    </p>
-                    <p className="text-sm text-neutral-600">
-                      Konseling pra-keberangkatan
-                    </p>
-                  </div>
-                </div>
+                ))}
               </div>
-            </div>
-          </div>
-
-          {/* Additional Info */}
-          <div className="bg-white rounded-2xl p-6 shadow-md mt-6">
-            <h3 className="text-xl font-bold text-neutral-800 mb-4">
-              Informasi Tambahan
-            </h3>
-            <div className="prose prose-neutral max-w-none">
-              <p className="text-neutral-700 leading-relaxed">
-                Paket perjalanan ini mencakup tiket pesawat {perjalanan.kelas}{' '}
-                dengan maskapai {perjalanan.maskapai}. Harga yang tertera adalah
-                estimasi dan dapat berubah sewaktu-waktu tergantung ketersediaan
-                dan waktu pemesanan.
-              </p>
-              <p className="text-neutral-700 leading-relaxed mt-4">
-                {perjalanan.badgeType === 'Termasuk Paket'
-                  ? 'Asuransi perjalanan sudah termasuk dalam paket ini.'
-                  : 'Asuransi perjalanan dapat ditambahkan dengan biaya tambahan.'}
-              </p>
             </div>
           </div>
         </div>
       </main>
-
-      {/* Footer */}
       <Footer />
     </>
   );

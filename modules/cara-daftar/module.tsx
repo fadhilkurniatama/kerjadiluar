@@ -4,10 +4,13 @@ import { FC, ReactElement } from 'react';
 import { BaseLayout } from '../../components/layouts/base';
 import { LayoutFooter } from '../../components/footer/footer-layout/footer';
 import { StepCard } from './components';
-import { CaraDaftarSteps } from '../../hooks/cara-daftar/constant';
+import { useCaraDaftarList } from '../../hooks/cara-daftar/hook';
 import Link from 'next/link';
 
 export const CaraDaftarModule: FC = (): ReactElement => {
+  const { data: response } = useCaraDaftarList();
+  const steps = response?.data ?? [];
+
   return (
     <BaseLayout title="Cara Daftar">
       {/* Hero Section */}
@@ -61,7 +64,7 @@ export const CaraDaftarModule: FC = (): ReactElement => {
 
           {/* Timeline Steps */}
           <div className="space-y-0">
-            {CaraDaftarSteps.map((step, index) => (
+            {steps.map((step) => (
               <StepCard key={step.id} {...step} />
             ))}
           </div>

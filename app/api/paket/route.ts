@@ -11,7 +11,7 @@ export async function GET(req: NextRequest) {
     const offset = (page - 1) * limit;
 
     let query = supabaseAdmin.from('paket').select('*', { count: 'exact' });
-    if (search) query = query.or(`nama.ilike.%${search}%`);
+    if (search) query = query.or(`name.ilike.%${search}%`);
     if (status) query = query.eq('status', status);
     query = query.range(offset, offset + limit - 1).order('created_at', { ascending: false });
 

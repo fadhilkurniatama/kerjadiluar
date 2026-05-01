@@ -13,7 +13,7 @@ export async function GET(req: NextRequest) {
 
     let query = supabaseAdmin.from('kontrak').select('*', { count: 'exact' });
     if (user_id) query = query.eq('user_id', user_id);
-    if (type) query = query.eq('tipe', type);
+    if (type) query = query.eq('type', type);
     if (status) query = query.eq('status', status);
     query = query.range(offset, offset + limit - 1).order('created_at', { ascending: false });
 

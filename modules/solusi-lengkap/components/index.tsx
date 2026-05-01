@@ -2,9 +2,9 @@
 
 import { FC, ReactElement, useState } from 'react';
 import { ChevronDown, FileText, GraduationCap, Plane } from 'lucide-react';
-import { TSolusiLengkap } from '../../../hooks/solusi-lengkap/constant';
+import { TSolusiLengkapItem } from '../../../hooks/solusi-lengkap/type.d';
 
-export const SolutionCard: FC<TSolusiLengkap> = ({
+export const SolutionCard: FC<TSolusiLengkapItem> = ({
   title,
   description,
   category,
@@ -100,7 +100,7 @@ export const SolutionCard: FC<TSolusiLengkap> = ({
               </div>
               <div className="flex-1">
                 <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-50">
-                  {step.title}
+                  {step}
                 </p>
               </div>
             </div>
@@ -132,7 +132,6 @@ export const SolutionCard: FC<TSolusiLengkap> = ({
             <div className="relative">
               {steps.map((step, index) => (
                 <div key={index} className="flex gap-4 pb-6 last:pb-0">
-                  {/* Timeline */}
                   <div className="flex flex-col items-center">
                     <div
                       className={`w-8 h-8 rounded-full ${styles.iconBg} flex items-center justify-center flex-shrink-0 z-10`}
@@ -143,14 +142,9 @@ export const SolutionCard: FC<TSolusiLengkap> = ({
                       <div className="w-0.5 h-full bg-neutral-200 dark:bg-neutral-700 border-l-2 border-dashed border-neutral-300 dark:border-neutral-600 mt-2"></div>
                     )}
                   </div>
-
-                  {/* Content */}
                   <div className="flex-1 pt-1">
-                    <h4 className="text-base font-bold text-neutral-900 dark:text-neutral-50 mb-1">
-                      {step.title}
-                    </h4>
                     <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                      {step.description}
+                      {step}
                     </p>
                   </div>
                 </div>

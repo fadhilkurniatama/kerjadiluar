@@ -10,7 +10,7 @@ export async function GET(req: NextRequest) {
     const offset = (page - 1) * limit;
 
     let query = supabaseAdmin.from('wawancara').select('*, users(full_name, email)', { count: 'exact' });
-    if (status) query = query.eq('status', status);
+    if (status) query = query.eq('status_user', status);
     query = query.range(offset, offset + limit - 1).order('created_at', { ascending: false });
 
     const { data, count, error } = await query;

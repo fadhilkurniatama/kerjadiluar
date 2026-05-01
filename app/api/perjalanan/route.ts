@@ -7,7 +7,7 @@ export async function GET(req: NextRequest) {
     const user_id = searchParams.get('user_id') ?? '';
     const status = searchParams.get('status') ?? '';
 
-    let query = supabaseAdmin.from('perjalanan').select('*');
+    let query = supabaseAdmin.from('tiket_perjalanan').select('*');
     if (user_id) query = query.eq('user_id', user_id);
     if (status) query = query.eq('status', status);
     query = query.order('created_at', { ascending: false });

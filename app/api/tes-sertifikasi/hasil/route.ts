@@ -7,9 +7,9 @@ export async function GET(req: NextRequest) {
     const user_id = searchParams.get('user_id') ?? '';
     const status = searchParams.get('status') ?? '';
 
-    let query = supabaseAdmin.from('tes_result').select('*, tes_sertifikasi(name, type, level)');
+    let query = supabaseAdmin.from('hasil_tes').select('*, tes_sertifikasi(nama, tipe, negara)');
     if (user_id) query = query.eq('user_id', user_id);
-    if (status) query = query.eq('status', status);
+    if (status) query = query.eq('lulus', status === 'lulus');
     query = query.order('created_at', { ascending: false });
 
     const { data, error } = await query;

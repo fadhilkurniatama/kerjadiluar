@@ -6,15 +6,13 @@ export async function GET(req: NextRequest) {
     const { searchParams } = req.nextUrl;
     const search = searchParams.get('search') ?? '';
     const status = searchParams.get('status') ?? '';
-    const country = searchParams.get('country') ?? '';
     const page = parseInt(searchParams.get('page') ?? '1');
     const limit = parseInt(searchParams.get('limit') ?? '20');
     const offset = (page - 1) * limit;
 
     let query = supabaseAdmin.from('pembekalan').select('*', { count: 'exact' });
-    if (search) query = query.or(`name.ilike.%${search}%,description.ilike.%${search}%`);
+    if (search) query = query.or(`title.ilike.%${search}%,description.ilike.%${search}%`);
     if (status) query = query.eq('status', status);
-    if (country) query = query.eq('country', country);
     query = query.range(offset, offset + limit - 1).order('created_at', { ascending: false });
 
     const { data, count, error } = await query;

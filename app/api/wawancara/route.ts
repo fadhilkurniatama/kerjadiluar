@@ -4,17 +4,15 @@ import { supabaseAdmin } from '@/lib/supabase';
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = req.nextUrl;
-    const user_id = searchParams.get('user_id') ?? '';
+    const lamaran_id = searchParams.get('lamaran_id') ?? '';
     const status = searchParams.get('status') ?? '';
-    const type = searchParams.get('type') ?? '';
     const page = parseInt(searchParams.get('page') ?? '1');
     const limit = parseInt(searchParams.get('limit') ?? '20');
     const offset = (page - 1) * limit;
 
     let query = supabaseAdmin.from('wawancara').select('*', { count: 'exact' });
-    if (user_id) query = query.eq('user_id', user_id);
-    if (status) query = query.eq('status', status);
-    if (type) query = query.eq('type', type);
+    if (lamaran_id) query = query.eq('lamaran_id', lamaran_id);
+    if (status) query = query.eq('status_user', status);
     query = query.range(offset, offset + limit - 1).order('created_at', { ascending: false });
 
     const { data, count, error } = await query;

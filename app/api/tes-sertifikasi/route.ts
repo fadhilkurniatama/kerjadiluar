@@ -12,9 +12,9 @@ export async function GET(req: NextRequest) {
     const offset = (page - 1) * limit;
 
     let query = supabaseAdmin.from('tes_sertifikasi').select('*', { count: 'exact' });
-    if (search) query = query.or(`name.ilike.%${search}%,description.ilike.%${search}%`);
+    if (search) query = query.or(`nama.ilike.%${search}%,deskripsi.ilike.%${search}%`);
     if (status) query = query.eq('status', status);
-    if (country) query = query.eq('country', country);
+    if (country) query = query.eq('negara', country);
     query = query.range(offset, offset + limit - 1).order('created_at', { ascending: false });
 
     const { data, count, error } = await query;

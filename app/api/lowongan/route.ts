@@ -13,9 +13,9 @@ export async function GET(req: NextRequest) {
     const offset = (page - 1) * limit;
 
     let query = supabaseAdmin.from('lowongan').select('*', { count: 'exact' });
-    if (search) query = query.or(`title.ilike.%${search}%,company.ilike.%${search}%`);
-    if (country) query = query.eq('country', country);
-    if (type) query = query.eq('type', type);
+    if (search) query = query.or(`judul.ilike.%${search}%,perusahaan.ilike.%${search}%`);
+    if (country) query = query.eq('negara', country);
+    if (type) query = query.eq('tipe_kontrak', type);
     if (status) query = query.eq('status', status);
     query = query.range(offset, offset + limit - 1).order('created_at', { ascending: false });
 

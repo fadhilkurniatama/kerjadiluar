@@ -10,7 +10,7 @@ export async function GET(req: NextRequest) {
     const limit = parseInt(searchParams.get('limit') ?? '20');
     const offset = (page - 1) * limit;
 
-    let query = supabaseAdmin.from('visa_application').select('*, visa_type(*)', { count: 'exact' });
+    let query = supabaseAdmin.from('pengajuan_visa').select('*, tipe_visa(*)', { count: 'exact' });
     if (user_id) query = query.eq('user_id', user_id);
     if (status) query = query.eq('status', status);
     query = query.range(offset, offset + limit - 1).order('created_at', { ascending: false });

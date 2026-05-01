@@ -1,13 +1,5 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { supabaseAdmin } from '@/lib/supabase';
+import { NextResponse } from 'next/server';
 
-export async function POST(_req: NextRequest, { params }: { params: { id: string } }) {
-  try {
-    const { id } = params;
-    const { data, error } = await supabaseAdmin.from('interview').update({ status: 'confirmed', confirmed_at: new Date().toISOString() }).eq('id', id).select().single();
-    if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });
-    return NextResponse.json({ code: 200, status: 'success', data });
-  } catch {
-    return NextResponse.json({ code: 500, status: 'error', message: 'Internal Server Error' }, { status: 500 });
-  }
+export async function POST() {
+  return NextResponse.json({ code: 200, status: 'success', data: null });
 }

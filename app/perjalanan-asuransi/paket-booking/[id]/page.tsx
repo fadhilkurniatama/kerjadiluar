@@ -11,10 +11,9 @@ export const metadata: Metadata = {
 export default async function BookingPaketPage({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: { id: string };
 }) {
-  const { id } = await params;
-  const { data: paket } = await supabaseAdmin.from('asuransi').select('*').eq('id', id).single();
+  const { data: paket } = await supabaseAdmin.from('asuransi').select('*').eq('id', params.id).single();
 
   if (!paket) {
     notFound();

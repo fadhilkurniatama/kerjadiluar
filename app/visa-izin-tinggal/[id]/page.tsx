@@ -5,12 +5,11 @@ import { VisaDetailModule } from '../../../modules/visa-izin-tinggal/detail';
 import { supabaseAdmin } from '@/lib/supabase';
 
 type PageProps = {
-  params: Promise<{ id: string }>;
+  params: { id: string };
 };
 
 export default async function VisaDetailPage({ params }: PageProps) {
-  const { id } = await params;
-  const { data: visa } = await supabaseAdmin.from('visa_type').select('*').eq('id', id).single();
+  const { data: visa } = await supabaseAdmin.from('visa_type').select('*').eq('id', params.id).single();
 
   if (!visa) {
     notFound();

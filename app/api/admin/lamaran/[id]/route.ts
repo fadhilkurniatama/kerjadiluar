@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase';
 
-export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+export async function GET(_req: NextRequest, { params }: { params: { id: string } }) {
   try {
-    const { id } = await params;
+    const { id } = params;
     const { data, error } = await supabaseAdmin.from('lamaran').select('*, lowongan(title, company)').eq('id', id).single();
     if (error) return NextResponse.json({ code: 404, status: 'error', message: 'Not found' }, { status: 404 });
     return NextResponse.json({ code: 200, status: 'success', data });
@@ -12,9 +12,9 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
   }
 }
 
-export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
   try {
-    const { id } = await params;
+    const { id } = params;
     const body = await req.json();
     const { data, error } = await supabaseAdmin.from('lamaran').update(body).eq('id', id).select().single();
     if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });

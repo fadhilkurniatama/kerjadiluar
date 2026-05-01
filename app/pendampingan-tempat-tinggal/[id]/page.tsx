@@ -5,12 +5,11 @@ import { supabaseAdmin } from '@/lib/supabase';
 import { AkomodasiDetailClient } from './client';
 
 type PageProps = {
-  params: Promise<{ id: string }>;
+  params: { id: string };
 };
 
 export default async function AkomodasiDetailPage({ params }: PageProps) {
-  const { id } = await params;
-  const { data: akomodasi } = await supabaseAdmin.from('akomodasi').select('*').eq('id', id).single();
+  const { data: akomodasi } = await supabaseAdmin.from('akomodasi').select('*').eq('id', params.id).single();
 
   if (!akomodasi) {
     notFound();

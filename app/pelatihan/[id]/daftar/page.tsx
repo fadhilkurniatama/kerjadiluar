@@ -5,12 +5,11 @@ import { PelatihanDaftarModule } from '../../../../modules/pelatihan/daftar/modu
 import { supabaseAdmin } from '@/lib/supabase';
 
 interface Props {
-    params: Promise<{ id: string }>;
+    params: { id: string };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-    const { id } = await params;
-    const { data: pelatihan } = await supabaseAdmin.from('pelatihan').select('name, description').eq('id', id).single();
+    const { data: pelatihan } = await supabaseAdmin.from('pelatihan').select('name, description').eq('id', params.id).single();
     return {
         title: pelatihan
             ? `Daftar ${pelatihan.name} | Pelatihan KerjaDiluar`
@@ -19,11 +18,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
 }
 
-export default async function PelatihanDaftarPage({ params }: Props) {
-    const { id } = await params;
+export default function PelatihanDaftarPage({ params }: Props) {
     return (
         <BaseLayout title="Pendaftaran Pelatihan">
-            <PelatihanDaftarModule id={id} />
+            <PelatihanDaftarModule id={params.id} />
             <LayoutFooter />
         </BaseLayout>
     );

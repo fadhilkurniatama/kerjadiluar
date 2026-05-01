@@ -7,7 +7,7 @@ export async function GET(req: NextRequest) {
     const search = searchParams.get('search') ?? '';
     const country = searchParams.get('negara') ?? searchParams.get('country') ?? '';
     const type = searchParams.get('tipe_kontrak') ?? searchParams.get('type') ?? '';
-    const status = searchParams.get('status') ?? 'active';
+    const status = searchParams.get('status') ?? '';
     const page = parseInt(searchParams.get('page') ?? '1');
     const limit = parseInt(searchParams.get('limit') ?? '20');
     const offset = (page - 1) * limit;

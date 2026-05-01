@@ -9,7 +9,7 @@ export const MystudyIcon: React.FC = () => (
     xmlns="http://www.w3.org/2000/svg"
   >
     <rect width="52" height="52" rx="8" fill="#3210BA" />
-    <g clip-path="url(#clip0_19102_25191)">
+    <g clipPath="url(#clip0_19102_25191)">
       <path
         fill-rule="evenodd"
         clip-rule="evenodd"

@@ -6,7 +6,7 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
     const body = await req.json();
     const { status, notes } = body;
     const { data, error } = await supabaseAdmin
-      .from('cv_document')
+      .from('users')
       .update({ status, notes })
       .eq('id', params.id)
       .select()
@@ -17,3 +17,4 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
     return NextResponse.json({ code: 500, status: 'error', message: 'Internal Server Error' }, { status: 500 });
   }
 }
+

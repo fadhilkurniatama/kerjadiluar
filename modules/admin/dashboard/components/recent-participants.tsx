@@ -52,7 +52,7 @@ export default function RecentParticipants({
           </thead>
           <tbody>
             {participants.map((p) => {
-              const country = COUNTRIES[p.country];
+              const country = COUNTRIES[p.country] ?? { flag: '🌏', label: p.country };
               return (
                 <tr
                   key={p.id}

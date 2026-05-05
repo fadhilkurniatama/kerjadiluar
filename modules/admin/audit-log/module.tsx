@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { ShieldCheck } from 'lucide-react';
 import { useAuditLogs } from '@/hooks/admin/audit-log/hook';
 import { TAuditLogFilters } from '@/hooks/admin/audit-log/type.d';
 import AuditFilters from './components/audit-filters';
@@ -20,13 +19,10 @@ export default function AuditLogModule() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100">
-          <ShieldCheck className="h-5 w-5 text-gray-600" />
-        </div>
+      <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Audit Log</h1>
-          <p className="text-sm text-gray-500">Riwayat semua aktivitas admin — read only</p>
+          <p className="mt-1 text-sm text-gray-500">Riwayat semua aktivitas admin — read only</p>
         </div>
       </div>
 

@@ -33,7 +33,8 @@ export const deleteVisaType = async (id: string): Promise<void> => {
 
 export const getVisaApplications = async (filters?: TVisaFilters): Promise<{ data: TVisaApplication[]; total: number }> => {
   const res = await api.get('/admin/visa', { params: filters });
-  return res.data;
+  const { data, meta } = res.data;
+  return { data: data ?? [], total: meta?.total ?? 0 };
 };
 
 export const getVisaApplicationById = async (id: string): Promise<TVisaApplication | null> => {

@@ -11,7 +11,7 @@ export async function GET(req: NextRequest) {
     const limit = parseInt(searchParams.get('limit') ?? '20');
     const offset = (page - 1) * limit;
 
-    let query = supabaseAdmin.from('visa_application').select('*, visa_type(*)', { count: 'exact' });
+    let query = supabaseAdmin.from('pengajuan_visa').select('*', { count: 'exact' });
     if (status) query = query.eq('status', status);
     if (search) query = query.or(`notes.ilike.%${search}%`);
     query = query.range(offset, offset + limit - 1).order('created_at', { ascending: false });
@@ -27,7 +27,7 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { data, error } = await supabaseAdmin.from('visa_application').insert(body).select().single();
+    const { data, error } = await supabaseAdmin.from('pengajuan_visa').insert(body).select().single();
     if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });
     return NextResponse.json({ code: 201, status: 'success', data }, { status: 201 });
   } catch {

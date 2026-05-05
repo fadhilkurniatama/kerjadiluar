@@ -16,6 +16,7 @@ config({ path: resolve(process.cwd(), '.env.local') });
 
 import { createClient } from '@supabase/supabase-js';
 import bcrypt from 'bcryptjs';
+import { randomUUID } from 'crypto';
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -49,10 +50,11 @@ async function seed() {
   for (const account of ACCOUNTS) {
     const hashed = await bcrypt.hash(account.password, 10);
 
+    const now = new Date().toISOString();
     const { error } = await supabase
       .from('users')
       .upsert(
-        { email: account.email, full_name: account.full_name, password: hashed, role: account.role },
+        { id: randomUUID(), email: account.email, full_name: account.full_name, password: hashed, role: account.role, created_at: now, updated_at: now },
         { onConflict: 'email' }
       );
 

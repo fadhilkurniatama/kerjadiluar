@@ -3,12 +3,14 @@ import { TPerjalanan, TAsuransi, TPerjalananFilters, TAsuransiFilters } from './
 
 export const getPerjalanan = async (filters?: TPerjalananFilters): Promise<{ data: TPerjalanan[]; total: number }> => {
   const res = await api.get('/admin/perjalanan', { params: filters });
-  return res.data;
+  const { data, meta } = res.data;
+  return { data: data ?? [], total: meta?.total ?? 0 };
 };
 
 export const getAsuransi = async (filters?: TAsuransiFilters): Promise<{ data: TAsuransi[]; total: number }> => {
   const res = await api.get('/admin/perjalanan/asuransi', { params: filters });
-  return res.data;
+  const { data, meta } = res.data;
+  return { data: data ?? [], total: meta?.total ?? 0 };
 };
 
 export const updatePerjalananStatus = async (

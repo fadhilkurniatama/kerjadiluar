@@ -6,9 +6,9 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string; 
     const body = await req.json();
     const { status, notes } = body;
     const { data, error } = await supabaseAdmin
-      .from('visa_document')
+      .from('pengajuan_visa')
       .update({ status, notes })
-      .eq('id', params.docId)
+      .eq('id', params.id)
       .select()
       .single();
     if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });
@@ -17,3 +17,4 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string; 
     return NextResponse.json({ code: 500, status: 'error', message: 'Internal Server Error' }, { status: 500 });
   }
 }
+

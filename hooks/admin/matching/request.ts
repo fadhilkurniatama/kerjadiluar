@@ -4,7 +4,14 @@ import { PaginatedResponse } from '@/types/common';
 
 export async function getMatchings(filters?: TMatchingFilters): Promise<PaginatedResponse<TMatching>> {
   const res = await api.get('/admin/matching', { params: filters });
-  return res.data;
+  const { data, meta } = res.data;
+  return {
+    data: data ?? [],
+    total: meta?.total ?? 0,
+    page: meta?.page ?? 1,
+    limit: meta?.limit ?? 20,
+    totalPages: meta?.totalPages ?? 1,
+  };
 }
 
 export async function getMatchingById(id: string): Promise<TMatching | null> {

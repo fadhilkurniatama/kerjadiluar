@@ -1,7 +1,8 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, Trash2 } from 'lucide-react';
+import { ArrowLeft, ChevronRight, Trash2 } from 'lucide-react';
+import Link from 'next/link';
 import toast, { Toaster } from 'react-hot-toast';
 import {
   useLamaranDetail,
@@ -122,21 +123,29 @@ export default function LamaranDetailModule({ id }: LamaranDetailModuleProps) {
   return (
     <div className="p-6">
       <Toaster />
+      {/* Breadcrumb */}
+      <div className="flex items-center justify-between mb-6">
+        <button
+          onClick={() => router.back()}
+          className="flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900 transition-colors"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Kembali
+        </button>
+        <div className="flex items-center gap-2 text-sm text-gray-500">
+          <Link href="/admin/lamaran" className="hover:text-red-600">Lamaran</Link>
+          <ChevronRight className="h-4 w-4" />
+          <span className="text-gray-900">Detail Lamaran</span>
+        </div>
+      </div>
+
       {/* Header */}
       <div className="mb-6 flex items-center justify-between">
-        <div className="flex items-center gap-4">
-          <button
-            onClick={() => router.back()}
-            className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
-          >
-            <ArrowLeft className="w-5 h-5" />
-          </button>
-          <div>
-            <h1 className="text-2xl font-bold text-gray-900">Detail Lamaran</h1>
-            <p className="text-gray-600 mt-1">
-              {data.participantName} - {data.lowonganTitle}
-            </p>
-          </div>
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900">Detail Lamaran</h1>
+          <p className="text-gray-600 mt-1">
+            {data.participantName} - {data.lowonganTitle}
+          </p>
         </div>
         <button
           onClick={() => setShowDeleteConfirm(true)}

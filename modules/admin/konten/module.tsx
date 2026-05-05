@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { LayoutPanelLeft } from 'lucide-react';
 import { useCaraKerja, useSolusi, useFaqs } from '@/hooks/admin/konten/hook';
 import CaraKerjaList from './components/cara-kerja-list';
 import SolusiList from './components/solusi-list';
@@ -26,13 +25,10 @@ export default function KontenModule() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100">
-          <LayoutPanelLeft className="h-5 w-5 text-gray-600" />
-        </div>
+      <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Kelola Konten</h1>
-          <p className="text-sm text-gray-500">Kelola konten landing page — cara kerja, solusi, dan FAQ</p>
+          <p className="mt-1 text-sm text-gray-500">Kelola konten landing page — cara kerja, solusi, dan FAQ</p>
         </div>
       </div>
 

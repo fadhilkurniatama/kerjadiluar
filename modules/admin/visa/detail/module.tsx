@@ -3,8 +3,9 @@
 import { useVisaApplicationDetail } from '@/hooks/admin/visa';
 import VisaApplicationInfo from './components/visa-application-info';
 import VisaTimeline from './components/visa-timeline';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ChevronRight } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 
 interface VisaDetailModuleProps {
   id: string;
@@ -39,13 +40,20 @@ export default function VisaDetailModule({ id }: VisaDetailModuleProps) {
 
   return (
     <div className="space-y-6">
-      <button
-        onClick={() => router.back()}
-        className="flex items-center gap-2 text-gray-600 hover:text-gray-900"
-      >
-        <ArrowLeft className="w-5 h-5" />
-        Kembali
-      </button>
+      <div className="flex items-center justify-between">
+        <button
+          onClick={() => router.back()}
+          className="flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900 transition-colors"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Kembali
+        </button>
+        <div className="flex items-center gap-2 text-sm text-gray-500">
+          <Link href="/admin/visa" className="hover:text-red-600">Visa</Link>
+          <ChevronRight className="h-4 w-4" />
+          <span className="text-gray-900">Detail Pengajuan</span>
+        </div>
+      </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2">

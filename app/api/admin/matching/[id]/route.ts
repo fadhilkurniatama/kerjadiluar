@@ -5,7 +5,7 @@ export async function GET(_req: NextRequest, { params }: { params: { id: string 
   try {
     const { id } = params;
     const { data, error } = await supabaseAdmin
-      .from('matching')
+      .from('lamaran')
       .select('*, users(full_name, email), lowongan(title, company, country)')
       .eq('id', id)
       .single();
@@ -20,7 +20,7 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
   try {
     const { id } = params;
     const body = await req.json();
-    const { data, error } = await supabaseAdmin.from('matching').update(body).eq('id', id).select().single();
+    const { data, error } = await supabaseAdmin.from('lamaran').update(body).eq('id', id).select().single();
     if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });
     return NextResponse.json({ code: 200, status: 'success', data });
   } catch {
@@ -31,7 +31,7 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
 export async function DELETE(_req: NextRequest, { params }: { params: { id: string } }) {
   try {
     const { id } = params;
-    const { error } = await supabaseAdmin.from('matching').delete().eq('id', id);
+    const { error } = await supabaseAdmin.from('lamaran').delete().eq('id', id);
     if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });
     return NextResponse.json({ code: 200, status: 'success', message: 'Deleted' });
   } catch {

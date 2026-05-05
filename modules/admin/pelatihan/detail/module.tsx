@@ -4,7 +4,8 @@ import { usePelatihanDetail } from '@/hooks/admin/pelatihan/hook';
 import PelatihanInfo from './components/pelatihan-info';
 import PelatihanProgress from './components/pelatihan-progress';
 import Link from 'next/link';
-import { ChevronRight } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { ChevronRight, ArrowLeft } from 'lucide-react';
 
 function DetailSkeleton() {
   return (
@@ -16,6 +17,7 @@ function DetailSkeleton() {
 }
 
 export default function PelatihanDetailModule({ id }: { id: string }) {
+  const router = useRouter();
   const {
     data: pelatihan,
     isLoading,
@@ -41,12 +43,21 @@ export default function PelatihanDetailModule({ id }: { id: string }) {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center gap-2 text-sm text-gray-500">
-        <Link href="/admin/pelatihan" className="hover:text-red-600">
-          Pelatihan
-        </Link>
-        <ChevronRight className="h-4 w-4" />
-        <span className="text-gray-900">{pelatihan.name}</span>
+      <div className="flex items-center justify-between">
+        <button
+          onClick={() => router.back()}
+          className="flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900 transition-colors"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Kembali
+        </button>
+        <div className="flex items-center gap-2 text-sm text-gray-500">
+          <Link href="/admin/pelatihan" className="hover:text-red-600">
+            Pelatihan
+          </Link>
+          <ChevronRight className="h-4 w-4" />
+          <span className="text-gray-900">{pelatihan.name}</span>
+        </div>
       </div>
 
       <PelatihanInfo pelatihan={pelatihan} />

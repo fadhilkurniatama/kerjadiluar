@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ChevronLeft, Edit, Trash2 } from 'lucide-react';
+import { ArrowLeft, ChevronRight, Edit, Trash2 } from 'lucide-react';
+import Link from 'next/link';
 import toast, { Toaster } from 'react-hot-toast';
 import { useLowonganDetail, useDeleteLowongan } from '@/hooks/admin/lowongan';
 import { LowonganInfo } from './components/lowongan-info';
@@ -103,38 +104,44 @@ export default function LowonganDetailModule({ id }: LowonganDetailModuleProps) 
     <div className="p-6">
       <Toaster />
       {/* Breadcrumb */}
-      <div className="mb-6">
+      <div className="flex items-center justify-between mb-6">
         <button
-          onClick={() => router.push('/admin/lowongan')}
-          className="flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors mb-4"
+          onClick={() => router.back()}
+          className="flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900 transition-colors"
         >
-          <ChevronLeft className="w-4 h-4" />
-          Kembali ke Daftar Lowongan
+          <ArrowLeft className="h-4 w-4" />
+          Kembali
         </button>
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-bold text-gray-900">Detail Lowongan</h1>
-            <p className="text-gray-600 mt-1">Informasi lengkap lowongan dan pelamar</p>
-          </div>
-          <div className="flex items-center gap-3">
-            <button
-              onClick={handleEdit}
-              className="flex items-center gap-2 px-4 py-2 text-yellow-600 hover:bg-yellow-50 rounded-lg transition-colors"
-            >
-              <Edit className="w-4 h-4" />
-              Edit
-            </button>
-            <button
-              onClick={handleDelete}
-              disabled={deleteMutation.isLoading}
-              className="flex items-center gap-2 px-4 py-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors disabled:opacity-50"
-            >
-              <Trash2 className="w-4 h-4" />
-              {deleteMutation.isLoading ? 'Menghapus...' : 'Hapus'}
-            </button>
-          </div>
+        <div className="flex items-center gap-2 text-sm text-gray-500">
+          <Link href="/admin/lowongan" className="hover:text-red-600">Lowongan</Link>
+          <ChevronRight className="h-4 w-4" />
+          <span className="text-gray-900">Detail Lowongan</span>
         </div>
       </div>
+
+      <div className="flex items-center justify-between mb-6">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900">Detail Lowongan</h1>
+          <p className="text-gray-600 mt-1">Informasi lengkap lowongan dan pelamar</p>
+        </div>
+        <div className="flex items-center gap-3">
+          <button
+            onClick={handleEdit}
+            className="flex items-center gap-2 px-4 py-2 text-yellow-600 hover:bg-yellow-50 rounded-lg transition-colors"
+          >
+            <Edit className="w-4 h-4" />
+            Edit
+          </button>
+          <button
+            onClick={handleDelete}
+            disabled={deleteMutation.isLoading}
+            className="flex items-center gap-2 px-4 py-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors disabled:opacity-50"
+          >
+            <Trash2 className="w-4 h-4" />
+            {deleteMutation.isLoading ? 'Menghapus...' : 'Hapus'}
+          </button>
+          </div>
+        </div>
 
       {/* Content */}
       <div className="space-y-6">

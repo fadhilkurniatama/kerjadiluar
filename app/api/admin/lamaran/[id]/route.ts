@@ -4,7 +4,7 @@ import { supabaseAdmin } from '@/lib/supabase';
 export async function GET(_req: NextRequest, { params }: { params: { id: string } }) {
   try {
     const { id } = params;
-    const { data, error } = await supabaseAdmin.from('lamaran').select('*, lowongan(title, company)').eq('id', id).single();
+    const { data, error } = await supabaseAdmin.from('lamaran').select('*, lowongan(judul, perusahaan)').eq('id', id).single();
     if (error) return NextResponse.json({ code: 404, status: 'error', message: 'Not found' }, { status: 404 });
     return NextResponse.json({ code: 200, status: 'success', data });
   } catch {

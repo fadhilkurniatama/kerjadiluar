@@ -3,7 +3,8 @@ import { TAkomodasi, TAkomodasiFilters, TAkomodasiForm } from './type';
 
 export const getAkomodasi = async (filters?: TAkomodasiFilters): Promise<{ data: TAkomodasi[]; total: number }> => {
   const res = await api.get('/admin/akomodasi', { params: filters });
-  return res.data;
+  const { data, meta } = res.data;
+  return { data: data ?? [], total: meta?.total ?? 0 };
 };
 
 export const getAkomodasiById = async (id: string): Promise<TAkomodasi | null> => {

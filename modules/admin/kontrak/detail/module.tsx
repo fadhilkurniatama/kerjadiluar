@@ -1,8 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowLeft, ChevronDown } from 'lucide-react';
+import { ArrowLeft, ChevronRight, ChevronDown } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import {
   useKontrakDetail,
   useUpdateKontrakStatus,
@@ -60,14 +61,19 @@ export default function KontrakDetailModule({ id }: { id: string }) {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center gap-3">
+      <div className="flex items-center justify-between">
         <button
           onClick={() => router.back()}
-          className="flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700"
+          className="flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900 transition-colors"
         >
-          <ArrowLeft className="h-4 w-4" /> Kembali
+          <ArrowLeft className="h-4 w-4" />
+          Kembali
         </button>
-        <h1 className="text-2xl font-bold text-gray-900">Detail Kontrak</h1>
+        <div className="flex items-center gap-2 text-sm text-gray-500">
+          <Link href="/admin/kontrak" className="hover:text-red-600">Kontrak</Link>
+          <ChevronRight className="h-4 w-4" />
+          <span className="text-gray-900">Detail Kontrak</span>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">

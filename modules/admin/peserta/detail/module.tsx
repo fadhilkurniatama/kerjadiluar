@@ -6,7 +6,8 @@ import DocumentReview from './components/document-review';
 import ProgressTimeline from './components/progress-timeline';
 import StatusUpdater from './components/status-updater';
 import Link from 'next/link';
-import { ChevronRight } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { ChevronRight, ArrowLeft } from 'lucide-react';
 
 function DetailSkeleton() {
   return (
@@ -20,6 +21,7 @@ function DetailSkeleton() {
 }
 
 export default function PesertaDetailModule({ id }: { id: string }) {
+  const router = useRouter();
   const { data: participant, isLoading, isError, refetch } = useParticipantDetail(id);
 
   if (isLoading) return <DetailSkeleton />;
@@ -40,10 +42,20 @@ export default function PesertaDetailModule({ id }: { id: string }) {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center gap-2 text-sm text-gray-500">
-        <Link href="/peserta" className="hover:text-red-600">Peserta</Link>
-        <ChevronRight className="h-4 w-4" />
-        <span className="text-gray-900">{participant.name}</span>
+      {/* Back button + breadcrumb */}
+      <div className="flex items-center justify-between">
+        <button
+          onClick={() => router.back()}
+          className="flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900 transition-colors"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Kembali
+        </button>
+        <div className="flex items-center gap-2 text-sm text-gray-500">
+          <Link href="/admin/peserta" className="hover:text-red-600">Peserta</Link>
+          <ChevronRight className="h-4 w-4" />
+          <span className="text-gray-900">{participant.name}</span>
+        </div>
       </div>
 
       <ParticipantHeader participant={participant} />

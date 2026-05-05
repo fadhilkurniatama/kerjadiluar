@@ -76,10 +76,11 @@ export default function LamaranModule() {
   }
 
   return (
-    <div className="p-6">
+    <>
       <Toaster />
+    <div className="space-y-6">
       {/* Header */}
-      <div className="mb-6">
+      <div>
         <h1 className="text-2xl font-bold text-gray-900">Kelola Lamaran</h1>
         <p className="text-gray-600 mt-1">
           Kelola dan review lamaran peserta untuk lowongan kerja
@@ -120,5 +121,6 @@ export default function LamaranModule() {
         variant="danger"
       />
     </div>
+    </>
   );
 }

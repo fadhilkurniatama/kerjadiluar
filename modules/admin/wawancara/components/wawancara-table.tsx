@@ -87,10 +87,10 @@ export default function WawancaraTable({
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-2">
                     <div className="flex h-8 w-8 items-center justify-center rounded-full bg-red-100 text-sm font-medium text-red-600">
-                      {w.participantName.charAt(0)}
+                      {w.participantName?.charAt(0) ?? '-'}
                     </div>
                     <span className="font-medium text-gray-900">
-                      {w.participantName}
+                      {w.participantName ?? '-'}
                     </span>
                   </div>
                 </td>

@@ -5,7 +5,14 @@ import { PipelineStep } from '@/types/pipeline';
 
 export async function getParticipants(filters?: TParticipantFilters): Promise<PaginatedResponse<TParticipant>> {
   const res = await api.get('/admin/peserta', { params: filters });
-  return res.data;
+  const { data, meta } = res.data;
+  return {
+    data: data ?? [],
+    total: meta?.total ?? 0,
+    page: meta?.page ?? 1,
+    limit: meta?.limit ?? 20,
+    totalPages: meta?.totalPages ?? 1,
+  };
 }
 
 export async function getParticipantById(id: string): Promise<TParticipant | null> {

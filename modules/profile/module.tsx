@@ -1,15 +1,14 @@
 'use client';
 
-import { BreadCrumb } from '@/components/atoms';
 import { usePathname, useRouter } from 'next/navigation';
 import { FC, ReactElement } from 'react';
-import { ViewProfileBreadCumbs } from '../../utils/constantProfile';
 import { LaporanDanBantuanSection } from './section/bantuan-dan-laporan';
 import { ChangePasswordSection } from './section/change-password';
 import { DeleteAccountSection } from './section/delete-account';
 import { EditProfileSection } from './section/edit-profile';
 import { ViewProfileModule } from './section/view-profile';
 import { ProfileSidebar } from './sidebar';
+import { User } from 'lucide-react';
 
 export const ProfileModule: FC = (): ReactElement => {
   const router = useRouter();
@@ -28,15 +27,39 @@ export const ProfileModule: FC = (): ReactElement => {
   }
 
   return (
-    <>
-      <BreadCrumb items={ViewProfileBreadCumbs} bgColor="bg-neutral-100" />
-      <div className="w-full px-8 md:px-14 lg:px-16 bg-neutral-100 pb-20">
-        <div className="w-full mb-4 md:mb-6 lg:mb-8">
-          <header className="max-w-[1440px] mx-auto">
-            <h1 className="text-xl font-bold text-neutral-800">Profil Kamu</h1>
-          </header>
+    <div className="min-h-screen" style={{ background: '#f5f3ee' }}>
+      {/* Header */}
+      <div
+        className="relative overflow-hidden"
+        style={{
+          background:
+            'linear-gradient(135deg, #7f0000 0%, #b91c1c 30%, #c0392b 60%, #9b1c1c 100%)',
+        }}
+      >
+        <div
+          className="absolute inset-0 opacity-5"
+          style={{
+            backgroundImage:
+              'radial-gradient(circle, #fff 1px, transparent 1px)',
+            backgroundSize: '24px 24px',
+          }}
+        />
+        <div className="relative container mx-auto px-4 max-w-7xl py-10">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-4 rounded-full text-xs font-bold border border-white/30 bg-white/10 text-white uppercase tracking-widest">
+            <User className="w-3.5 h-3.5" /> Profil
+          </div>
+          <h1 className="text-3xl md:text-4xl font-black text-white mb-2 drop-shadow-md">
+            Profil Kamu
+          </h1>
+          <p className="text-red-100 text-base max-w-xl">
+            Kelola informasi akun, ubah password, dan pengaturan lainnya.
+          </p>
         </div>
-        <section className="min-h-[66vh] w-full mx-auto max-w-[1440px]">
+      </div>
+
+      {/* Content */}
+      <div className="container mx-auto px-4 max-w-7xl py-8">
+        <section className="min-h-[66vh]">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <ProfileSidebar />
             <div className="col-span-2">
@@ -55,6 +78,6 @@ export const ProfileModule: FC = (): ReactElement => {
           </div>
         </section>
       </div>
-    </>
+    </div>
   );
 };

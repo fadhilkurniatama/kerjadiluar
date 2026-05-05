@@ -45,8 +45,8 @@ export const DetailLamaranModule: FC = (): ReactElement => {
 
   if (isLoading) {
     return (
-      <main className="bg-[#FCF9F2] min-h-screen px-4 lg:px-[66px] py-12">
-        <div className="max-w-5xl mx-auto animate-pulse space-y-6">
+      <main className="min-h-screen py-12" style={{ background: '#f5f3ee' }}>
+        <div className="container mx-auto px-4 max-w-7xl animate-pulse space-y-6">
           <div className="h-8 bg-neutral-200 rounded w-1/4" />
           <div className="h-48 bg-neutral-200 rounded-3xl" />
           <div className="h-64 bg-neutral-200 rounded-3xl" />
@@ -57,8 +57,8 @@ export const DetailLamaranModule: FC = (): ReactElement => {
 
   if (!lamaran) {
     return (
-      <main className="bg-[#FCF9F2] min-h-screen px-4 lg:px-[66px] py-12">
-        <div className="max-w-4xl mx-auto text-center">
+      <main className="min-h-screen py-12" style={{ background: '#f5f3ee' }}>
+        <div className="container mx-auto px-4 max-w-7xl text-center">
           <h1 className="text-2xl font-bold text-neutral-800 mb-4">
             Detail lamaran tidak ditemukan
           </h1>
@@ -77,8 +77,8 @@ export const DetailLamaranModule: FC = (): ReactElement => {
   const StatusIcon = statusConfig.icon;
 
   return (
-    <main className="bg-[#FCF9F2] min-h-screen px-4 lg:px-[66px] py-8 pb-[60px]">
-      <div className="max-w-5xl mx-auto">
+    <main className="min-h-screen py-8 pb-16" style={{ background: '#f5f3ee' }}>
+      <div className="container mx-auto px-4 max-w-7xl">
         <button
           onClick={() => router.push('/lowongan-diluar/riwayat')}
           className="flex items-center gap-2 text-sm font-semibold text-neutral-600 hover:text-red-base transition mb-6"

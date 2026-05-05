@@ -84,8 +84,8 @@ export const BerandaModule: FC = (): ReactElement => {
 
   return (
     <BaseLayout>
-      <main className="bg-[#FCF9F2] min-h-screen px-4 lg:px-[66px] py-8 pb-[60px]">
-        <div className="max-w-6xl mx-auto">
+      <main className="min-h-screen py-8 pb-16" style={{ background: '#f5f3ee' }}>
+        <div className="container mx-auto px-4 max-w-7xl">
           {/* Welcome */}
           <div className="bg-gradient-to-r from-[#AC1F18] to-[#8C1712] rounded-2xl p-6 md:p-8 mb-8 text-white">
             <h1 className="text-2xl md:text-3xl font-bold mb-2">

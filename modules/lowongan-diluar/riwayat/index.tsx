@@ -99,8 +99,8 @@ export const RiwayatLamaranModule: FC = (): ReactElement => {
   };
 
   return (
-    <main className="bg-[#FCF9F2] min-h-screen px-4 lg:px-[66px] py-8 pb-[60px]">
-      <div className="max-w-6xl mx-auto">
+    <main className="min-h-screen py-8 pb-16" style={{ background: '#f5f3ee' }}>
+      <div className="container mx-auto px-4 max-w-7xl">
         {/* Header */}
         <div className="mb-8">
           <button

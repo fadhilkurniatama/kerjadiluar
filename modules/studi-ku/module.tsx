@@ -29,8 +29,8 @@ export const StudiKuModule: FC = (): ReactElement => {
 
   return (
     <BaseLayout>
-      <main className="min-h-screen px-4 lg:px-[66px] py-8 pb-[60px]" style={{ background: '#f5f3ee' }}>
-        <div className="max-w-5xl mx-auto">
+      <main className="min-h-screen py-8 pb-16" style={{ background: '#f5f3ee' }}>
+        <div className="container mx-auto px-4 max-w-7xl">
           <Link
             href="/beranda"
             className="flex items-center gap-2 text-sm font-semibold text-neutral-600 hover:text-red-600 transition mb-6"

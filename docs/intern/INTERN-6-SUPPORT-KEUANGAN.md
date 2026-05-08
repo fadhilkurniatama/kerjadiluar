@@ -1,174 +1,186 @@
-# Intern 6 — Support & Keuangan
+# Intern 6 — Admin Paket, Pembiayaan, Komunitas, Bantuan Darurat, Customer Care, Repatriasi
 
 **Branch:** `intern/6-support-keuangan`
-**PR target:** `development`
+**Focus:** Halaman admin untuk kelola keuangan, komunitas, dan support peserta
 
 ---
 
-## Setup
+## Tabel Supabase yang Perlu Dibuat
 
-```bash
-git clone https://github.com/ary-bod/fe-kerjadiluar.git
-cd fe-kerjadiluar
-git checkout intern/6-support-keuangan
-yarn install
-```
-
-Buat file `.env.local` (minta ke lead/Deska).
-
-```bash
-yarn dev
-```
-
-Login test: `admin@kerjadiluar.id` / `admin123`
-
----
-
-## Tugasmu
-
-### 1. Buat tabel di Supabase
-
+### `paket`
 ```sql
-CREATE TABLE IF NOT EXISTS paket (
-  id               UUID        DEFAULT gen_random_uuid() PRIMARY KEY,
-  name             TEXT        NOT NULL,
-  price            INTEGER     NOT NULL DEFAULT 0,
-  duration         TEXT        NOT NULL,
-  description      TEXT,
-  features         TEXT[]      NOT NULL DEFAULT '{}',
-  is_popular       BOOLEAN     NOT NULL DEFAULT false,
-  is_enterprise    BOOLEAN     NOT NULL DEFAULT false,
-  status           TEXT        NOT NULL DEFAULT 'active' CHECK (status IN ('active','inactive')),
-  subscriber_count INTEGER     NOT NULL DEFAULT 0,
-  created_at       TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  updated_at       TIMESTAMPTZ NOT NULL DEFAULT NOW()
+CREATE TABLE paket (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  name TEXT NOT NULL,
+  description TEXT,
+  price BIGINT NOT NULL,
+  currency TEXT DEFAULT 'IDR',
+  features TEXT[],
+  duration_months INTEGER,
+  status TEXT DEFAULT 'active',
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
 );
-
-CREATE TABLE IF NOT EXISTS pembayaran (
-  id              UUID        DEFAULT gen_random_uuid() PRIMARY KEY,
-  user_id         UUID        NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  paket_id        UUID        REFERENCES paket(id),
-  paket_name      TEXT        NOT NULL,
-  amount          INTEGER     NOT NULL,
-  payment_method  TEXT        NOT NULL,
-  status          TEXT        NOT NULL DEFAULT 'pending' CHECK (status IN ('paid','pending','failed','refunded')),
-  paid_at         TIMESTAMPTZ,
-  created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-CREATE TABLE IF NOT EXISTS pembiayaan_skema (
-  id            UUID        DEFAULT gen_random_uuid() PRIMARY KEY,
-  name          TEXT        NOT NULL,
-  type          TEXT        NOT NULL CHECK (type IN ('cicilan','beasiswa','sponsor')),
-  description   TEXT,
-  terms         TEXT[]      NOT NULL DEFAULT '{}',
-  min_amount    INTEGER     NOT NULL DEFAULT 0,
-  max_amount    INTEGER     NOT NULL DEFAULT 0,
-  interest_rate NUMERIC(5,2) NOT NULL DEFAULT 0,
-  status        TEXT        NOT NULL DEFAULT 'active' CHECK (status IN ('active','inactive')),
-  created_at    TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  updated_at    TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-CREATE TABLE IF NOT EXISTS pembiayaan_pengajuan (
-  id           UUID        DEFAULT gen_random_uuid() PRIMARY KEY,
-  user_id      UUID        NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  skema_id     UUID        NOT NULL REFERENCES pembiayaan_skema(id),
-  amount       INTEGER     NOT NULL,
-  status       TEXT        NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','approved','rejected','disbursed')),
-  reviewed_by  TEXT,
-  notes        TEXT,
-  created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  updated_at   TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-CREATE TABLE IF NOT EXISTS komunitas (
-  id           UUID        DEFAULT gen_random_uuid() PRIMARY KEY,
-  name         TEXT        NOT NULL,
-  country      TEXT        NOT NULL,
-  description  TEXT,
-  member_count INTEGER     NOT NULL DEFAULT 0,
-  post_count   INTEGER     NOT NULL DEFAULT 0,
-  status       TEXT        NOT NULL DEFAULT 'active' CHECK (status IN ('active','inactive')),
-  created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  updated_at   TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-CREATE TABLE IF NOT EXISTS posts (
-  id              UUID        DEFAULT gen_random_uuid() PRIMARY KEY,
-  komunitas_id    UUID        NOT NULL REFERENCES komunitas(id) ON DELETE CASCADE,
-  author_id       UUID        NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  content         TEXT        NOT NULL,
-  likes_count     INTEGER     NOT NULL DEFAULT 0,
-  comments_count  INTEGER     NOT NULL DEFAULT 0,
-  status          TEXT        NOT NULL DEFAULT 'published' CHECK (status IN ('published','hidden','flagged')),
-  created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-CREATE TABLE IF NOT EXISTS tiket (
-  id               UUID        DEFAULT gen_random_uuid() PRIMARY KEY,
-  user_id          UUID        NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  subject          TEXT        NOT NULL,
-  message          TEXT        NOT NULL,
-  status           TEXT        NOT NULL DEFAULT 'open' CHECK (status IN ('open','in-progress','resolved')),
-  assigned_to      TEXT,
-  resolved_at      TIMESTAMPTZ,
-  created_at       TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  updated_at       TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-CREATE TABLE IF NOT EXISTS repatriasi (
-  id                  UUID        DEFAULT gen_random_uuid() PRIMARY KEY,
-  user_id             UUID        NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  country             TEXT        NOT NULL CHECK (country IN ('jp','kr')),
-  company             TEXT        NOT NULL,
-  contract_end_date   DATE        NOT NULL,
-  status              TEXT        NOT NULL DEFAULT 'kontrak-habis' CHECK (status IN ('kontrak-habis','tiket-diproses','dalam-perjalanan','sudah-tiba')),
-  ticket_info         TEXT,
-  notes               TEXT,
-  created_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  updated_at          TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-ALTER TABLE paket                DISABLE ROW LEVEL SECURITY;
-ALTER TABLE pembayaran           DISABLE ROW LEVEL SECURITY;
-ALTER TABLE pembiayaan_skema     DISABLE ROW LEVEL SECURITY;
-ALTER TABLE pembiayaan_pengajuan DISABLE ROW LEVEL SECURITY;
-ALTER TABLE komunitas            DISABLE ROW LEVEL SECURITY;
-ALTER TABLE posts                DISABLE ROW LEVEL SECURITY;
-ALTER TABLE tiket                DISABLE ROW LEVEL SECURITY;
-ALTER TABLE repatriasi           DISABLE ROW LEVEL SECURITY;
 ```
 
-### 2. Implementasi API Routes
+### `pembayaran`
+```sql
+CREATE TABLE pembayaran (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+  paket_id UUID REFERENCES paket(id) ON DELETE SET NULL,
+  amount BIGINT NOT NULL,
+  currency TEXT DEFAULT 'IDR',
+  method TEXT,
+  status TEXT DEFAULT 'pending',
+  paid_at TIMESTAMPTZ,
+  invoice_url TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+```
 
-**Admin routes:**
-- `app/api/admin/paket/route.ts` + `[id]/route.ts` — CRUD paket + list pembayaran
-- `app/api/admin/pembiayaan/route.ts` + `[id]/route.ts` — CRUD skema + list pengajuan
-- `app/api/admin/komunitas/route.ts` + `[id]/route.ts` — CRUD komunitas + moderasi post
-- `app/api/admin/customer-care/route.ts` + `[id]/route.ts` — list tiket + update status
-- `app/api/admin/repatriasi/route.ts` + `[id]/route.ts` — list + update status repatriasi
-- `app/api/admin/bantuan-darurat/route.ts` + `[id]/route.ts` — list tiket darurat
-- `app/api/admin/notifikasi/route.ts` — broadcast notifikasi
-- `app/api/admin/laporan/route.ts` — generate laporan (bisa return mock data dulu)
+### `pembiayaan`
+```sql
+CREATE TABLE pembiayaan (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+  amount BIGINT NOT NULL,
+  currency TEXT DEFAULT 'IDR',
+  type TEXT DEFAULT 'loan',
+  status TEXT DEFAULT 'pending',
+  approved_by TEXT,
+  approved_at TIMESTAMPTZ,
+  notes TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+```
 
-**User routes:**
-- `app/api/paket/route.ts` — list paket aktif
-- `app/api/pembiayaan/route.ts` + `ajukan/route.ts` — list skema + ajukan pembiayaan
-- `app/api/komunitas/route.ts` + `bergabung/route.ts` — list komunitas + bergabung
-- `app/api/tiket/route.ts` + `[id]/route.ts` — CRUD tiket user
-- `app/api/bantuan-darurat/route.ts` — kirim laporan darurat
-- `app/api/repatriasi/route.ts` — status repatriasi user
-- `app/api/notifikasi/route.ts` + `[id]/route.ts` + `mark-all/route.ts`
+### `komunitas`
+```sql
+CREATE TABLE komunitas (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  name TEXT NOT NULL,
+  description TEXT,
+  country TEXT,
+  category TEXT,
+  member_count INTEGER DEFAULT 0,
+  status TEXT DEFAULT 'active',
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+```
 
-### 3. Halaman yang harus berfungsi
+### `komunitas_posts`
+```sql
+CREATE TABLE komunitas_posts (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  komunitas_id UUID REFERENCES komunitas(id) ON DELETE CASCADE,
+  user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+  content TEXT NOT NULL,
+  likes INTEGER DEFAULT 0,
+  status TEXT DEFAULT 'published',
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+```
 
-Admin: `/admin/paket`, `/admin/pembiayaan`, `/admin/komunitas`, `/admin/customer-care`, `/admin/bantuan-darurat`, `/admin/repatriasi`, `/admin/notifikasi`, `/admin/laporan`
+### `tiket_support`
+```sql
+CREATE TABLE tiket_support (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+  subject TEXT NOT NULL,
+  message TEXT NOT NULL,
+  category TEXT,
+  priority TEXT DEFAULT 'medium',
+  status TEXT DEFAULT 'open',
+  resolved_by TEXT,
+  resolved_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+```
 
-User: `/pilihan-paket`, `/pembiayaan`, `/komunitas`, `/customer-care`, `/bantuan-darurat`, `/repatriasi`, `/notifikasi`
+### `customer_care`
+```sql
+CREATE TABLE customer_care (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+  agent_id TEXT,
+  subject TEXT,
+  status TEXT DEFAULT 'open',
+  channel TEXT DEFAULT 'chat',
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+```
+
+### `repatriasi`
+```sql
+CREATE TABLE repatriasi (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+  return_date DATE,
+  origin TEXT,
+  destination TEXT DEFAULT 'Indonesia',
+  reason TEXT,
+  status TEXT DEFAULT 'planned',
+  notes TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+```
 
 ---
 
-## Selesai
+## File yang Sudah Ada (Tinggal Test & Fix)
 
-Jalankan `yarn build` — harus zero errors. Buat PR ke `development`.
+### Backend
+- `app/api/admin/paket/route.ts` + `[id]/route.ts` + `payments/route.ts` + `payments/export/route.ts`
+- `app/api/admin/pembiayaan/route.ts` + `[id]/route.ts` + `skema/route.ts`
+- `app/api/admin/komunitas/route.ts` + `[id]/route.ts` + `posts/route.ts` + `posts/[id]/route.ts`
+- `app/api/admin/bantuan-darurat/route.ts` + `[id]/route.ts`
+- `app/api/admin/customer-care/route.ts` + `[id]/route.ts`
+- `app/api/admin/repatriasi/route.ts` + `[id]/route.ts`
+
+### Frontend
+- `hooks/admin/paket/`, `hooks/admin/pembiayaan/`, `hooks/admin/komunitas/`, `hooks/admin/bantuan-darurat/`, `hooks/admin/customer-care/`, `hooks/admin/repatriasi/`
+- `modules/admin/paket/`, `modules/admin/pembiayaan/`, `modules/admin/komunitas/`, `modules/admin/bantuan-darurat/`, `modules/admin/customer-care/`, `modules/admin/repatriasi/`
+- `app/admin/paket/`, `app/admin/pembiayaan/`, `app/admin/komunitas/`, `app/admin/bantuan-darurat/`, `app/admin/customer-care/`, `app/admin/repatriasi/`
+
+---
+
+## Checklist Task
+
+### Setup
+- [ ] Buat semua tabel di atas di Supabase
+- [ ] Insert beberapa data dummy
+
+### Test & Fix API (lakukan untuk setiap modul)
+- [ ] `GET /api/admin/[modul]` — list tampil dengan pagination
+- [ ] `GET /api/admin/[modul]/[id]` — detail tampil
+- [ ] `POST /api/admin/[modul]` — create berhasil
+- [ ] `PUT /api/admin/[modul]/[id]` — update berhasil
+- [ ] `DELETE /api/admin/[modul]/[id]` — hapus berhasil
+
+### Test & Fix UI
+- [ ] `/admin/paket` — tabel paket tampil, CRUD berfungsi, tab payments tampil riwayat pembayaran
+- [ ] `/admin/pembiayaan` — tabel tampil, approval pembiayaan berfungsi
+- [ ] `/admin/komunitas` — tabel komunitas tampil, posts bisa dimoderasi
+- [ ] `/admin/bantuan-darurat` — tabel tiket tampil, resolve tiket berfungsi
+- [ ] `/admin/customer-care` — tabel tiket support tampil
+- [ ] `/admin/repatriasi` — tabel kepulangan tampil, status bisa diupdate
+
+### Selesai
+- [ ] `yarn build` tidak ada error
+- [ ] Buat PR ke `development`
+
+---
+
+## Catatan
+
+- Bantuan darurat menggunakan tabel `tiket_support` — kolom: `subject`, `message`, `category`, `priority`, `status`
+- Paket adalah master data yang bisa di-CRUD penuh; pembayaran hanya bisa dilihat dan diupdate statusnya
+- Komunitas posts bisa dimoderasi (publish/unpublish/delete) oleh admin

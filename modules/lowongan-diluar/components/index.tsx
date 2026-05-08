@@ -156,7 +156,7 @@ export const CardLowonganDiluar: FC<CardLowonganDiluarProps> = ({
                 Deal Killers (Batas)
               </span>
               <span className="text-sm font-black text-[#C33149] leading-snug">
-                {deadline}
+                {deadline ? new Date(deadline).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '-'}
               </span>
             </div>
             <div className="flex flex-col border-l-[3px] border-[#C33149]/30 pl-3">

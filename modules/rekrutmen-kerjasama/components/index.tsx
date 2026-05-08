@@ -1,6 +1,6 @@
 import { FC, ReactElement } from 'react';
 import { TRekrutmenKerjasamaItem } from '@/hooks/rekrutmen-kerjasama/type';
-import { Building2, MapPin, Briefcase, DollarSign, Calendar, CheckCircle2, XCircle } from 'lucide-react';
+import { Building2, MapPin, Briefcase, Calendar, CheckCircle2, XCircle } from 'lucide-react';
 
 export const RekrutmenKerjasamaHeroSection: FC = (): ReactElement => {
   return (
@@ -21,7 +21,8 @@ export const RekrutmenKerjasamaCard: FC<{ item: TRekrutmenKerjasamaItem }> = ({ 
       {/* Header */}
       <div className="flex items-start justify-between mb-4">
         <div className="flex-1">
-          <h3 className="font-semibold text-lg text-neutral-900 mb-1">{item.company_name}</h3>
+          <h3 className="font-semibold text-lg text-neutral-900 mb-1">{item.name}</h3>
+          <p className="text-sm text-neutral-500 mb-1">{item.company}</p>
           <div className="flex items-center gap-2 text-sm text-neutral-600">
             <MapPin className="w-4 h-4" />
             <span>{item.country}</span>
@@ -35,45 +36,43 @@ export const RekrutmenKerjasamaCard: FC<{ item: TRekrutmenKerjasamaItem }> = ({ 
         </div>
       </div>
 
-      {/* Industry */}
+      {/* Sector */}
       <div className="flex items-center gap-2 text-sm text-neutral-600 mb-3">
         <Building2 className="w-4 h-4" />
-        <span>{item.industry}</span>
+        <span>{item.sector}</span>
       </div>
 
-      {/* Position */}
-      <div className="flex items-center gap-2 text-sm font-medium text-neutral-900 mb-3">
-        <Briefcase className="w-4 h-4" />
-        <span>{item.position_available}</span>
-      </div>
-
-      {/* Salary & Duration */}
+      {/* Quota & Deadline */}
       <div className="space-y-2 mb-4">
         <div className="flex items-center gap-2 text-sm text-neutral-600">
-          <DollarSign className="w-4 h-4" />
-          <span>{item.salary_range}</span>
+          <Briefcase className="w-4 h-4" />
+          <span>Kuota: {item.quota} orang</span>
         </div>
-        <div className="flex items-center gap-2 text-sm text-neutral-600">
-          <Calendar className="w-4 h-4" />
-          <span>Kontrak {item.contract_duration}</span>
-        </div>
+        {item.deadline && (
+          <div className="flex items-center gap-2 text-sm text-neutral-600">
+            <Calendar className="w-4 h-4" />
+            <span>Deadline: {new Date(item.deadline).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+          </div>
+        )}
       </div>
 
       {/* Requirements Preview */}
-      <div className="mt-auto pt-4 border-t border-neutral-100">
-        <p className="text-xs font-medium text-neutral-700 mb-2">Persyaratan:</p>
-        <ul className="text-xs text-neutral-600 space-y-1">
-          {item.requirements.slice(0, 2).map((req, idx) => (
-            <li key={idx} className="flex items-start gap-1">
-              <span className="text-red-600 mt-0.5">•</span>
-              <span className="line-clamp-1">{req}</span>
-            </li>
-          ))}
-          {item.requirements.length > 2 && (
-            <li className="text-red-600 font-medium">+{item.requirements.length - 2} lainnya</li>
-          )}
-        </ul>
-      </div>
+      {item.requirements?.length > 0 && (
+        <div className="mt-auto pt-4 border-t border-neutral-100">
+          <p className="text-xs font-medium text-neutral-700 mb-2">Persyaratan:</p>
+          <ul className="text-xs text-neutral-600 space-y-1">
+            {item.requirements.slice(0, 2).map((req, idx) => (
+              <li key={idx} className="flex items-start gap-1">
+                <span className="text-red-600 mt-0.5">•</span>
+                <span className="line-clamp-1">{req}</span>
+              </li>
+            ))}
+            {item.requirements.length > 2 && (
+              <li className="text-red-600 font-medium">+{item.requirements.length - 2} lainnya</li>
+            )}
+          </ul>
+        </div>
+      )}
     </div>
   );
 };

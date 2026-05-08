@@ -23,24 +23,24 @@ export async function GET(req: NextRequest) {
       (lamaranData ?? []).map(async (l: any) => {
         const [userRes, lowonganRes] = await Promise.all([
           supabaseAdmin.from('users').select('full_name, email').eq('id', l.user_id).single(),
-          supabaseAdmin.from('lowongan').select('judul, perusahaan, negara').eq('id', l.lowongan_id).single(),
+          supabaseAdmin.from('lowongan').select('title, company, country').eq('id', l.lowongan_id).single(),
         ]);
-        const negara = (lowonganRes.data?.negara ?? 'jp').toLowerCase();
-        const countryCode = negara === 'korea' || negara === 'kr' ? 'kr' : 'jp';
+        const countryVal = (lowonganRes.data?.country ?? 'jp').toLowerCase();
+        const countryCode = countryVal === 'korea' || countryVal === 'kr' ? 'kr' : 'jp';
         return {
           id: l.id,
           participantId: l.user_id,
-          participantName: userRes.data?.full_name ?? l.nama_lengkap ?? '-',
-          participantEmail: userRes.data?.email ?? l.email ?? '-',
-          cvUrl: l.cv_file_name ?? '',
+          participantName: userRes.data?.full_name ?? '-',
+          participantEmail: userRes.data?.email ?? '-',
+          cvUrl: '',
           lowonganId: l.lowongan_id,
-          lowonganTitle: lowonganRes.data?.judul ?? '-',
-          company: lowonganRes.data?.perusahaan ?? '-',
+          lowonganTitle: lowonganRes.data?.title ?? '-',
+          company: lowonganRes.data?.company ?? '-',
           country: countryCode,
           score: l.match_score ?? 0,
           criteria: { bahasa: 0, skill: 0, experience: 0, tipe: 0, gaji: 0 },
           status: l.status ?? 'suggested',
-          adminNotes: l.catatan_admin ?? '',
+          adminNotes: l.notes ?? '',
           createdAt: l.created_at,
         };
       })

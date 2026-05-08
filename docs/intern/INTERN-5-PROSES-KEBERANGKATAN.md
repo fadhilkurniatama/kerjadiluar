@@ -1,164 +1,167 @@
-# Intern 5 — Proses Keberangkatan
+# Intern 5 — Admin Wawancara, Kontrak, Visa, Akomodasi, Perjalanan
 
 **Branch:** `intern/5-proses-keberangkatan`
-**PR target:** `development`
+**Focus:** Halaman admin untuk kelola proses keberangkatan peserta
 
 ---
 
-## Setup
+## Tabel Supabase yang Perlu Dibuat
 
-```bash
-git clone https://github.com/ary-bod/fe-kerjadiluar.git
-cd fe-kerjadiluar
-git checkout intern/5-proses-keberangkatan
-yarn install
-```
-
-Buat file `.env.local` (minta ke lead/Deska).
-
-```bash
-yarn dev
-```
-
-Login test: `admin@kerjadiluar.id` / `admin123`
-
----
-
-## Tugasmu
-
-### 1. Buat tabel di Supabase
-
+### `wawancara`
 ```sql
-CREATE TABLE IF NOT EXISTS wawancara (
-  id           UUID        DEFAULT gen_random_uuid() PRIMARY KEY,
-  user_id      UUID        NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  company      TEXT        NOT NULL,
-  position     TEXT        NOT NULL,
-  date         DATE        NOT NULL,
-  time         TEXT        NOT NULL,
-  type         TEXT        NOT NULL CHECK (type IN ('online','offline')),
-  location     TEXT        NOT NULL,
-  interviewer  TEXT        NOT NULL,
-  status       TEXT        NOT NULL DEFAULT 'scheduled' CHECK (status IN ('scheduled','completed','cancelled')),
-  result       TEXT        CHECK (result IN ('passed','failed','pending')),
-  notes        TEXT,
-  cancel_reason TEXT,
-  created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  updated_at   TIMESTAMPTZ NOT NULL DEFAULT NOW()
+CREATE TABLE wawancara (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+  lowongan_id UUID REFERENCES lowongan(id) ON DELETE SET NULL,
+  type TEXT DEFAULT 'online',
+  scheduled_at TIMESTAMPTZ,
+  location TEXT,
+  interviewer TEXT,
+  status TEXT DEFAULT 'scheduled',
+  result TEXT,
+  notes TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
 );
-
-CREATE TABLE IF NOT EXISTS kontrak (
-  id            UUID        DEFAULT gen_random_uuid() PRIMARY KEY,
-  user_id       UUID        NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  type          TEXT        NOT NULL CHECK (type IN ('program','kerja-ln')),
-  company       TEXT        NOT NULL,
-  position      TEXT        NOT NULL,
-  duration      TEXT        NOT NULL,
-  start_date    DATE        NOT NULL,
-  end_date      DATE        NOT NULL,
-  salary        TEXT        NOT NULL,
-  benefits      TEXT[]      NOT NULL DEFAULT '{}',
-  document_url  TEXT,
-  status        TEXT        NOT NULL DEFAULT 'draft' CHECK (status IN ('draft','in-review','pending-signature','active','completed','terminated')),
-  reviewed_by   TEXT,
-  created_at    TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  updated_at    TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-CREATE TABLE IF NOT EXISTS visa (
-  id            UUID        DEFAULT gen_random_uuid() PRIMARY KEY,
-  user_id       UUID        NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  country       TEXT        NOT NULL CHECK (country IN ('jp','kr')),
-  visa_type     TEXT        NOT NULL,
-  status        TEXT        NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','in-review','approved','rejected')),
-  submitted_at  TIMESTAMPTZ,
-  approved_at   TIMESTAMPTZ,
-  notes         TEXT,
-  document_url  TEXT,
-  created_at    TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  updated_at    TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-CREATE TABLE IF NOT EXISTS akomodasi (
-  id            UUID        DEFAULT gen_random_uuid() PRIMARY KEY,
-  user_id       UUID        NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  name          TEXT        NOT NULL,
-  address       TEXT        NOT NULL,
-  country       TEXT        NOT NULL CHECK (country IN ('jp','kr')),
-  check_in      DATE,
-  check_out     DATE,
-  status        TEXT        NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','confirmed','cancelled')),
-  notes         TEXT,
-  created_at    TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  updated_at    TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-CREATE TABLE IF NOT EXISTS perjalanan (
-  id              UUID        DEFAULT gen_random_uuid() PRIMARY KEY,
-  user_id         UUID        NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  flight_number   TEXT,
-  departure_date  DATE,
-  arrival_date    DATE,
-  origin          TEXT,
-  destination     TEXT,
-  status          TEXT        NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','confirmed','departed','arrived')),
-  insurance_url   TEXT,
-  notes           TEXT,
-  created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  updated_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-ALTER TABLE wawancara  DISABLE ROW LEVEL SECURITY;
-ALTER TABLE kontrak    DISABLE ROW LEVEL SECURITY;
-ALTER TABLE visa       DISABLE ROW LEVEL SECURITY;
-ALTER TABLE akomodasi  DISABLE ROW LEVEL SECURITY;
-ALTER TABLE perjalanan DISABLE ROW LEVEL SECURITY;
 ```
 
-### 2. Implementasi API Routes
+### `kontrak`
+```sql
+CREATE TABLE kontrak (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+  lowongan_id UUID REFERENCES lowongan(id) ON DELETE SET NULL,
+  contract_number TEXT UNIQUE,
+  start_date DATE,
+  end_date DATE,
+  salary BIGINT,
+  salary_currency TEXT DEFAULT 'JPY',
+  status TEXT DEFAULT 'draft',
+  file_url TEXT,
+  signed_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+```
 
-**Admin routes** (GET list + POST, GET/PUT/DELETE by id):
-- `app/api/admin/wawancara/route.ts`
-- `app/api/admin/kontrak/route.ts` + `[id]/route.ts`
-- `app/api/admin/visa/route.ts` + `[id]/route.ts`
-- `app/api/admin/akomodasi/route.ts` + `[id]/route.ts`
-- `app/api/admin/perjalanan/route.ts` + `[id]/route.ts`
+### `visa`
+```sql
+CREATE TABLE visa (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+  type TEXT DEFAULT 'work',
+  country TEXT NOT NULL,
+  application_date DATE,
+  approval_date DATE,
+  expiry_date DATE,
+  status TEXT DEFAULT 'pending',
+  notes TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+```
 
-**User routes:**
-- `app/api/interview-awal/route.ts` + `[id]/route.ts` — wawancara awal milik user
-- `app/api/interview/route.ts` + `[id]/route.ts` + `[id]/confirm/route.ts`
-- `app/api/wawancara/route.ts` + `[id]/route.ts`
-- `app/api/kontrak/route.ts` + `[id]/route.ts`
-- `app/api/visa/route.ts`
-- `app/api/akomodasi/route.ts` + `booking/route.ts`
-- `app/api/perjalanan/route.ts`
+### `akomodasi`
+```sql
+CREATE TABLE akomodasi (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  name TEXT NOT NULL,
+  country TEXT NOT NULL,
+  address TEXT,
+  type TEXT DEFAULT 'dormitory',
+  capacity INTEGER DEFAULT 1,
+  occupied INTEGER DEFAULT 0,
+  price_per_month BIGINT,
+  currency TEXT DEFAULT 'JPY',
+  facilities TEXT[],
+  status TEXT DEFAULT 'available',
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+```
 
-### 3. Halaman yang harus berfungsi
+### `perjalanan`
+```sql
+CREATE TABLE perjalanan (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+  departure_date DATE,
+  arrival_date DATE,
+  origin TEXT,
+  destination TEXT,
+  flight_number TEXT,
+  airline TEXT,
+  status TEXT DEFAULT 'scheduled',
+  notes TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+```
 
-Admin: `/admin/wawancara`, `/admin/kontrak`, `/admin/visa`, `/admin/akomodasi`, `/admin/perjalanan`
-
-User: `/interview-awal`, `/wawancara-persetujuan`, `/kontrak`, `/kontrak-kerja`, `/visa-izin-tinggal`, `/perjalanan-asuransi`, `/pendampingan-tempat-tinggal`
-
-### 4. Contoh GET list milik user yang login
-
-```typescript
-export async function GET(request: NextRequest) {
-  const session = await getServerSession(authOptions);
-  if (!session?.user) return NextResponse.json({ code: 401, status: 'error' }, { status: 401 });
-
-  const userId = (session.user as any).id;
-  const { data, error } = await supabaseAdmin
-    .from('wawancara')
-    .select('*')
-    .eq('user_id', userId)
-    .order('created_at', { ascending: false });
-
-  return NextResponse.json({ code: 200, status: 'success', data });
-}
+### `asuransi`
+```sql
+CREATE TABLE asuransi (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+  provider TEXT NOT NULL,
+  policy_number TEXT UNIQUE,
+  type TEXT DEFAULT 'health',
+  start_date DATE,
+  end_date DATE,
+  coverage_amount BIGINT,
+  currency TEXT DEFAULT 'JPY',
+  status TEXT DEFAULT 'active',
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
 ```
 
 ---
 
-## Selesai
+## File yang Sudah Ada (Tinggal Test & Fix)
 
-Jalankan `yarn build` — harus zero errors. Buat PR ke `development`.
+### Backend
+- `app/api/admin/wawancara/route.ts` + `[id]/route.ts`
+- `app/api/admin/kontrak/route.ts` + `[id]/route.ts`
+- `app/api/admin/visa/route.ts` + `[id]/route.ts` + `[id]/dokumen/[docId]/route.ts` + `stats/route.ts`
+- `app/api/admin/akomodasi/route.ts` + `[id]/route.ts`
+- `app/api/admin/perjalanan/route.ts` + `[id]/route.ts` + `asuransi/route.ts`
+
+### Frontend
+- `hooks/admin/wawancara/`, `hooks/admin/kontrak/`, `hooks/admin/visa/`, `hooks/admin/akomodasi/`, `hooks/admin/perjalanan/`
+- `modules/admin/wawancara/`, `modules/admin/kontrak/`, `modules/admin/visa/`, `modules/admin/akomodasi/`, `modules/admin/perjalanan/`
+- `app/admin/wawancara/`, `app/admin/kontrak/`, `app/admin/visa/`, `app/admin/akomodasi/`, `app/admin/perjalanan/`
+
+---
+
+## Checklist Task
+
+### Setup
+- [ ] Buat semua tabel di atas di Supabase
+- [ ] Insert beberapa data dummy
+
+### Test & Fix API (lakukan untuk setiap modul)
+- [ ] `GET /api/admin/[modul]` — list tampil dengan pagination
+- [ ] `GET /api/admin/[modul]/[id]` — detail tampil
+- [ ] `POST /api/admin/[modul]` — create berhasil
+- [ ] `PUT /api/admin/[modul]/[id]` — update berhasil
+- [ ] `DELETE /api/admin/[modul]/[id]` — hapus berhasil (kecuali wawancara & kontrak — hanya update status)
+
+### Test & Fix UI
+- [ ] `/admin/wawancara` — tabel tampil, jadwal wawancara bisa dikelola
+- [ ] `/admin/kontrak` — tabel tampil, status kontrak bisa diupdate
+- [ ] `/admin/visa` — tabel tampil, status visa bisa diupdate
+- [ ] `/admin/akomodasi` — tabel tampil, form create/edit berfungsi
+- [ ] `/admin/perjalanan` — tabel tampil, data perjalanan & asuransi bisa dikelola
+
+### Selesai
+- [ ] `yarn build` tidak ada error
+- [ ] Buat PR ke `development`
+
+---
+
+## Catatan
+
+- Wawancara dan kontrak bersifat **update status** — admin tidak create dari nol, tapi mengelola yang sudah ada dari proses sebelumnya
+- Akomodasi adalah master data yang bisa di-CRUD penuh oleh admin
+- Visa dan perjalanan dikelola admin berdasarkan data peserta yang sudah ada

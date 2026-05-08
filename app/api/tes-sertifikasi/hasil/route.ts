@@ -21,7 +21,7 @@ export async function GET(req: NextRequest) {
       tesName: row.tes_sertifikasi?.name ?? '',
       skor: row.score ?? 0,
       passing_score: row.tes_sertifikasi?.passing_score ?? 0,
-      status: row.status === 'passed' ? 'lulus' : row.status === 'failed' ? 'tidak_lulus' : 'pending',
+      status: row.status ?? 'pending',
       tanggal: row.taken_at,
       sertifikatUrl: row.sertifikat_url ?? undefined,
     }));

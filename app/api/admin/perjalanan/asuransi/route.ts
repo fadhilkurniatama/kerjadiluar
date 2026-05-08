@@ -10,7 +10,7 @@ export async function GET(req: NextRequest) {
     const limit = parseInt(searchParams.get('limit') ?? '20');
     const offset = (page - 1) * limit;
 
-    let query = supabaseAdmin.from('asuransi_user').select('*', { count: 'exact' });
+    let query = supabaseAdmin.from('asuransi').select('*', { count: 'exact' });
     if (search) query = query.or(`paket_asuransi_id.ilike.%${search}%`);
     if (status) query = query.eq('status', status);
     query = query.range(offset, offset + limit - 1).order('created_at', { ascending: false });

@@ -1,14 +1,17 @@
 export type TRekrutmenKerjasamaItem = {
-  id: number;
-  company_name: string;
+  id: string;
+  name: string;
+  company: string;
   country: string;
-  industry: string;
-  position_available: string;
-  salary_range: string;
-  contract_duration: string;
+  sector: string;
+  description: string;
+  quota: number;
+  deadline: string;
   requirements: string[];
   benefits: string[];
   status: 'active' | 'closed';
+  logo: string;
+  createdAt: string;
 };
 
 export type TRekrutmenKerjasamaResponse = {

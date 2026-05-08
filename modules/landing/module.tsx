@@ -40,7 +40,6 @@ export const LandingPageModules: FC = () => {
       <QuotaSection />
       <PaketSection />
       <CompetencySection />
-      <PaketSection />
       {/*  */}
       {/* 3 dibawah ini tambahan */}
       {/* <JenisPekerjaanSection /> */}

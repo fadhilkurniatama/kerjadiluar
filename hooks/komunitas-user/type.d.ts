@@ -1,10 +1,16 @@
 export type TGrupKomunitas = {
   id: string;
   nama: string;
-  negara: 'jp' | 'kr' | 'all';
+  negara: string;
+  kota: string;
   deskripsi: string;
-  jumlahAnggota: number;
-  joined: boolean;
+  tipe: string;
+  jumlah_anggota: number;
+  is_private: boolean;
+  thumbnail: string | null;
+  joined?: boolean;
+  created_at: string;
+  updated_at: string;
 };
 
 export type TPost = {

@@ -4,12 +4,18 @@ import { supabaseAdmin } from '@/lib/supabase';
 function mapRow(row: any) {
   return {
     id: row.id,
-    lamaranId: row.lamaran_id ?? '',
-    date: row.date ?? row.tanggal ?? '',
-    time: row.time ?? row.waktu ?? '',
-    zoomLink: row.zoom_link ?? row.link_zoom ?? '',
-    status: row.status ?? row.status_user ?? 'scheduled',
-    notes: row.notes ?? row.catatan_admin ?? '',
+    participantId: row.user_id ?? '',
+    company: row.company ?? '',
+    position: row.position ?? '',
+    date: row.date ?? '',
+    time: row.time ?? '',
+    type: row.type ?? 'online',
+    location: row.location ?? '',
+    interviewer: row.interviewer ?? '',
+    status: row.status ?? 'scheduled',
+    result: row.result ?? null,
+    notes: row.notes ?? '',
+    cancelReason: row.cancel_reason ?? '',
     createdAt: row.created_at ?? '',
   };
 }
@@ -23,7 +29,7 @@ export async function GET(req: NextRequest) {
     const offset = (page - 1) * limit;
 
     let query = supabaseAdmin.from('wawancara').select('*', { count: 'exact' });
-    if (status) query = query.or(`status.eq.${status},status_user.eq.${status}`);
+    if (status) query = query.eq('status', status);
     query = query.range(offset, offset + limit - 1).order('created_at', { ascending: false });
 
     const { data, count, error } = await query;

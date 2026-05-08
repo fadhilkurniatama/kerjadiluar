@@ -1,12 +1,14 @@
 export type TVisaIzinTinggalItem = {
-  id: number;
-  visa_type: string;
-  country: string;
-  description: string;
-  processing_time: string;
-  documents_required: string[];
-  fee: string;
+  id: string;
+  nama: string;
+  negara: string;
+  deskripsi: string;
+  estimasi_proses: string;
+  persyaratan: string[];
+  biaya: string;
   status: 'available' | 'unavailable';
+  created_at: string;
+  updated_at: string;
 };
 
 export type TVisaIzinTinggalResponse = {

@@ -4,11 +4,11 @@ import { supabaseAdmin } from '@/lib/supabase';
 function mapRow(row: any) {
   return {
     id: row.id,
-    name: row.name ?? row.nama ?? '',
-    price: row.price ?? row.harga ?? 0,
-    currency: row.currency ?? row.mata_uang ?? 'IDR',
-    features: row.features ?? row.fitur ?? [],
-    isPopular: row.is_popular ?? row.isPopular ?? false,
+    name: row.name ?? '',
+    price: row.price ?? 0,
+    currency: row.currency ?? 'IDR',
+    features: row.features ?? [],
+    isPopular: row.is_popular ?? false,
     status: row.status ?? 'active',
     createdAt: row.created_at ?? '',
   };

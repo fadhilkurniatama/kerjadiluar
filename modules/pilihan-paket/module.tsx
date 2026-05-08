@@ -6,6 +6,7 @@ import { LayoutFooter } from '../../components/footer/footer-layout/footer';
 import { PricingCard, FeatureComparisonTable } from './components';
 import { FeatureComparisonData } from '../../hooks/pilihan-paket/constant';
 import { usePilihanPaketList } from '../../hooks/pilihan-paket/hook';
+import { Package } from 'lucide-react';
 
 export const PilihPaketModule: FC = (): ReactElement => {
   const { data: response } = usePilihanPaketList();
@@ -13,38 +14,32 @@ export const PilihPaketModule: FC = (): ReactElement => {
 
   return (
     <BaseLayout title="Pilihan Paket">
-      <section className="relative w-full bg-gradient-to-br from-neutral-900 via-neutral-800 to-red-base overflow-hidden">
-        {/* Background Image - Iconic Japan Scenery */}
-        <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-40"
-          style={{
-            backgroundImage:
-              "url('https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?q=80&w=2000&auto=format&fit=crop')",
-          }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-br from-neutral-900/70 via-neutral-800/60 to-red-base/75" />
+      <div className="min-h-screen" style={{ background: '#f5f3ee' }}>
+        {/* Hero Section */}
+        <div className="relative overflow-hidden bg-cover bg-center" style={{ backgroundImage: 'url(/images/kerjadiluar/landingPage/invitation/poster-1.png)' }}>
+          <div className="absolute inset-0 bg-black/40" />
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, rgba(192,57,43,0.4) 0%, rgba(231,76,60,0.2) 40%, rgba(216,27,96,0.3) 100%)' }} />
 
-        <div className="absolute top-0 right-0 w-96 h-96 bg-red-base/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-72 h-72 bg-yellow-400/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 pointer-events-none" />
+          <div className="relative container mx-auto px-4 py-16 md:py-24 max-w-7xl">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full text-sm font-semibold border border-white/40 bg-white/10 backdrop-blur-sm text-white">
+                <Package className="w-4 h-4" /> Pilihan Paket
+              </div>
 
-        <div className="relative z-10 max-w-[1200px] mx-auto px-6 py-20 text-center">
-          <span className="inline-block bg-red-base/20 border border-red-base/40 text-red-base text-[12px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-6">
-            Pilihan Paket
-          </span>
-          <h1 className="text-white text-4xl md:text-5xl font-extrabold leading-tight mb-4">
-            Pilih Jalur Terbaik Menuju{' '}
-            <span className="text-yellow-400">Karir di Jepang & Korea</span>
-          </h1>
-          <p className="text-neutral-300 text-[16px] max-w-[700px] mx-auto leading-relaxed">
-            Mau mulai dari nol atau sudah siap kerja? Semua ada jalurnya. Kami
-            bantu sampai kamu tembus kerja di Jepang & Korea — sesuai dengan
-            pengalaman dan kesiapanmu.
-          </p>
+              <h1 className="text-3xl md:text-[44px] md:leading-[54px] font-bold uppercase text-white mb-6 drop-shadow-md">
+                Pilih Jalur Terbaik Menuju <br />
+                Karir di Jepang & Korea
+              </h1>
+
+              <p className="text-base md:text-[22px] md:leading-[32px] text-gold-base max-w-2xl font-bold mb-6 drop-shadow-md">
+                Mau mulai dari nol atau sudah siap kerja? Semua ada jalurnya. Kami bantu sampai kamu tembus kerja di Jepang & Korea.
+              </p>
+            </div>
+          </div>
         </div>
-      </section>
 
-      <section className="w-full bg-neutral-100 py-20 px-6">
-        <div className="max-w-[1200px] mx-auto">
+        {/* Pricing Cards */}
+        <div className="container mx-auto px-4 py-16 max-w-7xl">
           <p className="text-center text-neutral-500 text-[13px] uppercase font-bold tracking-widest mb-12">
             Transparan · Terpercaya · Terjangkau
           </p>
@@ -58,7 +53,7 @@ export const PilihPaketModule: FC = (): ReactElement => {
           <p className="text-center text-neutral-400 text-[13px] mt-12">
             Butuh info lebih lanjut?{' '}
             <a
-              href="/hubungi-kami"
+              href="/customer-care"
               className="text-red-base font-semibold hover:underline transition-all"
             >
               Hubungi tim kami
@@ -66,26 +61,25 @@ export const PilihPaketModule: FC = (): ReactElement => {
             — konsultasi gratis, tanpa tekanan.
           </p>
         </div>
-      </section>
 
-      {/* Feature Comparison Table Section */}
-      <section className="w-full bg-white py-20 px-6">
-        <div className="max-w-[1200px] mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-neutral-900 text-3xl font-extrabold mb-3">
-              Perbandingan Fitur Paket
-            </h2>
-            <p className="text-neutral-600 text-[15px] max-w-[600px] mx-auto">
-              Lihat detail perbandingan fitur dari setiap paket untuk membantu
-              Anda memilih yang paling sesuai
-            </p>
+        {/* Feature Comparison Table Section */}
+        <section className="w-full bg-white py-20 px-6">
+          <div className="max-w-7xl mx-auto">
+            <div className="text-center mb-12">
+              <h2 className="text-neutral-900 text-3xl font-extrabold mb-3">
+                Perbandingan Fitur Paket
+              </h2>
+              <p className="text-neutral-600 text-base max-w-[600px] mx-auto">
+                Lihat detail perbandingan fitur dari setiap paket untuk membantu Anda memilih yang paling sesuai
+              </p>
+            </div>
+
+            <FeatureComparisonTable data={FeatureComparisonData} />
           </div>
+        </section>
 
-          <FeatureComparisonTable data={FeatureComparisonData} />
-        </div>
-      </section>
-
-      <LayoutFooter />
+        <LayoutFooter />
+      </div>
     </BaseLayout>
   );
 };

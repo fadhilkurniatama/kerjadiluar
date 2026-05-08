@@ -4,7 +4,21 @@ import { supabaseAdmin } from '@/lib/supabase';
 export async function GET(_req: NextRequest, { params }: { params: { id: string } }) {
   const { data, error } = await supabaseAdmin.from('pelatihan').select('*').eq('id', params.id).single();
   if (error) return NextResponse.json({ code: 404, status: 'error', message: 'Not found' }, { status: 404 });
-  return NextResponse.json({ code: 200, status: 'success', data });
+  const mapped = {
+    id: data.id,
+    name: data.name ?? '',
+    description: data.description ?? '',
+    category: data.category ?? '',
+    duration: data.duration ?? '',
+    schedule: data.schedule ?? '',
+    instructor: data.instructor ?? '',
+    capacity: data.capacity ?? 0,
+    enrolled: data.enrolled ?? 0,
+    thumbnail: data.thumbnail ?? '',
+    is_free: data.is_free ?? false,
+    status: data.status,
+  };
+  return NextResponse.json({ code: 200, status: 'success', data: mapped });
 }
 
 export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {

@@ -5,14 +5,14 @@ export async function GET(req: NextRequest) {
   try {
     const { searchParams } = req.nextUrl;
     const search = searchParams.get('search') ?? '';
-    const negara = searchParams.get('negara') ?? '';
+    const country = searchParams.get('country') ?? searchParams.get('negara') ?? '';
     const page = parseInt(searchParams.get('page') ?? '1');
     const limit = parseInt(searchParams.get('limit') ?? '20');
     const offset = (page - 1) * limit;
 
     let query = supabaseAdmin.from('visa_type').select('*', { count: 'exact' });
     if (search) query = query.ilike('name', `%${search}%`);
-    if (negara) query = query.eq('country', negara);
+    if (country) query = query.eq('country', country);
     query = query.range(offset, offset + limit - 1).order('created_at', { ascending: false });
 
     const { data, count, error } = await query;

@@ -1,188 +1,129 @@
-# Panduan Intern — Kerjadiluar
+# Panduan Intern — Kerjadiluar Admin Panel
 
-Selamat datang! Dokumen ini adalah panduan umum untuk semua intern.
+## Tentang Project
+Platform penempatan tenaga kerja Indonesia ke Jepang & Korea Selatan.
+Stack: Next.js 14, TypeScript, Supabase, TanStack Query, Tailwind CSS.
+
+---
+
+## Cara Menggunakan Kiro (AI Agent)
+
+Kiro adalah AI coding assistant yang sudah terpasang di project ini. Gunakan Kiro untuk:
+- Generate SQL schema tabel
+- Fix bug di API route atau hook
+- Explain pattern yang digunakan
+- Review kode sebelum PR
+
+**Cara pakai di terminal:**
+```bash
+kiro "buat SQL schema untuk tabel pelatihan"
+kiro "fix bug di hooks/admin/pelatihan/request.ts"
+kiro "jelaskan pattern hooks/admin/peserta/"
+```
+
+**Atau gunakan Claude Code CLI:**
+```bash
+claude "cek apakah API /api/admin/pelatihan sudah return data dengan benar"
+```
 
 ---
 
 ## Branch Kamu
 
-| Intern | Branch | Domain |
-|--------|--------|--------|
-| **Intern 1** | `intern/1-peserta-profile` | Peserta & Profile |
-| **Intern 2** | `intern/2-lowongan-lamaran` | Lowongan & Lamaran |
-| **Intern 3** | `intern/3-matching-rekrutmen` | Matching & Rekrutmen Mitra |
-| **Intern 4** | `intern/4-pelatihan-learning` | Pelatihan, Program Persiapan, Tes, Pembekalan |
-| **Intern 5** | `intern/5-proses-keberangkatan` | Wawancara, Kontrak, Visa, Akomodasi, Perjalanan |
-| **Intern 6** | `intern/6-support-keuangan` | Paket, Pembiayaan, Komunitas, Support, Repatriasi |
-
-Detail tugas masing-masing ada di file `INTERN-<nomor>-*.md` di folder ini.
+| Intern | Branch | Domain Admin |
+|--------|--------|--------------|
+| Intern 1 | `intern/1-peserta-profile` | Peserta |
+| Intern 2 | `intern/2-lowongan-lamaran` | Lowongan & Lamaran |
+| Intern 3 | `intern/3-matching-rekrutmen` | Matching & Rekrutmen |
+| Intern 4 | `intern/4-pelatihan-learning` | Pelatihan, Program Persiapan, Tes Sertifikasi, Pembekalan |
+| Intern 5 | `intern/5-proses-keberangkatan` | Wawancara, Kontrak, Visa, Akomodasi, Perjalanan |
+| Intern 6 | `intern/6-support-keuangan` | Paket, Pembiayaan, Komunitas, Bantuan Darurat, Customer Care, Repatriasi |
 
 ---
 
-## Setup Awal
+## Golden Example — Modul Peserta
 
-```bash
-git clone https://github.com/ary-bod/fe-kerjadiluar.git
-cd fe-kerjadiluar
-git checkout intern/<nomormu-nama>
-yarn install
+Semua modul admin mengikuti pattern yang sama. Pelajari modul `peserta` sebagai referensi utama:
+
 ```
+hooks/admin/peserta/
+├── type.d.ts      → TypeScript interfaces
+├── request.ts     → fungsi API (axios)
+├── hook.ts        → useQuery + useMutation
+└── index.ts       → barrel export
 
-Buat `.env.local` di root project — minta file ini ke lead (Deska).
+modules/admin/peserta/
+├── module.tsx                    → assembly utama
+└── components/
+    ├── participant-table.tsx     → tabel + filter + pagination
+    └── participant-filters.tsx   → komponen filter
 
-```bash
-yarn dev   # dev server di http://localhost:4200
-```
-
----
-
-## Akun Test
-
-| Email | Password | Role |
-|-------|----------|------|
-| admin@kerjadiluar.id | admin123 | superadmin → `/admin/dashboard` |
-| staff@kerjadiluar.id | staff123 | admin → `/admin/dashboard` |
-| user@kerjadiluar.id | user123 | user → `/beranda` |
-
----
-
-## Aturan Wajib
-
-### Jangan sentuh file ini (milik lead):
-```
-lib/supabase.ts
-middleware.ts
-app/api/auth/
-next.config.js
-tailwind.config.js
-components/layouts/
-```
-
-### Jangan edit file milik intern lain:
-```
-Intern 1: hooks/admin/peserta/, modules/admin/peserta/, app/admin/peserta/
-Intern 2: hooks/admin/lowongan/, hooks/admin/lamaran/, app/api/lowongan/, app/api/lamaran/
-Intern 3: hooks/admin/matching/, hooks/admin/rekrutmen/, app/api/matching/
-Intern 4: hooks/admin/pelatihan/, hooks/admin/tes-sertifikasi/, app/pelatihan/, app/studi-ku/
-Intern 5: app/api/wawancara/, app/api/kontrak/, app/api/visa/, app/kontrak/, app/visa-izin-tinggal/
-Intern 6: app/api/paket/, app/api/komunitas/, app/api/tiket/, app/komunitas/, app/pilihan-paket/
+app/admin/peserta/
+├── page.tsx                      → halaman list
+└── [id]/page.tsx                 → halaman detail
 ```
 
 ---
 
-## Pattern Supabase Client
+## Pattern CRUD Admin
 
+### 1. API Route (sudah ada, tinggal test/fix)
+```
+GET    /api/admin/[feature]       → list dengan filter + pagination
+GET    /api/admin/[feature]/[id]  → detail
+POST   /api/admin/[feature]       → create
+PUT    /api/admin/[feature]/[id]  → update
+DELETE /api/admin/[feature]/[id]  → delete
+```
+
+### 2. Hook Pattern
 ```typescript
-import { supabaseAdmin } from '@/lib/supabase';
-
-// Selalu gunakan supabaseAdmin — bypass RLS, aman untuk server-side
+// hook.ts
+export function useFeatures(filters?) { ... }      // list
+export function useFeatureDetail(id) { ... }       // detail
+export function useCreateFeature() { ... }         // create mutation
+export function useUpdateFeature() { ... }         // update mutation
+export function useDeleteFeature() { ... }         // delete mutation
 ```
 
-### Format Response API (WAJIB)
-
-```typescript
-// Success list
-return NextResponse.json({
-  code: 200, status: 'success',
-  data: [...],
-  meta: { total: 100, page: 1, limit: 20, totalPages: 5 }
-});
-
-// Success single
-return NextResponse.json({ code: 200, status: 'success', data: { ... } });
-
-// Error
-return NextResponse.json(
-  { code: 404, status: 'error', message: 'Not found' },
-  { status: 404 }
-);
-```
-
-### Ambil Session User
-
-```typescript
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/app/api/auth/[...nextauth]/options';
-
-const session = await getServerSession(authOptions);
-if (!session?.user) {
-  return NextResponse.json({ code: 401, status: 'error', message: 'Unauthorized' }, { status: 401 });
-}
-const userId = (session.user as any).id;
-```
-
-### GET List + Filter + Pagination
-
-```typescript
-export async function GET(request: NextRequest) {
-  const { searchParams } = request.nextUrl;
-  const search = searchParams.get('search') ?? '';
-  const page   = Number(searchParams.get('page')  ?? 1);
-  const limit  = Number(searchParams.get('limit') ?? 20);
-
-  let query = supabaseAdmin.from('nama_tabel').select('*', { count: 'exact' });
-  if (search) query = query.ilike('nama_kolom', `%${search}%`);
-
-  const { data, error, count } = await query
-    .order('created_at', { ascending: false })
-    .range((page - 1) * limit, page * limit - 1);
-
-  if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });
-
-  return NextResponse.json({
-    code: 200, status: 'success', data,
-    meta: { total: count ?? 0, page, limit, totalPages: Math.ceil((count ?? 0) / limit) },
-  });
-}
+### 3. Response Format
+```json
+{ "code": 200, "status": "success", "data": [...], "meta": { "total": 0, "page": 1, "limit": 20, "totalPages": 0 } }
 ```
 
 ---
 
-## Alur Kerja Harian
+## Alur Kerja
 
-```bash
-# Setiap pagi sebelum mulai:
-git pull origin intern/<branch-kamu>
-
-# Selesai satu task:
-git add [file yang kamu ubah saja]
-git commit -m "feat(modul): deskripsi singkat"
-git push origin intern/<branch-kamu>
-```
+1. **Clone & setup** — `git checkout intern/[nomor]-[nama]` → `yarn install` → `yarn dev`
+2. **Buat SQL** — Buat tabel di Supabase sesuai assignment kamu
+3. **Test API** — Buka browser/Postman, test semua endpoint
+4. **Fix bug** — Kalau ada error, fix di API route atau hook
+5. **Test UI** — Login ke `/admin/dashboard`, cek semua halaman domain kamu
+6. **PR** — Buat pull request ke branch `development`
 
 ---
 
-## Cara Submit PR
+## Definition of Done
 
-1. `yarn build` — harus zero errors
-2. Buka GitHub → New Pull Request
-3. From: `intern/<branch-kamu>` → To: `development`
-4. Judul: `feat(modul): apa yang dikerjakan`
-5. Tag Deska untuk review
-
----
-
-## Checklist Sebelum PR
-
-```
-[ ] yarn build zero errors
-[ ] Semua halaman bisa dibuka tanpa console error
-[ ] API response format { code, status, data, meta? } sudah benar
-[ ] Loading skeleton ada di setiap halaman
-[ ] Empty state ada jika data kosong
-[ ] Tidak ada console.log tertinggal
-[ ] Tidak commit .env.local atau folder .next/
-[ ] Semua import pakai @/ bukan ../../
-```
+Setiap modul dianggap selesai jika:
+- [ ] Tabel Supabase sudah dibuat
+- [ ] List halaman tampil data dari DB (bukan mock)
+- [ ] Create form bisa tambah data baru
+- [ ] Edit form bisa update data
+- [ ] Delete bisa hapus data dengan konfirmasi
+- [ ] Filter & search berfungsi
+- [ ] Pagination berfungsi
+- [ ] `yarn build` tidak ada error
 
 ---
 
-## Referensi
+## Baca Assignment Kamu
 
-| Butuh apa | Lihat di |
-|-----------|----------|
-| Contoh API real (Supabase) | `app/api/auth/profile/route.ts`, `app/api/users/route.ts` |
-| Contoh admin hook lengkap | `hooks/admin/peserta/` |
-| Tipe data per modul | `hooks/admin/<modul>/type.d.ts` |
-| Schema DB | `supabase/schema.sql` |
-| Contoh admin module | `modules/admin/peserta/module.tsx` |
+Lihat file assignment spesifik kamu di folder ini:
+- `INTERN-1-PESERTA-PROFILE.md`
+- `INTERN-2-LOWONGAN-LAMARAN.md`
+- `INTERN-3-MATCHING-REKRUTMEN.md`
+- `INTERN-4-PELATIHAN-LEARNING.md`
+- `INTERN-5-PROSES-KEBERANGKATAN.md`
+- `INTERN-6-SUPPORT-KEUANGAN.md`

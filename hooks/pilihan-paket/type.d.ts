@@ -1,11 +1,13 @@
 export type TPilihanPaketItem = {
   id: string;
-  name: string;
-  description: string;
-  price: string;
-  features: string[];
+  nama: string;
+  harga: number;
+  mata_uang: string;
+  fitur: string[];
   is_popular: boolean;
-  duration: string;
+  status: string;
+  created_at: string;
+  updated_at: string;
 };
 
 export type TPilihanPaketResponse = {

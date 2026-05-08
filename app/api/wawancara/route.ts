@@ -1,6 +1,24 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase';
 
+function mapRow(row: any) {
+  return {
+    id: row.id,
+    userId: row.user_id ?? '',
+    company: row.company ?? '',
+    position: row.position ?? '',
+    date: row.date ?? '',
+    time: row.time ?? '',
+    type: row.type ?? 'online',
+    location: row.location ?? '',
+    interviewer: row.interviewer ?? '',
+    status: row.status ?? 'scheduled',
+    result: row.result ?? 'pending',
+    notes: row.notes ?? '',
+    createdAt: row.created_at ?? '',
+  };
+}
+
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = req.nextUrl;
@@ -17,7 +35,7 @@ export async function GET(req: NextRequest) {
 
     const { data, count, error } = await query;
     if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });
-    return NextResponse.json({ code: 200, status: 'success', data, meta: { total: count ?? 0, page, limit, totalPages: Math.ceil((count ?? 0) / limit) } });
+    return NextResponse.json({ code: 200, status: 'success', data: (data ?? []).map(mapRow), meta: { total: count ?? 0, page, limit, totalPages: Math.ceil((count ?? 0) / limit) } });
   } catch {
     return NextResponse.json({ code: 500, status: 'error', message: 'Internal Server Error' }, { status: 500 });
   }

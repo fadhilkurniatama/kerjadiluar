@@ -9,7 +9,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ code: 400, status: 'error', message: 'komunitasId and user_id required' }, { status: 400 });
     }
     const { data, error } = await supabaseAdmin
-      .from('komunitas_member')
+      .from('anggota_komunitas')
       .insert({ komunitas_id: komunitasId, user_id })
       .select()
       .single();

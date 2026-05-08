@@ -2,21 +2,19 @@ import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase';
 
 function mapRow(row: any) {
-  const countryMap: Record<string, string> = { 'Jepang': 'jp', 'Japan': 'jp', 'Korea': 'kr', 'Korea Selatan': 'kr' };
-  const typeMap: Record<string, string> = { 'Full-time': 'full-time', 'Part-time': 'full-time', 'Contract': 'contract', 'Internship': 'contract' };
   return {
     id: row.id,
-    title: row.title ?? row.judul ?? '',
-    company: row.company ?? row.perusahaan ?? '',
-    country: countryMap[row.country ?? row.negara] ?? row.country ?? row.negara ?? 'jp',
-    type: typeMap[row.tipe_kontrak] ?? row.type ?? 'full-time',
+    title: row.title ?? '',
+    company: row.company ?? '',
+    country: row.country ?? 'jp',
+    type: row.type ?? 'full-time',
     status: row.status ?? 'open',
-    salary: row.salary ?? (row.gaji_min ? `${row.mata_uang ?? ''} ${row.gaji_min?.toLocaleString()}–${row.gaji_max?.toLocaleString()}` : ''),
-    description: row.description ?? row.deskripsi ?? '',
-    requirements: row.requirements ?? row.kualifikasi ?? [],
+    salary: row.salary ?? '',
+    description: row.description ?? '',
+    requirements: row.requirements ?? [],
     deadline: row.deadline ?? '',
     postedAt: row.posted_at ?? row.created_at ?? '',
-    applicantCount: row.applicant_count ?? row.applicantCount ?? 0,
+    applicantCount: row.applicant_count ?? 0,
   };
 }
 

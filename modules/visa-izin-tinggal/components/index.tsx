@@ -8,13 +8,13 @@ import { TVisaIzinTinggalItem } from '../../../hooks/visa-izin-tinggal/type.d';
 export const VisaCard: FC<TVisaIzinTinggalItem> = (props): ReactElement => {
   const {
     id,
-    visa_type,
-    country,
-    description,
-    processing_time,
-    fee,
+    nama,
+    negara,
+    deskripsi,
+    estimasi_proses,
+    biaya,
     status,
-    documents_required,
+    persyaratan,
   } = props;
 
   const statusConfig = {
@@ -22,9 +22,9 @@ export const VisaCard: FC<TVisaIzinTinggalItem> = (props): ReactElement => {
     unavailable: { text: 'Tidak Tersedia', color: 'bg-red-100 text-red-700 border-red-300' },
   };
 
-  const statusBadge = statusConfig[status];
-  const previewDocs = documents_required.slice(0, 3);
-  const remainingDocs = documents_required.length - 3;
+  const statusBadge = statusConfig[status] ?? statusConfig.unavailable;
+  const previewDocs = (persyaratan ?? []).slice(0, 3);
+  const remainingDocs = (persyaratan ?? []).length - 3;
 
   return (
     <Link
@@ -34,15 +34,15 @@ export const VisaCard: FC<TVisaIzinTinggalItem> = (props): ReactElement => {
       <div className="bg-gradient-to-br from-neutral-50 to-neutral-100 p-6 border-b-2 border-neutral-200">
         <div className="flex items-center justify-between mb-4">
           <span className="inline-flex items-center gap-2 bg-white text-neutral-700 text-[12px] font-bold px-3 py-1.5 rounded-full border-2 border-neutral-200">
-            {country}
+            {negara}
           </span>
           <span className={`text-[10px] font-bold px-3 py-1 rounded-full border ${statusBadge.color}`}>
             {statusBadge.text}
           </span>
         </div>
 
-        <h3 className="text-neutral-900 text-xl font-extrabold mb-3">{visa_type}</h3>
-        <p className="text-neutral-600 text-[13px] leading-relaxed line-clamp-3">{description}</p>
+        <h3 className="text-neutral-900 text-xl font-extrabold mb-3">{nama}</h3>
+        <p className="text-neutral-600 text-[13px] leading-relaxed line-clamp-3">{deskripsi}</p>
       </div>
 
       <div className="p-6">
@@ -53,14 +53,14 @@ export const VisaCard: FC<TVisaIzinTinggalItem> = (props): ReactElement => {
             <Clock className="w-4 h-4 text-red-base mt-0.5 shrink-0" />
             <div>
               <p className="text-[11px] text-neutral-500 uppercase font-semibold">Waktu Proses</p>
-              <p className="text-[13px] text-neutral-900 font-bold">{processing_time}</p>
+              <p className="text-[13px] text-neutral-900 font-bold">{estimasi_proses}</p>
             </div>
           </div>
           <div className="flex items-start gap-2">
             <DollarSign className="w-4 h-4 text-red-base mt-0.5 shrink-0" />
             <div>
               <p className="text-[11px] text-neutral-500 uppercase font-semibold">Biaya</p>
-              <p className="text-[13px] text-neutral-900 font-bold">{fee}</p>
+              <p className="text-[13px] text-neutral-900 font-bold">{biaya}</p>
             </div>
           </div>
         </div>
@@ -71,7 +71,7 @@ export const VisaCard: FC<TVisaIzinTinggalItem> = (props): ReactElement => {
             <p className="text-[11px] text-neutral-500 uppercase font-semibold">Dokumen Diperlukan</p>
           </div>
           <ul className="space-y-1.5 mb-2">
-            {previewDocs.map((doc, idx) => (
+            {previewDocs.map((doc: string, idx: number) => (
               <li key={idx} className="flex items-start gap-2 text-[12px] text-neutral-700">
                 <span className="mt-1 w-1 h-1 rounded-full bg-red-base shrink-0" />
                 <span>{doc}</span>

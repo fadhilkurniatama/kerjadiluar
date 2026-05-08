@@ -4,16 +4,16 @@ import { supabaseAdmin } from '@/lib/supabase';
 function mapRow(row: any) {
   return {
     id: row.id,
-    name: row.name ?? row.nama ?? '',
-    type: row.type ?? row.tipe ?? '',
-    country: row.country ?? row.negara ?? '',
-    description: row.description ?? row.deskripsi ?? '',
-    duration: row.duration ?? row.durasi ?? '',
-    passingScore: row.passing_score ?? row.nilai_lulus ?? 0,
-    price: row.price ?? row.biaya ?? 0,
-    isFree: row.is_free ?? (row.biaya === 0),
+    name: row.name ?? '',
+    type: row.type ?? '',
+    country: row.country ?? '',
+    description: row.description ?? '',
+    duration: row.duration ?? '',
+    passingScore: row.passing_score ?? 0,
+    price: row.price ?? 0,
+    isFree: row.is_free ?? false,
     isRequired: row.is_required ?? false,
-    schedule: row.schedule ?? row.next_schedule ?? '',
+    schedule: row.schedule ?? '',
     status: row.status ?? 'published',
     createdAt: row.created_at ?? '',
   };
@@ -24,15 +24,13 @@ export async function GET(req: NextRequest) {
     const { searchParams } = req.nextUrl;
     const search = searchParams.get('search') ?? '';
     const status = searchParams.get('status') ?? '';
-    const country = searchParams.get('country') ?? '';
     const page = parseInt(searchParams.get('page') ?? '1');
     const limit = parseInt(searchParams.get('limit') ?? '20');
     const offset = (page - 1) * limit;
 
     let query = supabaseAdmin.from('tes_sertifikasi').select('*', { count: 'exact' });
-    if (search) query = query.or(`nama.ilike.%${search}%,name.ilike.%${search}%`);
+    if (search) query = query.ilike('name', `%${search}%`);
     if (status) query = query.eq('status', status);
-    if (country) query = query.or(`negara.eq.${country},country.eq.${country}`);
     query = query.range(offset, offset + limit - 1).order('created_at', { ascending: false });
 
     const { data, count, error } = await query;

@@ -1,36 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { supabaseAdmin } from '@/lib/supabase';
 
 export async function GET(req: NextRequest) {
-  try {
-    const { searchParams } = req.nextUrl;
-    const user_id = searchParams.get('user_id') ?? '';
-    if (!user_id) return NextResponse.json({ code: 400, status: 'error', message: 'user_id required' }, { status: 400 });
-
-    const { data, error } = await supabaseAdmin
-      .from('cv_document')
-      .select('*')
-      .eq('user_id', user_id)
-      .eq('type', 'portofolio')
-      .order('created_at', { ascending: false });
-    if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });
-    return NextResponse.json({ code: 200, status: 'success', data });
-  } catch {
-    return NextResponse.json({ code: 500, status: 'error', message: 'Internal Server Error' }, { status: 500 });
-  }
+  const user_id = req.nextUrl.searchParams.get('user_id') ?? '';
+  if (!user_id) return NextResponse.json({ code: 400, status: 'error', message: 'user_id required' }, { status: 400 });
+  return NextResponse.json({ code: 200, status: 'success', data: [] });
 }
 
-export async function POST(req: NextRequest) {
-  try {
-    const body = await req.json();
-    const { data, error } = await supabaseAdmin
-      .from('cv_document')
-      .insert({ ...body, type: 'portofolio' })
-      .select()
-      .single();
-    if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });
-    return NextResponse.json({ code: 201, status: 'success', data }, { status: 201 });
-  } catch {
-    return NextResponse.json({ code: 500, status: 'error', message: 'Internal Server Error' }, { status: 500 });
-  }
+export async function POST() {
+  return NextResponse.json({ code: 501, status: 'error', message: 'Not implemented' }, { status: 501 });
 }

@@ -4,7 +4,7 @@ import { supabaseAdmin } from '@/lib/supabase';
 export async function GET() {
   try {
     const { data, error } = await supabaseAdmin
-      .from('user_paket')
+      .from('payment_history')
       .select('*')
       .order('created_at', { ascending: false })
       .limit(1000);

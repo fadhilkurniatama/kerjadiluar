@@ -1,10 +1,14 @@
 export type TSolusiLengkapItem = {
   id: string;
+  type: string;
   title: string;
   description: string;
-  icon: string;
-  category: 'dokumen' | 'pelatihan' | 'penempatan';
-  steps: string[];
+  category: string;
+  icon: string | null;
+  sort_order: number;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
 };
 
 export type TSolusiLengkapResponse = {

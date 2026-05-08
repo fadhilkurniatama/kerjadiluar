@@ -24,14 +24,14 @@ export async function GET(req: NextRequest) {
       (lamaranData ?? []).map(async (l: any) => {
         const [userRes, lowonganRes] = await Promise.all([
           supabaseAdmin.from('users').select('full_name, email').eq('id', l.user_id).single(),
-          supabaseAdmin.from('lowongan').select('judul, title, perusahaan, company').eq('id', l.lowongan_id).single(),
+          supabaseAdmin.from('lowongan').select('title, company').eq('id', l.lowongan_id).single(),
         ]);
         return {
           id: l.id,
           participantName: userRes.data?.full_name ?? '-',
           participantEmail: userRes.data?.email ?? '-',
-          lowonganTitle: lowonganRes.data?.title ?? lowonganRes.data?.judul ?? '-',
-          companyName: lowonganRes.data?.company ?? lowonganRes.data?.perusahaan ?? '-',
+          lowonganTitle: lowonganRes.data?.title ?? '-',
+          companyName: lowonganRes.data?.company ?? '-',
           status: l.status,
           matchScore: l.match_score,
           notes: l.notes,

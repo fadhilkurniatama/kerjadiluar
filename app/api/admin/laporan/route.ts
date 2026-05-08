@@ -6,8 +6,8 @@ export async function GET() {
     const [usersRes, pipelineRes, ticketsRes, komunitasRes] = await Promise.all([
       supabaseAdmin.from('users').select('id, role, created_at', { count: 'exact' }).eq('role', 'user'),
       supabaseAdmin.from('pipeline_history').select('step, status'),
-      supabaseAdmin.from('bantuan_darurat').select('id, status', { count: 'exact' }),
-      supabaseAdmin.from('komunitas').select('id, jumlah_anggota', { count: 'exact' }),
+      supabaseAdmin.from('tiket_support').select('id, status', { count: 'exact' }),
+      supabaseAdmin.from('komunitas').select('id, member_count', { count: 'exact' }),
     ]);
 
     const data = {
@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
     let table = 'users';
     if (type === 'lamaran') table = 'lamaran';
     else if (type === 'pelatihan') table = 'pelatihan';
-    else if (type === 'tiket') table = 'bantuan_darurat';
+    else if (type === 'tiket') table = 'tiket_support';
 
     let query = supabaseAdmin.from(table as any).select('*');
     if (dateStart) query = query.gte('created_at', dateStart);

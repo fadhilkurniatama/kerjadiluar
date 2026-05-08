@@ -9,7 +9,7 @@ export async function GET(req: NextRequest) {
     const offset = (page - 1) * limit;
 
     const { data, count, error } = await supabaseAdmin
-      .from('user_paket')
+      .from('payment_history')
       .select('*', { count: 'exact' })
       .range(offset, offset + limit - 1)
       .order('created_at', { ascending: false });

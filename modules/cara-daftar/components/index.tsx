@@ -2,9 +2,32 @@
 
 import { FC, ReactElement } from 'react';
 import { TCaraDaftarItem } from '../../../hooks/cara-daftar/type.d';
+import {
+  UserPlus, ListChecks, GraduationCap, Building2, Plane,
+  FileText, Shield, CheckCircle, ClipboardList, Briefcase,
+  Globe, Award, Heart, Star, LucideIcon,
+} from 'lucide-react';
+
+const ICON_MAP: Record<string, LucideIcon> = {
+  UserPlus,
+  ListChecks,
+  GraduationCap,
+  Building2,
+  Plane,
+  FileText,
+  Shield,
+  CheckCircle,
+  ClipboardList,
+  Briefcase,
+  Globe,
+  Award,
+  Heart,
+  Star,
+};
 
 export const StepCard: FC<TCaraDaftarItem> = (props): ReactElement => {
   const { step_number, title, description, icon, is_required } = props;
+  const IconComponent = ICON_MAP[icon];
 
   return (
     <div className="relative flex gap-6 group">
@@ -16,7 +39,7 @@ export const StepCard: FC<TCaraDaftarItem> = (props): ReactElement => {
               : 'bg-yellow-400 text-white shadow-lg shadow-yellow-400/30'
           }`}
         >
-          {icon}
+          {IconComponent ? <IconComponent className="w-7 h-7" /> : <span className="text-lg font-bold">{step_number}</span>}
         </div>
         <div className="w-0.5 h-full bg-gradient-to-b from-neutral-300 to-transparent mt-2" />
       </div>

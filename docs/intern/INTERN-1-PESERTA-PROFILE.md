@@ -1,124 +1,119 @@
-# Intern 1 — Peserta & Profile
+# Intern 1 — Admin Peserta
 
 **Branch:** `intern/1-peserta-profile`
-**PR target:** `development`
+**Focus:** Halaman admin untuk kelola data peserta
 
 ---
 
-## Setup
+## Konteks
 
-```bash
-git clone https://github.com/ary-bod/fe-kerjadiluar.git
-cd fe-kerjadiluar
-git checkout intern/1-peserta-profile
-yarn install
-```
-
-Buat file `.env.local` di root project:
-```
-NEXTAUTH_URL=http://localhost:4200
-NEXTAUTH_SECRET=6gskn4AUQVgA3r29b6sNUMLNOouMBFGY/pvTm1myNmA=
-NEXT_PUBLIC_SUPABASE_URL=https://hvvaihvccgptkgxatwle.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dmFpaHZjY2dwdGtneGF0d2xlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUyMTc4MjksImV4cCI6MjA5MDc5MzgyOX0.PRigpmO50jg_9cQ8l5H_cMIKkAiPRf2rdce9yWfrkAY
-SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dmFpaHZjY2dwdGtneGF0d2xlIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3NTIxNzgyOSwiZXhwIjoyMDkwNzkzODI5fQ.xdFlfLzkLJCnfKRXEq0U01M6nKBRYfGwcjlMrnLp9zw
-DATABASE_URL=postgresql://postgres:Godeltemon123.@db.hvvaihvccgptkgxatwle.supabase.co:5432/postgres
-```
-
-Jalankan dev server:
-```bash
-yarn dev
-```
-
-Login test: `admin@kerjadiluar.id` / `admin123`
+Modul peserta adalah **golden example** — strukturnya sudah lengkap dan bisa dijadikan referensi untuk semua modul lain. Tugasmu adalah memastikan semua fitur berjalan dengan data real dari Supabase.
 
 ---
 
-## Tugasmu
+## Tabel Supabase yang Perlu Dibuat
 
-### 1. Buat tabel di Supabase
-
-Buka Supabase Dashboard → SQL Editor → New Query, jalankan SQL berikut:
-
+### `users`
 ```sql
-CREATE TABLE IF NOT EXISTS documents (
-  id           UUID        DEFAULT gen_random_uuid() PRIMARY KEY,
-  user_id      UUID        NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  type         TEXT        NOT NULL CHECK (type IN ('paspor','ijazah','sertifikat-bahasa','skck','surat-sehat','cv','foto')),
-  file_name    TEXT        NOT NULL,
-  file_url     TEXT        NOT NULL,
-  status       TEXT        NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','approved','rejected')),
-  reviewed_by  TEXT,
-  notes        TEXT,
-  uploaded_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  updated_at   TIMESTAMPTZ NOT NULL DEFAULT NOW()
+CREATE TABLE users (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  email TEXT UNIQUE NOT NULL,
+  full_name TEXT,
+  password TEXT,
+  role TEXT DEFAULT 'user',
+  phone TEXT,
+  address TEXT,
+  date_of_birth DATE,
+  gender TEXT,
+  nationality TEXT,
+  stage TEXT DEFAULT 'registrasi',
+  status TEXT DEFAULT 'active',
+  avatar_url TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
 );
-
-CREATE INDEX IF NOT EXISTS idx_documents_user ON documents(user_id);
-ALTER TABLE documents DISABLE ROW LEVEL SECURITY;
 ```
 
-### 2. Implementasi API Routes
+### `pipeline_history`
+```sql
+CREATE TABLE pipeline_history (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+  stage TEXT NOT NULL,
+  status TEXT DEFAULT 'pending',
+  notes TEXT,
+  changed_by TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+```
 
-Semua query pakai `supabaseAdmin` dari `@/lib/supabase`. Lihat contoh di `app/api/auth/profile/route.ts`.
-
-Format response wajib: `{ code: 200, status: 'success', data: ..., meta?: ... }`
-
-**`app/api/admin/peserta/route.ts`** — GET list + POST
-- GET: query tabel `users` where `role = 'user'`, support filter `search`, `status`, `page`, `limit`
-- POST: insert user baru ke tabel `users`
-
-**`app/api/admin/peserta/[id]/route.ts`** — GET detail + PUT + DELETE
-- GET: query user by id + join documents
-- PUT: update user data
-- DELETE: soft delete (update status = 'inactive')
-
-**`app/api/admin/audit-log/route.ts`** — GET list
-- Untuk sekarang: return mock data dari `hooks/admin/audit-log/constant.ts` (tabel audit belum perlu dibuat)
-
-**`app/api/v1/user/profile/me/route.ts`** — sudah ada, pastikan berjalan benar
-
-**`app/api/auth/change-password/route.ts`** — sudah ada, pastikan berjalan benar
-
-### 3. Halaman yang harus berfungsi
-
-- `/admin/peserta` — list peserta dengan filter + pagination
-- `/admin/peserta/[id]` — detail peserta + dokumen
-- `/profile` — profil user yang login
-- `/profile/edit-profile` — form edit profil
-- `/profile/ubah-password` — form ganti password
-
-### 4. Cara kerja Supabase client
-
-```typescript
-import { supabaseAdmin } from '@/lib/supabase';
-
-// GET list dengan filter
-const { data, error, count } = await supabaseAdmin
-  .from('users')
-  .select('*', { count: 'exact' })
-  .eq('role', 'user')
-  .ilike('full_name', `%${search}%`)
-  .range((page - 1) * limit, page * limit - 1);
-
-// GET single
-const { data: user, error } = await supabaseAdmin
-  .from('users')
-  .select('*')
-  .eq('id', id)
-  .single();
-
-// UPDATE
-const { data, error } = await supabaseAdmin
-  .from('users')
-  .update({ full_name: 'baru' })
-  .eq('id', id)
-  .select()
-  .single();
+### `dokumen_peserta`
+```sql
+CREATE TABLE dokumen_peserta (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+  type TEXT NOT NULL,
+  file_url TEXT,
+  status TEXT DEFAULT 'pending',
+  notes TEXT,
+  verified_by TEXT,
+  verified_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
 ```
 
 ---
 
-## Selesai
+## File yang Sudah Ada (Tinggal Test & Fix)
 
-Jalankan `yarn build` — harus zero errors. Buat PR ke `development`.
+### Backend
+- `app/api/admin/peserta/route.ts` — GET list, POST create
+- `app/api/admin/peserta/[id]/route.ts` — GET detail, PUT update
+- `app/api/admin/peserta/dokumen/[id]/route.ts` — PUT verify dokumen
+
+### Frontend
+- `hooks/admin/peserta/` — type, request, hook, index
+- `modules/admin/peserta/` — module, components
+- `app/admin/peserta/page.tsx` — halaman list
+- `app/admin/peserta/[id]/page.tsx` — halaman detail
+
+---
+
+## Checklist Task
+
+### Setup
+- [ ] Buat 3 tabel di atas di Supabase dashboard
+- [ ] Insert beberapa data dummy untuk testing
+
+### Test & Fix API
+- [ ] `GET /api/admin/peserta` — list peserta tampil dengan pagination
+- [ ] `GET /api/admin/peserta?search=nama` — filter search berfungsi
+- [ ] `GET /api/admin/peserta/[id]` — detail peserta tampil
+- [ ] `PUT /api/admin/peserta/[id]` — update stage/status berhasil
+- [ ] `PUT /api/admin/peserta/dokumen/[id]` — verifikasi dokumen berhasil
+
+### Test & Fix UI
+- [ ] `/admin/peserta` — tabel tampil data dari DB
+- [ ] Filter by stage, status, search berfungsi
+- [ ] Pagination berfungsi
+- [ ] Klik peserta → halaman detail tampil data lengkap
+- [ ] Update stage peserta dari detail page berhasil
+
+### Selesai
+- [ ] `yarn build` tidak ada error
+- [ ] Buat PR ke `development`
+
+---
+
+## Tips Debugging
+
+Kalau API error, cek di browser console atau terminal `yarn dev`. Error paling umum:
+- Kolom tidak ada → cek nama kolom di Supabase vs kode
+- RLS (Row Level Security) → disable dulu di Supabase untuk testing
+- Foreign key error → pastikan data referensi sudah ada
+
+Gunakan Kiro untuk bantu debug:
+```
+kiro "API /api/admin/peserta return error 500, ini kodenya: [paste kode]"
+```

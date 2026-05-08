@@ -4,10 +4,10 @@ import { supabaseAdmin } from '@/lib/supabase';
 export async function GET() {
   try {
     const [totalRes, pendingRes, approvedRes, rejectedRes] = await Promise.all([
-      supabaseAdmin.from('pengajuan_visa').select('id', { count: 'exact', head: true }),
-      supabaseAdmin.from('pengajuan_visa').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
-      supabaseAdmin.from('pengajuan_visa').select('id', { count: 'exact', head: true }).eq('status', 'approved'),
-      supabaseAdmin.from('pengajuan_visa').select('id', { count: 'exact', head: true }).eq('status', 'rejected'),
+      supabaseAdmin.from('visa_application').select('id', { count: 'exact', head: true }),
+      supabaseAdmin.from('visa_application').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
+      supabaseAdmin.from('visa_application').select('id', { count: 'exact', head: true }).eq('status', 'approved'),
+      supabaseAdmin.from('visa_application').select('id', { count: 'exact', head: true }).eq('status', 'rejected'),
     ]);
     return NextResponse.json({
       code: 200,

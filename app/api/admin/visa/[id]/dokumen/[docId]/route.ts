@@ -6,7 +6,7 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string; 
     const body = await req.json();
     const { status, notes } = body;
     const { data, error } = await supabaseAdmin
-      .from('pengajuan_visa')
+      .from('visa_application')
       .update({ status, notes })
       .eq('id', params.id)
       .select()

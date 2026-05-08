@@ -1,6 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase';
 
+function mapRow(row: any) {
+  return {
+    id: row.id,
+    title: row.title ?? '',
+    description: row.description ?? '',
+    modules: Array.isArray(row.modules) ? row.modules : [],
+    status: row.status ?? 'draft',
+    createdAt: row.created_at ?? '',
+  };
+}
+
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = req.nextUrl;
@@ -17,7 +28,7 @@ export async function GET(req: NextRequest) {
 
     const { data, count, error } = await query;
     if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });
-    return NextResponse.json({ code: 200, status: 'success', data, meta: { total: count ?? 0, page, limit, totalPages: Math.ceil((count ?? 0) / limit) } });
+    return NextResponse.json({ code: 200, status: 'success', data: (data ?? []).map(mapRow), meta: { total: count ?? 0, page, limit, totalPages: Math.ceil((count ?? 0) / limit) } });
   } catch {
     return NextResponse.json({ code: 500, status: 'error', message: 'Internal Server Error' }, { status: 500 });
   }
@@ -28,7 +39,7 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const { data, error } = await supabaseAdmin.from('pembekalan').insert(body).select().single();
     if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });
-    return NextResponse.json({ code: 201, status: 'success', data }, { status: 201 });
+    return NextResponse.json({ code: 201, status: 'success', data: mapRow(data) }, { status: 201 });
   } catch {
     return NextResponse.json({ code: 500, status: 'error', message: 'Internal Server Error' }, { status: 500 });
   }

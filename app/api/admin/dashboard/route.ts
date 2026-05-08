@@ -20,7 +20,7 @@ export async function GET() {
       supabaseAdmin.from('users').select('id', { count: 'exact', head: true }).eq('role', 'user'),
       supabaseAdmin.from('pipeline_history').select('step, status'),
       supabaseAdmin.from('users').select('id, full_name, email, created_at').eq('role', 'user').order('created_at', { ascending: false }).limit(5),
-      supabaseAdmin.from('bantuan_darurat').select('id', { count: 'exact', head: true }).eq('status', 'open'),
+      supabaseAdmin.from('tiket_support').select('id', { count: 'exact', head: true }).eq('status', 'open'),
     ]);
 
     const totalPeserta = usersRes.count ?? 0;

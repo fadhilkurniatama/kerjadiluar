@@ -44,7 +44,7 @@ export const VisaDetailModule: FC<VisaDetailProps> = ({
               Visa & Izin Tinggal
             </Link>
             <ChevronRight className="w-4 h-4 text-neutral-400" />
-            <span className="text-neutral-900 font-semibold">{visa.visa_type}</span>
+            <span className="text-neutral-900 font-semibold">{visa.nama}</span>
           </div>
         </div>
       </section>
@@ -55,11 +55,11 @@ export const VisaDetailModule: FC<VisaDetailProps> = ({
           <div className="flex items-start justify-between gap-4 flex-wrap">
             <div>
               <h1 className="text-white text-3xl md:text-4xl font-extrabold mb-3">
-                {visa.visa_type}
+                {visa.nama}
               </h1>
               <div className="flex items-center gap-3 flex-wrap">
                 <span className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-white text-[13px] font-bold px-4 py-2 rounded-full border border-white/20">
-                  {visa.country}
+                  {visa.negara}
                 </span>
                 <span
                   className={`text-[11px] font-bold px-4 py-2 rounded-full border ${statusBadge.color}`}
@@ -86,7 +86,7 @@ export const VisaDetailModule: FC<VisaDetailProps> = ({
                 </h3>
               </div>
               <p className="text-neutral-900 text-2xl font-extrabold">
-                {visa.processing_time}
+                {visa.estimasi_proses}
               </p>
             </div>
 
@@ -100,7 +100,7 @@ export const VisaDetailModule: FC<VisaDetailProps> = ({
                 </h3>
               </div>
               <p className="text-neutral-900 text-2xl font-extrabold">
-                {visa.fee}
+                {visa.biaya}
               </p>
             </div>
 
@@ -140,7 +140,7 @@ export const VisaDetailModule: FC<VisaDetailProps> = ({
               Tentang Visa Ini
             </h2>
             <p className="text-neutral-700 text-[15px] leading-relaxed">
-              {visa.description}
+              {visa.deskripsi}
             </p>
           </div>
         </div>
@@ -155,7 +155,7 @@ export const VisaDetailModule: FC<VisaDetailProps> = ({
               Dokumen yang Diperlukan
             </h2>
             <ol className="space-y-4">
-              {visa.documents_required.map((doc, idx) => (
+              {(visa.persyaratan ?? []).map((doc: string, idx: number) => (
                 <li key={idx} className="flex items-start gap-4">
                   <div className="flex items-center justify-center w-8 h-8 rounded-full bg-red-base text-white text-[14px] font-bold shrink-0">
                     {idx + 1}

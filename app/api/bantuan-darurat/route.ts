@@ -9,7 +9,7 @@ export async function GET(req: NextRequest) {
     const limit = parseInt(searchParams.get('limit') ?? '20');
     const offset = (page - 1) * limit;
 
-    let query = supabaseAdmin.from('tiket_support').select('*', { count: 'exact' }).eq('category', 'darurat');
+    let query = supabaseAdmin.from('tiket_support').select('*', { count: 'exact' });
     if (userId) query = query.eq('user_id', userId);
     query = query.range(offset, offset + limit - 1).order('created_at', { ascending: false });
 

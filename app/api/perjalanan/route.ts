@@ -14,7 +14,20 @@ export async function GET(req: NextRequest) {
 
     const { data, error } = await query;
     if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });
-    return NextResponse.json({ code: 200, status: 'success', data });
+
+    const mapped = (data ?? []).map((row: any) => ({
+      id: row.id,
+      participantId: row.user_id ?? '',
+      route: row.route ?? '',
+      airline: row.airline ?? '',
+      departureDate: row.departure_date ?? '',
+      status: row.status ?? 'planned',
+      ticketNumber: row.ticket_number ?? undefined,
+      estimatedCost: row.estimated_cost ?? '',
+      notes: row.notes ?? undefined,
+    }));
+
+    return NextResponse.json({ code: 200, status: 'success', data: mapped });
   } catch {
     return NextResponse.json({ code: 500, status: 'error', message: 'Internal Server Error' }, { status: 500 });
   }

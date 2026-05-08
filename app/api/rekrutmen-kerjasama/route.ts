@@ -19,7 +19,27 @@ export async function GET(req: NextRequest) {
 
     const { data, count, error } = await query;
     if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });
-    return NextResponse.json({ code: 200, status: 'success', data, meta: { total: count ?? 0, page, limit, totalPages: Math.ceil((count ?? 0) / limit) } });
+
+    const mapped = (data ?? []).map((row: any) => ({
+      id: row.id,
+      name: row.name ?? '',
+      company: row.name ?? '',
+      country: row.country ?? '',
+      sector: row.industry ?? '',
+      description: '',
+      quota: 0,
+      deadline: '',
+      benefits: [],
+      requirements: [],
+      positions: Array.isArray(row.positions) ? row.positions : [],
+      contactPerson: row.contact_person ?? '',
+      contactEmail: row.contact_email ?? '',
+      status: row.status ?? 'active',
+      logo: '',
+      createdAt: row.created_at,
+    }));
+
+    return NextResponse.json({ code: 200, status: 'success', data: mapped, meta: { total: count ?? 0, page, limit, totalPages: Math.ceil((count ?? 0) / limit) } });
   } catch {
     return NextResponse.json({ code: 500, status: 'error', message: 'Internal Server Error' }, { status: 500 });
   }

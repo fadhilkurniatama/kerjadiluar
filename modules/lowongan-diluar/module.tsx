@@ -14,8 +14,8 @@ import {
   SkeletonCard,
   EmptyState,
   Pagination,
-  Footer,
 } from './components';
+import { LayoutFooter } from '@/components/footer';
 
 const ITEMS_PER_PAGE = 6;
 
@@ -76,8 +76,9 @@ export const LowonganDiluarModule: FC = (): ReactElement => {
         onSearchChange={(value) => handleFilterChange(() => setSearch(value))}
       />
 
-      {/* Main Content with Padding */}
-      <main className="bg-[#FCF9F2] min-h-screen px-4 lg:px-[66px] pb-[60px] pt-6">
+      {/* Main Content */}
+      <main className="min-h-screen px-4 pt-6 pb-16" style={{ background: '#f5f3ee' }}>
+        <div className="container mx-auto max-w-7xl">
         <FilterSection
           filterNegara={filterNegara}
           filterKontrak={filterKontrak}
@@ -101,14 +102,14 @@ export const LowonganDiluarModule: FC = (): ReactElement => {
         {/* Grid cards */}
         <section>
           {isLoading ? (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-6 gap-y-8 max-w-7xl mx-auto">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-6 gap-y-8">
               {Array.from({ length: ITEMS_PER_PAGE }).map((_, index) => (
                 <SkeletonCard key={index} />
               ))}
             </div>
           ) : lowonganList.length > 0 ? (
             <>
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-6 gap-y-8 max-w-7xl mx-auto">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-6 gap-y-8">
                 {lowonganList.map((lowongan) => (
                   <CardLowonganDiluar key={lowongan.id} data={lowongan} />
                 ))}
@@ -135,10 +136,10 @@ export const LowonganDiluarModule: FC = (): ReactElement => {
             />
           )}
         </section>
+        </div>
       </main>
 
-      {/* Footer */}
-      <Footer />
+      <LayoutFooter />
     </Fragment>
   );
 };

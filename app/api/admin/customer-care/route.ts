@@ -11,7 +11,7 @@ export async function GET(req: NextRequest) {
     const limit = parseInt(searchParams.get('limit') ?? '20');
     const offset = (page - 1) * limit;
 
-    let query = supabaseAdmin.from('bantuan_darurat').select('*', { count: 'exact' });
+    let query = supabaseAdmin.from('tiket_support').select('*', { count: 'exact' });
     if (search) query = query.or(`subject.ilike.%${search}%,message.ilike.%${search}%`);
     if (status) query = query.eq('status', status);
     if (category) query = query.eq('category', category);

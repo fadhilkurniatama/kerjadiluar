@@ -7,11 +7,15 @@ import { TPilihanPaketItem } from '../../../hooks/pilihan-paket/type.d';
 import { TFeatureComparison } from '../../../hooks/pilihan-paket/constant';
 
 export const PricingCard: FC<TPilihanPaketItem> = (props): ReactElement => {
-  const { name, description, price, features, is_popular, duration } = props;
+  const { nama, harga, mata_uang, fitur, is_popular } = props;
+
+  const formattedPrice = harga === 0
+    ? 'Gratis'
+    : `${mata_uang} ${harga.toLocaleString('id-ID')}`;
 
   const handleWhatsApp = () => {
     const message = encodeURIComponent(
-      `Halo, saya tertarik dengan ${name}. Bisa minta informasi lebih lanjut?`
+      `Halo, saya tertarik dengan ${nama}. Bisa minta informasi lebih lanjut?`
     );
     window.open(`https://wa.me/6285183004001?text=${message}`, '_blank');
   };
@@ -34,23 +38,13 @@ export const PricingCard: FC<TPilihanPaketItem> = (props): ReactElement => {
 
       <div className={`px-6 pt-8 pb-6 ${is_popular ? 'bg-red-base' : 'bg-white'}`}>
         <h3 className={`text-[15px] font-bold leading-snug mb-4 ${is_popular ? 'text-white' : 'text-neutral-800'}`}>
-          {name}
+          {nama}
         </h3>
-        {description && (
-          <p className={`text-[13px] mb-4 ${is_popular ? 'text-white/80' : 'text-neutral-500'}`}>
-            {description}
-          </p>
-        )}
 
         <div className="mb-2">
           <span className={`text-3xl font-extrabold ${is_popular ? 'text-white' : 'text-neutral-900'}`}>
-            {price}
+            {formattedPrice}
           </span>
-        </div>
-
-        <div className={`mt-4 inline-flex items-center gap-1 text-[12px] font-semibold px-3 py-1 rounded-full ${is_popular ? 'bg-white/20 text-white' : 'bg-red-base/10 text-red-base'}`}>
-          <span>⏱</span>
-          <span>{duration}</span>
         </div>
       </div>
 
@@ -61,7 +55,7 @@ export const PricingCard: FC<TPilihanPaketItem> = (props): ReactElement => {
           Yang Kamu Dapatkan
         </p>
         <ul className="flex flex-col gap-y-3">
-          {features.map((feature, idx) => (
+          {(fitur ?? []).map((feature, idx) => (
             <li key={idx} className={`flex items-start gap-3 text-[13px] font-medium ${is_popular ? 'text-white' : 'text-neutral-700'}`}>
               <FaCircleCheck className={`mt-0.5 w-4 h-4 shrink-0 ${is_popular ? 'text-yellow-300' : 'text-red-base'}`} />
               <span>{feature}</span>

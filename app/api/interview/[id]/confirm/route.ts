@@ -5,7 +5,7 @@ export async function POST(_req: NextRequest, { params }: { params: { id: string
   try {
     const { id } = params;
     const { data, error } = await supabaseAdmin
-      .from('interview')
+      .from('wawancara')
       .update({ status: 'confirmed' })
       .eq('id', id)
       .select()

@@ -4,10 +4,10 @@ import { supabaseAdmin } from '@/lib/supabase';
 function mapRow(row: any) {
   return {
     id: row.id,
-    name: row.name ?? row.nama ?? '',
-    country: row.country ?? row.negara ?? 'all',
-    description: row.description ?? row.deskripsi ?? '',
-    memberCount: row.member_count ?? row.jumlah_anggota ?? 0,
+    name: row.name ?? '',
+    country: row.country ?? 'all',
+    description: row.description ?? '',
+    memberCount: row.member_count ?? 0,
     postCount: row.post_count ?? 0,
     status: row.status ?? 'active',
     createdAt: row.created_at ?? '',

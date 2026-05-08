@@ -4,10 +4,10 @@ import { supabaseAdmin } from '@/lib/supabase';
 function mapRow(row: any) {
   return {
     id: row.id,
-    name: row.name ?? row.nama ?? '',
-    country: row.country ?? row.negara ?? 'all',
-    description: row.description ?? row.deskripsi ?? '',
-    memberCount: row.member_count ?? row.jumlah_anggota ?? 0,
+    name: row.name ?? '',
+    country: row.country ?? 'all',
+    description: row.description ?? '',
+    memberCount: row.member_count ?? 0,
     postCount: row.post_count ?? 0,
     status: row.status ?? 'active',
     createdAt: row.created_at ?? '',
@@ -25,9 +25,9 @@ export async function GET(req: NextRequest) {
     const offset = (page - 1) * limit;
 
     let query = supabaseAdmin.from('komunitas').select('*', { count: 'exact' });
-    if (search) query = query.or(`nama.ilike.%${search}%,deskripsi.ilike.%${search}%,name.ilike.%${search}%`);
+    if (search) query = query.or(`name.ilike.%${search}%,description.ilike.%${search}%`);
     if (status) query = query.eq('status', status);
-    if (country) query = query.or(`negara.eq.${country},country.eq.${country}`);
+    if (country) query = query.eq('country', country);
     query = query.range(offset, offset + limit - 1).order('created_at', { ascending: false });
 
     const { data, count, error } = await query;

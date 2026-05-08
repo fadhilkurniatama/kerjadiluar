@@ -4,7 +4,7 @@ import { supabaseAdmin } from '@/lib/supabase';
 export async function GET(_req: NextRequest, { params }: { params: { id: string } }) {
   try {
     const { id } = params;
-    const { data, error } = await supabaseAdmin.from('bantuan_darurat').select('*').eq('id', id).single();
+    const { data, error } = await supabaseAdmin.from('tiket_support').select('*').eq('id', id).single();
     if (error) return NextResponse.json({ code: 404, status: 'error', message: 'Not found' }, { status: 404 });
     return NextResponse.json({ code: 200, status: 'success', data });
   } catch {
@@ -16,7 +16,7 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
   try {
     const { id } = params;
     const body = await req.json();
-    const { data, error } = await supabaseAdmin.from('bantuan_darurat').update(body).eq('id', id).select().single();
+    const { data, error } = await supabaseAdmin.from('tiket_support').update(body).eq('id', id).select().single();
     if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });
     return NextResponse.json({ code: 200, status: 'success', data });
   } catch {

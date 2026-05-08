@@ -14,7 +14,7 @@ export async function GET(req: NextRequest) {
     let query = supabaseAdmin.from('pembekalan').select('*', { count: 'exact' });
     if (search) query = query.or(`title.ilike.%${search}%,description.ilike.%${search}%`);
     if (status) query = query.eq('status', status);
-    if (country) query = query.eq('country', country);
+    // country column does not exist on pembekalan table — filter ignored
     query = query.range(offset, offset + limit - 1).order('created_at', { ascending: false });
 
     const { data, count, error } = await query;

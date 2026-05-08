@@ -8,7 +8,7 @@ export async function GET(req: NextRequest) {
 
     let query = supabaseAdmin
       .from('payment_history')
-      .select('id, user_id, paket_id, amount, payment_method, status, paid_at, created_at, users(full_name, email), paket(name)');
+      .select('id, user_id, paket_id, berlaku_sampai, status, created_at, users(full_name, email), paket(nama)');
     if (status) query = query.eq('status', status);
     query = query.order('created_at', { ascending: false }).limit(1000);
 

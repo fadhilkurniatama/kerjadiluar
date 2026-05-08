@@ -11,7 +11,7 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
       .select('*')
       .eq('pelatihan_id', params.id);
     if (user_id) query = query.eq('user_id', user_id);
-    query = query.order('enrolled_at', { ascending: false });
+    query = query.order('created_at', { ascending: false });
 
     const { data, error } = await query;
     if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });

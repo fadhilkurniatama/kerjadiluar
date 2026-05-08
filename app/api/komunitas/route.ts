@@ -19,9 +19,9 @@ export async function GET(req: NextRequest) {
       if (kErr) return NextResponse.json({ code: 404, status: 'error', message: 'Not found' }, { status: 404 });
 
       const { data: posts, error: pErr } = await supabaseAdmin
-        .from('komunitas_post')
-        .select('*, users!author_id(full_name, avatar)')
-        .eq('komunitas_id', grupId)
+        .from('konten')
+        .select('*')
+        .eq('category', grupId)
         .order('created_at', { ascending: false })
         .limit(50);
       if (pErr) return NextResponse.json({ code: 500, status: 'error', message: pErr.message }, { status: 500 });

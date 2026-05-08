@@ -9,20 +9,16 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ code: 400, status: 'error', message: 'modulId, user_id, and pembekalan_id required' }, { status: 400 });
     }
     const { data: existing } = await supabaseAdmin
-      .from('pembekalan_progress')
-      .select('id, completed_modules, total_modules')
+      .from('progress_pembekalan')
+      .select('id')
       .eq('user_id', user_id)
-      .eq('pembekalan_id', pembekalan_id)
+      .eq('modul_id', modulId)
       .single();
 
     if (existing) {
-      const completed = (existing.completed_modules ?? 0) + 1;
-      const total = existing.total_modules ?? 0;
-      const progress = total > 0 ? Math.round((completed / total) * 100) : 0;
-      const status = progress >= 100 ? 'completed' : 'in_progress';
       const { data, error } = await supabaseAdmin
-        .from('pembekalan_progress')
-        .update({ completed_modules: completed, progress, status })
+        .from('progress_pembekalan')
+        .update({ selesai: true, selesai_at: new Date().toISOString() })
         .eq('id', existing.id)
         .select()
         .single();
@@ -31,8 +27,8 @@ export async function POST(req: NextRequest) {
     }
 
     const { data, error } = await supabaseAdmin
-      .from('pembekalan_progress')
-      .insert({ user_id, pembekalan_id, completed_modules: 1, status: 'in_progress' })
+      .from('progress_pembekalan')
+      .insert({ user_id, modul_id: modulId, selesai: true, selesai_at: new Date().toISOString() })
       .select()
       .single();
     if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });

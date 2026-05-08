@@ -10,9 +10,9 @@ export async function GET(req: NextRequest) {
     const offset = (page - 1) * limit;
 
     let query = supabaseAdmin
-      .from('audit_log')
+      .from('pipeline_history')
       .select('*', { count: 'exact' });
-    if (user_id) query = query.eq('target', user_id);
+    if (user_id) query = query.eq('user_id', user_id);
     query = query.range(offset, offset + limit - 1).order('created_at', { ascending: false });
 
     const { data, count, error } = await query;

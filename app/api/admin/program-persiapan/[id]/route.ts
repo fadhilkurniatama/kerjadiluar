@@ -1,12 +1,32 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase';
 
+const CATEGORY_LABELS: Record<string, string> = { bahasa: 'Bahasa', teknis: 'Teknis', softskill: 'Soft Skill' };
+
+function mapRow(row: any) {
+  return {
+    id: row.id,
+    name: row.name ?? '',
+    category: row.category ?? '',
+    categoryLabel: CATEGORY_LABELS[row.category] ?? row.category ?? '',
+    level: row.level ?? 'beginner',
+    description: row.description ?? '',
+    duration: row.duration ?? '',
+    totalModules: row.total_modules ?? 0,
+    thumbnail: row.thumbnail ?? '',
+    price: row.price ?? 0,
+    isFree: row.is_free ?? false,
+    status: row.status ?? 'draft',
+    createdAt: row.created_at ?? '',
+  };
+}
+
 export async function GET(_req: NextRequest, { params }: { params: { id: string } }) {
   try {
     const { id } = params;
     const { data, error } = await supabaseAdmin.from('program_persiapan').select('*').eq('id', id).single();
     if (error) return NextResponse.json({ code: 404, status: 'error', message: 'Not found' }, { status: 404 });
-    return NextResponse.json({ code: 200, status: 'success', data });
+    return NextResponse.json({ code: 200, status: 'success', data: mapRow(data) });
   } catch {
     return NextResponse.json({ code: 500, status: 'error', message: 'Internal Server Error' }, { status: 500 });
   }
@@ -18,7 +38,7 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
     const body = await req.json();
     const { data, error } = await supabaseAdmin.from('program_persiapan').update(body).eq('id', id).select().single();
     if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });
-    return NextResponse.json({ code: 200, status: 'success', data });
+    return NextResponse.json({ code: 200, status: 'success', data: mapRow(data) });
   } catch {
     return NextResponse.json({ code: 500, status: 'error', message: 'Internal Server Error' }, { status: 500 });
   }

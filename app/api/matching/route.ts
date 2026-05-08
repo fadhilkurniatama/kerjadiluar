@@ -1,6 +1,36 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase';
 
+function mapRow(row: any) {
+  const lowongan = row.lowongan ?? {};
+  const statusMap: Record<string, string> = {
+    pending: 'pending',
+    review: 'pending',
+    interview: 'matched',
+    accepted: 'matched',
+    rejected: 'not-matched',
+    withdrawn: 'not-matched',
+  };
+    const salary = lowongan.salary ? `${lowongan.currency ?? ''} ${lowongan.salary}`.trim() : '-';
+
+  return {
+    id: row.id,
+    userId: row.user_id ?? '',
+    lowonganId: row.lowongan_id ?? '',
+    lowonganTitle: lowongan.title ?? '',
+    company: lowongan.company ?? '',
+    country: lowongan.country ?? '',
+    position: lowongan.title ?? '',
+    salary,
+    matchScore: row.status === 'accepted' ? 90 : row.status === 'interview' ? 75 : row.status === 'review' ? 60 : 50,
+    status: statusMap[row.status] ?? 'pending',
+    matchedAt: row.created_at ?? '',
+    reasons: [],
+    category: lowongan.industry ?? 'technology',
+    image: '',
+  };
+}
+
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = req.nextUrl;
@@ -11,15 +41,15 @@ export async function GET(req: NextRequest) {
     const offset = (page - 1) * limit;
 
     let query = supabaseAdmin
-      .from('matching')
-      .select('*, lowongan(title, company, country, city)', { count: 'exact' });
+      .from('lamaran')
+      .select('*, lowongan(title, company, country, city, salary, currency, industry)', { count: 'exact' });
     if (user_id) query = query.eq('user_id', user_id);
     if (status) query = query.eq('status', status);
     query = query.range(offset, offset + limit - 1).order('created_at', { ascending: false });
 
     const { data, count, error } = await query;
     if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });
-    return NextResponse.json({ code: 200, status: 'success', data, meta: { total: count ?? 0, page, limit, totalPages: Math.ceil((count ?? 0) / limit) } });
+    return NextResponse.json({ code: 200, status: 'success', data: (data ?? []).map(mapRow), meta: { total: count ?? 0, page, limit, totalPages: Math.ceil((count ?? 0) / limit) } });
   } catch {
     return NextResponse.json({ code: 500, status: 'error', message: 'Internal Server Error' }, { status: 500 });
   }

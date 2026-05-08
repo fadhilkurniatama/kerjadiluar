@@ -10,7 +10,7 @@ export async function POST(req: NextRequest) {
     }
     const { data, error } = await supabaseAdmin
       .from('pembiayaan_pengajuan')
-      .insert({ user_id, skema_id, amount, notes, status: 'pending' })
+      .insert({ user_id, skema_id, jumlah: amount, tujuan_penggunaan: notes ?? '', status: 'pending' })
       .select()
       .single();
     if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });

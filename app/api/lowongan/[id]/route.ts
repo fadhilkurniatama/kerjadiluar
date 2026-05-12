@@ -2,25 +2,16 @@ import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase';
 
 function mapRow(row: any) {
-  const status = row.status === 'active' ? 'open' : row.status;
   return {
     ...row,
-    status,
-    gajiMin: 0,
-    gajiMax: 0,
-    mataUang: row.currency ?? 'JPY',
-    judul: row.title ?? '',
-    perusahaan: row.company ?? '',
-    negara: row.country ?? '',
-    kota: row.city ?? '',
-    tipeKontrak: row.type ?? '',
-    kategori: row.industry ?? '',
-    deskripsi: row.description ?? '',
-    kualifikasi: row.requirements ?? [],
-    benefit: row.benefits ?? [],
-    tanggungjawab: [],
-    logoPerusahaan: null,
-    deskripsiLengkap: null,
+    status: row.status === 'active' ? 'open' : row.status,
+    gajiMin: row.gaji_min ?? 0,
+    gajiMax: row.gaji_max ?? 0,
+    mataUang: row.mata_uang ?? 'JPY',
+    tipeKontrak: row.tipe_kontrak ?? '',
+    logoPerusahaan: row.logo_perusahaan ?? null,
+    deskripsiLengkap: row.deskripsi_lengkap ?? '',
+    tanggungjawab: row.tanggung_jawab ?? [],
     createdAt: row.created_at ?? '',
     updatedAt: row.updated_at ?? '',
   };

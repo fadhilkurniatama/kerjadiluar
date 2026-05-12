@@ -77,8 +77,8 @@ export function LowonganTable({
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">
                   <div className="flex items-center gap-2">
-                    <span className="text-lg">{COUNTRIES[lowongan.country].flag}</span>
-                    <span className="text-sm text-gray-600">{COUNTRIES[lowongan.country].label}</span>
+                    <span className="text-lg">{COUNTRIES[lowongan.country as keyof typeof COUNTRIES]?.flag ?? '🌐'}</span>
+                    <span className="text-sm text-gray-600">{COUNTRIES[lowongan.country as keyof typeof COUNTRIES]?.label ?? lowongan.country}</span>
                   </div>
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">

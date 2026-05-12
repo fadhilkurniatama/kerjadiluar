@@ -65,8 +65,8 @@ export function RekrutmenTable({
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">
                   <div className="flex items-center gap-2">
-                    <span className="text-lg">{COUNTRIES[rekrutmen.country].flag}</span>
-                    <span className="text-sm text-gray-600">{COUNTRIES[rekrutmen.country].label}</span>
+                    <span className="text-lg">{COUNTRIES[rekrutmen.country as keyof typeof COUNTRIES]?.flag ?? "🌐"}</span>
+                    <span className="text-sm text-gray-600">{COUNTRIES[rekrutmen.country as keyof typeof COUNTRIES]?.label ?? rekrutmen.country}</span>
                   </div>
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">

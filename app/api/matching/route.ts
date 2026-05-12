@@ -11,22 +11,22 @@ function mapRow(row: any) {
     rejected: 'not-matched',
     withdrawn: 'not-matched',
   };
-    const salary = lowongan.salary ? `${lowongan.currency ?? ''} ${lowongan.salary}`.trim() : '-';
+    const salary = lowongan.gaji_min ? `${lowongan.mata_uang ?? ''} ${lowongan.gaji_min}-${lowongan.gaji_max ?? ''}`.trim() : '-';
 
   return {
     id: row.id,
     userId: row.user_id ?? '',
     lowonganId: row.lowongan_id ?? '',
-    lowonganTitle: lowongan.title ?? '',
-    company: lowongan.company ?? '',
-    country: lowongan.country ?? '',
-    position: lowongan.title ?? '',
+    lowonganTitle: lowongan.judul ?? '',
+    company: lowongan.perusahaan ?? '',
+    country: lowongan.negara ?? '',
+    position: lowongan.judul ?? '',
     salary,
     matchScore: row.status === 'accepted' ? 90 : row.status === 'interview' ? 75 : row.status === 'review' ? 60 : 50,
     status: statusMap[row.status] ?? 'pending',
     matchedAt: row.created_at ?? '',
     reasons: [],
-    category: lowongan.industry ?? 'technology',
+    category: lowongan.kategori ?? 'technology',
     image: '',
   };
 }
@@ -42,7 +42,7 @@ export async function GET(req: NextRequest) {
 
     let query = supabaseAdmin
       .from('lamaran')
-      .select('*, lowongan(title, company, country, city, salary, currency, industry)', { count: 'exact' });
+      .select('*, lowongan(judul, perusahaan, negara, kota, gaji_min, gaji_max, mata_uang, kategori)', { count: 'exact' });
     if (user_id) query = query.eq('user_id', user_id);
     if (status) query = query.eq('status', status);
     query = query.range(offset, offset + limit - 1).order('created_at', { ascending: false });

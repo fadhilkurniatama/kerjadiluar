@@ -7,9 +7,9 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
     const user_id = searchParams.get('user_id') ?? '';
 
     let query = supabaseAdmin
-      .from('progress_pembekalan')
+      .from('pembekalan_progress')
       .select('*')
-      .eq('modul_id', params.id);
+      .eq('pembekalan_id', params.id);
     if (user_id) query = query.eq('user_id', user_id);
 
     const { data, error } = await query;

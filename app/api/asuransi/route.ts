@@ -3,7 +3,7 @@ import { supabaseAdmin } from '@/lib/supabase';
 
 export async function GET() {
   const { data, error } = await supabaseAdmin
-    .from('paket_asuransi')
+    .from('asuransi')
     .select('*')
     .order('created_at', { ascending: false });
   if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });

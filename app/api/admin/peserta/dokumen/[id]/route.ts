@@ -4,10 +4,10 @@ import { supabaseAdmin } from '@/lib/supabase';
 export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
   try {
     const body = await req.json();
-    const { status, notes } = body;
+    const { status } = body;
     const { data, error } = await supabaseAdmin
       .from('users')
-      .update({ status, notes })
+      .update({ status })
       .eq('id', params.id)
       .select()
       .single();

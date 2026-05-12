@@ -44,7 +44,17 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { data, error } = await supabaseAdmin.from('rekrutmen').insert(body).select().single();
+    const insert: any = {};
+    if (body.name !== undefined) insert.name = body.name;
+    if (body.country !== undefined) insert.country = body.country;
+    if (body.industry !== undefined) insert.industry = body.industry;
+    if (body.positions !== undefined) insert.positions = body.positions;
+    if (body.status !== undefined) insert.status = body.status;
+    if (body.contactPerson !== undefined) insert.contact_person = body.contactPerson;
+    if (body.contact_person !== undefined) insert.contact_person = body.contact_person;
+    if (body.contactEmail !== undefined) insert.contact_email = body.contactEmail;
+    if (body.contact_email !== undefined) insert.contact_email = body.contact_email;
+    const { data, error } = await supabaseAdmin.from('rekrutmen').insert(insert).select().single();
     if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });
     return NextResponse.json({ code: 201, status: 'success', data: mapRow(data) }, { status: 201 });
   } catch {

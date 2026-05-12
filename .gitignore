@@ -182,3 +182,5 @@ package-lock.json
 .cursor/
 .github/instructions/
 tsconfig.tsbuildinfo
+.claude/
+supabase/.temp/

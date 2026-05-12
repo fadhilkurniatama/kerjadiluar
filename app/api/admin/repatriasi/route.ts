@@ -10,19 +10,19 @@ export async function GET(req: NextRequest) {
     const limit = parseInt(searchParams.get('limit') ?? '20');
     const offset = (page - 1) * limit;
 
-    let query = supabaseAdmin.from('repatriasi').select('*, users(full_name, email)', { count: 'exact' });
+    let query = supabaseAdmin.from('repatriasi').select('*, users!user_id(full_name, email)', { count: 'exact' });
     if (status) query = query.eq('status', status);
     query = query.range(offset, offset + limit - 1).order('created_at', { ascending: false });
 
     const { data, count, error } = await query;
     if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });
 
-    // tipe filter: exit-interview and alumni are status-based
+    const rows = data ?? [];
     const filtered = tipe === 'exit-interview'
-      ? (data ?? []).filter((r: any) => r.status === 'preparing' || r.status === 'in_progress')
+      ? rows.filter((r: any) => r.status === 'preparing' || r.status === 'ready')
       : tipe === 'alumni'
-      ? (data ?? []).filter((r: any) => r.status === 'completed')
-      : data ?? [];
+      ? rows.filter((r: any) => r.status === 'completed')
+      : rows;
 
     return NextResponse.json({ code: 200, status: 'success', data: filtered, meta: { total: count ?? 0, page, limit, totalPages: Math.ceil((count ?? 0) / limit) } });
   } catch {
@@ -33,7 +33,13 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { data, error } = await supabaseAdmin.from('repatriasi').insert(body).select().single();
+    const insert: any = {};
+    const fields = ['user_id','country','company','contract_end_date','flight_date','status','checklist'];
+    for (const f of fields) {
+      if (body[f] !== undefined) insert[f] = body[f];
+    }
+    if (body.participantId !== undefined) insert.user_id = body.participantId;
+    const { data, error } = await supabaseAdmin.from('repatriasi').insert(insert).select('*, users!user_id(full_name, email)').single();
     if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });
     return NextResponse.json({ code: 201, status: 'success', data });
   } catch {

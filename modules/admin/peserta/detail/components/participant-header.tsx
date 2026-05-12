@@ -24,7 +24,7 @@ function getStageBadgeColor(stage: number): string {
 }
 
 export default function ParticipantHeader({ participant }: { participant: TParticipant }) {
-  const country = COUNTRIES[participant.country];
+  const country = COUNTRIES[participant.country as keyof typeof COUNTRIES];
   const statusBadge = getStatusBadge(participant.status);
 
   return (

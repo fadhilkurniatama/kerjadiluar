@@ -1,25 +1,25 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase';
 
-const TYPE_LABELS: Record<string, string> = { 'program': 'Program', 'kerja-ln': 'Kerja LN' };
-
 function mapRow(row: any) {
   return {
     id: row.id,
-    type: row.type ?? '',
-    typeLabel: TYPE_LABELS[row.type] ?? row.type ?? '',
     participantId: row.user_id ?? '',
     participantName: row.users?.full_name ?? '',
-    company: row.company ?? '',
-    position: row.position ?? '',
-    duration: row.duration ?? '',
-    startDate: row.start_date ?? '',
-    endDate: row.end_date ?? '',
-    salary: row.salary ?? '',
-    benefits: Array.isArray(row.benefits) ? row.benefits : [],
-    documentUrl: row.document_url ?? undefined,
+    type: row.tipe ?? row.type ?? '',
+    title: row.judul ?? '',
+    company: row.perusahaan ?? row.company ?? '',
+    position: row.posisi ?? row.position ?? '',
+    duration: row.durasi ?? row.duration ?? '',
+    startDate: row.tanggal_mulai ?? row.start_date ?? '',
+    endDate: row.tanggal_selesai ?? row.end_date ?? '',
+    salary: row.gaji_per_bulan ?? row.salary ?? '',
+    currency: row.mata_uang ?? 'IDR',
+    benefits: row.benefit ?? row.benefits ?? [],
+    terms: row.terms ?? [],
+    documentUrl: row.dokumen_url ?? row.document_url ?? '',
     status: row.status ?? 'draft',
-    reviewedBy: row.reviewed_by ?? undefined,
+    reviewedBy: row.reviewed_by ?? '',
     createdAt: row.created_at ?? '',
   };
 }
@@ -39,7 +39,16 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
   try {
     const { id } = params;
     const body = await req.json();
-    const { data, error } = await supabaseAdmin.from('kontrak').update(body).eq('id', id).select('*, users!user_id(full_name)').single();
+    const update: any = {};
+    const fields = ['type','company','position','duration','start_date','end_date','salary','benefits','terms','document_url','status','reviewed_by'];
+    for (const f of fields) {
+      if (body[f] !== undefined) update[f] = body[f];
+    }
+    if (body.startDate !== undefined) update.start_date = body.startDate;
+    if (body.endDate !== undefined) update.end_date = body.endDate;
+    if (body.documentUrl !== undefined) update.document_url = body.documentUrl;
+    if (body.reviewedBy !== undefined) update.reviewed_by = body.reviewedBy;
+    const { data, error } = await supabaseAdmin.from('kontrak').update(update).eq('id', id).select('*, users!user_id(full_name)').single();
     if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });
     return NextResponse.json({ code: 200, status: 'success', data: mapRow(data) });
   } catch {

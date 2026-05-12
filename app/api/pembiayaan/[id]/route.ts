@@ -6,7 +6,7 @@ export async function GET(_req: NextRequest, { params }: { params: { id: string 
     const { id } = params;
     const { data, error } = await supabaseAdmin
       .from('pembiayaan_pengajuan')
-      .select('*, pembiayaan_skema(nama, tipe)')
+      .select('*, pembiayaan_skema!skema_id(name, type)')
       .eq('id', id)
       .single();
     if (error) return NextResponse.json({ code: 404, status: 'error', message: 'Not found' }, { status: 404 });

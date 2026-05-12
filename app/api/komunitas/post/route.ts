@@ -10,9 +10,9 @@ export async function GET(req: NextRequest) {
     const offset = (page - 1) * limit;
 
     let query = supabaseAdmin
-      .from('konten')
+      .from('komunitas_post')
       .select('*', { count: 'exact' });
-    if (komunitas_id) query = query.eq('category', komunitas_id);
+    if (komunitas_id) query = query.eq('komunitas_id', komunitas_id);
     query = query.range(offset, offset + limit - 1).order('created_at', { ascending: false });
 
     const { data, count, error } = await query;
@@ -31,8 +31,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ code: 400, status: 'error', message: 'grupId, content, and author_id required' }, { status: 400 });
     }
     const { data, error } = await supabaseAdmin
-      .from('konten')
-      .insert({ category: grupId, description: content, title: content.slice(0, 100), type: 'post' })
+      .from('komunitas_post')
+      .insert({ komunitas_id: grupId, content, author_id })
       .select()
       .single();
     if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });

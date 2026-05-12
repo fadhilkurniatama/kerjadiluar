@@ -20,8 +20,8 @@ export function LowonganInfo({ lowongan }: LowonganInfoProps) {
               <span>{lowongan.company}</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-lg">{COUNTRIES[lowongan.country].flag}</span>
-              <span>{COUNTRIES[lowongan.country].label}</span>
+              <span className="text-lg">{COUNTRIES[lowongan.country as keyof typeof COUNTRIES]?.flag ?? "🌐"}</span>
+              <span>{COUNTRIES[lowongan.country as keyof typeof COUNTRIES]?.label ?? lowongan.country}</span>
             </div>
           </div>
         </div>

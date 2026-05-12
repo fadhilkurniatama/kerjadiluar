@@ -99,7 +99,7 @@ export function LamaranInfo({ data }: LamaranInfoProps) {
             <div>
               <p className="text-sm text-gray-500">Tanggal Lahir</p>
               <p className="font-medium text-gray-900">
-                {formatDate(data.participantProfile.birthDate)}
+                {formatDate(data.participantProfile?.birthDate)}
               </p>
             </div>
           </div>
@@ -107,7 +107,7 @@ export function LamaranInfo({ data }: LamaranInfoProps) {
             <MapPin className="w-5 h-5 text-gray-400" />
             <div>
               <p className="text-sm text-gray-500">Alamat</p>
-              <p className="font-medium text-gray-900">{data.participantProfile.address}</p>
+              <p className="font-medium text-gray-900">{data.participantProfile?.address ?? '-'}</p>
             </div>
           </div>
         </div>
@@ -121,14 +121,14 @@ export function LamaranInfo({ data }: LamaranInfoProps) {
             <GraduationCap className="w-5 h-5 text-gray-400 mt-0.5" />
             <div>
               <p className="text-sm text-gray-500">Pendidikan</p>
-              <p className="font-medium text-gray-900">{data.participantProfile.education}</p>
+              <p className="font-medium text-gray-900">{data.participantProfile?.education ?? '-'}</p>
             </div>
           </div>
           <div className="flex items-start gap-3">
             <Briefcase className="w-5 h-5 text-gray-400 mt-0.5" />
             <div>
               <p className="text-sm text-gray-500">Pengalaman</p>
-              <p className="font-medium text-gray-900">{data.participantProfile.experience}</p>
+              <p className="font-medium text-gray-900">{data.participantProfile?.experience ?? '-'}</p>
             </div>
           </div>
           <div className="flex items-start gap-3">
@@ -136,7 +136,7 @@ export function LamaranInfo({ data }: LamaranInfoProps) {
             <div>
               <p className="text-sm text-gray-500 mb-2">Keahlian</p>
               <div className="flex flex-wrap gap-2">
-                {data.participantProfile.skills.map((skill, idx) => (
+                {(data.participantProfile?.skills ?? []).map((skill, idx) => (
                   <span
                     key={idx}
                     className="px-3 py-1 bg-red-50 text-red-700 rounded-full text-sm font-medium"

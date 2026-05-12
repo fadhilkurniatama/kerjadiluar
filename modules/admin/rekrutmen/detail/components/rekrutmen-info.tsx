@@ -16,8 +16,8 @@ export function RekrutmenInfo({ rekrutmen }: RekrutmenInfoProps) {
           <h2 className="text-2xl font-bold text-gray-900 mb-2">{rekrutmen.name}</h2>
           <div className="flex items-center gap-4 text-gray-600">
             <div className="flex items-center gap-2">
-              <span className="text-lg">{COUNTRIES[rekrutmen.country].flag}</span>
-              <span>{COUNTRIES[rekrutmen.country].label}</span>
+              <span className="text-lg">{COUNTRIES[rekrutmen.country as keyof typeof COUNTRIES]?.flag ?? "🌐"}</span>
+              <span>{COUNTRIES[rekrutmen.country as keyof typeof COUNTRIES]?.label ?? rekrutmen.country}</span>
             </div>
             <div className="flex items-center gap-2">
               <Briefcase className="w-4 h-4" />

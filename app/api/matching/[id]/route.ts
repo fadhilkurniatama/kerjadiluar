@@ -7,21 +7,21 @@ function mapRow(row: any) {
     pending: 'pending', review: 'pending', interview: 'matched',
     accepted: 'matched', rejected: 'not-matched', withdrawn: 'not-matched',
   };
-  const salary = lowongan.salary ? `${lowongan.currency ?? ''} ${lowongan.salary}`.trim() : '-';
+  const salary = lowongan.gaji_min ? `${lowongan.mata_uang ?? ''} ${lowongan.gaji_min}-${lowongan.gaji_max ?? ''}`.trim() : '-';
   return {
     id: row.id,
     userId: row.user_id ?? '',
     lowonganId: row.lowongan_id ?? '',
-    lowonganTitle: lowongan.title ?? '',
-    company: lowongan.company ?? '',
-    country: lowongan.country ?? '',
-    position: lowongan.title ?? '',
+    lowonganTitle: lowongan.judul ?? '',
+    company: lowongan.perusahaan ?? '',
+    country: lowongan.negara ?? '',
+    position: lowongan.judul ?? '',
     salary,
     matchScore: row.status === 'accepted' ? 90 : row.status === 'interview' ? 75 : 60,
     status: statusMap[row.status] ?? 'pending',
     matchedAt: row.created_at ?? '',
     reasons: [],
-    category: lowongan.industry ?? 'technology',
+    category: lowongan.kategori ?? 'technology',
     image: '',
   };
 }
@@ -31,7 +31,7 @@ export async function GET(_req: NextRequest, { params }: { params: { id: string 
     const { id } = params;
     const { data, error } = await supabaseAdmin
       .from('lamaran')
-      .select('*, lowongan(title, company, country, city, salary, currency, industry)')
+      .select('*, lowongan(judul, perusahaan, negara, kota, gaji_min, gaji_max, mata_uang, kategori)')
       .eq('id', id)
       .single();
     if (error) return NextResponse.json({ code: 404, status: 'error', message: 'Not found' }, { status: 404 });

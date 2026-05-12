@@ -32,7 +32,7 @@ export default function ExitInterviewList() {
           <div className="flex items-start justify-between mb-4">
             <div>
               <p className="font-semibold text-gray-900">{ei.participantName}</p>
-              <p className="text-sm text-gray-500">{ei.company} · {COUNTRIES[ei.country].flag} {COUNTRIES[ei.country].label}</p>
+              <p className="text-sm text-gray-500">{ei.company} · {COUNTRIES[ei.country as keyof typeof COUNTRIES]?.flag ?? "🌐"} {COUNTRIES[ei.country as keyof typeof COUNTRIES]?.label ?? ei.country}</p>
             </div>
             <div className="text-right">
               <StarRating rating={ei.rating} />

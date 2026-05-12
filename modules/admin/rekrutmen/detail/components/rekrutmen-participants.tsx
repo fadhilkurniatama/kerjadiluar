@@ -8,7 +8,7 @@ type RekrutmenParticipantsProps = {
   participants: TRekrutmenDetail['assignedParticipants'];
 };
 
-export function RekrutmenParticipants({ participants }: RekrutmenParticipantsProps) {
+export function RekrutmenParticipants({ participants = [] }: RekrutmenParticipantsProps) {
   const [statusFilter, setStatusFilter] = useState<string>('');
 
   const filteredParticipants = statusFilter

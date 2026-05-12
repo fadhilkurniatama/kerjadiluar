@@ -16,9 +16,11 @@ export type FilterParams = {
 
 export type DocumentStatus = 'pending' | 'approved' | 'rejected';
 
-export type Country = 'jp' | 'kr';
+export type Country = 'jp' | 'kr' | 'Jepang' | 'Korea';
 
 export const COUNTRIES: Record<Country, { label: string; flag: string }> = {
   jp: { label: 'Jepang', flag: '🇯🇵' },
   kr: { label: 'Korea Selatan', flag: '🇰🇷' },
+  Jepang: { label: 'Jepang', flag: '🇯🇵' },
+  Korea: { label: 'Korea Selatan', flag: '🇰🇷' },
 };

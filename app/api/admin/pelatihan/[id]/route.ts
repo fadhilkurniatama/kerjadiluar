@@ -4,18 +4,20 @@ import { supabaseAdmin } from '@/lib/supabase';
 function mapRow(row: any) {
   return {
     id: row.id,
-    name: row.name ?? '',
-    instructor: row.instructor ?? '',
-    category: row.category ?? '',
-    country: row.country ?? '',
-    description: row.description ?? '',
-    duration: row.duration ?? '',
-    capacity: row.capacity ?? 0,
-    isFree: row.is_free ?? false,
-    price: row.price ?? 0,
+    name: row.judul ?? row.name ?? '',
+    category: row.kategori ?? row.category ?? '',
+    instructor: row.instruktur ?? row.instructor ?? '',
+    duration: row.durasi ?? row.duration ?? '',
+    schedule: row.jadwal ?? row.schedule ?? '',
+    capacity: row.kapasitas ?? row.capacity ?? 30,
+    enrolled: row.enrolled ?? 0,
+    price: row.harga ?? row.price ?? 0,
+    isFree: row.is_free ?? true,
+    description: row.deskripsi ?? row.description ?? '',
     thumbnail: row.thumbnail ?? '',
+    totalModules: row.total_modules ?? 0,
+    country: row.negara ?? '',
     status: row.status ?? 'active',
-    schedule: row.schedule ?? '',
     createdAt: row.created_at ?? '',
   };
 }
@@ -35,7 +37,14 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
   try {
     const { id } = params;
     const body = await req.json();
-    const { data, error } = await supabaseAdmin.from('pelatihan').update(body).eq('id', id).select().single();
+    const update: any = {};
+    const fields = ['name','category','instructor','duration','schedule','capacity','price','is_free','description','thumbnail','total_modules','status'];
+    for (const f of fields) {
+      if (body[f] !== undefined) update[f] = body[f];
+    }
+    if (body.isFree !== undefined) update.is_free = body.isFree;
+    if (body.totalModules !== undefined) update.total_modules = body.totalModules;
+    const { data, error } = await supabaseAdmin.from('pelatihan').update(update).eq('id', id).select().single();
     if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });
     return NextResponse.json({ code: 200, status: 'success', data: mapRow(data) });
   } catch {

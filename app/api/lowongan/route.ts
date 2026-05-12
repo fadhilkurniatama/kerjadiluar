@@ -2,31 +2,16 @@ import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase';
 
 function mapRow(row: any) {
-  const dbStatus = row.status;
-  const status = dbStatus === 'active' ? 'open' : dbStatus;
-  const salary = row.salary ?? '';
-  const currency = row.currency ?? 'JPY';
-
   return {
     ...row,
-    status,
-    gajiMin: 0,
-    gajiMax: 0,
-    mataUang: currency,
-    judul: row.title ?? '',
-    perusahaan: row.company ?? '',
-    negara: row.country ?? '',
-    kota: row.city ?? '',
-    tipeKontrak: row.type ?? '',
-    kategori: row.industry ?? '',
-    deskripsi: row.description ?? '',
-    kualifikasi: row.requirements ?? [],
-    benefit: row.benefits ?? [],
-    tanggungjawab: [],
-    logoPerusahaan: null,
-    deskripsiLengkap: null,
-    salary,
-    currency,
+    status: row.status === 'active' ? 'open' : row.status,
+    gajiMin: row.gaji_min ?? 0,
+    gajiMax: row.gaji_max ?? 0,
+    mataUang: row.mata_uang ?? 'JPY',
+    tipeKontrak: row.tipe_kontrak ?? '',
+    logoPerusahaan: row.logo_perusahaan ?? null,
+    deskripsiLengkap: row.deskripsi_lengkap ?? '',
+    tanggungjawab: row.tanggung_jawab ?? [],
     createdAt: row.created_at ?? '',
     updatedAt: row.updated_at ?? '',
   };
@@ -46,9 +31,9 @@ export async function GET(req: NextRequest) {
     const dbStatus = statusParam === 'open' ? 'active' : statusParam;
 
     let query = supabaseAdmin.from('lowongan').select('*', { count: 'exact' });
-    if (search) query = query.or(`title.ilike.%${search}%,company.ilike.%${search}%`);
-    if (negara) query = query.eq('country', negara);
-    if (tipeKontrak) query = query.eq('type', tipeKontrak);
+    if (search) query = query.or(`judul.ilike.%${search}%,perusahaan.ilike.%${search}%`);
+    if (negara) query = query.eq('negara', negara);
+    if (tipeKontrak) query = query.eq('tipe_kontrak', tipeKontrak);
     if (statusParam) query = query.eq('status', dbStatus);
     query = query.range(offset, offset + limit - 1).order('created_at', { ascending: false });
 

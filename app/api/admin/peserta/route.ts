@@ -13,7 +13,7 @@ export async function GET(req: NextRequest) {
 
     let query = supabaseAdmin
       .from('users')
-      .select('*, pipeline_history(step, status, created_at)', { count: 'exact' })
+      .select('id, email, full_name, user_name, gender, phone_number, avatar, role, status, created_at, updated_at, pipeline_history(step, status, created_at)', { count: 'exact' })
       .eq('role', role);
     if (search) query = query.or(`full_name.ilike.%${search}%,email.ilike.%${search}%`);
     if (status) query = query.eq('status', status);
@@ -33,16 +33,11 @@ export async function GET(req: NextRequest) {
         email: u.email,
         phone: u.phone_number ?? '',
         gender: u.gender ?? '',
-        birthDate: u.birth_date ?? '',
-        address: u.address ?? '',
         stage: latestStep,
         stageLabel: '',
-        country: u.country ?? '',
-        paket: u.paket ?? '',
         registeredAt: u.created_at,
         avatar: u.avatar ?? undefined,
         status: u.status,
-        documents: [],
         pipelineHistory: u.pipeline_history ?? [],
       };
     });

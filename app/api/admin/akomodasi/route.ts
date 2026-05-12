@@ -4,18 +4,19 @@ import { supabaseAdmin } from '@/lib/supabase';
 function mapRow(row: any) {
   return {
     id: row.id,
-    name: row.name ?? '',
-    type: row.type ?? '',
-    country: row.country ?? '',
-    city: row.city ?? '',
-    monthlyFee: row.monthly_fee ?? 0,
+    name: row.nama ?? row.name ?? '',
+    type: row.tipe ?? row.type ?? '',
+    country: row.negara ?? row.country ?? '',
+    city: row.kota ?? row.city ?? '',
+    monthlyFee: row.biaya_per_bulan ?? row.monthly_fee ?? 0,
+    currency: row.mata_uang ?? 'IDR',
     isFree: row.is_free ?? false,
-    description: row.description ?? '',
-    facilities: row.facilities ?? [],
-    capacity: 0,
-    availableUnits: row.available_units ?? 0,
-    images: row.images ?? [],
-    status: row.status ?? 'active',
+    description: row.deskripsi ?? row.description ?? '',
+    facilities: row.fasilitas ?? row.facilities ?? [],
+    capacity: row.kapasitas ?? row.capacity ?? 1,
+    availableUnits: row.unit_tersedia ?? row.available_units ?? 0,
+    thumbnail: row.thumbnail ?? '',
+    status: row.status ?? 'available',
     createdAt: row.created_at ?? '',
   };
 }
@@ -32,9 +33,9 @@ export async function GET(req: NextRequest) {
     const offset = (page - 1) * limit;
 
     let query = supabaseAdmin.from('akomodasi').select('*', { count: 'exact' });
-    if (search) query = query.or(`name.ilike.%${search}%,city.ilike.%${search}%`);
-    if (country) query = query.eq('country', country);
-    if (type) query = query.eq('type', type);
+    if (search) query = query.or(`nama.ilike.%${search}%,kota.ilike.%${search}%`);
+    if (country) query = query.eq('negara', country);
+    if (type) query = query.eq('tipe', type);
     if (status) query = query.eq('status', status);
     query = query.range(offset, offset + limit - 1).order('created_at', { ascending: false });
 
@@ -49,11 +50,18 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { data, error } = await supabaseAdmin.from('akomodasi').insert(body).select().single();
+    const insert: any = {};
+    const fields = ['name','type','country','city','monthly_fee','is_free','description','facilities','capacity','available_units','status'];
+    for (const f of fields) {
+      if (body[f] !== undefined) insert[f] = body[f];
+    }
+    if (body.monthlyFee !== undefined) insert.monthly_fee = body.monthlyFee;
+    if (body.isFree !== undefined) insert.is_free = body.isFree;
+    if (body.availableUnits !== undefined) insert.available_units = body.availableUnits;
+    const { data, error } = await supabaseAdmin.from('akomodasi').insert(insert).select().single();
     if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });
     return NextResponse.json({ code: 201, status: 'success', data: mapRow(data) }, { status: 201 });
   } catch {
     return NextResponse.json({ code: 500, status: 'error', message: 'Internal Server Error' }, { status: 500 });
   }
 }
-

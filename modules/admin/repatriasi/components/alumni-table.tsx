@@ -27,7 +27,7 @@ export default function AlumniTable() {
             <tr key={a.id} className="hover:bg-gray-50">
               <td className="px-4 py-3 font-medium text-gray-900">{a.participantName}</td>
               <td className="px-4 py-3 text-gray-600">
-                {COUNTRIES[a.country].flag} {COUNTRIES[a.country].label}
+                {COUNTRIES[a.country as keyof typeof COUNTRIES]?.flag ?? "🌐"} {COUNTRIES[a.country as keyof typeof COUNTRIES]?.label ?? a.country}
               </td>
               <td className="px-4 py-3 text-gray-600">{a.company}</td>
               <td className="px-4 py-3 text-sm text-gray-600">

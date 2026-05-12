@@ -67,7 +67,7 @@ export default function RepatirasTable() {
                 </td>
                 <td className="px-4 py-3">
                   <p className="text-gray-800">{r.company}</p>
-                  <p className="text-xs text-gray-400">{COUNTRIES[r.country].flag} {COUNTRIES[r.country].label}</p>
+                  <p className="text-xs text-gray-400">{COUNTRIES[r.country as keyof typeof COUNTRIES]?.flag ?? "🌐"} {COUNTRIES[r.country as keyof typeof COUNTRIES]?.label ?? r.country}</p>
                 </td>
                 <td className="px-4 py-3 text-sm text-gray-600">
                   {new Date(r.contractEndDate).toLocaleDateString('id-ID')}

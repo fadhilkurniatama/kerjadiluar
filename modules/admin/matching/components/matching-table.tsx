@@ -68,8 +68,8 @@ export default function MatchingTable({ data, onPageChange, onLimitChange }: Pro
                   <p className="text-xs text-gray-400">{m.company}</p>
                 </td>
                 <td className="px-4 py-3">
-                  <span className="text-base">{COUNTRIES[m.country].flag}</span>{' '}
-                  <span className="text-xs text-gray-600">{COUNTRIES[m.country].label}</span>
+                  <span className="text-base">{COUNTRIES[m.country as keyof typeof COUNTRIES]?.flag ?? "🌐"}</span>{' '}
+                  <span className="text-xs text-gray-600">{COUNTRIES[m.country as keyof typeof COUNTRIES]?.label ?? m.country}</span>
                 </td>
                 <td className="px-4 py-3">
                   <ScoreBadge score={m.score} />

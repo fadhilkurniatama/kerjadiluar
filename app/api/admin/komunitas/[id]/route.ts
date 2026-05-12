@@ -4,11 +4,15 @@ import { supabaseAdmin } from '@/lib/supabase';
 function mapRow(row: any) {
   return {
     id: row.id,
-    name: row.name ?? '',
-    country: row.country ?? 'all',
-    description: row.description ?? '',
-    memberCount: row.member_count ?? 0,
+    name: row.nama ?? row.name ?? '',
+    country: row.negara ?? row.country ?? 'all',
+    city: row.kota ?? '',
+    type: row.tipe ?? '',
+    description: row.deskripsi ?? row.description ?? '',
+    memberCount: row.jumlah_anggota ?? row.member_count ?? 0,
     postCount: row.post_count ?? 0,
+    isPrivate: row.is_private ?? false,
+    thumbnail: row.thumbnail ?? '',
     status: row.status ?? 'active',
     createdAt: row.created_at ?? '',
   };
@@ -29,7 +33,12 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
   try {
     const { id } = params;
     const body = await req.json();
-    const { data, error } = await supabaseAdmin.from('komunitas').update(body).eq('id', id).select().single();
+    const update: any = {};
+    const fields = ['name','country','description','status'];
+    for (const f of fields) {
+      if (body[f] !== undefined) update[f] = body[f];
+    }
+    const { data, error } = await supabaseAdmin.from('komunitas').update(update).eq('id', id).select().single();
     if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });
     return NextResponse.json({ code: 200, status: 'success', data: mapRow(data) });
   } catch {

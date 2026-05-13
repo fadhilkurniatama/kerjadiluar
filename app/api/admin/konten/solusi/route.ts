@@ -1,34 +1,72 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase';
 
-export async function GET(req: NextRequest) {
+function mapRow(row: any) {
+  return {
+    id: row.id,
+    title: row.title ?? '',
+    description: row.description ?? '',
+    category: row.category ?? 'persiapan',
+    isActive: row.is_active ?? true,
+  };
+}
+
+function toDbFields(body: any) {
+  const fields: any = {};
+  if (body.title !== undefined) fields.title = body.title;
+  if (body.description !== undefined) fields.description = body.description;
+  if (body.category !== undefined) fields.category = body.category;
+  if (body.isActive !== undefined) fields.is_active = body.isActive;
+  return fields;
+}
+
+export async function GET(_req: NextRequest) {
   try {
-    const { searchParams } = req.nextUrl;
-    const search = searchParams.get('search') ?? '';
-    const page = parseInt(searchParams.get('page') ?? '1');
-    const limit = parseInt(searchParams.get('limit') ?? '20');
-    const offset = (page - 1) * limit;
-
-    let query = supabaseAdmin.from('konten').select('*', { count: 'exact' }).eq('type', 'solusi');
-    if (search) query = query.or(`title.ilike.%${search}%,content.ilike.%${search}%`);
-    query = query.range(offset, offset + limit - 1).order('created_at', { ascending: false });
-
-    const { data, count, error } = await query;
-    if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });
-    return NextResponse.json({ code: 200, status: 'success', data, meta: { total: count ?? 0, page, limit, totalPages: Math.ceil((count ?? 0) / limit) } });
+    const { data, error } = await supabaseAdmin
+      .from('konten')
+      .select('*')
+      .eq('type', 'solusi')
+      .order('created_at', { ascending: false });
+    if (error)
+      return NextResponse.json(
+        { code: 500, status: 'error', message: error.message },
+        { status: 500 }
+      );
+    return NextResponse.json({
+      code: 200,
+      status: 'success',
+      data: (data ?? []).map(mapRow),
+    });
   } catch {
-    return NextResponse.json({ code: 500, status: 'error', message: 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json(
+      { code: 500, status: 'error', message: 'Internal Server Error' },
+      { status: 500 }
+    );
   }
 }
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    body.type = 'solusi';
-    const { data, error } = await supabaseAdmin.from('konten').insert(body).select().single();
-    if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });
-    return NextResponse.json({ code: 201, status: 'success', data }, { status: 201 });
+    const insert = { ...toDbFields(body), type: 'solusi' };
+    const { data, error } = await supabaseAdmin
+      .from('konten')
+      .insert(insert)
+      .select()
+      .single();
+    if (error)
+      return NextResponse.json(
+        { code: 500, status: 'error', message: error.message },
+        { status: 500 }
+      );
+    return NextResponse.json(
+      { code: 201, status: 'success', data: mapRow(data) },
+      { status: 201 }
+    );
   } catch {
-    return NextResponse.json({ code: 500, status: 'error', message: 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json(
+      { code: 500, status: 'error', message: 'Internal Server Error' },
+      { status: 500 }
+    );
   }
 }

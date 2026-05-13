@@ -14,6 +14,16 @@ const TABS: { id: Tab; label: string }[] = [
   { id: 'faq', label: 'FAQ' },
 ];
 
+function ListSkeleton() {
+  return (
+    <div className="space-y-3 animate-pulse">
+      {[1, 2, 3].map((i) => (
+        <div key={i} className="h-16 rounded-xl bg-gray-200" />
+      ))}
+    </div>
+  );
+}
+
 export default function KontenModule() {
   const [tab, setTab] = useState<Tab>('cara-kerja');
 
@@ -21,14 +31,14 @@ export default function KontenModule() {
   const solusi = useSolusi();
   const faqs = useFaqs();
 
-  const isLoading = caraKerja.isLoading || solusi.isLoading || faqs.isLoading;
-
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Kelola Konten</h1>
-          <p className="mt-1 text-sm text-gray-500">Kelola konten landing page — cara kerja, solusi, dan FAQ</p>
+          <p className="mt-1 text-sm text-gray-500">
+            Kelola konten landing page — cara kerja, solusi, dan FAQ
+          </p>
         </div>
       </div>
 
@@ -38,7 +48,9 @@ export default function KontenModule() {
             key={t.id}
             onClick={() => setTab(t.id)}
             className={`flex-1 rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
-              tab === t.id ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-700'
+              tab === t.id
+                ? 'bg-white text-gray-900 shadow-sm'
+                : 'text-gray-500 hover:text-gray-700'
             }`}
           >
             {t.label}
@@ -46,28 +58,58 @@ export default function KontenModule() {
         ))}
       </div>
 
-      {isLoading && (
-        <div className="space-y-3 animate-pulse">
-          {[1, 2, 3].map((i) => <div key={i} className="h-16 rounded-xl bg-gray-200" />)}
-        </div>
+      {tab === 'cara-kerja' && (
+        <>
+          {caraKerja.isLoading && <ListSkeleton />}
+          {caraKerja.isError && (
+            <div className="flex flex-col items-center py-16">
+              <p className="text-gray-500">Gagal memuat data cara kerja.</p>
+              <button
+                onClick={() => caraKerja.refetch()}
+                className="mt-3 rounded-lg bg-red-600 px-4 py-2 text-sm text-white hover:bg-red-700"
+              >
+                Coba Lagi
+              </button>
+            </div>
+          )}
+          {caraKerja.data && <CaraKerjaList items={caraKerja.data} />}
+        </>
       )}
 
-      {!isLoading && tab === 'cara-kerja' && caraKerja.data && (
-        <div className="space-y-4">
-          <CaraKerjaList items={caraKerja.data} />
-        </div>
+      {tab === 'solusi' && (
+        <>
+          {solusi.isLoading && <ListSkeleton />}
+          {solusi.isError && (
+            <div className="flex flex-col items-center py-16">
+              <p className="text-gray-500">Gagal memuat data solusi.</p>
+              <button
+                onClick={() => solusi.refetch()}
+                className="mt-3 rounded-lg bg-red-600 px-4 py-2 text-sm text-white hover:bg-red-700"
+              >
+                Coba Lagi
+              </button>
+            </div>
+          )}
+          {solusi.data && <SolusiList items={solusi.data} />}
+        </>
       )}
 
-      {!isLoading && tab === 'solusi' && solusi.data && (
-        <div className="space-y-4">
-          <SolusiList items={solusi.data} />
-        </div>
-      )}
-
-      {!isLoading && tab === 'faq' && faqs.data && (
-        <div className="space-y-4">
-          <FaqList items={faqs.data} />
-        </div>
+      {tab === 'faq' && (
+        <>
+          {faqs.isLoading && <ListSkeleton />}
+          {faqs.isError && (
+            <div className="flex flex-col items-center py-16">
+              <p className="text-gray-500">Gagal memuat data FAQ.</p>
+              <button
+                onClick={() => faqs.refetch()}
+                className="mt-3 rounded-lg bg-red-600 px-4 py-2 text-sm text-white hover:bg-red-700"
+              >
+                Coba Lagi
+              </button>
+            </div>
+          )}
+          {faqs.data && <FaqList items={faqs.data} />}
+        </>
       )}
     </div>
   );

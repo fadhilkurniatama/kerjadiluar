@@ -18,41 +18,99 @@ function mapRow(row: any) {
   };
 }
 
-export async function GET(_req: NextRequest, { params }: { params: { id: string } }) {
+export async function GET(
+  _req: NextRequest,
+  { params }: { params: { id: string } }
+) {
   try {
     const { id } = params;
-    const { data, error } = await supabaseAdmin.from('komunitas').select('*').eq('id', id).single();
-    if (error) return NextResponse.json({ code: 404, status: 'error', message: 'Not found' }, { status: 404 });
-    return NextResponse.json({ code: 200, status: 'success', data: mapRow(data) });
+    const { data, error } = await supabaseAdmin
+      .from('komunitas')
+      .select('*')
+      .eq('id', id)
+      .single();
+    if (error)
+      return NextResponse.json(
+        { code: 404, status: 'error', message: 'Not found' },
+        { status: 404 }
+      );
+    return NextResponse.json({
+      code: 200,
+      status: 'success',
+      data: mapRow(data),
+    });
   } catch {
-    return NextResponse.json({ code: 500, status: 'error', message: 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json(
+      { code: 500, status: 'error', message: 'Internal Server Error' },
+      { status: 500 }
+    );
   }
 }
 
-export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
+export async function PUT(
+  req: NextRequest,
+  { params }: { params: { id: string } }
+) {
   try {
     const { id } = params;
     const body = await req.json();
     const update: any = {};
-    const fields = ['name','country','description','status'];
-    for (const f of fields) {
-      if (body[f] !== undefined) update[f] = body[f];
-    }
-    const { data, error } = await supabaseAdmin.from('komunitas').update(update).eq('id', id).select().single();
-    if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });
-    return NextResponse.json({ code: 200, status: 'success', data: mapRow(data) });
+    if (body.name !== undefined) update.nama = body.name;
+    if (body.country !== undefined) update.negara = body.country;
+    if (body.description !== undefined) update.deskripsi = body.description;
+    console.log('[PUT /admin/komunitas/[id]] id:', id);
+    console.log('[PUT /admin/komunitas/[id]] body:', body);
+    console.log('[PUT /admin/komunitas/[id]] update payload:', update);
+    const { data, error } = await supabaseAdmin
+      .from('komunitas')
+      .update(update)
+      .eq('id', id)
+      .select()
+      .single();
+    console.log('[PUT /admin/komunitas/[id]] result data:', data);
+    console.log('[PUT /admin/komunitas/[id]] result error:', error);
+    if (error)
+      return NextResponse.json(
+        { code: 500, status: 'error', message: error.message },
+        { status: 500 }
+      );
+    return NextResponse.json({
+      code: 200,
+      status: 'success',
+      data: mapRow(data),
+    });
   } catch {
-    return NextResponse.json({ code: 500, status: 'error', message: 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json(
+      { code: 500, status: 'error', message: 'Internal Server Error' },
+      { status: 500 }
+    );
   }
 }
 
-export async function DELETE(_req: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(
+  _req: NextRequest,
+  { params }: { params: { id: string } }
+) {
   try {
     const { id } = params;
-    const { error } = await supabaseAdmin.from('komunitas').delete().eq('id', id);
-    if (error) return NextResponse.json({ code: 500, status: 'error', message: error.message }, { status: 500 });
-    return NextResponse.json({ code: 200, status: 'success', message: 'Deleted' });
+    const { error } = await supabaseAdmin
+      .from('komunitas')
+      .delete()
+      .eq('id', id);
+    if (error)
+      return NextResponse.json(
+        { code: 500, status: 'error', message: error.message },
+        { status: 500 }
+      );
+    return NextResponse.json({
+      code: 200,
+      status: 'success',
+      message: 'Deleted',
+    });
   } catch {
-    return NextResponse.json({ code: 500, status: 'error', message: 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json(
+      { code: 500, status: 'error', message: 'Internal Server Error' },
+      { status: 500 }
+    );
   }
 }

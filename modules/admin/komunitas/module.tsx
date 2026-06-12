@@ -2,8 +2,13 @@
 
 import { useState, useEffect } from 'react';
 import { Plus } from 'lucide-react';
+import { toast } from 'sonner';
 import { useKomunitas, useCreateKomunitas } from '@/hooks/admin/komunitas/hook';
-import { TKomunitasFilters, TKomunitasForm, TPostFilters } from '@/hooks/admin/komunitas/type.d';
+import {
+  TKomunitasFilters,
+  TKomunitasForm,
+  TPostFilters,
+} from '@/hooks/admin/komunitas/type.d';
 import KomunitasTable from './components/komunitas-table';
 import KomunitasForm from './components/komunitas-form';
 import PostModerationTable from './components/post-moderation-table';
@@ -21,9 +26,15 @@ function ListSkeleton() {
 
 export default function KomunitasModule() {
   const [tab, setTab] = useState<Tab>('komunitas');
-  const [filters, setFilters] = useState<TKomunitasFilters>({ page: 1, limit: 10 });
+  const [filters, setFilters] = useState<TKomunitasFilters>({
+    page: 1,
+    limit: 10,
+  });
   const [debouncedFilters, setDebouncedFilters] = useState(filters);
-  const [postFilters, setPostFilters] = useState<TPostFilters>({ page: 1, limit: 10 });
+  const [postFilters, setPostFilters] = useState<TPostFilters>({
+    page: 1,
+    limit: 10,
+  });
   const [formOpen, setFormOpen] = useState(false);
 
   useEffect(() => {
@@ -35,7 +46,15 @@ export default function KomunitasModule() {
   const createMutation = useCreateKomunitas();
 
   const handleCreate = (form: TKomunitasForm) => {
-    createMutation.mutate(form, { onSuccess: () => setFormOpen(false) });
+    createMutation.mutate(form, {
+      onSuccess: () => {
+        setFormOpen(false);
+        toast.success('Komunitas berhasil ditambahkan');
+      },
+      onError: () => {
+        toast.error('Gagal menambahkan komunitas');
+      },
+    });
   };
 
   const tabs: { key: Tab; label: string }[] = [
@@ -48,7 +67,9 @@ export default function KomunitasModule() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Kelola Komunitas</h1>
-          <p className="mt-1 text-sm text-gray-500">Kelola grup komunitas dan moderasi post peserta</p>
+          <p className="mt-1 text-sm text-gray-500">
+            Kelola grup komunitas dan moderasi post peserta
+          </p>
         </div>
         {tab === 'komunitas' && (
           <button
@@ -67,7 +88,9 @@ export default function KomunitasModule() {
             key={t.key}
             onClick={() => setTab(t.key)}
             className={`rounded-md px-4 py-2 text-sm font-medium transition-colors ${
-              tab === t.key ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-700'
+              tab === t.key
+                ? 'bg-white text-gray-900 shadow-sm'
+                : 'text-gray-500 hover:text-gray-700'
             }`}
           >
             {t.label}
@@ -81,24 +104,37 @@ export default function KomunitasModule() {
             type="text"
             placeholder="Cari komunitas..."
             value={filters.search || ''}
-            onChange={(e) => setFilters({ ...filters, search: e.target.value, page: 1 })}
+            onChange={(e) =>
+              setFilters({ ...filters, search: e.target.value, page: 1 })
+            }
             className="h-10 w-64 rounded-lg border border-gray-200 px-3 text-sm focus:border-red-400 focus:outline-none"
           />
           {isLoading && <ListSkeleton />}
           {isError && (
             <div className="flex flex-col items-center py-16">
               <p className="text-gray-500">Gagal memuat data komunitas.</p>
-              <button onClick={() => refetch()} className="mt-3 rounded-lg bg-red-600 px-4 py-2 text-sm text-white">Coba Lagi</button>
+              <button
+                onClick={() => refetch()}
+                className="mt-3 rounded-lg bg-red-600 px-4 py-2 text-sm text-white"
+              >
+                Coba Lagi
+              </button>
             </div>
           )}
           {data && (
-            <KomunitasTable data={data} onPageChange={(page) => setFilters((f) => ({ ...f, page }))} />
+            <KomunitasTable
+              data={data}
+              onPageChange={(page) => setFilters((f) => ({ ...f, page }))}
+            />
           )}
         </>
       )}
 
       {tab === 'moderasi' && (
-        <PostModerationTable filters={postFilters} onFilterChange={setPostFilters} />
+        <PostModerationTable
+          filters={postFilters}
+          onFilterChange={setPostFilters}
+        />
       )}
 
       <KomunitasForm

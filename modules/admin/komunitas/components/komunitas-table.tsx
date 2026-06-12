@@ -2,8 +2,12 @@
 
 import { useState } from 'react';
 import { Pencil, Trash2, Users } from 'lucide-react';
+import { toast } from 'sonner';
 import { TKomunitas, TKomunitasForm } from '@/hooks/admin/komunitas/type.d';
-import { useUpdateKomunitas, useDeleteKomunitas } from '@/hooks/admin/komunitas/hook';
+import {
+  useUpdateKomunitas,
+  useDeleteKomunitas,
+} from '@/hooks/admin/komunitas/hook';
 import { PaginatedResponse } from '@/types/common';
 import KomunitasForm from './komunitas-form';
 
@@ -21,7 +25,16 @@ export default function KomunitasTable({ data, onPageChange }: Props) {
 
   const handleUpdate = (form: TKomunitasForm) => {
     if (!editTarget) return;
-    updateMutation.mutate({ id: editTarget.id, form }, { onSuccess: () => setEditTarget(null) });
+    updateMutation.mutate(
+      { id: editTarget.id, form },
+      {
+        onSuccess: () => {
+          setEditTarget(null);
+          toast.success('Komunitas berhasil diperbarui');
+        },
+        onError: () => toast.error('Gagal memperbarui komunitas'),
+      }
+    );
   };
 
   const { data: list, total, page, limit, totalPages } = data;
@@ -45,27 +58,48 @@ export default function KomunitasTable({ data, onPageChange }: Props) {
               <tr key={k.id} className="hover:bg-gray-50">
                 <td className="px-4 py-3">
                   <p className="font-medium text-gray-900">{k.name}</p>
-                  <p className="text-xs text-gray-400 line-clamp-1">{k.description}</p>
+                  <p className="text-xs text-gray-400 line-clamp-1">
+                    {k.description}
+                  </p>
                 </td>
-                <td className="px-4 py-3 text-base">{COUNTRY_FLAG[k.country]}</td>
+                <td className="px-4 py-3 text-base">
+                  {COUNTRY_FLAG[k.country]}
+                </td>
                 <td className="px-4 py-3">
                   <span className="flex items-center gap-1 text-gray-600">
-                    <Users className="h-3.5 w-3.5" />{k.memberCount.toLocaleString()}
+                    <Users className="h-3.5 w-3.5" />
+                    {k.memberCount.toLocaleString()}
                   </span>
                 </td>
                 <td className="px-4 py-3 text-gray-600">{k.postCount}</td>
                 <td className="px-4 py-3">
-                  <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${k.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
+                  <span
+                    className={`rounded-full px-2.5 py-1 text-xs font-medium ${
+                      k.status === 'active'
+                        ? 'bg-green-100 text-green-700'
+                        : 'bg-gray-100 text-gray-500'
+                    }`}
+                  >
                     {k.status === 'active' ? 'Aktif' : 'Nonaktif'}
                   </span>
                 </td>
                 <td className="px-4 py-3">
                   <div className="flex gap-2">
-                    <button onClick={() => setEditTarget(k)} className="rounded p-1 hover:bg-gray-100">
+                    <button
+                      onClick={() => setEditTarget(k)}
+                      className="rounded p-1 hover:bg-gray-100"
+                    >
                       <Pencil className="h-4 w-4 text-gray-500" />
                     </button>
                     <button
-                      onClick={() => deleteMutation.mutate(k.id)}
+                      onClick={() =>
+                        deleteMutation.mutate(k.id, {
+                          onSuccess: () =>
+                            toast.success('Komunitas berhasil dihapus'),
+                          onError: () =>
+                            toast.error('Gagal menghapus komunitas'),
+                        })
+                      }
                       className="rounded p-1 hover:bg-red-50"
                     >
                       <Trash2 className="h-4 w-4 text-red-400" />
@@ -77,7 +111,9 @@ export default function KomunitasTable({ data, onPageChange }: Props) {
           </tbody>
         </table>
         {list.length === 0 && (
-          <div className="py-12 text-center text-sm text-gray-400">Belum ada komunitas.</div>
+          <div className="py-12 text-center text-sm text-gray-400">
+            Belum ada komunitas.
+          </div>
         )}
       </div>
 
@@ -88,7 +124,11 @@ export default function KomunitasTable({ data, onPageChange }: Props) {
             <button
               key={p}
               onClick={() => onPageChange(p)}
-              className={`h-8 w-8 rounded-lg text-xs font-medium ${p === page ? 'bg-red-600 text-white' : 'border border-gray-200 hover:bg-gray-50'}`}
+              className={`h-8 w-8 rounded-lg text-xs font-medium ${
+                p === page
+                  ? 'bg-red-600 text-white'
+                  : 'border border-gray-200 hover:bg-gray-50'
+              }`}
             >
               {p}
             </button>

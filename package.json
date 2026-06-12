@@ -64,6 +64,7 @@
     "sitemap": "^8.0.0",
     "socket.io": "^4.8.3",
     "socket.io-client": "^4.7.5",
+    "sonner": "^2.0.7",
     "swiper": "^10.1.0",
     "tslib": "^2.3.0",
     "zod": "^3.22.1"
